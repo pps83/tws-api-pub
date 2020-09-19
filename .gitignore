@@ -32,7 +32,7 @@
 .idea
 __pycache__
 
-.vs/
+.vs*/
 /samples/Excel/TwsActiveX/TickerForm.frx
 /samples/Excel/TwsActiveX/ScrollableMsgBox.frx
 /samples/Excel/TwsActiveX/ParamsForm.frx
