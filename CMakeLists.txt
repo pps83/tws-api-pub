@@ -1,91 +1,70 @@
-cmake_minimum_required( VERSION 3.0 )
-project( IBKR
-         LANGUAGES CXX )
-
-# this is the TWS api library, use this target for your own programs
-add_library( twsapi
-    source/cppclient/client/ContractCondition.cpp
-    source/cppclient/client/DefaultEWrapper.cpp
-    source/cppclient/client/EClient.cpp
-    source/cppclient/client/EClientSocket.cpp
-    source/cppclient/client/EDecoder.cpp
-    source/cppclient/client/EMessage.cpp
-    source/cppclient/client/EMutex.cpp
-    source/cppclient/client/EOrderDecoder.cpp
-    source/cppclient/client/EReader.cpp
-    source/cppclient/client/EReaderOSSignal.cpp
-    source/cppclient/client/ESocket.cpp
-    source/cppclient/client/executioncondition.cpp
-    source/cppclient/client/MarginCondition.cpp
-    source/cppclient/client/OperatorCondition.cpp
-    source/cppclient/client/OrderCondition.cpp
-    source/cppclient/client/PercentChangeCondition.cpp
-    source/cppclient/client/PriceCondition.cpp
-    source/cppclient/client/SoftDollarTier.cpp
-    source/cppclient/client/StdAfx.cpp
-    source/cppclient/client/TimeCondition.cpp
-    source/cppclient/client/VolumeCondition.cpp
-)
-
-# TestCppClient has includes both with and without "client/" prefixed!
-# (Users of the API may do the same thing. Let's add support for both cases lest we break/complicate anything.)
-target_include_directories( twsapi
-    INTERFACE
-        source/cppclient/
-        source/cppclient/client/
-)
-
-# On Windows (including MinGW), link against Winsock 2
-if( WIN32 )
-    target_link_libraries( twsapi
-        PUBLIC
-            ws2_32
-    )
+cmake_minimum_required(VERSION 3.0)
+project( IBKR LANGUAGES CXX )
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE "Debug")
 endif()
 
-option( IBKR_BUILD_TESTCPPCLIENT "Whether or not to build the TWS API example/test client" FALSE )
-if( IBKR_BUILD_TESTCPPCLIENT )
-    # this is the example/test client
-    add_executable( TestCppClient
-        samples/Cpp/TestCppClient/AccountSummaryTags.cpp
-        samples/Cpp/TestCppClient/AvailableAlgoParams.cpp
-        samples/Cpp/TestCppClient/ContractSamples.cpp
-        samples/Cpp/TestCppClient/Main.cpp
-        samples/Cpp/TestCppClient/OrderSamples.cpp
-        samples/Cpp/TestCppClient/ScannerSubscriptionSamples.cpp
-        samples/Cpp/TestCppClient/StdAfx.cpp
-        samples/Cpp/TestCppClient/TestCppClient.cpp
-        samples/Cpp/TestCppClient/Utils.cpp
-    )
+if(${CMAKE_BUILD_TYPE} STREQUAL "Debug")
+    set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -D_GLIBCXX_DEBUG")
+    message(STATUS "Setting libCXX debug flag")
+endif()
 
-    # set example's own include dirs
-    target_include_directories( TestCppClient
-        PUBLIC
-            samples/Cpp/TestCppClient/
-    )
-
-    # link/include example against the lib
-    target_link_libraries( TestCppClient
-        PRIVATE
-            twsapi
-    )
-
-    # link example against thread library
-    find_package( Threads )
-    target_link_libraries( TestCppClient
-        PUBLIC
-            Threads::Threads
-    )
-
-    if( MSVC )
-        target_compile_options( TestCppClient PRIVATE /W3 )
+option(ENABLE_LINTER "Run linter" OFF)
+option(ENABLE_LINTER_ERROR "Run linter with errors" OFF)
+if(${ENABLE_LINTER})
+    find_program(TIDY NAMES clang-tidy-10 clang-tidy)
+    if(${TIDY} STREQUAL "TIDY-NOTFOUND")
+        message(FATAL_ERROR "clang-tidy not found! Necessary for linting!")
     else()
-        target_compile_options( TestCppClient PRIVATE -Wall -Wextra -pedantic -Wno-unused-parameter )
+        message(STATUS "Found clang-tidy in ${TIDY}")
+    endif()
+    if(${ENABLE_LINTER_ERROR})
+        set(CMAKE_CXX_CLANG_TIDY 
+            ${TIDY};
+            --warnings-as-errors=*;
+            --checks=readability-*,-readability-magic-numbers,performance-*,portability-*,modernize-*,-modernize-use-trailing-return-type,-cppcoreguidelines-*;
+        )
+        set(CMAKE_C_CLANG_TIDY 
+            ${TIDY};
+            --warnings-as-errors=*;
+            --checks=readability-*,-readability-magic-numbers,performance-*,portability-*,-clang-analyzer-security.insecureAPI.*;
+        )
+        add_compile_options(-Werror)
+    else()
+        set(CMAKE_CXX_CLANG_TIDY 
+            ${TIDY};
+            --checks=readability-*,-readability-magic-numbers,performance-*,portability-*,modernize-*,-modernize-use-trailing-return-type,-cppcoreguidelines-*;
+        )
+        set(CMAKE_C_CLANG_TIDY 
+            ${TIDY};
+            --checks=readability-*,-readability-magic-numbers,performance-*,portability-*,-clang-analyzer-security.insecureAPI.*;
+        )
     endif()
 endif()
 
-if( MSVC )
-    target_compile_options( twsapi PRIVATE /W3 )
-else()
-    target_compile_options( twsapi PRIVATE -Wall -Wextra -pedantic -Wno-unused-parameter )
+add_subdirectory("source/cppclient/client/")
+option(IBKR_BUILD_TESTCPPCLIENT "Whether or not to build the TWS API example/test client" FALSE)
+if( IBKR_BUILD_TESTCPPCLIENT )
+    find_package( Threads )
+    add_subdirectory("samples/Cpp/TestCppClient/")
 endif()
+
+set(CLANG_FORMAT_EXCLUDE_PATTERNS "build" "vcpkg")
+file(GLOB_RECURSE ALL_SOURCE_FILES *.cpp *.h *.c)
+foreach (SOURCE_FILE ${ALL_SOURCE_FILES})
+    foreach (EXCLUDE_PATTERN ${CLANG_FORMAT_EXCLUDE_PATTERNS})
+        string(FIND ${SOURCE_FILE} ${EXCLUDE_PATTERN} PROJECT_TRDPARTY_DIR_FOUND)
+        if (NOT ${PROJECT_TRDPARTY_DIR_FOUND} EQUAL -1)
+            list(REMOVE_ITEM ALL_SOURCE_FILES ${SOURCE_FILE})
+        endif ()
+    endforeach()
+endforeach ()
+
+find_program(FORMAT clang-format clang-format-10)
+add_custom_target(
+    format
+    COMMAND ${FORMAT}
+    -style=file
+    -i
+    ${ALL_SOURCE_FILES}
+)
