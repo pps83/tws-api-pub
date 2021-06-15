@@ -14,11 +14,9 @@ if (CMAKE_GENERATOR MATCHES "Ninja")
     set(CMAKE_USER_MAKE_RULES_OVERRIDE "${CMAKE_BINARY_DIR}/CLANGMakeRulesOverwrite.cmake" CACHE INTERNAL "")
 endif ()
 
-# for build configured for debug
-set(CMAKE_DEBUG_POSTFIX d)
-
 if(${CMAKE_BUILD_TYPE} STREQUAL "Debug")
     set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -D_GLIBCXX_DEBUG")
+    set(CMAKE_DEBUG_POSTFIX d)
     message(STATUS "Setting libCXX debug flag")
 endif()
 

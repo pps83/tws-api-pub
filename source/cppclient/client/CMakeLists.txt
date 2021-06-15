@@ -17,6 +17,7 @@ endif()
 set_target_properties(twsapi
     PROPERTIES
     PREFIX "lib"
+    DEBUG_POSTFIX "d"
     LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib"
     PUBLIC_HEADER "${HEADERS}"
 )
