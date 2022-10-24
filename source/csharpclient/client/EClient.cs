@@ -999,7 +999,7 @@ namespace IBApi
                     paramsList.AddParameterMax(order.VolatilityType);
                     if (serverVersion < 28)
                     {
-                        bool isDeltaNeutralTypeMKT = (string.Compare("MKT", order.DeltaNeutralOrderType, true) == 0);
+                        bool isDeltaNeutralTypeMKT = string.Compare("MKT", order.DeltaNeutralOrderType, true) == 0;
                         paramsList.AddParameter(isDeltaNeutralTypeMKT);
                     }
                     else

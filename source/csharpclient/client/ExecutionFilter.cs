@@ -80,13 +80,13 @@ namespace IBApi
             }
             else
             {
-                l_bRetVal = (ClientId == l_theOther.ClientId &&
+                l_bRetVal = ClientId == l_theOther.ClientId &&
                     string.Compare(AcctCode, l_theOther.AcctCode, true) == 0 &&
                     string.Compare(Time, l_theOther.Time, true) == 0 &&
                     string.Compare(Symbol, l_theOther.Symbol, true) == 0 &&
                     string.Compare(SecType, l_theOther.SecType, true) == 0 &&
                     string.Compare(Exchange, l_theOther.Exchange, true) == 0 &&
-                    string.Compare(Side, l_theOther.Side, true) == 0);
+                    string.Compare(Side, l_theOther.Side, true) == 0;
             }
             return l_bRetVal;
         }
