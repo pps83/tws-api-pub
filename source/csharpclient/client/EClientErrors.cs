@@ -118,5 +118,4 @@ namespace IBApi
 
         public string Message { get; }
     }
-
 }

@@ -18,6 +18,5 @@ namespace IBApi
         {
             Text = text;
         }
-
     }
 }

@@ -40,7 +40,6 @@ namespace IBApi
             {
                 source.Write(Constants.EOL);
             }
-
         }
 
         public static void AddParameter(this BinaryWriter source, string value)
@@ -114,7 +113,5 @@ namespace IBApi
         {
             return ch >= 32 && ch < 127;
         }
-
-
     }
 }

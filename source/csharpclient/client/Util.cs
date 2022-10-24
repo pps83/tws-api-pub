@@ -139,6 +139,5 @@ namespace IBApi
         {
             return Convert.ToDecimal(((IEnumerable)value).Cast<object>().ToArray()[0]);
         }
-
     }
 }

@@ -658,7 +658,6 @@ namespace IBApi
                 orderState.CommissionCurrency = eDecoder.ReadString();
                 orderState.WarningText = eDecoder.ReadString();
             }
-
         }
 
         public void readOrderStatus() 
@@ -711,7 +710,6 @@ namespace IBApi
                     order.ConditionsCancelOrder = eDecoder.ReadBoolFromInt();
                 }
             }
-
         }
 
         public void readAdjustedOrderParams() 

@@ -220,6 +220,5 @@ namespace IBApi
                 default:                          return "unknown";
             }
         }
-
     }
 }
