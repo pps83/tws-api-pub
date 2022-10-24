@@ -49,9 +49,8 @@ namespace IBApi
                     return false;
 
                 cond = cond.Substring(cond.IndexOf(delimiter) + delimiter.Length);
-                int conid;
 
-                if (!int.TryParse(cond.Substring(0, cond.IndexOf("(")), out conid))
+                if (!int.TryParse(cond.Substring(0, cond.IndexOf("(")), out var conid))
                     return false;
 
                 ConId = conid;
