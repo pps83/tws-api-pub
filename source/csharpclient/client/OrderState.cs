@@ -144,10 +144,9 @@ namespace IBApi
             if (this == other)
                 return true;
 
-            OrderState state = other as OrderState;
 
-            if (state == null)
-                return false; 
+            if (!(other is OrderState state))
+                return false;
 
             if (Commission != state.Commission ||
                 MinCommission != state.MinCommission ||

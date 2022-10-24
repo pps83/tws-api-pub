@@ -26,9 +26,7 @@ namespace IBApi
 
         public override bool Equals(object obj)
         {
-            var other = obj as ContractCondition;
-
-            if (other == null)
+            if (!(obj is ContractCondition other))
                 return false;
 
             return base.Equals(obj)

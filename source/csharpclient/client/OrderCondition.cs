@@ -86,12 +86,10 @@ namespace IBApi
 
         public override bool Equals(object obj)
         {
-            var other = obj as OrderCondition;
+			if (!(obj is OrderCondition other))
+				return false;
 
-            if (other == null)
-                return false;
-
-            return IsConjunctionConnection == other.IsConjunctionConnection && Type == other.Type;
+			return IsConjunctionConnection == other.IsConjunctionConnection && Type == other.Type;
         }
 
         public override int GetHashCode()

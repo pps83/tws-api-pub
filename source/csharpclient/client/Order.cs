@@ -868,12 +868,11 @@ namespace IBApi
             if (this == p_other)
                 return true;
 
-            Order l_theOther = p_other as Order;
 
-            if (l_theOther == null)
-                return false;
+			if (!(p_other is Order l_theOther))
+				return false;
 
-            if (PermId == l_theOther.PermId)
+			if (PermId == l_theOther.PermId)
             {
                 return true;
             }

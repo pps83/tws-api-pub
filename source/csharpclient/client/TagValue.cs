@@ -31,10 +31,9 @@ namespace IBApi
             if (this == other)
                 return true;
 
-            TagValue l_theOther = other as TagValue;
 
-            if (l_theOther == null)
-                return false;  
+            if (!(other is TagValue l_theOther))
+                return false;
 
             if (Util.StringCompare(Tag, l_theOther.Tag) != 0 ||
                 Util.StringCompare(Value, l_theOther.Value) != 0)
