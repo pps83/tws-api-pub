@@ -18,8 +18,8 @@ namespace IBApi
                 return false;
 
             return base.Equals(obj)
-                && Value.Equals(other.Value)
-                && IsMore == other.IsMore;
+                && Value.Equals(other.Value, System.StringComparison.Ordinal)
+				&& IsMore == other.IsMore;
         }
 
 		public override int GetHashCode() => base.GetHashCode() + Value.GetHashCode() + IsMore.GetHashCode();

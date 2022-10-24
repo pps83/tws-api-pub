@@ -64,7 +64,7 @@ namespace IBApi
             }
             else
             {
-                l_bRetVal = ExecId.Equals(l_theOther.ExecId);
+                l_bRetVal = ExecId.Equals(l_theOther.ExecId, System.StringComparison.Ordinal);
             }
             return l_bRetVal;
         }

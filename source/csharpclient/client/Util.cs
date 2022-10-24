@@ -22,7 +22,7 @@ namespace IBApi
         {
             string normalisedLhs = NormalizeString(lhs);
             string normalisedRhs = NormalizeString(rhs);
-            return string.Compare(normalisedLhs, normalisedRhs, true); 
+            return string.Compare(normalisedLhs, normalisedRhs, StringComparison.OrdinalIgnoreCase);
         }
 
         public static bool VectorEqualsUnordered<T>(List<T> lhs, List<T> rhs)
@@ -97,7 +97,7 @@ namespace IBApi
 
             return tagValuesStr.ToString();
         }
-		public static decimal StringToDecimal(string str) => !string.IsNullOrEmpty(str) && !str.Equals("9223372036854775807") && !str.Equals("2147483647") && !str.Equals("1.7976931348623157E308") ? Decimal.Parse(str) : decimal.MaxValue;
+		public static decimal StringToDecimal(string str) => !string.IsNullOrEmpty(str) && !str.Equals("9223372036854775807", StringComparison.Ordinal) && !str.Equals("2147483647", StringComparison.Ordinal) && !str.Equals("1.7976931348623157E308", StringComparison.Ordinal) ? Decimal.Parse(str) : decimal.MaxValue;
 
 		public static decimal GetDecimal(object value) => Convert.ToDecimal(((IEnumerable)value).Cast<object>().ToArray()[0]);
 	}

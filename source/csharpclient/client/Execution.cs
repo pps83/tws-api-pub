@@ -193,7 +193,7 @@ namespace IBApi
             }
             else
             {
-                l_bRetVal = string.Equals(ExecId, l_theOther.ExecId, System.StringComparison.CurrentCultureIgnoreCase);
+                l_bRetVal = string.Equals(ExecId, l_theOther.ExecId, System.StringComparison.OrdinalIgnoreCase);
             }
             return l_bRetVal;
         }

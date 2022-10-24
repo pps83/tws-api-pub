@@ -82,9 +82,9 @@ namespace IBApi
 				return false;
 
 			return base.Equals(obj) 
-                && Exchange.Equals(other.Exchange)
-                && SecType.Equals(other.SecType)
-                && Symbol.Equals(other.Symbol);
+                && Exchange.Equals(other.Exchange, System.StringComparison.Ordinal)
+				&& SecType.Equals(other.SecType, System.StringComparison.Ordinal)
+				&& Symbol.Equals(other.Symbol, System.StringComparison.Ordinal);
         }
 
 		public override int GetHashCode() => base.GetHashCode() + Exchange.GetHashCode() + SecType.GetHashCode() + Symbol.GetHashCode();

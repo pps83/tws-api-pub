@@ -43,7 +43,7 @@ namespace IBApi
             if (Equals(b, null))
                 return false;
 
-            return string.Equals(Name, b.Name, System.StringComparison.CurrentCultureIgnoreCase) && string.Equals(Value, b.Value, System.StringComparison.CurrentCultureIgnoreCase);
+            return string.Equals(Name, b.Name, System.StringComparison.OrdinalIgnoreCase) && string.Equals(Value, b.Value, System.StringComparison.OrdinalIgnoreCase);
         }
 
 		public override int GetHashCode() => (Name ?? "").GetHashCode() + (Value ?? "").GetHashCode();

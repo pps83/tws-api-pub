@@ -968,10 +968,10 @@ namespace IBApi
                     paramsList.AddParameterMax(order.StockRefPrice);
                     paramsList.AddParameterMax(order.Delta);
                     // Volatility orders had specific watermark price attribs in server version 26
-                    double lower = (serverVersion == 26 && order.OrderType.Equals("VOL"))
+                    double lower = (serverVersion == 26 && order.OrderType.Equals("VOL", StringComparison.Ordinal))
                          ? double.MaxValue
                          : order.StockRangeLower;
-                    double upper = (serverVersion == 26 && order.OrderType.Equals("VOL"))
+                    double upper = (serverVersion == 26 && order.OrderType.Equals("VOL", StringComparison.Ordinal))
                          ? double.MaxValue
                          : order.StockRangeUpper;
                     paramsList.AddParameterMax(lower);
@@ -989,7 +989,7 @@ namespace IBApi
                     paramsList.AddParameterMax(order.VolatilityType);
                     if (serverVersion < 28)
                     {
-                        bool isDeltaNeutralTypeMKT = string.Equals("MKT", order.DeltaNeutralOrderType, StringComparison.CurrentCultureIgnoreCase);
+                        bool isDeltaNeutralTypeMKT = string.Equals("MKT", order.DeltaNeutralOrderType, StringComparison.OrdinalIgnoreCase);
                         paramsList.AddParameter(isDeltaNeutralTypeMKT);
                     }
                     else
@@ -1017,8 +1017,8 @@ namespace IBApi
                     if (serverVersion == 26)
                     {
                         // Volatility orders had specific watermark price attribs in server version 26
-                        double lower = order.OrderType.Equals("VOL") ? order.StockRangeLower : double.MaxValue;
-                        double upper = order.OrderType.Equals("VOL") ? order.StockRangeUpper : double.MaxValue;
+                        double lower = order.OrderType.Equals("VOL", StringComparison.Ordinal) ? order.StockRangeLower : double.MaxValue;
+                        double upper = order.OrderType.Equals("VOL", StringComparison.Ordinal) ? order.StockRangeUpper : double.MaxValue;
                         paramsList.AddParameterMax(lower);
                         paramsList.AddParameterMax(upper);
                     }
@@ -1825,7 +1825,7 @@ namespace IBApi
                     return;
             }
 
-            if (!IsEmpty(whatToShow) && whatToShow.Equals("SCHEDULE"))
+            if (!IsEmpty(whatToShow) && whatToShow.Equals("SCHEDULE", StringComparison.Ordinal))
             {
                 if (!CheckServerVersion(tickerId, MinServerVer.HISTORICAL_SCHEDULE, " It does not support requesting of historical schedule."))
                     return;
@@ -2048,7 +2048,7 @@ namespace IBApi
                     paramsList.AddParameter(contract.TradingClass);
                 }
 
-                if (serverVersion >= 8 && Constants.BagSecType.Equals(contract.SecType))
+                if (serverVersion >= 8 && Constants.BagSecType.Equals(contract.SecType, StringComparison.Ordinal))
                 {
                     if (contract.ComboLegs == null)
                     {
@@ -4081,7 +4081,7 @@ namespace IBApi
 
 		private static bool IsEmpty(string str) => Util.StringIsEmpty(str);
 
-		private static bool StringsAreEqual(string a, string b) => string.Equals(a, b, StringComparison.CurrentCultureIgnoreCase);
+		private static bool StringsAreEqual(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 
 		public bool IsDataAvailable()
         {

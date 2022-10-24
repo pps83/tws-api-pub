@@ -76,12 +76,12 @@ namespace IBApi
             else
             {
                 l_bRetVal = ClientId == l_theOther.ClientId &&
-                            string.Equals(AcctCode, l_theOther.AcctCode, System.StringComparison.CurrentCultureIgnoreCase) &&
-                            string.Equals(Time, l_theOther.Time, System.StringComparison.CurrentCultureIgnoreCase) &&
-                            string.Equals(Symbol, l_theOther.Symbol, System.StringComparison.CurrentCultureIgnoreCase) &&
-                            string.Equals(SecType, l_theOther.SecType, System.StringComparison.CurrentCultureIgnoreCase) &&
-                            string.Equals(Exchange, l_theOther.Exchange, System.StringComparison.CurrentCultureIgnoreCase) &&
-                            string.Equals(Side, l_theOther.Side, System.StringComparison.CurrentCultureIgnoreCase);
+                            string.Equals(AcctCode, l_theOther.AcctCode, System.StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(Time, l_theOther.Time, System.StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(Symbol, l_theOther.Symbol, System.StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(SecType, l_theOther.SecType, System.StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(Exchange, l_theOther.Exchange, System.StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(Side, l_theOther.Side, System.StringComparison.OrdinalIgnoreCase);
             }
             return l_bRetVal;
         }

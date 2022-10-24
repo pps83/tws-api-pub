@@ -25,7 +25,7 @@ namespace IBApi
 
             return base.Equals(obj)
                 && ConId == other.ConId
-                && Exchange.Equals(other.Exchange);
+                && Exchange.Equals(other.Exchange, StringComparison.Ordinal);
         }
 
 		public override int GetHashCode() => base.GetHashCode() + ConId.GetHashCode() + Exchange.GetHashCode();
