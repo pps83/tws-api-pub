@@ -121,6 +121,7 @@ namespace IBApi
                 double maxCommission, string commissionCurrency, string warningText,
                 string completedTime, string completedStatus)
         {
+            Status = status;
             InitMarginBefore = initMarginBefore;
             MaintMarginBefore = maintMarginBefore;
             EquityWithLoanBefore = equityWithLoanBefore;
