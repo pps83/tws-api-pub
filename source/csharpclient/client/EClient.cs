@@ -80,7 +80,7 @@ namespace IBApi
             get { return wrapper; }
         }
 
-        public bool AllowRedirect { get { return allowRedirect; } set { allowRedirect = value; } }
+        public bool AllowRedirect { get => allowRedirect; set => allowRedirect = value; }
 
         /**
          * @brief returns the Host's version. Some of the API functionality might not be available in older Hosts and therefore it is essential to keep the TWS/Gateway as up to date as possible.

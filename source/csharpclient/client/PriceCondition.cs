@@ -37,14 +37,8 @@ namespace IBApi
     {
         protected override string Value
         {
-            get
-            {
-                return Price.ToString(NumberFormatInfo.InvariantInfo);
-            }
-            set
-            {
-                Price = double.Parse(value, NumberFormatInfo.InvariantInfo);
-            }
+            get => Price.ToString(NumberFormatInfo.InvariantInfo);
+            set => Price = double.Parse(value, NumberFormatInfo.InvariantInfo);
         }
 
         public override string ToString()

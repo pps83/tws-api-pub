@@ -11,18 +11,12 @@ namespace IBApi
         const string header = "time";
 
         protected override string Value
-        {
-            get
-            {
-                return Time;
-            }
-            set
-            {
-                Time = value;
-            }
-        }
+		{
+			get => Time;
+			set => Time = value;
+		}
 
-        public override string ToString()
+		public override string ToString()
         {
             return header + base.ToString();
         }

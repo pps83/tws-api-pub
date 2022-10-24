@@ -13,18 +13,12 @@ namespace IBApi
         const string header = "the margin cushion percent";
 
         protected override string Value
-        {
-            get
-            {
-                return Percent.ToString(System.Globalization.NumberFormatInfo.InvariantInfo);
-            }
-            set
-            {
-                Percent = int.Parse(value, System.Globalization.NumberFormatInfo.InvariantInfo);
-            }
-        }
+		{
+			get => Percent.ToString(System.Globalization.NumberFormatInfo.InvariantInfo);
+			set => Percent = int.Parse(value, System.Globalization.NumberFormatInfo.InvariantInfo);
+		}
 
-        public override string ToString()
+		public override string ToString()
         {
             return header + base.ToString();
         }
