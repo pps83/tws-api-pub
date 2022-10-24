@@ -4079,9 +4079,9 @@ namespace IBApi
             return true;
         }
 
-		private bool IsEmpty(string str) => Util.StringIsEmpty(str);
+		private static bool IsEmpty(string str) => Util.StringIsEmpty(str);
 
-		private bool StringsAreEqual(string a, string b) => string.Compare(a, b, true) == 0;
+		private static bool StringsAreEqual(string a, string b) => string.Compare(a, b, true) == 0;
 
 		public bool IsDataAvailable()
         {
