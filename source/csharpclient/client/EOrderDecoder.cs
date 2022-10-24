@@ -512,9 +512,11 @@ namespace IBApi
                     order.SmartComboRoutingParams = new List<TagValue>(smartComboRoutingParamsCount);
                     for (int i = 0; i < smartComboRoutingParamsCount; ++i)
                     {
-                        TagValue tagValue = new TagValue();
-                        tagValue.Tag = eDecoder.ReadString();
-                        tagValue.Value = eDecoder.ReadString();
+                        TagValue tagValue = new TagValue
+                        {
+                            Tag = eDecoder.ReadString(),
+                            Value = eDecoder.ReadString()
+                        };
                         order.SmartComboRoutingParams.Add(tagValue);
                     }
                 }
@@ -594,10 +596,12 @@ namespace IBApi
             {
                 if (eDecoder.ReadBoolFromInt())
                 {
-                    DeltaNeutralContract deltaNeutralContract = new DeltaNeutralContract();
-                    deltaNeutralContract.ConId = eDecoder.ReadInt();
-                    deltaNeutralContract.Delta = eDecoder.ReadDouble();
-                    deltaNeutralContract.Price = eDecoder.ReadDouble();
+                    DeltaNeutralContract deltaNeutralContract = new DeltaNeutralContract
+                    {
+                        ConId = eDecoder.ReadInt(),
+                        Delta = eDecoder.ReadDouble(),
+                        Price = eDecoder.ReadDouble()
+                    };
                     contract.DeltaNeutralContract = deltaNeutralContract;
                 }
             }
@@ -616,9 +620,11 @@ namespace IBApi
                         order.AlgoParams = new List<TagValue>(algoParamsCount);
                         for (int i = 0; i < algoParamsCount; ++i)
                         {
-                            TagValue tagValue = new TagValue();
-                            tagValue.Tag = eDecoder.ReadString();
-                            tagValue.Value = eDecoder.ReadString();
+                            TagValue tagValue = new TagValue
+                            {
+                                Tag = eDecoder.ReadString(),
+                                Value = eDecoder.ReadString()
+                            };
                             order.AlgoParams.Add(tagValue);
                         }
                     }

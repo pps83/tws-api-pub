@@ -520,9 +520,11 @@ namespace IBApi
                     double price = ReadDouble();
                     decimal size = ReadDecimal();
                     mask = new BitMask(ReadInt());
-                    TickAttribLast tickAttribLast = new TickAttribLast();
-                    tickAttribLast.PastLimit = mask[0];
-                    tickAttribLast.Unreported = mask[1];
+                    TickAttribLast tickAttribLast = new TickAttribLast
+                    {
+                        PastLimit = mask[0],
+                        Unreported = mask[1]
+                    };
                     string exchange = ReadString();
                     string specialConditions = ReadString();
                     eWrapper.tickByTickAllLast(reqId, tickType, time, price, size, tickAttribLast, exchange, specialConditions);
@@ -533,9 +535,11 @@ namespace IBApi
                     decimal bidSize = ReadDecimal();
                     decimal askSize = ReadDecimal();
                     mask = new BitMask(ReadInt());
-                    TickAttribBidAsk tickAttribBidAsk = new TickAttribBidAsk();
-                    tickAttribBidAsk.BidPastLow = mask[0];
-                    tickAttribBidAsk.AskPastHigh = mask[1];
+                    TickAttribBidAsk tickAttribBidAsk = new TickAttribBidAsk
+                    {
+                        BidPastLow = mask[0],
+                        AskPastHigh = mask[1]
+                    };
                     eWrapper.tickByTickBidAsk(reqId, time, bidPrice, askPrice, bidSize, askSize, tickAttribBidAsk);
                     break;
                 case 4: // MidPoint
@@ -555,9 +559,11 @@ namespace IBApi
             {
                 var time = ReadLong();
                 BitMask mask = new BitMask(ReadInt());
-                TickAttribLast tickAttribLast = new TickAttribLast();
-                tickAttribLast.PastLimit = mask[0];
-                tickAttribLast.Unreported = mask[1];
+                TickAttribLast tickAttribLast = new TickAttribLast
+                {
+                    PastLimit = mask[0],
+                    Unreported = mask[1]
+                };
                 var price = ReadDouble();
                 var size = ReadDecimal();
                 var exchange = ReadString();
@@ -581,9 +587,11 @@ namespace IBApi
             {
                 var time = ReadLong();
                 BitMask mask = new BitMask(ReadInt());
-                TickAttribBidAsk tickAttribBidAsk = new TickAttribBidAsk();
-                tickAttribBidAsk.AskPastHigh = mask[0];
-                tickAttribBidAsk.BidPastLow = mask[1];
+                TickAttribBidAsk tickAttribBidAsk = new TickAttribBidAsk
+                {
+                    AskPastHigh = mask[0],
+                    BidPastLow = mask[1]
+                };
                 var priceBid = ReadDouble();
                 var priceAsk = ReadDouble();
                 var sizeBid = ReadDecimal();
@@ -837,12 +845,14 @@ namespace IBApi
                 for (int i = 0; i < nContractDescriptions; ++i)
                 {
                     // read contract fields
-                    Contract contract = new Contract();
-                    contract.ConId = ReadInt();
-                    contract.Symbol = ReadString();
-                    contract.SecType = ReadString();
-                    contract.PrimaryExch = ReadString();
-                    contract.Currency = ReadString();
+                    Contract contract = new Contract
+                    {
+                        ConId = ReadInt(),
+                        Symbol = ReadString(),
+                        SecType = ReadString(),
+                        PrimaryExch = ReadString(),
+                        Currency = ReadString()
+                    };
 
                     // read derivative sec types list
                     string[] derivativeSecTypes = new string[0];
@@ -1179,10 +1189,12 @@ namespace IBApi
         {
 			_ = ReadInt(); //msgVersion
 			int requestId = ReadInt();
-            DeltaNeutralContract deltaNeutralContract = new DeltaNeutralContract();
-            deltaNeutralContract.ConId = ReadInt();
-            deltaNeutralContract.Delta = ReadDouble();
-            deltaNeutralContract.Price = ReadDouble();
+            DeltaNeutralContract deltaNeutralContract = new DeltaNeutralContract
+            {
+                ConId = ReadInt(),
+                Delta = ReadDouble(),
+                Price = ReadDouble()
+            };
             eWrapper.deltaNeutralValidation(requestId, deltaNeutralContract);
         }
 
@@ -1347,9 +1359,11 @@ namespace IBApi
                     contract.SecIdList = new List<TagValue>();
                     for (int i = 0; i < secIdListCount; ++i)
                     {
-                        TagValue tagValue = new TagValue();
-                        tagValue.Tag = ReadString();
-                        tagValue.Value = ReadString();
+                        TagValue tagValue = new TagValue
+                        {
+                            Tag = ReadString(),
+                            Value = ReadString()
+                        };
                         contract.SecIdList.Add(tagValue);
                     }
                 }
@@ -1649,9 +1663,11 @@ namespace IBApi
                     contract.SecIdList = new List<TagValue>(secIdListCount);
                     for (int i = 0; i < secIdListCount; ++i)
                     {
-                        TagValue tagValue = new TagValue();
-                        tagValue.Tag = ReadString();
-                        tagValue.Value = ReadString();
+                        TagValue tagValue = new TagValue
+                        {
+                            Tag = ReadString(),
+                            Value = ReadString()
+                        };
                         contract.SecIdList.Add(tagValue);
                     }
                 }
@@ -1734,15 +1750,17 @@ namespace IBApi
                 contract.TradingClass = ReadString();
             }
 
-            Execution exec = new Execution();
-            exec.OrderId = orderId;
-            exec.ExecId = ReadString();
-            exec.Time = ReadString();
-            exec.AcctNumber = ReadString();
-            exec.Exchange = ReadString();
-            exec.Side = ReadString();
-            exec.Shares = ReadDecimal();
-            exec.Price = ReadDouble();
+            Execution exec = new Execution
+            {
+                OrderId = orderId,
+                ExecId = ReadString(),
+                Time = ReadString(),
+                AcctNumber = ReadString(),
+                Exchange = ReadString(),
+                Side = ReadString(),
+                Shares = ReadDecimal(),
+                Price = ReadDouble()
+            };
             if (msgVersion >= 2)
             {
                 exec.PermId = ReadInt();
@@ -1792,13 +1810,15 @@ namespace IBApi
         private void CommissionReportEvent()
         {
 			_ = ReadInt(); //msgVersion
-			CommissionReport commissionReport = new CommissionReport();
-            commissionReport.ExecId = ReadString();
-            commissionReport.Commission = ReadDouble();
-            commissionReport.Currency = ReadString();
-            commissionReport.RealizedPNL = ReadDouble();
-            commissionReport.Yield = ReadDouble();
-            commissionReport.YieldRedemptionDate = ReadInt();
+            CommissionReport commissionReport = new CommissionReport
+            {
+                ExecId = ReadString(),
+                Commission = ReadDouble(),
+                Currency = ReadString(),
+                RealizedPNL = ReadDouble(),
+                Yield = ReadDouble(),
+                YieldRedemptionDate = ReadInt()
+            };
             eWrapper.commissionReport(commissionReport);
         }
 
@@ -1916,17 +1936,19 @@ namespace IBApi
         {
             int msgVersion = ReadInt();
             string account = ReadString();
-            Contract contract = new Contract();
-            contract.ConId = ReadInt();
-            contract.Symbol = ReadString();
-            contract.SecType = ReadString();
-            contract.LastTradeDateOrContractMonth = ReadString();
-            contract.Strike = ReadDouble();
-            contract.Right = ReadString();
-            contract.Multiplier = ReadString();
-            contract.Exchange = ReadString();
-            contract.Currency = ReadString();
-            contract.LocalSymbol = ReadString();
+            Contract contract = new Contract
+            {
+                ConId = ReadInt(),
+                Symbol = ReadString(),
+                SecType = ReadString(),
+                LastTradeDateOrContractMonth = ReadString(),
+                Strike = ReadDouble(),
+                Right = ReadString(),
+                Multiplier = ReadString(),
+                Exchange = ReadString(),
+                Currency = ReadString(),
+                LocalSymbol = ReadString()
+            };
             if (msgVersion >= 2)
             {
                 contract.TradingClass = ReadString();
@@ -2015,18 +2037,20 @@ namespace IBApi
 			_ = ReadInt(); //msgVersion
 			int requestId = ReadInt();
             string account = ReadString();
-            Contract contract = new Contract();
-            contract.ConId = ReadInt();
-            contract.Symbol = ReadString();
-            contract.SecType = ReadString();
-            contract.LastTradeDateOrContractMonth = ReadString();
-            contract.Strike = ReadDouble();
-            contract.Right = ReadString();
-            contract.Multiplier = ReadString();
-            contract.Exchange = ReadString();
-            contract.Currency = ReadString();
-            contract.LocalSymbol = ReadString();
-            contract.TradingClass = ReadString();
+            Contract contract = new Contract
+            {
+                ConId = ReadInt(),
+                Symbol = ReadString(),
+                SecType = ReadString(),
+                LastTradeDateOrContractMonth = ReadString(),
+                Strike = ReadDouble(),
+                Right = ReadString(),
+                Multiplier = ReadString(),
+                Exchange = ReadString(),
+                Currency = ReadString(),
+                LocalSymbol = ReadString(),
+                TradingClass = ReadString()
+            };
             decimal pos = ReadDecimal();
             double avgCost = ReadDouble();
             string modelCode = ReadString();
