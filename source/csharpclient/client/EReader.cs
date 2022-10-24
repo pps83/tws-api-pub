@@ -107,8 +107,7 @@ namespace IBApi
 
         private EMessage readSingleMessage()
         {
-            var msgSize = 0;
-
+            int msgSize;
             if (UseV100Plus)
             {
                 msgSize = eClientSocket.ReadInt();

@@ -67,9 +67,9 @@ namespace IBApi
 
         public override bool Equals(object other)
         {
-            bool l_bRetVal = false;
             ExecutionFilter l_theOther = other as ExecutionFilter;
 
+            bool l_bRetVal;
             if (l_theOther == null)
             {
                 l_bRetVal = false;

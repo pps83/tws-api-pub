@@ -188,11 +188,11 @@ namespace IBApi
 
         public override bool Equals(object p_other)
         {
-            bool l_bRetVal = false;
             Execution l_theOther = p_other as Execution;
 
+            bool l_bRetVal;
             if (l_theOther == null)
-            { 
+            {
                 l_bRetVal = false;
             }
             else if (this == p_other)

@@ -961,8 +961,8 @@ namespace IBApi
 
         private void DisplayGroupUpdatedEvent()
         {
-            int msgVersion = ReadInt();
-            int reqId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int reqId = ReadInt();
             string contractInfo = ReadString();
 
             eWrapper.displayGroupUpdated(reqId, contractInfo);
@@ -970,8 +970,8 @@ namespace IBApi
 
         private void DisplayGroupListEvent()
         {
-            int msgVersion = ReadInt();
-            int reqId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int reqId = ReadInt();
             string groups = ReadString();
 
             eWrapper.displayGroupList(reqId, groups);
@@ -979,8 +979,8 @@ namespace IBApi
 
         private void VerifyCompletedEvent()
         {
-            int msgVersion = ReadInt();
-            bool isSuccessful = string.Compare(ReadString(), "true", true) == 0;
+			_ = ReadInt(); //msgVersion
+			bool isSuccessful = string.Compare(ReadString(), "true", true) == 0;
             string errorText = ReadString();
 
             eWrapper.verifyCompleted(isSuccessful, errorText);
@@ -988,16 +988,16 @@ namespace IBApi
 
         private void VerifyMessageApiEvent()
         {
-            int msgVersion = ReadInt();
-            string apiData = ReadString();
+            _ = ReadInt(); //msgVersion
+			string apiData = ReadString();
 
             eWrapper.verifyMessageAPI(apiData);
         }
 
         private void VerifyAndAuthCompletedEvent()
         {
-            int msgVersion = ReadInt();
-            bool isSuccessful = string.Compare(ReadString(), "true", true) == 0;
+			_ = ReadInt(); //msgVersion
+			bool isSuccessful = string.Compare(ReadString(), "true", true) == 0;
             string errorText = ReadString();
 
             eWrapper.verifyAndAuthCompleted(isSuccessful, errorText);
@@ -1005,8 +1005,8 @@ namespace IBApi
 
         private void VerifyAndAuthMessageApiEvent()
         {
-            int msgVersion = ReadInt();
-            string apiData = ReadString();
+			_ = ReadInt(); //msgVersion
+			string apiData = ReadString();
             string xyzChallenge = ReadString();
 
             eWrapper.verifyAndAuthMessageAPI(apiData, xyzChallenge);
@@ -1081,8 +1081,8 @@ namespace IBApi
 
         private void TickSizeEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             int tickType = ReadInt();
             decimal size = ReadDecimal();
             eWrapper.tickSize(requestId, tickType, size);
@@ -1090,8 +1090,8 @@ namespace IBApi
 
         private void TickStringEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             int tickType = ReadInt();
             string value = ReadString();
             eWrapper.tickString(requestId, tickType, value);
@@ -1099,8 +1099,8 @@ namespace IBApi
 
         private void TickGenericEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             int tickType = ReadInt();
             double value = ReadDouble();
             eWrapper.tickGeneric(requestId, tickType, value);
@@ -1108,8 +1108,8 @@ namespace IBApi
 
         private void TickEFPEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             int tickType = ReadInt();
             double basisPoints = ReadDouble();
             string formattedBasisPoints = ReadString();
@@ -1123,8 +1123,8 @@ namespace IBApi
 
         private void TickSnapshotEndEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             eWrapper.tickSnapshotEnd(requestId);
         }
 
@@ -1156,29 +1156,29 @@ namespace IBApi
 
         private void CurrentTimeEvent()
         {
-            int msgVersion = ReadInt();//version
-            long time = ReadLong();
+			_ = ReadInt(); //msgVersion
+			long time = ReadLong();
             eWrapper.currentTime(time);
         }
 
         private void ManagedAccountsEvent()
         {
-            int msgVersion = ReadInt();
-            string accountsList = ReadString();
+			_ = ReadInt(); //msgVersion
+			string accountsList = ReadString();
             eWrapper.managedAccounts(accountsList);
         }
 
         private void NextValidIdEvent()
         {
-            int msgVersion = ReadInt();
-            int orderId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int orderId = ReadInt();
             eWrapper.nextValidId(orderId);
         }
 
         private void DeltaNeutralValidationEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             DeltaNeutralContract deltaNeutralContract = new DeltaNeutralContract();
             deltaNeutralContract.ConId = ReadInt();
             deltaNeutralContract.Delta = ReadDouble();
@@ -1255,8 +1255,8 @@ namespace IBApi
 
         private void AccountSummaryEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             string account = ReadString();
             string tag = ReadString();
             string value = ReadString();
@@ -1266,8 +1266,8 @@ namespace IBApi
 
         private void AccountSummaryEndEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             eWrapper.accountSummaryEnd(requestId);
         }
 
@@ -1428,15 +1428,15 @@ namespace IBApi
 
         private void AccountUpdateTimeEvent()
         {
-            int msgVersion = ReadInt();
-            string timestamp = ReadString();
+			_ = ReadInt(); //msgVersion
+			string timestamp = ReadString();
             eWrapper.updateAccountTime(timestamp);
         }
 
         private void AccountDownloadEndEvent()
         {
-            int msgVersion = ReadInt();
-            string account = ReadString();
+			_ = ReadInt(); //msgVersion
+			string account = ReadString();
             eWrapper.accountDownloadEnd(account);
         }
 
@@ -1579,8 +1579,8 @@ namespace IBApi
 
         private void OpenOrderEndEvent()
         {
-            int msgVersion = ReadInt();
-            eWrapper.openOrderEnd();
+			_ = ReadInt(); //msgVersion
+			eWrapper.openOrderEnd();
         }
 
         private void ContractDataEvent()
@@ -1694,8 +1694,8 @@ namespace IBApi
 
         private void ContractDataEndEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             eWrapper.contractDetailsEnd(requestId);
         }
 
@@ -1784,15 +1784,15 @@ namespace IBApi
 
         private void ExecutionDataEndEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             eWrapper.execDetailsEnd(requestId);
         }
 
         private void CommissionReportEvent()
         {
-            int msgVersion = ReadInt();
-            CommissionReport commissionReport = new CommissionReport();
+			_ = ReadInt(); //msgVersion
+			CommissionReport commissionReport = new CommissionReport();
             commissionReport.ExecId = ReadString();
             commissionReport.Commission = ReadDouble();
             commissionReport.Currency = ReadString();
@@ -1804,8 +1804,8 @@ namespace IBApi
 
         private void FundamentalDataEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             string fundamentalData = ReadString();
             eWrapper.fundamentalData(requestId, fundamentalData);
         }
@@ -1864,16 +1864,16 @@ namespace IBApi
 
         private void MarketDataTypeEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             int marketDataType = ReadInt();
             eWrapper.marketDataType(requestId, marketDataType);
         }
 
         private void MarketDepthEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             int position = ReadInt();
             int operation = ReadInt();
             int side = ReadInt();
@@ -1884,8 +1884,8 @@ namespace IBApi
 
         private void MarketDepthL2Event()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             int position = ReadInt();
             string marketMaker = ReadString();
             int operation = ReadInt();
@@ -1904,8 +1904,8 @@ namespace IBApi
 
         private void NewsBulletinsEvent()
         {
-            int msgVersion = ReadInt();
-            int newsMsgId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int newsMsgId = ReadInt();
             int newsMsgType = ReadInt();
             string newsMessage = ReadString();
             string originatingExch = ReadString();
@@ -1941,14 +1941,14 @@ namespace IBApi
 
         private void PositionEndEvent()
         {
-            int msgVersion = ReadInt();
-            eWrapper.positionEnd();
+			_ = ReadInt(); //msgVersion
+			eWrapper.positionEnd();
         }
 
         private void RealTimeBarsEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             long time = ReadLong();
             double open = ReadDouble();
             double high = ReadDouble();
@@ -1962,8 +1962,8 @@ namespace IBApi
 
         private void ScannerParametersEvent()
         {
-            int msgVersion = ReadInt();
-            string xml = ReadString();
+			_ = ReadInt(); //msgVersion
+			string xml = ReadString();
             eWrapper.scannerParameters(xml);
         }
 
@@ -2004,16 +2004,16 @@ namespace IBApi
 
         private void ReceiveFAEvent()
         {
-            int msgVersion = ReadInt();
-            int faDataType = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int faDataType = ReadInt();
             string faData = ReadString();
             eWrapper.receiveFA(faDataType, faData);
         }
 
         private void PositionMultiEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             string account = ReadString();
             Contract contract = new Contract();
             contract.ConId = ReadInt();
@@ -2035,15 +2035,15 @@ namespace IBApi
 
         private void PositionMultiEndEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             eWrapper.positionMultiEnd(requestId);
         }
 
         private void AccountUpdateMultiEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             string account = ReadString();
             string modelCode = ReadString();
             string key = ReadString();
@@ -2054,8 +2054,8 @@ namespace IBApi
 
         private void AccountUpdateMultiEndEvent()
         {
-            int msgVersion = ReadInt();
-            int requestId = ReadInt();
+			_ = ReadInt(); //msgVersion
+			int requestId = ReadInt();
             eWrapper.accountUpdateMultiEnd(requestId);
         }
 
