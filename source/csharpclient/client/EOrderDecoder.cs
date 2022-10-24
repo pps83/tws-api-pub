@@ -7,12 +7,12 @@ namespace IBApi
 {
     class EOrderDecoder
     {
-        private EDecoder eDecoder;
-        private Contract contract;
-        private Order order;
-        private OrderState orderState;
-        private int msgVersion;
-        private int serverVersion;
+        private readonly EDecoder eDecoder;
+        private readonly Contract contract;
+        private readonly Order order;
+        private readonly OrderState orderState;
+        private readonly int msgVersion;
+        private readonly int serverVersion;
 
         public EOrderDecoder(EDecoder eDecoder, Contract contract, Order order, OrderState orderState, int msgVersion, int serverVersion)
         {

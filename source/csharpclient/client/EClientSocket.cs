@@ -126,7 +126,7 @@ namespace IBApi
             }
         }
 
-        private EReaderSignal eReaderSignal;
+        private readonly EReaderSignal eReaderSignal;
         private int redirectCount;
 
         protected override uint prepareBuffer(BinaryWriter paramsList)

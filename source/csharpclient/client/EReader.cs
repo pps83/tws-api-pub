@@ -12,10 +12,10 @@ namespace IBApi
     */
     public class EReader
     {
-        EClientSocket eClientSocket;
-        EReaderSignal eReaderSignal;
-        Queue<EMessage> msgQueue = new Queue<EMessage>();
-        EDecoder processMsgsDecoder;
+		readonly EClientSocket eClientSocket;
+		readonly EReaderSignal eReaderSignal;
+		readonly Queue<EMessage> msgQueue = new Queue<EMessage>();
+		readonly EDecoder processMsgsDecoder;
         const int defaultInBufSize = ushort.MaxValue / 8;
 
         bool UseV100Plus
@@ -27,7 +27,7 @@ namespace IBApi
         }
 
 
-        static EWrapper defaultWrapper = new DefaultEWrapper();
+        static readonly EWrapper defaultWrapper = new DefaultEWrapper();
 
         public EReader(EClientSocket clientSocket, EReaderSignal signal)
         {
@@ -103,7 +103,7 @@ namespace IBApi
             }
         }
 
-        List<byte> inBuf = new List<byte>(defaultInBufSize);
+		readonly List<byte> inBuf = new List<byte>(defaultInBufSize);
 
         private EMessage readSingleMessage()
         {

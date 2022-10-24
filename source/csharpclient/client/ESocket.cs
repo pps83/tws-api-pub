@@ -7,8 +7,8 @@ namespace IBApi
 {
     class ESocket : ETransport, IDisposable
     {
-        BinaryWriter tcpWriter;
-        object tcpWriterLock = new object();
+		readonly BinaryWriter tcpWriter;
+		readonly object tcpWriterLock = new object();
 
         public ESocket(Stream socketStream)
         {

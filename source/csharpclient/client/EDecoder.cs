@@ -11,8 +11,8 @@ namespace IBApi
 {
     class EDecoder : IDecoder
     {
-        private EClientMsgSink eClientMsgSink;
-        private EWrapper eWrapper;
+        private readonly EClientMsgSink eClientMsgSink;
+        private readonly EWrapper eWrapper;
         private int serverVersion;
         private BinaryReader dataReader;
         private int nDecodedLen;
