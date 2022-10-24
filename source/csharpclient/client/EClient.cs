@@ -195,10 +195,9 @@ namespace IBApi
             }
 
 
-            if (tcpStream != null)
-                tcpStream.Close();
+			tcpStream?.Close();
 
-            if (resetState)
+			if (resetState)
             {
                 wrapper.connectionClosed();
             }

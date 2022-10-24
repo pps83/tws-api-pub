@@ -26,10 +26,9 @@ namespace IBApi
 
         public int ParseAndProcessMsg(byte[] buf)
         {
-            if (dataReader != null)
-                dataReader.Dispose();
+			dataReader?.Dispose();
 
-            dataReader = new BinaryReader(new MemoryStream(buf));
+			dataReader = new BinaryReader(new MemoryStream(buf));
             nDecodedLen = 0;
 
             if (serverVersion == 0)
@@ -52,10 +51,9 @@ namespace IBApi
 
                 serverVersion = 0;
 
-                if (eClientMsgSink != null)
-                    eClientMsgSink.redirect(srv);
+				eClientMsgSink?.redirect(srv);
 
-                return;
+				return;
             }
 
             var serverTime = "";
@@ -65,10 +63,9 @@ namespace IBApi
                 serverTime = ReadString();
             }
 
-            if (eClientMsgSink != null)
-                eClientMsgSink.serverVersion(serverVersion, serverTime);
+			eClientMsgSink?.serverVersion(serverVersion, serverTime);
 
-            eWrapper.connectAck();
+			eWrapper.connectAck();
         }
 
         private bool ProcessIncomingMessage(int incomingMessage)
