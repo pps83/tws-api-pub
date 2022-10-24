@@ -9,10 +9,7 @@ namespace IBApi
     {
         private int m_mask;
 
-        public BitMask(int p)
-        {
-            m_mask = p;
-        }
+        public BitMask(int p) => m_mask = p;
 
         public int GetMask()
         {

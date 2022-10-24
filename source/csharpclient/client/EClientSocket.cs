@@ -18,13 +18,10 @@ namespace IBApi
     {
         private int port;
 
-        public EClientSocket(EWrapper wrapper, EReaderSignal eReaderSignal):
-            base(wrapper)
-        {
-            this.eReaderSignal = eReaderSignal;
-        }
+		public EClientSocket(EWrapper wrapper, EReaderSignal eReaderSignal) :
+			base(wrapper) => this.eReaderSignal = eReaderSignal;
 
-        void EClientMsgSink.serverVersion(int version, string time)
+		void EClientMsgSink.serverVersion(int version, string time)
         {
             base.serverVersion = version;
 

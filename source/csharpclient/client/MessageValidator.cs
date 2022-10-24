@@ -10,9 +10,6 @@ namespace IBApi
     {
         public int ServerVersion { get; set; }
 
-        public MessageValidator(int serverVersion)
-        {
-            ServerVersion = serverVersion;
-        }
-    }
+		public MessageValidator(int serverVersion) => ServerVersion = serverVersion;
+	}
 }

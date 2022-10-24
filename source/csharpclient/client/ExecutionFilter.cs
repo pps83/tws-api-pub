@@ -48,10 +48,7 @@ namespace IBApi
         */
         public string Side { get; set; }
 
-        public ExecutionFilter()
-        {
-            ClientId = 0;
-        }
+        public ExecutionFilter() => ClientId = 0;
 
         public ExecutionFilter(int clientId, string acctCode, string time,
                 string symbol, string secType, string exchange, string side)

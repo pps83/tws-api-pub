@@ -10,12 +10,9 @@ namespace IBApi
 		readonly BinaryWriter tcpWriter;
 		readonly object tcpWriterLock = new object();
 
-        public ESocket(Stream socketStream)
-        {
-            tcpWriter = new BinaryWriter(socketStream);
-        }
+		public ESocket(Stream socketStream) => tcpWriter = new BinaryWriter(socketStream);
 
-        public void Send(EMessage msg)
+		public void Send(EMessage msg)
         {
             lock (tcpWriterLock)
             {

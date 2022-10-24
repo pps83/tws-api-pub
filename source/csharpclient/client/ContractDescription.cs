@@ -20,12 +20,9 @@ namespace IBApi
          */
         public string[] DerivativeSecTypes { get; set; }
 
-         public ContractDescription()
-        {
-            Contract = new Contract();
-        }
+		public ContractDescription() => Contract = new Contract();
 
-        public ContractDescription(Contract contract, string[] derivativeSecTypes)
+		public ContractDescription(Contract contract, string[] derivativeSecTypes)
         {
             Contract = contract;
             DerivativeSecTypes = derivativeSecTypes;

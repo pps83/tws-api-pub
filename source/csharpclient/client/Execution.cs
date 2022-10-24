@@ -26,10 +26,7 @@ namespace IBApi
             {3, "Liquidity Routed Out" }
         };
 
-        public Liquidity(int p)
-        {
-            Value = Values.ContainsKey(p) ? p : 0;
-        }
+        public Liquidity(int p) => Value = Values.ContainsKey(p) ? p : 0;
 
         /**
          * @brief The value of the liquidity type.

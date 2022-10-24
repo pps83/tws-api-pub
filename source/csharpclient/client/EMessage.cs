@@ -7,12 +7,9 @@ namespace IBApi
     {
 		readonly byte[] buf;
 
-        public EMessage(byte[] buf)
-        {
-            this.buf = buf;
-        }
+		public EMessage(byte[] buf) => this.buf = buf;
 
-        public byte[] GetBuf()
+		public byte[] GetBuf()
         {
             return buf;
         }

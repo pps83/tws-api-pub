@@ -100,12 +100,9 @@ namespace IBApi
 
     class StringSuffixParser
     {
-        public StringSuffixParser(string str)
-        {
-            Rest = str;
-        }
+		public StringSuffixParser(string str) => Rest = str;
 
-        string SkipSuffix(string perfix)
+		string SkipSuffix(string perfix)
         {
             return Rest.Substring(Rest.IndexOf(perfix) + perfix.Length);
         }
