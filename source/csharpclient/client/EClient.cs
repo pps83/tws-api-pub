@@ -90,17 +90,14 @@ namespace IBApi
             get { return serverVersion; }
         }
 
-        /**
+		/**
          * @brief Indicates whether the API-TWS connection has been closed.
          * Note: This function is not automatically invoked and must be by the API client.
          * @returns true if connection has been established, false if it has not.
          */
-        public bool IsConnected()
-        {
-            return isConnected;
-        }
+		public bool IsConnected() => isConnected;
 
-        public string ServerTime { get; protected set; }
+		public string ServerTime { get; protected set; }
 
         /**
          * @brief Establishes a connection to the designated Host.
@@ -2397,18 +2394,15 @@ namespace IBApi
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQSCANNERPARAMETERS);
         }
 
-        /**
+		/**
          * @brief Starts a subscription to market scan results based on the provided parameters.
          * @param reqId the request's identifier
          * @param subscription summary of the scanner subscription including its filters.
          * @sa reqScannerParameters, ScannerSubscription, EWrapper::scannerData
          */
-        public void reqScannerSubscription(int reqId, ScannerSubscription subscription, List<TagValue> scannerSubscriptionOptions, List<TagValue> scannerSubscriptionFilterOptions)
-        {
-            reqScannerSubscription(reqId, subscription, Util.TagValueListToString(scannerSubscriptionOptions), Util.TagValueListToString(scannerSubscriptionFilterOptions));
-        }
+		public void reqScannerSubscription(int reqId, ScannerSubscription subscription, List<TagValue> scannerSubscriptionOptions, List<TagValue> scannerSubscriptionFilterOptions) => reqScannerSubscription(reqId, subscription, Util.TagValueListToString(scannerSubscriptionOptions), Util.TagValueListToString(scannerSubscriptionFilterOptions));
 
-        public void reqScannerSubscription(int reqId, ScannerSubscription subscription, string scannerSubscriptionOptions, string scannerSubscriptionFilterOptions)
+		public void reqScannerSubscription(int reqId, ScannerSubscription subscription, string scannerSubscriptionOptions, string scannerSubscriptionFilterOptions)
         {
             if (!CheckConnection())
                 return;
@@ -3617,22 +3611,13 @@ namespace IBApi
             CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQ_USER_INFO);
         }
 
-        protected bool CheckServerVersion(int requiredVersion)
-        {
-            return CheckServerVersion(requiredVersion, "");
-        }
+		protected bool CheckServerVersion(int requiredVersion) => CheckServerVersion(requiredVersion, "");
 
-        protected bool CheckServerVersion(int requestId, int requiredVersion)
-        {
-            return CheckServerVersion(requestId, requiredVersion, "");
-        }
+		protected bool CheckServerVersion(int requestId, int requiredVersion) => CheckServerVersion(requestId, requiredVersion, "");
 
-        protected bool CheckServerVersion(int requiredVersion, string updatetail)
-        {
-            return CheckServerVersion(IncomingMessage.NotValid, requiredVersion, updatetail);
-        }
+		protected bool CheckServerVersion(int requiredVersion, string updatetail) => CheckServerVersion(IncomingMessage.NotValid, requiredVersion, updatetail);
 
-        protected bool CheckServerVersion(int tickerId, int requiredVersion, string updatetail)
+		protected bool CheckServerVersion(int tickerId, int requiredVersion, string updatetail)
         {
             if (serverVersion < requiredVersion)
             {
@@ -3642,12 +3627,9 @@ namespace IBApi
             return true;
         }
 
-        protected void CloseAndSend(BinaryWriter paramsList, uint lengthPos, CodeMsgPair error)
-        {
-            CloseAndSend(IncomingMessage.NotValid, paramsList, lengthPos, error);
-        }
+		protected void CloseAndSend(BinaryWriter paramsList, uint lengthPos, CodeMsgPair error) => CloseAndSend(IncomingMessage.NotValid, paramsList, lengthPos, error);
 
-        protected void CloseAndSend(int reqId, BinaryWriter paramsList, uint lengthPos, CodeMsgPair error)
+		protected void CloseAndSend(int reqId, BinaryWriter paramsList, uint lengthPos, CodeMsgPair error)
         {
             try
             {
@@ -3673,27 +3655,15 @@ namespace IBApi
             return true;
         }
 
-        protected void ReportError(int reqId, CodeMsgPair error, string tail)
-        {
-            ReportError(reqId, error.Code, error.Message + tail);
-        }
+		protected void ReportError(int reqId, CodeMsgPair error, string tail) => ReportError(reqId, error.Code, error.Message + tail);
 
-        protected void ReportUpdateTWS(int reqId, string tail)
-        {
-            ReportError(reqId, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
-        }
+		protected void ReportUpdateTWS(int reqId, string tail) => ReportError(reqId, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
 
-        protected void ReportUpdateTWS(string tail)
-        {
-            ReportError(IncomingMessage.NotValid, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
-        }
+		protected void ReportUpdateTWS(string tail) => ReportError(IncomingMessage.NotValid, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
 
-        protected void ReportError(int reqId, int code, string message)
-        {
-            wrapper.error(reqId, code, message, "");
-        }
+		protected void ReportError(int reqId, int code, string message) => wrapper.error(reqId, code, message, "");
 
-        protected void SendCancelRequest(OutgoingMessages msgType, int version, int reqId, CodeMsgPair errorMessage)
+		protected void SendCancelRequest(OutgoingMessages msgType, int version, int reqId, CodeMsgPair errorMessage)
         {
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -4116,17 +4086,11 @@ namespace IBApi
             return true;
         }
 
-        private bool IsEmpty(string str)
-        {
-            return Util.StringIsEmpty(str);
-        }
+		private bool IsEmpty(string str) => Util.StringIsEmpty(str);
 
-        private bool StringsAreEqual(string a, string b)
-        {
-            return string.Compare(a, b, true) == 0;
-        }
+		private bool StringsAreEqual(string a, string b) => string.Compare(a, b, true) == 0;
 
-        public bool IsDataAvailable()
+		public bool IsDataAvailable()
         {
             if (!isConnected) return false;
 
@@ -4134,23 +4098,17 @@ namespace IBApi
             return !(tcpStream is NetworkStream networkStream) || networkStream.DataAvailable;
         }
 
-        public int ReadInt()
-        {
-            return IPAddress.NetworkToHostOrder(new BinaryReader(tcpStream).ReadInt32());
-        }
+		public int ReadInt() => IPAddress.NetworkToHostOrder(new BinaryReader(tcpStream).ReadInt32());
 
-        public byte[] ReadAtLeastNBytes(int msgSize)
+		public byte[] ReadAtLeastNBytes(int msgSize)
         {
             var buf = new byte[msgSize];
 
             return buf.Take(tcpStream.Read(buf, 0, msgSize)).ToArray();
         }
 
-        public byte[] ReadByteArray(int msgSize)
-        {
-            return new BinaryReader(tcpStream).ReadBytes(msgSize);
-        }
+		public byte[] ReadByteArray(int msgSize) => new BinaryReader(tcpStream).ReadBytes(msgSize);
 
-        public bool AsyncEConnect { get; set; }
+		public bool AsyncEConnect { get; set; }
     }
 }

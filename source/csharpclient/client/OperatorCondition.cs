@@ -10,12 +10,9 @@ namespace IBApi
 
         const string header = " is ";
 
-        public override string ToString()
-        {
-            return header + (IsMore ? ">= " : "<= ") + Value;
-        }
+		public override string ToString() => header + (IsMore ? ">= " : "<= ") + Value;
 
-        public override bool Equals(object obj)
+		public override bool Equals(object obj)
         {
             if (!(obj is OperatorCondition other))
                 return false;
@@ -25,12 +22,9 @@ namespace IBApi
                 && IsMore == other.IsMore;
         }
 
-        public override int GetHashCode()
-        {
-            return base.GetHashCode() + Value.GetHashCode() + IsMore.GetHashCode();
-        }
+		public override int GetHashCode() => base.GetHashCode() + Value.GetHashCode() + IsMore.GetHashCode();
 
-        protected override bool TryParse(string cond)
+		protected override bool TryParse(string cond)
         {
             if (!cond.StartsWith(header))
                 return false;

@@ -32,12 +32,9 @@ namespace IBApi
                      exchangeSuffix = " exchange for ",
                      secTypeSuffix = " security type";
 
-        public override string ToString()
-        {
-            return header + Symbol + symbolSuffix + Exchange + exchangeSuffix + SecType + secTypeSuffix;
-        }
+		public override string ToString() => header + Symbol + symbolSuffix + Exchange + exchangeSuffix + SecType + secTypeSuffix;
 
-        protected override bool TryParse(string cond)
+		protected override bool TryParse(string cond)
         {
             if (!cond.StartsWith(header))
                 return false;
@@ -90,9 +87,6 @@ namespace IBApi
                 && Symbol.Equals(other.Symbol);
         }
 
-        public override int GetHashCode()
-        {
-            return base.GetHashCode() + Exchange.GetHashCode() + SecType.GetHashCode() + Symbol.GetHashCode();
-        }
-    }
+		public override int GetHashCode() => base.GetHashCode() + Exchange.GetHashCode() + SecType.GetHashCode() + Symbol.GetHashCode();
+	}
 }

@@ -28,9 +28,6 @@ namespace IBApi
             DerivativeSecTypes = derivativeSecTypes;
         }
 
-        public override string ToString()
-        {
-            return Contract.ToString() + " derivativeSecTypes [" + string.Join(", ", DerivativeSecTypes) + "]";
-        }
-    }
+		public override string ToString() => Contract.ToString() + " derivativeSecTypes [" + string.Join(", ", DerivativeSecTypes) + "]";
+	}
 }

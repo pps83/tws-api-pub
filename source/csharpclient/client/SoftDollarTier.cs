@@ -46,12 +46,9 @@ namespace IBApi
             return string.Compare(Name, b.Name, true) == 0 && string.Compare(Value, b.Value, true) == 0;
         }
 
-        public override int GetHashCode()
-        {
-            return (Name ?? "").GetHashCode() + (Value ?? "").GetHashCode();
-        }
+		public override int GetHashCode() => (Name ?? "").GetHashCode() + (Value ?? "").GetHashCode();
 
-        public static bool operator ==(SoftDollarTier left, SoftDollarTier right)
+		public static bool operator ==(SoftDollarTier left, SoftDollarTier right)
         {
             return left.Equals(right);
         }
@@ -61,9 +58,6 @@ namespace IBApi
             return !left.Equals(right);
         }
 
-        public override string ToString()
-        {
-            return DisplayName;
-        }
-    }
+		public override string ToString() => DisplayName;
+	}
 }

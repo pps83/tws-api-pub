@@ -490,12 +490,9 @@ namespace IBApi
             eWrapper.completedOrder(contract, order, orderState);
         }
 
-        private void CompletedOrdersEndEvent()
-        {
-            eWrapper.completedOrdersEnd();
-        }
+		private void CompletedOrdersEndEvent() => eWrapper.completedOrdersEnd();
 
-        private void OrderBoundEvent()
+		private void OrderBoundEvent()
         {
             long orderId = ReadLong();
             int apiClientId = ReadInt();

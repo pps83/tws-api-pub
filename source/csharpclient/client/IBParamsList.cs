@@ -10,27 +10,15 @@ namespace IBApi
 {
     public static class IBParamsList
     {
-        public static void AddParameter(this BinaryWriter source, decimal value)
-        {
-            AddParameter(source, Util.DecimalMaxString(value));
-        }
+		public static void AddParameter(this BinaryWriter source, decimal value) => AddParameter(source, Util.DecimalMaxString(value));
 
-        public static void AddParameter(this BinaryWriter source, OutgoingMessages msgId)
-        {
-            AddParameter(source, (int)msgId);
-        }
+		public static void AddParameter(this BinaryWriter source, OutgoingMessages msgId) => AddParameter(source, (int)msgId);
 
-        public static void AddParameter(this BinaryWriter source, int value)
-        {
-            AddParameter(source, value.ToString(CultureInfo.InvariantCulture));
-        }
+		public static void AddParameter(this BinaryWriter source, int value) => AddParameter(source, value.ToString(CultureInfo.InvariantCulture));
 
-        public static void AddParameter(this BinaryWriter source, double value)
-        {
-            AddParameter(source, value.ToString(CultureInfo.InvariantCulture));
-        }
+		public static void AddParameter(this BinaryWriter source, double value) => AddParameter(source, value.ToString(CultureInfo.InvariantCulture));
 
-        public static void AddParameter(this BinaryWriter source, bool? value)
+		public static void AddParameter(this BinaryWriter source, bool? value)
         {
             if (value.HasValue)
             {
@@ -69,12 +57,9 @@ namespace IBApi
             source.AddParameter(value.IncludeExpired);
         }
 
-        public static void AddParameter(this BinaryWriter source, List<TagValue> options)
-        {
-            source.AddParameter(Util.TagValueListToString(options));
-        }
+		public static void AddParameter(this BinaryWriter source, List<TagValue> options) => source.AddParameter(Util.TagValueListToString(options));
 
-        public static void AddParameterMax(this BinaryWriter source, double value)
+		public static void AddParameterMax(this BinaryWriter source, double value)
         {
             if (value == double.MaxValue)
                 source.Write(Constants.EOL);
@@ -109,9 +94,6 @@ namespace IBApi
             return true;
         }
 
-        private static bool isAsciiPrintable(char ch)
-        {
-            return ch >= 32 && ch < 127;
-        }
-    }
+		private static bool isAsciiPrintable(char ch) => ch >= 32 && ch < 127;
+	}
 }

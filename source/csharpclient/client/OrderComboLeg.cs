@@ -34,9 +34,6 @@ namespace IBApi
             return Price == theOther.Price;
         }
 
-        public override int GetHashCode()
-        {
-            return -814345894 + Price.GetHashCode();
-        }
-    }
+		public override int GetHashCode() => -814345894 + Price.GetHashCode();
+	}
 }

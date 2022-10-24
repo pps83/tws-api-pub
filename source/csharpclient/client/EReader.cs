@@ -148,9 +148,6 @@ namespace IBApi
             return new EMessage(msgBuf);
         }
 
-        private void AppendInBuf()
-        {
-            inBuf.AddRange(eClientSocket.ReadAtLeastNBytes(inBuf.Capacity - inBuf.Count));
-        }
-    }
+		private void AppendInBuf() => inBuf.AddRange(eClientSocket.ReadAtLeastNBytes(inBuf.Capacity - inBuf.Count));
+	}
 }

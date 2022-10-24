@@ -24,17 +24,11 @@ namespace IBApi
             this.serverVersion = serverVersion;
         }
 
-        public void readOrderId()
-        {
-            order.OrderId = eDecoder.ReadInt();
-        }
+		public void readOrderId() => order.OrderId = eDecoder.ReadInt();
 
-        public void readAction() 
-        {
-            order.Action = eDecoder.ReadString();
-        }
+		public void readAction() => order.Action = eDecoder.ReadString();
 
-        public void readContractFields()
+		public void readContractFields()
         {
             if (msgVersion >= 17)
             {
@@ -61,17 +55,11 @@ namespace IBApi
             }
         }
 
-        public void readTotalQuantity()
-        {
-            order.TotalQuantity = eDecoder.ReadDecimal();
-        }
+		public void readTotalQuantity() => order.TotalQuantity = eDecoder.ReadDecimal();
 
-        public void readOrderType()
-        {
-            order.OrderType = eDecoder.ReadString();
-        }
+		public void readOrderType() => order.OrderType = eDecoder.ReadString();
 
-        public void readLmtPrice() 
+		public void readLmtPrice() 
         {
             if (msgVersion < 29)
             {
@@ -95,37 +83,19 @@ namespace IBApi
             }
         }
 
-        public void readTIF() 
-        {
-            order.Tif = eDecoder.ReadString();
-        }
+		public void readTIF() => order.Tif = eDecoder.ReadString();
 
-        public void readOcaGroup() 
-        {
-            order.OcaGroup = eDecoder.ReadString();
-        }
+		public void readOcaGroup() => order.OcaGroup = eDecoder.ReadString();
 
-        public void readAccount() 
-        {
-            order.Account = eDecoder.ReadString();
-        }
+		public void readAccount() => order.Account = eDecoder.ReadString();
 
-        public void readOpenClose() 
-        {
-            order.OpenClose = eDecoder.ReadString();
-        }
+		public void readOpenClose() => order.OpenClose = eDecoder.ReadString();
 
-        public void readOrigin() 
-        {
-            order.Origin = eDecoder.ReadInt();
-        }
+		public void readOrigin() => order.Origin = eDecoder.ReadInt();
 
-        public void readOrderRef() 
-        {
-            order.OrderRef = eDecoder.ReadString();
-        }
+		public void readOrderRef() => order.OrderRef = eDecoder.ReadString();
 
-        public void readClientId() 
+		public void readClientId() 
         {
             if (msgVersion >= 3)
             {
@@ -666,12 +636,9 @@ namespace IBApi
             }
         }
 
-        public void readOrderStatus() 
-        {
-            orderState.Status = eDecoder.ReadString();
-        }
+		public void readOrderStatus() => orderState.Status = eDecoder.ReadString();
 
-        public void readVolRandomizeFlags() 
+		public void readVolRandomizeFlags() 
         {
             if (msgVersion >= 34)
             {
@@ -778,27 +745,15 @@ namespace IBApi
             }
         }
 
-        public void readAutoCancelDate() 
-        {
-            order.AutoCancelDate = eDecoder.ReadString();
-        }
+		public void readAutoCancelDate() => order.AutoCancelDate = eDecoder.ReadString();
 
-        public void readFilledQuantity() 
-        {
-            order.FilledQuantity = eDecoder.ReadDecimal();
-        }
+		public void readFilledQuantity() => order.FilledQuantity = eDecoder.ReadDecimal();
 
-        public void readRefFuturesConId() 
-        {
-            order.RefFuturesConId = eDecoder.ReadInt();
-        }
+		public void readRefFuturesConId() => order.RefFuturesConId = eDecoder.ReadInt();
 
-        public void readAutoCancelParent() 
-        {
-            readAutoCancelParent(Constants.MinVersion);
-        }
+		public void readAutoCancelParent() => readAutoCancelParent(Constants.MinVersion);
 
-        public void readAutoCancelParent(int minVersionAutoCancelParent)
+		public void readAutoCancelParent(int minVersionAutoCancelParent)
         {
             if (serverVersion >= minVersionAutoCancelParent)
             {
@@ -806,37 +761,19 @@ namespace IBApi
             }
         }
 
-        public void readShareholder() 
-        {
-            order.Shareholder = eDecoder.ReadString();
-        }
+		public void readShareholder() => order.Shareholder = eDecoder.ReadString();
 
-        public void readImbalanceOnly() 
-        {
-            order.ImbalanceOnly = eDecoder.ReadBoolFromInt();
-        }
+		public void readImbalanceOnly() => order.ImbalanceOnly = eDecoder.ReadBoolFromInt();
 
-        public void readRouteMarketableToBbo() 
-        {
-            order.RouteMarketableToBbo = eDecoder.ReadBoolFromInt();
-        }
+		public void readRouteMarketableToBbo() => order.RouteMarketableToBbo = eDecoder.ReadBoolFromInt();
 
-        public void readParentPermId() 
-        {
-            order.ParentPermId = eDecoder.ReadLong();
-        }
+		public void readParentPermId() => order.ParentPermId = eDecoder.ReadLong();
 
-        public void readCompletedTime() 
-        {
-            orderState.CompletedTime = eDecoder.ReadString();
-        }
+		public void readCompletedTime() => orderState.CompletedTime = eDecoder.ReadString();
 
-        public void readCompletedStatus() 
-        {
-            orderState.CompletedStatus = eDecoder.ReadString();
-        }
-        
-        public void readUsePriceMgmtAlgo()
+		public void readCompletedStatus() => orderState.CompletedStatus = eDecoder.ReadString();
+
+		public void readUsePriceMgmtAlgo()
         {
             if (serverVersion >= MinServerVer.PRICE_MGMT_ALGO)
             {

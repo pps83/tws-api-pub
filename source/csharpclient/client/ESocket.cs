@@ -20,9 +20,6 @@ namespace IBApi
             }
         }
 
-        public void Dispose()
-        {
-            tcpWriter.Dispose();
-        }
-    }
+		public void Dispose() => tcpWriter.Dispose();
+	}
 }

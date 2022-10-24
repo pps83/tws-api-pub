@@ -60,17 +60,11 @@ namespace IBApi
             return rval;
         }
 
-        public virtual void Serialize(BinaryWriter outStream)
-        {
-            outStream.AddParameter(IsConjunctionConnection ? "a" : "o");
-        }
+		public virtual void Serialize(BinaryWriter outStream) => outStream.AddParameter(IsConjunctionConnection ? "a" : "o");
 
-        public virtual void Deserialize(IDecoder inStream)
-        {
-            IsConjunctionConnection = inStream.ReadString() == "a";
-        }
+		public virtual void Deserialize(IDecoder inStream) => IsConjunctionConnection = inStream.ReadString() == "a";
 
-        virtual protected bool TryParse(string cond)
+		virtual protected bool TryParse(string cond)
         {
             IsConjunctionConnection = cond == " and";
 
@@ -92,22 +86,16 @@ namespace IBApi
 			return IsConjunctionConnection == other.IsConjunctionConnection && Type == other.Type;
         }
 
-        public override int GetHashCode()
-        {
-            return IsConjunctionConnection.GetHashCode() + Type.GetHashCode();
-        }
-    }
+		public override int GetHashCode() => IsConjunctionConnection.GetHashCode() + Type.GetHashCode();
+	}
 
     class StringSuffixParser
     {
 		public StringSuffixParser(string str) => Rest = str;
 
-		string SkipSuffix(string perfix)
-        {
-            return Rest.Substring(Rest.IndexOf(perfix) + perfix.Length);
-        }
+		string SkipSuffix(string perfix) => Rest.Substring(Rest.IndexOf(perfix) + perfix.Length);
 
-        public string GetNextSuffixedValue(string perfix)
+		public string GetNextSuffixedValue(string perfix)
         {
             var rval = Rest.Substring(0, Rest.IndexOf(perfix));
             Rest = SkipSuffix(perfix);

@@ -33,11 +33,8 @@ namespace IBApi
          */
         public int Value { get; set; }
 
-        public override string ToString()
-        {
-            return Values[Value];
-        }
-    }
+		public override string ToString() => Values[Value];
+	}
 
     /**
      * @class Execution

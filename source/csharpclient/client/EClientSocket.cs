@@ -58,23 +58,17 @@ namespace IBApi
                 startApi();
         }
 
-        /**
+		/**
         * Creates socket connection to TWS/IBG. This earlier version of eConnect does not have extraAuth parameter.
         */
-        public void eConnect(string host, int port, int clientId)
-        {
-            eConnect(host, port, clientId, false);
-        }
+		public void eConnect(string host, int port, int clientId) => eConnect(host, port, clientId, false);
 
-        protected virtual Stream createClientStream(string host, int port)
-        {
-            return new TcpClient(host, port).GetStream();
-        }
+		protected virtual Stream createClientStream(string host, int port) => new TcpClient(host, port).GetStream();
 
-        /**
+		/**
         * @brief Creates socket connection to TWS/IBG.
         */
-        public void eConnect(string host, int port, int clientId, bool extraAuth)
+		public void eConnect(string host, int port, int clientId, bool extraAuth)
         {
             if (isConnected)
             {
