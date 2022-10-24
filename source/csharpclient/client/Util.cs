@@ -19,7 +19,7 @@ namespace IBApi
 
         public static string NormalizeString(string str)
         {
-            return str != null ? str : "";
+            return str ?? "";
         }
 
         public static int StringCompare(string lhs, string rhs)
