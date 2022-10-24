@@ -368,64 +368,64 @@ namespace IBApi
             //! @endcond
         }
 
-        /**
+		/**
         * @brief If true, the bond can be called by the issuer under certain conditions.
 		* This field is currently not available from the TWS API.
         * For Bonds only.
         */
-        public bool Callable
-        {
-            //! @cond
-            get;
-            set;
-            //! @endcond
-        } = false;
+		public bool Callable
+		{
+			//! @cond
+			get;
+			set;
+			//! @endcond
+		}
 
-        /**
+		/**
         * @brief Values are True or False. If true, the bond can be sold back to the issuer under certain conditions.
 		* This field is currently not available from the TWS API. 
         * For Bonds only.
         */
-        public bool Putable
-        {
-            //! @cond
-            get;
-            set;
-            //! @endcond
-        } = false;
+		public bool Putable
+		{
+			//! @cond
+			get;
+			set;
+			//! @endcond
+		}
 
-        /**
+		/**
         * @brief The interest rate used to calculate the amount you will receive in interest payments over the course of the year.
         * This field is currently not available from the TWS API. 
 		* For Bonds only.
         */
-        public double Coupon
-        {
-            //! @cond
-            get;
-            set;
-            //! @endcond
-        } = 0;
+		public double Coupon
+		{
+			//! @cond
+			get;
+			set;
+			//! @endcond
+		}
 
-        /**
+		/**
         * @brief Values are True or False. If true, the bond can be converted to stock under certain conditions.
         * This field is currently not available from the TWS API. 
 		* For Bonds only.
         */
-        public bool Convertible
-        {
-            //! @cond
-            get;
-            set;
-            //! @endcond
-        } = false;
+		public bool Convertible
+		{
+			//! @cond
+			get;
+			set;
+			//! @endcond
+		}
 
-        /**
+		/**
         * @brief he date on which the issuer must repay the face value of the bond.
         * This field is currently not available from the TWS API. 
 		* For Bonds only. Not currently implemented due to bond market data restrictions.
         */
-        public string Maturity
+		public string Maturity
         {
             //! @cond
             get;
@@ -472,24 +472,24 @@ namespace IBApi
             //! @endcond
         }
 
-        /**
+		/**
        * @brief Only if bond has embedded options.
 	   * This field is currently not available from the TWS API. 
        * For Bonds only.
        */
-        public bool NextOptionPartial
-        {
-            //! @cond
-            get;
-            set;
-            //! @endcond
-        } = false;
+		public bool NextOptionPartial
+		{
+			//! @cond
+			get;
+			set;
+			//! @endcond
+		}
 
-        /**
+		/**
         * @brief If populated for the bond in IB's database.
          * For Bonds only.
         */
-        public string Notes
+		public string Notes
         {
             //! @cond
             get;
