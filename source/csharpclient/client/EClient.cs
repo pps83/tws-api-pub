@@ -28,7 +28,7 @@ namespace IBApi
         protected bool extraAuth;
         protected bool useV100Plus = true;
 
-        internal bool UseV100Plus { get { return useV100Plus; } }
+        internal bool UseV100Plus => useV100Plus;
 
         private string connectOptions = "";
         protected bool allowRedirect;
@@ -75,27 +75,21 @@ namespace IBApi
         /**
          * @brief Reference to the EWrapper implementing object.
          */
-        public EWrapper Wrapper
-        {
-            get { return wrapper; }
-        }
+        public EWrapper Wrapper => wrapper;
 
         public bool AllowRedirect { get => allowRedirect; set => allowRedirect = value; }
 
         /**
          * @brief returns the Host's version. Some of the API functionality might not be available in older Hosts and therefore it is essential to keep the TWS/Gateway as up to date as possible.
          */
-        public int ServerVersion
-        {
-            get { return serverVersion; }
-        }
+        public int ServerVersion => serverVersion;
 
-		/**
+        /**
          * @brief Indicates whether the API-TWS connection has been closed.
          * Note: This function is not automatically invoked and must be by the API client.
          * @returns true if connection has been established, false if it has not.
          */
-		public bool IsConnected() => isConnected;
+        public bool IsConnected() => isConnected;
 
 		public string ServerTime { get; protected set; }
 

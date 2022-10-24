@@ -18,16 +18,10 @@ namespace IBApi
 		readonly EDecoder processMsgsDecoder;
         const int defaultInBufSize = ushort.MaxValue / 8;
 
-        bool UseV100Plus
-        {
-            get
-            {
-                return eClientSocket.UseV100Plus;
-            }
-        }
+		bool UseV100Plus => eClientSocket.UseV100Plus;
 
 
-        static readonly EWrapper defaultWrapper = new DefaultEWrapper();
+		static readonly EWrapper defaultWrapper = new DefaultEWrapper();
 
         public EReader(EClientSocket clientSocket, EReaderSignal signal)
         {
