@@ -989,7 +989,7 @@ namespace IBApi
                     paramsList.AddParameterMax(order.VolatilityType);
                     if (serverVersion < 28)
                     {
-                        bool isDeltaNeutralTypeMKT = string.Compare("MKT", order.DeltaNeutralOrderType, true) == 0;
+                        bool isDeltaNeutralTypeMKT = string.Equals("MKT", order.DeltaNeutralOrderType, StringComparison.CurrentCultureIgnoreCase);
                         paramsList.AddParameter(isDeltaNeutralTypeMKT);
                     }
                     else
@@ -4081,7 +4081,7 @@ namespace IBApi
 
 		private static bool IsEmpty(string str) => Util.StringIsEmpty(str);
 
-		private static bool StringsAreEqual(string a, string b) => string.Compare(a, b, true) == 0;
+		private static bool StringsAreEqual(string a, string b) => string.Equals(a, b, StringComparison.CurrentCultureIgnoreCase);
 
 		public bool IsDataAvailable()
         {

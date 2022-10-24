@@ -76,12 +76,12 @@ namespace IBApi
             else
             {
                 l_bRetVal = ClientId == l_theOther.ClientId &&
-                    string.Compare(AcctCode, l_theOther.AcctCode, true) == 0 &&
-                    string.Compare(Time, l_theOther.Time, true) == 0 &&
-                    string.Compare(Symbol, l_theOther.Symbol, true) == 0 &&
-                    string.Compare(SecType, l_theOther.SecType, true) == 0 &&
-                    string.Compare(Exchange, l_theOther.Exchange, true) == 0 &&
-                    string.Compare(Side, l_theOther.Side, true) == 0;
+                            string.Equals(AcctCode, l_theOther.AcctCode, System.StringComparison.CurrentCultureIgnoreCase) &&
+                            string.Equals(Time, l_theOther.Time, System.StringComparison.CurrentCultureIgnoreCase) &&
+                            string.Equals(Symbol, l_theOther.Symbol, System.StringComparison.CurrentCultureIgnoreCase) &&
+                            string.Equals(SecType, l_theOther.SecType, System.StringComparison.CurrentCultureIgnoreCase) &&
+                            string.Equals(Exchange, l_theOther.Exchange, System.StringComparison.CurrentCultureIgnoreCase) &&
+                            string.Equals(Side, l_theOther.Side, System.StringComparison.CurrentCultureIgnoreCase);
             }
             return l_bRetVal;
         }

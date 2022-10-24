@@ -984,7 +984,7 @@ namespace IBApi
         private void VerifyCompletedEvent()
         {
 			_ = ReadInt(); //msgVersion
-			bool isSuccessful = string.Compare(ReadString(), "true", true) == 0;
+			bool isSuccessful = string.Equals(ReadString(), "true", StringComparison.CurrentCultureIgnoreCase);
             string errorText = ReadString();
 
             eWrapper.verifyCompleted(isSuccessful, errorText);
@@ -1001,7 +1001,7 @@ namespace IBApi
         private void VerifyAndAuthCompletedEvent()
         {
 			_ = ReadInt(); //msgVersion
-			bool isSuccessful = string.Compare(ReadString(), "true", true) == 0;
+			bool isSuccessful = string.Equals(ReadString(), "true", StringComparison.CurrentCultureIgnoreCase);
             string errorText = ReadString();
 
             eWrapper.verifyAndAuthCompleted(isSuccessful, errorText);
