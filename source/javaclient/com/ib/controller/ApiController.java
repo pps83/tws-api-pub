@@ -778,7 +778,7 @@ public class ApiController implements EWrapper {
 			return;
 
 		m_advisorHandler = handler;
-		m_client.requestFA( type.ordinal() );
+		m_client.requestFA( type.id() );
 		sendEOM();
 	}
 
@@ -786,7 +786,7 @@ public class ApiController implements EWrapper {
 		if (!checkConnection())
 			return;
 
-		m_client.replaceFA( REPLACE_FA_GROUPS_REQ_ID, FADataType.GROUPS.ordinal(), AdvisorUtil.getGroupsXml( groups) );
+		m_client.replaceFA( REPLACE_FA_GROUPS_REQ_ID, FADataType.GROUPS.id(), AdvisorUtil.getGroupsXml( groups) );
 		sendEOM();
 	}
 

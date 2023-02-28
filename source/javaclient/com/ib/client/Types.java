@@ -300,7 +300,7 @@ public class Types {
 	}
 
     public enum FADataType {
-        UNUSED(0), GROUPS(1), ALIASES(3);
+        GROUPS(1), ALIASES(3);
 
         private int id;
 
@@ -314,7 +314,11 @@ public class Types {
                     return faDataType;
                 }
             }
-            return FADataType.UNUSED;
+            return null;
+        }
+
+        public int id() {
+            return id;
         }
     }
 

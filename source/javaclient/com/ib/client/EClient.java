@@ -101,20 +101,6 @@ public abstract class EClient {
     protected static final int CLIENT_VERSION = 66;
     protected static final int MIN_SERVER_VER_SUPPORTED = 38; //all supported server versions are listed below
     
-    // FA msg data types
-    public static final int GROUPS = 1;
-    public static final int ALIASES = 3;
-
-	public static String faMsgTypeName(int faDataType) {
-        switch (faDataType) {
-            case GROUPS:
-                return "GROUPS";
-            case ALIASES:
-                return "ALIASES";
-        }
-        return null;
-    }
-
     // outgoing msg id's
     private static final int REQ_MKT_DATA = 1;
     private static final int CANCEL_MKT_DATA = 2;
@@ -2494,6 +2480,10 @@ public abstract class EClient {
         }
     }
 
+    public void requestFA( Types.FADataType faDataType ) {
+        requestFA(faDataType.id());
+    }
+
     public synchronized void requestFA( int faDataType ) {
         // not connected?
         if( !isConnected()) {
@@ -2522,6 +2512,10 @@ public abstract class EClient {
             error( faDataType, EClientErrors.FAIL_SEND_FA_REQUEST, e.toString());
             close();
         }
+    }
+
+    public void replaceFA ( int reqId, Types.FADataType faDataType, String xml) {
+        replaceFA (reqId, faDataType.id(), xml);
     }
 
     public synchronized void replaceFA( int reqId, int faDataType, String xml ) {
