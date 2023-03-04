@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using IBSampleApp.types;
@@ -36,13 +36,13 @@ namespace IBSampleApp
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(IBSampleAppDialog));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea5 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend5 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series5 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea6 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend6 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series6 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.connectButton = new System.Windows.Forms.Button();
             this.clientid_CT = new System.Windows.Forms.TextBox();
             this.cliet_label_CT = new System.Windows.Forms.Label();
@@ -229,13 +229,6 @@ namespace IBSampleApp
             this.exerciseAccountLabel = new System.Windows.Forms.Label();
             this.exerciseAccount = new System.Windows.Forms.ComboBox();
             this.advisorTab = new System.Windows.Forms.TabPage();
-            this.advisorProfilesBox = new System.Windows.Forms.GroupBox();
-            this.saveProfiles = new System.Windows.Forms.Button();
-            this.loadProfiles = new System.Windows.Forms.Button();
-            this.advisorProfilesGrid = new System.Windows.Forms.DataGridView();
-            this.profileName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.profileType = new System.Windows.Forms.DataGridViewComboBoxColumn();
-            this.profileAllocations = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.advisorGroupsBox = new System.Windows.Forms.GroupBox();
             this.saveGroups = new System.Windows.Forms.Button();
             this.loadGroups = new System.Windows.Forms.Button();
@@ -523,6 +516,8 @@ namespace IBSampleApp
             this.shortableSharesTickerColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.estimatedIPOMidpointTickerColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.finalIPOLastTickerColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.yieldBidTickerColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.yieldAskTickerColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.deepBookTab_MDT = new System.Windows.Forms.TabPage();
             this.closeDeepBookLink = new System.Windows.Forms.LinkLabel();
             this.deepBookGrid = new System.Windows.Forms.DataGridView();
@@ -789,8 +784,6 @@ namespace IBSampleApp
             this.optionsPositionsGroupBox.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.optionPositionsGrid)).BeginInit();
             this.advisorTab.SuspendLayout();
-            this.advisorProfilesBox.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.advisorProfilesGrid)).BeginInit();
             this.advisorGroupsBox.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.advisorGroupsGrid)).BeginInit();
             this.advisorAliasesBox.SuspendLayout();
@@ -2769,7 +2762,6 @@ namespace IBSampleApp
             // advisorTab
             // 
             this.advisorTab.BackColor = System.Drawing.Color.LightGray;
-            this.advisorTab.Controls.Add(this.advisorProfilesBox);
             this.advisorTab.Controls.Add(this.advisorGroupsBox);
             this.advisorTab.Controls.Add(this.advisorAliasesBox);
             this.advisorTab.Location = new System.Drawing.Point(4, 22);
@@ -2779,69 +2771,6 @@ namespace IBSampleApp
             this.advisorTab.TabIndex = 5;
             this.advisorTab.Text = "Financial Advisor";
             // 
-            // advisorProfilesBox
-            // 
-            this.advisorProfilesBox.Controls.Add(this.saveProfiles);
-            this.advisorProfilesBox.Controls.Add(this.loadProfiles);
-            this.advisorProfilesBox.Controls.Add(this.advisorProfilesGrid);
-            this.advisorProfilesBox.Location = new System.Drawing.Point(366, 229);
-            this.advisorProfilesBox.Name = "advisorProfilesBox";
-            this.advisorProfilesBox.Size = new System.Drawing.Size(774, 236);
-            this.advisorProfilesBox.TabIndex = 2;
-            this.advisorProfilesBox.TabStop = false;
-            this.advisorProfilesBox.Text = "Profiles";
-            // 
-            // saveProfiles
-            // 
-            this.saveProfiles.Location = new System.Drawing.Point(87, 19);
-            this.saveProfiles.Name = "saveProfiles";
-            this.saveProfiles.Size = new System.Drawing.Size(75, 23);
-            this.saveProfiles.TabIndex = 3;
-            this.saveProfiles.Text = "Save";
-            this.saveProfiles.UseVisualStyleBackColor = true;
-            this.saveProfiles.Click += new System.EventHandler(this.saveProfiles_Click);
-            // 
-            // loadProfiles
-            // 
-            this.loadProfiles.Location = new System.Drawing.Point(6, 19);
-            this.loadProfiles.Name = "loadProfiles";
-            this.loadProfiles.Size = new System.Drawing.Size(75, 23);
-            this.loadProfiles.TabIndex = 2;
-            this.loadProfiles.Text = "Load";
-            this.loadProfiles.UseVisualStyleBackColor = true;
-            this.loadProfiles.Click += new System.EventHandler(this.loadProfiles_Click);
-            // 
-            // advisorProfilesGrid
-            // 
-            this.advisorProfilesGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.advisorProfilesGrid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.profileName,
-            this.profileType,
-            this.profileAllocations});
-            this.advisorProfilesGrid.Location = new System.Drawing.Point(6, 48);
-            this.advisorProfilesGrid.Name = "advisorProfilesGrid";
-            this.advisorProfilesGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.advisorProfilesGrid.Size = new System.Drawing.Size(759, 182);
-            this.advisorProfilesGrid.TabIndex = 1;
-            // 
-            // profileName
-            // 
-            this.profileName.HeaderText = "Name";
-            this.profileName.Name = "profileName";
-            this.profileName.Width = 150;
-            // 
-            // profileType
-            // 
-            this.profileType.HeaderText = "Type";
-            this.profileType.Name = "profileType";
-            this.profileType.Width = 150;
-            // 
-            // profileAllocations
-            // 
-            this.profileAllocations.HeaderText = "Allocations";
-            this.profileAllocations.Name = "profileAllocations";
-            this.profileAllocations.Width = 400;
-            // 
             // advisorGroupsBox
             // 
             this.advisorGroupsBox.Controls.Add(this.saveGroups);
@@ -2849,7 +2778,7 @@ namespace IBSampleApp
             this.advisorGroupsBox.Controls.Add(this.advisorGroupsGrid);
             this.advisorGroupsBox.Location = new System.Drawing.Point(366, 6);
             this.advisorGroupsBox.Name = "advisorGroupsBox";
-            this.advisorGroupsBox.Size = new System.Drawing.Size(774, 217);
+            this.advisorGroupsBox.Size = new System.Drawing.Size(774, 430);
             this.advisorGroupsBox.TabIndex = 1;
             this.advisorGroupsBox.TabStop = false;
             this.advisorGroupsBox.Text = "Groups";
@@ -2884,7 +2813,7 @@ namespace IBSampleApp
             this.advisorGroupsGrid.Location = new System.Drawing.Point(6, 48);
             this.advisorGroupsGrid.Name = "advisorGroupsGrid";
             this.advisorGroupsGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.advisorGroupsGrid.Size = new System.Drawing.Size(759, 163);
+            this.advisorGroupsGrid.Size = new System.Drawing.Size(759, 371);
             this.advisorGroupsGrid.TabIndex = 0;
             // 
             // groupName
@@ -2913,7 +2842,7 @@ namespace IBSampleApp
             this.advisorAliasesBox.Controls.Add(this.advisorAliasesGrid);
             this.advisorAliasesBox.Location = new System.Drawing.Point(6, 6);
             this.advisorAliasesBox.Name = "advisorAliasesBox";
-            this.advisorAliasesBox.Size = new System.Drawing.Size(354, 459);
+            this.advisorAliasesBox.Size = new System.Drawing.Size(354, 430);
             this.advisorAliasesBox.TabIndex = 0;
             this.advisorAliasesBox.TabStop = false;
             this.advisorAliasesBox.Text = "Aliases";
@@ -2937,7 +2866,7 @@ namespace IBSampleApp
             this.advisorAliasesGrid.Location = new System.Drawing.Point(6, 48);
             this.advisorAliasesGrid.Name = "advisorAliasesGrid";
             this.advisorAliasesGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.advisorAliasesGrid.Size = new System.Drawing.Size(342, 405);
+            this.advisorAliasesGrid.Size = new System.Drawing.Size(342, 371);
             this.advisorAliasesGrid.TabIndex = 0;
             // 
             // advisorAccount
@@ -5214,7 +5143,9 @@ namespace IBSampleApp
             this.avgOptVolumeTickerColumn,
             this.shortableSharesTickerColumn,
             this.estimatedIPOMidpointTickerColumn,
-            this.finalIPOLastTickerColumn});
+            this.finalIPOLastTickerColumn,
+            this.yieldBidTickerColumn,
+            this.yieldAskTickerColumn});
             this.marketDataGrid_MDT.Location = new System.Drawing.Point(3, 19);
             this.marketDataGrid_MDT.Name = "marketDataGrid_MDT";
             this.marketDataGrid_MDT.ReadOnly = true;
@@ -5347,6 +5278,18 @@ namespace IBSampleApp
             this.finalIPOLastTickerColumn.Name = "finalIPOLastTickerColumn";
             this.finalIPOLastTickerColumn.ReadOnly = true;
             // 
+            // yieldBidTickerColumn
+            // 
+            this.yieldBidTickerColumn.HeaderText = "Yield Bid";
+            this.yieldBidTickerColumn.Name = "yieldBidTickerColumn";
+            this.yieldBidTickerColumn.ReadOnly = true;
+            // 
+            // yieldAskTickerColumn
+            // 
+            this.yieldAskTickerColumn.HeaderText = "Yield Ask";
+            this.yieldAskTickerColumn.Name = "yieldAskTickerColumn";
+            this.yieldAskTickerColumn.ReadOnly = true;
+            // 
             // deepBookTab_MDT
             // 
             this.deepBookTab_MDT.BackColor = System.Drawing.Color.LightGray;
@@ -5385,14 +5328,14 @@ namespace IBSampleApp
             this.askBookPrice,
             this.askBookSize,
             this.askBookMaker});
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.deepBookGrid.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.deepBookGrid.DefaultCellStyle = dataGridViewCellStyle1;
             this.deepBookGrid.Location = new System.Drawing.Point(4, 19);
             this.deepBookGrid.Name = "deepBookGrid";
             this.deepBookGrid.ReadOnly = true;
@@ -5538,27 +5481,27 @@ namespace IBSampleApp
             this.historicalChart.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.historicalChart.BackImageTransparentColor = System.Drawing.Color.Silver;
             this.historicalChart.BackSecondaryColor = System.Drawing.Color.Silver;
-            chartArea5.AxisX.MajorGrid.Enabled = false;
-            chartArea5.AxisX.MajorTickMark.Enabled = false;
-            chartArea5.AxisY.IsStartedFromZero = false;
-            chartArea5.Name = "ChartArea1";
-            chartArea5.Position.Auto = false;
-            chartArea5.Position.Height = 100F;
-            chartArea5.Position.Width = 100F;
-            this.historicalChart.ChartAreas.Add(chartArea5);
-            legend5.Name = "Legend1";
-            this.historicalChart.Legends.Add(legend5);
+            chartArea1.AxisX.MajorGrid.Enabled = false;
+            chartArea1.AxisX.MajorTickMark.Enabled = false;
+            chartArea1.AxisY.IsStartedFromZero = false;
+            chartArea1.Name = "ChartArea1";
+            chartArea1.Position.Auto = false;
+            chartArea1.Position.Height = 100F;
+            chartArea1.Position.Width = 100F;
+            this.historicalChart.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            this.historicalChart.Legends.Add(legend1);
             this.historicalChart.Location = new System.Drawing.Point(529, 3);
             this.historicalChart.Name = "historicalChart";
-            series5.ChartArea = "ChartArea1";
-            series5.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
-            series5.IsVisibleInLegend = false;
-            series5.IsXValueIndexed = true;
-            series5.Legend = "Legend1";
-            series5.Name = "Series1";
-            series5.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
-            series5.YValuesPerPoint = 4;
-            this.historicalChart.Series.Add(series5);
+            series1.ChartArea = "ChartArea1";
+            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
+            series1.IsVisibleInLegend = false;
+            series1.IsXValueIndexed = true;
+            series1.Legend = "Legend1";
+            series1.Name = "Series1";
+            series1.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
+            series1.YValuesPerPoint = 4;
+            this.historicalChart.Series.Add(series1);
             this.historicalChart.Size = new System.Drawing.Size(699, 199);
             this.historicalChart.TabIndex = 0;
             this.historicalChart.Text = "Historical Data";
@@ -5665,26 +5608,26 @@ namespace IBSampleApp
             this.rtBarsChart.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.rtBarsChart.BackImageTransparentColor = System.Drawing.Color.Silver;
             this.rtBarsChart.BackSecondaryColor = System.Drawing.Color.Silver;
-            chartArea6.AxisX.MajorGrid.Enabled = false;
-            chartArea6.AxisX.MajorTickMark.Enabled = false;
-            chartArea6.AxisY.IsStartedFromZero = false;
-            chartArea6.Name = "ChartArea1";
-            chartArea6.Position.Auto = false;
-            chartArea6.Position.Height = 100F;
-            chartArea6.Position.Width = 100F;
-            this.rtBarsChart.ChartAreas.Add(chartArea6);
-            legend6.Name = "Legend1";
-            this.rtBarsChart.Legends.Add(legend6);
+            chartArea2.AxisX.MajorGrid.Enabled = false;
+            chartArea2.AxisX.MajorTickMark.Enabled = false;
+            chartArea2.AxisY.IsStartedFromZero = false;
+            chartArea2.Name = "ChartArea1";
+            chartArea2.Position.Auto = false;
+            chartArea2.Position.Height = 100F;
+            chartArea2.Position.Width = 100F;
+            this.rtBarsChart.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            this.rtBarsChart.Legends.Add(legend2);
             this.rtBarsChart.Location = new System.Drawing.Point(531, 4);
             this.rtBarsChart.Name = "rtBarsChart";
-            series6.ChartArea = "ChartArea1";
-            series6.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
-            series6.IsVisibleInLegend = false;
-            series6.Legend = "Legend1";
-            series6.Name = "Series1";
-            series6.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
-            series6.YValuesPerPoint = 4;
-            this.rtBarsChart.Series.Add(series6);
+            series2.ChartArea = "ChartArea1";
+            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
+            series2.IsVisibleInLegend = false;
+            series2.Legend = "Legend1";
+            series2.Name = "Series1";
+            series2.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
+            series2.YValuesPerPoint = 4;
+            this.rtBarsChart.Series.Add(series2);
             this.rtBarsChart.Size = new System.Drawing.Size(699, 199);
             this.rtBarsChart.TabIndex = 2;
             this.rtBarsChart.Text = "Historical Data";
@@ -7843,8 +7786,6 @@ namespace IBSampleApp
             this.optionsPositionsGroupBox.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.optionPositionsGrid)).EndInit();
             this.advisorTab.ResumeLayout(false);
-            this.advisorProfilesBox.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.advisorProfilesGrid)).EndInit();
             this.advisorGroupsBox.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.advisorGroupsGrid)).EndInit();
             this.advisorAliasesBox.ResumeLayout(false);
@@ -8143,13 +8084,6 @@ namespace IBSampleApp
         private System.Windows.Forms.Label exerciseAccountLabel;
         private System.Windows.Forms.ComboBox exerciseAccount;
         private System.Windows.Forms.TabPage advisorTab;
-        private System.Windows.Forms.GroupBox advisorProfilesBox;
-        private System.Windows.Forms.Button saveProfiles;
-        private System.Windows.Forms.Button loadProfiles;
-        private System.Windows.Forms.DataGridView advisorProfilesGrid;
-        private System.Windows.Forms.DataGridViewTextBoxColumn profileName;
-        private System.Windows.Forms.DataGridViewComboBoxColumn profileType;
-        private System.Windows.Forms.DataGridViewTextBoxColumn profileAllocations;
         private System.Windows.Forms.GroupBox advisorGroupsBox;
         private System.Windows.Forms.Button saveGroups;
         private System.Windows.Forms.Button loadGroups;
@@ -8639,26 +8573,6 @@ namespace IBSampleApp
         private System.Windows.Forms.CheckBox checkBoxWshFillWatchlist;
         private System.Windows.Forms.TextBox textBoxWshFilter;
         private System.Windows.Forms.Label labelWshFilter;
-        private System.Windows.Forms.DataGridViewTextBoxColumn marketDataContract;
-        private System.Windows.Forms.DataGridViewTextBoxColumn marketDataTypeTickerColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn bidSize;
-        private System.Windows.Forms.DataGridViewTextBoxColumn bidPrice;
-        private System.Windows.Forms.DataGridViewTextBoxColumn preOpenBid;
-        private System.Windows.Forms.DataGridViewTextBoxColumn preOpenAsk;
-        private System.Windows.Forms.DataGridViewTextBoxColumn askPrice;
-        private System.Windows.Forms.DataGridViewTextBoxColumn askSize;
-        private System.Windows.Forms.DataGridViewTextBoxColumn lastTickerColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn lastPrice;
-        private System.Windows.Forms.DataGridViewTextBoxColumn volume;
-        private System.Windows.Forms.DataGridViewTextBoxColumn closeTickerColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn openTickerColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn highTickerColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn lowTickerColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn futuresOpenInterestTickerColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn avgOptVolumeTickerColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn shortableSharesTickerColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn estimatedIPOMidpointTickerColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn finalIPOLastTickerColumn;
         private System.Windows.Forms.TextBox textBoxWshTotalLimit;
         private System.Windows.Forms.Label labelWshTotalLimit;
         private System.Windows.Forms.TextBox textBoxWshEndDate;
@@ -8683,6 +8597,28 @@ namespace IBSampleApp
         private System.Windows.Forms.DataGridViewTextBoxColumn symbolSamplesDerivativeSecTypes;
         private System.Windows.Forms.DataGridViewTextBoxColumn symbolSamplesDescription;
         private System.Windows.Forms.DataGridViewTextBoxColumn symbolSamplesIssuerId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn marketDataContract;
+        private System.Windows.Forms.DataGridViewTextBoxColumn marketDataTypeTickerColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn bidSize;
+        private System.Windows.Forms.DataGridViewTextBoxColumn bidPrice;
+        private System.Windows.Forms.DataGridViewTextBoxColumn preOpenBid;
+        private System.Windows.Forms.DataGridViewTextBoxColumn preOpenAsk;
+        private System.Windows.Forms.DataGridViewTextBoxColumn askPrice;
+        private System.Windows.Forms.DataGridViewTextBoxColumn askSize;
+        private System.Windows.Forms.DataGridViewTextBoxColumn lastTickerColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn lastPrice;
+        private System.Windows.Forms.DataGridViewTextBoxColumn volume;
+        private System.Windows.Forms.DataGridViewTextBoxColumn closeTickerColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn openTickerColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn highTickerColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn lowTickerColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn futuresOpenInterestTickerColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn avgOptVolumeTickerColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn shortableSharesTickerColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn estimatedIPOMidpointTickerColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn finalIPOLastTickerColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn yieldBidTickerColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn yieldAskTickerColumn;
     }
 }
 
