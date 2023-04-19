@@ -859,7 +859,6 @@ Module MainModule
         '! [order_conditioning_activate]
         Dim mkt As Order = OrderSamples.MarketOrder("BUY", 100)
         'Order will become active if conditioning criteria Is met
-        mkt.ConditionsCancelOrder = True
         mkt.Conditions.Add(OrderSamples.PriceCondition(208813720, "SMART", 600, False, False))
         mkt.Conditions.Add(OrderSamples.ExecutionCondition("EUR.USD", "CASH", "IDEALPRO", True))
         mkt.Conditions.Add(OrderSamples.MarginCondition(30, True, False))
