@@ -1,4 +1,4 @@
-/*! \page wshe_filters Wall Street Horizon Event filters
+/*! \page wshe_filters Wall Street Horizon Corporate Event filters
 
   The @ref IBApi::EClient::reqWshMetaData function now offers greatly expanded filtering of the Wall Street Horizon Event calendar data via six new fields added to the @ref IBApi::EWrapper::wshEventData class: <b>WshEventData.fillWatchlist</b>, <b>WshEventData.fillPortfolio</b>, <b>WshEventData.fillCompetitors</b>, <b>WshEventData.startDate</b>, <b>WshEventData.endDate</b> and <b>WshEventData.filter</b>.
 
