@@ -931,7 +931,6 @@ namespace Samples
             //! [order_conditioning_activate]
             Order mkt = OrderSamples.MarketOrder("BUY", 100);
             //Order will become active if conditioning criteria is met
-            mkt.ConditionsCancelOrder = true;
             mkt.Conditions.Add(OrderSamples.PriceCondition(208813720, "SMART", 600, false, false));
             mkt.Conditions.Add(OrderSamples.ExecutionCondition("EUR.USD", "CASH", "IDEALPRO", true));
             mkt.Conditions.Add(OrderSamples.MarginCondition(30, true, false));
