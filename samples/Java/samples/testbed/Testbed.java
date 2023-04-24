@@ -542,7 +542,6 @@ public class Testbed {
 		//! [order_conditioning_activate]
 		Order mkt = OrderSamples.MarketOrder("BUY", Decimal.ONE_HUNDRED);
 		//Order will become active if conditioning criteria is met
-		mkt.conditionsCancelOrder(true);
 		mkt.conditions().add(OrderSamples.PriceCondition(208813720, "SMART", 600, false, false));
 		mkt.conditions().add(OrderSamples.ExecutionCondition("EUR.USD", "CASH", "IDEALPRO", true));
 		mkt.conditions().add(OrderSamples.MarginCondition(30, true, false));

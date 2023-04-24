@@ -567,13 +567,13 @@ namespace IBApi
          *      <b>PctVol</b> - Percentage of Volume \n
          *      <b>Twap</b> - TWAP (Time Weighted Average Price) \n
          *      <b>Vwap</b> - VWAP (Volume Weighted Average Price) \n
-         * <b>For more information about IB's API algorithms, refer to https://www.interactivebrokers.com/en/software/api/apiguide/tables/ibalgo_parameters.htm</b>
+         * <b>For more information about IB's API algorithms, refer to https://interactivebrokers.github.io/tws-api/ibalgos.html</b>
         */
         public string AlgoStrategy { get; set; }
 
         /**
         * @brief The list of parameters for the IB algorithm.\n
-        * <b>For more information about IB's API algorithms, refer to https://www.interactivebrokers.com/en/software/api/apiguide/tables/ibalgo_parameters.htm</b>
+        * <b>For more information about IB's API algorithms, refer to https://interactivebrokers.github.io/tws-api/ibalgos.html</b>
         */
         public List<TagValue> AlgoParams { get; set; }
 
