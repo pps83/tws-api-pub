@@ -21,7 +21,7 @@ Notes for Mac/Unix download:
 
 ### Download latest source, or contribute
 [Learn how to access or contribute to API Beta here](http://interactivebrokers.github.io/api_software_contribute.html)  
- - [API Beta Release Notes](https://www.interactivebrokers.com/en/index.php?f=5061&nhf=T)
+ - [API Beta Release Notes](https://ibkrguides.com/releasenotes/tws-api-beta.htm)
 
 ### Learn
 [View our comprehensive documentation here](http://interactivebrokers.github.io/tws-api/) <br>
