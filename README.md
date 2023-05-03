@@ -4,7 +4,7 @@
 
 ### Downloads
 [API Stable (v1019) and API Latest (v1022) Downloads](http://interactivebrokers.github.io/)    
- - [Release Notes](https://ibkrguides.com/releasenotes/tws-api.htm)
+ - [Release Notes](https://ibkrguides.com/releasenotes/tws-api-production.htm)
 
 Notes:
 - This product includes Intel® Decimal Floating-Point Math Library (in binary form) developed by the Intel Corporation under its license which can be found here https://github.com/InteractiveBrokers/tws-api/blob/master/source/cppclient/client/lib/eula.txt
