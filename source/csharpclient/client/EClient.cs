@@ -981,10 +981,10 @@ namespace IBApi
                     paramsList.AddParameterMax(order.StockRefPrice);
                     paramsList.AddParameterMax(order.Delta);
                     // Volatility orders had specific watermark price attribs in server version 26
-                    double lower = (serverVersion == 26 && order.OrderType.Equals("VOL"))
+                    double lower = (serverVersion == 26 && Util.IsVolOrder(order.OrderType))
                          ? double.MaxValue
                          : order.StockRangeLower;
-                    double upper = (serverVersion == 26 && order.OrderType.Equals("VOL"))
+                    double upper = (serverVersion == 26 && Util.IsVolOrder(order.OrderType))
                          ? double.MaxValue
                          : order.StockRangeUpper;
                     paramsList.AddParameterMax(lower);
@@ -1030,8 +1030,8 @@ namespace IBApi
                     if (serverVersion == 26)
                     {
                         // Volatility orders had specific watermark price attribs in server version 26
-                        double lower = order.OrderType.Equals("VOL") ? order.StockRangeLower : double.MaxValue;
-                        double upper = order.OrderType.Equals("VOL") ? order.StockRangeUpper : double.MaxValue;
+                        double lower = Util.IsVolOrder(order.OrderType) ? order.StockRangeLower : double.MaxValue;
+                        double upper = Util.IsVolOrder(order.OrderType) ? order.StockRangeUpper : double.MaxValue;
                         paramsList.AddParameterMax(lower);
                         paramsList.AddParameterMax(upper);
                     }
@@ -1171,7 +1171,7 @@ namespace IBApi
 
                 if (serverVersion >= MinServerVer.PEGGED_TO_BENCHMARK)
                 {
-                    if (order.OrderType == "PEG BENCH")
+                    if (Util.IsPegBenchOrder(order.OrderType))
                     {
                         paramsList.AddParameter(order.ReferenceContractId);
                         paramsList.AddParameter(order.IsPeggedChangeAmountDecrease);
@@ -1283,7 +1283,7 @@ namespace IBApi
                         paramsList.AddParameterMax(order.MinTradeQty);
                     }
                     bool sendMidOffsets = false;
-                    if (order.OrderType == "PEG BEST")
+                    if (Util.IsPegBestOrder(order.OrderType))
                     {
                         paramsList.AddParameterMax(order.MinCompeteSize);
                         paramsList.AddParameterMax(order.CompeteAgainstBestOffset);
@@ -1292,7 +1292,7 @@ namespace IBApi
                             sendMidOffsets = true;
                         }
                     }
-                    else if (order.OrderType == "PEG MID")
+                    else if (Util.IsPegMidOrder(order.OrderType))
                     {
                         sendMidOffsets = true;
                     }

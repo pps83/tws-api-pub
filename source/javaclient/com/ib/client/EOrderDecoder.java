@@ -542,7 +542,7 @@ public class EOrderDecoder {
 
     public void readPegToBenchParams() throws IOException {
         if (m_serverVersion >= EClient.MIN_SERVER_VER_PEGGED_TO_BENCHMARK) {
-            if (m_order.orderType() == OrderType.PEG_BENCH) {
+            if (Util.IsPegBenchOrder(m_order.orderType())) {
                 m_order.referenceContractId(m_eDecoder.readInt());
                 m_order.isPeggedChangeAmountDecrease(m_eDecoder.readBoolFromInt());
                 m_order.peggedChangeAmount(m_eDecoder.readDouble());

@@ -3627,7 +3627,7 @@ Friend Class MainForm
         appendBooleanFlag(Utils.ListType.ServerResponses, "discretionaryUpToLimitPrice", order.DiscretionaryUpToLimitPrice)
         appendBooleanFlag(Utils.ListType.ServerResponses, "usePriceMgmtAlgo", order.UsePriceMgmtAlgo)
 
-        If order.OrderType = "PEG BENCH" Then
+        If Util.IsPegBenchOrder(order.OrderType) Then
             appendPositiveIntValue(Utils.ListType.ServerResponses, "referenceContractId", order.RefFuturesConId)
             appendBooleanFlag(Utils.ListType.ServerResponses, "isPeggedChangeAmountDecrease", order.IsPeggedChangeAmountDecrease)
             appendValidDoubleValue(Utils.ListType.ServerResponses, "peggedChangeAmount", order.PeggedChangeAmount)

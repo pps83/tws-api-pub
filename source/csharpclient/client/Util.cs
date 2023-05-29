@@ -1,4 +1,4 @@
-﻿/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
@@ -138,6 +138,26 @@ namespace IBApi
         public static decimal GetDecimal(object value)
         {
             return Convert.ToDecimal(((IEnumerable)value).Cast<object>().ToArray()[0]);
+        }
+
+        public static Boolean IsVolOrder(String orderType)
+        {
+            return orderType.Equals("VOL") || orderType.Equals("VOLATILITY") || orderType.Equals("VOLAT");
+        }
+
+        public static Boolean IsPegBenchOrder(String orderType) 
+        {
+            return orderType.Equals("PEG BENCH") || orderType.Equals("PEGBENCH");
+        }
+
+        public static Boolean IsPegMidOrder(String orderType)
+        {
+            return orderType.Equals("PEG MID") || orderType.Equals("PEGMID");
+        }
+
+        public static Boolean IsPegBestOrder(String orderType)
+        {
+            return orderType.Equals("PEG BEST") || orderType.Equals("PEGBEST");
         }
 
     }

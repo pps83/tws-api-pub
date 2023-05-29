@@ -682,7 +682,7 @@ namespace IBApi
         {
             if (serverVersion >= MinServerVer.PEGGED_TO_BENCHMARK)
             {
-                if (order.OrderType == "PEG BENCH")
+                if (Util.IsPegBenchOrder(order.OrderType))
                 {
                     order.ReferenceContractId = eDecoder.ReadInt();
                     order.IsPeggedChangeAmountDecrease = eDecoder.ReadBoolFromInt();

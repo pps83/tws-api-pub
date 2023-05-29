@@ -822,7 +822,7 @@ public class EWrapperMsgGenerator {
         Util.appendBooleanFlag(sb, "discretionaryUpToLimitPrice", order.discretionaryUpToLimitPrice());
         Util.appendBooleanFlag(sb, "usePriceMgmtAlgo", order.usePriceMgmtAlgo());
 
-        if ("PEG BENCH".equals(order.getOrderType())) {
+        if (Util.IsPegBenchOrder(order.orderType())) {
             Util.appendPositiveIntValue(sb, "referenceContractId", order.referenceContractId());
             Util.appendBooleanFlag(sb, "isPeggedChangeAmountDecrease", order.isPeggedChangeAmountDecrease());
             Util.appendValidDoubleValue(sb, "peggedChangeAmount", order.peggedChangeAmount());

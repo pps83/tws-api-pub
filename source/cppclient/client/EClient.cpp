@@ -20,6 +20,7 @@
 #include "ETransport.h"
 #include "FamilyCode.h"
 #include "EClientException.h"
+#include "Utils.h"
 
 #include <sstream>
 #include <iomanip>
@@ -1803,9 +1804,6 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
             ENCODE_FIELD( order.exemptCode);
         }
 
-        // not needed anymore
-        //bool isVolOrder = (order.orderType.CompareNoCase("VOL") == 0);
-
         // srv v19 and above fields
         ENCODE_FIELD( order.ocaType);
         //if( m_serverVersion < 38) {
@@ -1977,7 +1975,7 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
         }
 
         if (m_serverVersion >= MIN_SERVER_VER_PEGGED_TO_BENCHMARK) {
-            if (order.orderType == "PEG BENCH") {
+            if (Utils::isPegBenchOrder(order.orderType)) {
                 ENCODE_FIELD(order.referenceContractId);
                 ENCODE_FIELD(order.isPeggedChangeAmountDecrease);
                 ENCODE_FIELD(order.peggedChangeAmount);
@@ -2070,14 +2068,14 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
                 ENCODE_FIELD_MAX(order.minTradeQty);
             }
             bool sendMidOffsets = false;
-            if (order.orderType == "PEG BEST") {
+            if (Utils::isPegBestOrder(order.orderType)) {
                 ENCODE_FIELD_MAX(order.minCompeteSize);
                 ENCODE_FIELD_MAX(order.competeAgainstBestOffset);
                 if (order.competeAgainstBestOffset == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID) {
                     sendMidOffsets = true;
                 }
             } 
-            else if (order.orderType == "PEG MID") {
+            else if (Utils::isPegMidOrder(order.orderType)) {
                 sendMidOffsets = true;
             }
             if (sendMidOffsets) {

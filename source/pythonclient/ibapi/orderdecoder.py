@@ -347,7 +347,7 @@ class OrderDecoder(Object):
         
     def decodePegToBenchParams(self, fields):
         if self.serverVersion >= MIN_SERVER_VER_PEGGED_TO_BENCHMARK:
-            if self.order.orderType == "PEG BENCH":
+            if isPegBenchOrder(self.order.orderType):
                 self.order.referenceContractId = decode(int, fields)
                 self.order.isPeggedChangeAmountDecrease = decode(bool, fields)
                 self.order.peggedChangeAmount = decode(float, fields)
