@@ -180,7 +180,6 @@ namespace IBApi
         public void Close()
         {
             eDisconnect();
-            wrapper.connectionClosed();
         }
 
         /**
