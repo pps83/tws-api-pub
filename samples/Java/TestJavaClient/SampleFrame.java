@@ -874,8 +874,8 @@ class SampleFrame extends JFrame implements EWrapper {
     private void onFinancialAdvisor() {
       faGroupXML = faAliasesXML = null ;
       faError = false ;
-      m_client.requestFA(EClientSocket.GROUPS) ;
-      m_client.requestFA(EClientSocket.ALIASES) ;
+      m_client.requestFA(Types.FADataType.GROUPS) ;
+      m_client.requestFA(Types.FADataType.ALIASES) ;
     }
 
     private void onServerLogging() {
@@ -1437,13 +1437,14 @@ class SampleFrame extends JFrame implements EWrapper {
         m_TWS.addText(xml);
     }
 
-    public void receiveFA(int faDataType, String xml) {
-        displayXML(EWrapperMsgGenerator.FINANCIAL_ADVISOR + " " + EClientSocket.faMsgTypeName(faDataType), xml);
+    public void receiveFA(int faDataTypeInt, String xml) {
+        displayXML(EWrapperMsgGenerator.FINANCIAL_ADVISOR + " " + Types.FADataType.getById(faDataTypeInt), xml);
+        Types.FADataType faDataType = Types.FADataType.getById(faDataTypeInt);
         switch (faDataType) {
-            case EClientSocket.GROUPS:
+            case GROUPS:
                 faGroupXML = xml;
                 break;
-            case EClientSocket.ALIASES:
+            case ALIASES:
                 faAliasesXML = xml;
                 break;
             default:
@@ -1460,8 +1461,8 @@ class SampleFrame extends JFrame implements EWrapper {
             return;
           }
 
-          m_client.replaceFA( 0, EClientSocket.GROUPS, dlg.groupsXML );
-          m_client.replaceFA( 1, EClientSocket.ALIASES, dlg.aliasesXML );
+          m_client.replaceFA( 0, Types.FADataType.GROUPS, dlg.groupsXML );
+          m_client.replaceFA( 1, Types.FADataType.ALIASES, dlg.aliasesXML );
 
       }
     }
