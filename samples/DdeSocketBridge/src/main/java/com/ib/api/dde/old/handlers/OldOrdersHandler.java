@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.old.handlers;
@@ -255,13 +255,13 @@ public class OldOrdersHandler extends OrdersHandler {
             if (Utils.isNotNull(token)){
                 order.orderType(token);
             }
-            if (OldUtils.hasLmtPrice(order.getOrderType())) {
+            if (OldUtils.hasLmtPrice(order.orderType())) {
                 token = getParameter(st);
                 if (Utils.isNotNull(token)){
                     order.lmtPrice(getDoubleFromString(token));
                 }
             }
-            if (OldUtils.hasAuxPrice(order.getOrderType())) {
+            if (OldUtils.hasAuxPrice(order.orderType())) {
                 token = getParameter(st);
                 if (Utils.isNotNull(token)){
                     order.auxPrice(getDoubleFromString(token));

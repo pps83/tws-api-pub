@@ -3,6 +3,7 @@
 
 #include "StdAfx.h"
 #include "EOrderDecoder.h"
+#include "Utils.h"
 
 #include <string.h>
 #include <cstdlib>
@@ -573,7 +574,7 @@ bool EOrderDecoder::decodeVolRandomizeFlags(const char*& ptr, const char* endPtr
 
 bool EOrderDecoder::decodePegBenchParams(const char*& ptr, const char* endPtr) {
     if (m_serverVersion >= MIN_SERVER_VER_PEGGED_TO_BENCHMARK) {
-        if (m_order->orderType == "PEG BENCH") {
+        if (Utils::isPegBenchOrder(m_order->orderType)) {
             DECODE_FIELD( m_order->referenceContractId);
             DECODE_FIELD( m_order->isPeggedChangeAmountDecrease);
             DECODE_FIELD( m_order->peggedChangeAmount);

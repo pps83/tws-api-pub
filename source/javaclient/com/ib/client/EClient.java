@@ -1914,10 +1914,10 @@ public abstract class EClient {
                b.sendMax( order.stockRefPrice());
                b.sendMax( order.delta());
         	   // Volatility orders had specific watermark price attribs in server version 26
-        	   double lower = (m_serverVersion == 26 && order.getOrderType().equals("VOL"))
+        	   double lower = (m_serverVersion == 26 && Util.IsVolOrder(order.orderType()))
         	   		? Double.MAX_VALUE
         	   		: order.stockRangeLower();
-        	   double upper = (m_serverVersion == 26 && order.getOrderType().equals("VOL"))
+        	   double upper = (m_serverVersion == 26 && Util.IsVolOrder(order.orderType()))
    	   				? Double.MAX_VALUE
    	   				: order.stockRangeUpper();
                b.sendMax( lower);
@@ -1954,8 +1954,8 @@ public abstract class EClient {
                b.send( order.continuousUpdate());
                if (m_serverVersion == 26) {
             	   // Volatility orders had specific watermark price attribs in server version 26
-            	   double lower = order.getOrderType().equals("VOL") ? order.stockRangeLower() : Double.MAX_VALUE;
-            	   double upper = order.getOrderType().equals("VOL") ? order.stockRangeUpper() : Double.MAX_VALUE;
+            	   double lower = Util.IsVolOrder(order.orderType()) ? order.stockRangeLower() : Double.MAX_VALUE;
+            	   double upper = Util.IsVolOrder(order.orderType()) ? order.stockRangeUpper() : Double.MAX_VALUE;
                    b.sendMax( lower);
                    b.sendMax( upper);
                }
@@ -2068,7 +2068,7 @@ public abstract class EClient {
            }
            
            if (m_serverVersion >= MIN_SERVER_VER_PEGGED_TO_BENCHMARK) {
-        	   if (order.orderType() == OrderType.PEG_BENCH) {
+        	   if (Util.IsPegBenchOrder(order.orderType())) {
         		   b.send(order.referenceContractId());
         		   b.send(order.isPeggedChangeAmountDecrease());
         		   b.send(order.peggedChangeAmount());
@@ -2163,13 +2163,13 @@ public abstract class EClient {
                    b.sendMax(order.minTradeQty());
                }
                boolean sendMidOffsets = false;
-               if (order.orderType().equals(OrderType.PEG_BEST)) {
+               if (Util.IsPegBestOrder(order.orderType())) {
                    b.sendMax(order.minCompeteSize());
                    b.sendMax(order.competeAgainstBestOffset());
                    if (order.isCompeteAgainstBestOffsetUpToMid()) {
                        sendMidOffsets = true;
                    }
-               } else if (order.orderType().equals(OrderType.PEG_MID)) {
+               } else if (Util.IsPegMidOrder(order.orderType())) {
                    sendMidOffsets = true;
                }
                if (sendMidOffsets) {

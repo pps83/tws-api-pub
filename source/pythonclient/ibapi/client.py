@@ -26,7 +26,7 @@ from ibapi.order import Order, COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID
 from ibapi.execution import ExecutionFilter
 from ibapi.scanner import ScannerSubscription
 from ibapi.comm import (make_field, make_field_handle_empty)
-from ibapi.utils import (current_fn_name, BadMessage)
+from ibapi.utils import (current_fn_name, BadMessage, isPegBenchOrder, isPegMidOrder, isPegBestOrder)
 from ibapi.errors import * #@UnusedWildImport
 from ibapi.server_versions import * # @UnusedWildImport
 from ibapi.utils import ClientException
@@ -1259,9 +1259,6 @@ class EClient(object):
             if self.serverVersion() >= MIN_SERVER_VER_SSHORTX_OLD:
                 flds.append(make_field( order.exemptCode))
     
-            # not needed anymore
-            #bool isVolOrder = (order.orderType.CompareNoCase("VOL") == 0)
-    
             # srv v19 and above fields
             flds.append(make_field( order.ocaType))
             #if( self.serverVersion() < 38) {
@@ -1394,7 +1391,7 @@ class EClient(object):
                     make_field(order.randomizePrice)]
     
             if self.serverVersion() >= MIN_SERVER_VER_PEGGED_TO_BENCHMARK:
-                if order.orderType == "PEG BENCH":
+                if isPegBenchOrder(order.orderType):
                     flds += [make_field(order.referenceContractId),
                         make_field(order.isPeggedChangeAmountDecrease),
                         make_field(order.peggedChangeAmount),
@@ -1468,12 +1465,12 @@ class EClient(object):
                 sendMidOffsets = False
                 if contract.exchange == "IBKRATS":
                     flds.append(make_field_handle_empty(order.minTradeQty))
-                if order.orderType == "PEG BEST":
+                if isPegBestOrder(order.orderType):
                     flds.append(make_field_handle_empty(order.minCompeteSize))
                     flds.append(make_field_handle_empty(order.competeAgainstBestOffset))
                     if order.competeAgainstBestOffset == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID:
                         sendMidOffsets = True
-                elif order.orderType == "PEG MID":
+                elif isPegMidOrder(order.orderType):
                         sendMidOffsets = True
                 if sendMidOffsets:
                     flds.append(make_field_handle_empty(order.midOffsetAtWhole))

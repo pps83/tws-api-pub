@@ -490,7 +490,7 @@ namespace IBSampleApp
 
             contractSearchControl1.Contract = c;
 
-            if (order.OrderType == "PEG BENCH")
+            if (Util.IsPegBenchOrder(order.OrderType))
             {
                 tbStartingPrice.Text = doubleToStr(order.StartingPrice);
                 tbStartingReferencePrice.Text = doubleToStr(order.StockRefPrice);

@@ -1,9 +1,10 @@
-﻿/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 
@@ -19,7 +20,7 @@ namespace IBApi
 
         public static string NormalizeString(string str)
         {
-            return str != null ? str : "";
+            return str != null ? str : string.Empty;
         }
 
         public static int StringCompare(string lhs, string rhs)
@@ -31,7 +32,7 @@ namespace IBApi
         {
             string normalisedLhs = NormalizeString(lhs);
             string normalisedRhs = NormalizeString(rhs);
-            return string.Compare(normalisedLhs, normalisedRhs, true); 
+            return string.Compare(normalisedLhs, normalisedRhs, true);
         }
 
         public static bool VectorEqualsUnordered<T>(List<T> lhs, List<T> rhs)
@@ -79,32 +80,32 @@ namespace IBApi
 
         public static string IntMaxString(int value)
         {
-            return (value == int.MaxValue) ? "" : "" + value;
+            return (value == int.MaxValue) ? string.Empty : string.Empty + value;
         }
 
         public static string LongMaxString(long value)
         {
-            return (value == long.MaxValue) ? "" : "" + value;
+            return (value == long.MaxValue) ? string.Empty : string.Empty + value;
         }
 
         public static string DoubleMaxString(double value)
         {
-            return DoubleMaxString(value, "");
+            return DoubleMaxString(value, string.Empty);
         }
 
-        public static string DoubleMaxString(double d, String def)
+        public static string DoubleMaxString(double d, string def)
         {
             return d != double.MaxValue ? d.ToString("0.########") : def;
         }
 
         public static string DecimalMaxString(decimal value)
         {
-            return (value == decimal.MaxValue) ? "" : "" + value;
+            return (value == decimal.MaxValue) ? string.Empty : string.Empty + value;
         }
 
         public static string DecimalMaxStringNoZero(decimal value)
         {
-            return (value == decimal.MaxValue || value == 0) ? "" : "" + value;
+            return (value == decimal.MaxValue || value == 0) ? string.Empty : string.Empty + value;
         }
 
         public static string UnixSecondsToString(long seconds, string format)
@@ -114,7 +115,7 @@ namespace IBApi
 
         public static string formatDoubleString(string str)
         {
-            return string.IsNullOrEmpty(str) ? "" : Util.DoubleMaxString(double.Parse(str));
+            return string.IsNullOrEmpty(str) ? string.Empty : Util.DoubleMaxString(double.Parse(str));
         }
 
         public static string TagValueListToString(List<TagValue> options)
@@ -125,14 +126,14 @@ namespace IBApi
             for (int i = 0; i < tagValuesCount; i++)
             {
                 TagValue tagValue = options[i];
-                tagValuesStr.Append(tagValue.Tag).Append("=").Append(tagValue.Value).Append(";");
+                tagValuesStr.Append(tagValue.Tag).Append('=').Append(tagValue.Value).Append(';');
             }
 
             return tagValuesStr.ToString();
         }
         public static decimal StringToDecimal(string str)
         {
-            return !string.IsNullOrEmpty(str) && !str.Equals("9223372036854775807") && !str.Equals("2147483647") && !str.Equals("1.7976931348623157E308") ? Decimal.Parse(str) : decimal.MaxValue;
+            return !string.IsNullOrEmpty(str) && !str.Equals("9223372036854775807") && !str.Equals("2147483647") && !str.Equals("1.7976931348623157E308") ? decimal.Parse(str, NumberFormatInfo.InvariantInfo) : decimal.MaxValue;
         }
 
         public static decimal GetDecimal(object value)
@@ -140,5 +141,24 @@ namespace IBApi
             return Convert.ToDecimal(((IEnumerable)value).Cast<object>().ToArray()[0]);
         }
 
+        public static bool IsVolOrder(string orderType)
+        {
+            return orderType.Equals("VOL") || orderType.Equals("VOLATILITY") || orderType.Equals("VOLAT");
+        }
+
+        public static bool IsPegBenchOrder(string orderType)
+        {
+            return orderType.Equals("PEG BENCH") || orderType.Equals("PEGBENCH");
+        }
+
+        public static bool IsPegMidOrder(string orderType)
+        {
+            return orderType.Equals("PEG MID") || orderType.Equals("PEGMID");
+        }
+
+        public static bool IsPegBestOrder(string orderType)
+        {
+            return orderType.Equals("PEG BEST") || orderType.Equals("PEGBEST");
+        }
     }
 }
