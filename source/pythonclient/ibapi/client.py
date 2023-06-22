@@ -1263,7 +1263,7 @@ class EClient(object):
             flds.append(make_field( order.ocaType))
             #if( self.serverVersion() < 38) {
             # will never happen
-            #      send( /* order.rthOnly */ false);
+            #      send( /* order.rthOnly */ false)
             #}
             flds += [make_field( order.rule80A),
                 make_field( order.settlingFirm),
@@ -1462,16 +1462,16 @@ class EClient(object):
                 flds.append(make_field(order.manualOrderTime))
 
             if self.serverVersion() >= MIN_SERVER_VER_PEGBEST_PEGMID_OFFSETS:
-                sendMidOffsets = False;
+                sendMidOffsets = False
                 if contract.exchange == "IBKRATS":
                     flds.append(make_field_handle_empty(order.minTradeQty))
                 if isPegBestOrder(order.orderType):
                     flds.append(make_field_handle_empty(order.minCompeteSize))
                     flds.append(make_field_handle_empty(order.competeAgainstBestOffset))
                     if order.competeAgainstBestOffset == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID:
-                        sendMidOffsets = True;
+                        sendMidOffsets = True
                 elif isPegMidOrder(order.orderType):
-                        sendMidOffsets = True;
+                        sendMidOffsets = True
                 if sendMidOffsets:
                     flds.append(make_field_handle_empty(order.midOffsetAtWhole))
                     flds.append(make_field_handle_empty(order.midOffsetAtHalf))

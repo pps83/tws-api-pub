@@ -39,4 +39,4 @@ SOCKET_EXCEPTION = CodeMsgPair(509, "Exception caught while reading socket - ")
 FAIL_CREATE_SOCK = CodeMsgPair(520, "Failed to create socket")
 SSL_FAIL = CodeMsgPair(530, "SSL specific error: ")
 INVALID_SYMBOL = CodeMsgPair(579, "Invalid symbol in string - ")
-FA_PROFILE_NOT_SUPPORTED = CodeMsgPair(585, "FA Profile is not supported anymore, use FA Group instead - ");
+FA_PROFILE_NOT_SUPPORTED = CodeMsgPair(585, "FA Profile is not supported anymore, use FA Group instead - ")
