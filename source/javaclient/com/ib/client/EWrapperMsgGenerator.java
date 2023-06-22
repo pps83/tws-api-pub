@@ -266,7 +266,7 @@ public class EWrapperMsgGenerator {
     }
     
     public static String receiveFA(int faDataType, String xml) {
-    	return FINANCIAL_ADVISOR + " " + EClient.faMsgTypeName(faDataType) + " " + xml;
+        return FINANCIAL_ADVISOR + " " + Types.FADataType.getById(faDataType) + " " + xml;
     }
     
     public static String historicalData(int reqId, String date, double open, double high, double low,
