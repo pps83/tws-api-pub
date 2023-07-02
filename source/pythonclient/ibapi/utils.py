@@ -1,5 +1,5 @@
 """
-Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
@@ -139,3 +139,12 @@ def isAsciiPrintable(val):
 
 def decimalMaxString(val: Decimal):
     return "{:f}".format(val) if val != UNSET_DECIMAL else ""
+
+def isPegBenchOrder(orderType: str):
+    return orderType == "PEG BENCH" or orderType == "PEGBENCH"
+
+def isPegMidOrder(orderType: str):
+    return orderType == "PEG MID" or orderType == "PEGMID"
+
+def isPegBestOrder(orderType: str):
+    return orderType == "PEG BEST" or orderType == "PEGBEST"

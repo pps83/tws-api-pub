@@ -252,6 +252,7 @@
     <ClCompile Include="SoftDollarTier.cpp" />
     <ClCompile Include="StdAfx.cpp" />
     <ClCompile Include="TimeCondition.cpp" />
+    <ClCompile Include="Utils.cpp" />
     <ClCompile Include="VolumeCondition.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -317,6 +318,7 @@
     <ClInclude Include="TickAttribLast.h" />
     <ClInclude Include="TimeCondition.h" />
     <ClInclude Include="TwsSocketClientErrors.h" />
+    <ClInclude Include="Utils.h" />
     <ClInclude Include="VolumeCondition.h" />
     <ClInclude Include="WshEventData.h" />
   </ItemGroup>

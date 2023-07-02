@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using System;
 using System.Net;
@@ -28,7 +28,7 @@ namespace IBApi
         protected bool extraAuth;
         protected bool useV100Plus = true;
 
-        internal bool UseV100Plus => useV100Plus;
+        internal bool UseV100Plus { get { return useV100Plus; } }
 
         private string connectOptions = "";
         protected bool allowRedirect;
@@ -75,23 +75,32 @@ namespace IBApi
         /**
          * @brief Reference to the EWrapper implementing object.
          */
-        public EWrapper Wrapper => wrapper;
+        public EWrapper Wrapper
+        {
+            get { return wrapper; }
+        }
 
-        public bool AllowRedirect { get => allowRedirect; set => allowRedirect = value; }
+        public bool AllowRedirect { get { return allowRedirect; } set { allowRedirect = value; } }
 
         /**
          * @brief returns the Host's version. Some of the API functionality might not be available in older Hosts and therefore it is essential to keep the TWS/Gateway as up to date as possible.
          */
-        public int ServerVersion => serverVersion;
+        public int ServerVersion
+        {
+            get { return serverVersion; }
+        }
 
         /**
          * @brief Indicates whether the API-TWS connection has been closed.
          * Note: This function is not automatically invoked and must be by the API client.
          * @returns true if connection has been established, false if it has not.
          */
-        public bool IsConnected() => isConnected;
+        public bool IsConnected()
+        {
+            return isConnected;
+        }
 
-		public string ServerTime { get; protected set; }
+        public string ServerTime { get; protected set; }
 
         /**
          * @brief Establishes a connection to the designated Host.
@@ -171,7 +180,6 @@ namespace IBApi
         public void Close()
         {
             eDisconnect();
-            wrapper.connectionClosed();
         }
 
         /**
@@ -195,9 +203,10 @@ namespace IBApi
             }
 
 
-			tcpStream?.Close();
+            if (tcpStream != null)
+                tcpStream.Close();
 
-			if (resetState)
+            if (resetState)
             {
                 wrapper.connectionClosed();
             }
@@ -930,7 +939,10 @@ namespace IBApi
                     paramsList.AddParameter(order.FaGroup);
                     paramsList.AddParameter(order.FaMethod);
                     paramsList.AddParameter(order.FaPercentage);
-                    paramsList.AddParameter(order.FaProfile);
+                    if (serverVersion < MinServerVer.MIN_SERVER_VER_FA_PROFILE_DESUPPORT)
+                    {
+                        paramsList.AddParameter(""); // send deprecated faProfile field
+                    }
                 }
 
                 if (serverVersion >= MinServerVer.MODELS_SUPPORT)
@@ -968,10 +980,10 @@ namespace IBApi
                     paramsList.AddParameterMax(order.StockRefPrice);
                     paramsList.AddParameterMax(order.Delta);
                     // Volatility orders had specific watermark price attribs in server version 26
-                    double lower = (serverVersion == 26 && order.OrderType.Equals("VOL", StringComparison.Ordinal))
+                    double lower = (serverVersion == 26 && Util.IsVolOrder(order.OrderType))
                          ? double.MaxValue
                          : order.StockRangeLower;
-                    double upper = (serverVersion == 26 && order.OrderType.Equals("VOL", StringComparison.Ordinal))
+                    double upper = (serverVersion == 26 && Util.IsVolOrder(order.OrderType))
                          ? double.MaxValue
                          : order.StockRangeUpper;
                     paramsList.AddParameterMax(lower);
@@ -989,7 +1001,7 @@ namespace IBApi
                     paramsList.AddParameterMax(order.VolatilityType);
                     if (serverVersion < 28)
                     {
-                        bool isDeltaNeutralTypeMKT = string.Equals("MKT", order.DeltaNeutralOrderType, StringComparison.OrdinalIgnoreCase);
+                        bool isDeltaNeutralTypeMKT = (string.Compare("MKT", order.DeltaNeutralOrderType, true) == 0);
                         paramsList.AddParameter(isDeltaNeutralTypeMKT);
                     }
                     else
@@ -1017,8 +1029,8 @@ namespace IBApi
                     if (serverVersion == 26)
                     {
                         // Volatility orders had specific watermark price attribs in server version 26
-                        double lower = order.OrderType.Equals("VOL", StringComparison.Ordinal) ? order.StockRangeLower : double.MaxValue;
-                        double upper = order.OrderType.Equals("VOL", StringComparison.Ordinal) ? order.StockRangeUpper : double.MaxValue;
+                        double lower = Util.IsVolOrder(order.OrderType) ? order.StockRangeLower : double.MaxValue;
+                        double upper = Util.IsVolOrder(order.OrderType) ? order.StockRangeUpper : double.MaxValue;
                         paramsList.AddParameterMax(lower);
                         paramsList.AddParameterMax(upper);
                     }
@@ -1158,7 +1170,7 @@ namespace IBApi
 
                 if (serverVersion >= MinServerVer.PEGGED_TO_BENCHMARK)
                 {
-                    if (order.OrderType == "PEG BENCH")
+                    if (Util.IsPegBenchOrder(order.OrderType))
                     {
                         paramsList.AddParameter(order.ReferenceContractId);
                         paramsList.AddParameter(order.IsPeggedChangeAmountDecrease);
@@ -1270,7 +1282,7 @@ namespace IBApi
                         paramsList.AddParameterMax(order.MinTradeQty);
                     }
                     bool sendMidOffsets = false;
-                    if (order.OrderType == "PEG BEST")
+                    if (Util.IsPegBestOrder(order.OrderType))
                     {
                         paramsList.AddParameterMax(order.MinCompeteSize);
                         paramsList.AddParameterMax(order.CompeteAgainstBestOffset);
@@ -1279,7 +1291,7 @@ namespace IBApi
                             sendMidOffsets = true;
                         }
                     }
-                    else if (order.OrderType == "PEG MID")
+                    else if (Util.IsPegMidOrder(order.OrderType))
                     {
                         sendMidOffsets = true;
                     }
@@ -1303,10 +1315,9 @@ namespace IBApi
          * @brief Replaces Financial Advisor's settings
          * A Financial Advisor can define three different configurations:
          *    1. Groups: offer traders a way to create a group of accounts and apply a single allocation method to all accounts in the group.
-         *    2. Profiles: let you allocate shares on an account-by-account basis using a predefined calculation value.
          *    3. Account Aliases: let you easily identify the accounts by meaningful names rather than account numbers.
          * More information at https://www.interactivebrokers.com/en/?f=%2Fen%2Fsoftware%2Fpdfhighlights%2FPDF-AdvisorAllocations.php%3Fib_entity%3Dllc
-         * @param faDataType the configuration to change. Set to 1, 2 or 3 as defined above.
+         * @param faDataType the configuration to change. Set to 1 or 3 as defined above.
          * @param xml the xml-formatted configuration string
          * @sa requestFA
          */
@@ -1314,6 +1325,12 @@ namespace IBApi
         {
             if (!CheckConnection())
                 return;
+
+            if (serverVersion >= MinServerVer.MIN_SERVER_VER_FA_PROFILE_DESUPPORT && faDataType == 2)
+            {
+                wrapper.error(reqId, EClientErrors.FA_PROFILE_NOT_SUPPORTED.Code, EClientErrors.FA_PROFILE_NOT_SUPPORTED.Message, "");
+                return;
+            }
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -1342,16 +1359,22 @@ namespace IBApi
          * @brief Requests the FA configuration
          * A Financial Advisor can define three different configurations:
          *      1. Groups: offer traders a way to create a group of accounts and apply a single allocation method to all accounts in the group.
-         *      2. Profiles: let you allocate shares on an account-by-account basis using a predefined calculation value.
          *      3. Account Aliases: let you easily identify the accounts by meaningful names rather than account numbers.
          * More information at https://www.interactivebrokers.com/en/?f=%2Fen%2Fsoftware%2Fpdfhighlights%2FPDF-AdvisorAllocations.php%3Fib_entity%3Dllc
-         * @param faDataType the configuration to change. Set to 1, 2 or 3 as defined above.
+         * @param faDataType the configuration to change. Set to 1 or 3 as defined above.
          * @sa replaceFA
          */
         public void requestFA(int faDataType)
         {
             if (!CheckConnection())
                 return;
+
+            if (serverVersion >= MinServerVer.MIN_SERVER_VER_FA_PROFILE_DESUPPORT && faDataType == 2)
+            {
+                wrapper.error(IncomingMessage.NotValid, EClientErrors.FA_PROFILE_NOT_SUPPORTED.Code, EClientErrors.FA_PROFILE_NOT_SUPPORTED.Message, "");
+                return;
+            }
+
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -1825,7 +1848,7 @@ namespace IBApi
                     return;
             }
 
-            if (!IsEmpty(whatToShow) && whatToShow.Equals("SCHEDULE", StringComparison.Ordinal))
+            if (!IsEmpty(whatToShow) && whatToShow.Equals("SCHEDULE"))
             {
                 if (!CheckServerVersion(tickerId, MinServerVer.HISTORICAL_SCHEDULE, " It does not support requesting of historical schedule."))
                     return;
@@ -2048,7 +2071,7 @@ namespace IBApi
                     paramsList.AddParameter(contract.TradingClass);
                 }
 
-                if (serverVersion >= 8 && Constants.BagSecType.Equals(contract.SecType, StringComparison.Ordinal))
+                if (serverVersion >= 8 && Constants.BagSecType.Equals(contract.SecType))
                 {
                     if (contract.ComboLegs == null)
                     {
@@ -2387,15 +2410,18 @@ namespace IBApi
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQSCANNERPARAMETERS);
         }
 
-		/**
+        /**
          * @brief Starts a subscription to market scan results based on the provided parameters.
          * @param reqId the request's identifier
          * @param subscription summary of the scanner subscription including its filters.
          * @sa reqScannerParameters, ScannerSubscription, EWrapper::scannerData
          */
-		public void reqScannerSubscription(int reqId, ScannerSubscription subscription, List<TagValue> scannerSubscriptionOptions, List<TagValue> scannerSubscriptionFilterOptions) => reqScannerSubscription(reqId, subscription, Util.TagValueListToString(scannerSubscriptionOptions), Util.TagValueListToString(scannerSubscriptionFilterOptions));
+        public void reqScannerSubscription(int reqId, ScannerSubscription subscription, List<TagValue> scannerSubscriptionOptions, List<TagValue> scannerSubscriptionFilterOptions)
+        {
+            reqScannerSubscription(reqId, subscription, Util.TagValueListToString(scannerSubscriptionOptions), Util.TagValueListToString(scannerSubscriptionFilterOptions));
+        }
 
-		public void reqScannerSubscription(int reqId, ScannerSubscription subscription, string scannerSubscriptionOptions, string scannerSubscriptionFilterOptions)
+        public void reqScannerSubscription(int reqId, ScannerSubscription subscription, string scannerSubscriptionOptions, string scannerSubscriptionFilterOptions)
         {
             if (!CheckConnection())
                 return;
@@ -3604,13 +3630,22 @@ namespace IBApi
             CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQ_USER_INFO);
         }
 
-		protected bool CheckServerVersion(int requiredVersion) => CheckServerVersion(requiredVersion, "");
+        protected bool CheckServerVersion(int requiredVersion)
+        {
+            return CheckServerVersion(requiredVersion, "");
+        }
 
-		protected bool CheckServerVersion(int requestId, int requiredVersion) => CheckServerVersion(requestId, requiredVersion, "");
+        protected bool CheckServerVersion(int requestId, int requiredVersion)
+        {
+            return CheckServerVersion(requestId, requiredVersion, "");
+        }
 
-		protected bool CheckServerVersion(int requiredVersion, string updatetail) => CheckServerVersion(IncomingMessage.NotValid, requiredVersion, updatetail);
+        protected bool CheckServerVersion(int requiredVersion, string updatetail)
+        {
+            return CheckServerVersion(IncomingMessage.NotValid, requiredVersion, updatetail);
+        }
 
-		protected bool CheckServerVersion(int tickerId, int requiredVersion, string updatetail)
+        protected bool CheckServerVersion(int tickerId, int requiredVersion, string updatetail)
         {
             if (serverVersion < requiredVersion)
             {
@@ -3620,9 +3655,12 @@ namespace IBApi
             return true;
         }
 
-		protected void CloseAndSend(BinaryWriter paramsList, uint lengthPos, CodeMsgPair error) => CloseAndSend(IncomingMessage.NotValid, paramsList, lengthPos, error);
+        protected void CloseAndSend(BinaryWriter paramsList, uint lengthPos, CodeMsgPair error)
+        {
+            CloseAndSend(IncomingMessage.NotValid, paramsList, lengthPos, error);
+        }
 
-		protected void CloseAndSend(int reqId, BinaryWriter paramsList, uint lengthPos, CodeMsgPair error)
+        protected void CloseAndSend(int reqId, BinaryWriter paramsList, uint lengthPos, CodeMsgPair error)
         {
             try
             {
@@ -3648,15 +3686,27 @@ namespace IBApi
             return true;
         }
 
-		protected void ReportError(int reqId, CodeMsgPair error, string tail) => ReportError(reqId, error.Code, error.Message + tail);
+        protected void ReportError(int reqId, CodeMsgPair error, string tail)
+        {
+            ReportError(reqId, error.Code, error.Message + tail);
+        }
 
-		protected void ReportUpdateTWS(int reqId, string tail) => ReportError(reqId, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
+        protected void ReportUpdateTWS(int reqId, string tail)
+        {
+            ReportError(reqId, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
+        }
 
-		protected void ReportUpdateTWS(string tail) => ReportError(IncomingMessage.NotValid, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
+        protected void ReportUpdateTWS(string tail)
+        {
+            ReportError(IncomingMessage.NotValid, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
+        }
 
-		protected void ReportError(int reqId, int code, string message) => wrapper.error(reqId, code, message, "");
+        protected void ReportError(int reqId, int code, string message)
+        {
+            wrapper.error(reqId, code, message, "");
+        }
 
-		protected void SendCancelRequest(OutgoingMessages msgType, int version, int reqId, CodeMsgPair errorMessage)
+        protected void SendCancelRequest(OutgoingMessages msgType, int version, int reqId, CodeMsgPair errorMessage)
         {
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -4079,29 +4129,42 @@ namespace IBApi
             return true;
         }
 
-		private static bool IsEmpty(string str) => Util.StringIsEmpty(str);
+        private bool IsEmpty(string str)
+        {
+            return Util.StringIsEmpty(str);
+        }
 
-		private static bool StringsAreEqual(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+        private bool StringsAreEqual(string a, string b)
+        {
+            return string.Compare(a, b, true) == 0;
+        }
 
-		public bool IsDataAvailable()
+        public bool IsDataAvailable()
         {
             if (!isConnected) return false;
 
+            var networkStream = tcpStream as NetworkStream;
 
-            return !(tcpStream is NetworkStream networkStream) || networkStream.DataAvailable;
+            return networkStream == null || networkStream.DataAvailable;
         }
 
-		public int ReadInt() => IPAddress.NetworkToHostOrder(new BinaryReader(tcpStream).ReadInt32());
+        public int ReadInt()
+        {
+            return IPAddress.NetworkToHostOrder(new BinaryReader(tcpStream).ReadInt32());
+        }
 
-		public byte[] ReadAtLeastNBytes(int msgSize)
+        public byte[] ReadAtLeastNBytes(int msgSize)
         {
             var buf = new byte[msgSize];
 
             return buf.Take(tcpStream.Read(buf, 0, msgSize)).ToArray();
         }
 
-		public byte[] ReadByteArray(int msgSize) => new BinaryReader(tcpStream).ReadBytes(msgSize);
+        public byte[] ReadByteArray(int msgSize)
+        {
+            return new BinaryReader(tcpStream).ReadBytes(msgSize);
+        }
 
-		public bool AsyncEConnect { get; set; }
+        public bool AsyncEConnect { get; set; }
     }
 }

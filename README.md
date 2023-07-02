@@ -3,8 +3,8 @@
 </a>
 
 ### Downloads
-[API Stable (v981) and API Latest (v1016) Downloads](http://interactivebrokers.github.io/)    
- - [Release Notes](https://www.interactivebrokers.com/en/index.php?f=24356)
+[API Stable (v1019) and API Latest (v1022) Downloads](http://interactivebrokers.github.io/)    
+ - [Release Notes](https://ibkrguides.com/releasenotes/tws-api-production.htm)
 
 Notes:
 - This product includes Intel® Decimal Floating-Point Math Library (in binary form) developed by the Intel Corporation under its license which can be found here https://github.com/InteractiveBrokers/tws-api/blob/master/source/cppclient/client/lib/eula.txt
@@ -21,7 +21,7 @@ Notes for Mac/Unix download:
 
 ### Download latest source, or contribute
 [Learn how to access or contribute to API Beta here](http://interactivebrokers.github.io/api_software_contribute.html)  
- - [API Beta Release Notes](https://www.interactivebrokers.com/en/index.php?f=5061&nhf=T)
+ - [API Beta Release Notes](https://ibkrguides.com/releasenotes/tws-api-beta.htm)
 
 ### Learn
 [View our comprehensive documentation here](http://interactivebrokers.github.io/tws-api/) <br>

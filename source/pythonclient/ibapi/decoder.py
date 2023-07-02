@@ -346,7 +346,7 @@ class Decoder(Object):
     def processBondContractDataMsg(self, fields):
 
         next(fields)
-        version = 6;
+        version = 6
         if self.serverVersion < MIN_SERVER_VER_SIZE_RULES:
             version = decode(int, fields)
 

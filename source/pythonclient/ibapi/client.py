@@ -1,5 +1,5 @@
 """
-Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
@@ -26,7 +26,7 @@ from ibapi.order import Order, COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID
 from ibapi.execution import ExecutionFilter
 from ibapi.scanner import ScannerSubscription
 from ibapi.comm import (make_field, make_field_handle_empty)
-from ibapi.utils import (current_fn_name, BadMessage)
+from ibapi.utils import (current_fn_name, BadMessage, isPegBenchOrder, isPegMidOrder, isPegBestOrder)
 from ibapi.errors import * #@UnusedWildImport
 from ibapi.server_versions import * # @UnusedWildImport
 from ibapi.utils import ClientException
@@ -1246,8 +1246,9 @@ class EClient(object):
     
                 make_field( order.faGroup),      # srv v13 and above
                 make_field( order.faMethod),     # srv v13 and above
-                make_field( order.faPercentage), # srv v13 and above
-                make_field( order.faProfile)]    # srv v13 and above
+                make_field( order.faPercentage)] # srv v13 and above
+            if self.serverVersion() < MIN_SERVER_VER_FA_PROFILE_DESUPPORT:
+                flds.append(make_field( "")) # send deprecated faProfile field
     
             if self.serverVersion() >= MIN_SERVER_VER_MODELS_SUPPORT:
                 flds.append(make_field( order.modelCode))
@@ -1258,14 +1259,11 @@ class EClient(object):
             if self.serverVersion() >= MIN_SERVER_VER_SSHORTX_OLD:
                 flds.append(make_field( order.exemptCode))
     
-            # not needed anymore
-            #bool isVolOrder = (order.orderType.CompareNoCase("VOL") == 0)
-    
             # srv v19 and above fields
             flds.append(make_field( order.ocaType))
             #if( self.serverVersion() < 38) {
             # will never happen
-            #      send( /* order.rthOnly */ false);
+            #      send( /* order.rthOnly */ false)
             #}
             flds += [make_field( order.rule80A),
                 make_field( order.settlingFirm),
@@ -1393,7 +1391,7 @@ class EClient(object):
                     make_field(order.randomizePrice)]
     
             if self.serverVersion() >= MIN_SERVER_VER_PEGGED_TO_BENCHMARK:
-                if order.orderType == "PEG BENCH":
+                if isPegBenchOrder(order.orderType):
                     flds += [make_field(order.referenceContractId),
                         make_field(order.isPeggedChangeAmountDecrease),
                         make_field(order.peggedChangeAmount),
@@ -1464,16 +1462,16 @@ class EClient(object):
                 flds.append(make_field(order.manualOrderTime))
 
             if self.serverVersion() >= MIN_SERVER_VER_PEGBEST_PEGMID_OFFSETS:
-                sendMidOffsets = False;
+                sendMidOffsets = False
                 if contract.exchange == "IBKRATS":
                     flds.append(make_field_handle_empty(order.minTradeQty))
-                if order.orderType == "PEG BEST":
+                if isPegBestOrder(order.orderType):
                     flds.append(make_field_handle_empty(order.minCompeteSize))
                     flds.append(make_field_handle_empty(order.competeAgainstBestOffset))
                     if order.competeAgainstBestOffset == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID:
-                        sendMidOffsets = True;
-                elif order.orderType == "PEG MID":
-                        sendMidOffsets = True;
+                        sendMidOffsets = True
+                elif isPegMidOrder(order.orderType):
+                        sendMidOffsets = True
                 if sendMidOffsets:
                     flds.append(make_field_handle_empty(order.midOffsetAtWhole))
                     flds.append(make_field_handle_empty(order.midOffsetAtHalf))
@@ -2401,13 +2399,16 @@ class EClient(object):
         faData:FaDataType - Specifies the type of Financial Advisor
             configuration data beingingg requested. Valid values include:
             1 = GROUPS
-            2 = PROFILE
             3 = ACCOUNT ALIASES"""
 
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
             self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+        
+        if self.serverVersion() >= MIN_SERVER_VER_FA_PROFILE_DESUPPORT and faData == 2:
+            self.wrapper.error(NO_VALID_ID, FA_PROFILE_NOT_SUPPORTED.code(), FA_PROFILE_NOT_SUPPORTED.msg())
             return
 
         VERSION = 1
@@ -2427,7 +2428,6 @@ class EClient(object):
         faData:FaDataType - Specifies the type of Financial Advisor
             configuration data beingingg requested. Valid values include:
             1 = GROUPS
-            2 = PROFILE
             3 = ACCOUNT ALIASES
         cxml: str - The XML string containing the new FA configuration
             information.  """
@@ -2435,7 +2435,11 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(reqId, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        if self.serverVersion() >= MIN_SERVER_VER_FA_PROFILE_DESUPPORT and faData == 2:
+            self.wrapper.error(reqId, FA_PROFILE_NOT_SUPPORTED.code(), FA_PROFILE_NOT_SUPPORTED.msg())
             return
 
         try: 

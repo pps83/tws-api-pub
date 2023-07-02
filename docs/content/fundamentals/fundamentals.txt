@@ -1,6 +1,6 @@
 /*! \page fundamentals Fundamental Data
 
-	Starting with <i>TWS v985+</i> and after <i>API v985+</i>, <b>Fundamental</b> data from the <b>Wall Street Events Horizon Calendar</b> can be accessed via the TWS API through the functions @ref IBApi::EClient::reqWshMetaData and @ref IBApi::EClient::reqWshEventData. It is necessary to have the Wall Street Horizon Enchilada Pro research subscription activated first in <a target="_blank" class="linkexternal" href="http://interactivebrokers.github.io/tws-api/market_data.html#market_subscriptions">Account Management</a>.<br>
+	Starting with <i>TWS v985+</i> and after <i>API v985+</i>, <b>Fundamental</b> data from the <b>Wall Street Horizon Event Calendar</b> can be accessed via the TWS API through the functions @ref IBApi::EClient::reqWshMetaData and @ref IBApi::EClient::reqWshEventData. It is necessary to have the Wall Street Horizon Enchilada Pro research subscription activated first in <a target="_blank" class="linkexternal" href="http://interactivebrokers.github.io/tws-api/market_data.html#market_subscriptions">Account Management</a>.<br>
 	WSH provides IBKR with corporate event datasets, including earnings dates, dividend dates, options expiration dates, splits, spinoffs and a wide variety of investor-related conferences.
 
 	The function @ref IBApi::EClient::reqWshMetaData is used to request metadata describing calendar events.
@@ -90,7 +90,7 @@
 
 	Also note that TWS will not support multiple concurrent requests. Previous request should succeed, fail, or be cancelled by client before next one. TWS will reject such requests with text "Duplicate WSH meta-data request" or "Duplicate WSH event request".
 
-	In <b>TWS API 10.15+</b> Wall Street Horizon Horizon Event Calendar queries and filters have been added. For guidelines and more information please visit \subpage wshe_filters page.
+	In <b>TWS API 10.15+</b> Wall Street Horizon Event Calendar queries and filters have been added. For guidelines and more information please visit \subpage wshe_filters page.
 
 	<br><br>
 */
