@@ -12,17 +12,11 @@ namespace IBApi
     {
         
         protected override string Value
-        {
-            get
-            {
-                return ChangePercent.ToString(NumberFormatInfo.InvariantInfo);
-            }
-            set
-            {
-                ChangePercent = double.Parse(value, NumberFormatInfo.InvariantInfo);
-            }           
-        }
+		{
+			get => ChangePercent.ToString(NumberFormatInfo.InvariantInfo);
+			set => ChangePercent = double.Parse(value, NumberFormatInfo.InvariantInfo);
+		}
 
-        public double ChangePercent { get; set; }
+		public double ChangePercent { get; set; }
     }
 }

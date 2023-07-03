@@ -18,13 +18,10 @@ namespace IBApi
     {
         private int port;
 
-        public EClientSocket(EWrapper wrapper, EReaderSignal eReaderSignal):
-            base(wrapper)
-        {
-            this.eReaderSignal = eReaderSignal;
-        }
+		public EClientSocket(EWrapper wrapper, EReaderSignal eReaderSignal) :
+			base(wrapper) => this.eReaderSignal = eReaderSignal;
 
-        void EClientMsgSink.serverVersion(int version, string time)
+		void EClientMsgSink.serverVersion(int version, string time)
         {
             base.serverVersion = version;
 
@@ -61,23 +58,17 @@ namespace IBApi
                 startApi();
         }
 
-        /**
+		/**
         * Creates socket connection to TWS/IBG. This earlier version of eConnect does not have extraAuth parameter.
         */
-        public void eConnect(string host, int port, int clientId)
-        {
-            eConnect(host, port, clientId, false);
-        }
+		public void eConnect(string host, int port, int clientId) => eConnect(host, port, clientId, false);
 
-        protected virtual Stream createClientStream(string host, int port)
-        {
-            return new TcpClient(host, port).GetStream();
-        }
+		protected virtual Stream createClientStream(string host, int port) => new TcpClient(host, port).GetStream();
 
-        /**
+		/**
         * @brief Creates socket connection to TWS/IBG.
         */
-        public void eConnect(string host, int port, int clientId, bool extraAuth)
+		public void eConnect(string host, int port, int clientId, bool extraAuth)
         {
             if (isConnected)
             {
@@ -126,7 +117,7 @@ namespace IBApi
             }
         }
 
-        private EReaderSignal eReaderSignal;
+        private readonly EReaderSignal eReaderSignal;
         private int redirectCount;
 
         protected override uint prepareBuffer(BinaryWriter paramsList)

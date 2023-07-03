@@ -48,10 +48,7 @@ namespace IBApi
         */
         public string Side { get; set; }
 
-        public ExecutionFilter()
-        {
-            ClientId = 0;
-        }
+        public ExecutionFilter() => ClientId = 0;
 
         public ExecutionFilter(int clientId, string acctCode, string time,
                 string symbol, string secType, string exchange, string side)
@@ -67,10 +64,8 @@ namespace IBApi
 
         public override bool Equals(object other)
         {
-            bool l_bRetVal = false;
-            ExecutionFilter l_theOther = other as ExecutionFilter;
-
-            if (l_theOther == null)
+            bool l_bRetVal;
+            if (!(other is ExecutionFilter l_theOther))
             {
                 l_bRetVal = false;
             }
@@ -80,13 +75,13 @@ namespace IBApi
             }
             else
             {
-                l_bRetVal = (ClientId == l_theOther.ClientId &&
-                    string.Compare(AcctCode, l_theOther.AcctCode, true) == 0 &&
-                    string.Compare(Time, l_theOther.Time, true) == 0 &&
-                    string.Compare(Symbol, l_theOther.Symbol, true) == 0 &&
-                    string.Compare(SecType, l_theOther.SecType, true) == 0 &&
-                    string.Compare(Exchange, l_theOther.Exchange, true) == 0 &&
-                    string.Compare(Side, l_theOther.Side, true) == 0);
+                l_bRetVal = ClientId == l_theOther.ClientId &&
+                            string.Equals(AcctCode, l_theOther.AcctCode, System.StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(Time, l_theOther.Time, System.StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(Symbol, l_theOther.Symbol, System.StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(SecType, l_theOther.SecType, System.StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(Exchange, l_theOther.Exchange, System.StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(Side, l_theOther.Side, System.StringComparison.OrdinalIgnoreCase);
             }
             return l_bRetVal;
         }

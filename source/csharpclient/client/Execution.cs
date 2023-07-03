@@ -26,21 +26,15 @@ namespace IBApi
             {3, "Liquidity Routed Out" }
         };
 
-        public Liquidity(int p)
-        {
-            Value = Values.ContainsKey(p) ? p : 0;
-        }
+        public Liquidity(int p) => Value = Values.ContainsKey(p) ? p : 0;
 
         /**
          * @brief The value of the liquidity type.
          */
         public int Value { get; set; }
 
-        public override string ToString()
-        {
-            return Values[Value];
-        }
-    }
+		public override string ToString() => Values[Value];
+	}
 
     /**
      * @class Execution
@@ -188,11 +182,9 @@ namespace IBApi
 
         public override bool Equals(object p_other)
         {
-            bool l_bRetVal = false;
-            Execution l_theOther = p_other as Execution;
-
-            if (l_theOther == null)
-            { 
+            bool l_bRetVal;
+            if (!(p_other is Execution l_theOther))
+            {
                 l_bRetVal = false;
             }
             else if (this == p_other)
@@ -201,7 +193,7 @@ namespace IBApi
             }
             else
             {
-                l_bRetVal = string.Compare(ExecId, l_theOther.ExecId, true) == 0;
+                l_bRetVal = string.Equals(ExecId, l_theOther.ExecId, System.StringComparison.OrdinalIgnoreCase);
             }
             return l_bRetVal;
         }

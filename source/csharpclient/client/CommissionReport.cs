@@ -53,9 +53,8 @@ namespace IBApi
         public override bool Equals(object p_other)
         {
             bool l_bRetVal;
-            CommissionReport l_theOther = p_other as CommissionReport;
 
-            if (l_theOther == null)
+            if (!(p_other is CommissionReport l_theOther))
             {
                 l_bRetVal = false;
             }
@@ -65,7 +64,7 @@ namespace IBApi
             }
             else
             {
-                l_bRetVal = ExecId.Equals(l_theOther.ExecId);
+                l_bRetVal = ExecId.Equals(l_theOther.ExecId, System.StringComparison.Ordinal);
             }
             return l_bRetVal;
         }

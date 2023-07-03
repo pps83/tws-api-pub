@@ -121,6 +121,7 @@ namespace IBApi
                 double maxCommission, string commissionCurrency, string warningText,
                 string completedTime, string completedStatus)
         {
+            Status = status;
             InitMarginBefore = initMarginBefore;
             MaintMarginBefore = maintMarginBefore;
             EquityWithLoanBefore = equityWithLoanBefore;
@@ -144,10 +145,9 @@ namespace IBApi
             if (this == other)
                 return true;
 
-            OrderState state = other as OrderState;
 
-            if (state == null)
-                return false; 
+            if (!(other is OrderState state))
+                return false;
 
             if (Commission != state.Commission ||
                 MinCommission != state.MinCommission ||

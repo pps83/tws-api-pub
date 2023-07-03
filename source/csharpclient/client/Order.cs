@@ -863,12 +863,11 @@ namespace IBApi
             if (this == p_other)
                 return true;
 
-            Order l_theOther = p_other as Order;
 
-            if (l_theOther == null)
-                return false;
+			if (!(p_other is Order l_theOther))
+				return false;
 
-            if (PermId == l_theOther.PermId)
+			if (PermId == l_theOther.PermId)
             {
                 return true;
             }
@@ -1267,6 +1266,5 @@ namespace IBApi
         * @brief Value must be positive, and it is number of seconds that SMART order would be parked for at IBKRATS before being routed to exchange.
         */
         public int PostToAts { get; set; }
-
     }
 }
