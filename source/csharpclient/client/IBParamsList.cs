@@ -28,7 +28,6 @@ namespace IBApi
             {
                 source.Write(Constants.EOL);
             }
-
         }
 
         public static void AddParameter(this BinaryWriter source, string value)
