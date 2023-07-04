@@ -192,9 +192,7 @@ namespace IBApi
                 optionalCapabilities = "";
             }
 
-
-            if (tcpStream != null)
-                tcpStream.Close();
+            tcpStream?.Close();
 
             if (resetState)
             {
