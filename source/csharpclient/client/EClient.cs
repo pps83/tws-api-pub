@@ -28,7 +28,7 @@ namespace IBApi
         protected bool extraAuth;
         protected bool useV100Plus = true;
 
-        internal bool UseV100Plus { get { return useV100Plus; } }
+        internal bool UseV100Plus => useV100Plus;
 
         private string connectOptions = "";
         protected bool allowRedirect;
@@ -75,30 +75,23 @@ namespace IBApi
         /**
          * @brief Reference to the EWrapper implementing object.
          */
-        public EWrapper Wrapper
-        {
-            get { return wrapper; }
-        }
+        public EWrapper Wrapper => wrapper;
 
-        public bool AllowRedirect { get { return allowRedirect; } set { allowRedirect = value; } }
+        public bool AllowRedirect { get => allowRedirect;
+            set => allowRedirect = value;
+        }
 
         /**
          * @brief returns the Host's version. Some of the API functionality might not be available in older Hosts and therefore it is essential to keep the TWS/Gateway as up to date as possible.
          */
-        public int ServerVersion
-        {
-            get { return serverVersion; }
-        }
+        public int ServerVersion => serverVersion;
 
         /**
          * @brief Indicates whether the API-TWS connection has been closed.
          * Note: This function is not automatically invoked and must be by the API client.
          * @returns true if connection has been established, false if it has not.
          */
-        public bool IsConnected()
-        {
-            return isConnected;
-        }
+        public bool IsConnected() => isConnected;
 
         public string ServerTime { get; protected set; }
 
@@ -3630,20 +3623,11 @@ namespace IBApi
             CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQ_USER_INFO);
         }
 
-        protected bool CheckServerVersion(int requiredVersion)
-        {
-            return CheckServerVersion(requiredVersion, "");
-        }
+        protected bool CheckServerVersion(int requiredVersion) => CheckServerVersion(requiredVersion, "");
 
-        protected bool CheckServerVersion(int requestId, int requiredVersion)
-        {
-            return CheckServerVersion(requestId, requiredVersion, "");
-        }
+        protected bool CheckServerVersion(int requestId, int requiredVersion) => CheckServerVersion(requestId, requiredVersion, "");
 
-        protected bool CheckServerVersion(int requiredVersion, string updatetail)
-        {
-            return CheckServerVersion(IncomingMessage.NotValid, requiredVersion, updatetail);
-        }
+        protected bool CheckServerVersion(int requiredVersion, string updatetail) => CheckServerVersion(IncomingMessage.NotValid, requiredVersion, updatetail);
 
         protected bool CheckServerVersion(int tickerId, int requiredVersion, string updatetail)
         {
@@ -4129,15 +4113,9 @@ namespace IBApi
             return true;
         }
 
-        private bool IsEmpty(string str)
-        {
-            return Util.StringIsEmpty(str);
-        }
+        private bool IsEmpty(string str) => Util.StringIsEmpty(str);
 
-        private bool StringsAreEqual(string a, string b)
-        {
-            return string.Compare(a, b, true) == 0;
-        }
+        private bool StringsAreEqual(string a, string b) => string.Compare(a, b, true) == 0;
 
         public bool IsDataAvailable()
         {
@@ -4148,10 +4126,7 @@ namespace IBApi
             return networkStream == null || networkStream.DataAvailable;
         }
 
-        public int ReadInt()
-        {
-            return IPAddress.NetworkToHostOrder(new BinaryReader(tcpStream).ReadInt32());
-        }
+        public int ReadInt() => IPAddress.NetworkToHostOrder(new BinaryReader(tcpStream).ReadInt32());
 
         public byte[] ReadAtLeastNBytes(int msgSize)
         {
@@ -4160,10 +4135,7 @@ namespace IBApi
             return buf.Take(tcpStream.Read(buf, 0, msgSize)).ToArray();
         }
 
-        public byte[] ReadByteArray(int msgSize)
-        {
-            return new BinaryReader(tcpStream).ReadBytes(msgSize);
-        }
+        public byte[] ReadByteArray(int msgSize) => new BinaryReader(tcpStream).ReadBytes(msgSize);
 
         public bool AsyncEConnect { get; set; }
     }

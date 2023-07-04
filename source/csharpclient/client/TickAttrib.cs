@@ -43,14 +43,11 @@ namespace IBApi
         /**
          * @brief Returns string to display. 
          */
-        public override string ToString()
-        {
-            return (CanAutoExecute ? "canAutoExecute " : "") +
-                (PastLimit ? "pastLimit " : "") +
-                (PreOpen ? "preOpen " : "") +
-                (Unreported ? "unreported " : "") +
-                (BidPastLow ? "bidPastLow " : "") +
-                (AskPastHigh ? "askPastHigh " : "");
-        }
+        public override string ToString() => (CanAutoExecute ? "canAutoExecute " : "") +
+                                             (PastLimit ? "pastLimit " : "") +
+                                             (PreOpen ? "preOpen " : "") +
+                                             (Unreported ? "unreported " : "") +
+                                             (BidPastLow ? "bidPastLow " : "") +
+                                             (AskPastHigh ? "askPastHigh " : "");
     }
 }
