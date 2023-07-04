@@ -2183,7 +2183,7 @@ namespace IBApi
         public bool ReadBoolFromInt()
         {
             string str = ReadString();
-            return str != null && (int.Parse(str) != 0);
+            return str != null && int.Parse(str) != 0;
         }
 
         public char ReadChar()

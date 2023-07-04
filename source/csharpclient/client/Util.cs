@@ -68,17 +68,17 @@ namespace IBApi
             return true;
         }
 
-        public static string IntMaxString(int value) => (value == int.MaxValue) ? string.Empty : string.Empty + value;
+        public static string IntMaxString(int value) => value == int.MaxValue ? string.Empty : string.Empty + value;
 
-        public static string LongMaxString(long value) => (value == long.MaxValue) ? string.Empty : string.Empty + value;
+        public static string LongMaxString(long value) => value == long.MaxValue ? string.Empty : string.Empty + value;
 
         public static string DoubleMaxString(double value) => DoubleMaxString(value, string.Empty);
 
         public static string DoubleMaxString(double d, string def) => d != double.MaxValue ? d.ToString("0.########") : def;
 
-        public static string DecimalMaxString(decimal value) => (value == decimal.MaxValue) ? string.Empty : string.Empty + value;
+        public static string DecimalMaxString(decimal value) => value == decimal.MaxValue ? string.Empty : string.Empty + value;
 
-        public static string DecimalMaxStringNoZero(decimal value) => (value == decimal.MaxValue || value == 0) ? string.Empty : string.Empty + value;
+        public static string DecimalMaxStringNoZero(decimal value) => value == decimal.MaxValue || value == 0 ? string.Empty : string.Empty + value;
 
         public static string UnixSecondsToString(long seconds, string format) => new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(seconds)).ToString(format);
 

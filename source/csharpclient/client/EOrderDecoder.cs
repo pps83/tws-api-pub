@@ -370,7 +370,7 @@ namespace IBApi
                 if (msgVersion == 11)
                 {
                     int receivedInt = eDecoder.ReadInt();
-                    order.DeltaNeutralOrderType = (receivedInt == 0) ? "NONE" : "MKT";
+                    order.DeltaNeutralOrderType = receivedInt == 0 ? "NONE" : "MKT";
                 }
                 else
                 { // msgVersion 12 and up

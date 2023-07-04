@@ -722,7 +722,7 @@ namespace IBApi
             if (!VerifyOrderContract(contract, id))
                 return;
 
-            int MsgVersion = (serverVersion < MinServerVer.NOT_HELD) ? 27 : 45;
+            int MsgVersion = serverVersion < MinServerVer.NOT_HELD ? 27 : 45;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
@@ -968,10 +968,10 @@ namespace IBApi
                     paramsList.AddParameterMax(order.StockRefPrice);
                     paramsList.AddParameterMax(order.Delta);
                     // Volatility orders had specific watermark price attribs in server version 26
-                    double lower = (serverVersion == 26 && Util.IsVolOrder(order.OrderType))
+                    double lower = serverVersion == 26 && Util.IsVolOrder(order.OrderType)
                          ? double.MaxValue
                          : order.StockRangeLower;
-                    double upper = (serverVersion == 26 && Util.IsVolOrder(order.OrderType))
+                    double upper = serverVersion == 26 && Util.IsVolOrder(order.OrderType)
                          ? double.MaxValue
                          : order.StockRangeUpper;
                     paramsList.AddParameterMax(lower);
@@ -989,7 +989,7 @@ namespace IBApi
                     paramsList.AddParameterMax(order.VolatilityType);
                     if (serverVersion < 28)
                     {
-                        bool isDeltaNeutralTypeMKT = (string.Compare("MKT", order.DeltaNeutralOrderType, true) == 0);
+                        bool isDeltaNeutralTypeMKT = string.Compare("MKT", order.DeltaNeutralOrderType, true) == 0;
                         paramsList.AddParameter(isDeltaNeutralTypeMKT);
                     }
                     else
