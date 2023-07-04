@@ -14,8 +14,7 @@ namespace IBApi
     {
         public static bool StringIsEmpty(string str) => string.IsNullOrEmpty(str);
 
-
-        public static string NormalizeString(string str) => str != null ? str : string.Empty;
+        public static string NormalizeString(string str) => str ?? string.Empty;
 
         public static int StringCompare(string lhs, string rhs) => NormalizeString(lhs).CompareTo(NormalizeString(rhs));
 
@@ -32,8 +31,8 @@ namespace IBApi
             if (lhs == rhs)
                 return true;
 
-            int lhsCount = lhs == null ? 0 : lhs.Count;
-            int rhsCount = rhs == null ? 0 : rhs.Count;
+            int lhsCount = lhs?.Count ?? 0;
+            int rhsCount = rhs?.Count ?? 0;
 
             if (lhsCount != rhsCount)
                 return false;
@@ -88,7 +87,7 @@ namespace IBApi
         public static string TagValueListToString(List<TagValue> options)
         {
             StringBuilder tagValuesStr = new StringBuilder();
-            int tagValuesCount = options == null ? 0 : options.Count;
+            int tagValuesCount = options?.Count ?? 0;
 
             for (int i = 0; i < tagValuesCount; i++)
             {

@@ -888,7 +888,7 @@ namespace IBApi
                 if (serverVersion >= MinServerVer.SMART_COMBO_ROUTING_PARAMS && isBag)
                 {
                     List<TagValue> smartComboRoutingParams = order.SmartComboRoutingParams;
-                    int smartComboRoutingParamsCount = smartComboRoutingParams == null ? 0 : smartComboRoutingParams.Count;
+                    int smartComboRoutingParamsCount = smartComboRoutingParams?.Count ?? 0;
                     paramsList.AddParameter(smartComboRoutingParamsCount);
                     if (smartComboRoutingParamsCount > 0)
                     {
@@ -1116,7 +1116,7 @@ namespace IBApi
                     if (!IsEmpty(order.AlgoStrategy))
                     {
                         List<TagValue> algoParams = order.AlgoParams;
-                        int algoParamsCount = algoParams == null ? 0 : algoParams.Count;
+                        int algoParamsCount = algoParams?.Count ?? 0;
                         paramsList.AddParameter(algoParamsCount);
                         if (algoParamsCount > 0)
                         {
