@@ -104,7 +104,7 @@ namespace IBApi
          * @sa EWrapper, EWrapper::nextValidId, EWrapper::currentTime
          */
 
-        private static readonly string encodedVersion = Constants.MinVersion.ToString() + (Constants.MaxVersion != Constants.MinVersion ? ".." + Constants.MaxVersion : string.Empty);
+        private static readonly string encodedVersion = Constants.MinVersion.ToString() + (Constants.MaxVersion != Constants.MinVersion ? $"..{Constants.MaxVersion}" : string.Empty);
         protected Stream tcpStream;
 
         protected abstract uint prepareBuffer(BinaryWriter paramsList);
@@ -121,7 +121,7 @@ namespace IBApi
 
                     var lengthPos = prepareBuffer(paramsList);
 
-                    paramsList.Write(Encoding.ASCII.GetBytes("v" + encodedVersion + (IsEmpty(connectOptions) ? string.Empty : " " + connectOptions)));
+                    paramsList.Write(Encoding.ASCII.GetBytes($"v{encodedVersion}{connectOptions}"));
 
                     CloseAndSend(paramsList, lengthPos);
                 }
@@ -1582,7 +1582,7 @@ namespace IBApi
                 {
                     if (!IsEmpty(contract.PrimaryExch) && (contract.Exchange == "BEST" || contract.Exchange == "SMART"))
                     {
-                        paramsList.AddParameter(contract.Exchange + ":" + contract.PrimaryExch);
+                        paramsList.AddParameter($"{contract.Exchange}:{contract.PrimaryExch}");
                     }
                     else
                     {

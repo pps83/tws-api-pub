@@ -14,7 +14,7 @@ namespace IBApi
 
         public Func<int, string, string> ContractResolver { get; set; }
 
-        public ContractCondition() => ContractResolver = (conid, exch) => conid + "(" + exch + ")";
+        public ContractCondition() => ContractResolver = (conid, exch) => $"{conid}({exch})";
 
 		public override string ToString() => Type + delimiter + ContractResolver(ConId, Exchange) + base.ToString();
 

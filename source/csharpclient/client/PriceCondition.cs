@@ -35,7 +35,7 @@ namespace IBApi
             set => Price = double.Parse(value, NumberFormatInfo.InvariantInfo);
         }
 
-		public override string ToString() => TriggerMethod.ToFriendlyString() + " " + base.ToString();
+		public override string ToString() => $"{TriggerMethod.ToFriendlyString()} {base.ToString()}";
 
 		public override bool Equals(object obj)
         {
