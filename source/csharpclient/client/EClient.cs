@@ -4098,9 +4098,7 @@ namespace IBApi
         {
             if (!isConnected) return false;
 
-            var networkStream = tcpStream as NetworkStream;
-
-            return networkStream == null || networkStream.DataAvailable;
+            return !(tcpStream is NetworkStream networkStream) || networkStream.DataAvailable;
         }
 
         public int ReadInt() => IPAddress.NetworkToHostOrder(new BinaryReader(tcpStream).ReadInt32());
