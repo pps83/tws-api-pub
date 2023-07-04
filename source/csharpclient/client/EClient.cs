@@ -170,10 +170,7 @@ namespace IBApi
          * @brief Terminates the connection and notifies the EWrapper implementing class.
          * @sa EWrapper::connectionClosed, eDisconnect
          */
-        public void Close()
-        {
-            eDisconnect();
-        }
+        public void Close() => eDisconnect();
 
         /**
          * @brief Closes the socket connection and terminates its thread.
@@ -2409,10 +2406,7 @@ namespace IBApi
          * @param subscription summary of the scanner subscription including its filters.
          * @sa reqScannerParameters, ScannerSubscription, EWrapper::scannerData
          */
-        public void reqScannerSubscription(int reqId, ScannerSubscription subscription, List<TagValue> scannerSubscriptionOptions, List<TagValue> scannerSubscriptionFilterOptions)
-        {
-            reqScannerSubscription(reqId, subscription, Util.TagValueListToString(scannerSubscriptionOptions), Util.TagValueListToString(scannerSubscriptionFilterOptions));
-        }
+        public void reqScannerSubscription(int reqId, ScannerSubscription subscription, List<TagValue> scannerSubscriptionOptions, List<TagValue> scannerSubscriptionFilterOptions) => reqScannerSubscription(reqId, subscription, Util.TagValueListToString(scannerSubscriptionOptions), Util.TagValueListToString(scannerSubscriptionFilterOptions));
 
         public void reqScannerSubscription(int reqId, ScannerSubscription subscription, string scannerSubscriptionOptions, string scannerSubscriptionFilterOptions)
         {
@@ -3639,10 +3633,7 @@ namespace IBApi
             return true;
         }
 
-        protected void CloseAndSend(BinaryWriter paramsList, uint lengthPos, CodeMsgPair error)
-        {
-            CloseAndSend(IncomingMessage.NotValid, paramsList, lengthPos, error);
-        }
+        protected void CloseAndSend(BinaryWriter paramsList, uint lengthPos, CodeMsgPair error) => CloseAndSend(IncomingMessage.NotValid, paramsList, lengthPos, error);
 
         protected void CloseAndSend(int reqId, BinaryWriter paramsList, uint lengthPos, CodeMsgPair error)
         {
@@ -3670,25 +3661,13 @@ namespace IBApi
             return true;
         }
 
-        protected void ReportError(int reqId, CodeMsgPair error, string tail)
-        {
-            ReportError(reqId, error.Code, error.Message + tail);
-        }
+        protected void ReportError(int reqId, CodeMsgPair error, string tail) => ReportError(reqId, error.Code, error.Message + tail);
 
-        protected void ReportUpdateTWS(int reqId, string tail)
-        {
-            ReportError(reqId, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
-        }
+        protected void ReportUpdateTWS(int reqId, string tail) => ReportError(reqId, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
 
-        protected void ReportUpdateTWS(string tail)
-        {
-            ReportError(IncomingMessage.NotValid, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
-        }
+        protected void ReportUpdateTWS(string tail) => ReportError(IncomingMessage.NotValid, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
 
-        protected void ReportError(int reqId, int code, string message)
-        {
-            wrapper.error(reqId, code, message, "");
-        }
+        protected void ReportError(int reqId, int code, string message) => wrapper.error(reqId, code, message, "");
 
         protected void SendCancelRequest(OutgoingMessages msgType, int version, int reqId, CodeMsgPair errorMessage)
         {
