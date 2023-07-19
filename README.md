@@ -25,4 +25,4 @@ Notes for Mac/Unix download:
 
 ### Learn
 [View our comprehensive documentation here](http://interactivebrokers.github.io/tws-api/) <br>
-[Watch recorded webinars here](https://www.interactivebrokers.com/en/index.php?f=1350&t=recorded&q=API&p=1)
+[Watch recorded webinars here](https://ibkrcampus.com/webinar-categories/upcoming-webinars/)
