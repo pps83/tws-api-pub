@@ -107,7 +107,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                var cmp = (e as EClientException).Err;
+                var cmp = e.Err;
 
                 wrapper.error(-1, cmp.Code, cmp.Message, "");
             }
@@ -147,7 +147,7 @@ namespace IBApi
         }
 
         /**
-        * @brief Redirects connection to different host. 
+        * @brief Redirects connection to different host.
         */
         public void redirect(string host)
         {
