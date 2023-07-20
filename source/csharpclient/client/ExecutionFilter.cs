@@ -89,13 +89,13 @@ namespace IBApi
         public override int GetHashCode()
         {
             var hashCode = 82934527;
-            hashCode = hashCode * -1521134295 + ClientId.GetHashCode();
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(AcctCode);
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Time);
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Symbol);
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(SecType);
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Exchange);
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Side);
+            hashCode *= -1521134295 + ClientId.GetHashCode();
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(AcctCode);
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(Time);
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(Symbol);
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(SecType);
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(Exchange);
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(Side);
             return hashCode;
         }
     }
