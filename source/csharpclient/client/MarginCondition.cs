@@ -10,7 +10,7 @@ namespace IBApi
     */
     public class MarginCondition : OperatorCondition
     {
-        const string header = "the margin cushion percent";
+        private const string header = "the margin cushion percent";
 
         protected override string Value
         {

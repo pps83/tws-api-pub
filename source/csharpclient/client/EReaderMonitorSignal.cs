@@ -7,8 +7,8 @@ namespace IBApi
 {
     public class EReaderMonitorSignal : EReaderSignal
     {
-        readonly object cs = new object();
-        bool open;
+        private readonly object cs = new object();
+        private bool open;
 
         public void issueSignal()
         {

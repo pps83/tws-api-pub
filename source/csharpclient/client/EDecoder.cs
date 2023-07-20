@@ -9,7 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace IBApi
 {
-    class EDecoder : IDecoder
+    internal class EDecoder : IDecoder
     {
         private readonly EClientMsgSink eClientMsgSink;
         private readonly EWrapper eWrapper;

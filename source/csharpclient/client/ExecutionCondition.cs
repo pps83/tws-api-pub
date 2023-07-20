@@ -27,7 +27,7 @@ namespace IBApi
         */
         public string Symbol { get; set; }
 
-        const string header = "trade occurs for ",
+        private const string header = "trade occurs for ",
                      symbolSuffix = " symbol on ",
                      exchangeSuffix = " exchange for ",
                      secTypeSuffix = " security type";

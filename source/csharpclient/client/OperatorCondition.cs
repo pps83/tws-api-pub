@@ -8,7 +8,7 @@ namespace IBApi
         protected abstract string Value { get; set; }
         public bool IsMore { get; set; }
 
-        const string header = " is ";
+        private const string header = " is ";
 
         public override string ToString() => header + (IsMore ? ">= " : "<= ") + Value;
 

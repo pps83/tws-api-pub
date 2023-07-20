@@ -5,7 +5,7 @@ using System;
 
 namespace IBApi
 {
-    class BitMask
+    internal class BitMask
     {
         private int m_mask;
 

@@ -64,7 +64,7 @@ namespace IBApi
 
         public virtual void Deserialize(IDecoder inStream) => IsConjunctionConnection = inStream.ReadString() == "a";
 
-        virtual protected bool TryParse(string cond)
+        protected virtual bool TryParse(string cond)
         {
             IsConjunctionConnection = cond == " and";
 
@@ -89,11 +89,11 @@ namespace IBApi
         public override int GetHashCode() => IsConjunctionConnection.GetHashCode() + Type.GetHashCode();
     }
 
-    class StringSuffixParser
+    internal class StringSuffixParser
     {
         public StringSuffixParser(string str) => Rest = str;
 
-        string SkipSuffix(string perfix) => Rest.Substring(Rest.IndexOf(perfix) + perfix.Length);
+        private string SkipSuffix(string perfix) => Rest.Substring(Rest.IndexOf(perfix) + perfix.Length);
 
         public string GetNextSuffixedValue(string perfix)
         {

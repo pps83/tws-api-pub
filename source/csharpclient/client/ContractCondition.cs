@@ -10,7 +10,7 @@ namespace IBApi
         public int ConId { get; set; }
         public string Exchange { get; set; }
 
-        const string delimiter = " of ";
+        private const string delimiter = " of ";
 
         public Func<int, string, string> ContractResolver { get; set; }
 

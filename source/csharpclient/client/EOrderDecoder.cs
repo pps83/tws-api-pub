@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace IBApi
 {
-    class EOrderDecoder
+    internal class EOrderDecoder
     {
         private readonly EDecoder eDecoder;
         private readonly Contract contract;

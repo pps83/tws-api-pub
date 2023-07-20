@@ -8,7 +8,7 @@ namespace IBApi
      */
     public class TimeCondition : OperatorCondition
     {
-        const string header = "time";
+        private const string header = "time";
 
         protected override string Value
         {

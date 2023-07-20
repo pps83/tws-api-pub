@@ -20,7 +20,7 @@ namespace IBApi
          *       2 = Removed liquidity
          *       3 = Liquidity routed out
          */
-        static readonly Dictionary<int, string> Values = new Dictionary<int, string>
+        private static readonly Dictionary<int, string> Values = new Dictionary<int, string>
         {
             {0, "None"},
             {1, "Added Liquidity"},
