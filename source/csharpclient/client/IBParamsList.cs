@@ -94,6 +94,6 @@ namespace IBApi
             return true;
         }
 
-        private static bool isAsciiPrintable(char ch) => ch >= 32 && ch < 127 || ch == 9 || ch == 10 || ch == 13;
+        private static bool isAsciiPrintable(char ch) => (ch >= 32 && ch < 127) || ch == 9 || ch == 10 || ch == 13;
     }
 }
