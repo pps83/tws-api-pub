@@ -7,12 +7,12 @@ namespace IBApi
 {
     class ESocket : ETransport, IDisposable
     {
-		readonly BinaryWriter tcpWriter;
-		readonly object tcpWriterLock = new object();
+        readonly BinaryWriter tcpWriter;
+        readonly object tcpWriterLock = new object();
 
-		public ESocket(Stream socketStream) => tcpWriter = new BinaryWriter(socketStream);
+        public ESocket(Stream socketStream) => tcpWriter = new BinaryWriter(socketStream);
 
-		public void Send(EMessage msg)
+        public void Send(EMessage msg)
         {
             lock (tcpWriterLock)
             {
@@ -20,6 +20,6 @@ namespace IBApi
             }
         }
 
-		public void Dispose() => tcpWriter.Dispose();
-	}
+        public void Dispose() => tcpWriter.Dispose();
+    }
 }

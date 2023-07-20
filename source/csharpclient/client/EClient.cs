@@ -1,12 +1,12 @@
 /* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using System;
-using System.Net;
-using System.Net.Sockets;
-using System.Text;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
 
 namespace IBApi
 {
@@ -77,7 +77,9 @@ namespace IBApi
          */
         public EWrapper Wrapper => wrapper;
 
-        public bool AllowRedirect { get => allowRedirect;
+        public bool AllowRedirect
+        {
+            get => allowRedirect;
             set => allowRedirect = value;
         }
 
@@ -304,10 +306,10 @@ namespace IBApi
         }
 
         /**
-        * @brief Cancels a historical data request.
-        * @param reqId the request's identifier.
-        * @sa reqHistoricalData
-        */
+         * @brief Cancels a historical data request.
+         * @param reqId the request's identifier.
+         * @sa reqHistoricalData
+         */
         public void cancelHistoricalData(int reqId)
         {
             if (!CheckConnection())
@@ -1698,9 +1700,9 @@ namespace IBApi
          * @param reportType there are three available report types:
          *      - ReportSnapshot: Company overview
          *      - ReportsFinSummary: Financial summary
-                - ReportRatios:	Financial ratios
-                - ReportsFinStatements:	Financial statements
-                - RESC: Analyst estimates
+         *      - ReportRatios: Financial ratios
+         *      - ReportsFinStatements: Financial statements
+         *      - RESC: Analyst estimates
          * @sa EWrapper::fundamentalData
          */
         public void reqFundamentalData(int reqId, Contract contract, string reportType,
@@ -1818,7 +1820,7 @@ namespace IBApi
          *      - SCHEDULE
          * @param useRTH set to 0 to obtain the data which was also generated outside of the Regular Trading Hours, set to 1 to obtain only the RTH data
          * @param formatDate set to 1 to obtain the bars' time as yyyyMMdd HH:mm:ss, set to 2 to obtain it like system time format in seconds
-		 * @param keepUpToDate set to True to received continuous updates on most recent bar data. If True, and endDateTime cannot be specified.
+         * @param keepUpToDate set to True to received continuous updates on most recent bar data. If True, and endDateTime cannot be specified.
          * @sa EWrapper::historicalData
          */
         public void reqHistoricalData(int tickerId, Contract contract, string endDateTime,
@@ -1974,23 +1976,23 @@ namespace IBApi
          * @param tickerId the request's identifier
          * @param contract the Contract for which the data is being requested
          * @param genericTickList comma separated ids of the available generic ticks:
-         *      - 100 	Option Volume (currently for stocks)
-         *      - 101 	Option Open Interest (currently for stocks)
-         *      - 104 	Historical Volatility (currently for stocks)
-         *      - 105 	Average Option Volume (currently for stocks)
-         *      - 106 	Option Implied Volatility (currently for stocks)
-         *      - 162 	Index Future Premium
-         *      - 165 	Miscellaneous Stats
-         *      - 221 	Mark Price (used in TWS P&L computations)
-         *      - 225 	Auction values (volume, price and imbalance)
-         *      - 233 	RTVolume - contains the last trade price, last trade size, last trade time, total volume, VWAP, and single trade flag.
-         *      - 236 	Shortable
-         *      - 256 	Inventory
-         *      - 258 	Fundamental Ratios
-         *      - 411 	Realtime Historical Volatility
-         *      - 456 	IBDividends
+         *      - 100 Option Volume (currently for stocks)
+         *      - 101 Option Open Interest (currently for stocks)
+         *      - 104 Historical Volatility (currently for stocks)
+         *      - 105 Average Option Volume (currently for stocks)
+         *      - 106 Option Implied Volatility (currently for stocks)
+         *      - 162 Index Future Premium
+         *      - 165 Miscellaneous Stats
+         *      - 221 Mark Price (used in TWS P&L computations)
+         *      - 225 Auction values (volume, price and imbalance)
+         *      - 233 RTVolume - contains the last trade price, last trade size, last trade time, total volume, VWAP, and single trade flag.
+         *      - 236 Shortable
+         *      - 256 Inventory
+         *      - 258 Fundamental Ratios
+         *      - 411 Realtime Historical Volatility
+         *      - 456 IBDividends
          * @param snapshot for users with corresponding real time market data subscriptions. A true value will return a one-time snapshot, while a false value will provide streaming data.
-     * @param regulatory snapshot for US stocks requests NBBO snapshots for users which have "US Securities Snapshot Bundle" subscription but not corresponding Network A, B, or C subscription necessary for streaming 		 * market data. One-time snapshot of current market price that will incur a fee of 1 cent to the account per snapshot.
+         * @param regulatory snapshot for US stocks requests NBBO snapshots for users which have "US Securities Snapshot Bundle" subscription but not corresponding Network A, B, or C subscription necessary for streaming market data. One-time snapshot of current market price that will incur a fee of 1 cent to the account per snapshot.
          * @sa cancelMktData, EWrapper::tickPrice, EWrapper::tickSize, EWrapper::tickString, EWrapper::tickEFP, EWrapper::tickGeneric, EWrapper::tickOptionComputation, EWrapper::tickSnapshotEnd
          */
         public void reqMktData(int tickerId, Contract contract, string genericTickList, bool snapshot, bool regulatorySnaphsot, List<TagValue> mktDataOptions)
@@ -2657,7 +2659,7 @@ namespace IBApi
 
         /**
          * @brief Integrates API client and TWS window grouping.
-         *@param requestId is the Id chosen for this subscription request
+         * @param requestId is the Id chosen for this subscription request
          * @param groupId is the display group for integration
          */
         public void subscribeToGroupEvents(int requestId, int groupId)
@@ -2796,7 +2798,7 @@ namespace IBApi
          * @param reqId identifier to label the request
          * @param account account values can be requested for a particular account
          * @param modelCode values can also be requested for a model
-		 * @param ledgerAndNLV returns light-weight request; only currency positions as opposed to account values and currency positions
+         * @param ledgerAndNLV returns light-weight request; only currency positions as opposed to account values and currency positions
          * @sa cancelAccountUpdatesMulti, EWrapper::accountUpdateMulti, EWrapper::accountUpdateMultiEnd
          */
         public void reqAccountUpdatesMulti(int requestId, string account, string modelCode, bool ledgerAndNLV)
@@ -2913,9 +2915,9 @@ namespace IBApi
         }
 
         /**
-        * @brief Requests family codes for an account, for instance if it is a FA, IBroker, or associated account.
-        * @sa EWrapper::familyCodes
-        */
+         * @brief Requests family codes for an account, for instance if it is a FA, IBroker, or associated account.
+         * @sa EWrapper::familyCodes
+         */
         public void reqFamilyCodes()
         {
             if (!CheckConnection())
@@ -2933,11 +2935,11 @@ namespace IBApi
         }
 
         /**
-        * @brief Requests matching stock symbols
-        * @param reqId id to specify the request
-        * @param pattern - either start of ticker symbol or (for larger strings) company name
-        * @sa EWrapper::symbolSamples
-        */
+         * @brief Requests matching stock symbols
+         * @param reqId id to specify the request
+         * @param pattern - either start of ticker symbol or (for larger strings) company name
+         * @sa EWrapper::symbolSamples
+         */
         public void reqMatchingSymbols(int reqId, string pattern)
         {
             if (!CheckConnection())
@@ -2990,7 +2992,7 @@ namespace IBApi
          * @param reqId id of the request
          * @param bboExchange mapping identifier received from EWrapper.tickReqParams
          * @sa EWrapper::smartComponents
-             */
+         */
         public void reqSmartComponents(int reqId, string bboExchange)
         {
             if (!CheckConnection())
@@ -3019,9 +3021,9 @@ namespace IBApi
         }
 
         /**
-        * @brief Requests news providers which the user has subscribed to.
-        * @sa EWrapper::newsProviders
-        */
+         * @brief Requests news providers which the user has subscribed to.
+         * @sa EWrapper::newsProviders
+         */
         public void reqNewsProviders()
         {
             if (!CheckConnection())
@@ -3080,16 +3082,16 @@ namespace IBApi
         }
 
         /**
-        * @brief Requests historical news headlines
-        * @param requestId
-        * @param conId - contract id of ticker
-        * @param providerCodes - a '+'-separated list of provider codes
-        * @param startDateTime - marks the (exclusive) start of the date range. The format is yyyy-MM-dd HH:mm:ss.0
-        * @param endDateTime - marks the (inclusive) end of the date range. The format is yyyy-MM-dd HH:mm:ss.0
-        * @param totalResults - the maximum number of headlines to fetch (1 - 300)
-        * @param historicalNewsOptions reserved for internal use. Should be defined as null.
-        * @sa EWrapper::historicalNews, EWrapper::historicalNewsEnd
-        */
+         * @brief Requests historical news headlines
+         * @param requestId
+         * @param conId - contract id of ticker
+         * @param providerCodes - a '+'-separated list of provider codes
+         * @param startDateTime - marks the (exclusive) start of the date range. The format is yyyy-MM-dd HH:mm:ss.0
+         * @param endDateTime - marks the (inclusive) end of the date range. The format is yyyy-MM-dd HH:mm:ss.0
+         * @param totalResults - the maximum number of headlines to fetch (1 - 300)
+         * @param historicalNewsOptions reserved for internal use. Should be defined as null.
+         * @sa EWrapper::historicalNews, EWrapper::historicalNewsEnd
+         */
         public void reqHistoricalNews(int requestId, int conId, string providerCodes, string startDateTime, string endDateTime, int totalResults, List<TagValue> historicalNewsOptions)
         {
             if (!CheckConnection())
@@ -3127,15 +3129,14 @@ namespace IBApi
         }
 
         /**
-        * @brief Returns the timestamp of earliest available historical data for a contract and data type
-        * @param tickerId - an identifier for the request
-        * @param contract - contract object for which head timestamp is being requested
-        * @param whatToShow - type of data for head timestamp - "BID", "ASK", "TRADES", etc
-        * @param useRTH - use regular trading hours only, 1 for yes or 0 for no
-        * @param formatDate - @param formatDate set to 1 to obtain the bars' time as yyyyMMdd HH:mm:ss, set to 2 to obtain it like system time format in seconds
-        * @sa headTimeStamp
-        */
-
+         * @brief Returns the timestamp of earliest available historical data for a contract and data type
+         * @param tickerId - an identifier for the request
+         * @param contract - contract object for which head timestamp is being requested
+         * @param whatToShow - type of data for head timestamp - "BID", "ASK", "TRADES", etc
+         * @param useRTH - use regular trading hours only, 1 for yes or 0 for no
+         * @param formatDate - @param formatDate set to 1 to obtain the bars' time as yyyyMMdd HH:mm:ss, set to 2 to obtain it like system time format in seconds
+         * @sa headTimeStamp
+         */
         public void reqHeadTimestamp(int tickerId, Contract contract, string whatToShow, int useRTH, int formatDate)
         {
             if (!CheckConnection())
@@ -3167,10 +3168,9 @@ namespace IBApi
         }
 
         /**
-        * @brief Cancels a pending reqHeadTimeStamp request\n
-        * @param tickerId Id of the request
-        */
-
+         * @brief Cancels a pending reqHeadTimeStamp request\n
+         * @param tickerId Id of the request
+         */
         public void cancelHeadTimestamp(int tickerId)
         {
             if (!CheckConnection())
@@ -3190,14 +3190,13 @@ namespace IBApi
 
 
         /**
-        * @brief Returns data histogram of specified contract\n
-        * @param tickerId - an identifier for the request\n
-        * @param contract - Contract object for which histogram is being requested\n
-        * @param useRTH - use regular trading hours only, 1 for yes or 0 for no\n
-        * @param period - period of which data is being requested, e.g. "3 days"\n
-        * @sa histogramData
-        */
-
+         * @brief Returns data histogram of specified contract\n
+         * @param tickerId - an identifier for the request\n
+         * @param contract - Contract object for which histogram is being requested\n
+         * @param useRTH - use regular trading hours only, 1 for yes or 0 for no\n
+         * @param period - period of which data is being requested, e.g. "3 days"\n
+         * @sa histogramData
+         */
         public void reqHistogramData(int tickerId, Contract contract, bool useRTH, string period)
         {
             if (!CheckConnection())
@@ -3228,11 +3227,10 @@ namespace IBApi
         }
 
         /**
-        * @brief Cancels an active data histogram request
-        * @param tickerId - identifier specified in reqHistogramData request
-        * @sa reqHistogramData, histogramData
-        */
-
+         * @brief Cancels an active data histogram request
+         * @param tickerId - identifier specified in reqHistogramData request
+         * @sa reqHistogramData, histogramData
+         */
         public void cancelHistogramData(int tickerId)
         {
             if (!CheckConnection())
@@ -3252,12 +3250,12 @@ namespace IBApi
         }
 
         /**
-        * @brief Requests details about a given market rule\n
-        * The market rule for an instrument on a particular exchange provides details about how the minimum price increment changes with price\n
-        * A list of market rule ids can be obtained by invoking reqContractDetails on a particular contract. The returned market rule ID list will provide the market rule ID for the instrument in the correspond valid exchange list in contractDetails.\n
-        * @param marketRuleId - the id of market rule\n
-        * @sa EWrapper::marketRule
-        */
+         * @brief Requests details about a given market rule\n
+         * The market rule for an instrument on a particular exchange provides details about how the minimum price increment changes with price\n
+         * A list of market rule ids can be obtained by invoking reqContractDetails on a particular contract. The returned market rule ID list will provide the market rule ID for the instrument in the correspond valid exchange list in contractDetails.\n
+         * @param marketRuleId - the id of market rule\n
+         * @sa EWrapper::marketRule
+         */
         public void reqMarketRule(int marketRuleId)
         {
             if (!CheckConnection())
@@ -3277,11 +3275,10 @@ namespace IBApi
         }
 
         /**
-        * @brief Creates subscription for real time daily PnL and unrealized PnL updates
-        * @param account account for which to receive PnL updates
-        * @param modelCode specify to request PnL updates for a specific model
-        */
-
+         * @brief Creates subscription for real time daily PnL and unrealized PnL updates
+         * @param account account for which to receive PnL updates
+         * @param modelCode specify to request PnL updates for a specific model
+         */
         public void reqPnL(int reqId, string account, string modelCode)
         {
             if (!CheckConnection())
@@ -3311,10 +3308,9 @@ namespace IBApi
         }
 
         /**
-        * @brief cancels subscription for real time updated daily PnL
-        * params reqId
-        */
-
+         * @brief cancels subscription for real time updated daily PnL
+         * params reqId
+         */
         public void cancelPnL(int reqId)
         {
             if (!CheckConnection())
@@ -3334,14 +3330,13 @@ namespace IBApi
         }
 
         /**
-        * @brief Requests real time updates for daily PnL of individual positions
-        * @param reqId
-        * @param account account in which position exists
-        * @param modelCode model in which position exists
-        * @param conId contract ID (conId) of contract to receive daily PnL updates for.
-        * Note: does not return message if invalid conId is entered
-        */
-
+         * @brief Requests real time updates for daily PnL of individual positions
+         * @param reqId
+         * @param account account in which position exists
+         * @param modelCode model in which position exists
+         * @param conId contract ID (conId) of contract to receive daily PnL updates for.
+         * Note: does not return message if invalid conId is entered
+         */
         public void reqPnLSingle(int reqId, string account, string modelCode, int conId)
         {
             if (!CheckConnection())
@@ -3372,10 +3367,9 @@ namespace IBApi
         }
 
         /**
-        * @brief Cancels real time subscription for a positions daily PnL information
-        * @param reqId
-        */
-
+         * @brief Cancels real time subscription for a positions daily PnL information
+         * @param reqId
+         */
         public void cancelPnLSingle(int reqId)
         {
             if (!CheckConnection())
@@ -3395,21 +3389,20 @@ namespace IBApi
         }
 
         /**
-        * @brief Requests historical Time&Sales data for an instrument
-        * @param reqId id of the request
-        * @param contract Contract object that is subject of query
-        * @param startDateTime ,i.e. "20170701 12:01:00". Uses TWS timezone specified at login.
-        * @param endDateTime ,i.e. "20170701 13:01:00". In TWS timezone. Exactly one of start time and end time has to be defined.
-        * @param numberOfTicks Number of distinct data points. Max currently 1000 per request.
-        * @param whatToShow (Bid_Ask, Midpoint, Trades) Type of data requested.
-        * @param useRth Data from regular trading hours (1), or all available hours (0)
-        * @param ignoreSize A filter only used when the source price is Bid_Ask
-        * @param miscOptions should be defined as <i>null</i>, reserved for internal use
-        */
-
+         * @brief Requests historical Time&Sales data for an instrument
+         * @param reqId id of the request
+         * @param contract Contract object that is subject of query
+         * @param startDateTime ,i.e. "20170701 12:01:00". Uses TWS timezone specified at login.
+         * @param endDateTime ,i.e. "20170701 13:01:00". In TWS timezone. Exactly one of start time and end time has to be defined.
+         * @param numberOfTicks Number of distinct data points. Max currently 1000 per request.
+         * @param whatToShow (Bid_Ask, Midpoint, Trades) Type of data requested.
+         * @param useRth Data from regular trading hours (1), or all available hours (0)
+         * @param ignoreSize A filter only used when the source price is Bid_Ask
+         * @param miscOptions should be defined as <i>null</i>, reserved for internal use
+         */
         public void reqHistoricalTicks(int reqId, Contract contract, string startDateTime,
-            string endDateTime, int numberOfTicks, string whatToShow, int useRth, bool ignoreSize,
-            List<TagValue> miscOptions)
+                                       string endDateTime, int numberOfTicks, string whatToShow, int useRth, bool ignoreSize,
+                                       List<TagValue> miscOptions)
         {
             if (!CheckConnection())
                 return;
@@ -3444,10 +3437,9 @@ namespace IBApi
         }
 
         /**
-        * @brief Requests metadata from the WSH calendar
-        * @param reqId
-        */
-
+         * @brief Requests metadata from the WSH calendar
+         * @param reqId
+         */
         public void reqWshMetaData(int reqId)
         {
             if (!CheckConnection())
@@ -3475,10 +3467,9 @@ namespace IBApi
         }
 
         /**
-        * @brief Cancels pending request for WSH metadata
-        * @param reqId
-        */
-
+         * @brief Cancels pending request for WSH metadata
+         * @param reqId
+         */
         public void cancelWshMetaData(int reqId)
         {
             if (!CheckConnection())
@@ -3498,11 +3489,10 @@ namespace IBApi
         }
 
         /**
-        * @brief Requests event data from the wSH calendar
-        * @param reqId
-        * @param conId contract ID (conId) of contract to receive WSH Event Data for.
-        */
-
+         * @brief Requests event data from the wSH calendar
+         * @param reqId
+         * @param conId contract ID (conId) of contract to receive WSH Event Data for.
+         */
         public void reqWshEventData(int reqId, WshEventData wshEventData)
         {
             if (!CheckConnection())
@@ -3563,10 +3553,9 @@ namespace IBApi
         }
 
         /**
-        * @brief Cancels pending WSH event data request
-        * @param reqId
-        */
-
+         * @brief Cancels pending WSH event data request
+         * @param reqId
+         */
         public void cancelWshEventData(int reqId)
         {
             if (!CheckConnection())
@@ -3586,10 +3575,9 @@ namespace IBApi
         }
 
         /**
-        * @brief Requests user info
-        * @param reqId
-        */
-
+         * @brief Requests user info
+         * @param reqId
+         */
         public void reqUserInfo(int reqId)
         {
             if (!CheckConnection())
@@ -3863,8 +3851,6 @@ namespace IBApi
                 }
             }
 
-
-
             if (serverVersion < MinServerVer.HEDGE_ORDERS)
             {
                 if (!IsEmpty(order.HedgeType))
@@ -3903,8 +3889,7 @@ namespace IBApi
                 if (!IsEmpty(order.DeltaNeutralOpenClose)
                         || order.DeltaNeutralShortSale
                         || order.DeltaNeutralShortSaleSlot > 0
-                        || !IsEmpty(order.DeltaNeutralDesignatedLocation)
-                        )
+                        || !IsEmpty(order.DeltaNeutralDesignatedLocation))
                 {
                     ReportError(id, EClientErrors.UPDATE_TWS,
                         "  It does not support deltaNeutral parameters: OpenClose, ShortSale, ShortSaleSlot, DesignatedLocation");

@@ -14,15 +14,17 @@ namespace IBApi
     public class Liquidity
     {
         /**
-         * @brief The enum of available liquidity flag types. 
-         * 0 = Unknown, 1 = Added liquidity, 2 = Removed liquidity, 3 = Liquidity routed out
+         * @brief The enum of available liquidity flag types.
+         *       0 = Unknown
+         *       1 = Added liquidity
+         *       2 = Removed liquidity
+         *       3 = Liquidity routed out
          */
-
-        static readonly Dictionary<int, string> Values = new Dictionary<int, string> 
-        { 
-            {0, "None"}, 
-            {1, "Added Liquidity"}, 
-            {2, "Removed Liquidity"}, 
+        static readonly Dictionary<int, string> Values = new Dictionary<int, string>
+        {
+            {0, "None"},
+            {1, "Added Liquidity"},
+            {2, "Removed Liquidity"},
             {3, "Liquidity Routed Out" }
         };
 
@@ -33,8 +35,8 @@ namespace IBApi
          */
         public int Value { get; set; }
 
-		public override string ToString() => Values[Value];
-	}
+        public override string ToString() => Values[Value];
+    }
 
     /**
      * @class Execution
@@ -55,8 +57,8 @@ namespace IBApi
 
         /**
          * @brief The execution's identifier. Each partial fill has a separate ExecId. 
-		 * A correction is indicated by an ExecId which differs from a previous ExecId in only the digits after the final period,
-		 * e.g. an ExecId ending in ".02" would be a correction of a previous execution with an ExecId ending in ".01"
+         * A correction is indicated by an ExecId which differs from a previous ExecId in only the digits after the final period,
+         * e.g. an ExecId ending in ".02" would be a correction of a previous execution with an ExecId ending in ".01"
          */
         public string ExecId { get; set; }
 

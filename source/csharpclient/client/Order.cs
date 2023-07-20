@@ -1,7 +1,6 @@
 /* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
-using System;
 using System.Collections.Generic;
 
 namespace IBApi
@@ -83,8 +82,8 @@ namespace IBApi
          */
         public int OrderId { get; set; }
 
-	/**
-         * @brief The Solicited field should be used for orders initiated or recommended by the broker or adviser that were approved by the client (by phone, email, chat, 	verbally, etc.) prior to entry. Please note that orders that the adviser or broker placed without specifically discussing with the client are discretionary orders, not	solicited.
+        /**
+         * @brief The Solicited field should be used for orders initiated or recommended by the broker or adviser that were approved by the client (by phone, email, chat, verbally, etc.) prior to entry. Please note that orders that the adviser or broker placed without specifically discussing with the client are discretionary orders, not solicited.
          */
         public bool Solicited { get; set; }
 
@@ -101,10 +100,10 @@ namespace IBApi
         /**
          * @brief Identifies the side. \n
          * Generally available values are <b>BUY</b> and <b>SELL</b>. \n
-	       * Additionally, <b>SSHORT</b> and <b>SLONG</b> are available in some institutional-accounts only. \n
-	       * For general account types, a <b>SELL</b> order will be able to enter a short position automatically if the order quantity is larger than your current long position. \n
+         * Additionally, <b>SSHORT</b> and <b>SLONG</b> are available in some institutional-accounts only. \n
+         * For general account types, a <b>SELL</b> order will be able to enter a short position automatically if the order quantity is larger than your current long position. \n
          * <b>SSHORT</b> is only supported for institutional account configured with Long/Short account segments or clearing with a separate account. \n
-	       * <b>SLONG</b> is available in specially-configured institutional accounts to indicate that long position not yet delivered is being sold.
+         * <b>SLONG</b> is available in specially-configured institutional accounts to indicate that long position not yet delivered is being sold.
          */
         public string Action { get; set; }
 
@@ -130,21 +129,21 @@ namespace IBApi
         public double AuxPrice { get; set; }
 
         /**
-        * @brief The time in force.\n
-        * Valid values are: \n
-        *      <b>DAY</b> - Valid for the day only.\n
-        *      <b>GTC</b> - Good until canceled. The order will continue to work within the system and in the marketplace until it executes or is canceled. GTC orders will be automatically be cancelled under the following conditions: \n
-        *          \t\t If a corporate action on a security results in a stock split (forward or reverse), exchange for shares, or distribution of shares.
-        *          \t\t If you do not log into your IB account for 90 days. \n
-        *          \t\t At the end of the calendar quarter following the current quarter. For example, an order placed during the third quarter of 2011 will be canceled at the end of the first quarter of 2012. If the last day is a non-trading day, the cancellation will occur at the close of the final trading day of that quarter. For example, if the last day of the quarter is Sunday, the orders will be cancelled on the preceding Friday.\n
-        *          \t\t Orders that are modified will be assigned a new “Auto Expire” date consistent with the end of the calendar quarter following the current quarter.\n
-        *          \t\t Orders submitted to IB that remain in force for more than one day will not be reduced for dividends. To allow adjustment to your order price on ex-dividend date, consider using a Good-Til-Date/Time (GTD) or Good-after-Time/Date (GAT) order type, or a combination of the two.\n
-        *      <b>IOC</b> - Immediate or Cancel. Any portion that is not filled as soon as it becomes available in the market is canceled.\n
-        *      <b>GTD</b> - Good until Date. It will remain working within the system and in the marketplace until it executes or until the close of the market on the date specified\n
-        *      <b>OPG</b> - Use OPG to send a market-on-open (MOO) or limit-on-open (LOO) order.\n
-        *      <b>FOK</b> - If the entire Fill-or-Kill order does not execute as soon as it becomes available, the entire order is canceled.\n
-        *      <b>DTC</b> - Day until Canceled.
-        */
+         * @brief The time in force.\n
+         * Valid values are: \n
+         *      <b>DAY</b> - Valid for the day only.\n
+         *      <b>GTC</b> - Good until canceled. The order will continue to work within the system and in the marketplace until it executes or is canceled. GTC orders will be automatically be cancelled under the following conditions: \n
+         *          \t\t If a corporate action on a security results in a stock split (forward or reverse), exchange for shares, or distribution of shares.
+         *          \t\t If you do not log into your IB account for 90 days. \n
+         *          \t\t At the end of the calendar quarter following the current quarter. For example, an order placed during the third quarter of 2011 will be canceled at the end of the first quarter of 2012. If the last day is a non-trading day, the cancellation will occur at the close of the final trading day of that quarter. For example, if the last day of the quarter is Sunday, the orders will be cancelled on the preceding Friday.\n
+         *          \t\t Orders that are modified will be assigned a new “Auto Expire” date consistent with the end of the calendar quarter following the current quarter.\n
+         *          \t\t Orders submitted to IB that remain in force for more than one day will not be reduced for dividends. To allow adjustment to your order price on ex-dividend date, consider using a Good-Til-Date/Time (GTD) or Good-after-Time/Date (GAT) order type, or a combination of the two.\n
+         *      <b>IOC</b> - Immediate or Cancel. Any portion that is not filled as soon as it becomes available in the market is canceled.\n
+         *      <b>GTD</b> - Good until Date. It will remain working within the system and in the marketplace until it executes or until the close of the market on the date specified\n
+         *      <b>OPG</b> - Use OPG to send a market-on-open (MOO) or limit-on-open (LOO) order.\n
+         *      <b>FOK</b> - If the entire Fill-or-Kill order does not execute as soon as it becomes available, the entire order is canceled.\n
+         *      <b>DTC</b> - Day until Canceled.
+         */
         public string Tif { get; set; }
 
 
@@ -297,8 +296,8 @@ namespace IBApi
         /**
          * @brief For institutional customers only. Valid values are <b>O (open) and C (close).</b>\n
          * Available for institutional clients to determine if this order is to open or close a position.\n
-		     * When Action = "BUY" and OpenClose = "O" this will open a new position.\n
-		     * When Action = "BUY" and OpenClose = "C" this will close and existing short position.
+         * When Action = "BUY" and OpenClose = "O" this will open a new position.\n
+         * When Action = "BUY" and OpenClose = "C" this will close and existing short position.
          */
         public string OpenClose { get; set; }
 
@@ -326,13 +325,13 @@ namespace IBApi
 
         /**
          * @brief Only available with IB Execution-Only accounts with applicable securities. \n
-	       * Mark order as exempt from short sale uptick rule
+         * Mark order as exempt from short sale uptick rule
          */
         public int ExemptCode { get; set; }
 
         /**
-          * @brief The amount off the limit price allowed for discretionary orders.
-          */
+         * @brief The amount off the limit price allowed for discretionary orders.
+         */
         public double DiscretionaryAmt { get; set; }
 
         /**
@@ -370,9 +369,9 @@ namespace IBApi
         public double Delta { get; set; }
 
         /**
-          * @brief The lower value for the acceptable underlying stock price range.\n
-          * <i>For price improvement option orders on BOX and VOL orders with dynamic management.</i>
-          */
+         * @brief The lower value for the acceptable underlying stock price range.\n
+         * <i>For price improvement option orders on BOX and VOL orders with dynamic management.</i>
+         */
         public double StockRangeLower { get; set; }
 
         /**
@@ -511,8 +510,8 @@ namespace IBApi
         public int ScaleInitPosition { get; set; }
 
         /**
-          * @brief Specifies the initial quantity to be filled. <i>For extended scale orders.</i>
-          */
+         * @brief Specifies the initial quantity to be filled. <i>For extended scale orders.</i>
+         */
         public int ScaleInitFillQty { get; set; }
 
         /**
@@ -553,10 +552,10 @@ namespace IBApi
         public string ClearingAccount { get; set; }
 
         /**
-        * @brief For execution-only clients to know where do they want their shares to be cleared at.\n
-        * Valid values are:\n
-        * <b>IB</b>, <b>Away</b>, and <b>PTA</b> (post trade allocation).
-        */
+         * @brief For execution-only clients to know where do they want their shares to be cleared at.\n
+         * Valid values are:\n
+         * <b>IB</b>, <b>Away</b>, and <b>PTA</b> (post trade allocation).
+         */
         public string ClearingIntent { get; set; }
 
         /**
@@ -568,73 +567,73 @@ namespace IBApi
          *      <b>Twap</b> - TWAP (Time Weighted Average Price) \n
          *      <b>Vwap</b> - VWAP (Volume Weighted Average Price) \n
          * <b>For more information about IB's API algorithms, refer to https://interactivebrokers.github.io/tws-api/ibalgos.html</b>
-        */
+         */
         public string AlgoStrategy { get; set; }
 
         /**
-        * @brief The list of parameters for the IB algorithm.\n
-        * <b>For more information about IB's API algorithms, refer to https://interactivebrokers.github.io/tws-api/ibalgos.html</b>
-        */
+         * @brief The list of parameters for the IB algorithm.\n
+         * <b>For more information about IB's API algorithms, refer to https://interactivebrokers.github.io/tws-api/ibalgos.html</b>
+         */
         public List<TagValue> AlgoParams { get; set; }
 
         /**
-        * @brief Allows to retrieve the commissions and margin information.\n
-        * When placing an order with this attribute set to true, the order will not be placed as such. Instead it will used to request the commissions and margin information that would result from this order.
-        */
+         * @brief Allows to retrieve the commissions and margin information.\n
+         * When placing an order with this attribute set to true, the order will not be placed as such. Instead it will used to request the commissions and margin information that would result from this order.
+         */
         public bool WhatIf { get; set; }
 
         /**
-        * @brief Identifies orders generated by algorithmic trading.
-        */
+         * @brief Identifies orders generated by algorithmic trading.
+         */
         public string AlgoId { get; set; }
 
         /**
-        * @brief Orders routed to IBDARK are tagged as “post only” and are held in IB's order book, where incoming SmartRouted orders from other IB customers are eligible to trade against them.\n
-        * <i>For IBDARK orders only.</i>
-        */
+         * @brief Orders routed to IBDARK are tagged as “post only” and are held in IB's order book, where incoming SmartRouted orders from other IB customers are eligible to trade against them.\n
+         * <i>For IBDARK orders only.</i>
+         */
         public bool NotHeld { get; set; }
 
         /**
          * @brief Advanced parameters for Smart combo routing. \n
          * These features are for both guaranteed and nonguaranteed combination orders routed to Smart, and are available based on combo type and order type.
-		 * SmartComboRoutingParams is similar to AlgoParams in that it makes use of tag/value pairs to add parameters to combo orders. \n
-		 * Make sure that you fully understand how Advanced Combo Routing works in TWS itself first: https://www.interactivebrokers.com/en/software/tws/usersguidebook/specializedorderentry/advanced_combo_routing.htm \n
-		 * The parameters cover the following capabilities:
-		 *  - Non-Guaranteed - Determine if the combo order is Guaranteed or Non-Guaranteed. \n
-		 *    Tag = NonGuaranteed \n
-		 *    Value = 0: The order is guaranteed \n
-		 *    Value = 1: The order is non-guaranteed \n
-		 * \n
-		 *  - Select Leg to Fill First - User can specify which leg to be executed first. \n
-		 *    Tag = LeginPrio \n
-		 *    Value = -1: No priority is assigned to either combo leg \n
-		 *    Value = 0: Priority is assigned to the first leg being added to the comboLeg \n
-		 *    Value = 1: Priority is assigned to the second leg being added to the comboLeg \n
-		 *    Note: The LeginPrio parameter can only be applied to two-legged combo. \n
-		 * \n
-		 *  - Maximum Leg-In Combo Size - Specify the maximum allowed leg-in size per segment \n
-		 *    Tag = MaxSegSize \n
-		 *    Value = Unit of combo size \n
-		 * \n
-		 *  - Do Not Start Next Leg-In if Previous Leg-In Did Not Finish - Specify whether or not the system should attempt to fill the next segment before the current segment fills. \n
-		 *    Tag = DontLeginNext \n
-		 *    Value = 0: Start next leg-in even if previous leg-in did not finish \n
-		 *    Value = 1: Do not start next leg-in if previous leg-in did not finish \n
-		 * \n
-		 *  - Price Condition - Combo order will be rejected or cancelled if the leg market price is outside of the specified price range [CondPriceMin, CondPriceMax] \n
-		 *    Tag = PriceCondConid: The ContractID of the combo leg to specify price condition on \n
-		 *    Value = The ContractID \n
-		 *    Tag = CondPriceMin: The lower price range of the price condition \n
-		 *    Value = The lower price \n
-		 *    Tag = CondPriceMax: The upper price range of the price condition \n
-		 *    Value = The upper price \n
-		 * \n
+         * SmartComboRoutingParams is similar to AlgoParams in that it makes use of tag/value pairs to add parameters to combo orders. \n
+         * Make sure that you fully understand how Advanced Combo Routing works in TWS itself first: https://www.interactivebrokers.com/en/software/tws/usersguidebook/specializedorderentry/advanced_combo_routing.htm \n
+         * The parameters cover the following capabilities:
+         *  - Non-Guaranteed - Determine if the combo order is Guaranteed or Non-Guaranteed. \n
+         *    Tag = NonGuaranteed \n
+         *    Value = 0: The order is guaranteed \n
+         *    Value = 1: The order is non-guaranteed \n
+         * \n
+         *  - Select Leg to Fill First - User can specify which leg to be executed first. \n
+         *    Tag = LeginPrio \n
+         *    Value = -1: No priority is assigned to either combo leg \n
+         *    Value = 0: Priority is assigned to the first leg being added to the comboLeg \n
+         *    Value = 1: Priority is assigned to the second leg being added to the comboLeg \n
+         *    Note: The LeginPrio parameter can only be applied to two-legged combo. \n
+         * \n
+         *  - Maximum Leg-In Combo Size - Specify the maximum allowed leg-in size per segment \n
+         *    Tag = MaxSegSize \n
+         *    Value = Unit of combo size \n
+         * \n
+         *  - Do Not Start Next Leg-In if Previous Leg-In Did Not Finish - Specify whether or not the system should attempt to fill the next segment before the current segment fills. \n
+         *    Tag = DontLeginNext \n
+         *    Value = 0: Start next leg-in even if previous leg-in did not finish \n
+         *    Value = 1: Do not start next leg-in if previous leg-in did not finish \n
+         * \n
+         *  - Price Condition - Combo order will be rejected or cancelled if the leg market price is outside of the specified price range [CondPriceMin, CondPriceMax] \n
+         *    Tag = PriceCondConid: The ContractID of the combo leg to specify price condition on \n
+         *    Value = The ContractID \n
+         *    Tag = CondPriceMin: The lower price range of the price condition \n
+         *    Value = The lower price \n
+         *    Tag = CondPriceMax: The upper price range of the price condition \n
+         *    Value = The upper price \n
+         * \n
          */
         public List<TagValue> SmartComboRoutingParams { get; set; }
 
         /**
-        * @brief List of Per-leg price following the same sequence combo legs are added. The combo price must be left unspecified when using per-leg prices.
-        */
+         * @brief List of Per-leg price following the same sequence combo legs are added. The combo price must be left unspecified when using per-leg prices.
+         */
         public List<OrderComboLeg> OrderComboLegs { get; set; } = new List<OrderComboLeg>();
 
         /**
@@ -648,8 +647,8 @@ namespace IBApi
         public string ActiveStartTime { get; set; }
 
         /**
-        * @brief Defines the stop time of GTC orders.
-        */
+         * @brief Defines the stop time of GTC orders.
+         */
         public string ActiveStopTime { get; set; }
 
         /**
@@ -675,22 +674,22 @@ namespace IBApi
         /**
          * @brief Identifies a person as the responsible party for investment decisions within the firm. Orders covered by MiFID 2 (Markets in Financial Instruments Directive 2) must include either Mifid2DecisionMaker or Mifid2DecisionAlgo field (but not both). <i>Requires TWS 969+.</i>
          */
-		    public string Mifid2DecisionMaker { get; set; }
+        public string Mifid2DecisionMaker { get; set; }
 
-		    /**
+        /**
          * @brief Identifies the algorithm responsible for investment decisions within the firm. Orders covered under MiFID 2 must include either Mifid2DecisionMaker or Mifid2DecisionAlgo, but cannot have both. <i>Requires TWS 969+.</i>
          */
-		    public string Mifid2DecisionAlgo { get; set; }
+        public string Mifid2DecisionAlgo { get; set; }
 
-		    /**
+        /**
          * @brief For MiFID 2 reporting; identifies a person as the responsible party for the execution of a transaction within the firm. <i>Requires TWS 969+.</i>
          */
-		    public string Mifid2ExecutionTrader { get; set; }
+        public string Mifid2ExecutionTrader { get; set; }
 
-		    /**
+        /**
          * @brief For MiFID 2 reporting; identifies the algorithm responsible for the execution of a transaction within the firm. <i>Requires TWS 969+.</i>
          */
-		    public string Mifid2ExecutionAlgo { get; set; }
+        public string Mifid2ExecutionAlgo { get; set; }
 
         /**
          * @brief Don't use auto price for hedge
@@ -855,7 +854,7 @@ namespace IBApi
             CompeteAgainstBestOffset = double.MaxValue;
             MidOffsetAtWhole = double.MaxValue;
             MidOffsetAtHalf = double.MaxValue;
-    }
+        }
 
         // Note: Two orders can be 'equivalent' even if all fields do not match. This function is not intended to be used with Order objects returned from TWS.
         public override bool Equals(object p_other)
@@ -864,10 +863,10 @@ namespace IBApi
                 return true;
 
 
-			if (!(p_other is Order l_theOther))
-				return false;
+            if (!(p_other is Order l_theOther))
+                return false;
 
-			if (PermId == l_theOther.PermId)
+            if (PermId == l_theOther.PermId)
             {
                 return true;
             }
@@ -1164,33 +1163,33 @@ namespace IBApi
         public bool RandomizePrice { get; set; }
 
         /**
-        * @brief Pegged-to-benchmark orders: this attribute will contain the conId of the contract against which the order will be pegged.
-        */
+         * @brief Pegged-to-benchmark orders: this attribute will contain the conId of the contract against which the order will be pegged.
+         */
         public int ReferenceContractId { get; set; }
 
         /**
-        * @brief Pegged-to-benchmark orders: indicates whether the order's pegged price should increase or decreases.
-        */
+         * @brief Pegged-to-benchmark orders: indicates whether the order's pegged price should increase or decreases.
+         */
         public bool IsPeggedChangeAmountDecrease { get; set; }
 
         /**
-        * @brief Pegged-to-benchmark orders: amount by which the order's pegged price should move.
-        */
+         * @brief Pegged-to-benchmark orders: amount by which the order's pegged price should move.
+         */
         public double PeggedChangeAmount { get; set; }
 
         /**
-        * @brief Pegged-to-benchmark orders: the amount the reference contract needs to move to adjust the pegged order.
-        */
+         * @brief Pegged-to-benchmark orders: the amount the reference contract needs to move to adjust the pegged order.
+         */
         public double ReferenceChangeAmount { get; set; }
 
         /**
-        * @brief Pegged-to-benchmark orders: the exchange against which we want to observe the reference contract.
-        */
+         * @brief Pegged-to-benchmark orders: the exchange against which we want to observe the reference contract.
+         */
         public string ReferenceExchange { get; set; }
 
         /**
-        * @brief Adjusted Stop orders: the parent order will be adjusted to the given type when the adjusted trigger price is penetrated.
-        */
+         * @brief Adjusted Stop orders: the parent order will be adjusted to the given type when the adjusted trigger price is penetrated.
+         */
         public string AdjustedOrderType { get; set; }
 
         /**
@@ -1204,18 +1203,18 @@ namespace IBApi
         public double LmtPriceOffset { get; set; }
 
         /**
-        * @brief Adjusted Stop orders: specifies the stop price of the adjusted (STP) parent
-        */
+         * @brief Adjusted Stop orders: specifies the stop price of the adjusted (STP) parent
+         */
         public double AdjustedStopPrice { get; set; }
 
         /**
-        * @brief Adjusted Stop orders: specifies the stop limit price of the adjusted (STPL LMT) parent
-        */
+         * @brief Adjusted Stop orders: specifies the stop limit price of the adjusted (STPL LMT) parent
+         */
         public double AdjustedStopLimitPrice { get; set; }
 
         /**
-        * @brief Adjusted Stop orders: specifies the trailing amount of the adjusted (TRAIL) parent
-        */
+         * @brief Adjusted Stop orders: specifies the trailing amount of the adjusted (TRAIL) parent
+         */
         public double AdjustedTrailingAmount { get; set; }
 
         /**
@@ -1224,17 +1223,17 @@ namespace IBApi
         public int AdjustableTrailingUnit { get; set; }
 
         /**
-       * @brief Conditions determining when the order will be activated or canceled
-       */
+         * @brief Conditions determining when the order will be activated or canceled
+         */
         public List<OrderCondition> Conditions { get; set; }
         /**
-        * @brief Indicates whether or not conditions will also be valid outside Regular Trading Hours
-        */
+         * @brief Indicates whether or not conditions will also be valid outside Regular Trading Hours
+         */
         public bool ConditionsIgnoreRth { get; set; }
 
         /**
-        * @brief Conditions can determine if an order should become active or canceled.
-        */
+         * @brief Conditions can determine if an order should become active or canceled.
+         */
         public bool ConditionsCancelOrder { get; set; }
 
         /**
@@ -1242,29 +1241,29 @@ namespace IBApi
         */
         public SoftDollarTier Tier { get; set; }
 
-		    /**
-		    * @brief Set to true to create tickets from API orders when TWS is used as an OMS
-		    */
+        /**
+         * @brief Set to true to create tickets from API orders when TWS is used as an OMS
+         */
         public bool IsOmsContainer { get; set; }
 
         /**
-        * @brief Set to true to convert order of type 'Primary Peg' to 'D-Peg'
-        */
+         * @brief Set to true to convert order of type 'Primary Peg' to 'D-Peg'
+         */
         public bool DiscretionaryUpToLimitPrice { get; set; }
 
         /**
-        * @brief Specifies wether to use Price Management Algo. <i>CTCI users only.</i>
-        */
+         * @brief Specifies wether to use Price Management Algo. <i>CTCI users only.</i>
+         */
         public bool? UsePriceMgmtAlgo { get; set; }
 
         /**
-        * @brief Specifies the duration of the order. Format: yyyymmdd hh:mm:ss TZ. <i>For GTD orders.</i>
-        */
+         * @brief Specifies the duration of the order. Format: yyyymmdd hh:mm:ss TZ. <i>For GTD orders.</i>
+         */
         public int Duration { get; set; }
 
         /**
-        * @brief Value must be positive, and it is number of seconds that SMART order would be parked for at IBKRATS before being routed to exchange.
-        */
+         * @brief Value must be positive, and it is number of seconds that SMART order would be parked for at IBKRATS before being routed to exchange.
+         */
         public int PostToAts { get; set; }
     }
 }

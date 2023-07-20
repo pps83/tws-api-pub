@@ -2,8 +2,8 @@
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using System;
 using System.Collections.Generic;
-using System.Threading;
 using System.IO;
+using System.Threading;
 
 namespace IBApi
 {
@@ -12,16 +12,16 @@ namespace IBApi
     */
     public class EReader
     {
-		readonly EClientSocket eClientSocket;
-		readonly EReaderSignal eReaderSignal;
-		readonly Queue<EMessage> msgQueue = new Queue<EMessage>();
-		readonly EDecoder processMsgsDecoder;
+        readonly EClientSocket eClientSocket;
+        readonly EReaderSignal eReaderSignal;
+        readonly Queue<EMessage> msgQueue = new Queue<EMessage>();
+        readonly EDecoder processMsgsDecoder;
         const int defaultInBufSize = ushort.MaxValue / 8;
 
-		bool UseV100Plus => eClientSocket.UseV100Plus;
+        bool UseV100Plus => eClientSocket.UseV100Plus;
 
 
-		static readonly EWrapper defaultWrapper = new DefaultEWrapper();
+        static readonly EWrapper defaultWrapper = new DefaultEWrapper();
 
         public EReader(EClientSocket clientSocket, EReaderSignal signal)
         {
@@ -55,7 +55,8 @@ namespace IBApi
                 }
 
                 eReaderSignal.issueSignal();
-            }) { IsBackground = true }.Start();
+            })
+            { IsBackground = true }.Start();
         }
 
         EMessage getMsg()
@@ -97,7 +98,7 @@ namespace IBApi
             }
         }
 
-		readonly List<byte> inBuf = new List<byte>(defaultInBufSize);
+        readonly List<byte> inBuf = new List<byte>(defaultInBufSize);
 
         private EMessage readSingleMessage()
         {
@@ -125,7 +126,7 @@ namespace IBApi
                 }
                 catch (EndOfStreamException)
                 {
-                    if (inBuf.Count >= inBuf.Capacity * 3/4)
+                    if (inBuf.Count >= inBuf.Capacity * 3 / 4)
                         inBuf.Capacity *= 2;
 
                     AppendInBuf();
@@ -142,6 +143,6 @@ namespace IBApi
             return new EMessage(msgBuf);
         }
 
-		private void AppendInBuf() => inBuf.AddRange(eClientSocket.ReadAtLeastNBytes(inBuf.Capacity - inBuf.Count));
-	}
+        private void AppendInBuf() => inBuf.AddRange(eClientSocket.ReadAtLeastNBytes(inBuf.Capacity - inBuf.Count));
+    }
 }

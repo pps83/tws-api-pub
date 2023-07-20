@@ -46,12 +46,12 @@ namespace IBApi
             return string.Equals(Name, b.Name, System.StringComparison.OrdinalIgnoreCase) && string.Equals(Value, b.Value, System.StringComparison.OrdinalIgnoreCase);
         }
 
-		public override int GetHashCode() => (Name ?? "").GetHashCode() + (Value ?? "").GetHashCode();
+        public override int GetHashCode() => (Name ?? "").GetHashCode() + (Value ?? "").GetHashCode();
 
         public static bool operator ==(SoftDollarTier left, SoftDollarTier right) => left.Equals(right);
 
         public static bool operator !=(SoftDollarTier left, SoftDollarTier right) => !left.Equals(right);
 
         public override string ToString() => DisplayName;
-	}
+    }
 }

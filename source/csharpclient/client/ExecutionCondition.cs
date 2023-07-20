@@ -6,10 +6,10 @@ using System.IO;
 namespace IBApi
 {
     /**
-    * @class ExecutionCondition
-    * @brief This class represents a condition requiring a specific execution event to be fulfilled.
-    * Orders can be activated or canceled if a set of given conditions is met. An ExecutionCondition is met whenever a trade occurs on a certain product at the given exchange.
-    */
+     * @class ExecutionCondition
+     * @brief This class represents a condition requiring a specific execution event to be fulfilled.
+     * Orders can be activated or canceled if a set of given conditions is met. An ExecutionCondition is met whenever a trade occurs on a certain product at the given exchange.
+     */
     public class ExecutionCondition : OrderCondition
     {
         /**
@@ -32,9 +32,9 @@ namespace IBApi
                      exchangeSuffix = " exchange for ",
                      secTypeSuffix = " security type";
 
-		public override string ToString() => header + Symbol + symbolSuffix + Exchange + exchangeSuffix + SecType + secTypeSuffix;
+        public override string ToString() => header + Symbol + symbolSuffix + Exchange + exchangeSuffix + SecType + secTypeSuffix;
 
-		protected override bool TryParse(string cond)
+        protected override bool TryParse(string cond)
         {
             if (!cond.StartsWith(header))
                 return false;
@@ -78,15 +78,15 @@ namespace IBApi
 
         public override bool Equals(object obj)
         {
-			if (!(obj is ExecutionCondition other))
-				return false;
+            if (!(obj is ExecutionCondition other))
+                return false;
 
-			return base.Equals(obj) 
+            return base.Equals(obj)
                 && Exchange.Equals(other.Exchange, System.StringComparison.Ordinal)
-				&& SecType.Equals(other.SecType, System.StringComparison.Ordinal)
-				&& Symbol.Equals(other.Symbol, System.StringComparison.Ordinal);
+                && SecType.Equals(other.SecType, System.StringComparison.Ordinal)
+                && Symbol.Equals(other.Symbol, System.StringComparison.Ordinal);
         }
 
-		public override int GetHashCode() => base.GetHashCode() + Exchange.GetHashCode() + SecType.GetHashCode() + Symbol.GetHashCode();
-	}
+        public override int GetHashCode() => base.GetHashCode() + Exchange.GetHashCode() + SecType.GetHashCode() + Symbol.GetHashCode();
+    }
 }
