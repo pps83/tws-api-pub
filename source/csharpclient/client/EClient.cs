@@ -56,7 +56,6 @@ namespace IBApi
             if (IsConnected())
             {
                 wrapper.error(clientId, EClientErrors.AlreadyConnected.Code, EClientErrors.AlreadyConnected.Message, "");
-
                 return;
             }
 
@@ -148,8 +147,7 @@ namespace IBApi
          */
         public void startApi()
         {
-            if (!CheckConnection())
-                return;
+            if (!CheckConnection()) return;
 
             const int VERSION = 2;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -159,8 +157,7 @@ namespace IBApi
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(clientId);
 
-            if (serverVersion >= MinServerVer.OPTIONAL_CAPABILITIES)
-                paramsList.AddParameter(optionalCapabilities);
+            if (serverVersion >= MinServerVer.OPTIONAL_CAPABILITIES) paramsList.AddParameter(optionalCapabilities);
 
             CloseAndSend(paramsList, lengthPos);
         }
@@ -179,11 +176,7 @@ namespace IBApi
          */
         public virtual void eDisconnect(bool resetState = true)
         {
-            if (socketTransport == null)
-            {
-                return;
-            }
-
+            if (socketTransport == null) return;
 
             if (resetState)
             {
@@ -196,10 +189,7 @@ namespace IBApi
 
             tcpStream?.Close();
 
-            if (resetState)
-            {
-                wrapper.connectionClosed();
-            }
+            if (resetState) wrapper.connectionClosed();
         }
 
         /**
@@ -209,12 +199,8 @@ namespace IBApi
          */
         public void reqCompletedOrders(bool apiOnly)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.COMPLETED_ORDERS,
-                " It does not support completed orders requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.COMPLETED_ORDERS, " It does not support completed orders requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -231,12 +217,8 @@ namespace IBApi
          */
         public void cancelTickByTickData(int requestId)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.TICK_BY_TICK,
-                " It does not support tick-by-tick cancels."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.TICK_BY_TICK, " It does not support tick-by-tick cancels.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -258,16 +240,9 @@ namespace IBApi
          */
         public void reqTickByTickData(int requestId, Contract contract, string tickType, int numberOfTicks, bool ignoreSize)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.TICK_BY_TICK,
-                " It does not support tick-by-tick requests."))
-                return;
-
-            if ((numberOfTicks != 0 || ignoreSize) &&
-                !CheckServerVersion(MinServerVer.TICK_BY_TICK_IGNORE_SIZE, " It does not support ignoreSize and numberOfTicks parameters in tick-by-tick requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.TICK_BY_TICK, " It does not support tick-by-tick requests.")) return;
+            if ((numberOfTicks != 0 || ignoreSize) && !CheckServerVersion(MinServerVer.TICK_BY_TICK_IGNORE_SIZE, " It does not support ignoreSize and numberOfTicks parameters in tick-by-tick requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -312,10 +287,8 @@ namespace IBApi
          */
         public void cancelHistoricalData(int reqId)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(24, " It does not support historical data cancelations."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(24, " It does not support historical data cancelations.")) return;
             const int VERSION = 1;
             //No server version validation takes place here since minimum is already higher
             SendCancelRequest(OutgoingMessages.CancelHistoricalData, VERSION, reqId, EClientErrors.FAIL_SEND_CANHISTDATA);
@@ -334,12 +307,9 @@ namespace IBApi
             //reserved for future use, must be blank
             List<TagValue> impliedVolatilityOptions)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.REQ_CALC_IMPLIED_VOLAT, " It does not support calculate implied volatility."))
-                return;
-            if (!Util.StringIsEmpty(contract.TradingClass) && !CheckServerVersion(MinServerVer.TRADING_CLASS, ""))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.REQ_CALC_IMPLIED_VOLAT, " It does not support calculate implied volatility.")) return;
+            if (!Util.StringIsEmpty(contract.TradingClass) && !CheckServerVersion(MinServerVer.TRADING_CLASS, "")) return;
 
             const int version = 3;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -361,19 +331,10 @@ namespace IBApi
                 paramsList.AddParameter(contract.PrimaryExch);
                 paramsList.AddParameter(contract.Currency);
                 paramsList.AddParameter(contract.LocalSymbol);
-
-                if (serverVersion >= MinServerVer.TRADING_CLASS)
-                {
-                    paramsList.AddParameter(contract.TradingClass);
-                }
-
+                if (serverVersion >= MinServerVer.TRADING_CLASS) paramsList.AddParameter(contract.TradingClass);
                 paramsList.AddParameter(optionPrice);
                 paramsList.AddParameter(underPrice);
-
-                if (serverVersion >= MinServerVer.LINKING)
-                {
-                    paramsList.AddParameter(impliedVolatilityOptions);
-                }
+                if (serverVersion >= MinServerVer.LINKING) paramsList.AddParameter(impliedVolatilityOptions);
             }
             catch (EClientException e)
             {
@@ -397,14 +358,9 @@ namespace IBApi
             //reserved for future use, must be blank
             List<TagValue> optionPriceOptions)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.REQ_CALC_OPTION_PRICE,
-                " It does not support calculation price requests."))
-                return;
-            if (!Util.StringIsEmpty(contract.TradingClass) &&
-                !CheckServerVersion(MinServerVer.REQ_CALC_OPTION_PRICE, " It does not support tradingClass parameter in calculateOptionPrice."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.REQ_CALC_OPTION_PRICE, " It does not support calculation price requests.")) return;
+            if (!Util.StringIsEmpty(contract.TradingClass) && !CheckServerVersion(MinServerVer.REQ_CALC_OPTION_PRICE, " It does not support tradingClass parameter in calculateOptionPrice.")) return;
 
             const int version = 3;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -426,19 +382,10 @@ namespace IBApi
                 paramsList.AddParameter(contract.PrimaryExch);
                 paramsList.AddParameter(contract.Currency);
                 paramsList.AddParameter(contract.LocalSymbol);
-
-                if (serverVersion >= MinServerVer.TRADING_CLASS)
-                {
-                    paramsList.AddParameter(contract.TradingClass);
-                }
-
+                if (serverVersion >= MinServerVer.TRADING_CLASS) paramsList.AddParameter(contract.TradingClass);
                 paramsList.AddParameter(volatility);
                 paramsList.AddParameter(underPrice);
-
-                if (serverVersion >= MinServerVer.LINKING)
-                {
-                    paramsList.AddParameter(optionPriceOptions);
-                }
+                if (serverVersion >= MinServerVer.LINKING) paramsList.AddParameter(optionPriceOptions);
             }
             catch (EClientException e)
             {
@@ -457,11 +404,8 @@ namespace IBApi
          */
         public void cancelAccountSummary(int reqId)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.ACCT_SUMMARY,
-                " It does not support account summary cancellation."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.ACCT_SUMMARY, " It does not support account summary cancellation.")) return;
             SendCancelRequest(OutgoingMessages.CancelAccountSummary, 1, reqId, EClientErrors.FAIL_SEND_CANACCOUNTDATA);
         }
 
@@ -472,11 +416,8 @@ namespace IBApi
          */
         public void cancelCalculateImpliedVolatility(int reqId)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.CANCEL_CALC_IMPLIED_VOLAT,
-                " It does not support calculate implied volatility cancellation."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.CANCEL_CALC_IMPLIED_VOLAT, " It does not support calculate implied volatility cancellation.")) return;
             SendCancelRequest(OutgoingMessages.CancelImpliedVolatility, 1, reqId, EClientErrors.FAIL_SEND_CANCALCIMPLIEDVOLAT);
         }
 
@@ -487,11 +428,8 @@ namespace IBApi
          */
         public void cancelCalculateOptionPrice(int reqId)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.CANCEL_CALC_OPTION_PRICE,
-                " It does not support calculate option price cancellation."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.CANCEL_CALC_OPTION_PRICE, " It does not support calculate option price cancellation.")) return;
             SendCancelRequest(OutgoingMessages.CancelOptionPrice, 1, reqId, EClientErrors.FAIL_SEND_CANCALCOPTIONPRICE);
         }
 
@@ -502,15 +440,10 @@ namespace IBApi
          */
         public void cancelFundamentalData(int reqId)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.FUNDAMENTAL_DATA,
-                " It does not support fundamental data requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.FUNDAMENTAL_DATA, " It does not support fundamental data requests.")) return;
             SendCancelRequest(OutgoingMessages.CancelFundamentalData, 1, reqId, EClientErrors.FAIL_SEND_CANFUNDDATA);
         }
-
-
 
         /**
          * @brief Cancels a RT Market Data request
@@ -519,8 +452,7 @@ namespace IBApi
          */
         public void cancelMktData(int tickerId)
         {
-            if (!CheckConnection())
-                return;
+            if (!CheckConnection()) return;
 
             SendCancelRequest(OutgoingMessages.CancelMarketData, 1, tickerId, EClientErrors.FAIL_SEND_CANMKT);
         }
@@ -532,14 +464,9 @@ namespace IBApi
          */
         public void cancelMktDepth(int tickerId, bool isSmartDepth)
         {
-            if (!CheckConnection())
-                return;
+            if (!CheckConnection()) return;
 
-            if (isSmartDepth)
-            {
-                if (!CheckServerVersion(tickerId, MinServerVer.SMART_DEPTH, " It does not support SMART depth cancel."))
-                    return;
-            }
+            if (isSmartDepth && !CheckServerVersion(tickerId, MinServerVer.SMART_DEPTH, " It does not support SMART depth cancel.")) return;
 
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -548,11 +475,7 @@ namespace IBApi
             paramsList.AddParameter(OutgoingMessages.CancelMarketDepth);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(tickerId);
-
-            if (serverVersion >= MinServerVer.SMART_DEPTH)
-            {
-                paramsList.AddParameter(isSmartDepth);
-            }
+            if (serverVersion >= MinServerVer.SMART_DEPTH) paramsList.AddParameter(isSmartDepth);
 
             CloseAndSend(tickerId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANMKTDEPTH);
         }
@@ -563,10 +486,8 @@ namespace IBApi
          */
         public void cancelNewsBulletin()
         {
-            if (!CheckConnection())
-                return;
-            SendCancelRequest(OutgoingMessages.CancelNewsBulletin, 1,
-                EClientErrors.FAIL_SEND_CORDER);
+            if (!CheckConnection()) return;
+            SendCancelRequest(OutgoingMessages.CancelNewsBulletin, 1, EClientErrors.FAIL_SEND_CORDER);
         }
 
         /**
@@ -577,14 +498,8 @@ namespace IBApi
          */
         public void cancelOrder(int orderId, string manualOrderCancelTime)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!IsEmpty(manualOrderCancelTime))
-            {
-                if (!CheckServerVersion(orderId, MinServerVer.MANUAL_ORDER_TIME, " It does not support manual order cancel time attribute"))
-                    return;
-            }
+            if (!CheckConnection()) return;
+            if (!IsEmpty(manualOrderCancelTime) && !CheckServerVersion(orderId, MinServerVer.MANUAL_ORDER_TIME, " It does not support manual order cancel time attribute")) return;
 
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -593,11 +508,7 @@ namespace IBApi
             paramsList.AddParameter(OutgoingMessages.CancelOrder);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(orderId);
-
-            if (serverVersion >= MinServerVer.MANUAL_ORDER_TIME)
-            {
-                paramsList.AddParameter(manualOrderCancelTime);
-            }
+            if (serverVersion >= MinServerVer.MANUAL_ORDER_TIME) paramsList.AddParameter(manualOrderCancelTime);
 
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELPNL);
         }
@@ -608,12 +519,8 @@ namespace IBApi
          */
         public void cancelPositions()
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.ACCT_SUMMARY,
-                " It does not support position cancellation."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.ACCT_SUMMARY, " It does not support position cancellation.")) return;
 
             SendCancelRequest(OutgoingMessages.CancelPositions, 1, EClientErrors.FAIL_SEND_CANPOSITIONS);
         }
@@ -625,8 +532,7 @@ namespace IBApi
          */
         public void cancelRealTimeBars(int tickerId)
         {
-            if (!CheckConnection())
-                return;
+            if (!CheckConnection()) return;
 
             SendCancelRequest(OutgoingMessages.CancelRealTimeBars, 1, tickerId, EClientErrors.FAIL_SEND_CANRTBARS);
         }
@@ -638,8 +544,7 @@ namespace IBApi
          */
         public void cancelScannerSubscription(int tickerId)
         {
-            if (!CheckConnection())
-                return;
+            if (!CheckConnection()) return;
 
             SendCancelRequest(OutgoingMessages.CancelScannerSubscription, 1, tickerId, EClientErrors.FAIL_SEND_CANSCANNER);
         }
@@ -657,10 +562,8 @@ namespace IBApi
         public void exerciseOptions(int tickerId, Contract contract, int exerciseAction, int exerciseQuantity, string account, int ovrd)
         {
             //WARN needs to be tested!
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(21, " It does not support options exercise from the API."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(21, " It does not support options exercise from the API.")) return;
             if ((!Util.StringIsEmpty(contract.TradingClass) || contract.ConId > 0) &&
                 !CheckServerVersion(MinServerVer.TRADING_CLASS, " It does not support conId not tradingClass parameter when exercising options."))
                 return;
@@ -675,11 +578,7 @@ namespace IBApi
                 paramsList.AddParameter(OutgoingMessages.ExerciseOptions);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(tickerId);
-
-                if (serverVersion >= MinServerVer.TRADING_CLASS)
-                {
-                    paramsList.AddParameter(contract.ConId);
-                }
+                if (serverVersion >= MinServerVer.TRADING_CLASS) paramsList.AddParameter(contract.ConId);
                 paramsList.AddParameter(contract.Symbol);
                 paramsList.AddParameter(contract.SecType);
                 paramsList.AddParameter(contract.LastTradeDateOrContractMonth);
@@ -689,10 +588,7 @@ namespace IBApi
                 paramsList.AddParameter(contract.Exchange);
                 paramsList.AddParameter(contract.Currency);
                 paramsList.AddParameter(contract.LocalSymbol);
-                if (serverVersion >= MinServerVer.TRADING_CLASS)
-                {
-                    paramsList.AddParameter(contract.TradingClass);
-                }
+                if (serverVersion >= MinServerVer.TRADING_CLASS) paramsList.AddParameter(contract.TradingClass);
                 paramsList.AddParameter(exerciseAction);
                 paramsList.AddParameter(exerciseQuantity);
                 paramsList.AddParameter(account);
@@ -716,13 +612,9 @@ namespace IBApi
          */
         public void placeOrder(int id, Contract contract, Order order)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!VerifyOrder(order, id, StringsAreEqual(Constants.BagSecType, contract.SecType)))
-                return;
-            if (!VerifyOrderContract(contract, id))
-                return;
+            if (!CheckConnection()) return;
+            if (!VerifyOrder(order, id, StringsAreEqual(Constants.BagSecType, contract.SecType))) return;
+            if (!VerifyOrderContract(contract, id)) return;
 
             int MsgVersion = serverVersion < MinServerVer.NOT_HELD ? 27 : 45;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -731,41 +623,20 @@ namespace IBApi
             try
             {
                 paramsList.AddParameter(OutgoingMessages.PlaceOrder);
-
-                if (serverVersion < MinServerVer.ORDER_CONTAINER)
-                {
-                    paramsList.AddParameter(MsgVersion);
-                }
-
+                if (serverVersion < MinServerVer.ORDER_CONTAINER) paramsList.AddParameter(MsgVersion);
                 paramsList.AddParameter(id);
-
-                if (serverVersion >= MinServerVer.PLACE_ORDER_CONID)
-                {
-                    paramsList.AddParameter(contract.ConId);
-                }
+                if (serverVersion >= MinServerVer.PLACE_ORDER_CONID) paramsList.AddParameter(contract.ConId);
                 paramsList.AddParameter(contract.Symbol);
                 paramsList.AddParameter(contract.SecType);
                 paramsList.AddParameter(contract.LastTradeDateOrContractMonth);
                 paramsList.AddParameter(contract.Strike);
                 paramsList.AddParameter(contract.Right);
-                if (serverVersion >= 15)
-                {
-                    paramsList.AddParameter(contract.Multiplier);
-                }
+                if (serverVersion >= 15) paramsList.AddParameter(contract.Multiplier);
                 paramsList.AddParameter(contract.Exchange);
-                if (serverVersion >= 14)
-                {
-                    paramsList.AddParameter(contract.PrimaryExch);
-                }
+                if (serverVersion >= 14) paramsList.AddParameter(contract.PrimaryExch);
                 paramsList.AddParameter(contract.Currency);
-                if (serverVersion >= 2)
-                {
-                    paramsList.AddParameter(contract.LocalSymbol);
-                }
-                if (serverVersion >= MinServerVer.TRADING_CLASS)
-                {
-                    paramsList.AddParameter(contract.TradingClass);
-                }
+                if (serverVersion >= 2) paramsList.AddParameter(contract.LocalSymbol);
+                if (serverVersion >= MinServerVer.TRADING_CLASS) paramsList.AddParameter(contract.TradingClass);
                 if (serverVersion >= MinServerVer.SEC_ID_TYPE)
                 {
                     paramsList.AddParameter(contract.SecIdType);
@@ -775,28 +646,14 @@ namespace IBApi
                 // paramsList.AddParameter main order fields
                 paramsList.AddParameter(order.Action);
 
-                if (ServerVersion >= MinServerVer.FRACTIONAL_POSITIONS)
-                    paramsList.AddParameter(order.TotalQuantity);
-                else
-                    paramsList.AddParameter((int)order.TotalQuantity);
+                if (ServerVersion >= MinServerVer.FRACTIONAL_POSITIONS) paramsList.AddParameter(order.TotalQuantity);
+                else paramsList.AddParameter((int)order.TotalQuantity);
 
                 paramsList.AddParameter(order.OrderType);
-                if (serverVersion < MinServerVer.ORDER_COMBO_LEGS_PRICE)
-                {
-                    paramsList.AddParameter(order.LmtPrice == double.MaxValue ? 0 : order.LmtPrice);
-                }
-                else
-                {
-                    paramsList.AddParameterMax(order.LmtPrice);
-                }
-                if (serverVersion < MinServerVer.TRAILING_PERCENT)
-                {
-                    paramsList.AddParameter(order.AuxPrice == double.MaxValue ? 0 : order.AuxPrice);
-                }
-                else
-                {
-                    paramsList.AddParameterMax(order.AuxPrice);
-                }
+                if (serverVersion < MinServerVer.ORDER_COMBO_LEGS_PRICE) paramsList.AddParameter(order.LmtPrice == double.MaxValue ? 0 : order.LmtPrice);
+                else paramsList.AddParameterMax(order.LmtPrice);
+                if (serverVersion < MinServerVer.TRAILING_PERCENT) paramsList.AddParameter(order.AuxPrice == double.MaxValue ? 0 : order.AuxPrice);
+                else paramsList.AddParameterMax(order.AuxPrice);
 
                 // paramsList.AddParameter extended order fields
                 paramsList.AddParameter(order.Tif);
@@ -806,10 +663,7 @@ namespace IBApi
                 paramsList.AddParameter(order.Origin);
                 paramsList.AddParameter(order.OrderRef);
                 paramsList.AddParameter(order.Transmit);
-                if (serverVersion >= 4)
-                {
-                    paramsList.AddParameter(order.ParentId);
-                }
+                if (serverVersion >= 4) paramsList.AddParameter(order.ParentId);
 
                 if (serverVersion >= 5)
                 {
@@ -817,21 +671,10 @@ namespace IBApi
                     paramsList.AddParameter(order.SweepToFill);
                     paramsList.AddParameter(order.DisplaySize);
                     paramsList.AddParameter(order.TriggerMethod);
-                    if (serverVersion < 38)
-                    {
-                        // will never happen
-                        paramsList.AddParameter(/* order.ignoreRth */ false);
-                    }
-                    else
-                    {
-                        paramsList.AddParameter(order.OutsideRth);
-                    }
+                    if (serverVersion < 38) paramsList.AddParameter(/* order.ignoreRth */ false); // will never happen
+                    else paramsList.AddParameter(order.OutsideRth);
                 }
-
-                if (serverVersion >= 7)
-                {
-                    paramsList.AddParameter(order.Hidden);
-                }
+                if (serverVersion >= 7) paramsList.AddParameter(order.Hidden);
 
                 // paramsList.AddParameter combo legs for BAG requests
                 bool isBag = StringsAreEqual(Constants.BagSecType, contract.SecType);
@@ -909,21 +752,9 @@ namespace IBApi
                     paramsList.AddParameter("");
                 }
 
-                if (serverVersion >= 10)
-                {
-                    paramsList.AddParameter(order.DiscretionaryAmt);
-                }
-
-                if (serverVersion >= 11)
-                {
-                    paramsList.AddParameter(order.GoodAfterTime);
-                }
-
-                if (serverVersion >= 12)
-                {
-                    paramsList.AddParameter(order.GoodTillDate);
-                }
-
+                if (serverVersion >= 10) paramsList.AddParameter(order.DiscretionaryAmt);
+                if (serverVersion >= 11) paramsList.AddParameter(order.GoodAfterTime);
+                if (serverVersion >= 12) paramsList.AddParameter(order.GoodTillDate);
                 if (serverVersion >= 13)
                 {
                     paramsList.AddParameter(order.FaGroup);
@@ -934,21 +765,13 @@ namespace IBApi
                         paramsList.AddParameter(""); // send deprecated faProfile field
                     }
                 }
-
-                if (serverVersion >= MinServerVer.MODELS_SUPPORT)
-                {
-                    paramsList.AddParameter(order.ModelCode);
-                }
-
+                if (serverVersion >= MinServerVer.MODELS_SUPPORT) paramsList.AddParameter(order.ModelCode);
                 if (serverVersion >= 18)
                 { // institutional short sale slot fields.
                     paramsList.AddParameter(order.ShortSaleSlot);      // 0 only for retail, 1 or 2 only for institution.
                     paramsList.AddParameter(order.DesignatedLocation); // only populate when order.shortSaleSlot = 2.
                 }
-                if (serverVersion >= MinServerVer.SSHORTX_OLD)
-                {
-                    paramsList.AddParameter(order.ExemptCode);
-                }
+                if (serverVersion >= MinServerVer.SSHORTX_OLD) paramsList.AddParameter(order.ExemptCode);
                 if (serverVersion >= 19)
                 {
                     paramsList.AddParameter(order.OcaType);
@@ -970,21 +793,12 @@ namespace IBApi
                     paramsList.AddParameterMax(order.StockRefPrice);
                     paramsList.AddParameterMax(order.Delta);
                     // Volatility orders had specific watermark price attribs in server version 26
-                    double lower = serverVersion == 26 && Util.IsVolOrder(order.OrderType)
-                         ? double.MaxValue
-                         : order.StockRangeLower;
-                    double upper = serverVersion == 26 && Util.IsVolOrder(order.OrderType)
-                         ? double.MaxValue
-                         : order.StockRangeUpper;
+                    double lower = serverVersion == 26 && Util.IsVolOrder(order.OrderType) ? double.MaxValue : order.StockRangeLower;
+                    double upper = serverVersion == 26 && Util.IsVolOrder(order.OrderType) ? double.MaxValue : order.StockRangeUpper;
                     paramsList.AddParameterMax(lower);
                     paramsList.AddParameterMax(upper);
                 }
-
-                if (serverVersion >= 22)
-                {
-                    paramsList.AddParameter(order.OverridePercentageConstraints);
-                }
-
+                if (serverVersion >= 22) paramsList.AddParameter(order.OverridePercentageConstraints);
                 if (serverVersion >= 26)
                 { // Volatility orders
                     paramsList.AddParameterMax(order.Volatility);
@@ -1027,16 +841,8 @@ namespace IBApi
                     paramsList.AddParameterMax(order.ReferencePriceType);
                 }
 
-                if (serverVersion >= 30)
-                { // TRAIL_STOP_LIMIT stop price
-                    paramsList.AddParameterMax(order.TrailStopPrice);
-                }
-
-                if (serverVersion >= MinServerVer.TRAILING_PERCENT)
-                {
-                    paramsList.AddParameterMax(order.TrailingPercent);
-                }
-
+                if (serverVersion >= 30) paramsList.AddParameterMax(order.TrailStopPrice); // TRAIL_STOP_LIMIT stop price
+                if (serverVersion >= MinServerVer.TRAILING_PERCENT) paramsList.AddParameterMax(order.TrailingPercent);
                 if (serverVersion >= MinServerVer.SCALE_ORDERS)
                 {
                     if (serverVersion >= MinServerVer.SCALE_ORDERS2)
@@ -1074,16 +880,10 @@ namespace IBApi
                 if (serverVersion >= MinServerVer.HEDGE_ORDERS)
                 {
                     paramsList.AddParameter(order.HedgeType);
-                    if (!IsEmpty(order.HedgeType))
-                    {
-                        paramsList.AddParameter(order.HedgeParam);
-                    }
+                    if (!IsEmpty(order.HedgeType)) paramsList.AddParameter(order.HedgeParam);
                 }
 
-                if (serverVersion >= MinServerVer.OPT_OUT_SMART_ROUTING)
-                {
-                    paramsList.AddParameter(order.OptOutSmartRouting);
-                }
+                if (serverVersion >= MinServerVer.OPT_OUT_SMART_ROUTING) paramsList.AddParameter(order.OptOutSmartRouting);
 
                 if (serverVersion >= MinServerVer.PTA_ORDERS)
                 {
@@ -1091,10 +891,7 @@ namespace IBApi
                     paramsList.AddParameter(order.ClearingIntent);
                 }
 
-                if (serverVersion >= MinServerVer.NOT_HELD)
-                {
-                    paramsList.AddParameter(order.NotHeld);
-                }
+                if (serverVersion >= MinServerVer.NOT_HELD) paramsList.AddParameter(order.NotHeld);
 
                 if (serverVersion >= MinServerVer.DELTA_NEUTRAL)
                 {
@@ -1132,26 +929,10 @@ namespace IBApi
                     }
                 }
 
-                if (serverVersion >= MinServerVer.ALGO_ID)
-                {
-                    paramsList.AddParameter(order.AlgoId);
-                }
-
-                if (serverVersion >= MinServerVer.WHAT_IF_ORDERS)
-                {
-                    paramsList.AddParameter(order.WhatIf);
-                }
-
-                if (serverVersion >= MinServerVer.LINKING)
-                {
-                    paramsList.AddParameter(order.OrderMiscOptions);
-                }
-
-                if (serverVersion >= MinServerVer.ORDER_SOLICITED)
-                {
-                    paramsList.AddParameter(order.Solicited);
-                }
-
+                if (serverVersion >= MinServerVer.ALGO_ID) paramsList.AddParameter(order.AlgoId);
+                if (serverVersion >= MinServerVer.WHAT_IF_ORDERS) paramsList.AddParameter(order.WhatIf);
+                if (serverVersion >= MinServerVer.LINKING) paramsList.AddParameter(order.OrderMiscOptions);
+                if (serverVersion >= MinServerVer.ORDER_SOLICITED) paramsList.AddParameter(order.Solicited);
                 if (serverVersion >= MinServerVer.RANDOMIZE_SIZE_AND_PRICE)
                 {
                     paramsList.AddParameter(order.RandomizeSize);
@@ -1192,10 +973,7 @@ namespace IBApi
                     paramsList.AddParameter(order.AdjustableTrailingUnit);
                 }
 
-                if (serverVersion >= MinServerVer.EXT_OPERATOR)
-                {
-                    paramsList.AddParameter(order.ExtOperator);
-                }
+                if (serverVersion >= MinServerVer.EXT_OPERATOR) paramsList.AddParameter(order.ExtOperator);
 
                 if (serverVersion >= MinServerVer.SOFT_DOLLAR_TIER)
                 {
@@ -1203,10 +981,7 @@ namespace IBApi
                     paramsList.AddParameter(order.Tier.Value);
                 }
 
-                if (serverVersion >= MinServerVer.CASH_QTY)
-                {
-                    paramsList.AddParameterMax(order.CashQty);
-                }
+                if (serverVersion >= MinServerVer.CASH_QTY) paramsList.AddParameterMax(order.CashQty);
 
                 if (serverVersion >= MinServerVer.DECISION_MAKER)
                 {
@@ -1220,71 +995,30 @@ namespace IBApi
                     paramsList.AddParameter(order.Mifid2ExecutionAlgo);
                 }
 
-                if (serverVersion >= MinServerVer.AUTO_PRICE_FOR_HEDGE)
-                {
-                    paramsList.AddParameter(order.DontUseAutoPriceForHedge);
-                }
-
-                if (serverVersion >= MinServerVer.ORDER_CONTAINER)
-                {
-                    paramsList.AddParameter(order.IsOmsContainer);
-                }
-
-                if (serverVersion >= MinServerVer.D_PEG_ORDERS)
-                {
-                    paramsList.AddParameter(order.DiscretionaryUpToLimitPrice);
-                }
-
-                if (serverVersion >= MinServerVer.PRICE_MGMT_ALGO)
-                {
-                    paramsList.AddParameter(order.UsePriceMgmtAlgo);
-                }
-
-                if (serverVersion >= MinServerVer.DURATION)
-                {
-                    paramsList.AddParameter(order.Duration);
-                }
-
-                if (serverVersion >= MinServerVer.POST_TO_ATS)
-                {
-                    paramsList.AddParameter(order.PostToAts);
-                }
-
-                if (serverVersion >= MinServerVer.AUTO_CANCEL_PARENT)
-                {
-                    paramsList.AddParameter(order.AutoCancelParent);
-                }
-
-                if (serverVersion >= MinServerVer.ADVANCED_ORDER_REJECT)
-                {
-                    paramsList.AddParameter(order.AdvancedErrorOverride);
-                }
-
-                if (serverVersion >= MinServerVer.MANUAL_ORDER_TIME)
-                {
-                    paramsList.AddParameter(order.ManualOrderTime);
-                }
-
+                if (serverVersion >= MinServerVer.AUTO_PRICE_FOR_HEDGE) paramsList.AddParameter(order.DontUseAutoPriceForHedge);
+                if (serverVersion >= MinServerVer.ORDER_CONTAINER) paramsList.AddParameter(order.IsOmsContainer);
+                if (serverVersion >= MinServerVer.D_PEG_ORDERS) paramsList.AddParameter(order.DiscretionaryUpToLimitPrice);
+                if (serverVersion >= MinServerVer.PRICE_MGMT_ALGO) paramsList.AddParameter(order.UsePriceMgmtAlgo);
+                if (serverVersion >= MinServerVer.DURATION) paramsList.AddParameter(order.Duration);
+                if (serverVersion >= MinServerVer.POST_TO_ATS) paramsList.AddParameter(order.PostToAts);
+                if (serverVersion >= MinServerVer.AUTO_CANCEL_PARENT) paramsList.AddParameter(order.AutoCancelParent);
+                if (serverVersion >= MinServerVer.ADVANCED_ORDER_REJECT) paramsList.AddParameter(order.AdvancedErrorOverride);
+                if (serverVersion >= MinServerVer.MANUAL_ORDER_TIME) paramsList.AddParameter(order.ManualOrderTime);
                 if (serverVersion >= MinServerVer.PEGBEST_PEGMID_OFFSETS)
                 {
-                    if (contract.Exchange == "IBKRATS")
-                    {
-                        paramsList.AddParameterMax(order.MinTradeQty);
-                    }
+                    if (contract.Exchange == "IBKRATS") paramsList.AddParameterMax(order.MinTradeQty);
                     bool sendMidOffsets = false;
                     if (Util.IsPegBestOrder(order.OrderType))
                     {
                         paramsList.AddParameterMax(order.MinCompeteSize);
                         paramsList.AddParameterMax(order.CompeteAgainstBestOffset);
-                        if (order.CompeteAgainstBestOffset == Order.COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID)
-                        {
-                            sendMidOffsets = true;
-                        }
+                        if (order.CompeteAgainstBestOffset == Order.COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID) sendMidOffsets = true;
                     }
                     else if (Util.IsPegMidOrder(order.OrderType))
                     {
                         sendMidOffsets = true;
                     }
+
                     if (sendMidOffsets)
                     {
                         paramsList.AddParameterMax(order.MidOffsetAtWhole);
@@ -1313,9 +1047,7 @@ namespace IBApi
          */
         public void replaceFA(int reqId, int faDataType, string xml)
         {
-            if (!CheckConnection())
-                return;
-
+            if (!CheckConnection()) return;
             if (serverVersion >= MinServerVer.MIN_SERVER_VER_FA_PROFILE_DESUPPORT && faDataType == 2)
             {
                 wrapper.error(reqId, EClientErrors.FA_PROFILE_NOT_SUPPORTED.Code, EClientErrors.FA_PROFILE_NOT_SUPPORTED.Message, "");
@@ -1356,9 +1088,7 @@ namespace IBApi
          */
         public void requestFA(int faDataType)
         {
-            if (!CheckConnection())
-                return;
-
+            if (!CheckConnection()) return;
             if (serverVersion >= MinServerVer.MIN_SERVER_VER_FA_PROFILE_DESUPPORT && faDataType == 2)
             {
                 wrapper.error(IncomingMessage.NotValid, EClientErrors.FA_PROFILE_NOT_SUPPORTED.Code, EClientErrors.FA_PROFILE_NOT_SUPPORTED.Message, "");
@@ -1419,12 +1149,8 @@ namespace IBApi
         public void reqAccountSummary(int reqId, string group, string tags)
         {
             int VERSION = 1;
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(reqId, MinServerVer.ACCT_SUMMARY,
-                " It does not support account summary requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(reqId, MinServerVer.ACCT_SUMMARY, " It does not support account summary requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -1457,8 +1183,7 @@ namespace IBApi
         public void reqAccountUpdates(bool subscribe, string acctCode)
         {
             int VERSION = 2;
-            if (!CheckConnection())
-                return;
+            if (!CheckConnection()) return;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
@@ -1467,8 +1192,7 @@ namespace IBApi
                 paramsList.AddParameter(OutgoingMessages.RequestAccountData);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(subscribe);
-                if (serverVersion >= 9)
-                    paramsList.AddParameter(acctCode);
+                if (serverVersion >= 9) paramsList.AddParameter(acctCode);
             }
             catch (EClientException e)
             {
@@ -1487,8 +1211,7 @@ namespace IBApi
         public void reqAllOpenOrders()
         {
             int VERSION = 1;
-            if (!CheckConnection())
-                return;
+            if (!CheckConnection()) return;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
@@ -1505,8 +1228,7 @@ namespace IBApi
         public void reqAutoOpenOrders(bool autoBind)
         {
             int VERSION = 1;
-            if (!CheckConnection())
-                return;
+            if (!CheckConnection()) return;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
@@ -1525,28 +1247,12 @@ namespace IBApi
          */
         public void reqContractDetails(int reqId, Contract contract)
         {
-            if (!CheckConnection())
-                return;
+            if (!CheckConnection()) return;
 
-            if (!IsEmpty(contract.SecIdType) || !IsEmpty(contract.SecId))
-            {
-                if (!CheckServerVersion(reqId, MinServerVer.SEC_ID_TYPE, " It does not support secIdType not secId attributes"))
-                    return;
-            }
-
-            if (!IsEmpty(contract.TradingClass))
-            {
-                if (!CheckServerVersion(reqId, MinServerVer.TRADING_CLASS, " It does not support the TradingClass parameter when requesting contract details."))
-                    return;
-            }
-
-            if (!IsEmpty(contract.PrimaryExch) && !CheckServerVersion(reqId, MinServerVer.LINKING,
-                " It does not support PrimaryExch parameter when requesting contract details."))
-                return;
-
-            if (!IsEmpty(contract.IssuerId) && !CheckServerVersion(reqId, MinServerVer.MIN_SERVER_VER_BOND_ISSUERID,
-                " It does not support IssuerId parameter when requesting contract details."))
-                return;
+            if ((!IsEmpty(contract.SecIdType) || !IsEmpty(contract.SecId)) && !CheckServerVersion(reqId, MinServerVer.SEC_ID_TYPE, " It does not support secIdType not secId attributes")) return;
+            if (!IsEmpty(contract.TradingClass) && !CheckServerVersion(reqId, MinServerVer.TRADING_CLASS, " It does not support the TradingClass parameter when requesting contract details.")) return;
+            if (!IsEmpty(contract.PrimaryExch) && !CheckServerVersion(reqId, MinServerVer.LINKING, " It does not support PrimaryExch parameter when requesting contract details.")) return;
+            if (!IsEmpty(contract.IssuerId) && !CheckServerVersion(reqId, MinServerVer.MIN_SERVER_VER_BOND_ISSUERID, " It does not support IssuerId parameter when requesting contract details.")) return;
 
             int VERSION = 8;
 
@@ -1557,24 +1263,14 @@ namespace IBApi
             {
                 paramsList.AddParameter(OutgoingMessages.RequestContractData);
                 paramsList.AddParameter(VERSION);//version
-                if (serverVersion >= MinServerVer.CONTRACT_DATA_CHAIN)
-                {
-                    paramsList.AddParameter(reqId);
-                }
-                if (serverVersion >= MinServerVer.CONTRACT_CONID)
-                {
-                    paramsList.AddParameter(contract.ConId);
-                }
+                if (serverVersion >= MinServerVer.CONTRACT_DATA_CHAIN) paramsList.AddParameter(reqId);
+                if (serverVersion >= MinServerVer.CONTRACT_CONID) paramsList.AddParameter(contract.ConId);
                 paramsList.AddParameter(contract.Symbol);
                 paramsList.AddParameter(contract.SecType);
                 paramsList.AddParameter(contract.LastTradeDateOrContractMonth);
                 paramsList.AddParameter(contract.Strike);
                 paramsList.AddParameter(contract.Right);
-                if (serverVersion >= 15)
-                {
-                    paramsList.AddParameter(contract.Multiplier);
-                }
-
+                if (serverVersion >= 15) paramsList.AddParameter(contract.Multiplier);
                 if (serverVersion >= MinServerVer.PRIMARYEXCH)
                 {
                     paramsList.AddParameter(contract.Exchange);
@@ -1594,23 +1290,14 @@ namespace IBApi
 
                 paramsList.AddParameter(contract.Currency);
                 paramsList.AddParameter(contract.LocalSymbol);
-                if (serverVersion >= MinServerVer.TRADING_CLASS)
-                {
-                    paramsList.AddParameter(contract.TradingClass);
-                }
-                if (serverVersion >= 31)
-                {
-                    paramsList.AddParameter(contract.IncludeExpired);
-                }
+                if (serverVersion >= MinServerVer.TRADING_CLASS) paramsList.AddParameter(contract.TradingClass);
+                if (serverVersion >= 31) paramsList.AddParameter(contract.IncludeExpired);
                 if (serverVersion >= MinServerVer.SEC_ID_TYPE)
                 {
                     paramsList.AddParameter(contract.SecIdType);
                     paramsList.AddParameter(contract.SecId);
                 }
-                if (serverVersion >= MinServerVer.MIN_SERVER_VER_BOND_ISSUERID)
-                {
-                    paramsList.AddParameter(contract.IssuerId);
-                }
+                if (serverVersion >= MinServerVer.MIN_SERVER_VER_BOND_ISSUERID) paramsList.AddParameter(contract.IssuerId);
             }
             catch (EClientException e)
             {
@@ -1628,11 +1315,8 @@ namespace IBApi
         public void reqCurrentTime()
         {
             int VERSION = 1;
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.CURRENT_TIME, " It does not support current time requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.CURRENT_TIME, " It does not support current time requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -1651,8 +1335,7 @@ namespace IBApi
          */
         public void reqExecutions(int reqId, ExecutionFilter filter)
         {
-            if (!CheckConnection())
-                return;
+            if (!CheckConnection()) return;
 
             int VERSION = 3;
 
@@ -1662,12 +1345,8 @@ namespace IBApi
             try
             {
                 paramsList.AddParameter(OutgoingMessages.RequestExecutions);
-                paramsList.AddParameter(VERSION);//version
-
-                if (serverVersion >= MinServerVer.EXECUTION_DATA_CHAIN)
-                {
-                    paramsList.AddParameter(reqId);
-                }
+                paramsList.AddParameter(VERSION); //version
+                if (serverVersion >= MinServerVer.EXECUTION_DATA_CHAIN) paramsList.AddParameter(reqId);
 
                 //Send the execution rpt filter data
                 if (serverVersion >= 9)
@@ -1709,15 +1388,9 @@ namespace IBApi
             //reserved for future use, must be blank
             List<TagValue> fundamentalDataOptions)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(reqId, MinServerVer.FUNDAMENTAL_DATA, " It does not support Fundamental Data requests."))
-                return;
-            if (!IsEmpty(contract.TradingClass) || contract.ConId > 0 || !IsEmpty(contract.Multiplier))
-            {
-                if (!CheckServerVersion(reqId, MinServerVer.TRADING_CLASS, ""))
-                    return;
-            }
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(reqId, MinServerVer.FUNDAMENTAL_DATA, " It does not support Fundamental Data requests.")) return;
+            if ((!IsEmpty(contract.TradingClass) || contract.ConId > 0 || !IsEmpty(contract.Multiplier)) && !CheckServerVersion(reqId, MinServerVer.TRADING_CLASS, "")) return;
 
             const int VERSION = 3;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -1742,11 +1415,7 @@ namespace IBApi
                 paramsList.AddParameter(contract.Currency);
                 paramsList.AddParameter(contract.LocalSymbol);
                 paramsList.AddParameter(reportType);
-
-                if (serverVersion >= MinServerVer.LINKING)
-                {
-                    paramsList.AddParameter(fundamentalDataOptions);
-                }
+                if (serverVersion >= MinServerVer.LINKING) paramsList.AddParameter(fundamentalDataOptions);
             }
             catch (EClientException e)
             {
@@ -1764,11 +1433,8 @@ namespace IBApi
          */
         public void reqGlobalCancel()
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.REQ_GLOBAL_CANCEL, "It does not support global cancel requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.REQ_GLOBAL_CANCEL, "It does not support global cancel requests.")) return;
 
             const int VERSION = 1;
 
@@ -1826,23 +1492,10 @@ namespace IBApi
         public void reqHistoricalData(int tickerId, Contract contract, string endDateTime,
             string durationStr, string barSizeSetting, string whatToShow, int useRTH, int formatDate, bool keepUpToDate, List<TagValue> chartOptions)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(tickerId, 16))
-                return;
-
-            if (!IsEmpty(contract.TradingClass) || contract.ConId > 0)
-            {
-                if (!CheckServerVersion(tickerId, MinServerVer.TRADING_CLASS, " It does not support conId nor trading class parameters when requesting historical data."))
-                    return;
-            }
-
-            if (!IsEmpty(whatToShow) && whatToShow.Equals("SCHEDULE"))
-            {
-                if (!CheckServerVersion(tickerId, MinServerVer.HISTORICAL_SCHEDULE, " It does not support requesting of historical schedule."))
-                    return;
-            }
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(tickerId, 16)) return;
+            if ((!IsEmpty(contract.TradingClass) || contract.ConId > 0) && !CheckServerVersion(tickerId, MinServerVer.TRADING_CLASS, " It does not support conId nor trading class parameters when requesting historical data.")) return;
+            if (!IsEmpty(whatToShow) && whatToShow.Equals("SCHEDULE") && !CheckServerVersion(tickerId, MinServerVer.HISTORICAL_SCHEDULE, " It does not support requesting of historical schedule.")) return;
 
             const int VERSION = 6;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -1851,19 +1504,9 @@ namespace IBApi
             try
             {
                 paramsList.AddParameter(OutgoingMessages.RequestHistoricalData);
-
-                if (serverVersion < MinServerVer.SYNT_REALTIME_BARS)
-                {
-                    paramsList.AddParameter(VERSION);
-                }
-
+                if (serverVersion < MinServerVer.SYNT_REALTIME_BARS) paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(tickerId);
-
-                if (serverVersion >= MinServerVer.TRADING_CLASS)
-                {
-                    paramsList.AddParameter(contract.ConId);
-                }
-
+                if (serverVersion >= MinServerVer.TRADING_CLASS) paramsList.AddParameter(contract.ConId);
                 paramsList.AddParameter(contract.Symbol);
                 paramsList.AddParameter(contract.SecType);
                 paramsList.AddParameter(contract.LastTradeDateOrContractMonth);
@@ -1874,31 +1517,18 @@ namespace IBApi
                 paramsList.AddParameter(contract.PrimaryExch);
                 paramsList.AddParameter(contract.Currency);
                 paramsList.AddParameter(contract.LocalSymbol);
-
-                if (serverVersion >= MinServerVer.TRADING_CLASS)
-                {
-                    paramsList.AddParameter(contract.TradingClass);
-                }
-
+                if (serverVersion >= MinServerVer.TRADING_CLASS) paramsList.AddParameter(contract.TradingClass);
                 paramsList.AddParameter(contract.IncludeExpired ? 1 : 0);
-
-
                 paramsList.AddParameter(endDateTime);
                 paramsList.AddParameter(barSizeSetting);
-
                 paramsList.AddParameter(durationStr);
                 paramsList.AddParameter(useRTH);
                 paramsList.AddParameter(whatToShow);
-
                 paramsList.AddParameter(formatDate);
 
                 if (StringsAreEqual(Constants.BagSecType, contract.SecType))
                 {
-                    if (contract.ComboLegs == null)
-                    {
-                        paramsList.AddParameter(0);
-                    }
-                    else
+                    if (contract.ComboLegs != null)
                     {
                         paramsList.AddParameter(contract.ComboLegs.Count);
 
@@ -1912,17 +1542,15 @@ namespace IBApi
                             paramsList.AddParameter(comboLeg.Exchange);
                         }
                     }
+                    else
+                    {
+                        paramsList.AddParameter(0);
+                    }
+                    else paramsList.AddParameter(0);
                 }
+                if (serverVersion >= MinServerVer.SYNT_REALTIME_BARS) paramsList.AddParameter(keepUpToDate);
 
-                if (serverVersion >= MinServerVer.SYNT_REALTIME_BARS)
-                {
-                    paramsList.AddParameter(keepUpToDate);
-                }
-
-                if (serverVersion >= MinServerVer.LINKING)
-                {
-                    paramsList.AddParameter(chartOptions);
-                }
+                if (serverVersion >= MinServerVer.LINKING) paramsList.AddParameter(chartOptions);
             }
             catch (EClientException e)
             {
@@ -1940,8 +1568,7 @@ namespace IBApi
          */
         public void reqIds(int numIds)
         {
-            if (!CheckConnection())
-                return;
+            if (!CheckConnection()) return;
             const int VERSION = 1;
 
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -1959,8 +1586,7 @@ namespace IBApi
          */
         public void reqManagedAccts()
         {
-            if (!CheckConnection())
-                return;
+            if (!CheckConnection()) return;
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -1997,24 +1623,11 @@ namespace IBApi
          */
         public void reqMktData(int tickerId, Contract contract, string genericTickList, bool snapshot, bool regulatorySnaphsot, List<TagValue> mktDataOptions)
         {
-            if (!CheckConnection())
-                return;
-
-            if (snapshot && !CheckServerVersion(tickerId, MinServerVer.SNAPSHOT_MKT_DATA,
-                "It does not support snapshot market data requests."))
-                return;
-
-            if (contract.DeltaNeutralContract != null && !CheckServerVersion(tickerId, MinServerVer.DELTA_NEUTRAL,
-                " It does not support delta-neutral orders"))
-                return;
-
-            if (contract.ConId > 0 && !CheckServerVersion(tickerId, MinServerVer.CONTRACT_CONID,
-                " It does not support ConId parameter"))
-                return;
-
-            if (!Util.StringIsEmpty(contract.TradingClass) && !CheckServerVersion(tickerId, MinServerVer.TRADING_CLASS,
-                " It does not support trading class parameter in reqMktData."))
-                return;
+            if (!CheckConnection()) return;
+            if (snapshot && !CheckServerVersion(tickerId, MinServerVer.SNAPSHOT_MKT_DATA, "It does not support snapshot market data requests.")) return;
+            if (contract.DeltaNeutralContract != null && !CheckServerVersion(tickerId, MinServerVer.DELTA_NEUTRAL, " It does not support delta-neutral orders")) return;
+            if (contract.ConId > 0 && !CheckServerVersion(tickerId, MinServerVer.CONTRACT_CONID, " It does not support ConId parameter")) return;
+            if (!Util.StringIsEmpty(contract.TradingClass) && !CheckServerVersion(tickerId, MinServerVer.TRADING_CLASS, " It does not support trading class parameter in reqMktData.")) return;
 
             int version = 11;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -2025,49 +1638,21 @@ namespace IBApi
                 paramsList.AddParameter(OutgoingMessages.RequestMarketData);
                 paramsList.AddParameter(version);
                 paramsList.AddParameter(tickerId);
-
-                if (serverVersion >= MinServerVer.CONTRACT_CONID)
-                {
-                    paramsList.AddParameter(contract.ConId);
-                }
-
+                if (serverVersion >= MinServerVer.CONTRACT_CONID) paramsList.AddParameter(contract.ConId);
                 paramsList.AddParameter(contract.Symbol);
                 paramsList.AddParameter(contract.SecType);
                 paramsList.AddParameter(contract.LastTradeDateOrContractMonth);
                 paramsList.AddParameter(contract.Strike);
                 paramsList.AddParameter(contract.Right);
-
-                if (serverVersion >= 15)
-                {
-                    paramsList.AddParameter(contract.Multiplier);
-                }
-
+                if (serverVersion >= 15) paramsList.AddParameter(contract.Multiplier);
                 paramsList.AddParameter(contract.Exchange);
-
-                if (serverVersion >= 14)
-                {
-                    paramsList.AddParameter(contract.PrimaryExch);
-                }
-
+                if (serverVersion >= 14) paramsList.AddParameter(contract.PrimaryExch);
                 paramsList.AddParameter(contract.Currency);
-
-                if (serverVersion >= 2)
-                {
-                    paramsList.AddParameter(contract.LocalSymbol);
-                }
-
-                if (serverVersion >= MinServerVer.TRADING_CLASS)
-                {
-                    paramsList.AddParameter(contract.TradingClass);
-                }
-
+                if (serverVersion >= 2) paramsList.AddParameter(contract.LocalSymbol);
+                if (serverVersion >= MinServerVer.TRADING_CLASS) paramsList.AddParameter(contract.TradingClass);
                 if (serverVersion >= 8 && Constants.BagSecType.Equals(contract.SecType))
                 {
-                    if (contract.ComboLegs == null)
-                    {
-                        paramsList.AddParameter(0);
-                    }
-                    else
+                    if (contract.ComboLegs != null)
                     {
                         paramsList.AddParameter(contract.ComboLegs.Count);
                         for (int i = 0; i < contract.ComboLegs.Count; i++)
@@ -2079,6 +1664,11 @@ namespace IBApi
                             paramsList.AddParameter(leg.Exchange);
                         }
                     }
+                    else
+                    {
+                        paramsList.AddParameter(0);
+                    }
+                    else paramsList.AddParameter(0);
                 }
 
                 if (serverVersion >= MinServerVer.DELTA_NEUTRAL)
@@ -2095,26 +1685,10 @@ namespace IBApi
                         paramsList.AddParameter(false);
                     }
                 }
-
-                if (serverVersion >= 31)
-                {
-                    paramsList.AddParameter(genericTickList);
-                }
-
-                if (serverVersion >= MinServerVer.SNAPSHOT_MKT_DATA)
-                {
-                    paramsList.AddParameter(snapshot);
-                }
-
-                if (serverVersion >= MinServerVer.SMART_COMPONENTS)
-                {
-                    paramsList.AddParameter(regulatorySnaphsot);
-                }
-
-                if (serverVersion >= MinServerVer.LINKING)
-                {
-                    paramsList.AddParameter(mktDataOptions);
-                }
+                if (serverVersion >= 31) paramsList.AddParameter(genericTickList);
+                if (serverVersion >= MinServerVer.SNAPSHOT_MKT_DATA) paramsList.AddParameter(snapshot);
+                if (serverVersion >= MinServerVer.SMART_COMPONENTS) paramsList.AddParameter(regulatorySnaphsot);
+                if (serverVersion >= MinServerVer.LINKING) paramsList.AddParameter(mktDataOptions);
             }
             catch (EClientException e)
             {
@@ -2137,10 +1711,9 @@ namespace IBApi
          */
         public void reqMarketDataType(int marketDataType)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.REQ_MARKET_DATA_TYPE, " It does not support market data type requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.REQ_MARKET_DATA_TYPE, " It does not support market data type requests.")) return;
+
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -2161,26 +1734,10 @@ namespace IBApi
          */
         public void reqMarketDepth(int tickerId, Contract contract, int numRows, bool isSmartDepth, List<TagValue> mktDepthOptions)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!IsEmpty(contract.TradingClass) || contract.ConId > 0)
-            {
-                if (!CheckServerVersion(tickerId, MinServerVer.TRADING_CLASS, " It does not support ConId nor TradingClass parameters in reqMktDepth."))
-                    return;
-            }
-
-            if (isSmartDepth)
-            {
-                if (!CheckServerVersion(tickerId, MinServerVer.SMART_DEPTH, " It does not support SMART depth request."))
-                    return;
-            }
-
-            if (!IsEmpty(contract.PrimaryExch))
-            {
-                if (!CheckServerVersion(tickerId, MinServerVer.MKT_DEPTH_PRIM_EXCHANGE, " It does not support PrimaryExch parameter in reqMktDepth."))
-                    return;
-            }
+            if (!CheckConnection()) return;
+            if ((!IsEmpty(contract.TradingClass) || contract.ConId > 0) && !CheckServerVersion(tickerId, MinServerVer.TRADING_CLASS, " It does not support ConId nor TradingClass parameters in reqMktDepth.")) return;
+            if (isSmartDepth && !CheckServerVersion(tickerId, MinServerVer.SMART_DEPTH, " It does not support SMART depth request.")) return;
+            if (!IsEmpty(contract.PrimaryExch) && !CheckServerVersion(tickerId, MinServerVer.MKT_DEPTH_PRIM_EXCHANGE, " It does not support PrimaryExch parameter in reqMktDepth.")) return;
 
             const int VERSION = 5;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -2191,53 +1748,22 @@ namespace IBApi
                 paramsList.AddParameter(OutgoingMessages.RequestMarketDepth);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(tickerId);
-
                 // paramsList.AddParameter contract fields
-                if (serverVersion >= MinServerVer.TRADING_CLASS)
-                {
-                    paramsList.AddParameter(contract.ConId);
-                }
-
+                if (serverVersion >= MinServerVer.TRADING_CLASS) paramsList.AddParameter(contract.ConId);
                 paramsList.AddParameter(contract.Symbol);
                 paramsList.AddParameter(contract.SecType);
                 paramsList.AddParameter(contract.LastTradeDateOrContractMonth);
                 paramsList.AddParameter(contract.Strike);
                 paramsList.AddParameter(contract.Right);
-
-                if (serverVersion >= 15)
-                {
-                    paramsList.AddParameter(contract.Multiplier);
-                }
-
+                if (serverVersion >= 15) paramsList.AddParameter(contract.Multiplier);
                 paramsList.AddParameter(contract.Exchange);
-
-                if (serverVersion >= MinServerVer.MKT_DEPTH_PRIM_EXCHANGE)
-                {
-                    paramsList.AddParameter(contract.PrimaryExch);
-                }
-
+                if (serverVersion >= MinServerVer.MKT_DEPTH_PRIM_EXCHANGE) paramsList.AddParameter(contract.PrimaryExch);
                 paramsList.AddParameter(contract.Currency);
                 paramsList.AddParameter(contract.LocalSymbol);
-
-                if (serverVersion >= MinServerVer.TRADING_CLASS)
-                {
-                    paramsList.AddParameter(contract.TradingClass);
-                }
-
-                if (serverVersion >= 19)
-                {
-                    paramsList.AddParameter(numRows);
-                }
-
-                if (serverVersion >= MinServerVer.SMART_DEPTH)
-                {
-                    paramsList.AddParameter(isSmartDepth);
-                }
-
-                if (serverVersion >= MinServerVer.LINKING)
-                {
-                    paramsList.AddParameter(mktDepthOptions);
-                }
+                if (serverVersion >= MinServerVer.TRADING_CLASS) paramsList.AddParameter(contract.TradingClass);
+                if (serverVersion >= 19) paramsList.AddParameter(numRows);
+                if (serverVersion >= MinServerVer.SMART_DEPTH) paramsList.AddParameter(isSmartDepth);
+                if (serverVersion >= MinServerVer.LINKING) paramsList.AddParameter(mktDepthOptions);
             }
             catch (EClientException e)
             {
@@ -2255,8 +1781,7 @@ namespace IBApi
          */
         public void reqNewsBulletins(bool allMessages)
         {
-            if (!CheckConnection())
-                return;
+            if (!CheckConnection()) return;
 
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -2275,8 +1800,7 @@ namespace IBApi
         public void reqOpenOrders()
         {
             int VERSION = 1;
-            if (!CheckConnection())
-                return;
+            if (!CheckConnection()) return;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
@@ -2291,10 +1815,8 @@ namespace IBApi
          */
         public void reqPositions()
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.ACCT_SUMMARY, " It does not support position requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.ACCT_SUMMARY, " It does not support position requests.")) return;
 
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -2321,16 +1843,9 @@ namespace IBApi
          */
         public void reqRealTimeBars(int tickerId, Contract contract, int barSize, string whatToShow, bool useRTH, List<TagValue> realTimeBarsOptions)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(tickerId, MinServerVer.REAL_TIME_BARS, " It does not support real time bars."))
-                return;
-
-            if (!IsEmpty(contract.TradingClass) || contract.ConId > 0)
-            {
-                if (!CheckServerVersion(tickerId, MinServerVer.TRADING_CLASS, " It does not support ConId nor TradingClass parameters in reqRealTimeBars."))
-                    return;
-            }
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(tickerId, MinServerVer.REAL_TIME_BARS, " It does not support real time bars.")) return;
+            if ((!IsEmpty(contract.TradingClass) || contract.ConId > 0) && !CheckServerVersion(tickerId, MinServerVer.TRADING_CLASS, " It does not support ConId nor TradingClass parameters in reqRealTimeBars.")) return;
 
             const int VERSION = 3;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -2341,13 +1856,8 @@ namespace IBApi
                 paramsList.AddParameter(OutgoingMessages.RequestRealTimeBars);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(tickerId);
-
                 // paramsList.AddParameter contract fields
-                if (serverVersion >= MinServerVer.TRADING_CLASS)
-                {
-                    paramsList.AddParameter(contract.ConId);
-                }
-
+                if (serverVersion >= MinServerVer.TRADING_CLASS) paramsList.AddParameter(contract.ConId);
                 paramsList.AddParameter(contract.Symbol);
                 paramsList.AddParameter(contract.SecType);
                 paramsList.AddParameter(contract.LastTradeDateOrContractMonth);
@@ -2358,20 +1868,11 @@ namespace IBApi
                 paramsList.AddParameter(contract.PrimaryExch);
                 paramsList.AddParameter(contract.Currency);
                 paramsList.AddParameter(contract.LocalSymbol);
-
-                if (serverVersion >= MinServerVer.TRADING_CLASS)
-                {
-                    paramsList.AddParameter(contract.TradingClass);
-                }
-
+                if (serverVersion >= MinServerVer.TRADING_CLASS) paramsList.AddParameter(contract.TradingClass);
                 paramsList.AddParameter(barSize);  // this parameter is not currently used
                 paramsList.AddParameter(whatToShow);
                 paramsList.AddParameter(useRTH);
-
-                if (serverVersion >= MinServerVer.LINKING)
-                {
-                    paramsList.AddParameter(realTimeBarsOptions);
-                }
+                if (serverVersion >= MinServerVer.LINKING) paramsList.AddParameter(realTimeBarsOptions);
             }
             catch (EClientException e)
             {
@@ -2389,8 +1890,8 @@ namespace IBApi
          */
         public void reqScannerParameters()
         {
-            if (!CheckConnection())
-                return;
+            if (!CheckConnection()) return;
+
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -2410,13 +1911,8 @@ namespace IBApi
 
         public void reqScannerSubscription(int reqId, ScannerSubscription subscription, string scannerSubscriptionOptions, string scannerSubscriptionFilterOptions)
         {
-            if (!CheckConnection())
-                return;
-
-            if (scannerSubscriptionFilterOptions != null && !CheckServerVersion(MinServerVer.SCANNER_GENERIC_OPTS, " It does not support API scanner subscription generic filter options"))
-            {
-                return;
-            }
+            if (!CheckConnection()) return;
+            if (scannerSubscriptionFilterOptions != null && !CheckServerVersion(MinServerVer.SCANNER_GENERIC_OPTS, " It does not support API scanner subscription generic filter options")) return;
 
             const int VERSION = 4;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -2425,12 +1921,7 @@ namespace IBApi
             try
             {
                 paramsList.AddParameter(OutgoingMessages.RequestScannerSubscription);
-
-                if (serverVersion < MinServerVer.SCANNER_GENERIC_OPTS)
-                {
-                    paramsList.AddParameter(VERSION);
-                }
-
+                if (serverVersion < MinServerVer.SCANNER_GENERIC_OPTS) paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(reqId);
                 paramsList.AddParameterMax(subscription.NumberOfRows);
                 paramsList.AddParameter(subscription.Instrument);
@@ -2458,20 +1949,9 @@ namespace IBApi
                     paramsList.AddParameter(subscription.ScannerSettingPairs);
                 }
 
-                if (serverVersion >= 27)
-                {
-                    paramsList.AddParameter(subscription.StockTypeFilter);
-                }
-
-                if (serverVersion >= MinServerVer.SCANNER_GENERIC_OPTS)
-                {
-                    paramsList.AddParameter(scannerSubscriptionFilterOptions);
-                }
-
-                if (serverVersion >= MinServerVer.LINKING)
-                {
-                    paramsList.AddParameter(scannerSubscriptionOptions);
-                }
+                if (serverVersion >= 27) paramsList.AddParameter(subscription.StockTypeFilter);
+                if (serverVersion >= MinServerVer.SCANNER_GENERIC_OPTS) paramsList.AddParameter(scannerSubscriptionFilterOptions);
+                if (serverVersion >= MinServerVer.LINKING) paramsList.AddParameter(scannerSubscriptionOptions);
             }
             catch (EClientException e)
             {
@@ -2495,8 +1975,8 @@ namespace IBApi
          */
         public void setServerLogLevel(int logLevel)
         {
-            if (!CheckConnection())
-                return;
+            if (!CheckConnection()) return;
+
             const int VERSION = 1;
 
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -2514,10 +1994,8 @@ namespace IBApi
          */
         public void verifyRequest(string apiName, string apiVersion)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.LINKING, " It does not support verification request."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.LINKING, " It does not support verification request.")) return;
             if (!extraAuth)
             {
                 ReportError(IncomingMessage.NotValid, EClientErrors.FAIL_SEND_VERIFYMESSAGE, " Intent to authenticate needs to be expressed during initial connect request.");
@@ -2549,10 +2027,9 @@ namespace IBApi
          */
         public void verifyMessage(string apiData)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.LINKING, " It does not support verification message sending."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.LINKING, " It does not support verification message sending.")) return;
+
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -2577,10 +2054,8 @@ namespace IBApi
          */
         public void verifyAndAuthRequest(string apiName, string apiVersion, string opaqueIsvKey)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.LINKING_AUTH, " It does not support verification request."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.LINKING_AUTH, " It does not support verification request.")) return;
             if (!extraAuth)
             {
                 ReportError(IncomingMessage.NotValid, EClientErrors.FAIL_SEND_VERIFYANDAUTHMESSAGE, " Intent to authenticate needs to be expressed during initial connect request.");
@@ -2613,10 +2088,9 @@ namespace IBApi
          */
         public void verifyAndAuthMessage(string apiData, string xyzResponse)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.LINKING_AUTH, " It does not support verification message sending."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.LINKING_AUTH, " It does not support verification message sending.")) return;
+
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -2643,10 +2117,9 @@ namespace IBApi
          */
         public void queryDisplayGroups(int requestId)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.LINKING, " It does not support queryDisplayGroups request."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.LINKING, " It does not support queryDisplayGroups request.")) return;
+
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -2664,10 +2137,9 @@ namespace IBApi
          */
         public void subscribeToGroupEvents(int requestId, int groupId)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.LINKING, " It does not support subscribeToGroupEvents request."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.LINKING, " It does not support subscribeToGroupEvents request.")) return;
+
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -2690,10 +2162,9 @@ namespace IBApi
          */
         public void updateDisplayGroup(int requestId, string contractInfo)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.LINKING, " It does not support updateDisplayGroup request."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.LINKING, " It does not support updateDisplayGroup request.")) return;
+
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -2719,10 +2190,9 @@ namespace IBApi
          */
         public void unsubscribeFromGroupEvents(int requestId)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.LINKING, " It does not support unsubscribeFromGroupEvents request."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.LINKING, " It does not support unsubscribeFromGroupEvents request.")) return;
+
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -2743,10 +2213,8 @@ namespace IBApi
          */
         public void reqPositionsMulti(int requestId, string account, string modelCode)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.MODELS_SUPPORT, " It does not support positions multi requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.MODELS_SUPPORT, " It does not support positions multi requests.")) return;
 
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -2776,12 +2244,8 @@ namespace IBApi
          */
         public void cancelPositionsMulti(int requestId)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.MODELS_SUPPORT,
-                " It does not support positions multi cancellation."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.MODELS_SUPPORT, " It does not support positions multi cancellation.")) return;
 
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -2803,10 +2267,8 @@ namespace IBApi
          */
         public void reqAccountUpdatesMulti(int requestId, string account, string modelCode, bool ledgerAndNLV)
         {
-            if (!CheckConnection())
-                return;
-            if (!CheckServerVersion(MinServerVer.MODELS_SUPPORT, " It does not support account updates multi requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.MODELS_SUPPORT, " It does not support account updates multi requests.")) return;
 
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -2837,12 +2299,8 @@ namespace IBApi
          */
         public void cancelAccountUpdatesMulti(int requestId)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.MODELS_SUPPORT,
-                " It does not support account updates multi cancellation."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.MODELS_SUPPORT, " It does not support account updates multi cancellation.")) return;
 
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -2865,12 +2323,8 @@ namespace IBApi
          */
         public void reqSecDefOptParams(int reqId, string underlyingSymbol, string futFopExchange, string underlyingSecType, int underlyingConId)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.SEC_DEF_OPT_PARAMS_REQ,
-                " It does not support security definition option parameters."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.SEC_DEF_OPT_PARAMS_REQ, " It does not support security definition option parameters.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -2899,12 +2353,8 @@ namespace IBApi
          */
         public void reqSoftDollarTiers(int reqId)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.SOFT_DOLLAR_TIER,
-                " It does not support soft dollar tier."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.SOFT_DOLLAR_TIER, " It does not support soft dollar tier.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -2920,12 +2370,8 @@ namespace IBApi
          */
         public void reqFamilyCodes()
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.REQ_FAMILY_CODES,
-                " It does not support family codes requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.REQ_FAMILY_CODES, " It does not support family codes requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -2942,12 +2388,8 @@ namespace IBApi
          */
         public void reqMatchingSymbols(int reqId, string pattern)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.REQ_MATCHING_SYMBOLS,
-                " It does not support mathing symbols requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.REQ_MATCHING_SYMBOLS, " It does not support mathing symbols requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -2973,12 +2415,8 @@ namespace IBApi
          */
         public void reqMktDepthExchanges()
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.REQ_MKT_DEPTH_EXCHANGES,
-                " It does not support market depth exchanges requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.REQ_MKT_DEPTH_EXCHANGES, " It does not support market depth exchanges requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -2995,12 +2433,8 @@ namespace IBApi
          */
         public void reqSmartComponents(int reqId, string bboExchange)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.REQ_MKT_DEPTH_EXCHANGES,
-                " It does not support smart components request."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.REQ_MKT_DEPTH_EXCHANGES, " It does not support smart components request.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3026,12 +2460,8 @@ namespace IBApi
          */
         public void reqNewsProviders()
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.REQ_NEWS_PROVIDERS,
-                " It does not support news providers requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.REQ_NEWS_PROVIDERS, " It does not support news providers requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3050,12 +2480,8 @@ namespace IBApi
          */
         public void reqNewsArticle(int requestId, string providerCode, string articleId, List<TagValue> newsArticleOptions)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.REQ_NEWS_ARTICLE,
-                " It does not support news article requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.REQ_NEWS_ARTICLE, " It does not support news article requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3066,11 +2492,7 @@ namespace IBApi
                 paramsList.AddParameter(requestId);
                 paramsList.AddParameter(providerCode);
                 paramsList.AddParameter(articleId);
-
-                if (serverVersion >= MinServerVer.NEWS_QUERY_ORIGINS)
-                {
-                    paramsList.AddParameter(newsArticleOptions);
-                }
+                if (serverVersion >= MinServerVer.NEWS_QUERY_ORIGINS) paramsList.AddParameter(newsArticleOptions);
             }
             catch (EClientException e)
             {
@@ -3094,12 +2516,8 @@ namespace IBApi
          */
         public void reqHistoricalNews(int requestId, int conId, string providerCodes, string startDateTime, string endDateTime, int totalResults, List<TagValue> historicalNewsOptions)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.REQ_HISTORICAL_NEWS,
-                " It does not support historical news requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.REQ_HISTORICAL_NEWS, " It does not support historical news requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3113,11 +2531,7 @@ namespace IBApi
                 paramsList.AddParameter(startDateTime);
                 paramsList.AddParameter(endDateTime);
                 paramsList.AddParameter(totalResults);
-
-                if (serverVersion >= MinServerVer.NEWS_QUERY_ORIGINS)
-                {
-                    paramsList.AddParameter(historicalNewsOptions);
-                }
+                if (serverVersion >= MinServerVer.NEWS_QUERY_ORIGINS) paramsList.AddParameter(historicalNewsOptions);
             }
             catch (EClientException e)
             {
@@ -3139,12 +2553,8 @@ namespace IBApi
          */
         public void reqHeadTimestamp(int tickerId, Contract contract, string whatToShow, int useRTH, int formatDate)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.REQ_HEAD_TIMESTAMP,
-                " It does not support head time stamp requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.REQ_HEAD_TIMESTAMP, " It does not support head time stamp requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3173,12 +2583,8 @@ namespace IBApi
          */
         public void cancelHeadTimestamp(int tickerId)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.CANCEL_HEADTIMESTAMP,
-                " It does not support head time stamp requests canceling."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.CANCEL_HEADTIMESTAMP, " It does not support head time stamp requests canceling.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3199,12 +2605,8 @@ namespace IBApi
          */
         public void reqHistogramData(int tickerId, Contract contract, bool useRTH, string period)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.REQ_HISTOGRAM_DATA,
-                " It does not support histogram data requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.REQ_HISTOGRAM_DATA, " It does not support histogram data requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3233,12 +2635,8 @@ namespace IBApi
          */
         public void cancelHistogramData(int tickerId)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.REQ_HISTOGRAM_DATA,
-                " It does not support histogram data requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.REQ_HISTOGRAM_DATA, " It does not support histogram data requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3258,12 +2656,8 @@ namespace IBApi
          */
         public void reqMarketRule(int marketRuleId)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.MARKET_RULES,
-                " It does not support market rule requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.MARKET_RULES, " It does not support market rule requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3281,12 +2675,8 @@ namespace IBApi
          */
         public void reqPnL(int reqId, string account, string modelCode)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.PNL,
-                    "  It does not support PnL requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.PNL, "  It does not support PnL requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3313,12 +2703,8 @@ namespace IBApi
          */
         public void cancelPnL(int reqId)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.PNL,
-                    "  It does not support PnL requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.PNL, "  It does not support PnL requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3339,12 +2725,8 @@ namespace IBApi
          */
         public void reqPnLSingle(int reqId, string account, string modelCode, int conId)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.PNL,
-                    "  It does not support PnL requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.PNL, "  It does not support PnL requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3372,12 +2754,8 @@ namespace IBApi
          */
         public void cancelPnLSingle(int reqId)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.PNL,
-                    "  It does not support PnL requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.PNL, "  It does not support PnL requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3404,12 +2782,8 @@ namespace IBApi
                                        string endDateTime, int numberOfTicks, string whatToShow, int useRth, bool ignoreSize,
                                        List<TagValue> miscOptions)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.HISTORICAL_TICKS,
-                    "  It does not support historical ticks request."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.HISTORICAL_TICKS, "  It does not support historical ticks request.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3442,12 +2816,8 @@ namespace IBApi
          */
         public void reqWshMetaData(int reqId)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.WSHE_CALENDAR,
-                    "  It does not support WSHE Calendar API."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.WSHE_CALENDAR, "  It does not support WSHE Calendar API.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3472,12 +2842,8 @@ namespace IBApi
          */
         public void cancelWshMetaData(int reqId)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.WSHE_CALENDAR,
-                    "  It does not support WSHE Calendar API."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.WSHE_CALENDAR, "  It does not support WSHE Calendar API.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3495,11 +2861,8 @@ namespace IBApi
          */
         public void reqWshEventData(int reqId, WshEventData wshEventData)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.WSHE_CALENDAR, "  It does not support WSHE Calendar API."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.WSHE_CALENDAR, "  It does not support WSHE Calendar API.")) return;
 
             if (serverVersion < MinServerVer.MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS)
             {
@@ -3558,12 +2921,8 @@ namespace IBApi
          */
         public void cancelWshEventData(int reqId)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.WSHE_CALENDAR,
-                    "  It does not support WSHE Calendar API."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.WSHE_CALENDAR, "  It does not support WSHE Calendar API.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3580,11 +2939,8 @@ namespace IBApi
          */
         public void reqUserInfo(int reqId)
         {
-            if (!CheckConnection())
-                return;
-
-            if (!CheckServerVersion(MinServerVer.USER_INFO, " It does not support user info requests."))
-                return;
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.USER_INFO, " It does not support user info requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3611,12 +2967,9 @@ namespace IBApi
 
         protected bool CheckServerVersion(int tickerId, int requiredVersion, string updatetail)
         {
-            if (serverVersion < requiredVersion)
-            {
-                ReportUpdateTWS(tickerId, updatetail);
-                return false;
-            }
-            return true;
+            if (serverVersion >= requiredVersion) return true;
+            ReportUpdateTWS(tickerId, updatetail);
+            return false;
         }
 
         protected void CloseAndSend(BinaryWriter paramsList, uint lengthPos, CodeMsgPair error) => CloseAndSend(IncomingMessage.NotValid, paramsList, lengthPos, error);
@@ -3638,13 +2991,9 @@ namespace IBApi
 
         protected bool CheckConnection()
         {
-            if (!isConnected)
-            {
-                wrapper.error(IncomingMessage.NotValid, EClientErrors.NOT_CONNECTED.Code, EClientErrors.NOT_CONNECTED.Message, "");
-                return false;
-            }
-
-            return true;
+            if (isConnected) return true;
+            wrapper.error(IncomingMessage.NotValid, EClientErrors.NOT_CONNECTED.Code, EClientErrors.NOT_CONNECTED.Message, "");
+            return false;
         }
 
         protected void ReportError(int reqId, CodeMsgPair error, string tail) => ReportError(reqId, error.Code, error.Message + tail);
@@ -3720,356 +3069,249 @@ namespace IBApi
                     for (int i = 0; i < contract.ComboLegs.Count; ++i)
                     {
                         comboLeg = contract.ComboLegs[i];
-                        if (comboLeg.ShortSaleSlot != 0 ||
-                            !IsEmpty(comboLeg.DesignatedLocation))
-                        {
-                            ReportError(id, EClientErrors.UPDATE_TWS,
-                                "  It does not support SSHORT flag for combo legs.");
-                            return false;
-                        }
+                        if (comboLeg.ShortSaleSlot == 0 && IsEmpty(comboLeg.DesignatedLocation)) continue;
+                        ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support SSHORT flag for combo legs."); return false;
                     }
                 }
             }
 
-            if (serverVersion < MinServerVer.DELTA_NEUTRAL)
+            if (serverVersion < MinServerVer.DELTA_NEUTRAL && contract.DeltaNeutralContract != null)
             {
-                if (contract.DeltaNeutralContract != null)
-                {
-                    ReportError(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support delta-neutral orders.");
-                    return false;
-                }
+                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support delta-neutral orders.");
+                return false;
             }
 
-            if (serverVersion < MinServerVer.PLACE_ORDER_CONID)
+            if (serverVersion < MinServerVer.PLACE_ORDER_CONID && contract.ConId > 0)
             {
-                if (contract.ConId > 0)
-                {
-                    ReportError(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support conId parameter.");
-                    return false;
-                }
+                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support conId parameter.");
+                return false;
             }
 
-            if (serverVersion < MinServerVer.SEC_ID_TYPE)
+            if (serverVersion < MinServerVer.SEC_ID_TYPE && (!IsEmpty(contract.SecIdType) || !IsEmpty(contract.SecId)))
             {
-                if (!IsEmpty(contract.SecIdType) || !IsEmpty(contract.SecId))
+                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support secIdType and secId parameters.");
+                return false;
+            }
+            if (serverVersion < MinServerVer.SSHORTX && contract.ComboLegs.Count > 0)
+            {
+                ComboLeg comboLeg;
+                for (int i = 0; i < contract.ComboLegs.Count; ++i)
                 {
-                    ReportError(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support secIdType and secId parameters.");
+                    comboLeg = contract.ComboLegs[i];
+                    if (comboLeg.ExemptCode == -1) continue;
+                    ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support exemptCode parameter.");
                     return false;
                 }
             }
-            if (serverVersion < MinServerVer.SSHORTX)
+            if (serverVersion < MinServerVer.TRADING_CLASS && !IsEmpty(contract.TradingClass))
             {
-                if (contract.ComboLegs.Count > 0)
-                {
-                    ComboLeg comboLeg;
-                    for (int i = 0; i < contract.ComboLegs.Count; ++i)
-                    {
-                        comboLeg = contract.ComboLegs[i];
-                        if (comboLeg.ExemptCode != -1)
-                        {
-                            ReportError(id, EClientErrors.UPDATE_TWS,
-                                "  It does not support exemptCode parameter.");
-                            return false;
-                        }
-                    }
-                }
-            }
-            if (serverVersion < MinServerVer.TRADING_CLASS)
-            {
-                if (!IsEmpty(contract.TradingClass))
-                {
-                    ReportError(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support tradingClass parameters in placeOrder.");
-                    return false;
-                }
+                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support tradingClass parameters in placeOrder.");
+                return false;
             }
             return true;
         }
 
         protected bool VerifyOrder(Order order, int id, bool isBagOrder)
         {
-            if (serverVersion < MinServerVer.SCALE_ORDERS)
+            if (serverVersion < MinServerVer.SCALE_ORDERS && (order.ScaleInitLevelSize != int.MaxValue || order.ScalePriceIncrement != double.MaxValue))
             {
-                if (order.ScaleInitLevelSize != int.MaxValue ||
-                    order.ScalePriceIncrement != double.MaxValue)
-                {
-                    ReportError(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support Scale orders.");
-                    return false;
-                }
+                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support Scale orders.");
+                return false;
             }
-            if (serverVersion < MinServerVer.WHAT_IF_ORDERS)
+            if (serverVersion < MinServerVer.WHAT_IF_ORDERS && order.WhatIf)
             {
-                if (order.WhatIf)
-                {
-                    ReportError(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support what-if orders.");
-                    return false;
-                }
+                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support what-if orders.");
+                return false;
             }
 
-            if (serverVersion < MinServerVer.SCALE_ORDERS2)
+            if (serverVersion < MinServerVer.SCALE_ORDERS2 && order.ScaleSubsLevelSize != int.MaxValue)
             {
-                if (order.ScaleSubsLevelSize != int.MaxValue)
-                {
-                    ReportError(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support Subsequent Level Size for Scale orders.");
-                    return false;
-                }
+                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support Subsequent Level Size for Scale orders.");
+                return false;
             }
 
-            if (serverVersion < MinServerVer.ALGO_ORDERS)
+            if (serverVersion < MinServerVer.ALGO_ORDERS && !IsEmpty(order.AlgoStrategy))
             {
-                if (!IsEmpty(order.AlgoStrategy))
-                {
-                    ReportError(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support algo orders.");
-                    return false;
-                }
+                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support algo orders.");
+                return false;
             }
 
-            if (serverVersion < MinServerVer.NOT_HELD)
+            if (serverVersion < MinServerVer.NOT_HELD && order.NotHeld)
             {
-                if (order.NotHeld)
-                {
-                    ReportError(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support notHeld parameter.");
-                    return false;
-                }
+                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support notHeld parameter.");
+                return false;
             }
 
-            if (serverVersion < MinServerVer.SSHORTX)
+            if (serverVersion < MinServerVer.SSHORTX && order.ExemptCode != -1)
             {
-                if (order.ExemptCode != -1)
-                {
-                    ReportError(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support exemptCode parameter.");
-                    return false;
-                }
+                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support exemptCode parameter.");
+                return false;
             }
 
-            if (serverVersion < MinServerVer.HEDGE_ORDERS)
+            if (serverVersion < MinServerVer.HEDGE_ORDERS && !IsEmpty(order.HedgeType))
             {
-                if (!IsEmpty(order.HedgeType))
-                {
-                    ReportError(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support hedge orders.");
-                    return false;
-                }
+                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support hedge orders.");
+                return false;
             }
 
-            if (serverVersion < MinServerVer.OPT_OUT_SMART_ROUTING)
+            if (serverVersion < MinServerVer.OPT_OUT_SMART_ROUTING && order.OptOutSmartRouting)
             {
-                if (order.OptOutSmartRouting)
-                {
-                    ReportError(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support optOutSmartRouting parameter.");
-                    return false;
-                }
+                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support optOutSmartRouting parameter.");
+                return false;
             }
 
-            if (serverVersion < MinServerVer.DELTA_NEUTRAL_CONID)
+            if (serverVersion < MinServerVer.DELTA_NEUTRAL_CONID && (order.DeltaNeutralConId > 0
+                                                                     || !IsEmpty(order.DeltaNeutralSettlingFirm)
+                                                                     || !IsEmpty(order.DeltaNeutralClearingAccount)
+                                                                     || !IsEmpty(order.DeltaNeutralClearingIntent)))
             {
-                if (order.DeltaNeutralConId > 0
-                        || !IsEmpty(order.DeltaNeutralSettlingFirm)
-                        || !IsEmpty(order.DeltaNeutralClearingAccount)
-                        || !IsEmpty(order.DeltaNeutralClearingIntent))
+                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support deltaNeutral parameters: ConId, SettlingFirm, ClearingAccount, ClearingIntent");
+                return false;
+            }
+
+            if (serverVersion < MinServerVer.DELTA_NEUTRAL_OPEN_CLOSE && (!IsEmpty(order.DeltaNeutralOpenClose)
+                                                                          || order.DeltaNeutralShortSale
+                                                                          || order.DeltaNeutralShortSaleSlot > 0
+                                                                          || !IsEmpty(order.DeltaNeutralDesignatedLocation)))
+            {
+                ReportError(id, EClientErrors.UPDATE_TWS,
+                    "  It does not support deltaNeutral parameters: OpenClose, ShortSale, ShortSaleSlot, DesignatedLocation");
+                return false;
+            }
+
+            if (serverVersion < MinServerVer.SCALE_ORDERS3 && order.ScalePriceIncrement > 0 && order.ScalePriceIncrement != double.MaxValue)
+            {
+                if (order.ScalePriceAdjustValue != double.MaxValue ||
+                    order.ScalePriceAdjustInterval != int.MaxValue ||
+                    order.ScaleProfitOffset != double.MaxValue ||
+                    order.ScaleAutoReset ||
+                    order.ScaleInitPosition != int.MaxValue ||
+                    order.ScaleInitFillQty != int.MaxValue ||
+                    order.ScaleRandomPercent)
                 {
-                    ReportError(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support deltaNeutral parameters: ConId, SettlingFirm, ClearingAccount, ClearingIntent");
+                    ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support Scale order parameters: PriceAdjustValue, PriceAdjustInterval, ProfitOffset, AutoReset, InitPosition, InitFillQty and RandomPercent");
                     return false;
                 }
             }
 
-            if (serverVersion < MinServerVer.DELTA_NEUTRAL_OPEN_CLOSE)
+            if (serverVersion < MinServerVer.ORDER_COMBO_LEGS_PRICE && isBagOrder && order.OrderComboLegs.Count > 0)
             {
-                if (!IsEmpty(order.DeltaNeutralOpenClose)
-                        || order.DeltaNeutralShortSale
-                        || order.DeltaNeutralShortSaleSlot > 0
-                        || !IsEmpty(order.DeltaNeutralDesignatedLocation))
+                OrderComboLeg orderComboLeg;
+                for (int i = 0; i < order.OrderComboLegs.Count; ++i)
                 {
-                    ReportError(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support deltaNeutral parameters: OpenClose, ShortSale, ShortSaleSlot, DesignatedLocation");
+                    orderComboLeg = order.OrderComboLegs[i];
+                    if (orderComboLeg.Price == double.MaxValue) continue;
+                    ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support per-leg prices for order combo legs.");
                     return false;
                 }
             }
 
-            if (serverVersion < MinServerVer.SCALE_ORDERS3)
+            if (serverVersion < MinServerVer.TRAILING_PERCENT && order.TrailingPercent != double.MaxValue)
             {
-                if (order.ScalePriceIncrement > 0 && order.ScalePriceIncrement != double.MaxValue)
-                {
-                    if (order.ScalePriceAdjustValue != double.MaxValue ||
-                        order.ScalePriceAdjustInterval != int.MaxValue ||
-                        order.ScaleProfitOffset != double.MaxValue ||
-                        order.ScaleAutoReset ||
-                        order.ScaleInitPosition != int.MaxValue ||
-                        order.ScaleInitFillQty != int.MaxValue ||
-                        order.ScaleRandomPercent)
-                    {
-                        ReportError(id, EClientErrors.UPDATE_TWS,
-                            "  It does not support Scale order parameters: PriceAdjustValue, PriceAdjustInterval, " +
-                            "ProfitOffset, AutoReset, InitPosition, InitFillQty and RandomPercent");
-                        return false;
-                    }
-                }
-            }
-
-            if (serverVersion < MinServerVer.ORDER_COMBO_LEGS_PRICE && isBagOrder)
-            {
-                if (order.OrderComboLegs.Count > 0)
-                {
-                    OrderComboLeg orderComboLeg;
-                    for (int i = 0; i < order.OrderComboLegs.Count; ++i)
-                    {
-                        orderComboLeg = order.OrderComboLegs[i];
-                        if (orderComboLeg.Price != double.MaxValue)
-                        {
-                            ReportError(id, EClientErrors.UPDATE_TWS,
-                                "  It does not support per-leg prices for order combo legs.");
-                            return false;
-                        }
-                    }
-                }
-            }
-
-            if (serverVersion < MinServerVer.TRAILING_PERCENT)
-            {
-                if (order.TrailingPercent != double.MaxValue)
-                {
-                    ReportError(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support trailing percent parameter.");
-                    return false;
-                }
+                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support trailing percent parameter.");
+                return false;
             }
 
             if (serverVersion < MinServerVer.ALGO_ID && !IsEmpty(order.AlgoId))
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support algoId parameter");
-
                 return false;
             }
 
-            if (serverVersion < MinServerVer.SCALE_TABLE)
+            if (serverVersion < MinServerVer.SCALE_TABLE && (!IsEmpty(order.ScaleTable) || !IsEmpty(order.ActiveStartTime) || !IsEmpty(order.ActiveStopTime)))
             {
-                if (!IsEmpty(order.ScaleTable) || !IsEmpty(order.ActiveStartTime) || !IsEmpty(order.ActiveStopTime))
-                {
-                    ReportError(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support scaleTable, activeStartTime nor activeStopTime parameters.");
-                    return false;
-                }
+                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support scaleTable, activeStartTime nor activeStopTime parameters.");
+                return false;
             }
 
             if (serverVersion < MinServerVer.EXT_OPERATOR && !IsEmpty(order.ExtOperator))
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support extOperator parameter");
-
                 return false;
             }
 
             if (serverVersion < MinServerVer.CASH_QTY && order.CashQty != double.MaxValue)
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support cashQty parameter");
-
                 return false;
             }
 
-            if (serverVersion < MinServerVer.DECISION_MAKER
-                && (!IsEmpty(order.Mifid2DecisionMaker)
-                    || !IsEmpty(order.Mifid2DecisionAlgo)))
+            if (serverVersion < MinServerVer.DECISION_MAKER && (!IsEmpty(order.Mifid2DecisionMaker)
+                                                                || !IsEmpty(order.Mifid2DecisionAlgo)))
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support MIFID II decision maker parameters");
-
                 return false;
             }
 
-            if (serverVersion < MinServerVer.DECISION_MAKER
-                && (!IsEmpty(order.Mifid2ExecutionTrader)
-                    || !IsEmpty(order.Mifid2ExecutionAlgo)))
+            if (serverVersion < MinServerVer.DECISION_MAKER && (!IsEmpty(order.Mifid2ExecutionTrader)
+                                                                || !IsEmpty(order.Mifid2ExecutionAlgo)))
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support MIFID II execution parameters");
-
                 return false;
             }
 
-            if (serverVersion < MinServerVer.AUTO_PRICE_FOR_HEDGE
-                && order.DontUseAutoPriceForHedge)
+            if (serverVersion < MinServerVer.AUTO_PRICE_FOR_HEDGE && order.DontUseAutoPriceForHedge)
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support don't use auto price for hedge parameter");
-
                 return false;
             }
 
             if (serverVersion < MinServerVer.ORDER_CONTAINER && order.IsOmsContainer)
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support oms container parameter.");
-
                 return false;
             }
 
             if (serverVersion < MinServerVer.D_PEG_ORDERS && order.DiscretionaryUpToLimitPrice)
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support D-Peg orders.");
-
                 return false;
             }
 
             if (serverVersion < MinServerVer.PRICE_MGMT_ALGO && order.UsePriceMgmtAlgo.HasValue)
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support Use Price Management Algo requests.");
-
                 return false;
             }
 
             if (serverVersion < MinServerVer.DURATION && order.Duration != int.MaxValue)
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support duration attribute.");
-
                 return false;
             }
 
             if (serverVersion < MinServerVer.POST_TO_ATS && order.PostToAts != int.MaxValue)
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support postToAts attribute.");
-
                 return false;
             }
 
             if (serverVersion < MinServerVer.AUTO_CANCEL_PARENT && order.AutoCancelParent)
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support autoCancelParent attribute.");
-
                 return false;
             }
 
             if (serverVersion < MinServerVer.ADVANCED_ORDER_REJECT && !IsEmpty(order.AdvancedErrorOverride))
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support advanced error override attribute.");
-
                 return false;
             }
 
             if (serverVersion < MinServerVer.MANUAL_ORDER_TIME && !IsEmpty(order.ManualOrderTime))
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support manual order time attribute.");
-
                 return false;
             }
 
-            if (serverVersion < MinServerVer.PEGBEST_PEGMID_OFFSETS)
+            if (serverVersion < MinServerVer.PEGBEST_PEGMID_OFFSETS && (order.MinTradeQty != int.MaxValue ||
+                                                                        order.MinCompeteSize != int.MaxValue ||
+                                                                        order.CompeteAgainstBestOffset != double.MaxValue ||
+                                                                        order.MidOffsetAtWhole != double.MaxValue ||
+                                                                        order.MidOffsetAtHalf != double.MaxValue))
             {
-                if (order.MinTradeQty != int.MaxValue ||
-                    order.MinCompeteSize != int.MaxValue ||
-                    order.CompeteAgainstBestOffset != double.MaxValue ||
-                    order.MidOffsetAtWhole != double.MaxValue ||
-                    order.MidOffsetAtHalf != double.MaxValue)
-                {
-                    ReportError(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support PEG BEST / PEG MID order parameters: minTradeQty, minCompeteSize, competeAgainstBestOffset, midOffsetAtWhole and midOffsetAtHalf");
-                    return false;
-                }
+                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support PEG BEST / PEG MID order parameters: minTradeQty, minCompeteSize, competeAgainstBestOffset, midOffsetAtWhole and midOffsetAtHalf");
+                return false;
             }
 
             return true;
@@ -4082,7 +3324,6 @@ namespace IBApi
         public bool IsDataAvailable()
         {
             if (!isConnected) return false;
-
             return !(tcpStream is NetworkStream networkStream) || networkStream.DataAvailable;
         }
 
@@ -4091,7 +3332,6 @@ namespace IBApi
         public byte[] ReadAtLeastNBytes(int msgSize)
         {
             var buf = new byte[msgSize];
-
             return buf.Take(tcpStream.Read(buf, 0, msgSize)).ToArray();
         }
 

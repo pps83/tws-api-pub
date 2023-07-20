@@ -159,10 +159,7 @@ namespace IBApi
 
             var srv = host.Split(':');
 
-            if (srv.Length > 1)
-                if (!int.TryParse(srv[1], out port))
-                    throw new EClientException(EClientErrors.BAD_MESSAGE);
-
+            if (srv.Length > 1 && !int.TryParse(srv[1], out port)) throw new EClientException(EClientErrors.BAD_MESSAGE);
 
             ++redirectCount;
 

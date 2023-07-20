@@ -32,30 +32,30 @@ namespace IBApi
         public void Start()
         {
             new Thread(() =>
-            {
-                try
                 {
-                    while (eClientSocket.IsConnected())
+                    try
                     {
-                        if (!eClientSocket.IsDataAvailable())
+                        while (eClientSocket.IsConnected())
                         {
-                            Thread.Sleep(1);
-                            continue;
+                            if (!eClientSocket.IsDataAvailable())
+                            {
+                                Thread.Sleep(1);
+                                continue;
+                            }
+
+                            if (!putMessageToQueue())
+                                break;
                         }
-
-                        if (!putMessageToQueue())
-                            break;
                     }
-                }
-                catch (Exception ex)
-                {
-                    eClientSocket.Wrapper.error(ex);
-                    eClientSocket.eDisconnect();
-                }
+                    catch (Exception ex)
+                    {
+                        eClientSocket.Wrapper.error(ex);
+                        eClientSocket.eDisconnect();
+                    }
 
-                eReaderSignal.issueSignal();
-            })
-            { IsBackground = true }.Start();
+                    eReaderSignal.issueSignal();
+                })
+                { IsBackground = true }.Start();
         }
 
         private EMessage getMsg()
@@ -66,17 +66,19 @@ namespace IBApi
 
         public void processMsgs()
         {
-            EMessage msg = getMsg();
+            var msg = getMsg();
 
             while (msg != null && processMsgsDecoder.ParseAndProcessMsg(msg.GetBuf()) > 0)
+            {
                 msg = getMsg();
+            }
         }
 
         public bool putMessageToQueue()
         {
             try
             {
-                EMessage msg = readSingleMessage();
+                var msg = readSingleMessage();
 
                 if (msg == null)
                     return false;
@@ -118,6 +120,7 @@ namespace IBApi
                 AppendInBuf();
 
             while (true)
+            {
                 try
                 {
                     msgSize = new EDecoder(eClientSocket.ServerVersion, defaultWrapper).ParseAndProcessMsg(inBuf.ToArray());
@@ -130,6 +133,7 @@ namespace IBApi
 
                     AppendInBuf();
                 }
+            }
 
             var msgBuf = new byte[msgSize];
 
