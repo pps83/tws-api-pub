@@ -38,7 +38,7 @@ namespace IBApi
 
         public override bool Equals(object obj)
         {
-            SoftDollarTier b = obj as SoftDollarTier;
+            var b = obj as SoftDollarTier;
 
             if (Equals(b, null))
                 return false;

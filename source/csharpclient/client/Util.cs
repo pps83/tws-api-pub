@@ -20,8 +20,8 @@ namespace IBApi
 
         public static int StringCompareIgnCase(string lhs, string rhs)
         {
-            string normalisedLhs = NormalizeString(lhs);
-            string normalisedRhs = NormalizeString(rhs);
+            var normalisedLhs = NormalizeString(lhs);
+            var normalisedRhs = NormalizeString(rhs);
             return string.Compare(normalisedLhs, normalisedRhs, true);
         }
 
@@ -31,8 +31,8 @@ namespace IBApi
             if (lhs == rhs)
                 return true;
 
-            int lhsCount = lhs?.Count ?? 0;
-            int rhsCount = rhs?.Count ?? 0;
+            var lhsCount = lhs?.Count ?? 0;
+            var rhsCount = rhs?.Count ?? 0;
 
             if (lhsCount != rhsCount)
                 return false;
@@ -40,12 +40,12 @@ namespace IBApi
             if (lhsCount == 0)
                 return true;
 
-            bool[] matchedRhsElems = new bool[rhsCount];
+            var matchedRhsElems = new bool[rhsCount];
 
-            for (int lhsIdx = 0; lhsIdx < lhsCount; ++lhsIdx)
+            for (var lhsIdx = 0; lhsIdx < lhsCount; ++lhsIdx)
             {
                 object lhsElem = lhs[lhsIdx];
-                int rhsIdx = 0;
+                var rhsIdx = 0;
                 for (; rhsIdx < rhsCount; ++rhsIdx)
                 {
                     if (matchedRhsElems[rhsIdx])
@@ -86,12 +86,12 @@ namespace IBApi
 
         public static string TagValueListToString(List<TagValue> options)
         {
-            StringBuilder tagValuesStr = new StringBuilder();
-            int tagValuesCount = options?.Count ?? 0;
+            var tagValuesStr = new StringBuilder();
+            var tagValuesCount = options?.Count ?? 0;
 
-            for (int i = 0; i < tagValuesCount; i++)
+            for (var i = 0; i < tagValuesCount; i++)
             {
-                TagValue tagValue = options[i];
+                var tagValue = options[i];
                 tagValuesStr.Append(tagValue.Tag).Append('=').Append(tagValue.Value).Append(';');
             }
 

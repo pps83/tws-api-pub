@@ -369,7 +369,7 @@ namespace IBApi
                 order.VolatilityType = eDecoder.ReadInt();
                 if (msgVersion == 11)
                 {
-                    int receivedInt = eDecoder.ReadInt();
+                    var receivedInt = eDecoder.ReadInt();
                     order.DeltaNeutralOrderType = receivedInt == 0 ? "NONE" : "MKT";
                 }
                 else
@@ -439,36 +439,36 @@ namespace IBApi
 
             if (msgVersion >= 29)
             {
-                int comboLegsCount = eDecoder.ReadInt();
+                var comboLegsCount = eDecoder.ReadInt();
                 if (comboLegsCount > 0)
                 {
                     contract.ComboLegs = new List<ComboLeg>(comboLegsCount);
-                    for (int i = 0; i < comboLegsCount; ++i)
+                    for (var i = 0; i < comboLegsCount; ++i)
                     {
-                        int conId = eDecoder.ReadInt();
-                        int ratio = eDecoder.ReadInt();
-                        string action = eDecoder.ReadString();
-                        string exchange = eDecoder.ReadString();
-                        int openClose = eDecoder.ReadInt();
-                        int shortSaleSlot = eDecoder.ReadInt();
-                        string designatedLocation = eDecoder.ReadString();
-                        int exemptCode = eDecoder.ReadInt();
+                        var conId = eDecoder.ReadInt();
+                        var ratio = eDecoder.ReadInt();
+                        var action = eDecoder.ReadString();
+                        var exchange = eDecoder.ReadString();
+                        var openClose = eDecoder.ReadInt();
+                        var shortSaleSlot = eDecoder.ReadInt();
+                        var designatedLocation = eDecoder.ReadString();
+                        var exemptCode = eDecoder.ReadInt();
 
-                        ComboLeg comboLeg = new ComboLeg(conId, ratio, action, exchange, openClose,
+                        var comboLeg = new ComboLeg(conId, ratio, action, exchange, openClose,
                                 shortSaleSlot, designatedLocation, exemptCode);
                         contract.ComboLegs.Add(comboLeg);
                     }
                 }
 
-                int orderComboLegsCount = eDecoder.ReadInt();
+                var orderComboLegsCount = eDecoder.ReadInt();
                 if (orderComboLegsCount > 0)
                 {
                     order.OrderComboLegs = new List<OrderComboLeg>(orderComboLegsCount);
-                    for (int i = 0; i < orderComboLegsCount; ++i)
+                    for (var i = 0; i < orderComboLegsCount; ++i)
                     {
-                        double price = eDecoder.ReadDoubleMax();
+                        var price = eDecoder.ReadDoubleMax();
 
-                        OrderComboLeg orderComboLeg = new OrderComboLeg(price);
+                        var orderComboLeg = new OrderComboLeg(price);
                         order.OrderComboLegs.Add(orderComboLeg);
                     }
                 }
@@ -479,13 +479,13 @@ namespace IBApi
         {
             if (msgVersion >= 26)
             {
-                int smartComboRoutingParamsCount = eDecoder.ReadInt();
+                var smartComboRoutingParamsCount = eDecoder.ReadInt();
                 if (smartComboRoutingParamsCount > 0)
                 {
                     order.SmartComboRoutingParams = new List<TagValue>(smartComboRoutingParamsCount);
-                    for (int i = 0; i < smartComboRoutingParamsCount; ++i)
+                    for (var i = 0; i < smartComboRoutingParamsCount; ++i)
                     {
-                        TagValue tagValue = new TagValue
+                        var tagValue = new TagValue
                         {
                             Tag = eDecoder.ReadString(),
                             Value = eDecoder.ReadString()
@@ -569,7 +569,7 @@ namespace IBApi
             {
                 if (eDecoder.ReadBoolFromInt())
                 {
-                    DeltaNeutralContract deltaNeutralContract = new DeltaNeutralContract
+                    var deltaNeutralContract = new DeltaNeutralContract
                     {
                         ConId = eDecoder.ReadInt(),
                         Delta = eDecoder.ReadDouble(),
@@ -587,13 +587,13 @@ namespace IBApi
                 order.AlgoStrategy = eDecoder.ReadString();
                 if (!Util.StringIsEmpty(order.AlgoStrategy))
                 {
-                    int algoParamsCount = eDecoder.ReadInt();
+                    var algoParamsCount = eDecoder.ReadInt();
                     if (algoParamsCount > 0)
                     {
                         order.AlgoParams = new List<TagValue>(algoParamsCount);
-                        for (int i = 0; i < algoParamsCount; ++i)
+                        for (var i = 0; i < algoParamsCount; ++i)
                         {
-                            TagValue tagValue = new TagValue
+                            var tagValue = new TagValue
                             {
                                 Tag = eDecoder.ReadString(),
                                 Value = eDecoder.ReadString()
@@ -669,14 +669,14 @@ namespace IBApi
         {
             if (serverVersion >= MinServerVer.PEGGED_TO_BENCHMARK)
             {
-                int nConditions = eDecoder.ReadInt();
+                var nConditions = eDecoder.ReadInt();
 
                 if (nConditions > 0)
                 {
-                    for (int i = 0; i < nConditions; i++)
+                    for (var i = 0; i < nConditions; i++)
                     {
-                        OrderConditionType orderConditionType = (OrderConditionType)eDecoder.ReadInt();
-                        OrderCondition condition = OrderCondition.Create(orderConditionType);
+                        var orderConditionType = (OrderConditionType)eDecoder.ReadInt();
+                        var condition = OrderCondition.Create(orderConditionType);
 
                         condition.Deserialize(eDecoder);
                         order.Conditions.Add(condition);

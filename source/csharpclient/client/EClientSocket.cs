@@ -43,7 +43,7 @@ namespace IBApi
             {
                 if (serverVersion < MinServerVer.LINKING)
                 {
-                    List<byte> buf = new List<byte>();
+                    var buf = new List<byte>();
 
                     buf.AddRange(Encoding.UTF8.GetBytes(clientId.ToString()));
                     buf.Add(Constants.EOL);

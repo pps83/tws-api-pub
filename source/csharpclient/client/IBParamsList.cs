@@ -84,7 +84,7 @@ namespace IBApi
             {
                 return false;
             }
-            for (int i = 0; i < str.Length; i++)
+            for (var i = 0; i < str.Length; i++)
             {
                 if (isAsciiPrintable(str[i]) == false)
                 {

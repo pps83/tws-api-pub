@@ -128,7 +128,7 @@ namespace IBApi
                 }
                 else
                 {
-                    List<byte> buf = new List<byte>();
+                    var buf = new List<byte>();
 
                     buf.AddRange(Encoding.UTF8.GetBytes(Constants.ClientVersion.ToString()));
                     buf.Add(Constants.EOL);
@@ -566,9 +566,11 @@ namespace IBApi
             if (!CheckServerVersion(21, " It does not support options exercise from the API.")) return;
             if ((!Util.StringIsEmpty(contract.TradingClass) || contract.ConId > 0) &&
                 !CheckServerVersion(MinServerVer.TRADING_CLASS, " It does not support conId not tradingClass parameter when exercising options."))
+            {
                 return;
+            }
 
-            int VERSION = 2;
+            var VERSION = 2;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -616,7 +618,7 @@ namespace IBApi
             if (!VerifyOrder(order, id, StringsAreEqual(Constants.BagSecType, contract.SecType))) return;
             if (!VerifyOrderContract(contract, id)) return;
 
-            int MsgVersion = serverVersion < MinServerVer.NOT_HELD ? 27 : 45;
+            var MsgVersion = serverVersion < MinServerVer.NOT_HELD ? 27 : 45;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
@@ -677,7 +679,7 @@ namespace IBApi
                 if (serverVersion >= 7) paramsList.AddParameter(order.Hidden);
 
                 // paramsList.AddParameter combo legs for BAG requests
-                bool isBag = StringsAreEqual(Constants.BagSecType, contract.SecType);
+                var isBag = StringsAreEqual(Constants.BagSecType, contract.SecType);
                 if (serverVersion >= 8 && isBag)
                 {
                     if (contract.ComboLegs == null)
@@ -689,7 +691,7 @@ namespace IBApi
                         paramsList.AddParameter(contract.ComboLegs.Count);
 
                         ComboLeg comboLeg;
-                        for (int i = 0; i < contract.ComboLegs.Count; i++)
+                        for (var i = 0; i < contract.ComboLegs.Count; i++)
                         {
                             comboLeg = contract.ComboLegs[i];
                             paramsList.AddParameter(comboLeg.ConId);
@@ -722,9 +724,9 @@ namespace IBApi
                     {
                         paramsList.AddParameter(order.OrderComboLegs.Count);
 
-                        for (int i = 0; i < order.OrderComboLegs.Count; i++)
+                        for (var i = 0; i < order.OrderComboLegs.Count; i++)
                         {
-                            OrderComboLeg orderComboLeg = order.OrderComboLegs[i];
+                            var orderComboLeg = order.OrderComboLegs[i];
                             paramsList.AddParameterMax(orderComboLeg.Price);
                         }
                     }
@@ -732,14 +734,14 @@ namespace IBApi
 
                 if (serverVersion >= MinServerVer.SMART_COMBO_ROUTING_PARAMS && isBag)
                 {
-                    List<TagValue> smartComboRoutingParams = order.SmartComboRoutingParams;
-                    int smartComboRoutingParamsCount = smartComboRoutingParams?.Count ?? 0;
+                    var smartComboRoutingParams = order.SmartComboRoutingParams;
+                    var smartComboRoutingParamsCount = smartComboRoutingParams?.Count ?? 0;
                     paramsList.AddParameter(smartComboRoutingParamsCount);
                     if (smartComboRoutingParamsCount > 0)
                     {
-                        for (int i = 0; i < smartComboRoutingParamsCount; ++i)
+                        for (var i = 0; i < smartComboRoutingParamsCount; ++i)
                         {
-                            TagValue tagValue = smartComboRoutingParams[i];
+                            var tagValue = smartComboRoutingParams[i];
                             paramsList.AddParameter(tagValue.Tag);
                             paramsList.AddParameter(tagValue.Value);
                         }
@@ -793,8 +795,8 @@ namespace IBApi
                     paramsList.AddParameterMax(order.StockRefPrice);
                     paramsList.AddParameterMax(order.Delta);
                     // Volatility orders had specific watermark price attribs in server version 26
-                    double lower = serverVersion == 26 && Util.IsVolOrder(order.OrderType) ? double.MaxValue : order.StockRangeLower;
-                    double upper = serverVersion == 26 && Util.IsVolOrder(order.OrderType) ? double.MaxValue : order.StockRangeUpper;
+                    var lower = serverVersion == 26 && Util.IsVolOrder(order.OrderType) ? double.MaxValue : order.StockRangeLower;
+                    var upper = serverVersion == 26 && Util.IsVolOrder(order.OrderType) ? double.MaxValue : order.StockRangeUpper;
                     paramsList.AddParameterMax(lower);
                     paramsList.AddParameterMax(upper);
                 }
@@ -805,7 +807,7 @@ namespace IBApi
                     paramsList.AddParameterMax(order.VolatilityType);
                     if (serverVersion < 28)
                     {
-                        bool isDeltaNeutralTypeMKT = string.Compare("MKT", order.DeltaNeutralOrderType, true) == 0;
+                        var isDeltaNeutralTypeMKT = string.Compare("MKT", order.DeltaNeutralOrderType, true) == 0;
                         paramsList.AddParameter(isDeltaNeutralTypeMKT);
                     }
                     else
@@ -833,8 +835,8 @@ namespace IBApi
                     if (serverVersion == 26)
                     {
                         // Volatility orders had specific watermark price attribs in server version 26
-                        double lower = Util.IsVolOrder(order.OrderType) ? order.StockRangeLower : double.MaxValue;
-                        double upper = Util.IsVolOrder(order.OrderType) ? order.StockRangeUpper : double.MaxValue;
+                        var lower = Util.IsVolOrder(order.OrderType) ? order.StockRangeLower : double.MaxValue;
+                        var upper = Util.IsVolOrder(order.OrderType) ? order.StockRangeUpper : double.MaxValue;
                         paramsList.AddParameterMax(lower);
                         paramsList.AddParameterMax(upper);
                     }
@@ -897,7 +899,7 @@ namespace IBApi
                 {
                     if (contract.DeltaNeutralContract != null)
                     {
-                        DeltaNeutralContract deltaNeutralContract = contract.DeltaNeutralContract;
+                        var deltaNeutralContract = contract.DeltaNeutralContract;
                         paramsList.AddParameter(true);
                         paramsList.AddParameter(deltaNeutralContract.ConId);
                         paramsList.AddParameter(deltaNeutralContract.Delta);
@@ -914,14 +916,14 @@ namespace IBApi
                     paramsList.AddParameter(order.AlgoStrategy);
                     if (!IsEmpty(order.AlgoStrategy))
                     {
-                        List<TagValue> algoParams = order.AlgoParams;
-                        int algoParamsCount = algoParams?.Count ?? 0;
+                        var algoParams = order.AlgoParams;
+                        var algoParamsCount = algoParams?.Count ?? 0;
                         paramsList.AddParameter(algoParamsCount);
                         if (algoParamsCount > 0)
                         {
-                            for (int i = 0; i < algoParamsCount; ++i)
+                            for (var i = 0; i < algoParamsCount; ++i)
                             {
-                                TagValue tagValue = algoParams[i];
+                                var tagValue = algoParams[i];
                                 paramsList.AddParameter(tagValue.Tag);
                                 paramsList.AddParameter(tagValue.Value);
                             }
@@ -954,7 +956,7 @@ namespace IBApi
 
                     if (order.Conditions.Count > 0)
                     {
-                        foreach (OrderCondition item in order.Conditions)
+                        foreach (var item in order.Conditions)
                         {
                             paramsList.AddParameter((int)item.Type);
                             item.Serialize(paramsList);
@@ -1007,7 +1009,7 @@ namespace IBApi
                 if (serverVersion >= MinServerVer.PEGBEST_PEGMID_OFFSETS)
                 {
                     if (contract.Exchange == "IBKRATS") paramsList.AddParameterMax(order.MinTradeQty);
-                    bool sendMidOffsets = false;
+                    var sendMidOffsets = false;
                     if (Util.IsPegBestOrder(order.OrderType))
                     {
                         paramsList.AddParameterMax(order.MinCompeteSize);
@@ -1148,7 +1150,7 @@ namespace IBApi
          */
         public void reqAccountSummary(int reqId, string group, string tags)
         {
-            int VERSION = 1;
+            var VERSION = 1;
             if (!CheckConnection()) return;
             if (!CheckServerVersion(reqId, MinServerVer.ACCT_SUMMARY, " It does not support account summary requests.")) return;
 
@@ -1182,7 +1184,7 @@ namespace IBApi
          */
         public void reqAccountUpdates(bool subscribe, string acctCode)
         {
-            int VERSION = 2;
+            var VERSION = 2;
             if (!CheckConnection()) return;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -1210,7 +1212,7 @@ namespace IBApi
          */
         public void reqAllOpenOrders()
         {
-            int VERSION = 1;
+            var VERSION = 1;
             if (!CheckConnection()) return;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -1227,7 +1229,7 @@ namespace IBApi
          */
         public void reqAutoOpenOrders(bool autoBind)
         {
-            int VERSION = 1;
+            var VERSION = 1;
             if (!CheckConnection()) return;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -1254,7 +1256,7 @@ namespace IBApi
             if (!IsEmpty(contract.PrimaryExch) && !CheckServerVersion(reqId, MinServerVer.LINKING, " It does not support PrimaryExch parameter when requesting contract details.")) return;
             if (!IsEmpty(contract.IssuerId) && !CheckServerVersion(reqId, MinServerVer.MIN_SERVER_VER_BOND_ISSUERID, " It does not support IssuerId parameter when requesting contract details.")) return;
 
-            int VERSION = 8;
+            var VERSION = 8;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -1314,7 +1316,7 @@ namespace IBApi
          */
         public void reqCurrentTime()
         {
-            int VERSION = 1;
+            var VERSION = 1;
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.CURRENT_TIME, " It does not support current time requests.")) return;
 
@@ -1337,7 +1339,7 @@ namespace IBApi
         {
             if (!CheckConnection()) return;
 
-            int VERSION = 3;
+            var VERSION = 3;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -1533,7 +1535,7 @@ namespace IBApi
                         paramsList.AddParameter(contract.ComboLegs.Count);
 
                         ComboLeg comboLeg;
-                        for (int i = 0; i < contract.ComboLegs.Count; i++)
+                        for (var i = 0; i < contract.ComboLegs.Count; i++)
                         {
                             comboLeg = contract.ComboLegs[i];
                             paramsList.AddParameter(comboLeg.ConId);
@@ -1546,7 +1548,6 @@ namespace IBApi
                     {
                         paramsList.AddParameter(0);
                     }
-                    else paramsList.AddParameter(0);
                 }
                 if (serverVersion >= MinServerVer.SYNT_REALTIME_BARS) paramsList.AddParameter(keepUpToDate);
 
@@ -1629,7 +1630,7 @@ namespace IBApi
             if (contract.ConId > 0 && !CheckServerVersion(tickerId, MinServerVer.CONTRACT_CONID, " It does not support ConId parameter")) return;
             if (!Util.StringIsEmpty(contract.TradingClass) && !CheckServerVersion(tickerId, MinServerVer.TRADING_CLASS, " It does not support trading class parameter in reqMktData.")) return;
 
-            int version = 11;
+            var version = 11;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
@@ -1655,9 +1656,9 @@ namespace IBApi
                     if (contract.ComboLegs != null)
                     {
                         paramsList.AddParameter(contract.ComboLegs.Count);
-                        for (int i = 0; i < contract.ComboLegs.Count; i++)
+                        for (var i = 0; i < contract.ComboLegs.Count; i++)
                         {
-                            ComboLeg leg = contract.ComboLegs[i];
+                            var leg = contract.ComboLegs[i];
                             paramsList.AddParameter(leg.ConId);
                             paramsList.AddParameter(leg.Ratio);
                             paramsList.AddParameter(leg.Action);
@@ -1668,7 +1669,6 @@ namespace IBApi
                     {
                         paramsList.AddParameter(0);
                     }
-                    else paramsList.AddParameter(0);
                 }
 
                 if (serverVersion >= MinServerVer.DELTA_NEUTRAL)
@@ -1799,7 +1799,7 @@ namespace IBApi
          */
         public void reqOpenOrders()
         {
-            int VERSION = 1;
+            var VERSION = 1;
             if (!CheckConnection()) return;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -3066,7 +3066,7 @@ namespace IBApi
                 if (contract.ComboLegs.Count > 0)
                 {
                     ComboLeg comboLeg;
-                    for (int i = 0; i < contract.ComboLegs.Count; ++i)
+                    for (var i = 0; i < contract.ComboLegs.Count; ++i)
                     {
                         comboLeg = contract.ComboLegs[i];
                         if (comboLeg.ShortSaleSlot == 0 && IsEmpty(comboLeg.DesignatedLocation)) continue;
@@ -3095,7 +3095,7 @@ namespace IBApi
             if (serverVersion < MinServerVer.SSHORTX && contract.ComboLegs.Count > 0)
             {
                 ComboLeg comboLeg;
-                for (int i = 0; i < contract.ComboLegs.Count; ++i)
+                for (var i = 0; i < contract.ComboLegs.Count; ++i)
                 {
                     comboLeg = contract.ComboLegs[i];
                     if (comboLeg.ExemptCode == -1) continue;
@@ -3197,7 +3197,7 @@ namespace IBApi
             if (serverVersion < MinServerVer.ORDER_COMBO_LEGS_PRICE && isBagOrder && order.OrderComboLegs.Count > 0)
             {
                 OrderComboLeg orderComboLeg;
-                for (int i = 0; i < order.OrderComboLegs.Count; ++i)
+                for (var i = 0; i < order.OrderComboLegs.Count; ++i)
                 {
                     orderComboLeg = order.OrderComboLegs[i];
                     if (orderComboLeg.Price == double.MaxValue) continue;
