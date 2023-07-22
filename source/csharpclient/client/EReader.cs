@@ -61,7 +61,9 @@ namespace IBApi
         private EMessage getMsg()
         {
             lock (msgQueue)
+            {
                 return msgQueue.Count == 0 ? null : msgQueue.Dequeue();
+            }
         }
 
         public void processMsgs()
@@ -84,7 +86,9 @@ namespace IBApi
                     return false;
 
                 lock (msgQueue)
+                {
                     msgQueue.Enqueue(msg);
+                }
 
                 eReaderSignal.issueSignal();
 
