@@ -27,8 +27,7 @@ namespace IBApi
 
         protected override bool TryParse(string cond)
         {
-            if (!cond.StartsWith(header))
-                return false;
+            if (!cond.StartsWith(header)) return false;
 
             cond = cond.Replace(header, "");
 

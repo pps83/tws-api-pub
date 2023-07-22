@@ -66,9 +66,7 @@ namespace IBApi
          */
         public int ExemptCode { get; set; }
 
-        public ComboLeg()
-        {
-        }
+        public ComboLeg() { }
 
         public ComboLeg(int conId, int ratio, string action, string exchange, int openClose, int shortSaleSlot, string designatedLocation, int exemptCode)
         {

@@ -50,8 +50,7 @@ namespace IBApi
 
         public ExecutionFilter() => ClientId = 0;
 
-        public ExecutionFilter(int clientId, string acctCode, string time,
-                string symbol, string secType, string exchange, string side)
+        public ExecutionFilter(int clientId, string acctCode, string time, string symbol, string secType, string exchange, string side)
         {
             ClientId = clientId;
             AcctCode = acctCode;

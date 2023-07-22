@@ -13,9 +13,7 @@ namespace IBApi
     [ComVisible(true)]
     public class HistoricalTickLast
     {
-        public HistoricalTickLast()
-        {
-        }
+        public HistoricalTickLast() { }
 
         public HistoricalTickLast(long time, TickAttribLast tickAttribLast, double price, decimal size, string exchange, string specialConditions)
         {

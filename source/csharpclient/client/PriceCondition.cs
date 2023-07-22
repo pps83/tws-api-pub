@@ -10,7 +10,13 @@ namespace IBApi
 {
     public enum TriggerMethod
     {
-        Default = 0, DoubleBidAsk, Last, DoubleLast, BidAsk, LastOfBidAsk = 7, MidPoint
+        Default = 0,
+        DoubleBidAsk,
+        Last,
+        DoubleLast,
+        BidAsk,
+        LastOfBidAsk = 7,
+        MidPoint
     }
 
     public static class CTriggerMethod
@@ -38,8 +44,7 @@ namespace IBApi
 
         public override bool Equals(object obj)
         {
-            if (!(obj is PriceCondition other))
-                return false;
+            if (!(obj is PriceCondition other)) return false;
 
             return base.Equals(obj) && TriggerMethod == other.TriggerMethod;
         }
@@ -66,8 +71,7 @@ namespace IBApi
         {
             var fName = CTriggerMethod.friendlyNames.Where(n => cond.StartsWith(n)).OrderByDescending(n => n.Length).FirstOrDefault();
 
-            if (fName == null)
-                return false;
+            if (fName == null) return false;
 
             try
             {

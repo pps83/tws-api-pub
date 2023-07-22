@@ -61,9 +61,7 @@ namespace IBApi
             private set;
         }
 
-        public HistoricalTickBidAsk()
-        {
-        }
+        public HistoricalTickBidAsk() { }
 
         public HistoricalTickBidAsk(long time, TickAttribBidAsk tickAttribBidAsk, double priceBid, double priceAsk, decimal sizeBid, decimal sizeAsk)
         {

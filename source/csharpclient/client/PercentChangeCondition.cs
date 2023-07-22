@@ -10,7 +10,6 @@ namespace IBApi
      */
     public class PercentChangeCondition : ContractCondition
     {
-
         protected override string Value
         {
             get => ChangePercent.ToString(NumberFormatInfo.InvariantInfo);

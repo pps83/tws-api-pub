@@ -673,7 +673,7 @@ namespace IBApi
                     paramsList.AddParameter(order.SweepToFill);
                     paramsList.AddParameter(order.DisplaySize);
                     paramsList.AddParameter(order.TriggerMethod);
-                    if (serverVersion < 38) paramsList.AddParameter(/* order.ignoreRth */ false); // will never happen
+                    if (serverVersion < 38) paramsList.AddParameter( /* order.ignoreRth */ false); // will never happen
                     else paramsList.AddParameter(order.OutsideRth);
                 }
                 if (serverVersion >= 7) paramsList.AddParameter(order.Hidden);
@@ -856,7 +856,6 @@ namespace IBApi
                     {
                         paramsList.AddParameter("");
                         paramsList.AddParameterMax(order.ScaleInitLevelSize);
-
                     }
                     paramsList.AddParameterMax(order.ScalePriceIncrement);
                 }
@@ -1264,7 +1263,7 @@ namespace IBApi
             try
             {
                 paramsList.AddParameter(OutgoingMessages.RequestContractData);
-                paramsList.AddParameter(VERSION);//version
+                paramsList.AddParameter(VERSION); //version
                 if (serverVersion >= MinServerVer.CONTRACT_DATA_CHAIN) paramsList.AddParameter(reqId);
                 if (serverVersion >= MinServerVer.CONTRACT_CONID) paramsList.AddParameter(contract.ConId);
                 paramsList.AddParameter(contract.Symbol);
@@ -1324,7 +1323,7 @@ namespace IBApi
             var lengthPos = prepareBuffer(paramsList);
 
             paramsList.AddParameter(OutgoingMessages.RequestCurrentTime);
-            paramsList.AddParameter(VERSION);//version
+            paramsList.AddParameter(VERSION); //version
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCURRTIME);
         }
 
@@ -1869,7 +1868,7 @@ namespace IBApi
                 paramsList.AddParameter(contract.Currency);
                 paramsList.AddParameter(contract.LocalSymbol);
                 if (serverVersion >= MinServerVer.TRADING_CLASS) paramsList.AddParameter(contract.TradingClass);
-                paramsList.AddParameter(barSize);  // this parameter is not currently used
+                paramsList.AddParameter(barSize); // this parameter is not currently used
                 paramsList.AddParameter(whatToShow);
                 paramsList.AddParameter(useRTH);
                 if (serverVersion >= MinServerVer.LINKING) paramsList.AddParameter(realTimeBarsOptions);
@@ -3070,7 +3069,8 @@ namespace IBApi
                     {
                         comboLeg = contract.ComboLegs[i];
                         if (comboLeg.ShortSaleSlot == 0 && IsEmpty(comboLeg.DesignatedLocation)) continue;
-                        ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support SSHORT flag for combo legs."); return false;
+                        ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support SSHORT flag for combo legs.");
+                        return false;
                     }
                 }
             }

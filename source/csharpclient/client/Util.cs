@@ -27,7 +27,6 @@ namespace IBApi
 
         public static bool VectorEqualsUnordered<T>(List<T> lhs, List<T> rhs)
         {
-
             if (lhs == rhs)
                 return true;
 

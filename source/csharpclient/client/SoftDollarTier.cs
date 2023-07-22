@@ -31,17 +31,13 @@ namespace IBApi
             DisplayName = displayName;
         }
 
-        public SoftDollarTier()
-            : this(null, null, null)
-        {
-        }
+        public SoftDollarTier() : this(null, null, null) { }
 
         public override bool Equals(object obj)
         {
             var b = obj as SoftDollarTier;
 
-            if (Equals(b, null))
-                return false;
+            if (Equals(b, null)) return false;
 
             return string.Equals(Name, b.Name, System.StringComparison.OrdinalIgnoreCase) && string.Equals(Value, b.Value, System.StringComparison.OrdinalIgnoreCase);
         }

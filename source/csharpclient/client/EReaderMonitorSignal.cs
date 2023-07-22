@@ -24,8 +24,7 @@ namespace IBApi
         {
             lock (cs)
             {
-                while (!open)
-                    Monitor.Wait(cs);
+                while (!open) Monitor.Wait(cs);
 
                 open = false;
             }

@@ -454,8 +454,7 @@ namespace IBApi
                         var designatedLocation = eDecoder.ReadString();
                         var exemptCode = eDecoder.ReadInt();
 
-                        var comboLeg = new ComboLeg(conId, ratio, action, exchange, openClose,
-                                shortSaleSlot, designatedLocation, exemptCode);
+                        var comboLeg = new ComboLeg(conId, ratio, action, exchange, openClose, shortSaleSlot, designatedLocation, exemptCode);
                         contract.ComboLegs.Add(comboLeg);
                     }
                 }

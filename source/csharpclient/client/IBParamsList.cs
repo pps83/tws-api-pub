@@ -20,23 +20,15 @@ namespace IBApi
 
         public static void AddParameter(this BinaryWriter source, bool? value)
         {
-            if (value.HasValue)
-            {
-                AddParameter(source, value.Value ? "1" : "0");
-            }
-            else
-            {
-                source.Write(Constants.EOL);
-            }
+            if (value.HasValue) AddParameter(source, value.Value ? "1" : "0");
+            else source.Write(Constants.EOL);
         }
 
         public static void AddParameter(this BinaryWriter source, string value)
         {
-            if (value != null && !isAsciiPrintable(value))
-                throw new EClientException(EClientErrors.INVALID_SYMBOL, value);
+            if (value != null && !isAsciiPrintable(value)) throw new EClientException(EClientErrors.INVALID_SYMBOL, value);
 
-            if (value != null)
-                source.Write(Encoding.UTF8.GetBytes(value));
+            if (value != null) source.Write(Encoding.UTF8.GetBytes(value));
             source.Write(Constants.EOL);
         }
 
@@ -61,35 +53,23 @@ namespace IBApi
 
         public static void AddParameterMax(this BinaryWriter source, double value)
         {
-            if (value == double.MaxValue)
-                source.Write(Constants.EOL);
-            else if (value == double.PositiveInfinity)
-                source.AddParameter(Constants.INFINITY_STR);
-            else
-                source.AddParameter(value);
-
+            if (value == double.MaxValue) source.Write(Constants.EOL);
+            else if (value == double.PositiveInfinity) source.AddParameter(Constants.INFINITY_STR);
+            else source.AddParameter(value);
         }
 
         public static void AddParameterMax(this BinaryWriter source, int value)
         {
-            if (value == int.MaxValue)
-                source.Write(Constants.EOL);
-            else
-                source.AddParameter(value);
+            if (value == int.MaxValue) source.Write(Constants.EOL);
+            else source.AddParameter(value);
         }
 
         private static bool isAsciiPrintable(string str)
         {
-            if (str == null)
-            {
-                return false;
-            }
+            if (str == null) return false;
             for (var i = 0; i < str.Length; i++)
             {
-                if (isAsciiPrintable(str[i]) == false)
-                {
-                    return false;
-                }
+                if (isAsciiPrintable(str[i]) == false) return false;
             }
             return true;
         }

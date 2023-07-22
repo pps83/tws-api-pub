@@ -27,10 +27,10 @@ namespace IBApi
         */
         public string Symbol { get; set; }
 
-        private const string header = "trade occurs for ",
-                     symbolSuffix = " symbol on ",
-                     exchangeSuffix = " exchange for ",
-                     secTypeSuffix = " security type";
+        private const string header = "trade occurs for ";
+        private const string symbolSuffix = " symbol on ";
+        private const string exchangeSuffix = " exchange for ";
+        private const string secTypeSuffix = " security type";
 
         public override string ToString() => header + Symbol + symbolSuffix + Exchange + exchangeSuffix + SecType + secTypeSuffix;
 
@@ -47,8 +47,7 @@ namespace IBApi
                 Exchange = parser.GetNextSuffixedValue(exchangeSuffix);
                 SecType = parser.GetNextSuffixedValue(secTypeSuffix);
 
-                if (!string.IsNullOrWhiteSpace(parser.Rest))
-                    return base.TryParse(parser.Rest);
+                if (!string.IsNullOrWhiteSpace(parser.Rest)) return base.TryParse(parser.Rest);
             }
             catch
             {

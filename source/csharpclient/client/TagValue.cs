@@ -16,9 +16,7 @@ namespace IBApi
 
         public string Value { get; set; }
 
-        public TagValue()
-        {
-        }
+        public TagValue() { }
 
         public TagValue(string p_tag, string p_value)
         {
@@ -28,19 +26,10 @@ namespace IBApi
 
         public override bool Equals(object other)
         {
-            if (this == other)
-                return true;
-
-
-            if (!(other is TagValue l_theOther))
-                return false;
-
-            if (Util.StringCompare(Tag, l_theOther.Tag) != 0 ||
-                Util.StringCompare(Value, l_theOther.Value) != 0)
-            {
-                return false;
-            }
-
+            if (this == other) return true;
+            if (!(other is TagValue l_theOther)) return false;
+            if (Util.StringCompare(Tag, l_theOther.Tag) != 0) return false;
+            if (Util.StringCompare(Value, l_theOther.Value) != 0) return false;
             return true;
         }
 

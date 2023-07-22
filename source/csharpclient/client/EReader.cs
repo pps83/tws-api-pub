@@ -43,8 +43,7 @@ namespace IBApi
                                 continue;
                             }
 
-                            if (!putMessageToQueue())
-                                break;
+                            if (!putMessageToQueue()) break;
                         }
                     }
                     catch (Exception ex)
@@ -82,8 +81,7 @@ namespace IBApi
             {
                 var msg = readSingleMessage();
 
-                if (msg == null)
-                    return false;
+                if (msg == null) return false;
 
                 lock (msgQueue)
                 {
@@ -96,8 +94,7 @@ namespace IBApi
             }
             catch (Exception ex)
             {
-                if (eClientSocket.IsConnected())
-                    eClientSocket.Wrapper.error(ex);
+                if (eClientSocket.IsConnected()) eClientSocket.Wrapper.error(ex);
 
                 return false;
             }
@@ -112,10 +109,7 @@ namespace IBApi
             {
                 msgSize = eClientSocket.ReadInt();
 
-                if (msgSize > Constants.MaxMsgSize)
-                {
-                    throw new EClientException(EClientErrors.BAD_LENGTH);
-                }
+                if (msgSize > Constants.MaxMsgSize) throw new EClientException(EClientErrors.BAD_LENGTH);
 
                 return new EMessage(eClientSocket.ReadByteArray(msgSize));
             }
@@ -132,8 +126,7 @@ namespace IBApi
                 }
                 catch (EndOfStreamException)
                 {
-                    if (inBuf.Count >= inBuf.Capacity * 3 / 4)
-                        inBuf.Capacity *= 2;
+                    if (inBuf.Count >= inBuf.Capacity * 3 / 4) inBuf.Capacity *= 2;
 
                     AppendInBuf();
                 }
@@ -144,8 +137,7 @@ namespace IBApi
             inBuf.CopyTo(0, msgBuf, 0, msgSize);
             inBuf.RemoveRange(0, msgSize);
 
-            if (inBuf.Count < defaultInBufSize && inBuf.Capacity > defaultInBufSize)
-                inBuf.Capacity = defaultInBufSize;
+            if (inBuf.Count < defaultInBufSize && inBuf.Capacity > defaultInBufSize) inBuf.Capacity = defaultInBufSize;
 
             return new EMessage(msgBuf);
         }

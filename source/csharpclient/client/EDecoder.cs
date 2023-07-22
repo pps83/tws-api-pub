@@ -58,10 +58,7 @@ namespace IBApi
 
             var serverTime = "";
 
-            if (serverVersion >= 20)
-            {
-                serverTime = ReadString();
-            }
+            if (serverVersion >= 20) serverTime = ReadString();
 
             eClientMsgSink?.serverVersion(serverVersion, serverTime);
 
@@ -70,8 +67,7 @@ namespace IBApi
 
         private bool ProcessIncomingMessage(int incomingMessage)
         {
-            if (incomingMessage == IncomingMessage.NotValid)
-                return false;
+            if (incomingMessage == IncomingMessage.NotValid) return false;
 
             switch (incomingMessage)
             {
@@ -608,7 +604,7 @@ namespace IBApi
             for (var i = 0; i < nTicks; i++)
             {
                 var time = ReadLong();
-                ReadInt();// for consistency
+                ReadInt(); // for consistency
                 var price = ReadDouble();
                 var size = ReadDecimal();
 
@@ -669,8 +665,7 @@ namespace IBApi
             var WAP = ReadDecimal();
             var volume = ReadDecimal();
 
-            eWrapper.historicalDataUpdate(requestId, new Bar(date, open, high, low,
-                                    close, volume, barCount, WAP));
+            eWrapper.historicalDataUpdate(requestId, new Bar(date, open, high, low, close, volume, barCount, WAP));
         }
 
 
@@ -682,15 +677,9 @@ namespace IBApi
             var unrealizedPnL = double.MaxValue;
             var realizedPnL = double.MaxValue;
 
-            if (serverVersion >= MinServerVer.UNREALIZED_PNL)
-            {
-                unrealizedPnL = ReadDouble();
-            }
+            if (serverVersion >= MinServerVer.UNREALIZED_PNL) unrealizedPnL = ReadDouble();
 
-            if (serverVersion >= MinServerVer.REALIZED_PNL)
-            {
-                realizedPnL = ReadDouble();
-            }
+            if (serverVersion >= MinServerVer.REALIZED_PNL) realizedPnL = ReadDouble();
 
             var value = ReadDouble();
 
@@ -704,15 +693,9 @@ namespace IBApi
             var unrealizedPnL = double.MaxValue;
             var realizedPnL = double.MaxValue;
 
-            if (serverVersion >= MinServerVer.UNREALIZED_PNL)
-            {
-                unrealizedPnL = ReadDouble();
-            }
+            if (serverVersion >= MinServerVer.UNREALIZED_PNL) unrealizedPnL = ReadDouble();
 
-            if (serverVersion >= MinServerVer.REALIZED_PNL)
-            {
-                realizedPnL = ReadDouble();
-            }
+            if (serverVersion >= MinServerVer.REALIZED_PNL) realizedPnL = ReadDouble();
 
             eWrapper.pnl(reqId, dailyPnL, unrealizedPnL, realizedPnL);
         }
@@ -1024,8 +1007,7 @@ namespace IBApi
             var price = ReadDouble();
             decimal size = 0;
 
-            if (msgVersion >= 2)
-                size = ReadDecimal();
+            if (msgVersion >= 2) size = ReadDecimal();
 
             var attr = new TickAttrib();
 
@@ -1042,45 +1024,37 @@ namespace IBApi
                     attr.CanAutoExecute = mask[0];
                     attr.PastLimit = mask[1];
 
-                    if (serverVersion >= MinServerVer.PRE_OPEN_BID_ASK)
-                    {
-                        attr.PreOpen = mask[2];
-                    }
+                    if (serverVersion >= MinServerVer.PRE_OPEN_BID_ASK) attr.PreOpen = mask[2];
                 }
             }
 
 
             eWrapper.tickPrice(requestId, tickType, price, attr);
 
-            if (msgVersion >= 2)
+            if (msgVersion < 2) return;
+            var sizeTickType = -1; //not a tick
+            switch (tickType)
             {
-                var sizeTickType = -1;//not a tick
-                switch (tickType)
-                {
-                    case TickType.BID:
-                        sizeTickType = TickType.BID_SIZE;
-                        break;
-                    case TickType.ASK:
-                        sizeTickType = TickType.ASK_SIZE;
-                        break;
-                    case TickType.LAST:
-                        sizeTickType = TickType.LAST_SIZE;
-                        break;
-                    case TickType.DELAYED_BID:
-                        sizeTickType = TickType.DELAYED_BID_SIZE;
-                        break;
-                    case TickType.DELAYED_ASK:
-                        sizeTickType = TickType.DELAYED_ASK_SIZE;
-                        break;
-                    case TickType.DELAYED_LAST:
-                        sizeTickType = TickType.DELAYED_LAST_SIZE;
-                        break;
-                }
-                if (sizeTickType != -1)
-                {
-                    eWrapper.tickSize(requestId, sizeTickType, size);
-                }
+                case TickType.BID:
+                    sizeTickType = TickType.BID_SIZE;
+                    break;
+                case TickType.ASK:
+                    sizeTickType = TickType.ASK_SIZE;
+                    break;
+                case TickType.LAST:
+                    sizeTickType = TickType.LAST_SIZE;
+                    break;
+                case TickType.DELAYED_BID:
+                    sizeTickType = TickType.DELAYED_BID_SIZE;
+                    break;
+                case TickType.DELAYED_ASK:
+                    sizeTickType = TickType.DELAYED_ASK_SIZE;
+                    break;
+                case TickType.DELAYED_LAST:
+                    sizeTickType = TickType.DELAYED_LAST_SIZE;
+                    break;
             }
+            if (sizeTickType != -1) eWrapper.tickSize(requestId, sizeTickType, size);
         }
 
         private void TickSizeEvent()
@@ -1149,10 +1123,7 @@ namespace IBApi
                 if (serverVersion >= MinServerVer.ADVANCED_ORDER_REJECT)
                 {
                     var tempStr = ReadString();
-                    if (!Util.StringIsEmpty(tempStr))
-                    {
-                        advancedOrderRejectJson = Regex.Unescape(tempStr);
-                    }
+                    if (!Util.StringIsEmpty(tempStr)) advancedOrderRejectJson = Regex.Unescape(tempStr);
                 }
                 eWrapper.error(id, errorCode, errorMsg, advancedOrderRejectJson);
             }
@@ -1284,23 +1255,16 @@ namespace IBApi
             var value = ReadString();
             var currency = ReadString();
             string accountName = null;
-            if (msgVersion >= 2)
-                accountName = ReadString();
+            if (msgVersion >= 2) accountName = ReadString();
             eWrapper.updateAccountValue(key, value, currency, accountName);
         }
 
         private void BondContractDetailsEvent()
         {
             var msgVersion = 6;
-            if (serverVersion < MinServerVer.SIZE_RULES)
-            {
-                msgVersion = ReadInt();
-            }
+            if (serverVersion < MinServerVer.SIZE_RULES) msgVersion = ReadInt();
             var requestId = -1;
-            if (msgVersion >= 3)
-            {
-                requestId = ReadInt();
-            }
+            if (msgVersion >= 3) requestId = ReadInt();
 
             var contract = new ContractDetails();
 
@@ -1323,10 +1287,7 @@ namespace IBApi
             contract.Contract.TradingClass = ReadString();
             contract.Contract.ConId = ReadInt();
             contract.MinTick = ReadDouble();
-            if (serverVersion >= MinServerVer.MD_SIZE_MULTIPLIER && serverVersion < MinServerVer.SIZE_RULES)
-            {
-                ReadInt(); // MdSizeMultiplier - not used anymore
-            }
+            if (serverVersion >= MinServerVer.MD_SIZE_MULTIPLIER && serverVersion < MinServerVer.SIZE_RULES) ReadInt(); // MdSizeMultiplier - not used anymore
             contract.OrderTypes = ReadString();
             contract.ValidExchanges = ReadString();
             if (msgVersion >= 2)
@@ -1336,10 +1297,7 @@ namespace IBApi
                 contract.NextOptionPartial = ReadBoolFromInt();
                 contract.Notes = ReadString();
             }
-            if (msgVersion >= 4)
-            {
-                contract.LongName = ReadString();
-            }
+            if (msgVersion >= 4) contract.LongName = ReadString();
             if (msgVersion >= 6)
             {
                 contract.EvRule = ReadString();
@@ -1362,14 +1320,8 @@ namespace IBApi
                     }
                 }
             }
-            if (serverVersion >= MinServerVer.AGG_GROUP)
-            {
-                contract.AggGroup = ReadInt();
-            }
-            if (serverVersion >= MinServerVer.MARKET_RULES)
-            {
-                contract.MarketRuleIds = ReadString();
-            }
+            if (serverVersion >= MinServerVer.AGG_GROUP) contract.AggGroup = ReadInt();
+            if (serverVersion >= MinServerVer.MARKET_RULES) contract.MarketRuleIds = ReadString();
             if (serverVersion >= MinServerVer.SIZE_RULES)
             {
                 contract.MinSize = ReadDecimal();
@@ -1384,8 +1336,7 @@ namespace IBApi
         {
             var msgVersion = ReadInt();
             var contract = new Contract();
-            if (msgVersion >= 6)
-                contract.ConId = ReadInt();
+            if (msgVersion >= 6) contract.ConId = ReadInt();
             contract.Symbol = ReadString();
             contract.SecType = ReadString();
             contract.LastTradeDateOrContractMonth = ReadString();
@@ -1397,14 +1348,8 @@ namespace IBApi
                 contract.PrimaryExch = ReadString();
             }
             contract.Currency = ReadString();
-            if (msgVersion >= 2)
-            {
-                contract.LocalSymbol = ReadString();
-            }
-            if (msgVersion >= 8)
-            {
-                contract.TradingClass = ReadString();
-            }
+            if (msgVersion >= 2) contract.LocalSymbol = ReadString();
+            if (msgVersion >= 8) contract.TradingClass = ReadString();
 
             var position = ReadDecimal();
             var marketPrice = ReadDouble();
@@ -1420,18 +1365,11 @@ namespace IBApi
             }
 
             string accountName = null;
-            if (msgVersion >= 4)
-            {
-                accountName = ReadString();
-            }
+            if (msgVersion >= 4) accountName = ReadString();
 
-            if (msgVersion == 6 && serverVersion == 39)
-            {
-                contract.PrimaryExch = ReadString();
-            }
+            if (msgVersion == 6 && serverVersion == 39) contract.PrimaryExch = ReadString();
 
-            eWrapper.updatePortfolio(contract, position, marketPrice, marketValue,
-                            averageCost, unrealizedPNL, realizedPNL, accountName);
+            eWrapper.updatePortfolio(contract, position, marketPrice, marketValue, averageCost, unrealizedPNL, realizedPNL, accountName);
         }
 
         private void AccountUpdateTimeEvent()
@@ -1458,41 +1396,23 @@ namespace IBApi
             var avgFillPrice = ReadDouble();
 
             var permId = 0;
-            if (msgVersion >= 2)
-            {
-                permId = ReadInt();
-            }
+            if (msgVersion >= 2) permId = ReadInt();
 
             var parentId = 0;
-            if (msgVersion >= 3)
-            {
-                parentId = ReadInt();
-            }
+            if (msgVersion >= 3) parentId = ReadInt();
 
             double lastFillPrice = 0;
-            if (msgVersion >= 4)
-            {
-                lastFillPrice = ReadDouble();
-            }
+            if (msgVersion >= 4) lastFillPrice = ReadDouble();
 
             var clientId = 0;
-            if (msgVersion >= 5)
-            {
-                clientId = ReadInt();
-            }
+            if (msgVersion >= 5) clientId = ReadInt();
 
             string whyHeld = null;
-            if (msgVersion >= 6)
-            {
-                whyHeld = ReadString();
-            }
+            if (msgVersion >= 6) whyHeld = ReadString();
 
             var mktCapPrice = double.MaxValue;
 
-            if (serverVersion >= MinServerVer.MARKET_CAP_PRICE)
-            {
-                mktCapPrice = ReadDouble();
-            }
+            if (serverVersion >= MinServerVer.MARKET_CAP_PRICE) mktCapPrice = ReadDouble();
 
             eWrapper.orderStatus(id, status, filled, remaining, avgFillPrice, permId, parentId, lastFillPrice, clientId, whyHeld, mktCapPrice);
         }
@@ -1594,13 +1514,9 @@ namespace IBApi
         private void ContractDataEvent()
         {
             var msgVersion = 8;
-            if (serverVersion < MinServerVer.SIZE_RULES)
-            {
-                msgVersion = ReadInt();
-            }
+            if (serverVersion < MinServerVer.SIZE_RULES) msgVersion = ReadInt();
             var requestId = -1;
-            if (msgVersion >= 3)
-                requestId = ReadInt();
+            if (msgVersion >= 3) requestId = ReadInt();
             var contract = new ContractDetails();
             contract.Contract.Symbol = ReadString();
             contract.Contract.SecType = ReadString();
@@ -1614,21 +1530,12 @@ namespace IBApi
             contract.Contract.TradingClass = ReadString();
             contract.Contract.ConId = ReadInt();
             contract.MinTick = ReadDouble();
-            if (serverVersion >= MinServerVer.MD_SIZE_MULTIPLIER && serverVersion < MinServerVer.SIZE_RULES)
-            {
-                ReadInt(); // MdSizeMultiplier - not used anymore
-            }
+            if (serverVersion >= MinServerVer.MD_SIZE_MULTIPLIER && serverVersion < MinServerVer.SIZE_RULES) ReadInt(); // MdSizeMultiplier - not used anymore
             contract.Contract.Multiplier = ReadString();
             contract.OrderTypes = ReadString();
             contract.ValidExchanges = ReadString();
-            if (msgVersion >= 2)
-            {
-                contract.PriceMagnifier = ReadInt();
-            }
-            if (msgVersion >= 4)
-            {
-                contract.UnderConId = ReadInt();
-            }
+            if (msgVersion >= 2) contract.PriceMagnifier = ReadInt();
+            if (msgVersion >= 4) contract.UnderConId = ReadInt();
             if (msgVersion >= 5)
             {
                 contract.LongName = serverVersion >= MinServerVer.ENCODE_MSG_ASCII7 ? Regex.Unescape(ReadString()) : ReadString();
@@ -1666,31 +1573,16 @@ namespace IBApi
                     }
                 }
             }
-            if (serverVersion >= MinServerVer.AGG_GROUP)
-            {
-                contract.AggGroup = ReadInt();
-            }
+            if (serverVersion >= MinServerVer.AGG_GROUP) contract.AggGroup = ReadInt();
             if (serverVersion >= MinServerVer.UNDERLYING_INFO)
             {
                 contract.UnderSymbol = ReadString();
                 contract.UnderSecType = ReadString();
             }
-            if (serverVersion >= MinServerVer.MARKET_RULES)
-            {
-                contract.MarketRuleIds = ReadString();
-            }
-            if (serverVersion >= MinServerVer.REAL_EXPIRATION_DATE)
-            {
-                contract.RealExpirationDate = ReadString();
-            }
-            if (serverVersion >= MinServerVer.STOCK_TYPE)
-            {
-                contract.StockType = ReadString();
-            }
-            if (serverVersion >= MinServerVer.FRACTIONAL_SIZE_SUPPORT && serverVersion < MinServerVer.SIZE_RULES)
-            {
-                ReadDecimal(); // SizeMinTick - not used anymore
-            }
+            if (serverVersion >= MinServerVer.MARKET_RULES) contract.MarketRuleIds = ReadString();
+            if (serverVersion >= MinServerVer.REAL_EXPIRATION_DATE) contract.RealExpirationDate = ReadString();
+            if (serverVersion >= MinServerVer.STOCK_TYPE) contract.StockType = ReadString();
+            if (serverVersion >= MinServerVer.FRACTIONAL_SIZE_SUPPORT && serverVersion < MinServerVer.SIZE_RULES) ReadDecimal(); // SizeMinTick - not used anymore
             if (serverVersion >= MinServerVer.SIZE_RULES)
             {
                 contract.MinSize = ReadDecimal();
@@ -1713,36 +1605,23 @@ namespace IBApi
         {
             var msgVersion = serverVersion;
 
-            if (serverVersion < MinServerVer.LAST_LIQUIDITY)
-            {
-                msgVersion = ReadInt();
-            }
+            if (serverVersion < MinServerVer.LAST_LIQUIDITY) msgVersion = ReadInt();
 
             var requestId = -1;
-            if (msgVersion >= 7)
-                requestId = ReadInt();
+            if (msgVersion >= 7) requestId = ReadInt();
             var orderId = ReadInt();
             var contract = new Contract();
-            if (msgVersion >= 5)
-            {
-                contract.ConId = ReadInt();
-            }
+            if (msgVersion >= 5) contract.ConId = ReadInt();
             contract.Symbol = ReadString();
             contract.SecType = ReadString();
             contract.LastTradeDateOrContractMonth = ReadString();
             contract.Strike = ReadDouble();
             contract.Right = ReadString();
-            if (msgVersion >= 9)
-            {
-                contract.Multiplier = ReadString();
-            }
+            if (msgVersion >= 9) contract.Multiplier = ReadString();
             contract.Exchange = ReadString();
             contract.Currency = ReadString();
             contract.LocalSymbol = ReadString();
-            if (msgVersion >= 10)
-            {
-                contract.TradingClass = ReadString();
-            }
+            if (msgVersion >= 10) contract.TradingClass = ReadString();
 
             var exec = new Execution
             {
@@ -1755,41 +1634,23 @@ namespace IBApi
                 Shares = ReadDecimal(),
                 Price = ReadDouble()
             };
-            if (msgVersion >= 2)
-            {
-                exec.PermId = ReadInt();
-            }
-            if (msgVersion >= 3)
-            {
-                exec.ClientId = ReadInt();
-            }
-            if (msgVersion >= 4)
-            {
-                exec.Liquidation = ReadInt();
-            }
+            if (msgVersion >= 2) exec.PermId = ReadInt();
+            if (msgVersion >= 3) exec.ClientId = ReadInt();
+            if (msgVersion >= 4) exec.Liquidation = ReadInt();
             if (msgVersion >= 6)
             {
                 exec.CumQty = ReadDecimal();
                 exec.AvgPrice = ReadDouble();
             }
-            if (msgVersion >= 8)
-            {
-                exec.OrderRef = ReadString();
-            }
+            if (msgVersion >= 8) exec.OrderRef = ReadString();
             if (msgVersion >= 9)
             {
                 exec.EvRule = ReadString();
                 exec.EvMultiplier = ReadDouble();
             }
-            if (serverVersion >= MinServerVer.MODELS_SUPPORT)
-            {
-                exec.ModelCode = ReadString();
-            }
+            if (serverVersion >= MinServerVer.MODELS_SUPPORT) exec.ModelCode = ReadString();
 
-            if (serverVersion >= MinServerVer.LAST_LIQUIDITY)
-            {
-                exec.LastLiquidity = new Liquidity(ReadInt());
-            }
+            if (serverVersion >= MinServerVer.LAST_LIQUIDITY) exec.LastLiquidity = new Liquidity(ReadInt());
 
             eWrapper.execDetails(requestId, contract, exec);
         }
@@ -1828,10 +1689,7 @@ namespace IBApi
         {
             var msgVersion = int.MaxValue;
 
-            if (serverVersion < MinServerVer.SYNT_REALTIME_BARS)
-            {
-                msgVersion = ReadInt();
-            }
+            if (serverVersion < MinServerVer.SYNT_REALTIME_BARS) msgVersion = ReadInt();
 
             var requestId = ReadInt();
             var startDateStr = "";
@@ -1863,13 +1721,9 @@ namespace IBApi
 
                 var barCount = -1;
 
-                if (msgVersion >= 3)
-                {
-                    barCount = ReadInt();
-                }
+                if (msgVersion >= 3) barCount = ReadInt();
 
-                eWrapper.historicalData(requestId, new Bar(date, open, high, low,
-                                        close, volume, barCount, WAP));
+                eWrapper.historicalData(requestId, new Bar(date, open, high, low, close, volume, barCount, WAP));
             }
 
             // send end of dataset marker.
@@ -1908,10 +1762,7 @@ namespace IBApi
             var size = ReadDecimal();
 
             var isSmartDepth = false;
-            if (serverVersion >= MinServerVer.SMART_DEPTH)
-            {
-                isSmartDepth = ReadBoolFromInt();
-            }
+            if (serverVersion >= MinServerVer.SMART_DEPTH) isSmartDepth = ReadBoolFromInt();
 
             eWrapper.updateMktDepthL2(requestId, position, marketMaker, operation, side, price, size, isSmartDepth);
         }
@@ -1943,15 +1794,11 @@ namespace IBApi
                 Currency = ReadString(),
                 LocalSymbol = ReadString()
             };
-            if (msgVersion >= 2)
-            {
-                contract.TradingClass = ReadString();
-            }
+            if (msgVersion >= 2) contract.TradingClass = ReadString();
 
             var pos = ReadDecimal();
             double avgCost = 0;
-            if (msgVersion >= 3)
-                avgCost = ReadDouble();
+            if (msgVersion >= 3) avgCost = ReadDouble();
             eWrapper.position(account, contract, pos, avgCost);
         }
 
@@ -1992,8 +1839,7 @@ namespace IBApi
             {
                 var rank = ReadInt();
                 var conDet = new ContractDetails();
-                if (msgVersion >= 3)
-                    conDet.Contract.ConId = ReadInt();
+                if (msgVersion >= 3) conDet.Contract.ConId = ReadInt();
                 conDet.Contract.Symbol = ReadString();
                 conDet.Contract.SecType = ReadString();
                 conDet.Contract.LastTradeDateOrContractMonth = ReadString();
@@ -2008,12 +1854,8 @@ namespace IBApi
                 var benchmark = ReadString();
                 var projection = ReadString();
                 string legsStr = null;
-                if (msgVersion >= 2)
-                {
-                    legsStr = ReadString();
-                }
-                eWrapper.scannerData(requestId, rank, conDet, distance,
-                    benchmark, projection, legsStr);
+                if (msgVersion >= 2) legsStr = ReadString();
+                eWrapper.scannerData(requestId, rank, conDet, distance, benchmark, projection, legsStr);
             }
             eWrapper.scannerDataEnd(requestId);
         }
@@ -2132,10 +1974,7 @@ namespace IBApi
         public double ReadDouble()
         {
             var doubleAsstring = ReadString();
-            if (string.IsNullOrEmpty(doubleAsstring) || doubleAsstring == "0")
-            {
-                return 0;
-            }
+            if (string.IsNullOrEmpty(doubleAsstring) || doubleAsstring == "0") return 0;
             return double.Parse(doubleAsstring, System.Globalization.NumberFormatInfo.InvariantInfo);
         }
 
@@ -2154,11 +1993,7 @@ namespace IBApi
         public long ReadLong()
         {
             var longAsstring = ReadString();
-            if (string.IsNullOrEmpty(longAsstring) ||
-                longAsstring == "0")
-            {
-                return 0;
-            }
+            if (string.IsNullOrEmpty(longAsstring) || longAsstring == "0") return 0;
             return long.Parse(longAsstring);
         }
 
@@ -2197,19 +2032,13 @@ namespace IBApi
 
             nDecodedLen++;
 
-            if (b == 0)
-            {
-                return null;
-            }
+            if (b == 0) return null;
             var strBuilder = new StringBuilder();
             strBuilder.Append((char)b);
             while (true)
             {
                 b = dataReader.ReadByte();
-                if (b == 0)
-                {
-                    break;
-                }
+                if (b == 0) break;
                 strBuilder.Append((char)b);
             }
 
@@ -2226,23 +2055,11 @@ namespace IBApi
                 var splitted = lastTradeDateOrContractMonth.Contains("-") ? Regex.Split(lastTradeDateOrContractMonth, "-") : Regex.Split(lastTradeDateOrContractMonth, "\\s+");
                 if (splitted.Length > 0)
                 {
-                    if (isBond)
-                    {
-                        contract.Maturity = splitted[0];
-                    }
-                    else
-                    {
-                        contract.Contract.LastTradeDateOrContractMonth = splitted[0];
-                    }
+                    if (isBond) contract.Maturity = splitted[0];
+                    else contract.Contract.LastTradeDateOrContractMonth = splitted[0];
                 }
-                if (splitted.Length > 1)
-                {
-                    contract.LastTradeTime = splitted[1];
-                }
-                if (isBond && splitted.Length > 2)
-                {
-                    contract.TimeZoneId = splitted[2];
-                }
+                if (splitted.Length > 1) contract.LastTradeTime = splitted[1];
+                if (isBond && splitted.Length > 2) contract.TimeZoneId = splitted[2];
             }
         }
     }
