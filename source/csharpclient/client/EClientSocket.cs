@@ -172,8 +172,6 @@ namespace IBApi
 
             eDisconnect(false);
             eConnect(srv[0], port, clientId, extraAuth);
-
-            return;
         }
 
         public override void eDisconnect(bool resetState = true)

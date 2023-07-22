@@ -82,7 +82,7 @@ namespace IBApi
 
         public static string UnixSecondsToString(long seconds, string format) => new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(seconds)).ToString(format);
 
-        public static string formatDoubleString(string str) => string.IsNullOrEmpty(str) ? string.Empty : Util.DoubleMaxString(double.Parse(str));
+        public static string formatDoubleString(string str) => string.IsNullOrEmpty(str) ? string.Empty : DoubleMaxString(double.Parse(str));
 
         public static string TagValueListToString(List<TagValue> options)
         {

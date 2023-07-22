@@ -105,7 +105,7 @@ namespace IBApi
          * @sa EWrapper, EWrapper::nextValidId, EWrapper::currentTime
          */
 
-        private static readonly string encodedVersion = Constants.MinVersion.ToString() + (Constants.MaxVersion != Constants.MinVersion ? $"..{Constants.MaxVersion}" : string.Empty);
+        private static readonly string encodedVersion = Constants.MinVersion + (Constants.MaxVersion != Constants.MinVersion ? $"..{Constants.MaxVersion}" : string.Empty);
         protected Stream tcpStream;
 
         protected abstract uint prepareBuffer(BinaryWriter paramsList);
