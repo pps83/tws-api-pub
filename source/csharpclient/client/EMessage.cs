@@ -5,10 +5,10 @@ namespace IBApi
 {
     public class EMessage
     {
-		readonly byte[] buf;
+        private readonly byte[] buf;
 
-		public EMessage(byte[] buf) => this.buf = buf;
+        public EMessage(byte[] buf) => this.buf = buf;
 
-		public byte[] GetBuf() => buf;
-	}
+        public byte[] GetBuf() => buf;
+    }
 }

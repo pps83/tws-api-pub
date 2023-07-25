@@ -14,14 +14,14 @@ namespace IBApi
      * @brief TWS/Gateway client class
      * This client class contains all the available methods to communicate with IB. Up to 32 clients can be connected to a single instance of the TWS/Gateway simultaneously. From herein, the TWS/Gateway will be referred to as the Host.
      */
-    public class EClientSocket : EClient,  EClientMsgSink
+    public class EClientSocket : EClient, EClientMsgSink
     {
         private int port;
 
-		public EClientSocket(EWrapper wrapper, EReaderSignal eReaderSignal) :
-			base(wrapper) => this.eReaderSignal = eReaderSignal;
+        public EClientSocket(EWrapper wrapper, EReaderSignal eReaderSignal) :
+            base(wrapper) => this.eReaderSignal = eReaderSignal;
 
-		void EClientMsgSink.serverVersion(int version, string time)
+        void EClientMsgSink.serverVersion(int version, string time)
         {
             base.serverVersion = version;
 
@@ -43,7 +43,7 @@ namespace IBApi
             {
                 if (serverVersion < MinServerVer.LINKING)
                 {
-                    List<byte> buf = new List<byte>();
+                    var buf = new List<byte>();
 
                     buf.AddRange(Encoding.UTF8.GetBytes(clientId.ToString()));
                     buf.Add(Constants.EOL);
@@ -58,17 +58,17 @@ namespace IBApi
                 startApi();
         }
 
-		/**
-        * Creates socket connection to TWS/IBG. This earlier version of eConnect does not have extraAuth parameter.
-        */
-		public void eConnect(string host, int port, int clientId) => eConnect(host, port, clientId, false);
+        /**
+         * Creates socket connection to TWS/IBG. This earlier version of eConnect does not have extraAuth parameter.
+         */
+        public void eConnect(string host, int port, int clientId) => eConnect(host, port, clientId, false);
 
-		protected virtual Stream createClientStream(string host, int port) => new TcpClient(host, port).GetStream();
+        protected virtual Stream createClientStream(string host, int port) => new TcpClient(host, port).GetStream();
 
-		/**
-        * @brief Creates socket connection to TWS/IBG.
-        */
-		public void eConnect(string host, int port, int clientId, bool extraAuth)
+        /**
+         * @brief Creates socket connection to TWS/IBG.
+         */
+        public void eConnect(string host, int port, int clientId, bool extraAuth)
         {
             if (isConnected)
             {
@@ -107,7 +107,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                var cmp = (e as EClientException).Err;
+                var cmp = e.Err;
 
                 wrapper.error(-1, cmp.Code, cmp.Message, "");
             }
@@ -141,13 +141,13 @@ namespace IBApi
             request.Seek(0, SeekOrigin.Begin);
 
             var buf = new MemoryStream();
-            
+
             request.BaseStream.CopyTo(buf);
             socketTransport.Send(new EMessage(buf.ToArray()));
         }
 
         /**
-        * @brief Redirects connection to different host. 
+        * @brief Redirects connection to different host.
         */
         public void redirect(string host)
         {
@@ -159,10 +159,7 @@ namespace IBApi
 
             var srv = host.Split(':');
 
-            if (srv.Length > 1)
-                if (!int.TryParse(srv[1], out port))
-                    throw new EClientException(EClientErrors.BAD_MESSAGE);
-
+            if (srv.Length > 1 && !int.TryParse(srv[1], out port)) throw new EClientException(EClientErrors.BAD_MESSAGE);
 
             ++redirectCount;
 
@@ -175,8 +172,6 @@ namespace IBApi
 
             eDisconnect(false);
             eConnect(srv[0], port, clientId, extraAuth);
-
-            return;
         }
 
         public override void eDisconnect(bool resetState = true)

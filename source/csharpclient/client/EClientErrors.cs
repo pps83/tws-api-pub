@@ -10,9 +10,9 @@ namespace IBApi
     public class EClientErrors
     {
         public static readonly CodeMsgPair AlreadyConnected = new CodeMsgPair(501, "Already Connected.");
-        public static readonly CodeMsgPair CONNECT_FAIL = new CodeMsgPair(502, @"Couldn't connect to TWS. Confirm that ""Enable ActiveX and Socket Clients"" 
-                            is enabled and connection port is the same as ""Socket Port"" on the TWS ""Edit->Global Configuration...->API->Settings"" menu. 
-                            Live Trading ports: TWS: 7496; IB Gateway: 4001. Simulated Trading ports for new installations of version 954.1 or newer: 
+        public static readonly CodeMsgPair CONNECT_FAIL = new CodeMsgPair(502, @"Couldn't connect to TWS. Confirm that ""Enable ActiveX and Socket Clients""
+                            is enabled and connection port is the same as ""Socket Port"" on the TWS ""Edit->Global Configuration...->API->Settings"" menu.
+                            Live Trading ports: TWS: 7496; IB Gateway: 4001. Simulated Trading ports for new installations of version 954.1 or newer:
                             TWS: 7497; IB Gateway: 4002");
         public static readonly CodeMsgPair UPDATE_TWS = new CodeMsgPair(503, "The TWS is out of date and must be upgraded.");
         public static readonly CodeMsgPair NOT_CONNECTED = new CodeMsgPair(504, "Not connected");
@@ -61,7 +61,7 @@ namespace IBApi
         public static readonly CodeMsgPair BAD_LENGTH = new CodeMsgPair(507, "Bad message length");
         public static readonly CodeMsgPair BAD_MESSAGE = new CodeMsgPair(508, "Bad message");
         public static readonly CodeMsgPair UNSUPPORTED_VERSION = new CodeMsgPair(506, "Unsupported version");
-    
+
         public static readonly CodeMsgPair FAIL_SEND_VERIFYANDAUTHREQUEST = new CodeMsgPair(551, "Verify And Auth Request Sending Error - ");
         public static readonly CodeMsgPair FAIL_SEND_VERIFYANDAUTHMESSAGE = new CodeMsgPair(552, "Verify And Auth Message Sending Error - ");
 
@@ -101,12 +101,11 @@ namespace IBApi
 
 
         public static readonly CodeMsgPair FAIL_GENERIC = new CodeMsgPair(-1, "Specific error message needs to be given for these requests! ");
-    
     }
 
-/**
-  * @brief associates error code and error message as a pair. 
-  */
+    /**
+      * @brief associates error code and error message as a pair.
+      */
     public class CodeMsgPair
     {
         public CodeMsgPair(int code, string message)

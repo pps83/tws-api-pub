@@ -8,23 +8,23 @@ namespace IBApi
         protected abstract string Value { get; set; }
         public bool IsMore { get; set; }
 
-        const string header = " is ";
+        private const string header = " is ";
 
-		public override string ToString() => header + (IsMore ? ">= " : "<= ") + Value;
+        public override string ToString() => header + (IsMore ? ">= " : "<= ") + Value;
 
-		public override bool Equals(object obj)
+        public override bool Equals(object obj)
         {
             if (!(obj is OperatorCondition other))
                 return false;
 
             return base.Equals(obj)
                 && Value.Equals(other.Value, System.StringComparison.Ordinal)
-				&& IsMore == other.IsMore;
+                && IsMore == other.IsMore;
         }
 
-		public override int GetHashCode() => base.GetHashCode() + Value.GetHashCode() + IsMore.GetHashCode();
+        public override int GetHashCode() => base.GetHashCode() + Value.GetHashCode() + IsMore.GetHashCode();
 
-		protected override bool TryParse(string cond)
+        protected override bool TryParse(string cond)
         {
             if (!cond.StartsWith(header))
                 return false;

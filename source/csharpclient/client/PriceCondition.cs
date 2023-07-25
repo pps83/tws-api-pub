@@ -10,23 +10,28 @@ namespace IBApi
 {
     public enum TriggerMethod
     {
-        Default = 0, DoubleBidAsk, Last, DoubleLast, BidAsk, LastOfBidAsk = 7, MidPoint
+        Default = 0,
+        DoubleBidAsk,
+        Last,
+        DoubleLast,
+        BidAsk,
+        LastOfBidAsk = 7,
+        MidPoint
     }
 
     public static class CTriggerMethod
     {
-        public static readonly string[] friendlyNames = new string[] { "default", "double bid/ask", "last", "double last", "bid/ask", "", "", "last of bid/ask", "mid-point" };
+        public static readonly string[] friendlyNames = { "default", "double bid/ask", "last", "double last", "bid/ask", "", "", "last of bid/ask", "mid-point" };
 
 
-		public static string ToFriendlyString(this TriggerMethod th) => friendlyNames[(int)th];
+        public static string ToFriendlyString(this TriggerMethod th) => friendlyNames[(int)th];
 
-		public static TriggerMethod FromFriendlyString(string friendlyName) => (TriggerMethod)Array.IndexOf(friendlyNames, friendlyName);
-	}
+        public static TriggerMethod FromFriendlyString(string friendlyName) => (TriggerMethod)Array.IndexOf(friendlyNames, friendlyName);
+    }
 
-/** 
- *  @brief Used with conditional orders to cancel or submit order based on price of an instrument. 
- */
-
+    /**
+     *  @brief Used with conditional orders to cancel or submit order based on price of an instrument. 
+     */
     public class PriceCondition : ContractCondition
     {
         protected override string Value
@@ -35,20 +40,18 @@ namespace IBApi
             set => Price = double.Parse(value, NumberFormatInfo.InvariantInfo);
         }
 
-		public override string ToString() => TriggerMethod.ToFriendlyString() + " " + base.ToString();
+        public override string ToString() => $"{TriggerMethod.ToFriendlyString()} {base.ToString()}";
 
-		public override bool Equals(object obj)
+        public override bool Equals(object obj)
         {
-            if (!(obj is PriceCondition other))
-                return false;
+            if (!(obj is PriceCondition other)) return false;
 
-            return base.Equals(obj)
-                && TriggerMethod == other.TriggerMethod;
+            return base.Equals(obj) && TriggerMethod == other.TriggerMethod;
         }
 
-		public override int GetHashCode() => base.GetHashCode() + TriggerMethod.GetHashCode();
+        public override int GetHashCode() => base.GetHashCode() + TriggerMethod.GetHashCode();
 
-		public double Price { get; set; }
+        public double Price { get; set; }
         public TriggerMethod TriggerMethod { get; set; }
 
         public override void Deserialize(IDecoder inStream)
@@ -68,8 +71,7 @@ namespace IBApi
         {
             var fName = CTriggerMethod.friendlyNames.Where(n => cond.StartsWith(n)).OrderByDescending(n => n.Length).FirstOrDefault();
 
-            if (fName == null)
-                return false;
+            if (fName == null) return false;
 
             try
             {

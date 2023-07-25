@@ -14,15 +14,17 @@ namespace IBApi
     public class Liquidity
     {
         /**
-         * @brief The enum of available liquidity flag types. 
-         * 0 = Unknown, 1 = Added liquidity, 2 = Removed liquidity, 3 = Liquidity routed out
+         * @brief The enum of available liquidity flag types.
+         *       0 = Unknown
+         *       1 = Added liquidity
+         *       2 = Removed liquidity
+         *       3 = Liquidity routed out
          */
-
-        static readonly Dictionary<int, string> Values = new Dictionary<int, string> 
-        { 
-            {0, "None"}, 
-            {1, "Added Liquidity"}, 
-            {2, "Removed Liquidity"}, 
+        private static readonly Dictionary<int, string> Values = new Dictionary<int, string>
+        {
+            {0, "None"},
+            {1, "Added Liquidity"},
+            {2, "Removed Liquidity"},
             {3, "Liquidity Routed Out" }
         };
 
@@ -33,8 +35,8 @@ namespace IBApi
          */
         public int Value { get; set; }
 
-		public override string ToString() => Values[Value];
-	}
+        public override string ToString() => Values[Value];
+    }
 
     /**
      * @class Execution
@@ -55,8 +57,8 @@ namespace IBApi
 
         /**
          * @brief The execution's identifier. Each partial fill has a separate ExecId. 
-		 * A correction is indicated by an ExecId which differs from a previous ExecId in only the digits after the final period,
-		 * e.g. an ExecId ending in ".02" would be a correction of a previous execution with an ExecId ending in ".01"
+         * A correction is indicated by an ExecId which differs from a previous ExecId in only the digits after the final period,
+         * e.g. an ExecId ending in ".02" would be a correction of a previous execution with an ExecId ending in ".01"
          */
         public string ExecId { get; set; }
 
@@ -201,24 +203,24 @@ namespace IBApi
         public override int GetHashCode()
         {
             var hashCode = 926796717;
-            hashCode = hashCode * -1521134295 + OrderId.GetHashCode();
-            hashCode = hashCode * -1521134295 + ClientId.GetHashCode();
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(ExecId);
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Time);
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(AcctNumber);
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Exchange);
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Side);
-            hashCode = hashCode * -1521134295 + Shares.GetHashCode();
-            hashCode = hashCode * -1521134295 + Price.GetHashCode();
-            hashCode = hashCode * -1521134295 + PermId.GetHashCode();
-            hashCode = hashCode * -1521134295 + Liquidation.GetHashCode();
-            hashCode = hashCode * -1521134295 + CumQty.GetHashCode();
-            hashCode = hashCode * -1521134295 + AvgPrice.GetHashCode();
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(OrderRef);
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(EvRule);
-            hashCode = hashCode * -1521134295 + EvMultiplier.GetHashCode();
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(ModelCode);
-            hashCode = hashCode * -1521134295 + EqualityComparer<Liquidity>.Default.GetHashCode(LastLiquidity);
+            hashCode *= -1521134295 + OrderId.GetHashCode();
+            hashCode *= -1521134295 + ClientId.GetHashCode();
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(ExecId);
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(Time);
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(AcctNumber);
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(Exchange);
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(Side);
+            hashCode *= -1521134295 + Shares.GetHashCode();
+            hashCode *= -1521134295 + Price.GetHashCode();
+            hashCode *= -1521134295 + PermId.GetHashCode();
+            hashCode *= -1521134295 + Liquidation.GetHashCode();
+            hashCode *= -1521134295 + CumQty.GetHashCode();
+            hashCode *= -1521134295 + AvgPrice.GetHashCode();
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(OrderRef);
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(EvRule);
+            hashCode *= -1521134295 + EvMultiplier.GetHashCode();
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(ModelCode);
+            hashCode *= -1521134295 + EqualityComparer<Liquidity>.Default.GetHashCode(LastLiquidity);
             return hashCode;
         }
     }

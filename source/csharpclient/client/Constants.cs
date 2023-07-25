@@ -5,7 +5,7 @@ namespace IBApi
 {
     public static class Constants
     {
-        public const int ClientVersion = 66;//API v. 9.71
+        public const int ClientVersion = 66; //API v. 9.71
         public const byte EOL = 0;
         public const string BagSecType = "BAG";
         public const int REDIRECT_COUNT_MAX = 2;
