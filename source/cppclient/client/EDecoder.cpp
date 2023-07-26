@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 #include "StdAfx.h"
@@ -757,6 +757,10 @@ const char* EDecoder::processExecutionDetailsMsg(const char* ptr, const char* en
 
     if (m_serverVersion >= MIN_SERVER_VER_LAST_LIQUIDITY) {
         DECODE_FIELD(exec.lastLiquidity);
+    }
+
+    if (m_serverVersion >= MIN_SERVER_VER_PENDING_PRICE_REVISION) {
+        DECODE_FIELD(exec.pendingPriceRevision);
     }
 
 	m_pEWrapper->execDetails( reqId, contract, exec);

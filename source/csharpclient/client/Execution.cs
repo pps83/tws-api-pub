@@ -1,4 +1,4 @@
-﻿/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System.Collections.Generic;
@@ -142,6 +142,11 @@ namespace IBApi
          */
         public Liquidity LastLiquidity { get; set; }
 
+        /**
+         * @brief pending price revision
+         */
+        public bool PendingPriceRevision { get; set; }
+
         public Execution()
         {
             OrderId = 0;
@@ -154,13 +159,14 @@ namespace IBApi
             AvgPrice = 0;
             EvMultiplier = 0;
             LastLiquidity = new Liquidity(0);
+            PendingPriceRevision = false;
         }
 
         public Execution(int orderId, int clientId, string execId, string time,
                           string acctNumber, string exchange, string side, decimal shares,
                           double price, int permId, int liquidation, decimal cumQty,
                           double avgPrice, string orderRef, string evRule, double evMultiplier,
-                          string modelCode, Liquidity lastLiquidity)
+                          string modelCode, Liquidity lastLiquidity, bool pendingPriceRevision)
         {
             OrderId = orderId;
             ClientId = clientId;
@@ -180,6 +186,7 @@ namespace IBApi
             EvMultiplier = evMultiplier;
             ModelCode = modelCode;
             LastLiquidity = lastLiquidity;
+            PendingPriceRevision = pendingPriceRevision;
         }
 
         public override bool Equals(object p_other)
@@ -221,6 +228,7 @@ namespace IBApi
             hashCode *= -1521134295 + EvMultiplier.GetHashCode();
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(ModelCode);
             hashCode *= -1521134295 + EqualityComparer<Liquidity>.Default.GetHashCode(LastLiquidity);
+            hashCode *= -1521134295 + PendingPriceRevision.GetHashCode();
             return hashCode;
         }
     }

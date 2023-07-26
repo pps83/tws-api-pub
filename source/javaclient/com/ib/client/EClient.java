@@ -302,9 +302,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_HMDS_MARKET_DATA_IN_SHARES = 175;
     protected static final int MIN_SERVER_VER_BOND_ISSUERID = 176;
     protected static final int MIN_SERVER_VER_FA_PROFILE_DESUPPORT = 177;
+    protected static final int MIN_SERVER_VER_PENDING_PRICE_REVISION = 178;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_FA_PROFILE_DESUPPORT; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_PENDING_PRICE_REVISION; // ditto
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler

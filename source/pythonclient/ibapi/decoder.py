@@ -1,5 +1,5 @@
 """
-Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
@@ -500,6 +500,8 @@ class Decoder(Object):
             execution.modelCode = decode(str, fields)
         if self.serverVersion >= MIN_SERVER_VER_LAST_LIQUIDITY:
             execution.lastLiquidity = decode(int, fields)
+        if self.serverVersion >= MIN_SERVER_VER_PENDING_PRICE_REVISION:
+            execution.pendingPriceRevision = decode(bool, fields)
 
         self.wrapper.execDetails(reqId, contract, execution)
 

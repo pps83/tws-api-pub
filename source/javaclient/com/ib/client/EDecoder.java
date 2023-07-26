@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.client;
@@ -1170,6 +1170,10 @@ class EDecoder implements ObjectInput {
 		
         if (m_serverVersion >= EClient.MIN_SERVER_VER_LAST_LIQUIDITY) {
             exec.lastLiquidity(readInt());
+        }
+        
+        if (m_serverVersion >= EClient.MIN_SERVER_VER_PENDING_PRICE_REVISION) {
+        	exec.pendingPriceRevision(readBoolFromInt());
         }
 
 

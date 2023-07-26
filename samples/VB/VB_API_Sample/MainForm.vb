@@ -2694,6 +2694,7 @@ Friend Class MainForm
             m_utils.addListItem(Utils.ListType.ServerResponses, "  evRule = " & .EvRule)
             m_utils.addListItem(Utils.ListType.ServerResponses, "  evMultiplier = " & Util.DoubleMaxString(.EvMultiplier))
             m_utils.addListItem(Utils.ListType.ServerResponses, "  lastLiquidity = " & .LastLiquidity.ToString())
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  pendingPriceRevision = " & .PendingPriceRevision)
 
         End With
 

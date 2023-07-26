@@ -130,5 +130,6 @@ namespace IBApi
         public const int MIN_SERVER_VER_HMDS_MARKET_DATA_IN_SHARES = 175;
         public const int MIN_SERVER_VER_BOND_ISSUERID = 176;
         public const int MIN_SERVER_VER_FA_PROFILE_DESUPPORT = 177;
+        public const int MIN_SERVER_VER_PENDING_PRICE_REVISION = 178;
     }
 }

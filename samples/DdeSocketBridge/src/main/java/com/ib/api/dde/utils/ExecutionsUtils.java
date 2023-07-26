@@ -62,6 +62,7 @@ public class ExecutionsUtils {
             item.add(Utils.toString(executionData.execution().evRule()));
             item.add(Utils.toString(executionData.execution().evMultiplier()));
             item.add(Utils.toString(executionData.execution().lastLiquidityStr()));
+            item.add(Utils.toString(executionData.execution().pendingPriceRevision()));
         }
         if (!isNew) {
             item.add("");

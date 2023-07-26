@@ -240,6 +240,7 @@ public class EWrapperMsgGenerator {
         + "evMultiplier = " + Util.DoubleMaxString(execution.evMultiplier()) + "\n"
         + "modelCode = " + execution.modelCode() + "\n"
         + "lastLiquidity = " + execution.lastLiquidity() + "\n"
+        + "pendingPriceRevision = " + execution.pendingPriceRevision() + "\n"
         + " ---- Execution Details end ----\n";
     }
     
