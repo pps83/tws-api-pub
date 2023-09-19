@@ -87,7 +87,7 @@ void EClient::EncodeField<std::string>(std::ostream& os, std::string value)
 bool EClient::isAsciiPrintable(const std::string& s)
 {
     return std::all_of(s.begin(), s.end(), [](char c) {
-        return static_cast<unsigned char>(c) >= 32 && static_cast<unsigned char>(c) < 127 || 
+        return (static_cast<unsigned char>(c) >= 32 && static_cast<unsigned char>(c) < 127) || 
             static_cast<unsigned char>(c) == 9 || static_cast<unsigned char>(c) == 10 || static_cast<unsigned char>(c) == 13;
     });
 }
