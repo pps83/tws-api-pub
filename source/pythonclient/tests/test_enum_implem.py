@@ -12,10 +12,8 @@ class EnumTestCase(unittest.TestCase):
     def setUp(self):
         pass
 
-
     def tearDown(self):
         pass
-
 
     def test_enum(self):
         e = Enum("ZERO", "ONE", "TWO")
@@ -25,4 +23,3 @@ class EnumTestCase(unittest.TestCase):
 
 if "__main__" == __name__:
     unittest.main()
-              
