@@ -19,62 +19,100 @@ from ibapi.comm import make_field, make_field_handle_empty
 from ibapi.common import *  # @UnusedWildImport
 from ibapi.connection import Connection
 from ibapi.contract import Contract
-from ibapi.errors import NOT_CONNECTED, CONNECT_FAIL, BAD_LENGTH, UPDATE_TWS, FA_PROFILE_NOT_SUPPORTED, BAD_MESSAGE
+from ibapi.errors import (
+    NOT_CONNECTED,
+    CONNECT_FAIL,
+    BAD_LENGTH,
+    UPDATE_TWS,
+    FA_PROFILE_NOT_SUPPORTED,
+    BAD_MESSAGE,
+)
 from ibapi.execution import ExecutionFilter
 from ibapi.message import OUT
 from ibapi.order import Order, COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID
 from ibapi.scanner import ScannerSubscription
 from ibapi.server_versions import (
-    MIN_SERVER_VER_OPTIONAL_CAPABILITIES, MIN_CLIENT_VER, MAX_CLIENT_VER,
-    MIN_SERVER_VER_DELTA_NEUTRAL, MIN_SERVER_VER_REQ_MKT_DATA_CONID,
+    MIN_SERVER_VER_OPTIONAL_CAPABILITIES,
+    MIN_CLIENT_VER,
+    MAX_CLIENT_VER,
+    MIN_SERVER_VER_DELTA_NEUTRAL,
+    MIN_SERVER_VER_REQ_MKT_DATA_CONID,
     MIN_SERVER_VER_TRADING_CLASS,
-    MIN_SERVER_VER_REQ_SMART_COMPONENTS, MIN_SERVER_VER_LINKING,
+    MIN_SERVER_VER_REQ_SMART_COMPONENTS,
+    MIN_SERVER_VER_LINKING,
     MIN_SERVER_VER_REQ_MARKET_DATA_TYPE,
-    MIN_SERVER_VER_MARKET_RULES, MIN_SERVER_VER_TICK_BY_TICK,
+    MIN_SERVER_VER_MARKET_RULES,
+    MIN_SERVER_VER_TICK_BY_TICK,
     MIN_SERVER_VER_TICK_BY_TICK_IGNORE_SIZE,
-    MIN_SERVER_VER_REQ_CALC_IMPLIED_VOLAT, MIN_SERVER_VER_SCALE_ORDERS2,
+    MIN_SERVER_VER_REQ_CALC_IMPLIED_VOLAT,
+    MIN_SERVER_VER_SCALE_ORDERS2,
     MIN_SERVER_VER_ALGO_ORDERS,
-    MIN_SERVER_VER_NOT_HELD, MIN_SERVER_VER_SEC_ID_TYPE,
-    MIN_SERVER_VER_PLACE_ORDER_CONID, MIN_SERVER_VER_SSHORTX,
-    MIN_SERVER_VER_HEDGE_ORDERS, MIN_SERVER_VER_OPT_OUT_SMART_ROUTING,
+    MIN_SERVER_VER_NOT_HELD,
+    MIN_SERVER_VER_SEC_ID_TYPE,
+    MIN_SERVER_VER_PLACE_ORDER_CONID,
+    MIN_SERVER_VER_SSHORTX,
+    MIN_SERVER_VER_HEDGE_ORDERS,
+    MIN_SERVER_VER_OPT_OUT_SMART_ROUTING,
     MIN_SERVER_VER_DELTA_NEUTRAL_CONID,
-    MIN_SERVER_VER_DELTA_NEUTRAL_OPEN_CLOSE, MIN_SERVER_VER_SCALE_ORDERS3,
+    MIN_SERVER_VER_DELTA_NEUTRAL_OPEN_CLOSE,
+    MIN_SERVER_VER_SCALE_ORDERS3,
     MIN_SERVER_VER_ORDER_COMBO_LEGS_PRICE,
-    MIN_SERVER_VER_TRAILING_PERCENT, MIN_SERVER_VER_SCALE_TABLE, MIN_SERVER_VER_ALGO_ID,
+    MIN_SERVER_VER_TRAILING_PERCENT,
+    MIN_SERVER_VER_SCALE_TABLE,
+    MIN_SERVER_VER_ALGO_ID,
     MIN_SERVER_VER_ORDER_SOLICITED,
-    MIN_SERVER_VER_MODELS_SUPPORT, MIN_SERVER_VER_EXT_OPERATOR,
+    MIN_SERVER_VER_MODELS_SUPPORT,
+    MIN_SERVER_VER_EXT_OPERATOR,
     MIN_SERVER_VER_SOFT_DOLLAR_TIER,
-    MIN_SERVER_VER_CASH_QTY, MIN_SERVER_VER_DECISION_MAKER,
+    MIN_SERVER_VER_CASH_QTY,
+    MIN_SERVER_VER_DECISION_MAKER,
     MIN_SERVER_VER_MIFID_EXECUTION,
-    MIN_SERVER_VER_AUTO_PRICE_FOR_HEDGE, MIN_SERVER_VER_ORDER_CONTAINER,
+    MIN_SERVER_VER_AUTO_PRICE_FOR_HEDGE,
+    MIN_SERVER_VER_ORDER_CONTAINER,
     MIN_SERVER_VER_PRICE_MGMT_ALGO,
-    MIN_SERVER_VER_DURATION, MIN_SERVER_VER_POST_TO_ATS,
+    MIN_SERVER_VER_DURATION,
+    MIN_SERVER_VER_POST_TO_ATS,
     MIN_SERVER_VER_AUTO_CANCEL_PARENT,
-    MIN_SERVER_VER_ADVANCED_ORDER_REJECT, MIN_SERVER_VER_MANUAL_ORDER_TIME,
+    MIN_SERVER_VER_ADVANCED_ORDER_REJECT,
+    MIN_SERVER_VER_MANUAL_ORDER_TIME,
     MIN_SERVER_VER_PEGBEST_PEGMID_OFFSETS,
-    MIN_SERVER_VER_FRACTIONAL_POSITIONS, MIN_SERVER_VER_SSHORTX_OLD,
+    MIN_SERVER_VER_FRACTIONAL_POSITIONS,
+    MIN_SERVER_VER_SSHORTX_OLD,
     MIN_SERVER_VER_SMART_COMBO_ROUTING_PARAMS,
-    MIN_SERVER_VER_FA_PROFILE_DESUPPORT, MIN_SERVER_VER_PTA_ORDERS,
+    MIN_SERVER_VER_FA_PROFILE_DESUPPORT,
+    MIN_SERVER_VER_PTA_ORDERS,
     MIN_SERVER_VER_RANDOMIZE_SIZE_AND_PRICE,
-    MIN_SERVER_VER_PEGGED_TO_BENCHMARK, MIN_SERVER_VER_D_PEG_ORDERS,
-    MIN_SERVER_VER_POSITIONS, MIN_SERVER_VER_PNL,
-    MIN_SERVER_VER_EXECUTION_DATA_CHAIN, MIN_SERVER_VER_BOND_ISSUERID,
+    MIN_SERVER_VER_PEGGED_TO_BENCHMARK,
+    MIN_SERVER_VER_D_PEG_ORDERS,
+    MIN_SERVER_VER_POSITIONS,
+    MIN_SERVER_VER_PNL,
+    MIN_SERVER_VER_EXECUTION_DATA_CHAIN,
+    MIN_SERVER_VER_BOND_ISSUERID,
     MIN_SERVER_VER_CONTRACT_DATA_CHAIN,
-    MIN_SERVER_VER_PRIMARYEXCH, MIN_SERVER_VER_REQ_MKT_DEPTH_EXCHANGES,
+    MIN_SERVER_VER_PRIMARYEXCH,
+    MIN_SERVER_VER_REQ_MKT_DEPTH_EXCHANGES,
     MIN_SERVER_VER_SMART_DEPTH,
-    MIN_SERVER_VER_MKT_DEPTH_PRIM_EXCHANGE, MIN_SERVER_VER_REPLACE_FA_END,
+    MIN_SERVER_VER_MKT_DEPTH_PRIM_EXCHANGE,
+    MIN_SERVER_VER_REPLACE_FA_END,
     MIN_SERVER_VER_HISTORICAL_SCHEDULE,
-    MIN_SERVER_VER_SYNT_REALTIME_BARS, MIN_SERVER_VER_REQ_HEAD_TIMESTAMP,
+    MIN_SERVER_VER_SYNT_REALTIME_BARS,
+    MIN_SERVER_VER_REQ_HEAD_TIMESTAMP,
     MIN_SERVER_VER_CANCEL_HEADTIMESTAMP,
-    MIN_SERVER_VER_REQ_HISTOGRAM, MIN_SERVER_VER_HISTORICAL_TICKS,
+    MIN_SERVER_VER_REQ_HISTOGRAM,
+    MIN_SERVER_VER_HISTORICAL_TICKS,
     MIN_SERVER_VER_SCANNER_GENERIC_OPTS,
-    MIN_SERVER_VER_FUNDAMENTAL_DATA, MIN_SERVER_VER_REQ_NEWS_PROVIDERS,
+    MIN_SERVER_VER_FUNDAMENTAL_DATA,
+    MIN_SERVER_VER_REQ_NEWS_PROVIDERS,
     MIN_SERVER_VER_REQ_NEWS_ARTICLE,
-    MIN_SERVER_VER_NEWS_QUERY_ORIGINS, MIN_SERVER_VER_REQ_HISTORICAL_NEWS,
+    MIN_SERVER_VER_NEWS_QUERY_ORIGINS,
+    MIN_SERVER_VER_REQ_HISTORICAL_NEWS,
     MIN_SERVER_VER_SEC_DEF_OPT_PARAMS_REQ,
-    MIN_SERVER_VER_REQ_FAMILY_CODES, MIN_SERVER_VER_REQ_MATCHING_SYMBOLS,
+    MIN_SERVER_VER_REQ_FAMILY_CODES,
+    MIN_SERVER_VER_REQ_MATCHING_SYMBOLS,
     MIN_SERVER_VER_WSHE_CALENDAR,
-    MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS, MIN_SERVER_VER_USER_INFO)
+    MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS,
+    MIN_SERVER_VER_USER_INFO,
+)
 
 from ibapi.utils import ClientException
 from ibapi.utils import (
@@ -385,13 +423,13 @@ class EClient(object):
     ##########################################################################
 
     def reqMktData(
-            self,
-            reqId: TickerId,
-            contract: Contract,
-            genericTickList: str,
-            snapshot: bool,
-            regulatorySnapshot: bool,
-            mktDataOptions: TagValueList,
+        self,
+        reqId: TickerId,
+        contract: Contract,
+        genericTickList: str,
+        snapshot: bool,
+        regulatorySnapshot: bool,
+        mktDataOptions: TagValueList,
     ):
         """Call this function to request market data. The market data
         will be returned by the tickPrice and tickSize events.
@@ -620,9 +658,9 @@ class EClient(object):
 
         try:
             msg = (
-                    make_field(OUT.REQ_SMART_COMPONENTS)
-                    + make_field(reqId)
-                    + make_field(bboExchange)
+                make_field(OUT.REQ_SMART_COMPONENTS)
+                + make_field(reqId)
+                + make_field(bboExchange)
             )
 
         except ClientException as ex:
@@ -651,12 +689,12 @@ class EClient(object):
         self.sendMsg(msg)
 
     def reqTickByTickData(
-            self,
-            reqId: int,
-            contract: Contract,
-            tickType: str,
-            numberOfTicks: int,
-            ignoreSize: bool,
+        self,
+        reqId: int,
+        contract: Contract,
+        tickType: str,
+        numberOfTicks: int,
+        ignoreSize: bool,
     ):
         self.logRequest(current_fn_name(), vars())
 
@@ -678,27 +716,27 @@ class EClient(object):
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + " It does not support ignoreSize and numberOfTicks parameters "
-                  "in tick-by-tick data requests.",
+                "in tick-by-tick data requests.",
             )
             return
 
         try:
             msg = (
-                    make_field(OUT.REQ_TICK_BY_TICK_DATA)
-                    + make_field(reqId)
-                    + make_field(contract.conId)
-                    + make_field(contract.symbol)
-                    + make_field(contract.secType)
-                    + make_field(contract.lastTradeDateOrContractMonth)
-                    + make_field(contract.strike)
-                    + make_field(contract.right)
-                    + make_field(contract.multiplier)
-                    + make_field(contract.exchange)
-                    + make_field(contract.primaryExchange)
-                    + make_field(contract.currency)
-                    + make_field(contract.localSymbol)
-                    + make_field(contract.tradingClass)
-                    + make_field(tickType)
+                make_field(OUT.REQ_TICK_BY_TICK_DATA)
+                + make_field(reqId)
+                + make_field(contract.conId)
+                + make_field(contract.symbol)
+                + make_field(contract.secType)
+                + make_field(contract.lastTradeDateOrContractMonth)
+                + make_field(contract.strike)
+                + make_field(contract.right)
+                + make_field(contract.multiplier)
+                + make_field(contract.exchange)
+                + make_field(contract.primaryExchange)
+                + make_field(contract.currency)
+                + make_field(contract.localSymbol)
+                + make_field(contract.tradingClass)
+                + make_field(tickType)
             )
 
             if self.serverVersion() >= MIN_SERVER_VER_TICK_BY_TICK_IGNORE_SIZE:
@@ -734,12 +772,12 @@ class EClient(object):
     ##########################################################################
 
     def calculateImpliedVolatility(
-            self,
-            reqId: TickerId,
-            contract: Contract,
-            optionPrice: float,
-            underPrice: float,
-            implVolOptions: TagValueList,
+        self,
+        reqId: TickerId,
+        contract: Contract,
+        optionPrice: float,
+        underPrice: float,
+        implVolOptions: TagValueList,
     ):
         """Call this function to calculate volatility for a supplied
         option price and underlying price. Result will be delivered
@@ -843,20 +881,20 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-                make_field(OUT.CANCEL_CALC_IMPLIED_VOLAT)
-                + make_field(VERSION)
-                + make_field(reqId)
+            make_field(OUT.CANCEL_CALC_IMPLIED_VOLAT)
+            + make_field(VERSION)
+            + make_field(reqId)
         )
 
         self.sendMsg(msg)
 
     def calculateOptionPrice(
-            self,
-            reqId: TickerId,
-            contract: Contract,
-            volatility: float,
-            underPrice: float,
-            optPrcOptions: TagValueList,
+        self,
+        reqId: TickerId,
+        contract: Contract,
+        volatility: float,
+        underPrice: float,
+        optPrcOptions: TagValueList,
     ):
         """Call this function to calculate option price and greek values
         for a supplied volatility and underlying price.
@@ -959,21 +997,21 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-                make_field(OUT.CANCEL_CALC_OPTION_PRICE)
-                + make_field(VERSION)
-                + make_field(reqId)
+            make_field(OUT.CANCEL_CALC_OPTION_PRICE)
+            + make_field(VERSION)
+            + make_field(reqId)
         )
 
         self.sendMsg(msg)
 
     def exerciseOptions(
-            self,
-            reqId: TickerId,
-            contract: Contract,
-            exerciseAction: int,
-            exerciseQuantity: int,
-            account: str,
-            override: int,
+        self,
+        reqId: TickerId,
+        contract: Contract,
+        exerciseAction: int,
+        exerciseQuantity: int,
+        account: str,
+        override: int,
     ):
         """reqId:TickerId - The ticker id. multipleust be a unique value.
         contract:Contract - This structure contains a description of the
@@ -1171,10 +1209,10 @@ class EClient(object):
 
         if self.serverVersion() < MIN_SERVER_VER_DELTA_NEUTRAL_CONID:
             if (
-                    order.deltaNeutralConId > 0
-                    or order.deltaNeutralSettlingFirm
-                    or order.deltaNeutralClearingAccount
-                    or order.deltaNeutralClearingIntent
+                order.deltaNeutralConId > 0
+                or order.deltaNeutralSettlingFirm
+                or order.deltaNeutralClearingAccount
+                or order.deltaNeutralClearingIntent
             ):
                 self.wrapper.error(
                     orderId,
@@ -1187,33 +1225,32 @@ class EClient(object):
 
         if self.serverVersion() < MIN_SERVER_VER_DELTA_NEUTRAL_OPEN_CLOSE:
             if (
-                    order.deltaNeutralOpenClose
-                    or order.deltaNeutralShortSale
-                    or order.deltaNeutralShortSaleSlot > 0
-                    or order.deltaNeutralDesignatedLocation
+                order.deltaNeutralOpenClose
+                or order.deltaNeutralShortSale
+                or order.deltaNeutralShortSaleSlot > 0
+                or order.deltaNeutralDesignatedLocation
             ):
                 self.wrapper.error(
                     orderId,
                     UPDATE_TWS.code(),
-                    UPDATE_TWS.msg()
-                    + "  It does not support deltaNeutral parameters: "
-                      "OpenClose, ShortSale, ShortSaleSlot, DesignatedLocation.",
+                    UPDATE_TWS.msg() + "  It does not support deltaNeutral parameters: "
+                    "OpenClose, ShortSale, ShortSaleSlot, DesignatedLocation.",
                 )
                 return
 
         if self.serverVersion() < MIN_SERVER_VER_SCALE_ORDERS3:
             if (
-                    order.scalePriceIncrement > 0
-                    and order.scalePriceIncrement != UNSET_DOUBLE
+                order.scalePriceIncrement > 0
+                and order.scalePriceIncrement != UNSET_DOUBLE
             ):
                 if (
-                        order.scalePriceAdjustValue != UNSET_DOUBLE
-                        or order.scalePriceAdjustInterval != UNSET_INTEGER
-                        or order.scaleProfitOffset != UNSET_DOUBLE
-                        or order.scaleAutoReset
-                        or order.scaleInitPosition != UNSET_INTEGER
-                        or order.scaleInitFillQty != UNSET_INTEGER
-                        or order.scaleRandomPercent
+                    order.scalePriceAdjustValue != UNSET_DOUBLE
+                    or order.scalePriceAdjustInterval != UNSET_INTEGER
+                    or order.scaleProfitOffset != UNSET_DOUBLE
+                    or order.scaleAutoReset
+                    or order.scaleInitPosition != UNSET_INTEGER
+                    or order.scaleInitFillQty != UNSET_INTEGER
+                    or order.scaleRandomPercent
                 ):
                     self.wrapper.error(
                         orderId,
@@ -1225,8 +1262,8 @@ class EClient(object):
                     return
 
         if (
-                self.serverVersion() < MIN_SERVER_VER_ORDER_COMBO_LEGS_PRICE
-                and contract.secType == "BAG"
+            self.serverVersion() < MIN_SERVER_VER_ORDER_COMBO_LEGS_PRICE
+            and contract.secType == "BAG"
         ):
             if order.orderComboLegs:
                 for orderComboLeg in order.orderComboLegs:
@@ -1325,7 +1362,7 @@ class EClient(object):
                 return
 
         if self.serverVersion() < MIN_SERVER_VER_DECISION_MAKER and (
-                order.mifid2DecisionMaker != "" or order.mifid2DecisionAlgo != ""
+            order.mifid2DecisionMaker != "" or order.mifid2DecisionAlgo != ""
         ):
             self.wrapper.error(
                 orderId,
@@ -1336,7 +1373,7 @@ class EClient(object):
             return
 
         if self.serverVersion() < MIN_SERVER_VER_MIFID_EXECUTION and (
-                order.mifid2ExecutionTrader != "" or order.mifid2ExecutionAlgo != ""
+            order.mifid2ExecutionTrader != "" or order.mifid2ExecutionAlgo != ""
         ):
             self.wrapper.error(
                 orderId,
@@ -1346,8 +1383,8 @@ class EClient(object):
             return
 
         if (
-                self.serverVersion() < MIN_SERVER_VER_AUTO_PRICE_FOR_HEDGE
-                and order.dontUseAutoPriceForHedge
+            self.serverVersion() < MIN_SERVER_VER_AUTO_PRICE_FOR_HEDGE
+            and order.dontUseAutoPriceForHedge
         ):
             self.wrapper.error(
                 orderId,
@@ -1358,8 +1395,8 @@ class EClient(object):
             return
 
         if (
-                self.serverVersion() < MIN_SERVER_VER_ORDER_CONTAINER
-                and order.isOmsContainer
+            self.serverVersion() < MIN_SERVER_VER_ORDER_CONTAINER
+            and order.isOmsContainer
         ):
             self.wrapper.error(
                 orderId,
@@ -1369,8 +1406,8 @@ class EClient(object):
             return
 
         if (
-                self.serverVersion() < MIN_SERVER_VER_PRICE_MGMT_ALGO
-                and order.usePriceMgmtAlgo
+            self.serverVersion() < MIN_SERVER_VER_PRICE_MGMT_ALGO
+            and order.usePriceMgmtAlgo
         ):
             self.wrapper.error(
                 orderId,
@@ -1381,8 +1418,8 @@ class EClient(object):
             return
 
         if (
-                self.serverVersion() < MIN_SERVER_VER_DURATION
-                and order.duration != UNSET_INTEGER
+            self.serverVersion() < MIN_SERVER_VER_DURATION
+            and order.duration != UNSET_INTEGER
         ):
             self.wrapper.error(
                 orderId,
@@ -1392,8 +1429,8 @@ class EClient(object):
             return
 
         if (
-                self.serverVersion() < MIN_SERVER_VER_POST_TO_ATS
-                and order.postToAts != UNSET_INTEGER
+            self.serverVersion() < MIN_SERVER_VER_POST_TO_ATS
+            and order.postToAts != UNSET_INTEGER
         ):
             self.wrapper.error(
                 orderId,
@@ -1403,8 +1440,8 @@ class EClient(object):
             return
 
         if (
-                self.serverVersion() < MIN_SERVER_VER_AUTO_CANCEL_PARENT
-                and order.autoCancelParent
+            self.serverVersion() < MIN_SERVER_VER_AUTO_CANCEL_PARENT
+            and order.autoCancelParent
         ):
             self.wrapper.error(
                 orderId,
@@ -1414,8 +1451,8 @@ class EClient(object):
             return
 
         if (
-                self.serverVersion() < MIN_SERVER_VER_ADVANCED_ORDER_REJECT
-                and order.advancedErrorOverride
+            self.serverVersion() < MIN_SERVER_VER_ADVANCED_ORDER_REJECT
+            and order.advancedErrorOverride
         ):
             self.wrapper.error(
                 orderId,
@@ -1426,8 +1463,8 @@ class EClient(object):
             return
 
         if (
-                self.serverVersion() < MIN_SERVER_VER_MANUAL_ORDER_TIME
-                and order.manualOrderTime
+            self.serverVersion() < MIN_SERVER_VER_MANUAL_ORDER_TIME
+            and order.manualOrderTime
         ):
             self.wrapper.error(
                 orderId,
@@ -1438,11 +1475,11 @@ class EClient(object):
 
         if self.serverVersion() < MIN_SERVER_VER_PEGBEST_PEGMID_OFFSETS:
             if (
-                    order.minTradeQty != UNSET_INTEGER
-                    or order.minCompeteSize != UNSET_INTEGER
-                    or order.competeAgainstBestOffset != UNSET_DOUBLE
-                    or order.midOffsetAtWhole != UNSET_DOUBLE
-                    or order.midOffsetAtHalf != UNSET_DOUBLE
+                order.minTradeQty != UNSET_INTEGER
+                or order.minCompeteSize != UNSET_INTEGER
+                or order.competeAgainstBestOffset != UNSET_DOUBLE
+                or order.midOffsetAtWhole != UNSET_DOUBLE
+                or order.midOffsetAtHalf != UNSET_DOUBLE
             ):
                 self.wrapper.error(
                     orderId,
@@ -1547,8 +1584,8 @@ class EClient(object):
 
             # Send order combo legs for BAG requests
             if (
-                    self.serverVersion() >= MIN_SERVER_VER_ORDER_COMBO_LEGS_PRICE
-                    and contract.secType == "BAG"
+                self.serverVersion() >= MIN_SERVER_VER_ORDER_COMBO_LEGS_PRICE
+                and contract.secType == "BAG"
             ):
                 orderComboLegsCount = (
                     len(order.orderComboLegs) if order.orderComboLegs else 0
@@ -1560,8 +1597,8 @@ class EClient(object):
                         flds.append(make_field_handle_empty(orderComboLeg.price))
 
             if (
-                    self.serverVersion() >= MIN_SERVER_VER_SMART_COMBO_ROUTING_PARAMS
-                    and contract.secType == "BAG"
+                self.serverVersion() >= MIN_SERVER_VER_SMART_COMBO_ROUTING_PARAMS
+                and contract.secType == "BAG"
             ):
                 smartComboRoutingParamsCount = (
                     len(order.smartComboRoutingParams)
@@ -1643,8 +1680,8 @@ class EClient(object):
             ]  # srv v28 and above
 
             if (
-                    self.serverVersion() >= MIN_SERVER_VER_DELTA_NEUTRAL_CONID
-                    and order.deltaNeutralOrderType
+                self.serverVersion() >= MIN_SERVER_VER_DELTA_NEUTRAL_CONID
+                and order.deltaNeutralOrderType
             ):
                 flds += [
                     make_field(order.deltaNeutralConId),
@@ -1654,8 +1691,8 @@ class EClient(object):
                 ]
 
             if (
-                    self.serverVersion() >= MIN_SERVER_VER_DELTA_NEUTRAL_OPEN_CLOSE
-                    and order.deltaNeutralOrderType
+                self.serverVersion() >= MIN_SERVER_VER_DELTA_NEUTRAL_OPEN_CLOSE
+                and order.deltaNeutralOrderType
             ):
                 flds += [
                     make_field(order.deltaNeutralOpenClose),
@@ -1689,9 +1726,9 @@ class EClient(object):
             flds.append(make_field_handle_empty(order.scalePriceIncrement))
 
             if (
-                    self.serverVersion() >= MIN_SERVER_VER_SCALE_ORDERS3
-                    and order.scalePriceIncrement != UNSET_DOUBLE
-                    and order.scalePriceIncrement > 0.0
+                self.serverVersion() >= MIN_SERVER_VER_SCALE_ORDERS3
+                and order.scalePriceIncrement != UNSET_DOUBLE
+                and order.scalePriceIncrement > 0.0
             ):
                 flds += [
                     make_field_handle_empty(order.scalePriceAdjustValue),
@@ -1868,8 +1905,8 @@ class EClient(object):
                     flds.append(make_field_handle_empty(order.minCompeteSize))
                     flds.append(make_field_handle_empty(order.competeAgainstBestOffset))
                     if (
-                            order.competeAgainstBestOffset
-                            == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID
+                        order.competeAgainstBestOffset
+                        == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID
                     ):
                         sendMidOffsets = True
                 elif isPegMidOrder(order.orderType):
@@ -1899,8 +1936,8 @@ class EClient(object):
             return
 
         if (
-                self.serverVersion() < MIN_SERVER_VER_MANUAL_ORDER_TIME
-                and manualCancelOrderTime
+            self.serverVersion() < MIN_SERVER_VER_MANUAL_ORDER_TIME
+            and manualCancelOrderTime
         ):
             self.wrapper.error(
                 orderId,
@@ -1967,9 +2004,9 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-                make_field(OUT.REQ_AUTO_OPEN_ORDERS)
-                + make_field(VERSION)
-                + make_field(bAutoBind)
+            make_field(OUT.REQ_AUTO_OPEN_ORDERS)
+            + make_field(VERSION)
+            + make_field(bAutoBind)
         )
 
         self.sendMsg(msg)
@@ -2139,11 +2176,11 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                    make_field(OUT.REQ_ACCOUNT_SUMMARY)
-                    + make_field(VERSION)
-                    + make_field(reqId)
-                    + make_field(groupName)
-                    + make_field(tags)
+                make_field(OUT.REQ_ACCOUNT_SUMMARY)
+                + make_field(VERSION)
+                + make_field(reqId)
+                + make_field(groupName)
+                + make_field(tags)
             )
 
         except ClientException as ex:
@@ -2166,9 +2203,9 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-                make_field(OUT.CANCEL_ACCOUNT_SUMMARY)
-                + make_field(VERSION)
-                + make_field(reqId)
+            make_field(OUT.CANCEL_ACCOUNT_SUMMARY)
+            + make_field(VERSION)
+            + make_field(reqId)
         )
 
         self.sendMsg(msg)
@@ -2242,11 +2279,11 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                    make_field(OUT.REQ_POSITIONS_MULTI)
-                    + make_field(VERSION)
-                    + make_field(reqId)
-                    + make_field(account)
-                    + make_field(modelCode)
+                make_field(OUT.REQ_POSITIONS_MULTI)
+                + make_field(VERSION)
+                + make_field(reqId)
+                + make_field(account)
+                + make_field(modelCode)
             )
 
         except ClientException as ex:
@@ -2274,14 +2311,14 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-                make_field(OUT.CANCEL_POSITIONS_MULTI)
-                + make_field(VERSION)
-                + make_field(reqId)
+            make_field(OUT.CANCEL_POSITIONS_MULTI)
+            + make_field(VERSION)
+            + make_field(reqId)
         )
         self.sendMsg(msg)
 
     def reqAccountUpdatesMulti(
-            self, reqId: int, account: str, modelCode: str, ledgerAndNLV: bool
+        self, reqId: int, account: str, modelCode: str, ledgerAndNLV: bool
     ):
         """Requests account updates for account and/or model."""
 
@@ -2304,12 +2341,12 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                    make_field(OUT.REQ_ACCOUNT_UPDATES_MULTI)
-                    + make_field(VERSION)
-                    + make_field(reqId)
-                    + make_field(account)
-                    + make_field(modelCode)
-                    + make_field(ledgerAndNLV)
+                make_field(OUT.REQ_ACCOUNT_UPDATES_MULTI)
+                + make_field(VERSION)
+                + make_field(reqId)
+                + make_field(account)
+                + make_field(modelCode)
+                + make_field(ledgerAndNLV)
             )
 
         except ClientException as ex:
@@ -2337,9 +2374,9 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-                make_field(OUT.CANCEL_ACCOUNT_UPDATES_MULTI)
-                + make_field(VERSION)
-                + make_field(reqId)
+            make_field(OUT.CANCEL_ACCOUNT_UPDATES_MULTI)
+            + make_field(VERSION)
+            + make_field(reqId)
         )
         self.sendMsg(msg)
 
@@ -2364,10 +2401,10 @@ class EClient(object):
 
         try:
             msg = (
-                    make_field(OUT.REQ_PNL)
-                    + make_field(reqId)
-                    + make_field(account)
-                    + make_field(modelCode)
+                make_field(OUT.REQ_PNL)
+                + make_field(reqId)
+                + make_field(account)
+                + make_field(modelCode)
             )
 
         except ClientException as ex:
@@ -2412,11 +2449,11 @@ class EClient(object):
 
         try:
             msg = (
-                    make_field(OUT.REQ_PNL_SINGLE)
-                    + make_field(reqId)
-                    + make_field(account)
-                    + make_field(modelCode)
-                    + make_field(conid)
+                make_field(OUT.REQ_PNL_SINGLE)
+                + make_field(reqId)
+                + make_field(account)
+                + make_field(modelCode)
+                + make_field(conid)
             )
 
         except ClientException as ex:
@@ -2590,7 +2627,7 @@ class EClient(object):
                 ]
             elif self.serverVersion() >= MIN_SERVER_VER_LINKING:
                 if contract.primaryExchange and (
-                        contract.exchange == "BEST" or contract.exchange == "SMART"
+                    contract.exchange == "BEST" or contract.exchange == "SMART"
                 ):
                     flds += [
                         make_field(contract.exchange + ":" + contract.primaryExchange),
@@ -2650,12 +2687,12 @@ class EClient(object):
         self.sendMsg(msg)
 
     def reqMktDepth(
-            self,
-            reqId: TickerId,
-            contract: Contract,
-            numRows: int,
-            isSmartDepth: bool,
-            mktDepthOptions: TagValueList,
+        self,
+        reqId: TickerId,
+        contract: Contract,
+        numRows: int,
+        isSmartDepth: bool,
+        mktDepthOptions: TagValueList,
     ):
         """Call this function to request market depth for a specific
         contract. The market depth will be returned by the updateMktDepth() and
@@ -2701,8 +2738,8 @@ class EClient(object):
             return
 
         if (
-                self.serverVersion() < MIN_SERVER_VER_MKT_DEPTH_PRIM_EXCHANGE
-                and contract.primaryExchange
+            self.serverVersion() < MIN_SERVER_VER_MKT_DEPTH_PRIM_EXCHANGE
+            and contract.primaryExchange
         ):
             self.wrapper.error(
                 reqId,
@@ -2834,9 +2871,9 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-                make_field(OUT.REQ_NEWS_BULLETINS)
-                + make_field(VERSION)
-                + make_field(allMsgs)
+            make_field(OUT.REQ_NEWS_BULLETINS)
+            + make_field(VERSION)
+            + make_field(allMsgs)
         )
 
         self.sendMsg(msg)
@@ -2935,10 +2972,10 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                    make_field(OUT.REPLACE_FA)
-                    + make_field(VERSION)
-                    + make_field(int(faData))
-                    + make_field(cxml)
+                make_field(OUT.REPLACE_FA)
+                + make_field(VERSION)
+                + make_field(int(faData))
+                + make_field(cxml)
             )
 
             if self.serverVersion() >= MIN_SERVER_VER_REPLACE_FA_END:
@@ -2955,17 +2992,17 @@ class EClient(object):
     #########################################################################
 
     def reqHistoricalData(
-            self,
-            reqId: TickerId,
-            contract: Contract,
-            endDateTime: str,
-            durationStr: str,
-            barSizeSetting: str,
-            whatToShow: str,
-            useRTH: int,
-            formatDate: int,
-            keepUpToDate: bool,
-            chartOptions: TagValueList,
+        self,
+        reqId: TickerId,
+        contract: Contract,
+        endDateTime: str,
+        durationStr: str,
+        barSizeSetting: str,
+        whatToShow: str,
+        useRTH: int,
+        formatDate: int,
+        keepUpToDate: bool,
+        chartOptions: TagValueList,
     ):
         """Requests contracts' historical data. When requesting historical data, a
         finishing time and date is required along with a duration string. The
@@ -3149,9 +3186,9 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-                make_field(OUT.CANCEL_HISTORICAL_DATA)
-                + make_field(VERSION)
-                + make_field(reqId)
+            make_field(OUT.CANCEL_HISTORICAL_DATA)
+            + make_field(VERSION)
+            + make_field(reqId)
         )
 
         self.sendMsg(msg)
@@ -3160,12 +3197,12 @@ class EClient(object):
     # 1-day bars always return with date in YYYYMMDD format
 
     def reqHeadTimeStamp(
-            self,
-            reqId: TickerId,
-            contract: Contract,
-            whatToShow: str,
-            useRTH: int,
-            formatDate: int,
+        self,
+        reqId: TickerId,
+        contract: Contract,
+        whatToShow: str,
+        useRTH: int,
+        formatDate: int,
     ):
         self.logRequest(current_fn_name(), vars())
 
@@ -3234,7 +3271,7 @@ class EClient(object):
         self.sendMsg(msg)
 
     def reqHistogramData(
-            self, tickerId: int, contract: Contract, useRTH: bool, timePeriod: str
+        self, tickerId: int, contract: Contract, useRTH: bool, timePeriod: str
     ):
         self.logRequest(current_fn_name(), vars())
 
@@ -3300,16 +3337,16 @@ class EClient(object):
         self.sendMsg(msg)
 
     def reqHistoricalTicks(
-            self,
-            reqId: int,
-            contract: Contract,
-            startDateTime: str,
-            endDateTime: str,
-            numberOfTicks: int,
-            whatToShow: str,
-            useRth: int,
-            ignoreSize: bool,
-            miscOptions: TagValueList,
+        self,
+        reqId: int,
+        contract: Contract,
+        startDateTime: str,
+        endDateTime: str,
+        numberOfTicks: int,
+        whatToShow: str,
+        useRth: int,
+        ignoreSize: bool,
+        miscOptions: TagValueList,
     ):
         self.logRequest(current_fn_name(), vars())
 
@@ -3387,11 +3424,11 @@ class EClient(object):
         self.sendMsg(msg)
 
     def reqScannerSubscription(
-            self,
-            reqId: int,
-            subscription: ScannerSubscription,
-            scannerSubscriptionOptions: TagValueList,
-            scannerSubscriptionFilterOptions: TagValueList,
+        self,
+        reqId: int,
+        subscription: ScannerSubscription,
+        scannerSubscriptionOptions: TagValueList,
+        scannerSubscriptionFilterOptions: TagValueList,
     ):
         """reqId:int - The ticker ID. Must be a unique value.
         scannerSubscription:ScannerSubscription - This structure contains
@@ -3406,8 +3443,8 @@ class EClient(object):
             return
 
         if (
-                self.serverVersion() < MIN_SERVER_VER_SCANNER_GENERIC_OPTS
-                and scannerSubscriptionFilterOptions is not None
+            self.serverVersion() < MIN_SERVER_VER_SCANNER_GENERIC_OPTS
+            and scannerSubscriptionFilterOptions is not None
         ):
             self.wrapper.error(
                 NO_VALID_ID,
@@ -3491,9 +3528,9 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-                make_field(OUT.CANCEL_SCANNER_SUBSCRIPTION)
-                + make_field(VERSION)
-                + make_field(reqId)
+            make_field(OUT.CANCEL_SCANNER_SUBSCRIPTION)
+            + make_field(VERSION)
+            + make_field(reqId)
         )
 
         self.sendMsg(msg)
@@ -3503,13 +3540,13 @@ class EClient(object):
     #########################################################################
 
     def reqRealTimeBars(
-            self,
-            reqId: TickerId,
-            contract: Contract,
-            barSize: int,
-            whatToShow: str,
-            useRTH: bool,
-            realTimeBarsOptions: TagValueList,
+        self,
+        reqId: TickerId,
+        contract: Contract,
+        barSize: int,
+        whatToShow: str,
+        useRTH: bool,
+        realTimeBarsOptions: TagValueList,
     ):
         """Call the reqRealTimeBars() function to start receiving real time bar
         results through the realtimeBar() EWrapper function.
@@ -3633,11 +3670,11 @@ class EClient(object):
     #########################################################################
 
     def reqFundamentalData(
-            self,
-            reqId: TickerId,
-            contract: Contract,
-            reportType: str,
-            fundamentalDataOptions: TagValueList,
+        self,
+        reqId: TickerId,
+        contract: Contract,
+        reportType: str,
+        fundamentalDataOptions: TagValueList,
     ):
         """Call this function to receive fundamental data for
         stocks. The appropriate market data subscription must be set up in
@@ -3749,9 +3786,9 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-                make_field(OUT.CANCEL_FUNDAMENTAL_DATA)
-                + make_field(VERSION)
-                + make_field(reqId)
+            make_field(OUT.CANCEL_FUNDAMENTAL_DATA)
+            + make_field(VERSION)
+            + make_field(reqId)
         )
 
         self.sendMsg(msg)
@@ -3780,11 +3817,11 @@ class EClient(object):
         self.sendMsg(msg)
 
     def reqNewsArticle(
-            self,
-            reqId: int,
-            providerCode: str,
-            articleId: str,
-            newsArticleOptions: TagValueList,
+        self,
+        reqId: int,
+        providerCode: str,
+        articleId: str,
+        newsArticleOptions: TagValueList,
     ):
         self.logRequest(current_fn_name(), vars())
 
@@ -3829,14 +3866,14 @@ class EClient(object):
         self.sendMsg(msg)
 
     def reqHistoricalNews(
-            self,
-            reqId: int,
-            conId: int,
-            providerCodes: str,
-            startDateTime: str,
-            endDateTime: str,
-            totalResults: int,
-            historicalNewsOptions: TagValueList,
+        self,
+        reqId: int,
+        conId: int,
+        providerCodes: str,
+        startDateTime: str,
+        endDateTime: str,
+        totalResults: int,
+        historicalNewsOptions: TagValueList,
     ):
         self.logRequest(current_fn_name(), vars())
 
@@ -3913,9 +3950,9 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-                make_field(OUT.QUERY_DISPLAY_GROUPS)
-                + make_field(VERSION)
-                + make_field(reqId)
+            make_field(OUT.QUERY_DISPLAY_GROUPS)
+            + make_field(VERSION)
+            + make_field(reqId)
         )
 
         self.sendMsg(msg)
@@ -3943,10 +3980,10 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-                make_field(OUT.SUBSCRIBE_TO_GROUP_EVENTS)
-                + make_field(VERSION)
-                + make_field(reqId)
-                + make_field(groupId)
+            make_field(OUT.SUBSCRIBE_TO_GROUP_EVENTS)
+            + make_field(VERSION)
+            + make_field(reqId)
+            + make_field(groupId)
         )
 
         self.sendMsg(msg)
@@ -3979,10 +4016,10 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                    make_field(OUT.UPDATE_DISPLAY_GROUP)
-                    + make_field(VERSION)
-                    + make_field(reqId)
-                    + make_field(contractInfo)
+                make_field(OUT.UPDATE_DISPLAY_GROUP)
+                + make_field(VERSION)
+                + make_field(reqId)
+                + make_field(contractInfo)
             )
 
         except ClientException as ex:
@@ -4012,9 +4049,9 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-                make_field(OUT.UNSUBSCRIBE_FROM_GROUP_EVENTS)
-                + make_field(VERSION)
-                + make_field(reqId)
+            make_field(OUT.UNSUBSCRIBE_FROM_GROUP_EVENTS)
+            + make_field(VERSION)
+            + make_field(reqId)
         )
 
         self.sendMsg(msg)
@@ -4050,10 +4087,10 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                    make_field(OUT.VERIFY_REQUEST)
-                    + make_field(VERSION)
-                    + make_field(apiName)
-                    + make_field(apiVersion)
+                make_field(OUT.VERIFY_REQUEST)
+                + make_field(VERSION)
+                + make_field(apiName)
+                + make_field(apiVersion)
             )
 
         except ClientException as ex:
@@ -4084,9 +4121,9 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                    make_field(OUT.VERIFY_MESSAGE)
-                    + make_field(VERSION)
-                    + make_field(apiData)
+                make_field(OUT.VERIFY_MESSAGE)
+                + make_field(VERSION)
+                + make_field(apiData)
             )
 
         except ClientException as ex:
@@ -4126,11 +4163,11 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                    make_field(OUT.VERIFY_AND_AUTH_REQUEST)
-                    + make_field(VERSION)
-                    + make_field(apiName)
-                    + make_field(apiVersion)
-                    + make_field(opaqueIsvKey)
+                make_field(OUT.VERIFY_AND_AUTH_REQUEST)
+                + make_field(VERSION)
+                + make_field(apiName)
+                + make_field(apiVersion)
+                + make_field(opaqueIsvKey)
             )
 
         except ClientException as ex:
@@ -4161,10 +4198,10 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                    make_field(OUT.VERIFY_AND_AUTH_MESSAGE)
-                    + make_field(VERSION)
-                    + make_field(apiData)
-                    + make_field(xyzResponse)
+                make_field(OUT.VERIFY_AND_AUTH_MESSAGE)
+                + make_field(VERSION)
+                + make_field(apiData)
+                + make_field(xyzResponse)
             )
 
         except ClientException as ex:
@@ -4174,12 +4211,12 @@ class EClient(object):
         self.sendMsg(msg)
 
     def reqSecDefOptParams(
-            self,
-            reqId: int,
-            underlyingSymbol: str,
-            futFopExchange: str,
-            underlyingSecType: str,
-            underlyingConId: int,
+        self,
+        reqId: int,
+        underlyingSymbol: str,
+        futFopExchange: str,
+        underlyingSecType: str,
+        underlyingConId: int,
     ):
         """Requests security definition option parameters for viewing a
         contract's option chain reqId the ID chosen for the request
@@ -4274,9 +4311,9 @@ class EClient(object):
 
         try:
             msg = (
-                    make_field(OUT.REQ_MATCHING_SYMBOLS)
-                    + make_field(reqId)
-                    + make_field(pattern)
+                make_field(OUT.REQ_MATCHING_SYMBOLS)
+                + make_field(reqId)
+                + make_field(pattern)
             )
 
         except ClientException as ex:
@@ -4344,7 +4381,12 @@ class EClient(object):
 
         self.sendMsg(msg)
 
-    def reqWshEventData(self, reqId: int, wshEventData: WshEventData, MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS_DATE=None):
+    def reqWshEventData(
+        self,
+        reqId: int,
+        wshEventData: WshEventData,
+        MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS_DATE=None,
+    ):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -4361,10 +4403,10 @@ class EClient(object):
 
         if self.serverVersion() < MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS:
             if (
-                    wshEventData.filter != ""
-                    or wshEventData.fillWatchlist
-                    or wshEventData.fillPortfolio
-                    or wshEventData.fillCompetitors
+                wshEventData.filter != ""
+                or wshEventData.fillWatchlist
+                or wshEventData.fillPortfolio
+                or wshEventData.fillCompetitors
             ):
                 self.wrapper.error(
                     NO_VALID_ID,
@@ -4375,9 +4417,9 @@ class EClient(object):
 
         if self.serverVersion() < MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS_DATE:
             if (
-                    wshEventData.startDate != ""
-                    or wshEventData.endDate != ""
-                    or wshEventData.totalLimit != UNSET_INTEGER
+                wshEventData.startDate != ""
+                or wshEventData.endDate != ""
+                or wshEventData.totalLimit != UNSET_INTEGER
             ):
                 self.wrapper.error(
                     NO_VALID_ID,
@@ -4388,7 +4430,11 @@ class EClient(object):
                 return
 
         try:
-            flds = [make_field(OUT.REQ_WSH_EVENT_DATA), make_field(reqId), make_field(wshEventData.conId)]
+            flds = [
+                make_field(OUT.REQ_WSH_EVENT_DATA),
+                make_field(reqId),
+                make_field(wshEventData.conId),
+            ]
 
             if self.serverVersion() >= MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS:
                 flds.append(make_field(wshEventData.filter))
