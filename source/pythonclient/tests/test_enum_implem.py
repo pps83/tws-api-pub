@@ -18,7 +18,7 @@ class EnumTestCase(unittest.TestCase):
     def test_enum(self):
         e = Enum("ZERO", "ONE", "TWO")
         print(e.ZERO)
-        print(e.to_str(e.ZERO))
+        print(e.toStr(e.ZERO))
 
 
 if "__main__" == __name__:

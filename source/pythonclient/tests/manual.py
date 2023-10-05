@@ -116,7 +116,7 @@ class TestApp(EClient, EWrapper):
         print(
             current_fn_name(),
             tickerId,
-            TickTypeEnum.to_str(tickType),
+            TickTypeEnum.toStr(tickType),
             price,
             attrib,
             file=sys.stderr,
@@ -128,7 +128,7 @@ class TestApp(EClient, EWrapper):
         print(
             current_fn_name(),
             tickerId,
-            TickTypeEnum.to_str(tickType),
+            TickTypeEnum.toStr(tickType),
             size,
             file=sys.stderr,
         )

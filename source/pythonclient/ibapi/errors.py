@@ -1,9 +1,7 @@
 """
 Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
-"""
 
-"""
 This is the interface that will need to be overloaded by the customer so
 that his/her code can receive info from the TWS/IBGW.
 """

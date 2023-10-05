@@ -3,13 +3,13 @@ Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is su
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
-
 import sys
 import logging
 import inspect
 
 from decimal import Decimal
-from ibapi.common import (
+
+from ibapi.const import (
     UNSET_INTEGER,
     UNSET_DOUBLE,
     UNSET_LONG,
@@ -57,16 +57,11 @@ class LogFunction(object):
                 ]
                 logger.log(
                     self.logLevel,
-                    "{} {} {} kw:{}".format(
-                        self.text,
-                        fn.__name__,
-                        [
-                            nameNarg
-                            for nameNarg in zip(argNames, args)
-                            if nameNarg[1] is not origSelf
-                        ],
-                        kwargs,
-                    ),
+                    "{} {} {} kw:{}",
+                    self.text,
+                    fn.__name__,
+                    [arg for arg in zip(argNames, args) if arg[1] is not origSelf],
+                    kwargs,
                 )
             fn(origSelf, *args)
 
@@ -104,13 +99,12 @@ def decode(the_type, fields, show_unset=False, use_unicode=False):
             or s.decode() == "1.7976931348623157E308"
         ):
             return UNSET_DECIMAL
-        else:
-            return the_type(s.decode())
+        return the_type(s.decode())
 
     if the_type is str:
         if type(s) is str:
             return s
-        elif type(s) is bytes:
+        if type(s) is bytes:
             return s.decode(
                 "unicode-escape" if use_unicode else "UTF-8", errors="backslashreplace"
             )
@@ -141,7 +135,7 @@ def decode(the_type, fields, show_unset=False, use_unicode=False):
         n = the_type(s or 0)
 
     if orig_type is bool:
-        n = False if n == 0 else True
+        n = n != 0
 
     return n
 
@@ -153,16 +147,14 @@ def ExerciseStaticMethods(klass):
     for _, var in inspect.getmembers(klass):
         # print(name, var, type(var))
         if type(var) == types.FunctionType:
-            print("Exercising: %s:" % var)
+            print(f"Exercising: {var}:")
             print(var())
             print()
 
 
 def floatMaxString(val: float):
     return (
-        "{:.8f}".format(val).rstrip("0").rstrip(".").rstrip(",")
-        if val != UNSET_DOUBLE
-        else ""
+        f"{val:.8f}".rstrip("0").rstrip(".").rstrip(",") if val != UNSET_DOUBLE else ""
     )
 
 
@@ -179,16 +171,24 @@ def isAsciiPrintable(val):
 
 
 def decimalMaxString(val: Decimal):
-    return "{:f}".format(val) if val != UNSET_DECIMAL else ""
+    return f"{val:f}" if val != UNSET_DECIMAL else ""
 
 
 def isPegBenchOrder(orderType: str):
-    return orderType == "PEG BENCH" or orderType == "PEGBENCH"
+    return orderType in ("PEG BENCH", "PEGBENCH")
 
 
 def isPegMidOrder(orderType: str):
-    return orderType == "PEG MID" or orderType == "PEGMID"
+    return orderType in ("PEG MID", "PEGMID")
 
 
 def isPegBestOrder(orderType: str):
-    return orderType == "PEG BEST" or orderType == "PEGBEST"
+    return orderType in ("PEG BEST", "PEGBEST")
+
+
+def log_(func, params, action):
+    if logger.isEnabledFor(logging.INFO):
+        if "self" in params:
+            params = dict(params)
+            del params["self"]
+        logger.info(f"{action} {func} {params}")

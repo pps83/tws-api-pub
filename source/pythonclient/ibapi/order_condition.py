@@ -4,7 +4,7 @@ Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is su
 """
 
 from ibapi import comm
-from ibapi.common import UNSET_DOUBLE
+from ibapi.const import UNSET_DOUBLE
 from ibapi.object_implem import Object
 from ibapi.enum_implem import Enum
 from ibapi.utils import decode
@@ -105,7 +105,7 @@ class OperatorCondition(OrderCondition):
 
     def __str__(self):
         sb = ">= " if self.isMore else "<= "
-        return " %s %s" % (sb, self.valueToString())
+        return f" {sb} {self.valueToString()}"
 
 
 class MarginCondition(OperatorCondition):
@@ -127,7 +127,7 @@ class MarginCondition(OperatorCondition):
         self.percent = float(text)
 
     def __str__(self):
-        return "the margin cushion percent %s " % (OperatorCondition.__str__(self))
+        return f"the margin cushion percent {OperatorCondition.__str__(self)} "
 
 
 class ContractCondition(OperatorCondition):
@@ -178,7 +178,7 @@ class TimeCondition(OperatorCondition):
         self.time = text
 
     def __str__(self):
-        return "time is %s " % (OperatorCondition.__str__(self))
+        return f"time is {OperatorCondition.__str__(self)} "
 
 
 class PriceCondition(ContractCondition):
@@ -217,10 +217,11 @@ class PriceCondition(ContractCondition):
     def setValueFromString(self, text: str) -> None:
         self.price = float(text)
 
+    @property
     def __str__(self):
-        return "%s price of %s " % (
-            PriceCondition.TriggerMethodEnum.to_str(self.triggerMethod),
-            ContractCondition.__str__(self),
+        return (
+            f"{PriceCondition.TriggerMethodEnum.toStr(self.triggerMethod)} "
+            f"price of {ContractCondition.__str__(self)} "
         )
 
 
@@ -245,7 +246,7 @@ class PercentChangeCondition(ContractCondition):
         self.changePercent = float(text)
 
     def __str__(self):
-        return "percent change of %s " % (ContractCondition.__str__(self))
+        return f"percent change of {ContractCondition.__str__(self)} "
 
 
 class VolumeCondition(ContractCondition):
@@ -267,7 +268,7 @@ class VolumeCondition(ContractCondition):
         self.volume = int(text)
 
     def __str__(self):
-        return "volume of %s " % (ContractCondition.__str__(self))
+        return f"volume of {ContractCondition.__str__(self)} "
 
 
 def Create(condType):

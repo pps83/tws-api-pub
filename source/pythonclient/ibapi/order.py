@@ -3,7 +3,7 @@ Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is su
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
-from ibapi.common import UNSET_INTEGER, UNSET_DOUBLE, UNSET_DECIMAL, DOUBLE_INFINITY
+from ibapi.const import UNSET_INTEGER, UNSET_DOUBLE, UNSET_DECIMAL, DOUBLE_INFINITY
 from ibapi.object_implem import Object
 from ibapi.softdollartier import SoftDollarTier
 from ibapi.utils import decimalMaxString
@@ -24,7 +24,7 @@ class OrderComboLeg(Object):
         self.price = UNSET_DOUBLE  # type: float
 
     def __str__(self):
-        return "%s" % floatMaxString(self.price)
+        return f"{floatMaxString(self.price)}"
 
 
 class Order(Object):
@@ -239,7 +239,7 @@ class Order(Object):
             floatMaxString(self.lmtPrice),
         )
 
-        s += " %s" % self.tif
+        s += f" {self.tif}"
 
         if self.orderComboLegs:
             s += " CMB("

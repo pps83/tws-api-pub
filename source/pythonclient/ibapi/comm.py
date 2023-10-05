@@ -9,7 +9,7 @@ import struct
 import logging
 import sys
 
-from ibapi.common import UNSET_INTEGER, UNSET_DOUBLE, DOUBLE_INFINITY, INFINITY_STR
+from ibapi.const import UNSET_INTEGER, UNSET_DOUBLE, DOUBLE_INFINITY, INFINITY_STR
 from ibapi.utils import ClientException
 from ibapi.utils import isAsciiPrintable
 from ibapi.errors import INVALID_SYMBOL
@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 def make_msg(text) -> bytes:
     """adds the length prefix"""
 
-    msg = struct.pack("!I%ds" % len(text), len(text), str.encode(text))
+    msg = struct.pack(f"!I{len(text)}s", len(text), str.encode(text))
     return msg
 
 

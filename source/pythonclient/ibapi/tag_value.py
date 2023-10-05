@@ -19,4 +19,4 @@ class TagValue(Object):
     def __str__(self):
         # this is not only used for Python dump but when encoding to send
         # so don't change it lightly !
-        return "%s=%s;" % (self.tag, self.value)
+        return f"{self.tag}={self.value};"

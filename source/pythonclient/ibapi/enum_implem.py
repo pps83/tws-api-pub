@@ -16,5 +16,5 @@ class Enum:
             setattr(self, name, idx)
             self.idx2name[idx] = name
 
-    def to_str(self, idx):
+    def toStr(self, idx):
         return self.idx2name.get(idx, "NOTFOUND")

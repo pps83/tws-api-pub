@@ -3,25 +3,11 @@ Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is su
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
-import sys
-import ibapi
-import ibapi.utils
-import math
 
-from decimal import Decimal
+from ibapi.const import UNSET_INTEGER, UNSET_DECIMAL
 from ibapi.enum_implem import Enum
 from ibapi.object_implem import Object
-
-NO_VALID_ID = -1
-MAX_MSG_LEN = 0xFFFFFF  # 16Mb - 1byte
-
-UNSET_INTEGER = 2**31 - 1
-UNSET_DOUBLE = float(sys.float_info.max)
-UNSET_LONG = 2**63 - 1
-UNSET_DECIMAL = Decimal(2**127 - 1)
-DOUBLE_INFINITY = math.inf
-
-INFINITY_STR = "Infinity"
+from ibapi.utils import floatMaxString, decimalMaxString, intMaxString
 
 TickerId = int
 OrderId = int
@@ -66,13 +52,13 @@ class BarData(Object):
     def __str__(self):
         return (
             f"Date: {self.date}, "
-            f"Open: {ibapi.utils.floatMaxString(self.open)}, "
-            f"High: {ibapi.utils.floatMaxString(self.high)}, "
-            f"Low: {ibapi.utils.floatMaxString(self.low)}, "
-            f"Close: {ibapi.utils.floatMaxString(self.close)}, "
-            f"Volume: {ibapi.utils.decimalMaxString(self.volume)}, "
-            f"WAP: {ibapi.utils.decimalMaxString(self.wap)}, "
-            f"BarCount: {ibapi.utils.intMaxString(self.barCount)}"
+            f"Open: {floatMaxString(self.open)}, "
+            f"High: {floatMaxString(self.high)}, "
+            f"Low: {floatMaxString(self.low)}, "
+            f"Close: {floatMaxString(self.close)}, "
+            f"Volume: {decimalMaxString(self.volume)}, "
+            f"WAP: {decimalMaxString(self.wap)}, "
+            f"BarCount: {intMaxString(self.barCount)}"
         )
 
 
@@ -103,14 +89,14 @@ class RealTimeBar(Object):
         return (
             "Time: %s, Open: %s, High: %s, Low: %s, Close: %s, Volume: %s, WAP: %s, Count: %s"
             % (
-                ibapi.utils.intMaxString(self.time),
-                ibapi.utils.floatMaxString(self.open_),
-                ibapi.utils.floatMaxString(self.high),
-                ibapi.utils.floatMaxString(self.low),
-                ibapi.utils.floatMaxString(self.close),
-                ibapi.utils.decimalMaxString(self.volume),
-                ibapi.utils.decimalMaxString(self.wap),
-                ibapi.utils.intMaxString(self.count),
+                intMaxString(self.time),
+                floatMaxString(self.open_),
+                floatMaxString(self.high),
+                floatMaxString(self.low),
+                floatMaxString(self.close),
+                decimalMaxString(self.volume),
+                decimalMaxString(self.wap),
+                intMaxString(self.count),
             )
         )
 
@@ -122,8 +108,8 @@ class HistogramData(Object):
 
     def __str__(self):
         return "Price: %s, Size: %s" % (
-            ibapi.utils.floatMaxString(self.price),
-            ibapi.utils.decimalMaxString(self.size),
+            floatMaxString(self.price),
+            decimalMaxString(self.size),
         )
 
 
@@ -133,7 +119,7 @@ class NewsProvider(Object):
         self.name = ""
 
     def __str__(self):
-        return "Code: %s, Name: %s" % (self.code, self.name)
+        return f"Code: {self.code}, Name: {self.name}"
 
 
 class DepthMktDataDescription(Object):
@@ -156,7 +142,7 @@ class DepthMktDataDescription(Object):
                 self.secType,
                 self.listingExch,
                 self.serviceDataType,
-                ibapi.utils.intMaxString(aggGroup),
+                intMaxString(aggGroup),
             )
         )
 
@@ -213,7 +199,7 @@ class FamilyCode(Object):
         self.familyCodeStr = ""
 
     def __str__(self):
-        return "AccountId: %s, FamilyCodeStr: %s" % (self.accountID, self.familyCodeStr)
+        return f"AccountId: {self.accountID}, FamilyCodeStr: {self.familyCodeStr}"
 
 
 class PriceIncrement(Object):
@@ -223,8 +209,8 @@ class PriceIncrement(Object):
 
     def __str__(self):
         return "LowEdge: %s, Increment: %s" % (
-            ibapi.utils.floatMaxString(self.lowEdge),
-            ibapi.utils.floatMaxString(self.increment),
+            floatMaxString(self.lowEdge),
+            floatMaxString(self.increment),
         )
 
 
@@ -236,9 +222,9 @@ class HistoricalTick(Object):
 
     def __str__(self):
         return "Time: %s, Price: %s, Size: %s" % (
-            ibapi.utils.intMaxString(self.time),
-            ibapi.utils.floatMaxString(self.price),
-            ibapi.utils.decimalMaxString(self.size),
+            intMaxString(self.time),
+            floatMaxString(self.price),
+            decimalMaxString(self.size),
         )
 
 
@@ -253,15 +239,12 @@ class HistoricalTickBidAsk(Object):
 
     def __str__(self):
         return (
-            "Time: %s, TickAttriBidAsk: %s, PriceBid: %s, PriceAsk: %s, SizeBid: %s, SizeAsk: %s"
-            % (
-                ibapi.utils.intMaxString(self.time),
-                self.tickAttribBidAsk,
-                ibapi.utils.floatMaxString(self.priceBid),
-                ibapi.utils.floatMaxString(self.priceAsk),
-                ibapi.utils.decimalMaxString(self.sizeBid),
-                ibapi.utils.decimalMaxString(self.sizeAsk),
-            )
+            f"Time: {intMaxString(self.time)}, "
+            f"TickAttriBidAsk: {self.tickAttribBidAsk}, "
+            f"PriceBid: {floatMaxString(self.priceBid)}, "
+            f"PriceAsk: {floatMaxString(self.priceAsk)}, "
+            f"SizeBid: {decimalMaxString(self.sizeBid)}, "
+            f"SizeAsk: {decimalMaxString(self.sizeAsk)}"
         )
 
 
@@ -274,17 +257,15 @@ class HistoricalTickLast(Object):
         self.exchange = ""
         self.specialConditions = ""
 
+    @property
     def __str__(self):
         return (
-            "Time: %s, TickAttribLast: %s, Price: %s, Size: %s, Exchange: %s, SpecialConditions: %s"
-            % (
-                ibapi.utils.intMaxString(self.time),
-                self.tickAttribLast,
-                ibapi.utils.floatMaxString(self.price),
-                ibapi.utils.decimalMaxString(self.size),
-                self.exchange,
-                self.specialConditions,
-            )
+            f"Time: {intMaxString(self.time)}, "
+            f"TickAttribLast: {self.tickAttribLast}, "
+            f"Price: {floatMaxString(self.price)}, "
+            f"Size: {decimalMaxString(self.size)}, "
+            f"Exchange: {self.exchange}, "
+            f"SpecialConditions: {self.specialConditions}"
         )
 
 
@@ -315,12 +296,9 @@ class WshEventData(Object):
 
     def __str__(self):
         return (
-            "WshEventData. ConId: %s, Filter: %s, Fill Watchlist: %d, Fill Portfolio: %d, Fill Competitors: %d"
-            % (
-                ibapi.utils.intMaxString(self.conId),
-                self.filter,
-                self.fillWatchlist,
-                self.fillPortfolio,
-                self.fillCompetitors,
-            )
+            f"WshEventData. ConId: {intMaxString(self.conId)}, "
+            f"Filter: {self.filter}, "
+            f"Fill Watchlist: {self.fillWatchlist:d}, "
+            f"Fill Portfolio: {self.fillPortfolio:d}, "
+            f"Fill Competitors: {self.fillCompetitors:d}"
         )

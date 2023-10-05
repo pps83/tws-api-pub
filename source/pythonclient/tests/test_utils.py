@@ -19,7 +19,7 @@ class UtilsTestCase(unittest.TestCase):
     def test_enum(self):
         e = Enum("ZERO", "ONE", "TWO")
         print(e.ZERO)
-        print(e.to_str(e.ZERO))
+        print(e.toStr(e.ZERO))
 
     def test_setattr_log(self):
         class A:

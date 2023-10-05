@@ -18,6 +18,7 @@ from ibapi import decoder, reader, comm
 from ibapi.comm import make_field, make_field_handle_empty
 from ibapi.common import *  # @UnusedWildImport
 from ibapi.connection import Connection
+from ibapi.const import NO_VALID_ID, MAX_MSG_LEN, UNSET_INTEGER, UNSET_DOUBLE
 from ibapi.contract import Contract
 from ibapi.errors import (
     NOT_CONNECTED,
@@ -114,7 +115,7 @@ from ibapi.server_versions import (
     MIN_SERVER_VER_USER_INFO,
 )
 
-from ibapi.utils import ClientException
+from ibapi.utils import ClientException, log_
 from ibapi.utils import (
     current_fn_name,
     BadMessage,
@@ -174,7 +175,7 @@ class EClient(object):
     def setConnState(self, connState):
         _connState = self.connState
         self.connState = connState
-        logger.debug("%s connState: %s -> %s" % (id(self), _connState, self.connState))
+        logger.debug(f"{id(self)} connState: {_connState} -> {self.connState}")
 
     def sendMsg(self, msg):
         full_msg = comm.make_msg(msg)
@@ -182,13 +183,7 @@ class EClient(object):
         self.conn.sendMsg(full_msg)
 
     def logRequest(self, fnName, fnParams):
-        if logger.isEnabledFor(logging.INFO):
-            if "self" in fnParams:
-                prms = dict(fnParams)
-                del prms["self"]
-            else:
-                prms = fnParams
-            logger.info("REQUEST %s %s" % (fnName, prms))
+        log_(fnName, fnParams, "REQUEST")
 
     def startApi(self):
         """Initiates the message exchange between the client application and
@@ -316,8 +311,7 @@ class EClient(object):
 
         connConnected = self.conn and self.conn.isConnected()
         logger.debug(
-            "%s isConn: %s, connConnected: %s"
-            % (id(self), self.connState, str(connConnected))
+            f"{id(self)} isConn: {self.connState}, connConnected: {str(connConnected)}"
         )
         return EClient.CONNECTED == self.connState and connConnected
 
@@ -353,7 +347,7 @@ class EClient(object):
                             self.wrapper.error(
                                 NO_VALID_ID,
                                 BAD_LENGTH.code(),
-                                "%s:%d:%s" % (BAD_LENGTH.msg(), len(text), text),
+                                f"{BAD_LENGTH.msg()}:{len(text)}:{text}",
                             )
                             break
                     except queue.Empty:

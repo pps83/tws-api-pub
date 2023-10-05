@@ -46,26 +46,20 @@ from ibapi.order import Order
 from ibapi.order_state import OrderState
 from ibapi.execution import Execution
 
-# from ibapi.ticktype import *  # @UnusedWildImport
 from ibapi.commission_report import CommissionReport
 from ibapi.ticktype import TickType
-from ibapi.utils import current_fn_name
+from ibapi.utils import current_fn_name, log_
 
 logger = logging.getLogger(__name__)
+
+
+def logAnswer(fnName, fnParams):
+    log_(fnName, fnParams, "ANSWER")
 
 
 class EWrapper:
     def __init__(self):
         pass
-
-    def logAnswer(self, fnName, fnParams):
-        if logger.isEnabledFor(logging.INFO):
-            if "self" in fnParams:
-                prms = dict(fnParams)
-                del prms["self"]
-            else:
-                prms = fnParams
-            logger.info("ANSWER %s %s", fnName, prms)
 
     def error(
         self,
@@ -77,7 +71,7 @@ class EWrapper:
         """This event is called when there is an error with the
         communication or when TWS wants to send a message to the client."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
         if advancedOrderRejectJson:
             logger.error(
                 "ERROR %s %s %s %s",
@@ -90,11 +84,11 @@ class EWrapper:
             logger.error("ERROR %s %s %s", reqId, errorCode, errorString)
 
     def winError(self, text: str, lastError: int):
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def connectAck(self):
         """callback signifying completion of successful connection"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def marketDataType(self, reqId: TickerId, marketDataType: int):
         """TWS sends a marketDataType(type) callback to the API, where
@@ -105,31 +99,31 @@ class EWrapper:
         every subscription because different contracts can generally trade on a
         different schedule."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def tickPrice(
         self, reqId: TickerId, tickType: TickType, price: float, attrib: TickAttrib
     ):
         """Market data tick price callback. Handles all price related ticks."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def tickSize(self, reqId: TickerId, tickType: TickType, size: Decimal):
         """Market data tick size callback. Handles all size-related ticks."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def tickSnapshotEnd(self, reqId: int):
         """When requesting market data snapshots, this market will indicate the
         snapshot reception is finished."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def tickGeneric(self, reqId: TickerId, tickType: TickType, value: float):
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def tickString(self, reqId: TickerId, tickType: TickType, value: str):
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def tickEFP(
         self,
@@ -143,7 +137,7 @@ class EWrapper:
         dividendImpact: float,
         dividendsToLastTradeDate: float,
     ):
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
         """ market data call back for Exchange for Physical
         tickerId -      The request's identifier.
         tickType -      The type of tick being received.
@@ -159,7 +153,7 @@ class EWrapper:
         dividendsToLastTradeDate - The dividends expected until the expiration
             of the single stock future."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def orderStatus(
         self,
@@ -200,7 +194,7 @@ class EWrapper:
 
         """
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def openOrder(
         self, orderId: OrderId, contract: Contract, order: Order, orderState: OrderState
@@ -214,24 +208,24 @@ class EWrapper:
         orderState: OrderState - The orderState class includes attributes Used
             for both pre and post trade margin and commission data."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def openOrderEnd(self):
         """This is called at the end of a given request for open orders."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def connectionClosed(self):
         """This function is called when TWS closes the sockets
         connection with the ActiveX control, or when TWS is shut down."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def updateAccountValue(self, key: str, val: str, currency: str, accountName: str):
         """This function is called only when ReqAccountUpdates on
         EEClientSocket object has been called."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def updatePortfolio(
         self,
@@ -247,53 +241,53 @@ class EWrapper:
         """This function is called only when reqAccountUpdates on
         EEClientSocket object has been called."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def updateAccountTime(self, timeStamp: str):
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def accountDownloadEnd(self, accountName: str):
         """This is called after a batch updateAccountValue() and
         updatePortfolio() is sent."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def nextValidId(self, orderId: int):
         """Receives next valid order id."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def contractDetails(self, reqId: int, contractDetails: ContractDetails):
         """Receives the full contract's definitions. This method will return all
         contracts matching the requested via EEClientSocket::reqContractDetails.
         For example, one can obtain the whole option chain with it."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def bondContractDetails(self, reqId: int, contractDetails: ContractDetails):
         """This function is called when reqContractDetails function
         has been called for bonds."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def contractDetailsEnd(self, reqId: int):
         """This function is called once all contract details for a given
         request are received. This helps to define the end of an option
         chain."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def execDetails(self, reqId: int, contract: Contract, execution: Execution):
         """This event is fired when the reqExecutions() functions is
         invoked, or when an order is filled."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def execDetailsEnd(self, reqId: int):
         """This function is called once all executions have been sent to
         a client in response to reqExecutions()."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def updateMktDepth(
         self,
@@ -316,7 +310,7 @@ class EWrapper:
         price - the order's price
         size -  the order's size"""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def updateMktDepthL2(
         self,
@@ -343,7 +337,7 @@ class EWrapper:
         size -  the order's size
         isSmartDepth - is SMART Depth request"""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def updateNewsBulletin(
         self, msgId: int, msgType: int, newsMessage: str, originExch: str
@@ -355,11 +349,11 @@ class EWrapper:
         message - the message
         origExchange -    the exchange where the message comes from."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def managedAccounts(self, accountsList: str):
         """Receives a comma-separated string with the managed account ids."""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def receiveFA(self, faData: FaDataType, cxml: str):
         """receives the Financial Advisor's configuration available in the TWS
@@ -371,7 +365,7 @@ class EWrapper:
                  names rather than account numbers.
         faXmlData -  the xml-formatted configuration"""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def historicalData(self, reqId: int, bar: BarData):
         """returns the requested historical data bars
@@ -389,18 +383,18 @@ class EWrapper:
         WAP -   the bar's Weighted Average Price
         hasGaps  -indicates if the data has gaps or not."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def historicalDataEnd(self, reqId: int, start: str, end: str):
         """Marks the ending of the historical bars reception."""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def scannerParameters(self, xml: str):
         """Provides the xml-formatted parameters available to create a market
         scanner.
 
         xml -   the xml-formatted string with the available parameters."""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def scannerData(
         self,
@@ -422,14 +416,14 @@ class EWrapper:
         projection -    according to query.
         legStr - describes the combo legs when the scanner is returning EFP"""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def scannerDataEnd(self, reqId: int):
         """Indicates the scanner data reception has terminated.
 
         reqId - the request's identifier"""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def realtimeBar(
         self,
@@ -457,20 +451,20 @@ class EWrapper:
         bar.count - the number of trades during the bar's timespan (only available
             for TRADES)."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def currentTime(self, time: int):
         """Server's current time. This method will receive IB server's system
         time resulting after the invokation of reqCurrentTime."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def fundamentalData(self, reqId: TickerId, data: str):
         """This function is called to receive fundamental
         market data. The appropriate market data subscription must be set
         up in Account Management before you can receive this data."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def deltaNeutralValidation(
         self, reqId: int, deltaNeutralContract: DeltaNeutralContract
@@ -482,14 +476,14 @@ class EWrapper:
         server. These values are locked when the RFQ is processed and remain
         locked until the RFQ is canceled."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def commissionReport(self, commissionReport: CommissionReport):
         """The commissionReport() callback is triggered as follows:
         - immediately after a trade execution
         - by calling reqExecutions()."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def position(
         self, account: str, contract: Contract, position: Decimal, avgCost: float
@@ -497,13 +491,13 @@ class EWrapper:
         """This event returns real-time positions for all accounts in
         response to the reqPositions() method."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def positionEnd(self):
         """This is called once all position data for a given request are
         received and functions as an end marker for the position() data."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def accountSummary(
         self, reqId: int, account: str, tag: str, value: str, currency: str
@@ -511,26 +505,26 @@ class EWrapper:
         """Returns the data from the TWS Account Window Summary tab in
         response to reqAccountSummary()."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def accountSummaryEnd(self, reqId: int):
         """This method is called once all account summary data for a
         given request are received."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def verifyMessageAPI(self, apiData: str):
         """Deprecated Function"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def verifyCompleted(self, isSuccessful: bool, errorText: str):
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def verifyAndAuthMessageAPI(self, apiData: str, xyzChallange: str):
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def verifyAndAuthCompleted(self, isSuccessful: bool, errorText: str):
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def displayGroupList(self, reqId: int, groups: str):
         """This callback is a one-time response to queryDisplayGroups().
@@ -541,7 +535,7 @@ class EWrapper:
              not change during TWS session (in other words, user cannot add a
             new group; sorting can change though)."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def displayGroupUpdated(self, reqId: int, contractInfo: str):
         """This is sent by TWS to the API client once after receiving
@@ -557,7 +551,7 @@ class EWrapper:
                 Examples: 8314@SMART for IBM SMART; 8314@ARCA for IBM @ARCA.
             combo = if any combo is selected."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def positionMulti(
         self,
@@ -571,13 +565,13 @@ class EWrapper:
         """same as position() except it can be for a certain
         account/model"""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def positionMultiEnd(self, reqId: int):
         """same as positionEnd() except it can be for a certain
         account/model"""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def accountUpdateMulti(
         self,
@@ -591,13 +585,13 @@ class EWrapper:
         """same as updateAccountValue() except it can be for a certain
         account/model"""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def accountUpdateMultiEnd(self, reqId: int):
         """same as accountDownloadEnd() except it can be for a certain
         account/model"""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def tickOptionComputation(
         self,
@@ -618,7 +612,7 @@ class EWrapper:
         deltas, along with the present value of dividends expected on that
         options underlier are received."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def securityDefinitionOptionParameter(
         self,
@@ -644,7 +638,7 @@ class EWrapper:
         strikes - a list of the possible strikes for options of this underlying
              on this exchange"""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def securityDefinitionOptionParameterEnd(self, reqId: int):
         """Called when all callbacks to securityDefinitionOptionParameter are
@@ -652,7 +646,7 @@ class EWrapper:
 
         reqId - the ID used in the call to securityDefinitionOptionParameter"""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def softDollarTiers(self, reqId: int, tiers: list):
         """Called when receives Soft Dollar Tier configuration information
@@ -661,21 +655,21 @@ class EWrapper:
         tiers - Stores a list of SoftDollarTier that contains all Soft Dollar
             Tiers information"""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def familyCodes(self, familyCodes: ListOfFamilyCode):
         """returns array of family codes"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def symbolSamples(
         self, reqId: int, contractDescriptions: ListOfContractDescription
     ):
         """returns array of sample contract descriptions"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def mktDepthExchanges(self, depthMktDataDescriptions: ListOfDepthExchanges):
         """returns array of exchanges which return depth to UpdateMktDepthL2"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def tickNews(
         self,
@@ -687,25 +681,25 @@ class EWrapper:
         extraData: str,
     ):
         """returns news headlines"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def smartComponents(self, reqId: int, smartComponentMap: SmartComponentMap):
         """returns exchange component mapping"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def tickReqParams(
         self, tickerId: int, minTick: float, bboExchange: str, snapshotPermissions: int
     ):
         """returns exchange map of a particular contract"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def newsProviders(self, newsProviders: ListOfNewsProviders):
         """returns available, subscribed API news providers"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def newsArticle(self, requestId: int, articleType: int, articleText: str):
         """returns body of news article"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def historicalNews(
         self,
@@ -716,41 +710,41 @@ class EWrapper:
         headline: str,
     ):
         """returns historical news headlines"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def historicalNewsEnd(self, requestId: int, hasMore: bool):
         """signals end of historical news"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def headTimestamp(self, reqId: int, headTimestamp: str):
         """returns earliest available data of a type of data for a particular contract"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def histogramData(self, reqId: int, items: HistogramData):
         """returns histogram data for a contract"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def historicalDataUpdate(self, reqId: int, bar: BarData):
         """returns updates in real time when keepUpToDate is set to True"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def rerouteMktDataReq(self, reqId: int, conId: int, exchange: str):
         """returns reroute CFD contract information for market data request"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def rerouteMktDepthReq(self, reqId: int, conId: int, exchange: str):
         """returns reroute CFD contract information for market depth request"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def marketRule(self, marketRuleId: int, priceIncrements: ListOfPriceIncrements):
         """returns minimum price increment structure for a particular market rule ID"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def pnl(
         self, reqId: int, dailyPnL: float, unrealizedPnL: float, realizedPnL: float
     ):
         """returns the daily PnL for the account"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def pnlSingle(
         self,
@@ -762,23 +756,23 @@ class EWrapper:
         value: float,
     ):
         """returns the daily PnL for a single position in the account"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def historicalTicks(self, reqId: int, ticks: ListOfHistoricalTick, done: bool):
         """returns historical tick data when whatToShow=MIDPOINT"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def historicalTicksBidAsk(
         self, reqId: int, ticks: ListOfHistoricalTickBidAsk, done: bool
     ):
         """returns historical tick data when whatToShow=BID_ASK"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def historicalTicksLast(
         self, reqId: int, ticks: ListOfHistoricalTickLast, done: bool
     ):
         """returns historical tick data when whatToShow=TRADES"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def tickByTickAllLast(
         self,
@@ -792,7 +786,7 @@ class EWrapper:
         specialConditions: str,
     ):
         """returns tick-by-tick data for tickType = "Last" or "AllLast" """
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def tickByTickBidAsk(
         self,
@@ -805,15 +799,15 @@ class EWrapper:
         tickAttribBidAsk: TickAttribBidAsk,
     ):
         """returns tick-by-tick data for tickType = "BidAsk" """
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def tickByTickMidPoint(self, reqId: int, time: int, midPoint: float):
         """returns tick-by-tick data for tickType = "MidPoint" """
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def orderBound(self, reqId: int, apiClientId: int, apiOrderId: int):
         """returns orderBound notification"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def completedOrder(self, contract: Contract, order: Order, orderState: OrderState):
         """This function is called to feed in completed orders.
@@ -823,23 +817,23 @@ class EWrapper:
         orderState: OrderState - The orderState class includes completed order status details.
         """
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def completedOrdersEnd(self):
         """This is called at the end of a given request for completed orders."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def replaceFAEnd(self, reqId: int, text: str):
         """This is called at the end of a replace FA."""
 
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def wshMetaData(self, reqId: int, dataJson: str):
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def wshEventData(self, reqId: int, dataJson: str):
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def historicalSchedule(
         self,
@@ -850,8 +844,8 @@ class EWrapper:
         sessions: ListOfHistoricalSessions,
     ):
         """returns historical schedule for historical data request with whatToShow=SCHEDULE"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
 
     def userInfo(self, reqId: int, whiteBrandingId: str):
         """returns user info"""
-        self.logAnswer(current_fn_name(), vars())
+        logAnswer(current_fn_name(), vars())
