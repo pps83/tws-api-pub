@@ -194,20 +194,28 @@ namespace IBApi
         public override bool IsConnected()
         {
             IPGlobalProperties ipProperties = IPGlobalProperties.GetIPGlobalProperties();
-            TcpConnectionInformation[] tcpConnections = ipProperties.GetActiveTcpConnections().Where(x => x.LocalEndPoint.Equals(tcpClient.Client.LocalEndPoint) && x.RemoteEndPoint.Equals(tcpClient.Client.RemoteEndPoint)).ToArray();
 
-            if (tcpConnections != null && tcpConnections.Length > 0)
+            try
             {
-                TcpState stateOfConnection = tcpConnections.First().State;
-                if (stateOfConnection == TcpState.Established)
+                TcpConnectionInformation[] tcpConnections = IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpConnections().Where(x => x.LocalEndPoint.Equals(tcpClient.Client.LocalEndPoint) && x.RemoteEndPoint.Equals(tcpClient.Client.RemoteEndPoint)).ToArray();
+                if (tcpConnections != null && tcpConnections.Length > 0)
                 {
-                    isConnected = true;
+                    TcpState stateOfConnection = tcpConnections.First().State;
+                    if (stateOfConnection == TcpState.Established)
+                    {
+                        isConnected = true;
+                    }
+                    else
+                    {
+                        isConnected = false;
+                        wrapper.connectionClosed();
+                    }
                 }
-                else
-                {
-                    isConnected = false;
-                    wrapper.connectionClosed();
-                }
+            }
+            catch (ObjectDisposedException)
+            {
+                isConnected = false;
+                wrapper.connectionClosed();
             }
             return isConnected;
         }
