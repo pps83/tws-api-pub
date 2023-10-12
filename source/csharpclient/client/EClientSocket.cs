@@ -3,7 +3,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Net;
+using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Text;
 
@@ -17,6 +19,7 @@ namespace IBApi
     public class EClientSocket : EClient, EClientMsgSink
     {
         private int port;
+        private TcpClient tcpClient;
 
         public EClientSocket(EWrapper wrapper, EReaderSignal eReaderSignal) :
             base(wrapper) => this.eReaderSignal = eReaderSignal;
@@ -63,7 +66,11 @@ namespace IBApi
          */
         public void eConnect(string host, int port, int clientId) => eConnect(host, port, clientId, false);
 
-        protected virtual Stream createClientStream(string host, int port) => new TcpClient(host, port).GetStream();
+        protected virtual Stream createClientStream(string host, int port)
+        {
+            tcpClient = new TcpClient(host, port);
+            return tcpClient.GetStream();
+        }
 
         /**
          * @brief Creates socket connection to TWS/IBG.
@@ -182,6 +189,42 @@ namespace IBApi
             }
 
             base.eDisconnect(resetState);
+        }
+
+        public override bool IsConnected()
+        {
+            IPGlobalProperties ipProperties = IPGlobalProperties.GetIPGlobalProperties();
+
+            try
+            {
+                TcpConnectionInformation[] tcpConnections = IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpConnections().Where(x => x.LocalEndPoint.Equals(tcpClient.Client.LocalEndPoint) && x.RemoteEndPoint.Equals(tcpClient.Client.RemoteEndPoint)).ToArray();
+                if (tcpConnections != null && tcpConnections.Length > 0)
+                {
+                    TcpState stateOfConnection = tcpConnections.First().State;
+                    if (stateOfConnection == TcpState.Established)
+                    {
+                        isConnected = true;
+                    }
+                    else
+                    {
+                        isConnected = false;
+                        wrapper.connectionClosed();
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                if (e is ObjectDisposedException || e is NullReferenceException)
+                {
+                    isConnected = false;
+                    wrapper.connectionClosed();
+                }
+                else
+                {
+                    wrapper.error(e);
+                }
+            }
+            return isConnected;
         }
     }
 }
