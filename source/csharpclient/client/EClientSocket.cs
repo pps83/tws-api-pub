@@ -212,10 +212,17 @@ namespace IBApi
                     }
                 }
             }
-            catch (ObjectDisposedException)
+            catch (Exception e)
             {
-                isConnected = false;
-                wrapper.connectionClosed();
+                if (e is ObjectDisposedException || e is NullReferenceException)
+                {
+                    isConnected = false;
+                    wrapper.connectionClosed();
+                }
+                else
+                {
+                    wrapper.error(e);
+                }
             }
             return isConnected;
         }
