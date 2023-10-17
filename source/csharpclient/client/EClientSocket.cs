@@ -1,4 +1,4 @@
-﻿/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using System;
 using System.Collections.Generic;
@@ -62,7 +62,7 @@ namespace IBApi
         }
 
         /**
-         * Creates socket connection to TWS/IBG. This earlier version of eConnect does not have extraAuth parameter.
+         * @brief Establishes a connection to the designated Host. This earlier version of eConnect does not have extraAuth parameter.
          */
         public void eConnect(string host, int port, int clientId) => eConnect(host, port, clientId, false);
 
@@ -73,7 +73,12 @@ namespace IBApi
         }
 
         /**
-         * @brief Creates socket connection to TWS/IBG.
+         * @brief Establishes a connection to the designated Host.
+         * After establishing a connection successfully, the Host will provide the next valid order id, server's current time, managed accounts and open orders among others depending on the Host version.
+         * @param host the Host's IP address. Leave blank for localhost.
+         * @param port the Host's port. 7496 by default for the TWS, 4001 by default on the Gateway.
+         * @param clientId Every API client program requires a unique id which can be any integer. Note that up to 32 clients can be connected simultaneously to a single Host.
+         * @sa EWrapper, EWrapper::nextValidId, EWrapper::currentTime
          */
         public void eConnect(string host, int port, int clientId, bool extraAuth)
         {

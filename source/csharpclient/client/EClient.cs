@@ -96,15 +96,6 @@ namespace IBApi
 
         public string ServerTime { get; protected set; }
 
-        /**
-         * @brief Establishes a connection to the designated Host.
-         * After establishing a connection successfully, the Host will provide the next valid order id, server's current time, managed accounts and open orders among others depending on the Host version.
-         * @param host the Host's IP address. Leave blank for localhost.
-         * @param port the Host's port. 7496 by default for the TWS, 4001 by default on the Gateway.
-         * @param clientId Every API client program requires a unique id which can be any integer. Note that up to 32 clients can be connected simultaneously to a single Host.
-         * @sa EWrapper, EWrapper::nextValidId, EWrapper::currentTime
-         */
-
         private static readonly string encodedVersion = Constants.MinVersion + (Constants.MaxVersion != Constants.MinVersion ? $"..{Constants.MaxVersion}" : string.Empty);
         protected Stream tcpStream;
 
