@@ -3,6 +3,7 @@ Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is su
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 from ibapi.const import NO_VALID_ID
+from contract import getEnumTypeFromString
 
 """
 The Decoder knows how to transform a message's payload into higher level
@@ -23,6 +24,8 @@ from ibapi.scanner import ScanData
 from ibapi.errors import BAD_MESSAGE
 from ibapi.common import *  # @UnusedWildImport
 from ibapi.orderdecoder import OrderDecoder
+from ibapi.contract import FundDistributionPolicyIndicator
+from ibapi.contract import FundAssetType
 
 logger = logging.getLogger(__name__)
 
@@ -361,6 +364,28 @@ class Decoder(Object):
             contract.minSize = decode(Decimal, fields)
             contract.sizeIncrement = decode(Decimal, fields)
             contract.suggestedSizeIncrement = decode(Decimal, fields)
+
+        if (
+            self.serverVersion >= MIN_SERVER_VER_FUND_DATA_FIELDS
+            and contract.contract.secType == "FUND"
+        ):
+            contract.fundName = decode(str, fields)
+            contract.fundFamily = decode(str, fields)
+            contract.fundType = decode(str, fields)
+            contract.fundFrontLoad = decode(str, fields)
+            contract.fundBackLoad = decode(str, fields)
+            contract.fundBackLoadTimeInterval = decode(str, fields)
+            contract.fundManagementFee = decode(str, fields)
+            contract.fundClosed = decode(bool, fields)
+            contract.fundClosedForNewInvestors = decode(bool, fields)
+            contract.fundClosedForNewMoney = decode(bool, fields)
+            contract.fundNotifyAmount = decode(str, fields)
+            contract.fundMinimumInitialPurchase = decode(str, fields)
+            contract.fundSubsequentMinimumPurchase = decode(str, fields)
+            contract.fundBlueSkyStates = decode(str, fields)
+            contract.fundBlueSkyTerritories = decode(str, fields)
+            contract.fundDistributionPolicyIndicator = getEnumTypeFromString(FundDistributionPolicyIndicator, decode(str, fields))
+            contract.fundAssetType = getEnumTypeFromString(FundAssetType, decode(str, fields))
 
         self.wrapper.contractDetails(reqId, contract)
 

@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
+import com.ib.client.Types.SecType;
 
 public class EWrapperMsgGenerator {
     public static final String SCANNER_PARAMETERS = "SCANNER PARAMETERS:";
@@ -138,9 +139,40 @@ public class EWrapperMsgGenerator {
         + "minSize = " + contractDetails.minSize() + "\n"
         + "sizeIncrement = " + contractDetails.sizeIncrement() + "\n"
         + "suggestedSizeIncrement = " + contractDetails.suggestedSizeIncrement() + "\n"
+        + contractDetailsFundData(contractDetails)
         + contractDetailsSecIdList(contractDetails);
     }
-    
+
+    private static String contractDetailsFundData(ContractDetails contractDetails) {
+        final StringBuilder sb = new StringBuilder();
+        if (contractDetails.contract().secType() == SecType.FUND) {
+            sb.append("fundData={\n");
+            sb.append("  fundName=").append(contractDetails.fundName()).append("\n");
+            sb.append("  fundFamily=").append(contractDetails.fundFamily()).append("\n");
+            sb.append("  fundType=").append(contractDetails.fundType()).append("\n");
+            sb.append("  fundFrontLoad=").append(contractDetails.fundFrontLoad()).append("\n");
+            sb.append("  fundBackLoad=").append(contractDetails.fundBackLoad()).append("\n");
+            sb.append("  fundBackLoadTimeInterval=").append(contractDetails.fundBackLoadTimeInterval()).append("\n");
+            sb.append("  fundManagementFee=").append(contractDetails.fundManagementFee()).append("\n");
+            sb.append("  fundClosed=").append(contractDetails.fundClosed()).append("\n");
+            sb.append("  fundClosedForNewInvestors=").append(contractDetails.fundClosedForNewInvestors()).append("\n");
+            sb.append("  fundClosedForNewMoney=").append(contractDetails.fundClosedForNewMoney()).append("\n");
+            sb.append("  fundNotifyAmount=").append(contractDetails.fundNotifyAmount()).append("\n");
+            sb.append("  fundMinimumInitialPurchase=").append(contractDetails.fundMinimumInitialPurchase()).append("\n");
+            sb.append("  fundSubsequentMinimumPurchase=").append(contractDetails.fundSubsequentMinimumPurchase()).append("\n");
+            sb.append("  fundBlueSkyStates=").append(contractDetails.fundBlueSkyStates()).append("\n");
+            sb.append("  fundBlueSkyTerritories=").append(contractDetails.fundBlueSkyTerritories()).append("\n");
+            if (contractDetails.fundDistributionPolicyIndicator() != null) {
+                sb.append("  fundDistributionPolicyIndicator=").append(contractDetails.fundDistributionPolicyIndicator().name()).append("\n");
+            }
+            if (contractDetails.fundAssetType() != null) {
+                sb.append("  fundAssetType=").append(contractDetails.fundAssetType().name()).append("\n");
+            }
+            sb.append("}\n");
+        }
+        return sb.toString();
+    }
+
 	private static String contractMsg(Contract contract) {
 		return "conid = " + contract.conid() + "\n"
         + "symbol = " + contract.symbol() + "\n"

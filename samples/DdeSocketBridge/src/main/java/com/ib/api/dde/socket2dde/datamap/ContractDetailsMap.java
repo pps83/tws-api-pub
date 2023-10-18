@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.socket2dde.datamap;
@@ -36,6 +36,23 @@ public class ContractDetailsMap extends BaseListDataMap<ContractDetails> {
     public final static String MIN_SIZE = "minSize";
     public final static String SIZE_INCREMENT = "sizeIncrement";
     public final static String SUGGESTED_SIZE_INCREMENT = "suggestedSizeIncrement";
+    public final static String FUND_NAME = "fundName";
+    public final static String FUND_FAMILY = "fundFamily";
+    public final static String FUND_TYPE = "fundType";
+    public final static String FUND_FRONT_LOAD = "fundFrontLoad";
+    public final static String FUND_BACK_LOAD = "fundBackLoad";
+    public final static String FUND_BACK_LOAD_TIME_INTERVAL = "fundBackLoadTimeInterval";
+    public final static String FUND_MANAGEMENT_FEE = "fundManagementFee";
+    public final static String FUND_CLOSED = "fundClosed";
+    public final static String FUND_CLOSED_FOR_NEW_INVESTORS = "fundClosedForNewInvestors";
+    public final static String FUND_CLOSED_FOR_NEW_MONEY = "fundClosedForNewMoney";
+    public final static String FUND_NOTIFY_AMOUNT = "fundNotifyAmount";
+    public final static String FUND_MINIMUM_INITIAL_PURCHASE = "fundMinimumInitialPurchase";
+    public final static String FUND_SUBSEQUENT_MINIMUM_PURCHASE = "fundSubsequentMinimumPurchase";
+    public final static String FUND_BLUE_SKY_STATES = "fundBlueSkyStates";
+    public final static String FUND_BLUE_SKY_TERRITORIES = "fundBlueSkyTerritories";
+    public final static String FUND_DISTRIBUTION_POLICY_INDICATOR = "fundDistributionPolicyIndicator";
+    public final static String FUND_ASSET_TYPE = "fundAssetType";
     
     public ContractDetailsMap(DdeRequest ddeRequest){
         super(ddeRequest);
@@ -122,6 +139,57 @@ public class ContractDetailsMap extends BaseListDataMap<ContractDetails> {
             }
             if (tickType.equalsIgnoreCase(SUGGESTED_SIZE_INCREMENT)) {
                 return Utils.toString(contractDetails.suggestedSizeIncrement());
+            }
+            if (tickType.equalsIgnoreCase(FUND_NAME)) {
+                return contractDetails.fundName();
+            }
+            if (tickType.equalsIgnoreCase(FUND_FAMILY)) {
+                return contractDetails.fundFamily();
+            }
+            if (tickType.equalsIgnoreCase(FUND_TYPE)) {
+                return contractDetails.fundType();
+            }
+            if (tickType.equalsIgnoreCase(FUND_FRONT_LOAD)) {
+                return contractDetails.fundFrontLoad();
+            }
+            if (tickType.equalsIgnoreCase(FUND_BACK_LOAD)) {
+                return contractDetails.fundBackLoad();
+            }
+            if (tickType.equalsIgnoreCase(FUND_BACK_LOAD_TIME_INTERVAL)) {
+                return contractDetails.fundBackLoadTimeInterval();
+            }
+            if (tickType.equalsIgnoreCase(FUND_MANAGEMENT_FEE)) {
+                return contractDetails.fundManagementFee();
+            }
+            if (tickType.equalsIgnoreCase(FUND_CLOSED)) {
+                return contractDetails.fundClosed();
+            }
+            if (tickType.equalsIgnoreCase(FUND_CLOSED_FOR_NEW_INVESTORS)) {
+                return contractDetails.fundClosedForNewInvestors();
+            }
+            if (tickType.equalsIgnoreCase(FUND_CLOSED_FOR_NEW_MONEY)) {
+                return contractDetails.fundClosedForNewMoney();
+            }
+            if (tickType.equalsIgnoreCase(FUND_NOTIFY_AMOUNT)) {
+                return contractDetails.fundNotifyAmount();
+            }
+            if (tickType.equalsIgnoreCase(FUND_MINIMUM_INITIAL_PURCHASE)) {
+                return contractDetails.fundMinimumInitialPurchase();
+            }
+            if (tickType.equalsIgnoreCase(FUND_SUBSEQUENT_MINIMUM_PURCHASE)) {
+                return contractDetails.fundSubsequentMinimumPurchase();
+            }
+            if (tickType.equalsIgnoreCase(FUND_BLUE_SKY_STATES)) {
+                return contractDetails.fundBlueSkyStates();
+            }
+            if (tickType.equalsIgnoreCase(FUND_BLUE_SKY_TERRITORIES)) {
+                return contractDetails.fundBlueSkyTerritories();
+            }
+            if (tickType.equalsIgnoreCase(FUND_DISTRIBUTION_POLICY_INDICATOR)) {
+                return contractDetails.fundDistributionPolicyIndicator() != null ? contractDetails.fundDistributionPolicyIndicator().getName() : "";
+            }
+            if (tickType.equalsIgnoreCase(FUND_ASSET_TYPE)) {
+                return contractDetails.fundAssetType() != null ? contractDetails.fundAssetType().getName() : "";
             }
         }
         return null;

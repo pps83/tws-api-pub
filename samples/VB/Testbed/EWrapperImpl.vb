@@ -146,6 +146,28 @@ Namespace Samples
             Console.WriteLine(vbTab & "MinSize: " & Util.DecimalMaxString(contractDetails.MinSize))
             Console.WriteLine(vbTab & "SizeIncrement: " & Util.DecimalMaxString(contractDetails.SizeIncrement))
             Console.WriteLine(vbTab & "SuggestedSizeIncrement: " & Util.DecimalMaxString(contractDetails.SuggestedSizeIncrement))
+
+            If contractDetails.Contract.SecType = "FUND" Then
+                Console.WriteLine(vbTab & "Fund Data: ")
+                Console.WriteLine(vbTab & vbTab & "FundName: " & contractDetails.FundName)
+                Console.WriteLine(vbTab & vbTab & "FundFamily: " & contractDetails.FundFamily)
+                Console.WriteLine(vbTab & vbTab & "FundType: " & contractDetails.FundType)
+                Console.WriteLine(vbTab & vbTab & "FundFrontLoad: " & contractDetails.FundFrontLoad)
+                Console.WriteLine(vbTab & vbTab & "FundBackLoad: " & contractDetails.FundBackLoad)
+                Console.WriteLine(vbTab & vbTab & "FundBackLoadTimeInterval: " & contractDetails.FundBackLoadTimeInterval)
+                Console.WriteLine(vbTab & vbTab & "FundManagementFee: " & contractDetails.FundManagementFee)
+                Console.WriteLine(vbTab & vbTab & "FundClosed: " & contractDetails.FundClosed)
+                Console.WriteLine(vbTab & vbTab & "FundClosedForNewInvestors: " & contractDetails.FundClosedForNewInvestors)
+                Console.WriteLine(vbTab & vbTab & "FundClosedForNewMoney: " & contractDetails.FundClosedForNewMoney)
+                Console.WriteLine(vbTab & vbTab & "FundNotifyAmount: " & contractDetails.FundNotifyAmount)
+                Console.WriteLine(vbTab & vbTab & "FundMinimumInitialPurchase: " & contractDetails.FundMinimumInitialPurchase)
+                Console.WriteLine(vbTab & vbTab & "FundSubsequentMinimumPurchase: " & contractDetails.FundSubsequentMinimumPurchase)
+                Console.WriteLine(vbTab & vbTab & "FundBlueSkyStates: " & contractDetails.FundBlueSkyStates)
+                Console.WriteLine(vbTab & vbTab & "FundBlueSkyTerritories: " & contractDetails.FundBlueSkyTerritories)
+                Console.WriteLine(vbTab & vbTab & "FundDistributionPolicyIndicator: " & CFundDistributionPolicyIndicator.getFundDistributionPolicyIndicatorName(contractDetails.FundDistributionPolicyIndicator))
+                Console.WriteLine(vbTab & vbTab & "FundAssetType: " & CFundAssetType.getFundAssetTypeName(contractDetails.FundAssetType))
+            End If
+
             printContractDetailsSecIdList(contractDetails.SecIdList)
         End Sub
 

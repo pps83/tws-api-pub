@@ -1,5 +1,5 @@
 """
-Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
@@ -8,6 +8,7 @@ from ibapi.const import UNSET_DECIMAL
 from ibapi.utils import intMaxString
 from ibapi.utils import floatMaxString
 from ibapi.utils import decimalMaxString
+from enum import Enum
 
 """
 SAME_POS    = open/close leg value is same as combo
@@ -165,6 +166,24 @@ class ContractDetails(Object):
         self.nextOptionType = ""
         self.nextOptionPartial = False
         self.notes = ""
+        # FUND values
+        self.fundName = ""
+        self.fundFamily = ""
+        self.fundType = ""
+        self.fundFrontLoad = ""
+        self.fundBackLoad = ""
+        self.fundBackLoadTimeInterval = ""
+        self.fundManagementFee = ""
+        self.fundClosed = False
+        self.fundClosedForNewInvestors = False
+        self.fundClosedForNewMoney = False
+        self.fundNotifyAmount = ""
+        self.fundMinimumInitialPurchase = ""
+        self.fundSubsequentMinimumPurchase = ""
+        self.fundBlueSkyStates = ""
+        self.fundBlueSkyTerritories = ""
+        self.fundDistributionPolicyIndicator = FundDistributionPolicyIndicator.NoneItem
+        self.fundAssetType = FundAssetType.NoneItem
 
     def __str__(self):
         s = ",".join(
@@ -221,3 +240,35 @@ class ContractDescription(Object):
     def __init__(self):
         self.contract = Contract()
         self.derivativeSecTypes = []  # type: list[str]
+
+class FundAssetType(Enum):
+    NoneItem = ("None", "None")
+    Others = ("000", "Others"), 
+    MoneyMarket = ("001", "Money Market")
+    FixedIncome = ("002", "Fixed Income")
+    MultiAsset = ("003", "Multi-asset")
+    Equity = ("004", "Equity")
+    Sector = ("005", "Sector")
+    Guaranteed = ("006", "Guaranteed")
+    Alternative = ("007", "Alternative")
+
+class FundDistributionPolicyIndicator(Enum):
+    NoneItem = ("None", "None")
+    AccumulationFund = ("N", "Accumulation Fund")
+    IncomeFund = ("Y", "Income Fund")
+
+def listOfValues(cls):
+    return list(map(lambda c: c, cls))
+
+def getEnumTypeFromString(cls, stringIn):
+    for item in cls:
+        if item.value[0] == stringIn:
+            return item
+    return listOfValues(cls)[0]
+
+def getEnumTypeName(cls, valueIn):
+    for item in cls:
+        if item == valueIn:
+            return item.value[1]
+    return listOfValues(cls)[0].value[1]
+

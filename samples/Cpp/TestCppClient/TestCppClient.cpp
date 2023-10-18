@@ -642,6 +642,7 @@ void TestCppClient::contractOperations()
 	m_pClient->reqContractDetails(214, ContractSamples::Bond());
 	m_pClient->reqContractDetails(215, ContractSamples::FuturesOnOptions());
 	m_pClient->reqContractDetails(216, ContractSamples::SimpleFuture());
+	m_pClient->reqContractDetails(219, ContractSamples::Fund());
 	//! [reqcontractdetails]
 
 	//! [reqcontractdetailsnews]
@@ -1688,6 +1689,26 @@ void TestCppClient::printContractDetailsMsg(const ContractDetails& contractDetai
 	printf("\tMinSize: %s\n", decimalStringToDisplay(contractDetails.minSize).c_str());
 	printf("\tSizeIncrement: %s\n", decimalStringToDisplay(contractDetails.sizeIncrement).c_str());
 	printf("\tSuggestedSizeIncrement: %s\n", decimalStringToDisplay(contractDetails.suggestedSizeIncrement).c_str());
+	if (contractDetails.contract.secType == "FUND") {
+		printf("\tFund Data: \n");
+		printf("\t\tFundName: %s\n", contractDetails.fundName.c_str());
+		printf("\t\tFundFamily: %s\n", contractDetails.fundFamily.c_str());
+		printf("\t\tFundType: %s\n", contractDetails.fundType.c_str());
+		printf("\t\tFundFrontLoad: %s\n", contractDetails.fundFrontLoad.c_str());
+		printf("\t\tFundBackLoad: %s\n", contractDetails.fundBackLoad.c_str());
+		printf("\t\tFundBackLoadTimeInterval: %s\n", contractDetails.fundBackLoadTimeInterval.c_str());
+		printf("\t\tFundManagementFee: %s\n", contractDetails.fundManagementFee.c_str());
+		printf("\t\tFundClosed: %s\n", contractDetails.fundClosed ? "yes" : "no");
+		printf("\t\tFundClosedForNewInvestors: %s\n", contractDetails.fundClosedForNewInvestors ? "yes" : "no");
+		printf("\t\tFundClosedForNewMoney: %s\n", contractDetails.fundClosedForNewMoney ? "yes" : "no");
+		printf("\t\tFundNotifyAmount: %s\n", contractDetails.fundNotifyAmount.c_str());
+		printf("\t\tFundMinimumInitialPurchase: %s\n", contractDetails.fundMinimumInitialPurchase.c_str());
+		printf("\t\tFundSubsequentMinimumPurchase: %s\n", contractDetails.fundSubsequentMinimumPurchase.c_str());
+		printf("\t\tFundBlueSkyStates: %s\n", contractDetails.fundBlueSkyStates.c_str());
+		printf("\t\tFundBlueSkyTerritories: %s\n", contractDetails.fundBlueSkyTerritories.c_str());
+		printf("\t\tFundDistributionPolicyIndicator: %s\n", Utils::getFundDistributionPolicyIndicatorName(contractDetails.fundDistributionPolicyIndicator).c_str());
+		printf("\t\tFundAssetType: %s\n", Utils::getFundAssetTypeName(contractDetails.fundAssetType).c_str());
+	}
 	printContractDetailsSecIdList(contractDetails.secIdList);
 }
 

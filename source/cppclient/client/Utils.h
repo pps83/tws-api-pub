@@ -5,6 +5,7 @@
 #define TWS_API_CLIENT_UTILS_H
 
 #include <string>
+#include "CommonDefs.h"
 
 class Utils {
 
@@ -13,6 +14,8 @@ public:
     static bool isPegBenchOrder(std::string orderType);
     static bool isPegMidOrder(std::string orderType);
     static bool isPegBestOrder(std::string orderType);
+    static FundDistributionPolicyIndicator getFundDistributionPolicyIndicator(std::string value);
+    static FundAssetType getFundAssetType(std::string value);
 };
 
 #endif

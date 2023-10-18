@@ -487,6 +487,7 @@ Module MainModule
         client.reqContractDetails(214, ContractSamples.USStockAtSmart())
         client.reqContractDetails(215, ContractSamples.CryptoContract())
         client.reqContractDetails(216, ContractSamples.ByIssuerId())
+        client.reqContractDetails(219, ContractSamples.FundContract())
         '! [reqcontractdetails]
 
         '! [reqcontractdetailsnews]

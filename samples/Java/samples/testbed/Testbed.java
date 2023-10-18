@@ -573,6 +573,7 @@ public class Testbed {
 		client.reqContractDetails(215, ContractSamples.USStockAtSmart());
 		client.reqContractDetails(216, ContractSamples.CryptoContract());
 		client.reqContractDetails(217, ContractSamples.ByIssuerId());
+		client.reqContractDetails(218, ContractSamples.Fund());
 		//! [reqcontractdetails]
 
 		//! [reqmatchingsymbols]

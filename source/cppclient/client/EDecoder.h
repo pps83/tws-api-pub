@@ -136,12 +136,13 @@ const int MIN_SERVER_VER_HMDS_MARKET_DATA_IN_SHARES  = 175;
 const int MIN_SERVER_VER_BOND_ISSUERID               = 176;
 const int MIN_SERVER_VER_FA_PROFILE_DESUPPORT        = 177;
 const int MIN_SERVER_VER_PENDING_PRICE_REVISION      = 178;
+const int MIN_SERVER_VER_FUND_DATA_FIELDS            = 179;
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_PENDING_PRICE_REVISION;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_FUND_DATA_FIELDS;
 
 
 // incoming msg id's
