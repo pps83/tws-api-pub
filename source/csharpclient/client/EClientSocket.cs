@@ -7,6 +7,7 @@ using System.Linq;
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace IBApi
@@ -19,7 +20,7 @@ namespace IBApi
     public class EClientSocket : EClient, EClientMsgSink
     {
         private int port;
-        private TcpClient tcpClient;
+        internal TcpClient tcpClient;
 
         public EClientSocket(EWrapper wrapper, EReaderSignal eReaderSignal) :
             base(wrapper) => this.eReaderSignal = eReaderSignal;
@@ -69,6 +70,7 @@ namespace IBApi
         protected virtual Stream createClientStream(string host, int port)
         {
             tcpClient = new TcpClient(host, port);
+            tcpClient.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.KeepAlive, true);
             return tcpClient.GetStream();
         }
 
@@ -196,40 +198,9 @@ namespace IBApi
             base.eDisconnect(resetState);
         }
 
-        public override bool IsConnected()
+        public bool Poll(int timeout)
         {
-            IPGlobalProperties ipProperties = IPGlobalProperties.GetIPGlobalProperties();
-
-            try
-            {
-                TcpConnectionInformation[] tcpConnections = IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpConnections().Where(x => x.LocalEndPoint.Equals(tcpClient.Client.LocalEndPoint) && x.RemoteEndPoint.Equals(tcpClient.Client.RemoteEndPoint)).ToArray();
-                if (tcpConnections != null && tcpConnections.Length > 0)
-                {
-                    TcpState stateOfConnection = tcpConnections.First().State;
-                    if (stateOfConnection == TcpState.Established)
-                    {
-                        isConnected = true;
-                    }
-                    else
-                    {
-                        isConnected = false;
-                        wrapper.connectionClosed();
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                if (e is ObjectDisposedException || e is NullReferenceException)
-                {
-                    isConnected = false;
-                    wrapper.connectionClosed();
-                }
-                else
-                {
-                    wrapper.error(e);
-                }
-            }
-            return isConnected;
+            return tcpClient.Client.Poll(timeout, SelectMode.SelectRead);
         }
     }
 }

@@ -37,14 +37,22 @@ namespace IBApi
                     {
                         while (eClientSocket.IsConnected())
                         {
-                            if (!eClientSocket.IsDataAvailable())
+                            if (!eClientSocket.IsDataAvailable() && !eClientSocket.Poll(1000))
                             {
                                 Thread.Sleep(1);
                                 continue;
                             }
-
-                            if (!putMessageToQueue()) break;
+                            if (!putMessageToQueue())
+                            {
+                                eClientSocket.eDisconnect();
+                                break;
+                            }
                         }
+                    }
+                    catch (EndOfStreamException e) 
+                    {
+                        eClientSocket.Wrapper.error(e.Message);
+                        eClientSocket.eDisconnect();
                     }
                     catch (Exception ex)
                     {

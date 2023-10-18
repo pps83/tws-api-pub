@@ -92,7 +92,7 @@ namespace IBApi
          * Note: This function is not automatically invoked and must be by the API client.
          * @returns true if connection has been established, false if it has not.
          */
-        public virtual bool IsConnected() => isConnected;
+        public bool IsConnected() => isConnected;
 
         public string ServerTime { get; protected set; }
 
