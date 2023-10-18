@@ -20,7 +20,7 @@ namespace IBApi
     public class EClientSocket : EClient, EClientMsgSink
     {
         private int port;
-        internal TcpClient tcpClient;
+        private TcpClient tcpClient;
 
         public EClientSocket(EWrapper wrapper, EReaderSignal eReaderSignal) :
             base(wrapper) => this.eReaderSignal = eReaderSignal;
