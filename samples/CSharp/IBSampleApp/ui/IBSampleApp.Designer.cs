@@ -36,13 +36,13 @@ namespace IBSampleApp
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(IBSampleAppDialog));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea4 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend4 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.connectButton = new System.Windows.Forms.Button();
             this.clientid_CT = new System.Windows.Forms.TextBox();
             this.cliet_label_CT = new System.Windows.Forms.Label();
@@ -468,6 +468,18 @@ namespace IBSampleApp
             this.newOrderLink = new System.Windows.Forms.LinkLabel();
             this.executionsGroup = new System.Windows.Forms.GroupBox();
             this.tradeLogGrid = new System.Windows.Forms.DataGridView();
+            this.ExecutionId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dateTimeExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.accountExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn8 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.actionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.quantityExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.descriptionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.priceExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.commissionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.RealizedPnL = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.LastLiquidity = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.PendingPriceRevision = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.liveOrdersGroup = new System.Windows.Forms.GroupBox();
             this.liveOrdersGrid = new System.Windows.Forms.DataGridView();
             this.permIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -734,18 +746,8 @@ namespace IBSampleApp
             this.labelWshConId = new System.Windows.Forms.Label();
             this.button6 = new System.Windows.Forms.Button();
             this.dataGridViewWsh = new System.Windows.Forms.DataGridView();
-            this.ExecutionId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dateTimeExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.accountExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn8 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.actionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.quantityExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.descriptionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.priceExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.commissionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.RealizedPnL = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.LastLiquidity = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.PendingPriceRevision = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.optionManualOrderTime = new System.Windows.Forms.TextBox();
+            this.optionManualOrderTimeLabel = new System.Windows.Forms.Label();
             this.comboTab.SuspendLayout();
             this.comboDeltaNeutralBox.SuspendLayout();
             this.comboLegsBox.SuspendLayout();
@@ -2579,6 +2581,8 @@ namespace IBSampleApp
             // optionsTab
             // 
             this.optionsTab.BackColor = System.Drawing.Color.LightGray;
+            this.optionsTab.Controls.Add(this.optionManualOrderTime);
+            this.optionsTab.Controls.Add(this.optionManualOrderTimeLabel);
             this.optionsTab.Controls.Add(this.optionExchange);
             this.optionsTab.Controls.Add(this.optionExerciseQuan);
             this.optionsTab.Controls.Add(this.optionExchangeLabel);
@@ -2595,18 +2599,17 @@ namespace IBSampleApp
             this.optionsTab.Size = new System.Drawing.Size(1248, 448);
             this.optionsTab.TabIndex = 7;
             this.optionsTab.Text = "Option exercising";
-            this.optionsTab.Click += new System.EventHandler(this.optionsTab_Click);
             // 
             // optionExchange
             // 
-            this.optionExchange.Location = new System.Drawing.Point(1041, 77);
+            this.optionExchange.Location = new System.Drawing.Point(1064, 77);
             this.optionExchange.Name = "optionExchange";
             this.optionExchange.Size = new System.Drawing.Size(100, 20);
             this.optionExchange.TabIndex = 12;
             // 
             // optionExerciseQuan
             // 
-            this.optionExerciseQuan.Location = new System.Drawing.Point(1041, 52);
+            this.optionExerciseQuan.Location = new System.Drawing.Point(1064, 52);
             this.optionExerciseQuan.Name = "optionExerciseQuan";
             this.optionExerciseQuan.Size = new System.Drawing.Size(100, 20);
             this.optionExerciseQuan.TabIndex = 8;
@@ -2715,7 +2718,7 @@ namespace IBSampleApp
             // 
             this.overrideOption.AutoSize = true;
             this.overrideOption.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.overrideOption.Location = new System.Drawing.Point(1075, 103);
+            this.overrideOption.Location = new System.Drawing.Point(1098, 103);
             this.overrideOption.Name = "overrideOption";
             this.overrideOption.Size = new System.Drawing.Size(66, 17);
             this.overrideOption.TabIndex = 7;
@@ -2724,7 +2727,7 @@ namespace IBSampleApp
             // 
             // lapseOption
             // 
-            this.lapseOption.Location = new System.Drawing.Point(980, 155);
+            this.lapseOption.Location = new System.Drawing.Point(980, 193);
             this.lapseOption.Name = "lapseOption";
             this.lapseOption.Size = new System.Drawing.Size(75, 23);
             this.lapseOption.TabIndex = 6;
@@ -2734,7 +2737,7 @@ namespace IBSampleApp
             // 
             // exerciseOption
             // 
-            this.exerciseOption.Location = new System.Drawing.Point(980, 126);
+            this.exerciseOption.Location = new System.Drawing.Point(980, 164);
             this.exerciseOption.Name = "exerciseOption";
             this.exerciseOption.Size = new System.Drawing.Size(75, 23);
             this.exerciseOption.TabIndex = 5;
@@ -4896,6 +4899,76 @@ namespace IBSampleApp
             this.tradeLogGrid.Size = new System.Drawing.Size(946, 118);
             this.tradeLogGrid.TabIndex = 0;
             // 
+            // ExecutionId
+            // 
+            this.ExecutionId.HeaderText = "Execution ID";
+            this.ExecutionId.Name = "ExecutionId";
+            this.ExecutionId.ReadOnly = true;
+            // 
+            // dateTimeExecColumn
+            // 
+            this.dateTimeExecColumn.HeaderText = "Date/Time";
+            this.dateTimeExecColumn.Name = "dateTimeExecColumn";
+            this.dateTimeExecColumn.ReadOnly = true;
+            // 
+            // accountExecColumn
+            // 
+            this.accountExecColumn.HeaderText = "Account";
+            this.accountExecColumn.Name = "accountExecColumn";
+            this.accountExecColumn.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn8
+            // 
+            this.dataGridViewTextBoxColumn8.HeaderText = "Model Code";
+            this.dataGridViewTextBoxColumn8.Name = "dataGridViewTextBoxColumn8";
+            // 
+            // actionExecColumn
+            // 
+            this.actionExecColumn.HeaderText = "Action";
+            this.actionExecColumn.Name = "actionExecColumn";
+            this.actionExecColumn.ReadOnly = true;
+            // 
+            // quantityExecColumn
+            // 
+            this.quantityExecColumn.HeaderText = "Quantity";
+            this.quantityExecColumn.Name = "quantityExecColumn";
+            this.quantityExecColumn.ReadOnly = true;
+            // 
+            // descriptionExecColumn
+            // 
+            this.descriptionExecColumn.HeaderText = "Description";
+            this.descriptionExecColumn.Name = "descriptionExecColumn";
+            this.descriptionExecColumn.ReadOnly = true;
+            // 
+            // priceExecColumn
+            // 
+            this.priceExecColumn.HeaderText = "Price";
+            this.priceExecColumn.Name = "priceExecColumn";
+            this.priceExecColumn.ReadOnly = true;
+            // 
+            // commissionExecColumn
+            // 
+            this.commissionExecColumn.HeaderText = "Commissions";
+            this.commissionExecColumn.Name = "commissionExecColumn";
+            this.commissionExecColumn.ReadOnly = true;
+            // 
+            // RealizedPnL
+            // 
+            this.RealizedPnL.HeaderText = "RealizedPnL";
+            this.RealizedPnL.Name = "RealizedPnL";
+            this.RealizedPnL.ReadOnly = true;
+            // 
+            // LastLiquidity
+            // 
+            this.LastLiquidity.HeaderText = "Last Liquidity";
+            this.LastLiquidity.Name = "LastLiquidity";
+            this.LastLiquidity.ReadOnly = true;
+            // 
+            // PendingPriceRevision
+            // 
+            this.PendingPriceRevision.HeaderText = "Pending Price Revision";
+            this.PendingPriceRevision.Name = "PendingPriceRevision";
+            // 
             // liveOrdersGroup
             // 
             this.liveOrdersGroup.Controls.Add(this.liveOrdersGrid);
@@ -5265,14 +5338,14 @@ namespace IBSampleApp
             this.askBookPrice,
             this.askBookSize,
             this.askBookMaker});
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.deepBookGrid.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.deepBookGrid.DefaultCellStyle = dataGridViewCellStyle1;
             this.deepBookGrid.Location = new System.Drawing.Point(4, 19);
             this.deepBookGrid.Name = "deepBookGrid";
             this.deepBookGrid.ReadOnly = true;
@@ -5418,27 +5491,27 @@ namespace IBSampleApp
             this.historicalChart.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.historicalChart.BackImageTransparentColor = System.Drawing.Color.Silver;
             this.historicalChart.BackSecondaryColor = System.Drawing.Color.Silver;
-            chartArea3.AxisX.MajorGrid.Enabled = false;
-            chartArea3.AxisX.MajorTickMark.Enabled = false;
-            chartArea3.AxisY.IsStartedFromZero = false;
-            chartArea3.Name = "ChartArea1";
-            chartArea3.Position.Auto = false;
-            chartArea3.Position.Height = 100F;
-            chartArea3.Position.Width = 100F;
-            this.historicalChart.ChartAreas.Add(chartArea3);
-            legend3.Name = "Legend1";
-            this.historicalChart.Legends.Add(legend3);
+            chartArea1.AxisX.MajorGrid.Enabled = false;
+            chartArea1.AxisX.MajorTickMark.Enabled = false;
+            chartArea1.AxisY.IsStartedFromZero = false;
+            chartArea1.Name = "ChartArea1";
+            chartArea1.Position.Auto = false;
+            chartArea1.Position.Height = 100F;
+            chartArea1.Position.Width = 100F;
+            this.historicalChart.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            this.historicalChart.Legends.Add(legend1);
             this.historicalChart.Location = new System.Drawing.Point(529, 3);
             this.historicalChart.Name = "historicalChart";
-            series3.ChartArea = "ChartArea1";
-            series3.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
-            series3.IsVisibleInLegend = false;
-            series3.IsXValueIndexed = true;
-            series3.Legend = "Legend1";
-            series3.Name = "Series1";
-            series3.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
-            series3.YValuesPerPoint = 4;
-            this.historicalChart.Series.Add(series3);
+            series1.ChartArea = "ChartArea1";
+            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
+            series1.IsVisibleInLegend = false;
+            series1.IsXValueIndexed = true;
+            series1.Legend = "Legend1";
+            series1.Name = "Series1";
+            series1.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
+            series1.YValuesPerPoint = 4;
+            this.historicalChart.Series.Add(series1);
             this.historicalChart.Size = new System.Drawing.Size(699, 199);
             this.historicalChart.TabIndex = 0;
             this.historicalChart.Text = "Historical Data";
@@ -5545,26 +5618,26 @@ namespace IBSampleApp
             this.rtBarsChart.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.rtBarsChart.BackImageTransparentColor = System.Drawing.Color.Silver;
             this.rtBarsChart.BackSecondaryColor = System.Drawing.Color.Silver;
-            chartArea4.AxisX.MajorGrid.Enabled = false;
-            chartArea4.AxisX.MajorTickMark.Enabled = false;
-            chartArea4.AxisY.IsStartedFromZero = false;
-            chartArea4.Name = "ChartArea1";
-            chartArea4.Position.Auto = false;
-            chartArea4.Position.Height = 100F;
-            chartArea4.Position.Width = 100F;
-            this.rtBarsChart.ChartAreas.Add(chartArea4);
-            legend4.Name = "Legend1";
-            this.rtBarsChart.Legends.Add(legend4);
+            chartArea2.AxisX.MajorGrid.Enabled = false;
+            chartArea2.AxisX.MajorTickMark.Enabled = false;
+            chartArea2.AxisY.IsStartedFromZero = false;
+            chartArea2.Name = "ChartArea1";
+            chartArea2.Position.Auto = false;
+            chartArea2.Position.Height = 100F;
+            chartArea2.Position.Width = 100F;
+            this.rtBarsChart.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            this.rtBarsChart.Legends.Add(legend2);
             this.rtBarsChart.Location = new System.Drawing.Point(531, 4);
             this.rtBarsChart.Name = "rtBarsChart";
-            series4.ChartArea = "ChartArea1";
-            series4.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
-            series4.IsVisibleInLegend = false;
-            series4.Legend = "Legend1";
-            series4.Name = "Series1";
-            series4.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
-            series4.YValuesPerPoint = 4;
-            this.rtBarsChart.Series.Add(series4);
+            series2.ChartArea = "ChartArea1";
+            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
+            series2.IsVisibleInLegend = false;
+            series2.Legend = "Legend1";
+            series2.Name = "Series1";
+            series2.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
+            series2.YValuesPerPoint = 4;
+            this.rtBarsChart.Series.Add(series2);
             this.rtBarsChart.Size = new System.Drawing.Size(699, 199);
             this.rtBarsChart.TabIndex = 2;
             this.rtBarsChart.Text = "Historical Data";
@@ -7646,75 +7719,21 @@ namespace IBSampleApp
             this.dataGridViewWsh.Size = new System.Drawing.Size(593, 442);
             this.dataGridViewWsh.TabIndex = 9;
             // 
-            // ExecutionId
+            // optionManualOrderTime
             // 
-            this.ExecutionId.HeaderText = "Execution ID";
-            this.ExecutionId.Name = "ExecutionId";
-            this.ExecutionId.ReadOnly = true;
+            this.optionManualOrderTime.Location = new System.Drawing.Point(1063, 126);
+            this.optionManualOrderTime.Name = "optionManualOrderTime";
+            this.optionManualOrderTime.Size = new System.Drawing.Size(100, 20);
+            this.optionManualOrderTime.TabIndex = 14;
             // 
-            // dateTimeExecColumn
+            // optionManualOrderTimeLabel
             // 
-            this.dateTimeExecColumn.HeaderText = "Date/Time";
-            this.dateTimeExecColumn.Name = "dateTimeExecColumn";
-            this.dateTimeExecColumn.ReadOnly = true;
-            // 
-            // accountExecColumn
-            // 
-            this.accountExecColumn.HeaderText = "Account";
-            this.accountExecColumn.Name = "accountExecColumn";
-            this.accountExecColumn.ReadOnly = true;
-            // 
-            // dataGridViewTextBoxColumn8
-            // 
-            this.dataGridViewTextBoxColumn8.HeaderText = "Model Code";
-            this.dataGridViewTextBoxColumn8.Name = "dataGridViewTextBoxColumn8";
-            // 
-            // actionExecColumn
-            // 
-            this.actionExecColumn.HeaderText = "Action";
-            this.actionExecColumn.Name = "actionExecColumn";
-            this.actionExecColumn.ReadOnly = true;
-            // 
-            // quantityExecColumn
-            // 
-            this.quantityExecColumn.HeaderText = "Quantity";
-            this.quantityExecColumn.Name = "quantityExecColumn";
-            this.quantityExecColumn.ReadOnly = true;
-            // 
-            // descriptionExecColumn
-            // 
-            this.descriptionExecColumn.HeaderText = "Description";
-            this.descriptionExecColumn.Name = "descriptionExecColumn";
-            this.descriptionExecColumn.ReadOnly = true;
-            // 
-            // priceExecColumn
-            // 
-            this.priceExecColumn.HeaderText = "Price";
-            this.priceExecColumn.Name = "priceExecColumn";
-            this.priceExecColumn.ReadOnly = true;
-            // 
-            // commissionExecColumn
-            // 
-            this.commissionExecColumn.HeaderText = "Commissions";
-            this.commissionExecColumn.Name = "commissionExecColumn";
-            this.commissionExecColumn.ReadOnly = true;
-            // 
-            // RealizedPnL
-            // 
-            this.RealizedPnL.HeaderText = "RealizedPnL";
-            this.RealizedPnL.Name = "RealizedPnL";
-            this.RealizedPnL.ReadOnly = true;
-            // 
-            // LastLiquidity
-            // 
-            this.LastLiquidity.HeaderText = "Last Liquidity";
-            this.LastLiquidity.Name = "LastLiquidity";
-            this.LastLiquidity.ReadOnly = true;
-            // 
-            // PendingPriceRevision
-            // 
-            this.PendingPriceRevision.HeaderText = "Pending Price Revision";
-            this.PendingPriceRevision.Name = "PendingPriceRevision";
+            this.optionManualOrderTimeLabel.AutoSize = true;
+            this.optionManualOrderTimeLabel.Location = new System.Drawing.Point(979, 129);
+            this.optionManualOrderTimeLabel.Name = "optionManualOrderTimeLabel";
+            this.optionManualOrderTimeLabel.Size = new System.Drawing.Size(74, 13);
+            this.optionManualOrderTimeLabel.TabIndex = 13;
+            this.optionManualOrderTimeLabel.Text = "Man Ord Time";
             // 
             // IBSampleAppDialog
             // 
@@ -8627,6 +8646,8 @@ namespace IBSampleApp
         private System.Windows.Forms.DataGridViewTextBoxColumn RealizedPnL;
         private System.Windows.Forms.DataGridViewTextBoxColumn LastLiquidity;
         private System.Windows.Forms.DataGridViewTextBoxColumn PendingPriceRevision;
+        private System.Windows.Forms.TextBox optionManualOrderTime;
+        private System.Windows.Forms.Label optionManualOrderTimeLabel;
     }
 }
 

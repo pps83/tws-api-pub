@@ -2422,7 +2422,7 @@ void EClient::replaceFA(int reqId, faDataType pFaDataType, const std::string& cx
 
 void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
                               int exerciseAction, int exerciseQuantity,
-                              const std::string& account, int override)
+                              const std::string& account, int override, const std::string& manualOrderTime)
 {
     // not connected?
     if( !isConnected()) {
@@ -2442,6 +2442,12 @@ void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
                 "  It does not support conId, multiplier and tradingClass parameters in exerciseOptions.", "");
             return;
         }
+    }
+
+    if (m_serverVersion < MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS && !manualOrderTime.empty()) {
+        m_pEWrapper->error(tickerId, UPDATE_TWS.code(), UPDATE_TWS.msg() +
+            "  It does not support manual order time parameter in exerciseOptions.", "");
+        return;
     }
 
     std::stringstream msg;
@@ -2474,6 +2480,9 @@ void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
         ENCODE_FIELD( exerciseQuantity);
         ENCODE_FIELD( account);
         ENCODE_FIELD( override);
+        if (m_serverVersion >= MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS) {
+            ENCODE_FIELD( manualOrderTime);
+        }
     }
     catch (EClientException& ex) {
         m_pEWrapper->error(tickerId, ex.error().code(), ex.error().msg() + ex.text(), "");

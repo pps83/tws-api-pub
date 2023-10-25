@@ -1110,7 +1110,7 @@ class TestApp(TestWrapper, TestClient):
         # Exercising options
         # ! [exercise_options]
         self.exerciseOptions(5003, ContractSamples.OptionWithTradingClass(), 1,
-                             1, self.account, 1)
+                             1, self.account, 1, "20231018-12:00:00")
         # ! [exercise_options]
 
     @printWhenExecuting

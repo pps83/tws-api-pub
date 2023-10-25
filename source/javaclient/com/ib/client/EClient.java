@@ -304,9 +304,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_FA_PROFILE_DESUPPORT = 177;
     protected static final int MIN_SERVER_VER_PENDING_PRICE_REVISION = 178;
     protected static final int MIN_SERVER_VER_FUND_DATA_FIELDS = 179;
+    protected static final int MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS = 180;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_FUND_DATA_FIELDS; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS; // ditto
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler
@@ -1314,7 +1315,7 @@ public abstract class EClient {
 
     public synchronized void exerciseOptions( int tickerId, Contract contract,
                                               int exerciseAction, int exerciseQuantity,
-                                              String account, int override) {
+                                              String account, int override, String manualOrderTime) {
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -1336,6 +1337,12 @@ public abstract class EClient {
                           "  It does not support conId and tradingClass parameters in exerciseOptions.");
                       return;
                 }
+            }
+
+            if (m_serverVersion < MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS && !IsEmpty(manualOrderTime)) {
+                  error(tickerId, EClientErrors.UPDATE_TWS,
+                      "  It does not support manual order time parameter in exerciseOptions.");
+                  return;
             }
 
             Builder b = prepareBuffer(); 
@@ -1364,6 +1371,9 @@ public abstract class EClient {
             b.send(exerciseQuantity);
             b.send(account);
             b.send(override);
+            if (m_serverVersion >= MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS) {
+                b.send(manualOrderTime);
+            }
 
             closeAndSend(b);
         }

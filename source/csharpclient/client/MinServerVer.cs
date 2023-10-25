@@ -132,5 +132,6 @@ namespace IBApi
         public const int MIN_SERVER_VER_FA_PROFILE_DESUPPORT = 177;
         public const int MIN_SERVER_VER_PENDING_PRICE_REVISION = 178;
         public const int MIN_SERVER_VER_FUND_DATA_FIELDS = 179;
+        public const int MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS = 180;
     }
 }

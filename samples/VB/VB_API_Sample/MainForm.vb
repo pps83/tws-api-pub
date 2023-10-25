@@ -1584,7 +1584,7 @@ Friend Class MainForm
             ' TODO: get account in a less convoluted way
             m_api.exerciseOptions(m_dlgOrder.orderId, m_contractInfo,
                             m_dlgOrder.exerciseAction, m_dlgOrder.exerciseQuantity,
-                            m_orderInfo.Account, m_dlgOrder.exerciseOverride)
+                            m_orderInfo.Account, m_dlgOrder.exerciseOverride, m_dlgOrderAttribs.getManualOrderTime())
         End If
 
     End Sub

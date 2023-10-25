@@ -625,7 +625,7 @@ void TestCppClient::optionsOperations()
 
 	//! [exercise_options]
 	//** Exercising options ***
-	m_pClient->exerciseOptions(5003, ContractSamples::OptionWithTradingClass(), 1, 1, "", 1);
+	m_pClient->exerciseOptions(5003, ContractSamples::OptionWithTradingClass(), 1, 1, "", 1, "20231018-12:00:00");
 	//! [exercise_options]
 
 	m_state = ST_OPTIONSOPERATIONS_ACK;

@@ -254,9 +254,6 @@ namespace TWSLib
         void placeOrderEx(int orderId, IContract contract, IOrder order);
         [DispId(104)]
         void reqExecutionsEx(int reqId, IExecutionFilter filter);
-        [DispId(105)]
-        void exerciseOptionsEx(int tickerId, IContract contract, int exerciseAction,
-           int exerciseQuantity, string account, int @override);
         [DispId(106)]
         void reqHistoricalDataEx(int tickerId, IContract contract, string endDateTime,
            string duration, string barSize, string whatToShow, bool useRTH, int formatDate, bool keepUpToDate, ITagValueList options);
@@ -384,6 +381,9 @@ namespace TWSLib
         void cancelOrder(int reqId, string manualOrderCancelTime);
         [DispId(241)]
         IWshEventData createWshEventData();
+        [DispId(242)]
+        void exerciseOptionsEx(int tickerId, IContract contract, int exerciseAction,
+           int exerciseQuantity, string account, int @override, string manualOrderTime);
         #endregion
     }
 }

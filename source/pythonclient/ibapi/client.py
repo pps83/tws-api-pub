@@ -113,6 +113,7 @@ from ibapi.server_versions import (
     MIN_SERVER_VER_WSHE_CALENDAR,
     MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS,
     MIN_SERVER_VER_USER_INFO,
+    MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS
 )
 
 from ibapi.utils import ClientException, log_
@@ -1006,6 +1007,7 @@ class EClient(object):
         exerciseQuantity: int,
         account: str,
         override: int,
+        manualOrderTime: str
     ):
         """reqId:TickerId - The ticker id. multipleust be a unique value.
         contract:Contract - This structure contains a description of the
@@ -1020,7 +1022,8 @@ class EClient(object):
             option is not in-the-money, by natural action the option would not
             exercise. If you have override set to "yes" the natural action would
              be overridden and the out-of-the money option would be exercised.
-            Values are: 0 = no, 1 = yes."""
+            Values are: 0 = no, 1 = yes.
+        manualOrderTime:str - manual order time"""
 
         self.logRequest(current_fn_name(), vars())
 
@@ -1029,14 +1032,23 @@ class EClient(object):
             return
 
         if self.serverVersion() < MIN_SERVER_VER_TRADING_CLASS:
-            if contract.tradingClass:
+            if contract.tradingClass or contract.conId > 0:
                 self.wrapper.error(
                     reqId,
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
-                    + "  It does not support conId, multiplier, tradingClass parameter in exerciseOptions.",
+                    + "  It does not support conId and tradingClass parameters in exerciseOptions.",
                 )
                 return
+
+        if self.serverVersion() < MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS and manualOrderTime:
+            self.wrapper.error(
+                reqId,
+                UPDATE_TWS.code(),
+                UPDATE_TWS.msg()
+                + "  It does not support manual order time parameter in exerciseOptions.",
+            )
+            return
 
         try:
             VERSION = 2
@@ -1074,6 +1086,10 @@ class EClient(object):
                 make_field(account),
                 make_field(override),
             ]
+            if self.serverVersion() >= MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS:
+                fields += [
+                    make_field(manualOrderTime),
+                ]
 
             msg = "".join(fields)
 
