@@ -64,7 +64,7 @@ template<>
 void EClient::EncodeField<Decimal>(std::ostream& os, Decimal decimalValue)
 {
     char str[128];
-    snprintf(str, sizeof(str), "%s", decimalToString(decimalValue).c_str());
+    snprintf(str, sizeof(str), "%s", DecimalFunctions::decimalToString(decimalValue).c_str());
 
     EncodeField<const char*>(os, str);
 }

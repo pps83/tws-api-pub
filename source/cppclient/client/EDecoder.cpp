@@ -2741,7 +2741,7 @@ bool EDecoder::DecodeField(Decimal& decimalValue, const char*& ptr, const char* 
 	const char* fieldEnd = FindFieldEnd(fieldBeg, endPtr);
 	if (!fieldEnd)
 		return false;
-	decimalValue = stringToDecimal(fieldBeg);
+	decimalValue = DecimalFunctions::stringToDecimal(fieldBeg);
 	ptr = ++fieldEnd;
 	return true;
 }
