@@ -40,7 +40,6 @@ namespace IBApi
                         {
                             if (eClientSocket.IsDataAvailable() && !putMessageToQueue())
                             {
-                                // if we break we need to disconnect of course.
                                 eClientSocket.eDisconnect();
                                 break;
                             }
