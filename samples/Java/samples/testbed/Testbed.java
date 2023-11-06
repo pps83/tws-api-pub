@@ -573,6 +573,7 @@ public class Testbed {
 		client.reqContractDetails(215, ContractSamples.USStockAtSmart());
 		client.reqContractDetails(216, ContractSamples.CryptoContract());
 		client.reqContractDetails(217, ContractSamples.ByIssuerId());
+		client.reqContractDetails(218, ContractSamples.Fund());
 		//! [reqcontractdetails]
 
 		//! [reqmatchingsymbols]
@@ -906,7 +907,7 @@ public class Testbed {
 		
 		//! [exercise_options]
 		//** Exercising options ***
-		client.exerciseOptions(5003, ContractSamples.OptionWithTradingClass(), 1, 1, "", 1);
+		client.exerciseOptions(5003, ContractSamples.OptionWithTradingClass(), 1, 1, "", 1, "20231018-12:00:00");
 		//! [exercise_options]
 	}
 

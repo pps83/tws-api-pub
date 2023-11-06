@@ -552,7 +552,7 @@ namespace Samples
             client.cancelCalculateOptionPrice(5002);
             /*** Exercising options ***/
             //! [exercise_options]
-            client.exerciseOptions(5003, ContractSamples.OptionWithTradingClass(), 1, 1, null, 1);
+            client.exerciseOptions(5003, ContractSamples.OptionWithTradingClass(), 1, 1, null, 1, "20231018-12:00:00");
             //! [exercise_options]
         }
 
@@ -567,6 +567,7 @@ namespace Samples
             client.reqContractDetails(214, ContractSamples.USStockAtSmart());
             client.reqContractDetails(215, ContractSamples.CryptoContract());
             client.reqContractDetails(216, ContractSamples.ByIssuerId()); 
+            client.reqContractDetails(217, ContractSamples.Fund());
             //! [reqcontractdetails]
 
             Thread.Sleep(2000);

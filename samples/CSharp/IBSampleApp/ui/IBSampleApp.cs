@@ -936,19 +936,16 @@ namespace IBSampleApp
         {
             int ovrd = overrideOption.Checked == true ? 1 : 0;
             string exchange = optionExchange.Text;
-            optionsManager.ExerciseOptions(ovrd, int.Parse(optionExerciseQuan.Text), exchange, 1);
+            string manualOrderTime = optionManualOrderTime.Text;
+            optionsManager.ExerciseOptions(ovrd, int.Parse(optionExerciseQuan.Text), exchange, 1, manualOrderTime);
         }
 
         private void lapseOption_Click(object sender, EventArgs e)
         {
             int ovrd = overrideOption.Checked == true ? 1 : 0;
             string exchange = optionExchange.Text;
-            optionsManager.ExerciseOptions(ovrd, int.Parse(optionExerciseQuan.Text), exchange, 2);
-        }
-
-        private void optionsTab_Click(object sender, EventArgs e)
-        {
-
+            string manualOrderTime = optionManualOrderTime.Text;
+            optionsManager.ExerciseOptions(ovrd, int.Parse(optionExerciseQuan.Text), exchange, 2, manualOrderTime);
         }
 
         private void buttonRequestPositionsMulti_Click(object sender, EventArgs e)

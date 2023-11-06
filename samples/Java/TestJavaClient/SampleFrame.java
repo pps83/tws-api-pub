@@ -828,7 +828,8 @@ class SampleFrame extends JFrame implements EWrapper {
         // cancel order
         m_client.exerciseOptions( m_orderDlg.id(), m_orderDlg.contract(),
                                   m_orderDlg.m_exerciseAction, m_orderDlg.m_exerciseQuantity,
-                                  m_orderDlg.m_order.account(), m_orderDlg.m_override);
+                                  m_orderDlg.m_order.account(), m_orderDlg.m_override,
+                                  m_extOrdDlg.manualOrderTime());
     }
 
     private void onCancelOrder() {

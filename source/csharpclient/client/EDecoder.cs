@@ -1589,7 +1589,26 @@ namespace IBApi
                 contract.SizeIncrement = ReadDecimal();
                 contract.SuggestedSizeIncrement = ReadDecimal();
             }
-
+            if (serverVersion >= MinServerVer.MIN_SERVER_VER_FUND_DATA_FIELDS && contract.Contract.SecType == "FUND")
+            {
+                contract.FundName = ReadString();
+                contract.FundFamily = ReadString();
+                contract.FundType = ReadString();
+                contract.FundFrontLoad = ReadString();
+                contract.FundBackLoad = ReadString();
+                contract.FundBackLoadTimeInterval = ReadString();
+                contract.FundManagementFee = ReadString();
+                contract.FundClosed = ReadBoolFromInt();
+                contract.FundClosedForNewInvestors = ReadBoolFromInt();
+                contract.FundClosedForNewMoney = ReadBoolFromInt();
+                contract.FundNotifyAmount = ReadString();
+                contract.FundMinimumInitialPurchase = ReadString();
+                contract.FundSubsequentMinimumPurchase = ReadString();
+                contract.FundBlueSkyStates = ReadString();
+                contract.FundBlueSkyTerritories = ReadString();
+                contract.FundDistributionPolicyIndicator = CFundDistributionPolicyIndicator.getFundDistributionPolicyIndicator(ReadString());
+                contract.FundAssetType = CFundAssetType.getFundAssetType(ReadString());
+            }
             eWrapper.contractDetails(requestId, contract);
         }
 

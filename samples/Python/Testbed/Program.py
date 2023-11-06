@@ -37,6 +37,7 @@ from AvailableAlgoParams import AvailableAlgoParams
 from ScannerSubscriptionSamples import ScannerSubscriptionSamples
 from FaAllocationSamples import FaAllocationSamples
 from ibapi.scanner import ScanData
+from decimal import Decimal
 
 
 def SetupLogger():
@@ -74,7 +75,9 @@ def printinstance(inst:Object):
     #print(', '.join('{}:{}'.format(key, decimalMaxString(value) if type(value) is Decimal else value) for key, value in attrs.items()))
     print(', '.join('{}:{}'.format(key, decimalMaxString(value) if type(value) is Decimal else
                                    floatMaxString(value) if type(value) is float else
-                                   intMaxString(value) if type(value) is int else  
+                                   intMaxString(value) if type(value) is int else
+                                   getEnumTypeName(FundAssetType, value) if type(value) is FundAssetType else
+                                   getEnumTypeName(FundDistributionPolicyIndicator, value) if type(value) is FundDistributionPolicyIndicator else  
                                    value) for key, value in attrs.items()))
 
 class Activity(Object):
@@ -1107,7 +1110,7 @@ class TestApp(TestWrapper, TestClient):
         # Exercising options
         # ! [exercise_options]
         self.exerciseOptions(5003, ContractSamples.OptionWithTradingClass(), 1,
-                             1, self.account, 1)
+                             1, self.account, 1, "20231018-12:00:00")
         # ! [exercise_options]
 
     @printWhenExecuting
@@ -1163,6 +1166,7 @@ class TestApp(TestWrapper, TestClient):
         self.reqContractDetails(215, ContractSamples.USStockAtSmart())
         self.reqContractDetails(216, ContractSamples.CryptoContract())
         self.reqContractDetails(217, ContractSamples.ByIssuerId())
+        self.reqContractDetails(219, ContractSamples.FundContract())
         # ! [reqcontractdetails]
 
         # ! [reqmatchingsymbols]

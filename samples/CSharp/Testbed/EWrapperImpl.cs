@@ -278,6 +278,29 @@ namespace Samples
             Console.WriteLine("\tMinSize: " + Util.DecimalMaxString(contractDetails.MinSize));
             Console.WriteLine("\tSizeIncrement: " + Util.DecimalMaxString(contractDetails.SizeIncrement));
             Console.WriteLine("\tSuggestedSizeIncrement: " + Util.DecimalMaxString(contractDetails.SuggestedSizeIncrement));
+
+            if (contractDetails.Contract.SecType == "FUND")
+            {
+                Console.WriteLine("\tFund Data: ");
+                Console.WriteLine("\t\tFundName: " + contractDetails.FundName);
+                Console.WriteLine("\t\tFundFamily: " + contractDetails.FundFamily);
+                Console.WriteLine("\t\tFundType: " + contractDetails.FundType);
+                Console.WriteLine("\t\tFundFrontLoad: " + contractDetails.FundFrontLoad);
+                Console.WriteLine("\t\tFundBackLoad: " + contractDetails.FundBackLoad);
+                Console.WriteLine("\t\tFundBackLoadTimeInterval: " + contractDetails.FundBackLoadTimeInterval);
+                Console.WriteLine("\t\tFundManagementFee: " + contractDetails.FundManagementFee);
+                Console.WriteLine("\t\tFundClosed: " + (contractDetails.FundClosed ? "yes" : "no"));
+                Console.WriteLine("\t\tFundClosedForNewInvestors: " + (contractDetails.FundClosedForNewInvestors ? "yes" : "no"));
+                Console.WriteLine("\t\tFundClosedForNewMoney: " + (contractDetails.FundClosedForNewMoney ? "yes" : "no"));
+                Console.WriteLine("\t\tFundNotifyAmount: " + contractDetails.FundNotifyAmount);
+                Console.WriteLine("\t\tFundMinimumInitialPurchase: " + contractDetails.FundMinimumInitialPurchase);
+                Console.WriteLine("\t\tFundSubsequentMinimumPurchase: " + contractDetails.FundSubsequentMinimumPurchase);
+                Console.WriteLine("\t\tFundBlueSkyStates: " + contractDetails.FundBlueSkyStates);
+                Console.WriteLine("\t\tFundBlueSkyTerritories: " + contractDetails.FundBlueSkyTerritories);
+                Console.WriteLine("\t\tFundDistributionPolicyIndicator: " + CFundDistributionPolicyIndicator.getFundDistributionPolicyIndicatorName(contractDetails.FundDistributionPolicyIndicator));
+                Console.WriteLine("\t\tFundAssetType: " + CFundAssetType.getFundAssetTypeName(contractDetails.FundAssetType));
+            }
+
             printContractDetailsSecIdList(contractDetails.SecIdList);
         }
 

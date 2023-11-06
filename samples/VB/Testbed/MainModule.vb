@@ -472,7 +472,7 @@ Module MainModule
 
         '! [exercise_options]
         '** Exercising options ***
-        client.exerciseOptions(5003, ContractSamples.OptionWithTradingClass(), 1, 1, Nothing, 1)
+        client.exerciseOptions(5003, ContractSamples.OptionWithTradingClass(), 1, 1, Nothing, 1, "20231018-12:00:00")
         '! [exercise_options]
     End Sub
 
@@ -487,6 +487,7 @@ Module MainModule
         client.reqContractDetails(214, ContractSamples.USStockAtSmart())
         client.reqContractDetails(215, ContractSamples.CryptoContract())
         client.reqContractDetails(216, ContractSamples.ByIssuerId())
+        client.reqContractDetails(219, ContractSamples.FundContract())
         '! [reqcontractdetails]
 
         '! [reqcontractdetailsnews]

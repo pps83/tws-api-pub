@@ -17,6 +17,10 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 
+import com.ib.client.Types.FundAssetType;
+import com.ib.client.Types.FundDistributionPolicyIndicator;
+import com.ib.client.Types.SecType;
+
 class EDecoder implements ObjectInput {
     // incoming msg id's
     private static final int END_CONN           = -1;
@@ -1346,6 +1350,25 @@ class EDecoder implements ObjectInput {
 		    contract.sizeIncrement(readDecimal());
 		    contract.suggestedSizeIncrement(readDecimal());
 		}
+        if (m_serverVersion >= EClient.MIN_SERVER_VER_FUND_DATA_FIELDS && contract.contract().secType() == SecType.FUND) {
+            contract.fundName(readStr());
+            contract.fundFamily(readStr());
+            contract.fundType(readStr());
+            contract.fundFrontLoad(readStr());
+            contract.fundBackLoad(readStr());
+            contract.fundBackLoadTimeInterval(readStr());
+            contract.fundManagementFee(readStr());
+            contract.fundClosed(readBoolFromInt());
+            contract.fundClosedForNewInvestors(readBoolFromInt());
+            contract.fundClosedForNewMoney(readBoolFromInt());
+            contract.fundNotifyAmount(readStr());
+            contract.fundMinimumInitialPurchase(readStr());
+            contract.fundSubsequentMinimumPurchase(readStr());
+            contract.fundBlueSkyStates(readStr());
+            contract.fundBlueSkyTerritories(readStr());
+            contract.fundDistributionPolicyIndicator(FundDistributionPolicyIndicator.get(readStr()));
+            contract.fundAssetType(FundAssetType.get(readStr()));
+        }
 		
 		m_EWrapper.contractDetails( reqId, contract);
 	}

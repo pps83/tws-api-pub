@@ -1,4 +1,4 @@
-﻿' Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+' Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 
@@ -3181,6 +3181,10 @@ Public Class dlgOrderAttribs
         m_ok = False
         Hide()
     End Sub
+
+    Public Function getManualOrderTime() As String
+        Return txtManualOrderTime.Text
+    End Function
 
     Public Function getManualOrderCancelTime() As String
         Return m_manualOrderCancelTime

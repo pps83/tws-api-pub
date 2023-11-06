@@ -130,6 +130,23 @@ Public Sub UpdateContractDetails(ByVal reqId As Long, ByVal ContractDetails As T
         .Cells(35).value = Util.DecimalToString(ContractDetails.minSize)
         .Cells(36).value = Util.DecimalToString(ContractDetails.sizeIncrement)
         .Cells(37).value = Util.DecimalToString(ContractDetails.suggestedSizeIncrement)
+        .Cells(38).value = ContractDetails.fundName
+        .Cells(39).value = ContractDetails.fundFamily
+        .Cells(40).value = ContractDetails.fundType
+        .Cells(41).value = ContractDetails.fundFrontLoad
+        .Cells(42).value = ContractDetails.fundBackLoad
+        .Cells(43).value = ContractDetails.fundBackLoadTimeInterval
+        .Cells(44).value = ContractDetails.fundManagementFee
+        .Cells(45).value = ContractDetails.fundClosed
+        .Cells(46).value = ContractDetails.fundClosedForNewInvestors
+        .Cells(47).value = ContractDetails.fundClosedForNewMoney
+        .Cells(48).value = ContractDetails.fundNotifyAmount
+        .Cells(49).value = ContractDetails.fundMinimumInitialPurchase
+        .Cells(50).value = ContractDetails.fundSubsequentMinimumPurchase
+        .Cells(51).value = ContractDetails.fundBlueSkyStates
+        .Cells(52).value = ContractDetails.fundBlueSkyTerritories
+        .Cells(53).value = ContractDetails.FundDistributionPolicyIndicator
+        .Cells(54).value = ContractDetails.FundAssetType
     End With
     
     IncrementSheetRowId sheet
@@ -178,6 +195,23 @@ Private Sub InitialiseSheet(sheet As Worksheet)
     sheet.Cells(2, 35).value = "Min Size"
     sheet.Cells(2, 36).value = "Size Incr"
     sheet.Cells(2, 37).value = "Sugg Size Incr"
+    sheet.Cells(2, 38).value = "Fund Name"
+    sheet.Cells(2, 39).value = "Fund Family"
+    sheet.Cells(2, 40).value = "Fund Type"
+    sheet.Cells(2, 41).value = "Fund Front Load"
+    sheet.Cells(2, 42).value = "Fund Back Load"
+    sheet.Cells(2, 43).value = "Fund Back Load Time Interval"
+    sheet.Cells(2, 44).value = "Fund Management Fee"
+    sheet.Cells(2, 45).value = "Fund Closed"
+    sheet.Cells(2, 46).value = "Fund Closed For New Investors"
+    sheet.Cells(2, 47).value = "Fund Closed For New Money"
+    sheet.Cells(2, 48).value = "Fund Notify Amount"
+    sheet.Cells(2, 49).value = "Fund Minimum Initial Purchase"
+    sheet.Cells(2, 50).value = "Fund Subsequent Minimum Purchase"
+    sheet.Cells(2, 51).value = "Fund Blue Sky States"
+    sheet.Cells(2, 52).value = "Fund Blue Sky Territories"
+    sheet.Cells(2, 53).value = "Fund Distribution Policy Indicator"
+    sheet.Cells(2, 54).value = "Fund Asset Type"
 End Sub
 
 

@@ -1,6 +1,7 @@
-﻿/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
+using System;
 using System.Collections.Generic;
 
 namespace IBApi
@@ -530,6 +531,93 @@ namespace IBApi
             //! @endcond
         }
 
+        // FUND values
+
+        /**
+         * @brief Fund's name
+         */
+        public string FundName { get; set; }
+
+        /**
+         * @brief Fund's family
+         */
+        public string FundFamily { get; set; }
+
+        /**
+         * @brief Fund's type
+         */
+        public string FundType { get; set; }
+
+        /**
+         * @brief Fund's front load
+         */
+        public string FundFrontLoad { get; set; }
+
+        /**
+         * @brief Fund's back load
+         */
+        public string FundBackLoad { get; set; }
+
+        /**
+         * @brief Fund's back load time interval
+         */
+        public string FundBackLoadTimeInterval { get; set; }
+
+        /**
+         * @brief Fund's management fee
+         */
+        public string FundManagementFee { get; set; }
+
+        /**
+         * @brief Fund closed flag
+         */
+        public bool FundClosed { get; set; }
+
+        /**
+         * @brief Fund closed for new investors flag
+         */
+        public bool FundClosedForNewInvestors { get; set; }
+
+        /**
+         * @brief Fund closed for new money flag
+         */
+        public bool FundClosedForNewMoney { get; set; }
+
+        /**
+         * @brief Fund's notify amount
+         */
+        public string FundNotifyAmount { get; set; }
+
+        /**
+         * @brief Fund's minimum initial purchase
+         */
+        public string FundMinimumInitialPurchase { get; set; }
+
+        /**
+         * @brief Fund's subsequent minimum purchase
+         */
+        public string FundSubsequentMinimumPurchase { get; set; }
+
+        /**
+         * @brief Fund's blue sky states
+         */
+        public string FundBlueSkyStates { get; set; }
+
+        /**
+         * @brief Fund's blue sky territories
+         */
+        public string FundBlueSkyTerritories { get; set; }
+
+        /**
+         * @brief Fund's distribution policy indicator
+         */
+        public FundDistributionPolicyIndicator FundDistributionPolicyIndicator { get; set; }
+
+        /**
+         * @brief Fund's asset type
+         */
+        public FundAssetType FundAssetType { get; set; }
+
         public ContractDetails()
         {
             Contract = new Contract();
@@ -540,30 +628,45 @@ namespace IBApi
             SizeIncrement = decimal.MaxValue;
             SuggestedSizeIncrement = decimal.MaxValue;
         }
+    }
 
-        public ContractDetails(Contract summary, string marketName,
-                double minTick, string orderTypes, string validExchanges, int underConId, string longName,
-                string contractMonth, string industry, string category, string subcategory,
-                string timeZoneId, string tradingHours, string liquidHours,
-                string evRule, double evMultiplier, int aggGroup)
-        {
-            Contract = summary;
-            MarketName = marketName;
-            MinTick = minTick;
-            OrderTypes = orderTypes;
-            ValidExchanges = validExchanges;
-            UnderConId = underConId;
-            LongName = longName;
-            ContractMonth = contractMonth;
-            Industry = industry;
-            Category = category;
-            Subcategory = subcategory;
-            TimeZoneId = timeZoneId;
-            TradingHours = tradingHours;
-            LiquidHours = liquidHours;
-            EvRule = evRule;
-            EvMultiplier = evMultiplier;
-            AggGroup = aggGroup;
-        }
+    public enum FundDistributionPolicyIndicator
+    {
+        None,
+        AccumulationFund,
+        IncomeFund
+    }
+
+    public static class CFundDistributionPolicyIndicator
+    {
+        public static readonly string[] values = { "None", "N", "Y" };
+        public static readonly string[] names = { "None", "Accumulation Fund", "Income Fund" };
+
+        public static string getFundDistributionPolicyIndicatorName(this FundDistributionPolicyIndicator e) => names[(int)e];
+
+        public static FundDistributionPolicyIndicator getFundDistributionPolicyIndicator(string value) => (FundDistributionPolicyIndicator)Array.IndexOf(values, value ?? "None");
+    }
+
+    public enum FundAssetType
+    {
+        None,
+        Others,
+        MoneyMarket,
+        FixedIncome,
+        MultiAsset,
+        Equity,
+        Sector,
+        Guaranteed,
+        Alternative
+    }
+
+    public static class CFundAssetType
+    {
+        public static readonly string[] values = { "None", "000", "001", "002", "003", "004", "005", "006", "007" };
+        public static readonly string[] names = { "None", "Others", "Money Market", "Fixed Income", "Multi-asset", "Equity", "Sector", "Guaranteed", "Alternative" };
+
+        public static string getFundAssetTypeName(this FundAssetType e) => names[(int)e];
+
+        public static FundAssetType getFundAssetType(string value) => (FundAssetType)Array.IndexOf(values, value ?? "None");
     }
 }

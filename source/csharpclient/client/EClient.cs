@@ -549,14 +549,21 @@ namespace IBApi
          * @param exerciseQuantity number of contracts to be exercised
          * @param account destination account
          * @param ovrd Specifies whether your setting will override the system's natural action. For example, if your action is "exercise" and the option is not in-the-money, by natural action the option would not exercise. If you have override set to "yes" the natural action would be overridden and the out-of-the money option would be exercised. Set to 1 to override, set to 0 not to.
+         * @param manualOrderTime Manual Order Time
          */
-        public void exerciseOptions(int tickerId, Contract contract, int exerciseAction, int exerciseQuantity, string account, int ovrd)
+        public void exerciseOptions(int tickerId, Contract contract, int exerciseAction, int exerciseQuantity, string account, int ovrd, string manualOrderTime)
         {
             //WARN needs to be tested!
             if (!CheckConnection()) return;
             if (!CheckServerVersion(21, " It does not support options exercise from the API.")) return;
             if ((!Util.StringIsEmpty(contract.TradingClass) || contract.ConId > 0) &&
                 !CheckServerVersion(MinServerVer.TRADING_CLASS, " It does not support conId not tradingClass parameter when exercising options."))
+            {
+                return;
+            }
+
+            if ((!Util.StringIsEmpty(manualOrderTime)) &&
+                !CheckServerVersion(MinServerVer.MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS, " It does not support manual order time parameter when exercising options."))
             {
                 return;
             }
@@ -586,6 +593,7 @@ namespace IBApi
                 paramsList.AddParameter(exerciseQuantity);
                 paramsList.AddParameter(account);
                 paramsList.AddParameter(ovrd);
+                if (serverVersion >= MinServerVer.MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS) paramsList.AddParameter(manualOrderTime);
             }
             catch (EClientException e)
             {

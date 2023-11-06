@@ -1584,7 +1584,7 @@ Friend Class MainForm
             ' TODO: get account in a less convoluted way
             m_api.exerciseOptions(m_dlgOrder.orderId, m_contractInfo,
                             m_dlgOrder.exerciseAction, m_dlgOrder.exerciseQuantity,
-                            m_orderInfo.Account, m_dlgOrder.exerciseOverride)
+                            m_orderInfo.Account, m_dlgOrder.exerciseOverride, m_dlgOrderAttribs.getManualOrderTime())
         End If
 
     End Sub
@@ -2522,7 +2522,6 @@ Friend Class MainForm
         m_utils.addListItem(Utils.ListType.ServerResponses, "  suggestedSizeIncrement = " & Util.DecimalMaxString(contractDetails.SuggestedSizeIncrement))
 
         If (contract.SecType = "BOND") Then
-
             m_utils.addListItem(Utils.ListType.ServerResponses, "Bond Details:")
             m_utils.addListItem(Utils.ListType.ServerResponses, "  cusip = " & contractDetails.Cusip)
             m_utils.addListItem(Utils.ListType.ServerResponses, "  ratings = " & contractDetails.Ratings)
@@ -2539,8 +2538,27 @@ Friend Class MainForm
             m_utils.addListItem(Utils.ListType.ServerResponses, "  nextOptionType = " & contractDetails.NextOptionType)
             m_utils.addListItem(Utils.ListType.ServerResponses, "  nextOptionPartial = " & contractDetails.NextOptionPartial)
             m_utils.addListItem(Utils.ListType.ServerResponses, "  notes = " & contractDetails.Notes)
+        End If
 
-
+        If (contract.SecType = "FUND") Then
+            m_utils.addListItem(Utils.ListType.ServerResponses, "Fund Details:")
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  fundName = " & contractDetails.FundName)
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  fundFamily = " & contractDetails.FundFamily)
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  fundType = " & contractDetails.FundType)
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  fundFrontLoad = " & contractDetails.FundFrontLoad)
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  fundBackLoad = " & contractDetails.FundBackLoad)
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  fundBackLoadTimeInterval = " & contractDetails.FundBackLoadTimeInterval)
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  fundManagementFee = " & contractDetails.FundManagementFee)
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  fundClosed = " & contractDetails.FundClosed)
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  fundClosedForNewInvestors = " & contractDetails.FundClosedForNewInvestors)
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  fundClosedForNewMoney = " & contractDetails.FundClosedForNewMoney)
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  fundNotifyAmount = " & contractDetails.FundNotifyAmount)
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  fundMinimumInitialPurchasey = " & contractDetails.FundMinimumInitialPurchase)
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  fundSubsequentMinimumPurchase = " & contractDetails.FundSubsequentMinimumPurchase)
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  fundBlueSkyStates = " & contractDetails.FundBlueSkyStates)
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  fundBlueSkyTerritories = " & contractDetails.FundBlueSkyTerritories)
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  fundDistributionPolicyIndicator = " & CFundDistributionPolicyIndicator.getFundDistributionPolicyIndicatorName(contractDetails.FundDistributionPolicyIndicator))
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  fundAssetType = " & CFundAssetType.getFundAssetTypeName(contractDetails.FundAssetType))
         End If
 
         ' CUSIP/ISIN/etc.

@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.utils;
@@ -81,7 +81,23 @@ public class ContractDetailsUtils {
         item.add(Utils.toString(contractDetails.minSize()));
         item.add(Utils.toString(contractDetails.sizeIncrement()));
         item.add(Utils.toString(contractDetails.suggestedSizeIncrement()));
-        
+        item.add(Utils.toString(contractDetails.fundName()));
+        item.add(Utils.toString(contractDetails.fundFamily()));
+        item.add(Utils.toString(contractDetails.fundType()));
+        item.add(Utils.toString(contractDetails.fundFrontLoad()));
+        item.add(Utils.toString(contractDetails.fundBackLoad()));
+        item.add(Utils.toString(contractDetails.fundBackLoadTimeInterval()));
+        item.add(Utils.toString(contractDetails.fundManagementFee()));
+        item.add(Utils.toString(contractDetails.fundClosed()));
+        item.add(Utils.toString(contractDetails.fundClosedForNewInvestors()));
+        item.add(Utils.toString(contractDetails.fundClosedForNewMoney()));
+        item.add(Utils.toString(contractDetails.fundNotifyAmount()));
+        item.add(Utils.toString(contractDetails.fundMinimumInitialPurchase()));
+        item.add(Utils.toString(contractDetails.fundSubsequentMinimumPurchase()));
+        item.add(Utils.toString(contractDetails.fundBlueSkyStates()));
+        item.add(Utils.toString(contractDetails.fundBlueSkyTerritories()));
+        item.add(Utils.toString(contractDetails.fundDistributionPolicyIndicator() != null ? contractDetails.fundDistributionPolicyIndicator().getName() : ""));
+        item.add(Utils.toString(contractDetails.fundAssetType() != null ? contractDetails.fundAssetType().getName() : ""));
         return item;
     }
     

@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde;
@@ -449,7 +449,7 @@ public class TwsService {
             case CALCULATE_OPTION_PRICE_TICK:
                 return (T) m_calcImplVolOptPriceHandler.handleCalculateTickRequest(requestStr, DdeRequestType.CALCULATE_OPTION_PRICE_TICK);
 
-            // exersice options
+            // exercise options
             case EXERCISE_OPTIONS:
                 return (T) m_exerciseOptionsHandler.handleExerciseOptionsRequest(requestStr, (byte[]) data);
             case EXERCISE_OPTIONS_TICK:

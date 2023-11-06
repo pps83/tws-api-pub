@@ -28,6 +28,7 @@ Private Enum ExercseOptionsColumns
     Col_OPTIONS_ACTION = 1
     Col_OPTIONS_QTY
     Col_OPTIONS_OVERRIDE
+    Col_OPTIONS_MANUAL_ORDER_TIME
 End Enum
 
 Private contractTable As Range
@@ -79,8 +80,11 @@ Private Sub ExerciseOptions_Click()
         Dim Account As String
         Account = exerciseOptionsTable(id, Col_PORTF_ACCT).value
 
+        Dim manualOrderTime As String
+        manualOrderTime = exerciseOptionsTable(id, Col_OPTIONS_MANUAL_ORDER_TIME).value
+
         ' exercise options
-        Api.Tws.exerciseOptionsEx id + ID_PORTFOLIO, lContractInfo, exerciseAction, exerciseQuantity, Account, override
+        Api.Tws.exerciseOptionsEx id + ID_PORTFOLIO, lContractInfo, exerciseAction, exerciseQuantity, Account, override, manualOrderTime
     
     End If
 
@@ -148,7 +152,7 @@ End Sub
 Public Sub Initialise()
     Set contractTable = Me.Range("$A$6:$K$206")
     Set portfolioTable = Me.Range("$L$6:$S$206")
-    Set exerciseOptionsTable = Me.Range("$T$6:$V$206")
+    Set exerciseOptionsTable = Me.Range("$T$6:$W$206")
 End Sub
 
 Private Sub Worksheet_Activate()
