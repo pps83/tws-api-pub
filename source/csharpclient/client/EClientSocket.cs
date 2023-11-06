@@ -70,9 +70,14 @@ namespace IBApi
         protected virtual Stream createClientStream(string host, int port)
         {
             tcpClient = new TcpClient(host, port);
+            SetKeepAlive(true, 2000, 100);
+            tcpClient.NoDelay = true;
+
             tcpClient.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.KeepAlive, true);
             return tcpClient.GetStream();
         }
+
+        
 
         /**
          * @brief Establishes a connection to the designated Host.
@@ -194,11 +199,34 @@ namespace IBApi
             {
                 redirectCount = 0;
             }
-
+            tcpClient = null;
             base.eDisconnect(resetState);
         }
 
-        public bool Poll(int timeout)
+        /**
+         * @brief Sets the KeepAlive to tcpClient.Client.
+         * @param on if set to true [on].
+         * @param keepAliveTime Specifies the timeout in milliseconds, with no activity until the first keep-alive packet is sent.
+         * @param keepAliveInterval Specifies the interval in milliseconds of resending interval if no response. After 10 not successful sends the connection will be considered broken and next call to Write/Read/Poll will fail.
+         */
+        private void SetKeepAlive(bool on, uint keepAliveTime, uint keepAliveInterval)
+        {
+            int size = System.Runtime.InteropServices.Marshal.SizeOf(new uint());
+            var inOptionValues = new byte[size * 3];
+
+            BitConverter.GetBytes((on ? 1u : 0u)).CopyTo(inOptionValues, 0);
+            BitConverter.GetBytes(keepAliveTime).CopyTo(inOptionValues, size);
+            BitConverter.GetBytes(keepAliveInterval).CopyTo(inOptionValues, size * 2);
+            tcpClient.Client.IOControl(IOControlCode.KeepAliveValues, inOptionValues, null);
+        }
+
+        /**
+         * @brief Determines the status of the tcpClient with SelectMode.SelectRead.
+         * @param timeout The time to wait for a response, in microseconds.
+         * @returns true if any of the following conditions occur before the timeout expires, otherwise, false.
+         * @sa EWrapper::connectionClosed
+         */
+        internal bool Poll(int timeout)
         {
             return tcpClient.Client.Poll(timeout, SelectMode.SelectRead);
         }

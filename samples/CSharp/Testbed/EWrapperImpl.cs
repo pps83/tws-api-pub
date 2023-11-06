@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Sockets;
 using System.Text;
 using IBApi;
 
@@ -42,8 +43,15 @@ namespace Samples
 
         public virtual void error(Exception e)
         {
-            Console.WriteLine("Exception thrown: "+e);
-            throw e;
+            switch (e)
+            {
+                case SocketException s:
+                    Console.WriteLine(s.Message);
+                    break;
+                default:
+                    Console.WriteLine("Exception thrown: " + e);
+                    throw e;
+            }
         }
         
         public virtual void error(string str)

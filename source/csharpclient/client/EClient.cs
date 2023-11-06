@@ -23,7 +23,7 @@ namespace IBApi
 
         protected EWrapper wrapper;
 
-        protected bool isConnected;
+        protected volatile bool isConnected;
         protected int clientId;
         protected bool extraAuth;
         protected bool useV100Plus = true;
