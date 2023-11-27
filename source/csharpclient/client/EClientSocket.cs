@@ -73,7 +73,6 @@ namespace IBApi
             SetKeepAlive(true, 2000, 100);
             tcpClient.NoDelay = true;
 
-            tcpClient.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.KeepAlive, true);
             return tcpClient.GetStream();
         }
 
