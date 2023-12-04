@@ -24,5 +24,5 @@ Notes for Mac/Unix download:
  - [API Beta Release Notes](https://ibkrguides.com/releasenotes/tws-api-beta.htm)
 
 ### Learn
-[View our comprehensive documentation here](http://interactivebrokers.github.io/tws-api/) <br>
+[View our comprehensive documentation here](http://ibkrcampus.com/ibkr-api-page/) <br>
 [Watch recorded webinars here](https://ibkrcampus.com/webinar-categories/upcoming-webinars/)
