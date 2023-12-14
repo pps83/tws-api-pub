@@ -7,6 +7,7 @@ using System.Linq;
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace IBApi
@@ -69,8 +70,13 @@ namespace IBApi
         protected virtual Stream createClientStream(string host, int port)
         {
             tcpClient = new TcpClient(host, port);
+            SetKeepAlive(true, 2000, 100);
+            tcpClient.NoDelay = true;
+
             return tcpClient.GetStream();
         }
+
+        
 
         /**
          * @brief Establishes a connection to the designated Host.
@@ -192,44 +198,36 @@ namespace IBApi
             {
                 redirectCount = 0;
             }
-
+            tcpClient = null;
             base.eDisconnect(resetState);
         }
 
-        public override bool IsConnected()
+        /**
+         * @brief Sets the KeepAlive to tcpClient.Client.
+         * @param on if set to true [on].
+         * @param keepAliveTime Specifies the timeout in milliseconds, with no activity until the first keep-alive packet is sent.
+         * @param keepAliveInterval Specifies the interval in milliseconds of resending interval if no response. After 10 not successful sends the connection will be considered broken and next call to Write/Read/Poll will fail.
+         */
+        private void SetKeepAlive(bool on, uint keepAliveTime, uint keepAliveInterval)
         {
-            IPGlobalProperties ipProperties = IPGlobalProperties.GetIPGlobalProperties();
+            int size = System.Runtime.InteropServices.Marshal.SizeOf(new uint());
+            var inOptionValues = new byte[size * 3];
 
-            try
-            {
-                TcpConnectionInformation[] tcpConnections = IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpConnections().Where(x => x.LocalEndPoint.Equals(tcpClient.Client.LocalEndPoint) && x.RemoteEndPoint.Equals(tcpClient.Client.RemoteEndPoint)).ToArray();
-                if (tcpConnections != null && tcpConnections.Length > 0)
-                {
-                    TcpState stateOfConnection = tcpConnections.First().State;
-                    if (stateOfConnection == TcpState.Established)
-                    {
-                        isConnected = true;
-                    }
-                    else
-                    {
-                        isConnected = false;
-                        wrapper.connectionClosed();
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                if (e is ObjectDisposedException || e is NullReferenceException)
-                {
-                    isConnected = false;
-                    wrapper.connectionClosed();
-                }
-                else
-                {
-                    wrapper.error(e);
-                }
-            }
-            return isConnected;
+            BitConverter.GetBytes((on ? 1u : 0u)).CopyTo(inOptionValues, 0);
+            BitConverter.GetBytes(keepAliveTime).CopyTo(inOptionValues, size);
+            BitConverter.GetBytes(keepAliveInterval).CopyTo(inOptionValues, size * 2);
+            tcpClient.Client.IOControl(IOControlCode.KeepAliveValues, inOptionValues, null);
+        }
+
+        /**
+         * @brief Determines the status of the tcpClient with SelectMode.SelectRead.
+         * @param timeout The time to wait for a response, in microseconds.
+         * @returns true if any of the following conditions occur before the timeout expires, otherwise, false.
+         * @sa EWrapper::connectionClosed
+         */
+        internal bool Poll(int timeout)
+        {
+            return tcpClient.Client.Poll(timeout, SelectMode.SelectRead);
         }
     }
 }

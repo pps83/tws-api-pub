@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Net.Sockets;
 using System.Threading;
 
 namespace IBApi
@@ -37,21 +38,28 @@ namespace IBApi
                     {
                         while (eClientSocket.IsConnected())
                         {
-                            if (!eClientSocket.IsDataAvailable())
+                            if (eClientSocket.IsDataAvailable() && !putMessageToQueue())
                             {
-                                Thread.Sleep(1);
-                                continue;
+                                eClientSocket.eDisconnect();
+                                break;
                             }
 
-                            if (!putMessageToQueue()) break;
+                            // Poll here will return true if new data is available or connection is broken.
+                            if (eClientSocket.Poll(1000) && !eClientSocket.IsDataAvailable()) // The connection is broken.
+                            {
+                                // Throw 10054 socket error - An existing connection was forcibly closed by the remote host.
+                                throw new System.Net.Sockets.SocketException(10054);
+                            }
                         }
                     }
                     catch (Exception ex)
                     {
-                        eClientSocket.Wrapper.error(ex);
-                        eClientSocket.eDisconnect();
+                        if (eClientSocket.IsConnected())
+                        {
+                            eClientSocket.Wrapper.error(ex);
+                            eClientSocket.eDisconnect();
+                        }
                     }
-
                     eReaderSignal.issueSignal();
                 })
                 { IsBackground = true }.Start();
