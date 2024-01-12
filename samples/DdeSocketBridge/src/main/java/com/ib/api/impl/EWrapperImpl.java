@@ -396,6 +396,7 @@ public class EWrapperImpl implements EWrapper {
     @Override
     public void nextValidId(int orderId) {
         System.out.println("nextValidId [" + orderId + "]");
+        m_twsService.updateNextValidId(orderId);
         m_twsService.setMarketDataType();
     }
     

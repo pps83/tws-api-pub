@@ -214,6 +214,9 @@ public enum DdeRequestType {
     
     // current time
     REQ_CURRENT_TIME("reqCurrentTime"),
+
+    // get next valid id
+    GET_NEXT_VALID_ID("getNextValidId"),
     
     // market rule
     REQUEST_MARKET_RULE("reqMarketRule"),

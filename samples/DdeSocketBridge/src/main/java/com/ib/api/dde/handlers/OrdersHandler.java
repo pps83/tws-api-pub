@@ -144,6 +144,7 @@ public class OrdersHandler extends BaseHandler {
         if (request != null) {
                     
             System.out.println("Placing order: id=" + request.requestId() + " for contract=" + Utils.shortContractString(request.contract()) + " order=" + Utils.shortOrderString(request.order()));
+            twsService().incrementNextValidId();
             
             OrderStatusData orderStatus = new OrderStatusData(request.requestId(), "Sent", Decimal.INVALID, 
                     request.order().totalQuantity(), 0, request.order().permId(), request.order().parentId(), 

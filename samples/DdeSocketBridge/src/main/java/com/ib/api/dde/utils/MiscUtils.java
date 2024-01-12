@@ -29,4 +29,10 @@ public class MiscUtils {
         item.add(Utils.toString(data.toString()));
         return item;
     }
+
+    static ArrayList<String> createTableItem(String data) {
+        ArrayList<String> item = new ArrayList<String>();
+        item.add(data);
+        return item;
+    }
 }

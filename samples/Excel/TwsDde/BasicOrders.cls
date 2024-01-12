@@ -192,7 +192,10 @@ Sub sendPlaceOrder(server As String, cell As Range)
     With Worksheets(STR_SHEET_NAME)
         id = .Cells(cell.row, errorColumnIndex + 1).value
         If id = util.STR_EMPTY Then ' none exists yet -- is original placement as opposed to modify
-            id = OrderFunctions.makeId()
+            id = OrderFunctions.makeId(server)
+            If id = STR_EMPTY Then
+                Exit Sub
+            End If
             ' fill "id" column with id
             .Cells(cell.row, errorColumnIndex + 1).value = id
         End If
@@ -217,4 +220,3 @@ Sub sendPlaceOrder(server As String, cell As Range)
     End With
 
 End Sub
-

@@ -1,15 +1,13 @@
 Attribute VB_Name = "OrderFunctions"
 
 ' constants
+Const STR_GET_NEXT_VALID_ID = "getNextValidId"
 Public Const EXTENDED_WORKSHEET = "ExtendedOrderAttributes"
 Public Const EXTENDED_ATTRIB_COL = "d"
 Public Const FIRST_EXTENDED_ROW = 7
 Public Const LAST_EXTENDED_ROW = 127
 Const DAYS_PRIOR_TO_DDE_API = 43151
 Const orderMult = 1000000
-
-' variables
-Dim ongoingID As Long, idsCreated As Long
 
 Sub applyTemplate(ByRef orderRange As Range, ByVal extendedAttribColumn As Integer)
     Dim orderRowCtr As Integer, extRowCtr As Integer, orderCol As Integer
@@ -26,16 +24,21 @@ Sub applyTemplate(ByRef orderRange As Range, ByVal extendedAttribColumn As Integ
     Next orderRow
 End Sub
 
-Function makeId() As String
-    Dim newId As Long
-    If ongoingID = 0 Then
-        Dim datePart As Double, timePart As Double
-        datePart = Date - DAYS_PRIOR_TO_DDE_API
-        timePart = Time
-        ongoingID = Round((datePart + timePart) * orderMult, 0)
+Function makeId(server As String) As String
+    If server <> STR_EMPTY Then
+        Dim result() As Variant
+        Dim dimension As Integer
+        result = util.sendRequest(server, STR_GET_NEXT_VALID_ID, util.IDENTIFIER_ZERO & util.QMARK)
+        dimension = util.getDimension(result)
+        If dimension = 1 Then
+            Dim i As Integer
+            For i = 1 To UBound(result) - LBound(result) + 1
+                makeId = util.IDENTIFIER_PREFIX & result(i)
+            Next i
+        Else
+            makeId = STR_EMPTY
+        End If
+    Else
+        makeId = STR_EMPTY
     End If
-    newId = ongoingID + idsCreated
-    idsCreated = idsCreated + 1
-    makeId = util.IDENTIFIER_PREFIX & newId
 End Function
-

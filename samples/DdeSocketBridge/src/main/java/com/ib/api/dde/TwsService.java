@@ -3,6 +3,7 @@
 
 package com.ib.api.dde;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -62,6 +63,7 @@ import com.ib.api.dde.socket2dde.data.ScannerData;
 import com.ib.api.dde.socket2dde.data.SecDefOptParamsData;
 import com.ib.api.dde.socket2dde.data.TickByTickData;
 import com.ib.api.dde.socket2dde.notifications.DdeNotificationEvent;
+import com.ib.api.dde.utils.Utils;
 import com.ib.api.impl.EWrapperImpl;
 import com.ib.client.Bar;
 import com.ib.client.CommissionReport;
@@ -120,6 +122,8 @@ public class TwsService {
     private final HistogramDataHandler m_histogramDataHandler;
     private final HistoricalScheduleHandler m_historicalScheduleHandler;
     
+    private int m_nextValidId = 0;
+    
     // old-style
     private final OldMarketDataHandler m_oldMarketDataHandler;
     private final OldErrorsHandler m_oldErrorsHandler;
@@ -133,6 +137,8 @@ public class TwsService {
     private final OldHistoricalDataHandler m_oldHistoricalDataHandler;
     private final OldMiscHandler m_oldMiscHandler;
 
+    public void incrementNextValidId() { m_nextValidId++; } 
+    
     public TwsService(String host, int port, int clientId, 
             Consumer<DdeNotificationEvent> notifyClients,
             Runnable stopDdeSocketBridge) {
@@ -195,6 +201,11 @@ public class TwsService {
         
         DdeRequestType requestType = DdeRequestType.getRequestType(topic);
         switch(requestType) {
+            // get next valid id
+            case GET_NEXT_VALID_ID:
+                System.out.println("Getting next valid id: " + m_nextValidId);
+                return (T) Utils.dataListToByteArray(Arrays.asList(String.valueOf(m_nextValidId)));
+
             // place order
             case PLACE_ORDER:
                 return (T) m_ordersHandler.handlePlaceOrderRequest(requestStr, (byte[]) data);
@@ -1296,6 +1307,15 @@ public class TwsService {
     /** Method updates current time */
     public void updateCurrentTime(long currentTime) {
         m_miscHandler.updateCurrentTime(currentTime);
+    }
+
+    /* *****************************************************************************************************
+     *                                          Next Valid Id
+    /* *****************************************************************************************************/
+    /** Method updates next valid id */
+    public void updateNextValidId(int orderId) {
+        // initial value
+        m_nextValidId = orderId;
     }
     
     /* *****************************************************************************************************

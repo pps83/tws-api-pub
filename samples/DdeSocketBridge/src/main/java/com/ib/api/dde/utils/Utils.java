@@ -260,7 +260,9 @@ public class Utils {
         if (data instanceof HistogramEntry) {
             return HistoricalDataUtils.createTableItem((HistogramEntry)data);
         }
-        
+        if (data instanceof String) {
+            return MiscUtils.createTableItem((String)data);
+        }
         return null;
     }
     
