@@ -5,6 +5,10 @@
 #ifndef TWS_API_CLIENT_DECIMAL_H
 #define TWS_API_CLIENT_DECIMAL_H
 
+#include "platformspecific.h"
+
+#include <climits>
+
 // Decimal type
 typedef unsigned long long Decimal;
 
