@@ -34,6 +34,7 @@ public class ContractDetailsUtils {
         item.add(Utils.toString(contractDetails.contract().symbol()));
         item.add(Utils.toString(contractDetails.contract().getSecType()));
         item.add(Utils.toString(contractDetails.contract().lastTradeDateOrContractMonth()));
+        item.add(Utils.toString(contractDetails.contract().lastTradeDate()));
         item.add(Utils.toString(contractDetails.contract().strike()));
         item.add(Utils.toString(contractDetails.contract().getRight()));
         item.add(Utils.toString(contractDetails.contract().exchange()));

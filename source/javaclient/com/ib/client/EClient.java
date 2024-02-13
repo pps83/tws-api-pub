@@ -305,9 +305,11 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_PENDING_PRICE_REVISION = 178;
     protected static final int MIN_SERVER_VER_FUND_DATA_FIELDS = 179;
     protected static final int MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS = 180;
+    protected static final int MIN_SERVER_VER_OPEN_ORDER_AD_STRATEGY = 181;
+    protected static final int MIN_SERVER_VER_LAST_TRADE_DATE = 182;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_LAST_TRADE_DATE; // ditto
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler

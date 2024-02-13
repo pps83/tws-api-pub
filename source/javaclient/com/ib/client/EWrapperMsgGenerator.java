@@ -177,7 +177,8 @@ public class EWrapperMsgGenerator {
 		return "conid = " + contract.conid() + "\n"
         + "symbol = " + contract.symbol() + "\n"
         + "secType = " + contract.getSecType() + "\n"
-        + "lastTradeDate = " + contract.lastTradeDateOrContractMonth() + "\n"
+        + "lastTradeDateOrContractMonth = " + contract.lastTradeDateOrContractMonth() + "\n"
+        + "lastTradeDate = " + contract.lastTradeDate() + "\n"
         + "strike = " + Util.DoubleMaxString(contract.strike()) + "\n"
         + "right = " + contract.getRight() + "\n"
         + "multiplier = " + contract.multiplier() + "\n"
@@ -345,7 +346,7 @@ public class EWrapperMsgGenerator {
         " rank=" + Util.IntMaxString(rank) +
         " symbol=" + contract.symbol() +
         " secType=" + contract.getSecType() +
-        " lastTradeDate=" + contract.lastTradeDateOrContractMonth() +
+        " lastTradeDateOrContractMonth=" + contract.lastTradeDateOrContractMonth() +
         " strike=" + Util.DoubleMaxString(contract.strike()) +
         " right=" + contract.getRight() +
         " exchange=" + contract.exchange() +
@@ -758,7 +759,7 @@ public class EWrapperMsgGenerator {
         Util.appendPositiveIntValue(sb, "conid", contract.conid());
         Util.appendNonEmptyString(sb, "symbol", contract.symbol());
         Util.appendNonEmptyString(sb, "secType", contract.getSecType());
-        Util.appendNonEmptyString(sb, "lastTradeDate", contract.lastTradeDateOrContractMonth());
+        Util.appendNonEmptyString(sb, "lastTradeDateOrContractMonth", contract.lastTradeDateOrContractMonth());
         Util.appendPositiveDoubleValue(sb, "strike", contract.strike());
         Util.appendNonEmptyString(sb, "right", contract.getRight(), "?");
         Util.appendNonEmptyString(sb, "multiplier", contract.multiplier());

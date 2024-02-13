@@ -290,6 +290,8 @@ class Decoder(Object):
         contract.contract.symbol = decode(str, fields)
         contract.contract.secType = decode(str, fields)
         self.readLastTradeDate(fields, contract, False)
+        if self.serverVersion >= MIN_SERVER_VER_LAST_TRADE_DATE:
+            contract.contract.lastTradeDate = decode(str, fields)
         contract.contract.strike = decode(float, fields)
         contract.contract.right = decode(str, fields)
         contract.contract.exchange = decode(str, fields)

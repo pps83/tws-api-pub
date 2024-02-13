@@ -64,6 +64,7 @@ class Contract(Object):
         self.symbol = ""
         self.secType = ""
         self.lastTradeDateOrContractMonth = ""
+        self.lastTradeDate = ""
         self.strike = 0.0  # float !!
         self.right = ""
         self.multiplier = ""
@@ -93,6 +94,7 @@ class Contract(Object):
                 str(self.symbol),
                 str(self.secType),
                 str(self.lastTradeDateOrContractMonth),
+                str(self.lastTradeDate),
                 floatMaxString(self.strike),
                 str(self.right),
                 str(self.multiplier),

@@ -56,5 +56,8 @@ namespace TWSLib
         string description { get; set; }
         [DispId(20)]
         string issuerId { get; set; }
+        [DispId(21)]
+        string lastTradeDate { get; set; }
+
     }
 }

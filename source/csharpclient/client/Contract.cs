@@ -46,6 +46,11 @@ namespace IBApi
         public string LastTradeDateOrContractMonth { get; set; }
 
         /**
+         * @brief The contract's last trading day.
+         */
+        public string LastTradeDate { get; set; }
+
+        /**
          * @brief The option's strike price
          */
         public double Strike { get; set; }

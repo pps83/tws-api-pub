@@ -138,12 +138,14 @@ const int MIN_SERVER_VER_FA_PROFILE_DESUPPORT        = 177;
 const int MIN_SERVER_VER_PENDING_PRICE_REVISION      = 178;
 const int MIN_SERVER_VER_FUND_DATA_FIELDS            = 179;
 const int MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS = 180;
+const int MIN_SERVER_VER_OPEN_ORDER_AD_STRATEGY      = 181;
+const int MIN_SERVER_VER_LAST_TRADE_DATE             = 182;
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_LAST_TRADE_DATE;
 
 
 // incoming msg id's

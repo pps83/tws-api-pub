@@ -529,6 +529,9 @@ const char* EDecoder::processContractDataMsg(const char* ptr, const char* endPtr
 	DECODE_FIELD( contract.contract.symbol);
 	DECODE_FIELD( contract.contract.secType);
 	ptr = decodeLastTradeDate(ptr, endPtr, contract, false);
+	if (m_serverVersion >= MIN_SERVER_VER_LAST_TRADE_DATE) {
+		DECODE_FIELD( contract.contract.lastTradeDate);
+	}
 	DECODE_FIELD( contract.contract.strike);
 	DECODE_FIELD( contract.contract.right);
 	DECODE_FIELD( contract.contract.exchange);

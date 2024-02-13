@@ -188,6 +188,15 @@ namespace TWSLib
         }
 
         /**
+        * @brief The contract's expiration date (i.e. Options and Futures)
+        */
+        string lastTradeDate
+        {
+            get { return data != null ? data.LastTradeDate : default(string); }
+            set { if (data != null) data.LastTradeDate = value; }
+        }
+
+        /**
         * @brief Description of the combo legs.
         */
         string ComboLegsDescription
@@ -269,6 +278,8 @@ namespace TWSLib
         string TWSLib.IContract.description { get { return Description; } set { Description = value; } }
 
         string TWSLib.IContract.issuerId { get { return IssuerId; } set { IssuerId = value; } }
+
+        string TWSLib.IContract.lastTradeDate { get { return lastTradeDate; } set { lastTradeDate = value; } }
 
         public static explicit operator ComContract(Contract c)
         {

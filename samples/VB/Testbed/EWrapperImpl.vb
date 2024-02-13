@@ -109,6 +109,7 @@ Namespace Samples
             Console.WriteLine(vbTab & "Symbol: " & contract.Symbol)
             Console.WriteLine(vbTab & "SecType: " & contract.SecType)
             Console.WriteLine(vbTab & "LastTradeDateOrContractMonth: " & contract.LastTradeDateOrContractMonth)
+            Console.WriteLine(vbTab & "LastTradeDate: " & contract.LastTradeDate)
             Console.WriteLine(vbTab & "Strike: " & Util.DoubleMaxString(contract.Strike))
             Console.WriteLine(vbTab & "Right: " & contract.Right)
             Console.WriteLine(vbTab & "Multiplier: " & contract.Multiplier)

@@ -1276,6 +1276,9 @@ class EDecoder implements ObjectInput {
 		contract.contract().symbol(readStr());
 		contract.contract().secType(readStr());
 		readLastTradeDate(contract, false);
+		if (m_serverVersion >= EClient.MIN_SERVER_VER_LAST_TRADE_DATE) {
+			contract.contract().lastTradeDate(readStr());
+		}
 		contract.contract().strike(readDouble());
 		contract.contract().right(readStr());
 		contract.contract().exchange(readStr());

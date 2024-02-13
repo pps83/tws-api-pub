@@ -133,5 +133,7 @@ namespace IBApi
         public const int MIN_SERVER_VER_PENDING_PRICE_REVISION = 178;
         public const int MIN_SERVER_VER_FUND_DATA_FIELDS = 179;
         public const int MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS = 180;
+        public const int MIN_SERVER_VER_OPEN_ORDER_AD_STRATEGY = 181;
+        public const int MIN_SERVER_VER_LAST_TRADE_DATE = 182;
     }
 }

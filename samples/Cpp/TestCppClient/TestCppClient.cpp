@@ -1652,6 +1652,7 @@ void TestCppClient::printContractMsg(const Contract& contract) {
 	printf("\tSymbol: %s\n", contract.symbol.c_str());
 	printf("\tSecType: %s\n", contract.secType.c_str());
 	printf("\tLastTradeDateOrContractMonth: %s\n", contract.lastTradeDateOrContractMonth.c_str());
+	printf("\tLastTradeDate: %s\n", contract.lastTradeDate.c_str());
 	printf("\tStrike: %s\n", Utils::doubleMaxString(contract.strike).c_str());
 	printf("\tRight: %s\n", contract.right.c_str());
 	printf("\tMultiplier: %s\n", contract.multiplier.c_str());

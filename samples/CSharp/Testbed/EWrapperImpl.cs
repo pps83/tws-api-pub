@@ -248,6 +248,7 @@ namespace Samples
             Console.WriteLine("\tSymbol: " + contract.Symbol);
             Console.WriteLine("\tSecType: " + contract.SecType);
             Console.WriteLine("\tLastTradeDateOrContractMonth: " + contract.LastTradeDateOrContractMonth);
+            Console.WriteLine("\tLastTradeDate: " + contract.LastTradeDate);
             Console.WriteLine("\tStrike: " + Util.DoubleMaxString(contract.Strike));
             Console.WriteLine("\tRight: " + contract.Right);
             Console.WriteLine("\tMultiplier: " + contract.Multiplier);

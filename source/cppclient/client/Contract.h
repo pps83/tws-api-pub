@@ -83,6 +83,7 @@ struct Contract
 	std::string	symbol;
 	std::string	secType;
 	std::string	lastTradeDateOrContractMonth;
+	std::string lastTradeDate;
 	double		strike;
 	std::string	right;
 	std::string	multiplier;

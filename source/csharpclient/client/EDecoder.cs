@@ -1521,6 +1521,7 @@ namespace IBApi
             contract.Contract.Symbol = ReadString();
             contract.Contract.SecType = ReadString();
             readLastTradeDate(contract, false);
+            if (serverVersion >= MinServerVer.MIN_SERVER_VER_LAST_TRADE_DATE) contract.Contract.LastTradeDate = ReadString();
             contract.Contract.Strike = ReadDouble();
             contract.Contract.Right = ReadString();
             contract.Contract.Exchange = ReadString();
