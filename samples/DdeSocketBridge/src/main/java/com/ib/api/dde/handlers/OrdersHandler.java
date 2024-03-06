@@ -1,13 +1,15 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.handlers;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
@@ -32,18 +34,12 @@ import com.ib.api.dde.utils.Utils;
 import com.ib.client.Contract;
 import com.ib.client.Decimal;
 import com.ib.client.EClientSocket;
-import com.ib.client.ExecutionCondition;
-import com.ib.client.MarginCondition;
 import com.ib.client.Order;
 import com.ib.client.OrderComboLeg;
 import com.ib.client.OrderCondition;
 import com.ib.client.OrderConditionType;
 import com.ib.client.OrderType;
-import com.ib.client.PercentChangeCondition;
-import com.ib.client.PriceCondition;
 import com.ib.client.SoftDollarTier;
-import com.ib.client.TimeCondition;
-import com.ib.client.VolumeCondition;
 
 /** Class handles orders related requests and messages */
 public class OrdersHandler extends BaseHandler {
@@ -891,64 +887,15 @@ public class OrdersHandler extends BaseHandler {
             if (orderConditionsStr == null || orderConditionsStr.isEmpty()) {
                 return orderConditionList;
             }
-            String[] splittedOrderConditionsStr = orderConditionsStr.split(SEMICOLON_SIGN);
-            for (String orderConditionStr : splittedOrderConditionsStr) {
-                String[] splittedOrderConditionStr = orderConditionStr.split(PARAM_SEPARATOR);
-                if (splittedOrderConditionStr.length >= 1) {
-                    OrderConditionType orderConditionType = OrderConditionType.fromString(splittedOrderConditionStr[0].toUpperCase());
-                    OrderCondition orderCondition = OrderCondition.create(orderConditionType);
-                    if (splittedOrderConditionStr.length >= 2) {
-                        orderCondition.conjunctionConnection(getBooleanFromString(splittedOrderConditionStr[1]));
-                        switch (orderConditionType) {
-                            case Execution:
-                                if (splittedOrderConditionStr.length >= 5) {
-                                    ((ExecutionCondition)orderCondition).symbol(splittedOrderConditionStr[2]);
-                                    ((ExecutionCondition)orderCondition).secType(splittedOrderConditionStr[3]);
-                                    ((ExecutionCondition)orderCondition).exchange(splittedOrderConditionStr[4]);
-                                }
-                                break;
-                            case Margin:
-                                if (splittedOrderConditionStr.length >= 4) {
-                                    ((MarginCondition)orderCondition).isMore(getBooleanFromString(splittedOrderConditionStr[2]));
-                                    ((MarginCondition)orderCondition).percent(getIntFromString(splittedOrderConditionStr[3]));
-                                }
-                                break;
-                            case PercentChange:
-                                if (splittedOrderConditionStr.length >= 6) {
-                                    ((PercentChangeCondition)orderCondition).isMore(getBooleanFromString(splittedOrderConditionStr[2]));
-                                    ((PercentChangeCondition)orderCondition).conId(getIntFromString(splittedOrderConditionStr[3]));
-                                    ((PercentChangeCondition)orderCondition).exchange(splittedOrderConditionStr[4]);
-                                    ((PercentChangeCondition)orderCondition).changePercent(getDoubleFromString(splittedOrderConditionStr[5]));
-                                }
-                                break;
-                            case Price:
-                                if (splittedOrderConditionStr.length >= 7) {
-                                    ((PriceCondition)orderCondition).isMore(getBooleanFromString(splittedOrderConditionStr[2]));
-                                    ((PriceCondition)orderCondition).conId(getIntFromString(splittedOrderConditionStr[3]));
-                                    ((PriceCondition)orderCondition).exchange(splittedOrderConditionStr[4]);
-                                    ((PriceCondition)orderCondition).price(getDoubleFromString(splittedOrderConditionStr[5]));
-                                    ((PriceCondition)orderCondition).triggerMethod(getIntFromString(splittedOrderConditionStr[6]));
-                                }
-                                break;
-                            case Time:
-                                if (splittedOrderConditionStr.length >= 4) {
-                                    ((TimeCondition)orderCondition).isMore(getBooleanFromString(splittedOrderConditionStr[2]));
-                                    ((TimeCondition)orderCondition).time(splittedOrderConditionStr[3]);
-                                }
-                                break;
-                            case Volume:
-                                if (splittedOrderConditionStr.length >= 6) {
-                                    ((VolumeCondition)orderCondition).isMore(getBooleanFromString(splittedOrderConditionStr[2]));
-                                    ((VolumeCondition)orderCondition).conId(getIntFromString(splittedOrderConditionStr[3]));
-                                    ((VolumeCondition)orderCondition).exchange(splittedOrderConditionStr[4]);
-                                    ((VolumeCondition)orderCondition).volume(getIntFromString(splittedOrderConditionStr[5]));
-                                }
-                                break;
-                        }
-                        orderConditionList.add(orderCondition);
-                    }
-                    
-                    
+
+            String[] splittedOrderConditionsStr = orderConditionsStr.replace(" and", " and~").replace(" or", " or~").split("~");
+            for (int i = 0; i < splittedOrderConditionsStr.length; i++) {
+                String orderConditionStr = splittedOrderConditionsStr[i].trim();
+                Optional<OrderCondition> orderCondition = Arrays.stream(OrderConditionType.values())
+                        .map(orderConditionType -> OrderCondition.create(orderConditionType))
+                        .filter(condition -> condition.tryToParse(orderConditionStr)).findFirst();
+                if (orderCondition.isPresent()) {
+                    orderConditionList.add(orderCondition.get());
                 }
             }
             

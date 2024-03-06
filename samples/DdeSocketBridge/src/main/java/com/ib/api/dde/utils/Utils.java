@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.utils;
@@ -711,41 +711,12 @@ public class Utils {
     public static String conditionsToString(List<OrderCondition> orderConditions) {
         StringBuilder sb = new StringBuilder();
         if (orderConditions != null) {
-            for (OrderCondition orderCondition : orderConditions) {
-                sb.append(orderCondition.type()).append("_");
-                switch (orderCondition.type()) {
-                case Execution:
-                    sb.append(((ExecutionCondition)orderCondition).symbol()).append("_");
-                    sb.append(((ExecutionCondition)orderCondition).secType()).append("_");
-                    sb.append(((ExecutionCondition)orderCondition).exchange()).append(";");
-                    break;
-                case Margin:
-                    sb.append(((MarginCondition)orderCondition).isMore()).append("_");
-                    sb.append(((MarginCondition)orderCondition).percent()).append(";");
-                    break;
-                case PercentChange:
-                    sb.append(((PercentChangeCondition)orderCondition).isMore()).append("_");
-                    sb.append(((PercentChangeCondition)orderCondition).conId()).append("_");
-                    sb.append(((PercentChangeCondition)orderCondition).exchange()).append("_");
-                    sb.append(((PercentChangeCondition)orderCondition).changePercent()).append(";");
-                    break;
-                case Price:
-                    sb.append(((PriceCondition)orderCondition).isMore()).append("_");
-                    sb.append(((PriceCondition)orderCondition).conId()).append("_");
-                    sb.append(((PriceCondition)orderCondition).exchange()).append("_");
-                    sb.append(((PriceCondition)orderCondition).price()).append("_");
-                    sb.append(((PriceCondition)orderCondition).triggerMethod()).append(";");
-                    break;
-                case Time:
-                    sb.append(((TimeCondition)orderCondition).isMore()).append("_");
-                    sb.append(((TimeCondition)orderCondition).time()).append(";");
-                    break;
-                case Volume:
-                    sb.append(((VolumeCondition)orderCondition).isMore()).append("_");
-                    sb.append(((VolumeCondition)orderCondition).conId()).append("_");
-                    sb.append(((VolumeCondition)orderCondition).exchange()).append("_");
-                    sb.append(((VolumeCondition)orderCondition).volume()).append(";");
-                    break;            
+            int size = orderConditions.size();
+            for (int i = 0; i < size; i++) {
+                OrderCondition orderCondition = orderConditions.get(i);
+                sb.append(orderCondition.toString());
+                if (i < (size - 1)) {
+                    sb.append(orderCondition.conjunctionConnection() ? " and " : " or ");
                 }
             }
         }
