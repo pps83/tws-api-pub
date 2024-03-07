@@ -29,5 +29,5 @@ run$(TARGET)Dynamic:
 	LD_LIBRARY_PATH=$(PWD)/$(LIB_DIR):$(PWD)/$(SOURCE_DIR):$(LD_LIBRARY_PATH) ./$(TARGET)Dynamic
 
 clean:
-	rm -f $(TARGET) $(TARGET)Static *.o
+	rm -f $(TARGET) $(TARGET)Static $(TARGET)Dynamic *.o
 
