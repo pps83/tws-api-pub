@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using System;
 using IBApi;
@@ -552,7 +552,7 @@ namespace Samples
             client.cancelCalculateOptionPrice(5002);
             /*** Exercising options ***/
             //! [exercise_options]
-            client.exerciseOptions(5003, ContractSamples.OptionWithTradingClass(), 1, 1, null, 1, "20231018-12:00:00");
+            client.exerciseOptions(5003, ContractSamples.OptionWithTradingClass(), 1, 1, null, 1, "20231018-12:00:00", "CustAcct");
             //! [exercise_options]
         }
 
@@ -877,6 +877,9 @@ namespace Samples
             client.placeOrder(nextOrderId++, ContractSamples.IBKRATSContract(), OrderSamples.PegMidOrder("BUY", Util.StringToDecimal("100"), 111.11, 100, 0.02, 0.025));
             //! [pegmid_order_submission]
 
+            //! [order_submission_with_customer_account]
+            client.placeOrder(nextOrderId++, ContractSamples.USStockAtSmart(), OrderSamples.LimitOrderWithCustomerAccount("BUY", Util.StringToDecimal("100"), 111.11, "CustAcct"));
+            //! [order_submission_with_customer_account]
         }
 
         private static void newsOperations(EClientSocket client)

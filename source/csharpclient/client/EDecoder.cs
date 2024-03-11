@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
@@ -479,6 +479,7 @@ namespace IBApi
             eOrderDecoder.readCompletedTime();
             eOrderDecoder.readCompletedStatus();
             eOrderDecoder.readPegBestPegMidOrderAttributes();
+            eOrderDecoder.readCustomerAccount();
 
             eWrapper.completedOrder(contract, order, orderState);
         }
@@ -1501,6 +1502,7 @@ namespace IBApi
             eOrderDecoder.readPostToAts();
             eOrderDecoder.readAutoCancelParent(MinServerVer.AUTO_CANCEL_PARENT);
             eOrderDecoder.readPegBestPegMidOrderAttributes();
+            eOrderDecoder.readCustomerAccount();
 
             eWrapper.openOrder(order.OrderId, contract, order, orderState);
         }

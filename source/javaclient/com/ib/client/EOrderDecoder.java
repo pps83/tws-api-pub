@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.client;
@@ -690,6 +690,12 @@ public class EOrderDecoder {
             m_order.competeAgainstBestOffset(m_eDecoder.readDoubleMax());
             m_order.midOffsetAtWhole(m_eDecoder.readDoubleMax());
             m_order.midOffsetAtHalf(m_eDecoder.readDoubleMax());
+        }
+    }
+
+    public void readCustomerAccount() throws IOException {
+        if (m_serverVersion >= EClient.MIN_SERVER_VER_CUSTOMER_ACCOUNT) {
+            m_order.customerAccount(m_eDecoder.readStr());
         }
     }
 }

@@ -1,5 +1,5 @@
 """
-Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 from ibapi.const import NO_VALID_ID
@@ -227,6 +227,7 @@ class Decoder(Object):
             self, fields, MIN_SERVER_VER_AUTO_CANCEL_PARENT
         )
         OrderDecoder.decodePegBestPegMidOrderAttributes(self, fields)
+        OrderDecoder.decodeCustomerAccount(self, fields)
 
         self.wrapper.openOrder(order.orderId, contract, order, orderState)
 
@@ -1300,6 +1301,7 @@ class Decoder(Object):
         OrderDecoder.decodeCompletedTime(self, fields)
         OrderDecoder.decodeCompletedStatus(self, fields)
         OrderDecoder.decodePegBestPegMidOrderAttributes(self, fields)
+        OrderDecoder.decodeCustomerAccount(self, fields)
 
         self.wrapper.completedOrder(contract, order, orderState)
 

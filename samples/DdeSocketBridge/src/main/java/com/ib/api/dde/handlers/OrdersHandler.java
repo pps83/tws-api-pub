@@ -483,7 +483,7 @@ public class OrdersHandler extends BaseHandler {
                 System.out.println("Cannot extract base order fields");
                 return null;
             }
-            if (table2.size() < 120) {
+            if (table2.size() < 121) {
                 System.out.println("Cannot extract extended order attributes");
                 return null;
             }
@@ -865,6 +865,9 @@ public class OrdersHandler extends BaseHandler {
             }
             if (Utils.isNotNull(table2.get(119))) {
                 order.midOffsetAtHalf(getDoubleFromString(table2.get(119)));
+            }
+            if (Utils.isNotNull(table2.get(120))) {
+                order.customerAccount(table2.get(120));
             }
             
             return order;

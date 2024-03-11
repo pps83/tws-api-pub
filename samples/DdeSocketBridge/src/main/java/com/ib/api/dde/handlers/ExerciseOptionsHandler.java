@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.handlers;
@@ -45,7 +45,7 @@ public class ExerciseOptionsHandler extends BaseHandler {
         m_exerciseOptionsRequests.put(request.requestId(), dataMap);
         updateExerciseOptionsRequestStatus(request.requestId(), dataMap, DdeRequestStatus.REQUESTED);
         clientSocket().exerciseOptions(request.requestId(), request.contract(), request.exerciseAction(), 
-                request.exerciseQuantity(), request.account(), request.override(), request.manualOrderTime()); 
+                request.exerciseQuantity(), request.account(), request.override(), request.manualOrderTime(), request.customerAccount()); 
         return null;
     }
     
@@ -114,6 +114,7 @@ public class ExerciseOptionsHandler extends BaseHandler {
             int exerciseQuantity = Integer.MAX_VALUE;
             int override = Integer.MAX_VALUE;
             String manualOrderTime = "";
+            String customerAccount = "";
             
             String messageParamsStr = "";
             
@@ -135,8 +136,11 @@ public class ExerciseOptionsHandler extends BaseHandler {
                 if (messageParams.length > 4) {
                 	manualOrderTime = messageParams[4];
                 }
+                if (messageParams.length > 5) {
+                    customerAccount = messageParams[5];
+                }
             }
-            return new ExerciseOptionsRequest(requestId, contract, account, exerciseAction, exerciseQuantity, override, manualOrderTime, requestStr);
+            return new ExerciseOptionsRequest(requestId, contract, account, exerciseAction, exerciseQuantity, override, manualOrderTime, customerAccount, requestStr);
         }
     }
 }

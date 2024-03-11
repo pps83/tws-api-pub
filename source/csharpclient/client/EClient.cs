@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using System;
 using System.Collections.Generic;
@@ -550,8 +550,9 @@ namespace IBApi
          * @param account destination account
          * @param ovrd Specifies whether your setting will override the system's natural action. For example, if your action is "exercise" and the option is not in-the-money, by natural action the option would not exercise. If you have override set to "yes" the natural action would be overridden and the out-of-the money option would be exercised. Set to 1 to override, set to 0 not to.
          * @param manualOrderTime Manual Order Time
+         * @param customerAccount Customer Account
          */
-        public void exerciseOptions(int tickerId, Contract contract, int exerciseAction, int exerciseQuantity, string account, int ovrd, string manualOrderTime)
+        public void exerciseOptions(int tickerId, Contract contract, int exerciseAction, int exerciseQuantity, string account, int ovrd, string manualOrderTime, string customerAccount)
         {
             //WARN needs to be tested!
             if (!CheckConnection()) return;
@@ -564,6 +565,12 @@ namespace IBApi
 
             if ((!Util.StringIsEmpty(manualOrderTime)) &&
                 !CheckServerVersion(MinServerVer.MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS, " It does not support manual order time parameter when exercising options."))
+            {
+                return;
+            }
+
+            if ((!Util.StringIsEmpty(customerAccount)) &&
+                !CheckServerVersion(MinServerVer.MIN_SERVER_VER_CUSTOMER_ACCOUNT, " It does not support customer account parameter when exercising options."))
             {
                 return;
             }
@@ -594,6 +601,7 @@ namespace IBApi
                 paramsList.AddParameter(account);
                 paramsList.AddParameter(ovrd);
                 if (serverVersion >= MinServerVer.MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS) paramsList.AddParameter(manualOrderTime);
+                if (serverVersion >= MinServerVer.MIN_SERVER_VER_CUSTOMER_ACCOUNT) paramsList.AddParameter(customerAccount);
             }
             catch (EClientException e)
             {
@@ -1025,6 +1033,7 @@ namespace IBApi
                         paramsList.AddParameterMax(order.MidOffsetAtHalf);
                     }
                 }
+                if (serverVersion >= MinServerVer.MIN_SERVER_VER_CUSTOMER_ACCOUNT) paramsList.AddParameter(order.CustomerAccount);
             }
             catch (EClientException e)
             {
@@ -3310,6 +3319,12 @@ namespace IBApi
                                                                         order.MidOffsetAtHalf != double.MaxValue))
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support PEG BEST / PEG MID order parameters: minTradeQty, minCompeteSize, competeAgainstBestOffset, midOffsetAtWhole and midOffsetAtHalf");
+                return false;
+            }
+
+            if (serverVersion < MinServerVer.MIN_SERVER_VER_CUSTOMER_ACCOUNT && !IsEmpty(order.CustomerAccount))
+            {
+                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support customer account parameter.");
                 return false;
             }
 

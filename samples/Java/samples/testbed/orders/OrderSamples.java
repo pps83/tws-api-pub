@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package samples.testbed.orders;
@@ -796,5 +796,12 @@ public class OrderSamples {
         // ! [peg_mid_order]
         return order;
     }
-	
+
+    public static Order LimitOrderWithCustomerAccount(String action, Decimal quantity, double limitPrice, String customerAccount) {
+        // ! [limitorderwithcustomeraccount]
+        Order order = OrderSamples.LimitOrder(action, quantity, limitPrice);
+        order.customerAccount(customerAccount);
+        // ! [limitorderwithcustomeraccount]
+        return order;
+    }
 }

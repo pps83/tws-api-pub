@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.dde2socket.requests.orders;
@@ -16,6 +16,7 @@ public class ExerciseOptionsRequest extends DdeRequest {
     private final int m_exerciseQuantity;
     private final int m_override;
     private final String m_manualOrderTime;
+    private final String m_customerAccount;
     
     // gets
     public Contract contract()    { return m_contract; }
@@ -24,9 +25,10 @@ public class ExerciseOptionsRequest extends DdeRequest {
     public int exerciseQuantity() { return m_exerciseQuantity; }
     public int override()         { return m_override; }
     public String manualOrderTime() { return m_manualOrderTime; }
+    public String customerAccount() { return m_customerAccount; }
 
     public ExerciseOptionsRequest(int requestId, Contract contract, String account, int exerciseAction, int exerciseQuantity, int override,
-            String manualOrderTime, String ddeRequestString) {
+            String manualOrderTime, String customerAccount, String ddeRequestString) {
         super(requestId, DdeRequestType.EXERCISE_OPTIONS, ddeRequestString);
         m_contract = contract;
         m_account = account;
@@ -34,5 +36,6 @@ public class ExerciseOptionsRequest extends DdeRequest {
         m_exerciseQuantity = exerciseQuantity;
         m_override = override;
         m_manualOrderTime = manualOrderTime;
+        m_customerAccount = customerAccount;
     }
 }

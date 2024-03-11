@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package apidemo;
@@ -65,6 +65,7 @@ public class ExercisePanel extends HorzPanel implements INewTab, IAccountHandler
 		UpperField m_qty = new UpperField( "1");
 		JCheckBox m_override = new JCheckBox();
         JTextField m_manualOrderTime = new JTextField();
+        JTextField m_customerAccount = new JTextField();
 		
 		ExPanel() {
 			HtmlButton but = new HtmlButton( "Go") {
@@ -79,6 +80,7 @@ public class ExercisePanel extends HorzPanel implements INewTab, IAccountHandler
 			add( "Quantity", m_qty);
 			add( "Override", m_override);
 			add( "Manual Order Time", m_manualOrderTime);
+			add( "Customer Account", m_customerAccount);
 			add( but);
 		}
 
@@ -88,7 +90,8 @@ public class ExercisePanel extends HorzPanel implements INewTab, IAccountHandler
 			if (i != -1 && account != null) {
 				Position position = m_portfolioModel.getPosition( i);
 				String manualOrderTime = m_manualOrderTime.getText();
-				ApiDemo.INSTANCE.controller().exerciseOption(account, position.contract(), m_combo.getSelectedItem(), m_qty.getInt(), m_override.isSelected(), manualOrderTime);
+				String customerAccount = m_customerAccount.getText();
+				ApiDemo.INSTANCE.controller().exerciseOption(account, position.contract(), m_combo.getSelectedItem(), m_qty.getInt(), m_override.isSelected(), manualOrderTime, customerAccount);
 			}
 		}
 	}

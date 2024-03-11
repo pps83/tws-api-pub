@@ -1,4 +1,4 @@
-﻿/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using System.Collections.Generic;
 using IBApi;
@@ -1127,6 +1127,15 @@ namespace Samples
             order.MidOffsetAtWhole = midOffsetAtWhole;
             order.MidOffsetAtHalf = midOffsetAtHalf;
             // ! [peg_mid_order]
+            return order;
+        }
+
+        public static Order LimitOrderWithCustomerAccount(string action, decimal quantity, double limitPrice, string customerAccount)
+        {
+            // ! [limit_order_with_customer_account]
+            Order order = OrderSamples.LimitOrder(action, quantity, limitPrice);
+            order.CustomerAccount = customerAccount;
+            // ! [limit_order_with_customer_account]
             return order;
         }
     }

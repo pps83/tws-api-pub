@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using IBSampleApp.types;
 using IBSampleApp.ui;
@@ -270,6 +270,8 @@ namespace IBSampleApp
             this.checkMarginButton = new System.Windows.Forms.Button();
             this.closeOrderDialogButton = new System.Windows.Forms.Button();
             this.cancelOrderButton = new System.Windows.Forms.Button();
+            this.labelCustomerAccount = new System.Windows.Forms.Label();
+            this.customerAccount = new System.Windows.Forms.TextBox();
             this.conditionsTab.SuspendLayout();
             this.orderContractTab.SuspendLayout();
             this.baseGroup.SuspendLayout();
@@ -816,6 +818,8 @@ namespace IBSampleApp
             // extendedOrderTab
             // 
             this.extendedOrderTab.BackColor = System.Drawing.Color.LightGray;
+            this.extendedOrderTab.Controls.Add(this.customerAccount);
+            this.extendedOrderTab.Controls.Add(this.labelCustomerAccount);
             this.extendedOrderTab.Controls.Add(this.solicited);
             this.extendedOrderTab.Controls.Add(this.manualOrderCancelTime);
             this.extendedOrderTab.Controls.Add(this.labelManualOrderCancelTime);
@@ -2740,6 +2744,22 @@ namespace IBSampleApp
             this.cancelOrderButton.UseVisualStyleBackColor = true;
             this.cancelOrderButton.Click += new System.EventHandler(this.cancelOrderButton_Click);
             // 
+            // labelCustomerAccount
+            // 
+            this.labelCustomerAccount.AutoSize = true;
+            this.labelCustomerAccount.Location = new System.Drawing.Point(443, 330);
+            this.labelCustomerAccount.Name = "labelCustomerAccount";
+            this.labelCustomerAccount.Size = new System.Drawing.Size(94, 13);
+            this.labelCustomerAccount.TabIndex = 60;
+            this.labelCustomerAccount.Text = "Customer Account";
+            // 
+            // customerAccount
+            // 
+            this.customerAccount.Location = new System.Drawing.Point(546, 327);
+            this.customerAccount.Name = "customerAccount";
+            this.customerAccount.Size = new System.Drawing.Size(70, 20);
+            this.customerAccount.TabIndex = 61;
+            // 
             // OrderDialog
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -3030,5 +3050,7 @@ namespace IBSampleApp
         private System.Windows.Forms.Label labelMidOffsetAtWhole;
         private System.Windows.Forms.CheckBox cbCompeteAgainstBestOffsetUpToMid;
         private System.Windows.Forms.CheckBox solicited;
+        private System.Windows.Forms.TextBox customerAccount;
+        private System.Windows.Forms.Label labelCustomerAccount;
     }
 }

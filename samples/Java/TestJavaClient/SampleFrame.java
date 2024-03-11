@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package TestJavaClient;
@@ -829,7 +829,7 @@ class SampleFrame extends JFrame implements EWrapper {
         m_client.exerciseOptions( m_orderDlg.id(), m_orderDlg.contract(),
                                   m_orderDlg.m_exerciseAction, m_orderDlg.m_exerciseQuantity,
                                   m_orderDlg.m_order.account(), m_orderDlg.m_override,
-                                  m_extOrdDlg.manualOrderTime());
+                                  m_extOrdDlg.manualOrderTime(), m_extOrdDlg.customerAccount());
     }
 
     private void onCancelOrder() {
@@ -1568,6 +1568,7 @@ class SampleFrame extends JFrame implements EWrapper {
         destOrder.competeAgainstBestOffset(srcOrder.competeAgainstBestOffset());
         destOrder.midOffsetAtWhole(srcOrder.midOffsetAtWhole());
         destOrder.midOffsetAtHalf(srcOrder.midOffsetAtHalf());
+        destOrder.customerAccount(srcOrder.customerAccount());
     }
 
     public void position(String account, Contract contract, Decimal pos, double avgCost) {

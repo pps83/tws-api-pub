@@ -1,4 +1,4 @@
-﻿' Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+' Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 Imports IBApi
@@ -1161,6 +1161,14 @@ Namespace Samples
             order.MidOffsetAtWhole = midOffsetAtWhole
             order.MidOffsetAtHalf = midOffsetAtHalf
             '! [peg_mid_order]
+            Return order
+        End Function
+
+        Public Shared Function LimitOrderWithCustomerAccount(action As String, quantity As Decimal, limitPrice As Double, customerAccount As String) As Order
+            '! [limit_order_with_customer_account]
+            Dim order As Order = OrderSamples.LimitOrder(action, quantity, limitPrice)
+            order.CustomerAccount = customerAccount
+            '! [limit_order_with_customer_account]
             Return order
         End Function
     End Class

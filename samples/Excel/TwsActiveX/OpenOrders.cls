@@ -113,6 +113,7 @@ Private Enum ExtendedOpenOrderAttributesColumns
     Col_COMPETE_AGAINST_BEST_OFFSET
     Col_MID_OFFSET_AT_WHOLE
     Col_MID_OFFSET_AT_HALF
+    Col_CUSTOMER_ACCOUNT
 End Enum
 
 Private contractTable As Range
@@ -311,6 +312,7 @@ Sub UpdateOpenOrder(orderId As Long, contract As TWSLib.IContract, order As TWSL
         End If
         ExtendedAttributesTable(rowId, Col_MID_OFFSET_AT_WHOLE).value = Util.DblMaxStr(.midOffsetAtWhole)
         ExtendedAttributesTable(rowId, Col_MID_OFFSET_AT_HALF).value = Util.DblMaxStr(.midOffsetAtHalf)
+        ExtendedAttributesTable(rowId, Col_CUSTOMER_ACCOUNT).value = .customerAccount
     End With
 
     If Not order.SmartComboRoutingParams Is Nothing Then
@@ -354,7 +356,7 @@ Public Sub Initialise()
     Set contractTable = Range("$A$7:$M$100")
     Set orderDescriptionTable = Range("$N$7:$S$100")
     Set orderStatusTable = Range("$T$7:$AA$100")
-    Set ExtendedAttributesTable = Range("$AB$7:$DW$100")
+    Set ExtendedAttributesTable = Range("$AB$7:$DX$100")
 End Sub
 
 Private Sub Worksheet_Activate()

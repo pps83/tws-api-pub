@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 #include "StdAfx.h"
@@ -1627,6 +1627,11 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
         }
     }
 
+    if (m_serverVersion < MIN_SERVER_VER_CUSTOMER_ACCOUNT && !order.customerAccount.empty()) {
+        m_pEWrapper->error(id, UPDATE_TWS.code(), UPDATE_TWS.msg() + " It does not support customer account parameter", "");
+        return;
+    }
+
     std::stringstream msg;
     prepareBuffer( msg);
 
@@ -2083,6 +2088,10 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
                 ENCODE_FIELD_MAX(order.midOffsetAtHalf);
             }
         }
+
+        if (m_serverVersion >= MIN_SERVER_VER_CUSTOMER_ACCOUNT) {
+            ENCODE_FIELD(order.customerAccount);
+        }
     }
     catch (EClientException& ex) {
         m_pEWrapper->error(id, ex.error().code(), ex.error().msg() + ex.text(), "");
@@ -2422,7 +2431,7 @@ void EClient::replaceFA(int reqId, faDataType pFaDataType, const std::string& cx
 
 void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
                               int exerciseAction, int exerciseQuantity,
-                              const std::string& account, int override, const std::string& manualOrderTime)
+                              const std::string& account, int override, const std::string& manualOrderTime, const std::string& customerAccount)
 {
     // not connected?
     if( !isConnected()) {
@@ -2447,6 +2456,12 @@ void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
     if (m_serverVersion < MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS && !manualOrderTime.empty()) {
         m_pEWrapper->error(tickerId, UPDATE_TWS.code(), UPDATE_TWS.msg() +
             "  It does not support manual order time parameter in exerciseOptions.", "");
+        return;
+    }
+
+    if (m_serverVersion < MIN_SERVER_VER_CUSTOMER_ACCOUNT && !customerAccount.empty()) {
+        m_pEWrapper->error(tickerId, UPDATE_TWS.code(), UPDATE_TWS.msg() +
+            "  It does not support customer account parameter in exerciseOptions.", "");
         return;
     }
 
@@ -2482,6 +2497,9 @@ void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
         ENCODE_FIELD( override);
         if (m_serverVersion >= MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS) {
             ENCODE_FIELD( manualOrderTime);
+        }
+        if (m_serverVersion >= MIN_SERVER_VER_CUSTOMER_ACCOUNT) {
+            ENCODE_FIELD(customerAccount);
         }
     }
     catch (EClientException& ex) {

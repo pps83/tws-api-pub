@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package apidemo;
@@ -306,6 +306,7 @@ class TicketDlg extends JDialog {
         final JTextField m_advancedErrorOverride = new JTextField();
         final JTextField m_manualOrderTime = new JTextField();
         final JTextField m_manualOrderCancelTime = new JTextField();
+        final JTextField m_customerAccount = new JTextField();
 
 		OrderPanel() {
 			m_orderType.removeItemAt( 0); // remove None
@@ -328,6 +329,7 @@ class TicketDlg extends JDialog {
 			m_mifid2ExecutionTrader.setText(m_order.mifid2ExecutionTrader());
 			m_mifid2ExecutionAlgo.setText(m_order.mifid2ExecutionAlgo());
 			m_usePriceMgmtAlgo.setSelectedIndex(m_order.usePriceMgmtAlgo() == null ? 0 : m_order.usePriceMgmtAlgo() ? 2 : 1);
+			m_customerAccount.setText(m_order.customerAccount());
 			
 			add("Account", m_account);
 			
@@ -357,6 +359,7 @@ class TicketDlg extends JDialog {
             add("Advanced Error Override", m_advancedErrorOverride);
             add("Manual Order Time", m_manualOrderTime);
             add("Manual Order Cancel Time", m_manualOrderCancelTime);
+            add("Customer Account", m_customerAccount);
 		}
 		
 		private void onOK() {
@@ -379,6 +382,7 @@ class TicketDlg extends JDialog {
 			m_order.usePriceMgmtAlgo(m_usePriceMgmtAlgo.getSelectedItem().toBoolean());
 			m_order.advancedErrorOverride(m_advancedErrorOverride.getText());
             m_order.manualOrderTime(m_manualOrderTime.getText());
+            m_order.customerAccount(m_customerAccount.getText());
 			
 			if (m_contract.isCombo() ) {
 				TagValue tv = new TagValue( ComboParam.NonGuaranteed.toString(), m_nonGuaranteed.isSelected() ? "1" : "0");

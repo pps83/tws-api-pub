@@ -1,4 +1,4 @@
-﻿/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 #include "StdAfx.h"
 
@@ -1070,3 +1070,10 @@ Order OrderSamples::PegMidOrder(std::string action, Decimal quantity, double lim
 	return order;
 }
 
+Order OrderSamples::LimitOrderWithCustomerAccount(std::string action, Decimal quantity, double limitPrice, std::string customerAccount) {
+	// ! [limit_order_with_customer_account]
+	Order order = OrderSamples::LimitOrder(action, quantity, limitPrice);
+	order.customerAccount = customerAccount;
+	// ! [limit_order_with_customer_account]
+	return order;
+}

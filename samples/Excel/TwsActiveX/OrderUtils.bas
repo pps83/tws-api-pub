@@ -146,6 +146,7 @@ Public Enum ExtendedOrderAttributesColumns
     Col_COMPETE_AGAINST_BEST_OFFSET
     Col_MID_OFFSET_AT_WHOLE
     Col_MID_OFFSET_AT_HALF
+    Col_CUSTOMER_ACCOUNT
 End Enum
 
 ' other constants
@@ -404,6 +405,7 @@ Private Sub PlaceModifyOrder( _
         End If
         .midOffsetAtWhole = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_MID_OFFSET_AT_WHOLE).value, .midOffsetAtWhole)
         .midOffsetAtHalf = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_MID_OFFSET_AT_HALF).value, .midOffsetAtHalf)
+        .customerAccount = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_CUSTOMER_ACCOUNT).value, .customerAccount)
     End With
 
     ' combo legs

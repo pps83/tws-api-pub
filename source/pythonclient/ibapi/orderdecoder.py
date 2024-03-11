@@ -1,5 +1,5 @@
 """
-Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 import logging
@@ -26,6 +26,7 @@ from ibapi.server_versions import (
     MIN_SERVER_VER_DURATION,
     MIN_SERVER_VER_POST_TO_ATS,
     MIN_SERVER_VER_PEGBEST_PEGMID_OFFSETS,
+    MIN_SERVER_VER_CUSTOMER_ACCOUNT
 )
 from ibapi.tag_value import TagValue
 from ibapi.utils import decode, SHOW_UNSET, isPegBenchOrder
@@ -474,3 +475,7 @@ class OrderDecoder(Object):
             self.order.competeAgainstBestOffset = decode(float, fields, SHOW_UNSET)
             self.order.midOffsetAtWhole = decode(float, fields, SHOW_UNSET)
             self.order.midOffsetAtHalf = decode(float, fields, SHOW_UNSET)
+
+    def decodeCustomerAccount(self, fields):
+        if self.serverVersion >= MIN_SERVER_VER_CUSTOMER_ACCOUNT:
+            self.order.customerAccount = decode(str, fields)

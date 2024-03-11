@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.client;
@@ -224,6 +224,7 @@ public class Order {
     private double  m_competeAgainstBestOffset;
     private double  m_midOffsetAtWhole;
     private double  m_midOffsetAtHalf;
+    private String  m_customerAccount;
 	
 	// getters
     public Action  action()                         { return Action.get(m_action); }
@@ -373,6 +374,7 @@ public class Order {
     public boolean isCompeteAgainstBestOffsetUpToMid() { return m_competeAgainstBestOffset == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID; }
     public double midOffsetAtWhole()                { return m_midOffsetAtWhole; }
     public double midOffsetAtHalf()                 { return m_midOffsetAtHalf; }
+    public String customerAccount()                 { return m_customerAccount; }
   
 	// setters
 	public void referenceContractId(int m_referenceContractId)          { this.m_referenceContractId = m_referenceContractId; }
@@ -523,6 +525,7 @@ public class Order {
     public void setCompeteAgainstBestOffsetUpToMid()                    { m_competeAgainstBestOffset = COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID; }
     public void midOffsetAtWhole(double v)                              { m_midOffsetAtWhole = v; }
     public void midOffsetAtHalf(double v)                               { m_midOffsetAtHalf = v; }
+    public void customerAccount(String v)                               { m_customerAccount = v; }
 
 
     public Order() {
@@ -579,6 +582,7 @@ public class Order {
         m_competeAgainstBestOffset = Double.MAX_VALUE;
         m_midOffsetAtWhole = Double.MAX_VALUE;
         m_midOffsetAtHalf = Double.MAX_VALUE;
+        m_customerAccount = EMPTY_STR;
     }
 
     public List<TagValue> algoParams() {
@@ -732,6 +736,7 @@ public class Order {
             || Util.StringCompare(m_shareholder, l_theOther.m_shareholder) != 0 
             || Util.StringCompare(m_advancedErrorOverride, l_theOther.m_advancedErrorOverride) != 0 
             || Util.StringCompare(m_manualOrderTime, l_theOther.m_manualOrderTime) != 0 
+            || Util.StringCompare(m_customerAccount, l_theOther.m_customerAccount) != 0 
             ) {
         	return false;
         }

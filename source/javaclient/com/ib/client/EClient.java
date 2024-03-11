@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.client;
@@ -307,9 +307,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS = 180;
     protected static final int MIN_SERVER_VER_OPEN_ORDER_AD_STRATEGY = 181;
     protected static final int MIN_SERVER_VER_LAST_TRADE_DATE = 182;
+    protected static final int MIN_SERVER_VER_CUSTOMER_ACCOUNT = 183;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_LAST_TRADE_DATE; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_CUSTOMER_ACCOUNT; // ditto
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler
@@ -1317,7 +1318,7 @@ public abstract class EClient {
 
     public synchronized void exerciseOptions( int tickerId, Contract contract,
                                               int exerciseAction, int exerciseQuantity,
-                                              String account, int override, String manualOrderTime) {
+                                              String account, int override, String manualOrderTime, String customerAccount) {
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -1345,6 +1346,13 @@ public abstract class EClient {
                   error(tickerId, EClientErrors.UPDATE_TWS,
                       "  It does not support manual order time parameter in exerciseOptions.");
                   return;
+            }
+
+            if (m_serverVersion < MIN_SERVER_VER_CUSTOMER_ACCOUNT) {
+                if (!IsEmpty(customerAccount)) {
+                    error(tickerId, EClientErrors.UPDATE_TWS, "  It does not support customer account parameter in exerciseOptions.");
+                    return;
+                }
             }
 
             Builder b = prepareBuffer(); 
@@ -1375,6 +1383,9 @@ public abstract class EClient {
             b.send(override);
             if (m_serverVersion >= MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS) {
                 b.send(manualOrderTime);
+            }
+            if (m_serverVersion >= MIN_SERVER_VER_CUSTOMER_ACCOUNT) {
+                b.send(customerAccount);
             }
 
             closeAndSend(b);
@@ -1711,7 +1722,14 @@ public abstract class EClient {
                 return;
             }
         }
-        
+
+        if (m_serverVersion < MIN_SERVER_VER_CUSTOMER_ACCOUNT) {
+            if (!IsEmpty(order.customerAccount())) {
+                error(id, EClientErrors.UPDATE_TWS, "  It does not support customer account parameter");
+                return;
+            }
+        }
+
         int VERSION = (m_serverVersion < MIN_SERVER_VER_NOT_HELD) ? 27 : 45;
 
         // send place order msg
@@ -2176,6 +2194,10 @@ public abstract class EClient {
                    b.sendMax(order.midOffsetAtWhole());
                    b.sendMax(order.midOffsetAtHalf());
                }
+           }
+
+           if (m_serverVersion >= MIN_SERVER_VER_CUSTOMER_ACCOUNT) {
+               b.send(order.customerAccount());
            }
 
            closeAndSend(b);

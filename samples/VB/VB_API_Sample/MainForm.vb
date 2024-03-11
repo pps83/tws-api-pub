@@ -1,4 +1,4 @@
-' Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+' Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 
@@ -1584,7 +1584,7 @@ Friend Class MainForm
             ' TODO: get account in a less convoluted way
             m_api.exerciseOptions(m_dlgOrder.orderId, m_contractInfo,
                             m_dlgOrder.exerciseAction, m_dlgOrder.exerciseQuantity,
-                            m_orderInfo.Account, m_dlgOrder.exerciseOverride, m_dlgOrderAttribs.getManualOrderTime())
+                            m_orderInfo.Account, m_dlgOrder.exerciseOverride, m_dlgOrderAttribs.getManualOrderTime(), m_dlgOrderAttribs.getCustomerAccount())
         End If
 
     End Sub
@@ -3777,6 +3777,7 @@ Friend Class MainForm
         End If
         appendValidDoubleValue(Utils.ListType.ServerResponses, "midOffsetAtWhole", order.MidOffsetAtWhole)
         appendValidDoubleValue(Utils.ListType.ServerResponses, "midOffsetAtHalf", order.MidOffsetAtHalf)
+        appendNonEmptyString(Utils.ListType.ServerResponses, "customerAccount", order.CustomerAccount)
 
         m_utils.addListItem(Utils.ListType.ServerResponses, "===============================")
     End Sub

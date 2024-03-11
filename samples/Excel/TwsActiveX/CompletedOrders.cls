@@ -124,6 +124,7 @@ Private Enum ExtendedCompletedOrderAttributesColumns
     Col_COMPETE_AGAINST_BEST_OFFSET
     Col_MID_OFFSET_AT_WHOLE
     Col_MID_OFFSET_AT_HALF
+    Col_CUSTOMER_ACCOUNT
 End Enum
 
 '=================
@@ -294,6 +295,7 @@ Sub UpdateCompletedOrder(contract As TWSLib.IContract, order As TWSLib.IOrder, o
         End If
         ExtendedCompletedOrderAttributesTable(rowId, Col_MID_OFFSET_AT_WHOLE).value = Util.DblMaxStr(.midOffsetAtWhole)
         ExtendedCompletedOrderAttributesTable(rowId, Col_MID_OFFSET_AT_HALF).value = Util.DblMaxStr(.midOffsetAtHalf)
+        ExtendedCompletedOrderAttributesTable(rowId, Col_CUSTOMER_ACCOUNT).value = .customerAccount
     End With
 
     Dim tempStr As String
@@ -336,7 +338,7 @@ Public Sub Initialise()
     Set contractTable = Range("$A$7:$M$100")
     Set completedOrderDescriptionTable = Range("$N$7:$T$100")
     Set completedOrderStatusTable = Range("$U$7:$Y$100")
-    Set ExtendedCompletedOrderAttributesTable = Range("$Z$7:$DI$100")
+    Set ExtendedCompletedOrderAttributesTable = Range("$Z$7:$DJ$100")
 End Sub
 
 Private Sub Worksheet_Activate()

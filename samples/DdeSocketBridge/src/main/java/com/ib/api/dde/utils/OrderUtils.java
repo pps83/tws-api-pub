@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.utils;
@@ -187,8 +187,9 @@ public class OrderUtils {
             item.add(completedOrderData.order().isCompeteAgainstBestOffsetUpToMid() ? Utils.UP_TO_MID : Utils.toString(completedOrderData.order().competeAgainstBestOffset()));
             item.add(Utils.toString(completedOrderData.order().midOffsetAtWhole()));
             item.add(Utils.toString(completedOrderData.order().midOffsetAtHalf()));
+            item.add(Utils.toString(completedOrderData.order().customerAccount()));
         } else {
-            for (int j = 0; j < 90; j++) {
+            for (int j = 0; j < 91; j++) {
                 item.add(Utils.toString(""));
             }
         }
@@ -368,8 +369,9 @@ public class OrderUtils {
                 item.add(openOrderData.order().isCompeteAgainstBestOffsetUpToMid() ? Utils.UP_TO_MID : Utils.toString(openOrderData.order().competeAgainstBestOffset()));
                 item.add(Utils.toString(openOrderData.order().midOffsetAtWhole()));
                 item.add(Utils.toString(openOrderData.order().midOffsetAtHalf()));
+                item.add(Utils.toString(openOrderData.order().customerAccount()));
             } else {
-                for (int j = 0; j < 104; j++) {
+                for (int j = 0; j < 105; j++) {
                     item.add(Utils.toString(""));
                 }
             }

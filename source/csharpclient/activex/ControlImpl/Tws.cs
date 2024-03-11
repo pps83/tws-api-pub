@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using IBApi;
@@ -549,7 +549,7 @@ namespace TWSLib
             contract.Exchange = exchange;
             contract.Currency = curency;
 
-            this.socket.exerciseOptions(id, contract, exerciseAction, exerciseQuantity, (this as ITws).account, @override, "");
+            this.socket.exerciseOptions(id, contract, exerciseAction, exerciseQuantity, (this as ITws).account, @override, "", "");
         }
 
 
@@ -790,9 +790,9 @@ namespace TWSLib
 
 
         void ITws.exerciseOptionsEx(int tickerId, IContract contract, int exerciseAction,
-            int exerciseQuantity, string account, int @override, string manualOrderTime)
+            int exerciseQuantity, string account, int @override, string manualOrderTime, string customerAccount)
         {
-            this.socket.exerciseOptions(tickerId, (Contract)(contract as ComContract), exerciseAction, exerciseQuantity, account, @override, manualOrderTime);
+            this.socket.exerciseOptions(tickerId, (Contract)(contract as ComContract), exerciseAction, exerciseQuantity, account, @override, manualOrderTime, customerAccount);
         }
 
 

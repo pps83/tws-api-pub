@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System.Collections.Generic;
@@ -772,6 +772,11 @@ namespace IBApi
          */
         public double MidOffsetAtHalf { get; set; }
 
+        /**
+         * @brief Customer account
+         */
+        public string CustomerAccount { get; set; }
+
         public Order()
         {
             LmtPrice = double.MaxValue;
@@ -854,6 +859,7 @@ namespace IBApi
             CompeteAgainstBestOffset = double.MaxValue;
             MidOffsetAtWhole = double.MaxValue;
             MidOffsetAtHalf = double.MaxValue;
+            CustomerAccount = EMPTY_STR;
         }
 
         // Note: Two orders can be 'equivalent' even if all fields do not match. This function is not intended to be used with Order objects returned from TWS.
@@ -986,7 +992,8 @@ namespace IBApi
                 Util.StringCompare(AutoCancelDate, l_theOther.AutoCancelDate) != 0 ||
                 Util.StringCompare(Shareholder, l_theOther.Shareholder) != 0 ||
                 Util.StringCompare(AdvancedErrorOverride, l_theOther.AdvancedErrorOverride) != 0 ||
-                Util.StringCompare(ManualOrderTime, l_theOther.ManualOrderTime) != 0)
+                Util.StringCompare(ManualOrderTime, l_theOther.ManualOrderTime) != 0 ||
+                Util.StringCompare(CustomerAccount, l_theOther.CustomerAccount) != 0)
             {
                 return false;
             }
@@ -1148,6 +1155,7 @@ namespace IBApi
             hashCode *= -1521134295 + CompeteAgainstBestOffset.GetHashCode();
             hashCode *= -1521134295 + MidOffsetAtWhole.GetHashCode();
             hashCode *= -1521134295 + MidOffsetAtHalf.GetHashCode();
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(CustomerAccount);
 
             return hashCode;
         }

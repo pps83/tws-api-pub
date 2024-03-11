@@ -1,5 +1,5 @@
 """
-Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 The main class to use from API user's point of view.
@@ -113,7 +113,8 @@ from ibapi.server_versions import (
     MIN_SERVER_VER_WSHE_CALENDAR,
     MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS,
     MIN_SERVER_VER_USER_INFO,
-    MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS
+    MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS,
+    MIN_SERVER_VER_CUSTOMER_ACCOUNT
 )
 
 from ibapi.utils import ClientException, log_
@@ -1007,7 +1008,8 @@ class EClient(object):
         exerciseQuantity: int,
         account: str,
         override: int,
-        manualOrderTime: str
+        manualOrderTime: str,
+        customerAccount: str
     ):
         """reqId:TickerId - The ticker id. multipleust be a unique value.
         contract:Contract - This structure contains a description of the
@@ -1023,7 +1025,8 @@ class EClient(object):
             exercise. If you have override set to "yes" the natural action would
              be overridden and the out-of-the money option would be exercised.
             Values are: 0 = no, 1 = yes.
-        manualOrderTime:str - manual order time"""
+        manualOrderTime:str - manual order time
+        customerAccount:str - customer account"""
 
         self.logRequest(current_fn_name(), vars())
 
@@ -1047,6 +1050,17 @@ class EClient(object):
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + "  It does not support manual order time parameter in exerciseOptions.",
+            )
+            return
+
+        if (
+            self.serverVersion() < MIN_SERVER_VER_CUSTOMER_ACCOUNT
+            and customerAccount
+        ):
+            self.wrapper.error(
+                reqId,
+                UPDATE_TWS.code(),
+                UPDATE_TWS.msg() + "  It does not support customer account parameter in exerciseOptions.",
             )
             return
 
@@ -1089,6 +1103,10 @@ class EClient(object):
             if self.serverVersion() >= MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS:
                 fields += [
                     make_field(manualOrderTime),
+                ]
+            if self.serverVersion() >= MIN_SERVER_VER_CUSTOMER_ACCOUNT:
+                fields += [
+                    make_field(customerAccount),
                 ]
 
             msg = "".join(fields)
@@ -1499,6 +1517,17 @@ class EClient(object):
                     + "competeAgainstBestOffset, midOffsetAtWhole and midOffsetAtHalf",
                 )
                 return
+
+        if (
+            self.serverVersion() < MIN_SERVER_VER_CUSTOMER_ACCOUNT
+            and order.customerAccount
+        ):
+            self.wrapper.error(
+                orderId,
+                UPDATE_TWS.code(),
+                UPDATE_TWS.msg() + "  It does not support customer account parameter",
+            )
+            return
 
         try:
             VERSION = 27 if (self.serverVersion() < MIN_SERVER_VER_NOT_HELD) else 45
@@ -1924,6 +1953,9 @@ class EClient(object):
                 if sendMidOffsets:
                     flds.append(make_field_handle_empty(order.midOffsetAtWhole))
                     flds.append(make_field_handle_empty(order.midOffsetAtHalf))
+
+            if self.serverVersion() >= MIN_SERVER_VER_CUSTOMER_ACCOUNT:
+                flds.append(make_field(order.customerAccount))
 
             msg = "".join(flds)
 

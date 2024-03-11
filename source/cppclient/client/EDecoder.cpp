@@ -409,7 +409,8 @@ const char* EDecoder::processOpenOrderMsg(const char* ptr, const char* endPtr) {
           && eOrderDecoder.decodeDuration(ptr, endPtr)
           && eOrderDecoder.decodePostToAts(ptr, endPtr)
           && eOrderDecoder.decodeAutoCancelParent(ptr, endPtr, MIN_SERVER_VER_AUTO_CANCEL_PARENT)
-          && eOrderDecoder.decodePegBestPegMidOrderAttributes(ptr, endPtr);
+          && eOrderDecoder.decodePegBestPegMidOrderAttributes(ptr, endPtr)
+          && eOrderDecoder.decodeCustomerAccount(ptr, endPtr);
 
         if (!success) {
           return nullptr;
@@ -2165,7 +2166,8 @@ const char* EDecoder::processCompletedOrderMsg(const char* ptr, const char* endP
           && eOrderDecoder.decodeParentPermId(ptr, endPtr)
           && eOrderDecoder.decodeCompletedTime(ptr, endPtr)
           && eOrderDecoder.decodeCompletedStatus(ptr, endPtr)
-          && eOrderDecoder.decodePegBestPegMidOrderAttributes(ptr, endPtr);
+          && eOrderDecoder.decodePegBestPegMidOrderAttributes(ptr, endPtr)
+          && eOrderDecoder.decodeCustomerAccount(ptr, endPtr);
 
         if (!success) {
           return nullptr;

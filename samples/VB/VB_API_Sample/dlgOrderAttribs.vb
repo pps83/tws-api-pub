@@ -1,4 +1,4 @@
-' Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+' Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 
@@ -205,6 +205,8 @@ Public Class dlgOrderAttribs
     Public WithEvents txtMidOffsetAtWhole As TextBox
     Public WithEvents LabelMidOffsetAtHalf As Label
     Public WithEvents txtMidOffsetAtHalf As TextBox
+    Public WithEvents LabelCustomerAccount As Label
+    Public WithEvents txtCustomerAccount As TextBox
     Public WithEvents Label41 As System.Windows.Forms.Label
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
@@ -376,6 +378,8 @@ Public Class dlgOrderAttribs
         Me.txtMidOffsetAtWhole = New System.Windows.Forms.TextBox()
         Me.LabelMidOffsetAtHalf = New System.Windows.Forms.Label()
         Me.txtMidOffsetAtHalf = New System.Windows.Forms.TextBox()
+        Me.LabelCustomerAccount = New System.Windows.Forms.Label()
+        Me.txtCustomerAccount = New System.Windows.Forms.TextBox()
         Me.SuspendLayout()
         '
         'txtHedgeParam
@@ -2671,11 +2675,41 @@ Public Class dlgOrderAttribs
         Me.txtMidOffsetAtHalf.Size = New System.Drawing.Size(85, 13)
         Me.txtMidOffsetAtHalf.TabIndex = 172
         '
+        'LabelCustomerAccount
+        '
+        Me.LabelCustomerAccount.BackColor = System.Drawing.Color.Gainsboro
+        Me.LabelCustomerAccount.Cursor = System.Windows.Forms.Cursors.Default
+        Me.LabelCustomerAccount.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.LabelCustomerAccount.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.LabelCustomerAccount.Location = New System.Drawing.Point(547, 660)
+        Me.LabelCustomerAccount.Name = "LabelCustomerAccount"
+        Me.LabelCustomerAccount.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Me.LabelCustomerAccount.Size = New System.Drawing.Size(117, 17)
+        Me.LabelCustomerAccount.TabIndex = 173
+        Me.LabelCustomerAccount.Text = "Customer Account"
+        '
+        'txtCustomerAccount
+        '
+        Me.txtCustomerAccount.AcceptsReturn = True
+        Me.txtCustomerAccount.BackColor = System.Drawing.SystemColors.Window
+        Me.txtCustomerAccount.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtCustomerAccount.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtCustomerAccount.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtCustomerAccount.ForeColor = System.Drawing.SystemColors.WindowText
+        Me.txtCustomerAccount.Location = New System.Drawing.Point(753, 660)
+        Me.txtCustomerAccount.MaxLength = 0
+        Me.txtCustomerAccount.Name = "txtCustomerAccount"
+        Me.txtCustomerAccount.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Me.txtCustomerAccount.Size = New System.Drawing.Size(85, 13)
+        Me.txtCustomerAccount.TabIndex = 174
+        '
         'dlgOrderAttribs
         '
         Me.AutoScaleBaseSize = New System.Drawing.Size(5, 13)
         Me.BackColor = System.Drawing.Color.Gainsboro
         Me.ClientSize = New System.Drawing.Size(850, 780)
+        Me.Controls.Add(Me.txtCustomerAccount)
+        Me.Controls.Add(Me.LabelCustomerAccount)
         Me.Controls.Add(Me.txtMidOffsetAtHalf)
         Me.Controls.Add(Me.LabelMidOffsetAtHalf)
         Me.Controls.Add(Me.txtMidOffsetAtWhole)
@@ -3172,6 +3206,7 @@ Public Class dlgOrderAttribs
         m_orderInfo.CompeteAgainstBestOffset = If(checkCompeteAgainstBestOffsetUpToMid.Checked, dval(IBApi.Order.COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID), dval(txtCompeteAgainstBestOffset.Text))
         m_orderInfo.MidOffsetAtWhole = dval(txtMidOffsetAtWhole.Text)
         m_orderInfo.MidOffsetAtHalf = dval(txtMidOffsetAtHalf.Text)
+        m_orderInfo.CustomerAccount = txtCustomerAccount.Text
 
         m_ok = True
         Hide()
@@ -3188,6 +3223,10 @@ Public Class dlgOrderAttribs
 
     Public Function getManualOrderCancelTime() As String
         Return m_manualOrderCancelTime
+    End Function
+
+    Public Function getCustomerAccount() As String
+        Return txtCustomerAccount.Text
     End Function
 
     Private Sub checkCompeteAgainstBestOffsetUpToMid_CheckedChanged(sender As Object, e As EventArgs) Handles checkCompeteAgainstBestOffsetUpToMid.CheckedChanged

@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.client;
@@ -959,6 +959,7 @@ public class EWrapperMsgGenerator {
         }
         Util.appendValidDoubleValue(sb, "midOffsetAtWhole", order.midOffsetAtWhole());
         Util.appendValidDoubleValue(sb, "midOffsetAtHalf", order.midOffsetAtHalf());
+        Util.appendNonEmptyString(sb, "customerAccount", order.customerAccount());
         
         Util.appendNonEmptyString(sb, "status", orderState.getStatus());
         Util.appendNonEmptyString(sb, "completedTime", orderState.completedTime());

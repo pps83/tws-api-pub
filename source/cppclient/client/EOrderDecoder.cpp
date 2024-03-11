@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 #include "StdAfx.h"
@@ -786,3 +786,10 @@ bool EOrderDecoder::decodePegBestPegMidOrderAttributes(const char*& ptr, const c
     return true;
 }
 
+bool EOrderDecoder::decodeCustomerAccount(const char*& ptr, const char* endPtr) {
+    if (m_serverVersion >= MIN_SERVER_VER_CUSTOMER_ACCOUNT) {
+        DECODE_FIELD(m_order->customerAccount);
+    }
+
+    return true;
+}

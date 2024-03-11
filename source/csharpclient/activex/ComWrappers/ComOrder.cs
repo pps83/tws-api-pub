@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
@@ -368,5 +368,6 @@ namespace TWSLib
         double TWSLib.IOrder.competeAgainstBestOffset { get { return (double)data.CompeteAgainstBestOffset; } set { data.CompeteAgainstBestOffset = value; } }
         double TWSLib.IOrder.midOffsetAtWhole { get { return (double)data.MidOffsetAtWhole; } set { data.MidOffsetAtWhole = value; } }
         double TWSLib.IOrder.midOffsetAtHalf { get { return (double)data.MidOffsetAtHalf; } set { data.MidOffsetAtHalf = value; } }
+        string TWSLib.IOrder.customerAccount { get { return data.CustomerAccount; } set { data.CustomerAccount = value; } }
     }
 }

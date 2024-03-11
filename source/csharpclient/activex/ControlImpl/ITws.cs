@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
@@ -383,7 +383,7 @@ namespace TWSLib
         IWshEventData createWshEventData();
         [DispId(242)]
         void exerciseOptionsEx(int tickerId, IContract contract, int exerciseAction,
-           int exerciseQuantity, string account, int @override, string manualOrderTime);
+           int exerciseQuantity, string account, int @override, string manualOrderTime, string customerAccount);
         #endregion
     }
 }

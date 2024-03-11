@@ -1,5 +1,5 @@
 """
-Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
@@ -1185,6 +1185,15 @@ class OrderSamples:
         order.midOffsetAtWhole = midOffsetAtWhole
         order.midOffsetAtHalf = midOffsetAtHalf
         # ! [peg_mid_order]
+        return order
+
+    @staticmethod
+    def LimitOrderWithCustomerAccount(action:str, quantity:Decimal, limitPrice:float, customerAccount:str):
+
+        # ! [limit_order_with_customer_account]
+        order = OrderSamples.LimitOrder(action, quantity, limitPrice)
+        order.customerAccount = customerAccount
+        # ! [limit_order_with_customer_account]
         return order
 
 def Test():
