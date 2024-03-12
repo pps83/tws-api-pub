@@ -4,6 +4,9 @@ if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE "Debug")
 endif()
 
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
 # For some reason cmake/ninja checks whether the system headers have changed, causing the entire project to rebuild each time
 # This patch seems to fix it, ripped from https://stackoverflow.com/questions/47087237/cmake-and-ninja-rebuild-unnecessary-files
 if (CMAKE_GENERATOR MATCHES "Ninja")
