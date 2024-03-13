@@ -8,6 +8,7 @@
 #include "platformspecific.h"
 
 #include <climits>
+#include <string>
 
 // Decimal type
 typedef unsigned long long Decimal;
