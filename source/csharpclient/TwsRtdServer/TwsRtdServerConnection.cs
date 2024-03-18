@@ -1,4 +1,4 @@
-﻿/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
@@ -48,9 +48,6 @@ namespace TwsRtdServer
                 m_twsRtdServerWrapper = new TwsRtdServerWrapper(twsRtdServer, this);
 
                 this.m_eClientSocket = new EClientSocket(m_twsRtdServerWrapper, m_eReaderSignal);
-
-                // allow PACEAPI feature
-                this.m_eClientSocket.SetConnectOptions("+PACEAPI");
 
                 // connect to TWS
                 this.m_eClientSocket.eConnect(m_host, m_port, m_clientId, false);
