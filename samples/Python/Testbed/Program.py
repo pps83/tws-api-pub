@@ -725,7 +725,7 @@ class TestApp(TestWrapper, TestClient):
         # ! [reqsmartcomponents]
         
         # ! [reqetfticks]
-        self.reqMktData(1019, ContractSamples.etf(), "mdoff,576,577,578,623,614", False, False, [])
+        self.reqMktData(1019, ContractSamples.etf(), "mdoff,577,623,614", False, False, [])
         # ! [reqetfticks]
 
         # ! [reqetfticks]
@@ -1889,10 +1889,10 @@ class TestApp(TestWrapper, TestClient):
         self.placeOrder(self.nextOrderId(), ContractSamples.IBKRATSContract(), OrderSamples.PegMidOrder("BUY", Decimal("100"), 111.11, 100, 0.02, 0.025))
         # ! [place_peg_mid_order]
 
-         # Placing limit order with customer accounte
-         # ! [place_order_with_customer_account]
-         self.placeOrder(self.nextOrderId(), ContractSamples.USStockAtSmart(), OrderSamples.LimitOrderWithCustomerAccount("BUY", Decimal("100"), 111.11, "CustAcct"))
-         # ! [place_order_with_customer_account]
+        # Placing limit order with customer accounte
+        # ! [place_order_with_customer_account]
+        self.placeOrder(self.nextOrderId(), ContractSamples.USStockAtSmart(), OrderSamples.LimitOrderWithCustomerAccount("BUY", Decimal("100"), 111.11, "CustAcct"))
+        # ! [place_order_with_customer_account]
 
     def orderOperations_cancel(self):
         if self.simplePlaceOid is not None:

@@ -71,10 +71,6 @@ namespace TwsRtdServer
         private decimal m_futuresOpenInterest = 0;
         private decimal m_genTickAvgOptVolume = 0;
         private decimal m_genTickShortableShares = 0;
-        private double m_genTickEtfNavClose = 0;
-        private double m_genTickEtfNavPriorClose = 0;
-        private double m_genTickEtfNavBid = 0;
-        private double m_genTickEtfNavAsk = 0;
         private double m_genTickEtfNavLast = 0;
         private double m_genTickEtfFrozenNavLast = 0;
         private double m_genTickEtfNavHigh = 0;
@@ -275,18 +271,6 @@ namespace TwsRtdServer
                     break;
                 case TwsRtdServerData.GEN_TICK_SHORTABLE_SHARES:
                     m_genTickShortableShares = (decimal)value;
-                    break;
-                case TwsRtdServerData.GEN_TICK_ETF_NAV_CLOSE:
-                    m_genTickEtfNavClose = (double)value;
-                    break;
-                case TwsRtdServerData.GEN_TICK_ETF_NAV_PRIOR_CLOSE:
-                    m_genTickEtfNavPriorClose = (double)value;
-                    break;
-                case TwsRtdServerData.GEN_TICK_ETF_NAV_BID:
-                    m_genTickEtfNavBid = (double)value;
-                    break;
-                case TwsRtdServerData.GEN_TICK_ETF_NAV_ASK:
-                    m_genTickEtfNavAsk = (double)value;
                     break;
                 case TwsRtdServerData.GEN_TICK_ETF_NAV_LAST:
                     m_genTickEtfNavLast = (double)value;
@@ -617,18 +601,6 @@ namespace TwsRtdServer
                     break;
                 case TwsRtdServerData.GEN_TICK_SHORTABLE_SHARES:
                     value = m_genTickShortableShares;
-                    break;
-                case TwsRtdServerData.GEN_TICK_ETF_NAV_CLOSE:
-                    value = m_genTickEtfNavClose;
-                    break;
-                case TwsRtdServerData.GEN_TICK_ETF_NAV_PRIOR_CLOSE:
-                    value = m_genTickEtfNavPriorClose;
-                    break;
-                case TwsRtdServerData.GEN_TICK_ETF_NAV_BID:
-                    value = m_genTickEtfNavBid;
-                    break;
-                case TwsRtdServerData.GEN_TICK_ETF_NAV_ASK:
-                    value = m_genTickEtfNavAsk;
                     break;
                 case TwsRtdServerData.GEN_TICK_ETF_NAV_LAST:
                     value = m_genTickEtfNavLast;

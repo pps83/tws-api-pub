@@ -314,7 +314,7 @@ public class Testbed {
         //! [reqavgoptvolume]
         
         //! [reqetfticks]
-        client.reqMktData(1017, ContractSamples.etf(), "mdoff,576,577,578,614,623", false, false, null);
+        client.reqMktData(1017, ContractSamples.etf(), "mdoff,577,614,623", false, false, null);
         //! [reqetfticks]
         
         //! [IPOPrice]

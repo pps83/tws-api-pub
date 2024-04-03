@@ -335,7 +335,7 @@ Module MainModule
 
         '! [reqetfticks]
         'Requesting data for an ETF will return the ETF ticks
-        client.reqMktData(1017, ContractSamples.etf(), "mdoff,576,577,578,614,623", False, False, Nothing)
+        client.reqMktData(1017, ContractSamples.etf(), "mdoff,577,614,623", False, False, Nothing)
         '! [reqetfticks]
 
         '! [IPO_price]

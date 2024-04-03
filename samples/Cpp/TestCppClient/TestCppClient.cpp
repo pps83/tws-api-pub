@@ -450,7 +450,7 @@ void TestCppClient::tickDataOperation()
 
 	//! [reqetfticks]
 	//Requesting data for an ETF will return the ETF ticks
-	m_pClient->reqMktData(1017, ContractSamples::etf(), "mdoff,576,577,578,614,623", false, false, TagValueListSPtr());
+	m_pClient->reqMktData(1017, ContractSamples::etf(), "mdoff,577,614,623", false, false, TagValueListSPtr());
 	//! [reqetfticks]
 
 	//! [reqmktdatacrypto]

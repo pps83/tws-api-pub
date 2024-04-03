@@ -423,7 +423,7 @@ namespace Samples
             //! [reqavgoptvolume]
 
             //! [reqetfticks]
-            client.reqMktData(1017, ContractSamples.etf(), "mdoff,576,577,578,623,614", false, false, null);
+            client.reqMktData(1017, ContractSamples.etf(), "mdoff,577,623,614", false, false, null);
             //! [reqetfticks]
 
             //! [IPO_price]
