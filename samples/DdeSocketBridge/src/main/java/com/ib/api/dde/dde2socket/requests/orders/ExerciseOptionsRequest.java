@@ -17,6 +17,7 @@ public class ExerciseOptionsRequest extends DdeRequest {
     private final int m_override;
     private final String m_manualOrderTime;
     private final String m_customerAccount;
+    private final boolean m_professionalCustomer;
     
     // gets
     public Contract contract()    { return m_contract; }
@@ -26,9 +27,10 @@ public class ExerciseOptionsRequest extends DdeRequest {
     public int override()         { return m_override; }
     public String manualOrderTime() { return m_manualOrderTime; }
     public String customerAccount() { return m_customerAccount; }
+    public boolean professionalCustomer() { return m_professionalCustomer; }
 
     public ExerciseOptionsRequest(int requestId, Contract contract, String account, int exerciseAction, int exerciseQuantity, int override,
-            String manualOrderTime, String customerAccount, String ddeRequestString) {
+            String manualOrderTime, String customerAccount, boolean professionalCustomer, String ddeRequestString) {
         super(requestId, DdeRequestType.EXERCISE_OPTIONS, ddeRequestString);
         m_contract = contract;
         m_account = account;
@@ -37,5 +39,6 @@ public class ExerciseOptionsRequest extends DdeRequest {
         m_override = override;
         m_manualOrderTime = manualOrderTime;
         m_customerAccount = customerAccount;
+        m_professionalCustomer = professionalCustomer;
     }
 }

@@ -308,9 +308,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_OPEN_ORDER_AD_STRATEGY = 181;
     protected static final int MIN_SERVER_VER_LAST_TRADE_DATE = 182;
     protected static final int MIN_SERVER_VER_CUSTOMER_ACCOUNT = 183;
+    protected static final int MIN_SERVER_VER_PROFESSIONAL_CUSTOMER = 184;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_CUSTOMER_ACCOUNT; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_PROFESSIONAL_CUSTOMER; // ditto
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler
@@ -1318,7 +1319,8 @@ public abstract class EClient {
 
     public synchronized void exerciseOptions( int tickerId, Contract contract,
                                               int exerciseAction, int exerciseQuantity,
-                                              String account, int override, String manualOrderTime, String customerAccount) {
+                                              String account, int override, String manualOrderTime, 
+                                              String customerAccount, boolean professionalCustomer) {
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -1355,6 +1357,13 @@ public abstract class EClient {
                 }
             }
 
+            if (m_serverVersion < MIN_SERVER_VER_PROFESSIONAL_CUSTOMER) {
+                if (professionalCustomer) {
+                    error(tickerId, EClientErrors.UPDATE_TWS, "  It does not support professional customer parameter in exerciseOptions.");
+                    return;
+                }
+            }
+            
             Builder b = prepareBuffer(); 
 
             b.send(EXERCISE_OPTIONS);
@@ -1386,6 +1395,9 @@ public abstract class EClient {
             }
             if (m_serverVersion >= MIN_SERVER_VER_CUSTOMER_ACCOUNT) {
                 b.send(customerAccount);
+            }
+            if (m_serverVersion >= MIN_SERVER_VER_PROFESSIONAL_CUSTOMER) {
+                b.send(professionalCustomer);
             }
 
             closeAndSend(b);
@@ -1726,6 +1738,13 @@ public abstract class EClient {
         if (m_serverVersion < MIN_SERVER_VER_CUSTOMER_ACCOUNT) {
             if (!IsEmpty(order.customerAccount())) {
                 error(id, EClientErrors.UPDATE_TWS, "  It does not support customer account parameter");
+                return;
+            }
+        }
+
+        if (m_serverVersion < MIN_SERVER_VER_PROFESSIONAL_CUSTOMER) {
+            if (order.professionalCustomer()) {
+                error(id, EClientErrors.UPDATE_TWS, "  It does not support professional customer parameter");
                 return;
             }
         }
@@ -2198,6 +2217,10 @@ public abstract class EClient {
 
            if (m_serverVersion >= MIN_SERVER_VER_CUSTOMER_ACCOUNT) {
                b.send(order.customerAccount());
+           }
+
+           if (m_serverVersion >= MIN_SERVER_VER_PROFESSIONAL_CUSTOMER) {
+               b.send(order.professionalCustomer());
            }
 
            closeAndSend(b);

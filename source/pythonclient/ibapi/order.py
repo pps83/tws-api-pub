@@ -225,6 +225,7 @@ class Order(Object):
         self.midOffsetAtWhole = UNSET_DOUBLE
         self.midOffsetAtHalf = UNSET_DOUBLE
         self.customerAccount = ""
+        self.professionalCustomer = False
 
     def __str__(self):
         s = "%s,%s,%s:" % (

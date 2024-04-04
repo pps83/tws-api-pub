@@ -225,6 +225,7 @@ public class Order {
     private double  m_midOffsetAtWhole;
     private double  m_midOffsetAtHalf;
     private String  m_customerAccount;
+    private boolean m_professionalCustomer;
 	
 	// getters
     public Action  action()                         { return Action.get(m_action); }
@@ -375,6 +376,7 @@ public class Order {
     public double midOffsetAtWhole()                { return m_midOffsetAtWhole; }
     public double midOffsetAtHalf()                 { return m_midOffsetAtHalf; }
     public String customerAccount()                 { return m_customerAccount; }
+    public boolean professionalCustomer()           { return m_professionalCustomer; }
   
 	// setters
 	public void referenceContractId(int m_referenceContractId)          { this.m_referenceContractId = m_referenceContractId; }
@@ -526,6 +528,7 @@ public class Order {
     public void midOffsetAtWhole(double v)                              { m_midOffsetAtWhole = v; }
     public void midOffsetAtHalf(double v)                               { m_midOffsetAtHalf = v; }
     public void customerAccount(String v)                               { m_customerAccount = v; }
+    public void professionalCustomer(boolean v)                         { m_professionalCustomer = v; }
 
 
     public Order() {
@@ -583,6 +586,7 @@ public class Order {
         m_midOffsetAtWhole = Double.MAX_VALUE;
         m_midOffsetAtHalf = Double.MAX_VALUE;
         m_customerAccount = EMPTY_STR;
+        m_professionalCustomer = false;
     }
 
     public List<TagValue> algoParams() {
@@ -691,6 +695,7 @@ public class Order {
             || m_competeAgainstBestOffset != l_theOther.m_competeAgainstBestOffset
             || m_midOffsetAtWhole != l_theOther.m_midOffsetAtWhole
             || m_midOffsetAtHalf != l_theOther.m_midOffsetAtHalf
+            || m_professionalCustomer != l_theOther.m_professionalCustomer
             ) {
         	return false;
         }

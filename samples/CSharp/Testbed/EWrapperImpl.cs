@@ -221,7 +221,7 @@ namespace Samples
                 ", MinTradeQty: " + Util.IntMaxString(order.MinTradeQty) + ", MinCompeteSize: " + Util.IntMaxString(order.MinCompeteSize) +
                 ", CompeteAgainstBestOffset: " + (order.CompeteAgainstBestOffset == Order.COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID ? "UpToMid" : Util.DoubleMaxString(order.CompeteAgainstBestOffset)) +
                 ", MidOffsetAtWhole: " + Util.DoubleMaxString(order.MidOffsetAtWhole) + ", MidOffsetAtHalf: " + Util.DoubleMaxString(order.MidOffsetAtHalf) +
-                ", FAGroup: " + order.FaGroup + ", FAMethod: " + order.FaMethod + ", CustAcct: " + order.CustomerAccount);
+                ", FAGroup: " + order.FaGroup + ", FAMethod: " + order.FaMethod + ", CustAcct: " + order.CustomerAccount + ", ProfCust: " + order.ProfessionalCustomer);
         }
         //! [openorder]
 
@@ -859,7 +859,8 @@ namespace Samples
                 ", AuxPrice: " + Util.DoubleMaxString(order.AuxPrice) + ", Status: " + orderState.Status + ", CompletedTime: " + orderState.CompletedTime + ", CompletedStatus: " + orderState.CompletedStatus +
                 ", MinTradeQty: " + Util.IntMaxString(order.MinTradeQty) + ", MinCompeteSize: " + Util.IntMaxString(order.MinCompeteSize) +
                 ", CompeteAgainstBestOffset: " + (order.CompeteAgainstBestOffset == Order.COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID ? "UpToMid" : Util.DoubleMaxString(order.CompeteAgainstBestOffset)) +
-                ", MidOffsetAtWhole: " + Util.DoubleMaxString(order.MidOffsetAtWhole) + ", MidOffsetAtHalf: " + Util.DoubleMaxString(order.MidOffsetAtHalf) + ", CustAcct: " + order.CustomerAccount);
+                ", MidOffsetAtWhole: " + Util.DoubleMaxString(order.MidOffsetAtWhole) + ", MidOffsetAtHalf: " + Util.DoubleMaxString(order.MidOffsetAtHalf) + ", CustAcct: " + order.CustomerAccount + 
+                ", ProfCust: " + order.ProfessionalCustomer);
         }
         //! [completedorder]
 

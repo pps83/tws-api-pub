@@ -280,8 +280,9 @@ namespace IBSampleApp.ui
             liveOrdersGrid[6, rowIndex].Value = Util.DecimalMaxString(orderMessage.Order.TotalQuantity);
             liveOrdersGrid[7, rowIndex].Value = orderMessage.Contract.Symbol+" "+orderMessage.Contract.SecType+" "+orderMessage.Contract.Exchange;
             liveOrdersGrid[8, rowIndex].Value = orderMessage.Order.CustomerAccount;
-            liveOrdersGrid[9, rowIndex].Value = orderMessage.OrderState.Status;
-            liveOrdersGrid[10, rowIndex].Value = Util.DoubleMaxString(orderMessage.Order.CashQty);
+            liveOrdersGrid[9, rowIndex].Value = orderMessage.Order.ProfessionalCustomer;
+            liveOrdersGrid[10, rowIndex].Value = orderMessage.OrderState.Status;
+            liveOrdersGrid[11, rowIndex].Value = Util.DoubleMaxString(orderMessage.Order.CashQty);
         }
 
         private void PopulateCompletedOrderRow(int rowIndex, CompletedOrderMessage completedOrderMessage)
@@ -297,9 +298,10 @@ namespace IBSampleApp.ui
             completedOrdersGrid[8, rowIndex].Value = Util.DoubleMaxString(completedOrderMessage.Order.AuxPrice);
             completedOrdersGrid[9, rowIndex].Value = completedOrderMessage.Contract.Symbol + " " + completedOrderMessage.Contract.SecType + " " + completedOrderMessage.Contract.Exchange;
             completedOrdersGrid[10, rowIndex].Value = completedOrderMessage.Order.CustomerAccount;
-            completedOrdersGrid[11, rowIndex].Value = completedOrderMessage.OrderState.Status;
-            completedOrdersGrid[12, rowIndex].Value = completedOrderMessage.OrderState.CompletedTime;
-            completedOrdersGrid[13, rowIndex].Value = completedOrderMessage.OrderState.CompletedStatus;
+            completedOrdersGrid[11, rowIndex].Value = completedOrderMessage.Order.ProfessionalCustomer;
+            completedOrdersGrid[12, rowIndex].Value = completedOrderMessage.OrderState.Status;
+            completedOrdersGrid[13, rowIndex].Value = completedOrderMessage.OrderState.CompletedTime;
+            completedOrdersGrid[14, rowIndex].Value = completedOrderMessage.OrderState.CompletedStatus;
         }
 
     }

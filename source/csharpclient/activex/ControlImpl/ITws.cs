@@ -383,7 +383,7 @@ namespace TWSLib
         IWshEventData createWshEventData();
         [DispId(242)]
         void exerciseOptionsEx(int tickerId, IContract contract, int exerciseAction,
-           int exerciseQuantity, string account, int @override, string manualOrderTime, string customerAccount);
+           int exerciseQuantity, string account, int @override, string manualOrderTime, string customerAccount, bool professionalCustomer);
         #endregion
     }
 }

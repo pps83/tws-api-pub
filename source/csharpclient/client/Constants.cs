@@ -14,7 +14,7 @@ namespace IBApi
         public const int FaGroups = 1;
         public const int FaAliases = 3;
         public const int MinVersion = 100;
-        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_CUSTOMER_ACCOUNT;
+        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROFESSIONAL_CUSTOMER;
         public const int MaxMsgSize = 0x00FFFFFF;
     }
 }

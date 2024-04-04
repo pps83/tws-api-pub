@@ -26,7 +26,8 @@ from ibapi.server_versions import (
     MIN_SERVER_VER_DURATION,
     MIN_SERVER_VER_POST_TO_ATS,
     MIN_SERVER_VER_PEGBEST_PEGMID_OFFSETS,
-    MIN_SERVER_VER_CUSTOMER_ACCOUNT
+    MIN_SERVER_VER_CUSTOMER_ACCOUNT,
+    MIN_SERVER_VER_PROFESSIONAL_CUSTOMER
 )
 from ibapi.tag_value import TagValue
 from ibapi.utils import decode, SHOW_UNSET, isPegBenchOrder
@@ -479,3 +480,7 @@ class OrderDecoder(Object):
     def decodeCustomerAccount(self, fields):
         if self.serverVersion >= MIN_SERVER_VER_CUSTOMER_ACCOUNT:
             self.order.customerAccount = decode(str, fields)
+
+    def decodeProfessionalCustomer(self, fields):
+        if self.serverVersion >= MIN_SERVER_VER_PROFESSIONAL_CUSTOMER:
+            self.order.professionalCustomer = decode(bool, fields)

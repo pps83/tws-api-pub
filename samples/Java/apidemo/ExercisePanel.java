@@ -66,6 +66,7 @@ public class ExercisePanel extends HorzPanel implements INewTab, IAccountHandler
 		JCheckBox m_override = new JCheckBox();
         JTextField m_manualOrderTime = new JTextField();
         JTextField m_customerAccount = new JTextField();
+        JCheckBox m_professionalCustomer = new JCheckBox();
 		
 		ExPanel() {
 			HtmlButton but = new HtmlButton( "Go") {
@@ -81,6 +82,7 @@ public class ExercisePanel extends HorzPanel implements INewTab, IAccountHandler
 			add( "Override", m_override);
 			add( "Manual Order Time", m_manualOrderTime);
 			add( "Customer Account", m_customerAccount);
+			add( "Professional Customer", m_professionalCustomer);
 			add( but);
 		}
 
@@ -91,7 +93,8 @@ public class ExercisePanel extends HorzPanel implements INewTab, IAccountHandler
 				Position position = m_portfolioModel.getPosition( i);
 				String manualOrderTime = m_manualOrderTime.getText();
 				String customerAccount = m_customerAccount.getText();
-				ApiDemo.INSTANCE.controller().exerciseOption(account, position.contract(), m_combo.getSelectedItem(), m_qty.getInt(), m_override.isSelected(), manualOrderTime, customerAccount);
+				boolean professionalCustomer = m_professionalCustomer.isSelected();
+				ApiDemo.INSTANCE.controller().exerciseOption(account, position.contract(), m_combo.getSelectedItem(), m_qty.getInt(), m_override.isSelected(), manualOrderTime, customerAccount, professionalCustomer);
 			}
 		}
 	}

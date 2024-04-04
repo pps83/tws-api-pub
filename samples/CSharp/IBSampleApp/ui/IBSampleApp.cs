@@ -938,7 +938,8 @@ namespace IBSampleApp
             string exchange = optionExchange.Text;
             string manualOrderTime = optionManualOrderTime.Text;
             string customerAccount = optionCustomerAccount.Text;
-            optionsManager.ExerciseOptions(ovrd, int.Parse(optionExerciseQuan.Text), exchange, 1, manualOrderTime, customerAccount);
+            bool professionalCustomer = optionProfessionalCustomer.Checked;
+            optionsManager.ExerciseOptions(ovrd, int.Parse(optionExerciseQuan.Text), exchange, 1, manualOrderTime, customerAccount, professionalCustomer);
         }
 
         private void lapseOption_Click(object sender, EventArgs e)
@@ -947,7 +948,8 @@ namespace IBSampleApp
             string exchange = optionExchange.Text;
             string manualOrderTime = optionManualOrderTime.Text;
             string customerAccount = optionCustomerAccount.Text;
-            optionsManager.ExerciseOptions(ovrd, int.Parse(optionExerciseQuan.Text), exchange, 2, manualOrderTime, customerAccount);
+            bool professionalCustomer = optionProfessionalCustomer.Checked;
+            optionsManager.ExerciseOptions(ovrd, int.Parse(optionExerciseQuan.Text), exchange, 2, manualOrderTime, customerAccount, professionalCustomer);
         }
 
         private void buttonRequestPositionsMulti_Click(object sender, EventArgs e)

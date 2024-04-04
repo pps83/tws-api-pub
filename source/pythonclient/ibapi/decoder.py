@@ -228,6 +228,7 @@ class Decoder(Object):
         )
         OrderDecoder.decodePegBestPegMidOrderAttributes(self, fields)
         OrderDecoder.decodeCustomerAccount(self, fields)
+        OrderDecoder.decodeProfessionalCustomer(self, fields)
 
         self.wrapper.openOrder(order.orderId, contract, order, orderState)
 
@@ -1302,6 +1303,7 @@ class Decoder(Object):
         OrderDecoder.decodeCompletedStatus(self, fields)
         OrderDecoder.decodePegBestPegMidOrderAttributes(self, fields)
         OrderDecoder.decodeCustomerAccount(self, fields)
+        OrderDecoder.decodeProfessionalCustomer(self, fields)
 
         self.wrapper.completedOrder(contract, order, orderState)
 

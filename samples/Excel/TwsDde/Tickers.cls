@@ -429,8 +429,6 @@ End Sub
 ' request market data for active row(s) when button is pressed
 ' ========================================================
 Sub requestMarketData()
-Attribute requestMarketData.VB_Description = "Request market data"
-Attribute requestMarketData.VB_ProcData.VB_Invoke_Func = "R\n14"
     Dim row As Range, server As String, lastRowIndex As Integer
     
     server = util.getServerVal(STR_SHEET_NAME, CELL_SERVER_NAME)
@@ -455,7 +453,6 @@ End Sub
 ' request market data for row
 ' ========================================================
 Sub sendMarketDataRequest(server As String, cell As Range)
-Attribute sendMarketDataRequest.VB_ProcData.VB_Invoke_Func = "R\n14"
 
     ' get id
     Dim id As String

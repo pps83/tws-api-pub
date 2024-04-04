@@ -829,7 +829,7 @@ class SampleFrame extends JFrame implements EWrapper {
         m_client.exerciseOptions( m_orderDlg.id(), m_orderDlg.contract(),
                                   m_orderDlg.m_exerciseAction, m_orderDlg.m_exerciseQuantity,
                                   m_orderDlg.m_order.account(), m_orderDlg.m_override,
-                                  m_extOrdDlg.manualOrderTime(), m_extOrdDlg.customerAccount());
+                                  m_extOrdDlg.manualOrderTime(), m_extOrdDlg.customerAccount(), m_extOrdDlg.professionalCustomer());
     }
 
     private void onCancelOrder() {
@@ -1569,6 +1569,7 @@ class SampleFrame extends JFrame implements EWrapper {
         destOrder.midOffsetAtWhole(srcOrder.midOffsetAtWhole());
         destOrder.midOffsetAtHalf(srcOrder.midOffsetAtHalf());
         destOrder.customerAccount(srcOrder.customerAccount());
+        destOrder.professionalCustomer(srcOrder.professionalCustomer());
     }
 
     public void position(String account, Contract contract, Decimal pos, double avgCost) {

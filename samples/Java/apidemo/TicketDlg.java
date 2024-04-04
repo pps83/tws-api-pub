@@ -307,6 +307,7 @@ class TicketDlg extends JDialog {
         final JTextField m_manualOrderTime = new JTextField();
         final JTextField m_manualOrderCancelTime = new JTextField();
         final JTextField m_customerAccount = new JTextField();
+		final JCheckBox m_professionalCustomer = new JCheckBox();
 
 		OrderPanel() {
 			m_orderType.removeItemAt( 0); // remove None
@@ -330,6 +331,7 @@ class TicketDlg extends JDialog {
 			m_mifid2ExecutionAlgo.setText(m_order.mifid2ExecutionAlgo());
 			m_usePriceMgmtAlgo.setSelectedIndex(m_order.usePriceMgmtAlgo() == null ? 0 : m_order.usePriceMgmtAlgo() ? 2 : 1);
 			m_customerAccount.setText(m_order.customerAccount());
+			m_professionalCustomer.setSelected(m_order.professionalCustomer());
 			
 			add("Account", m_account);
 			
@@ -360,6 +362,7 @@ class TicketDlg extends JDialog {
             add("Manual Order Time", m_manualOrderTime);
             add("Manual Order Cancel Time", m_manualOrderCancelTime);
             add("Customer Account", m_customerAccount);
+            add("Professional Customer", m_professionalCustomer);
 		}
 		
 		private void onOK() {
@@ -383,6 +386,7 @@ class TicketDlg extends JDialog {
 			m_order.advancedErrorOverride(m_advancedErrorOverride.getText());
             m_order.manualOrderTime(m_manualOrderTime.getText());
             m_order.customerAccount(m_customerAccount.getText());
+            m_order.professionalCustomer(m_professionalCustomer.isSelected());
 			
 			if (m_contract.isCombo() ) {
 				TagValue tv = new TagValue( ComboParam.NonGuaranteed.toString(), m_nonGuaranteed.isSelected() ? "1" : "0");

@@ -364,5 +364,8 @@ namespace TWSLib
 
         [DispId(194)]
         string customerAccount { get; set; }
+
+        [DispId(195)]
+        bool professionalCustomer { get; set; }
     }
 }

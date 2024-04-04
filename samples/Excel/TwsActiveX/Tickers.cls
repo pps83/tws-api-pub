@@ -1346,8 +1346,6 @@ End Sub
 
 ' request market data
 Sub RequestMarketData_Click()
-Attribute RequestMarketData_Click.VB_Description = "Request Market Data"
-Attribute RequestMarketData_Click.VB_ProcData.VB_Invoke_Func = "R\n14"
     If Not CheckConnected Then Exit Sub
     
     Dim row As Object

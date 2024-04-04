@@ -207,10 +207,10 @@ Public Class dlgOrderAttribs
     Public WithEvents txtMidOffsetAtHalf As TextBox
     Public WithEvents LabelCustomerAccount As Label
     Public WithEvents txtCustomerAccount As TextBox
+    Friend WithEvents checkProfessionalCustomer As CheckBox
     Public WithEvents Label41 As System.Windows.Forms.Label
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
-        Me.components = New System.ComponentModel.Container()
-        Me.ToolTip1 = New System.Windows.Forms.ToolTip(Me.components)
+        Me.ToolTip1 = New System.Windows.Forms.ToolTip()
         Me.txtHedgeParam = New System.Windows.Forms.TextBox()
         Me.txtRule80A = New System.Windows.Forms.TextBox()
         Me.txtSettlingFirm = New System.Windows.Forms.TextBox()
@@ -380,6 +380,7 @@ Public Class dlgOrderAttribs
         Me.txtMidOffsetAtHalf = New System.Windows.Forms.TextBox()
         Me.LabelCustomerAccount = New System.Windows.Forms.Label()
         Me.txtCustomerAccount = New System.Windows.Forms.TextBox()
+        Me.checkProfessionalCustomer = New System.Windows.Forms.CheckBox()
         Me.SuspendLayout()
         '
         'txtHedgeParam
@@ -634,7 +635,7 @@ Public Class dlgOrderAttribs
         Me.cmdOk.Cursor = System.Windows.Forms.Cursors.Default
         Me.cmdOk.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cmdOk.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.cmdOk.Location = New System.Drawing.Point(345, 741)
+        Me.cmdOk.Location = New System.Drawing.Point(345, 767)
         Me.cmdOk.Name = "cmdOk"
         Me.cmdOk.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.cmdOk.Size = New System.Drawing.Size(73, 25)
@@ -649,7 +650,7 @@ Public Class dlgOrderAttribs
         Me.cmdCancel.Cursor = System.Windows.Forms.Cursors.Default
         Me.cmdCancel.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cmdCancel.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.cmdCancel.Location = New System.Drawing.Point(456, 741)
+        Me.cmdCancel.Location = New System.Drawing.Point(456, 767)
         Me.cmdCancel.Name = "cmdCancel"
         Me.cmdCancel.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.cmdCancel.Size = New System.Drawing.Size(73, 25)
@@ -2703,11 +2704,22 @@ Public Class dlgOrderAttribs
         Me.txtCustomerAccount.Size = New System.Drawing.Size(85, 13)
         Me.txtCustomerAccount.TabIndex = 174
         '
+        'checkProfessionalCustomer
+        '
+        Me.checkProfessionalCustomer.AutoSize = True
+        Me.checkProfessionalCustomer.Location = New System.Drawing.Point(16, 728)
+        Me.checkProfessionalCustomer.Name = "checkProfessionalCustomer"
+        Me.checkProfessionalCustomer.Size = New System.Drawing.Size(135, 18)
+        Me.checkProfessionalCustomer.TabIndex = 175
+        Me.checkProfessionalCustomer.Text = "Professional Customer"
+        Me.checkProfessionalCustomer.UseVisualStyleBackColor = True
+        '
         'dlgOrderAttribs
         '
         Me.AutoScaleBaseSize = New System.Drawing.Size(5, 13)
         Me.BackColor = System.Drawing.Color.Gainsboro
-        Me.ClientSize = New System.Drawing.Size(850, 780)
+        Me.ClientSize = New System.Drawing.Size(850, 806)
+        Me.Controls.Add(Me.checkProfessionalCustomer)
         Me.Controls.Add(Me.txtCustomerAccount)
         Me.Controls.Add(Me.LabelCustomerAccount)
         Me.Controls.Add(Me.txtMidOffsetAtHalf)
@@ -3207,6 +3219,7 @@ Public Class dlgOrderAttribs
         m_orderInfo.MidOffsetAtWhole = dval(txtMidOffsetAtWhole.Text)
         m_orderInfo.MidOffsetAtHalf = dval(txtMidOffsetAtHalf.Text)
         m_orderInfo.CustomerAccount = txtCustomerAccount.Text
+        m_orderInfo.ProfessionalCustomer = checkProfessionalCustomer.Checked
 
         m_ok = True
         Hide()
@@ -3227,6 +3240,10 @@ Public Class dlgOrderAttribs
 
     Public Function getCustomerAccount() As String
         Return txtCustomerAccount.Text
+    End Function
+
+    Public Function getProfessionalCustomer() As Boolean
+        Return checkProfessionalCustomer.Checked
     End Function
 
     Private Sub checkCompeteAgainstBestOffsetUpToMid_CheckedChanged(sender As Object, e As EventArgs) Handles checkCompeteAgainstBestOffsetUpToMid.CheckedChanged

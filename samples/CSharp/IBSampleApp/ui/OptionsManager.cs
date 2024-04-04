@@ -218,7 +218,7 @@ namespace IBSampleApp.ui
 
         public bool IsRequestActive { get; set; }
 
-        public void ExerciseOptions(int ovrd, int quantity, string exchange, int action, string manualOrderTime, string customerAccount) 
+        public void ExerciseOptions(int ovrd, int quantity, string exchange, int action, string manualOrderTime, string customerAccount, bool professionalCustomer) 
         {
             if (positionsGrid.SelectedRows.Count > 0 )
             {
@@ -227,7 +227,7 @@ namespace IBSampleApp.ui
                 string account = (string)selectedRow.Cells[POS_ACCOUNT_IDX].Value;
                 Contract contract = currentOptionsPositions[contractIndex];
                 contract.Exchange = exchange;
-                ibClient.ClientSocket.exerciseOptions(currentOptionsExercisingRequest, contract, action, quantity, account, ovrd, manualOrderTime, customerAccount);
+                ibClient.ClientSocket.exerciseOptions(currentOptionsExercisingRequest, contract, action, quantity, account, ovrd, manualOrderTime, customerAccount, professionalCustomer);
             }
         }
 

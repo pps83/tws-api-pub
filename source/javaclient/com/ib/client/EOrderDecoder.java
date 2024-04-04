@@ -698,4 +698,10 @@ public class EOrderDecoder {
             m_order.customerAccount(m_eDecoder.readStr());
         }
     }
+
+    public void readProfessionalCustomer() throws IOException {
+        if (m_serverVersion >= EClient.MIN_SERVER_VER_PROFESSIONAL_CUSTOMER) {
+            m_order.professionalCustomer(m_eDecoder.readBoolFromInt());
+        }
+    }
 }

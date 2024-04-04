@@ -793,3 +793,11 @@ bool EOrderDecoder::decodeCustomerAccount(const char*& ptr, const char* endPtr) 
 
     return true;
 }
+
+bool EOrderDecoder::decodeProfessionalCustomer(const char*& ptr, const char* endPtr) {
+    if (m_serverVersion >= MIN_SERVER_VER_PROFESSIONAL_CUSTOMER) {
+        DECODE_FIELD(m_order->professionalCustomer);
+    }
+
+    return true;
+}

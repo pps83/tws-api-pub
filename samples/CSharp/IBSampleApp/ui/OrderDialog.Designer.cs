@@ -80,6 +80,8 @@ namespace IBSampleApp
             this.contractCurrency = new System.Windows.Forms.TextBox();
             this.contractExchange = new System.Windows.Forms.TextBox();
             this.extendedOrderTab = new System.Windows.Forms.TabPage();
+            this.customerAccount = new System.Windows.Forms.TextBox();
+            this.labelCustomerAccount = new System.Windows.Forms.Label();
             this.solicited = new System.Windows.Forms.CheckBox();
             this.manualOrderCancelTime = new System.Windows.Forms.TextBox();
             this.labelManualOrderCancelTime = new System.Windows.Forms.Label();
@@ -270,8 +272,7 @@ namespace IBSampleApp
             this.checkMarginButton = new System.Windows.Forms.Button();
             this.closeOrderDialogButton = new System.Windows.Forms.Button();
             this.cancelOrderButton = new System.Windows.Forms.Button();
-            this.labelCustomerAccount = new System.Windows.Forms.Label();
-            this.customerAccount = new System.Windows.Forms.TextBox();
+            this.professionalCustomer = new System.Windows.Forms.CheckBox();
             this.conditionsTab.SuspendLayout();
             this.orderContractTab.SuspendLayout();
             this.baseGroup.SuspendLayout();
@@ -314,7 +315,7 @@ namespace IBSampleApp
             this.conditionsTab.Location = new System.Drawing.Point(1, 1);
             this.conditionsTab.Name = "conditionsTab";
             this.conditionsTab.SelectedIndex = 0;
-            this.conditionsTab.Size = new System.Drawing.Size(748, 390);
+            this.conditionsTab.Size = new System.Drawing.Size(823, 390);
             this.conditionsTab.TabIndex = 1;
             // 
             // orderContractTab
@@ -325,7 +326,7 @@ namespace IBSampleApp
             this.orderContractTab.Location = new System.Drawing.Point(4, 22);
             this.orderContractTab.Name = "orderContractTab";
             this.orderContractTab.Padding = new System.Windows.Forms.Padding(3);
-            this.orderContractTab.Size = new System.Drawing.Size(740, 364);
+            this.orderContractTab.Size = new System.Drawing.Size(902, 364);
             this.orderContractTab.TabIndex = 0;
             this.orderContractTab.Text = "Basic Order";
             // 
@@ -358,7 +359,7 @@ namespace IBSampleApp
             this.baseGroup.Controls.Add(this.accountLabel);
             this.baseGroup.Location = new System.Drawing.Point(362, 6);
             this.baseGroup.Name = "baseGroup";
-            this.baseGroup.Size = new System.Drawing.Size(357, 325);
+            this.baseGroup.Size = new System.Drawing.Size(519, 325);
             this.baseGroup.TabIndex = 0;
             this.baseGroup.TabStop = false;
             this.baseGroup.Text = "Order Base Attributes";
@@ -630,7 +631,7 @@ namespace IBSampleApp
             this.contractGroup.Controls.Add(this.contractExchange);
             this.contractGroup.Location = new System.Drawing.Point(6, 6);
             this.contractGroup.Name = "contractGroup";
-            this.contractGroup.Size = new System.Drawing.Size(465, 302);
+            this.contractGroup.Size = new System.Drawing.Size(627, 302);
             this.contractGroup.TabIndex = 14;
             this.contractGroup.TabStop = false;
             this.contractGroup.Text = "Contract";
@@ -818,6 +819,7 @@ namespace IBSampleApp
             // extendedOrderTab
             // 
             this.extendedOrderTab.BackColor = System.Drawing.Color.LightGray;
+            this.extendedOrderTab.Controls.Add(this.professionalCustomer);
             this.extendedOrderTab.Controls.Add(this.customerAccount);
             this.extendedOrderTab.Controls.Add(this.labelCustomerAccount);
             this.extendedOrderTab.Controls.Add(this.solicited);
@@ -883,16 +885,32 @@ namespace IBSampleApp
             this.extendedOrderTab.Location = new System.Drawing.Point(4, 22);
             this.extendedOrderTab.Name = "extendedOrderTab";
             this.extendedOrderTab.Padding = new System.Windows.Forms.Padding(3);
-            this.extendedOrderTab.Size = new System.Drawing.Size(740, 364);
+            this.extendedOrderTab.Size = new System.Drawing.Size(815, 364);
             this.extendedOrderTab.TabIndex = 1;
             this.extendedOrderTab.Text = "Extended Attributes";
+            // 
+            // customerAccount
+            // 
+            this.customerAccount.Location = new System.Drawing.Point(546, 327);
+            this.customerAccount.Name = "customerAccount";
+            this.customerAccount.Size = new System.Drawing.Size(70, 20);
+            this.customerAccount.TabIndex = 61;
+            // 
+            // labelCustomerAccount
+            // 
+            this.labelCustomerAccount.AutoSize = true;
+            this.labelCustomerAccount.Location = new System.Drawing.Point(443, 330);
+            this.labelCustomerAccount.Name = "labelCustomerAccount";
+            this.labelCustomerAccount.Size = new System.Drawing.Size(94, 13);
+            this.labelCustomerAccount.TabIndex = 60;
+            this.labelCustomerAccount.Text = "Customer Account";
             // 
             // solicited
             // 
             this.solicited.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.solicited.AutoSize = true;
             this.solicited.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.solicited.Location = new System.Drawing.Point(474, 185);
+            this.solicited.Location = new System.Drawing.Point(494, 185);
             this.solicited.Name = "solicited";
             this.solicited.Size = new System.Drawing.Size(66, 17);
             this.solicited.TabIndex = 59;
@@ -952,7 +970,7 @@ namespace IBSampleApp
             this.autoCancelParent.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.autoCancelParent.AutoSize = true;
             this.autoCancelParent.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.autoCancelParent.Location = new System.Drawing.Point(422, 165);
+            this.autoCancelParent.Location = new System.Drawing.Point(442, 165);
             this.autoCancelParent.Name = "autoCancelParent";
             this.autoCancelParent.Size = new System.Drawing.Size(118, 17);
             this.autoCancelParent.TabIndex = 52;
@@ -962,7 +980,7 @@ namespace IBSampleApp
             // postToAts
             // 
             this.postToAts.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.postToAts.Location = new System.Drawing.Point(560, 90);
+            this.postToAts.Location = new System.Drawing.Point(580, 90);
             this.postToAts.Name = "postToAts";
             this.postToAts.Size = new System.Drawing.Size(55, 20);
             this.postToAts.TabIndex = 51;
@@ -971,7 +989,7 @@ namespace IBSampleApp
             // 
             this.label26.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label26.AutoSize = true;
-            this.label26.Location = new System.Drawing.Point(492, 94);
+            this.label26.Location = new System.Drawing.Point(512, 94);
             this.label26.Name = "label26";
             this.label26.Size = new System.Drawing.Size(62, 13);
             this.label26.TabIndex = 50;
@@ -980,7 +998,7 @@ namespace IBSampleApp
             // duration
             // 
             this.duration.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.duration.Location = new System.Drawing.Point(403, 90);
+            this.duration.Location = new System.Drawing.Point(423, 90);
             this.duration.Name = "duration";
             this.duration.Size = new System.Drawing.Size(70, 20);
             this.duration.TabIndex = 34;
@@ -989,7 +1007,7 @@ namespace IBSampleApp
             // 
             this.label25.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label25.AutoSize = true;
-            this.label25.Location = new System.Drawing.Point(350, 94);
+            this.label25.Location = new System.Drawing.Point(370, 94);
             this.label25.Name = "label25";
             this.label25.Size = new System.Drawing.Size(47, 13);
             this.label25.TabIndex = 33;
@@ -1000,7 +1018,7 @@ namespace IBSampleApp
             this.relativeDiscretionary.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.relativeDiscretionary.AutoSize = true;
             this.relativeDiscretionary.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.relativeDiscretionary.Location = new System.Drawing.Point(413, 273);
+            this.relativeDiscretionary.Location = new System.Drawing.Point(433, 273);
             this.relativeDiscretionary.Name = "relativeDiscretionary";
             this.relativeDiscretionary.Size = new System.Drawing.Size(127, 17);
             this.relativeDiscretionary.TabIndex = 48;
@@ -1012,7 +1030,7 @@ namespace IBSampleApp
             this.omsContainer.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.omsContainer.AutoSize = true;
             this.omsContainer.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.omsContainer.Location = new System.Drawing.Point(442, 254);
+            this.omsContainer.Location = new System.Drawing.Point(462, 254);
             this.omsContainer.Name = "omsContainer";
             this.omsContainer.Size = new System.Drawing.Size(98, 17);
             this.omsContainer.TabIndex = 45;
@@ -1024,7 +1042,7 @@ namespace IBSampleApp
             this.dontUseAutoPriceForHedge.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.dontUseAutoPriceForHedge.AutoSize = true;
             this.dontUseAutoPriceForHedge.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.dontUseAutoPriceForHedge.Location = new System.Drawing.Point(371, 231);
+            this.dontUseAutoPriceForHedge.Location = new System.Drawing.Point(391, 231);
             this.dontUseAutoPriceForHedge.Name = "dontUseAutoPriceForHedge";
             this.dontUseAutoPriceForHedge.Size = new System.Drawing.Size(169, 17);
             this.dontUseAutoPriceForHedge.TabIndex = 44;
@@ -1128,7 +1146,7 @@ namespace IBSampleApp
             this.transmit.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.transmit.Checked = true;
             this.transmit.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.transmit.Location = new System.Drawing.Point(549, 118);
+            this.transmit.Location = new System.Drawing.Point(630, 118);
             this.transmit.Name = "transmit";
             this.transmit.Size = new System.Drawing.Size(66, 17);
             this.transmit.TabIndex = 37;
@@ -1140,7 +1158,7 @@ namespace IBSampleApp
             this.overrideConstraints.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.overrideConstraints.AutoSize = true;
             this.overrideConstraints.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.overrideConstraints.Location = new System.Drawing.Point(420, 141);
+            this.overrideConstraints.Location = new System.Drawing.Point(440, 141);
             this.overrideConstraints.Name = "overrideConstraints";
             this.overrideConstraints.Size = new System.Drawing.Size(120, 17);
             this.overrideConstraints.TabIndex = 39;
@@ -1151,7 +1169,7 @@ namespace IBSampleApp
             // 
             this.label5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(291, 67);
+            this.label5.Location = new System.Drawing.Point(311, 67);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(106, 13);
             this.label5.TabIndex = 31;
@@ -1162,7 +1180,7 @@ namespace IBSampleApp
             this.optOutSmart.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.optOutSmart.AutoSize = true;
             this.optOutSmart.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.optOutSmart.Location = new System.Drawing.Point(403, 208);
+            this.optOutSmart.Location = new System.Drawing.Point(423, 208);
             this.optOutSmart.Name = "optOutSmart";
             this.optOutSmart.Size = new System.Drawing.Size(137, 17);
             this.optOutSmart.TabIndex = 43;
@@ -1179,7 +1197,7 @@ namespace IBSampleApp
             // discretionaryAmount
             // 
             this.discretionaryAmount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.discretionaryAmount.Location = new System.Drawing.Point(403, 64);
+            this.discretionaryAmount.Location = new System.Drawing.Point(423, 64);
             this.discretionaryAmount.Name = "discretionaryAmount";
             this.discretionaryAmount.Size = new System.Drawing.Size(70, 20);
             this.discretionaryAmount.TabIndex = 32;
@@ -1189,7 +1207,7 @@ namespace IBSampleApp
             this.hidden.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.hidden.AutoSize = true;
             this.hidden.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.hidden.Location = new System.Drawing.Point(337, 185);
+            this.hidden.Location = new System.Drawing.Point(357, 185);
             this.hidden.Name = "hidden";
             this.hidden.Size = new System.Drawing.Size(60, 17);
             this.hidden.TabIndex = 41;
@@ -1201,7 +1219,7 @@ namespace IBSampleApp
             this.outsideRTH.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.outsideRTH.AutoSize = true;
             this.outsideRTH.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.outsideRTH.Location = new System.Drawing.Point(296, 208);
+            this.outsideRTH.Location = new System.Drawing.Point(316, 208);
             this.outsideRTH.Name = "outsideRTH";
             this.outsideRTH.Size = new System.Drawing.Size(101, 17);
             this.outsideRTH.TabIndex = 42;
@@ -1212,7 +1230,7 @@ namespace IBSampleApp
             // 
             this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(282, 42);
+            this.label3.Location = new System.Drawing.Point(302, 42);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(115, 13);
             this.label3.TabIndex = 28;
@@ -1223,7 +1241,7 @@ namespace IBSampleApp
             this.allOrNone.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.allOrNone.AutoSize = true;
             this.allOrNone.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.allOrNone.Location = new System.Drawing.Point(464, 118);
+            this.allOrNone.Location = new System.Drawing.Point(484, 118);
             this.allOrNone.Name = "allOrNone";
             this.allOrNone.Size = new System.Drawing.Size(76, 17);
             this.allOrNone.TabIndex = 36;
@@ -1234,7 +1252,7 @@ namespace IBSampleApp
             // 
             this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(294, 15);
+            this.label2.Location = new System.Drawing.Point(314, 15);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(103, 13);
             this.label2.TabIndex = 25;
@@ -1245,7 +1263,7 @@ namespace IBSampleApp
             this.notHeld.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.notHeld.AutoSize = true;
             this.notHeld.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.notHeld.Location = new System.Drawing.Point(331, 118);
+            this.notHeld.Location = new System.Drawing.Point(351, 118);
             this.notHeld.Name = "notHeld";
             this.notHeld.Size = new System.Drawing.Size(66, 17);
             this.notHeld.TabIndex = 35;
@@ -1257,7 +1275,7 @@ namespace IBSampleApp
             this.block.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.block.AutoSize = true;
             this.block.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.block.Location = new System.Drawing.Point(317, 141);
+            this.block.Location = new System.Drawing.Point(337, 141);
             this.block.Name = "block";
             this.block.Size = new System.Drawing.Size(80, 17);
             this.block.TabIndex = 38;
@@ -1278,7 +1296,7 @@ namespace IBSampleApp
             this.sweepToFill.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.sweepToFill.AutoSize = true;
             this.sweepToFill.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.sweepToFill.Location = new System.Drawing.Point(314, 164);
+            this.sweepToFill.Location = new System.Drawing.Point(334, 164);
             this.sweepToFill.Name = "sweepToFill";
             this.sweepToFill.Size = new System.Drawing.Size(83, 17);
             this.sweepToFill.TabIndex = 40;
@@ -1333,7 +1351,7 @@ namespace IBSampleApp
             // ocaGroup
             // 
             this.ocaGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.ocaGroup.Location = new System.Drawing.Point(403, 12);
+            this.ocaGroup.Location = new System.Drawing.Point(423, 12);
             this.ocaGroup.Name = "ocaGroup";
             this.ocaGroup.Size = new System.Drawing.Size(70, 20);
             this.ocaGroup.TabIndex = 26;
@@ -1341,7 +1359,7 @@ namespace IBSampleApp
             // hedgeParam
             // 
             this.hedgeParam.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.hedgeParam.Location = new System.Drawing.Point(479, 39);
+            this.hedgeParam.Location = new System.Drawing.Point(499, 39);
             this.hedgeParam.Name = "hedgeParam";
             this.hedgeParam.Size = new System.Drawing.Size(53, 20);
             this.hedgeParam.TabIndex = 30;
@@ -1350,7 +1368,7 @@ namespace IBSampleApp
             // 
             this.ocaType.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.ocaType.FormattingEnabled = true;
-            this.ocaType.Location = new System.Drawing.Point(479, 12);
+            this.ocaType.Location = new System.Drawing.Point(499, 12);
             this.ocaType.Name = "ocaType";
             this.ocaType.Size = new System.Drawing.Size(140, 21);
             this.ocaType.TabIndex = 27;
@@ -1359,7 +1377,7 @@ namespace IBSampleApp
             // 
             this.hedgeType.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.hedgeType.FormattingEnabled = true;
-            this.hedgeType.Location = new System.Drawing.Point(403, 38);
+            this.hedgeType.Location = new System.Drawing.Point(423, 38);
             this.hedgeType.Name = "hedgeType";
             this.hedgeType.Size = new System.Drawing.Size(70, 21);
             this.hedgeType.TabIndex = 29;
@@ -1452,7 +1470,7 @@ namespace IBSampleApp
             this.advisorTab.Location = new System.Drawing.Point(4, 22);
             this.advisorTab.Name = "advisorTab";
             this.advisorTab.Padding = new System.Windows.Forms.Padding(3);
-            this.advisorTab.Size = new System.Drawing.Size(740, 364);
+            this.advisorTab.Size = new System.Drawing.Size(795, 364);
             this.advisorTab.TabIndex = 2;
             this.advisorTab.Text = "Advisor";
             // 
@@ -1527,7 +1545,7 @@ namespace IBSampleApp
             this.volatilityTab.Location = new System.Drawing.Point(4, 22);
             this.volatilityTab.Name = "volatilityTab";
             this.volatilityTab.Padding = new System.Windows.Forms.Padding(3);
-            this.volatilityTab.Size = new System.Drawing.Size(740, 364);
+            this.volatilityTab.Size = new System.Drawing.Size(795, 364);
             this.volatilityTab.TabIndex = 3;
             this.volatilityTab.Text = "Volatility";
             // 
@@ -1726,7 +1744,7 @@ namespace IBSampleApp
             this.scaleTab.Location = new System.Drawing.Point(4, 22);
             this.scaleTab.Name = "scaleTab";
             this.scaleTab.Padding = new System.Windows.Forms.Padding(3);
-            this.scaleTab.Size = new System.Drawing.Size(740, 364);
+            this.scaleTab.Size = new System.Drawing.Size(795, 364);
             this.scaleTab.TabIndex = 4;
             this.scaleTab.Text = "Scale";
             // 
@@ -1923,7 +1941,7 @@ namespace IBSampleApp
             this.algoTab.Location = new System.Drawing.Point(4, 22);
             this.algoTab.Name = "algoTab";
             this.algoTab.Padding = new System.Windows.Forms.Padding(3);
-            this.algoTab.Size = new System.Drawing.Size(740, 364);
+            this.algoTab.Size = new System.Drawing.Size(795, 364);
             this.algoTab.TabIndex = 5;
             this.algoTab.Text = "IB Algo";
             // 
@@ -2194,7 +2212,7 @@ namespace IBSampleApp
             this.peg2benchTab.Controls.Add(this.label4);
             this.peg2benchTab.Location = new System.Drawing.Point(4, 22);
             this.peg2benchTab.Name = "peg2benchTab";
-            this.peg2benchTab.Size = new System.Drawing.Size(740, 364);
+            this.peg2benchTab.Size = new System.Drawing.Size(795, 364);
             this.peg2benchTab.TabIndex = 6;
             this.peg2benchTab.Text = "Pegged to Benchmark";
             // 
@@ -2347,7 +2365,7 @@ namespace IBSampleApp
             this.adjustStopTab.Controls.Add(this.label11);
             this.adjustStopTab.Location = new System.Drawing.Point(4, 22);
             this.adjustStopTab.Name = "adjustStopTab";
-            this.adjustStopTab.Size = new System.Drawing.Size(740, 364);
+            this.adjustStopTab.Size = new System.Drawing.Size(795, 364);
             this.adjustStopTab.TabIndex = 7;
             this.adjustStopTab.Text = "Adjustable stops";
             // 
@@ -2470,7 +2488,7 @@ namespace IBSampleApp
             this.tabPage1.Controls.Add(this.lbRemoveCondition);
             this.tabPage1.Location = new System.Drawing.Point(4, 22);
             this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Size = new System.Drawing.Size(740, 364);
+            this.tabPage1.Size = new System.Drawing.Size(795, 364);
             this.tabPage1.TabIndex = 8;
             this.tabPage1.Text = "Conditions";
             // 
@@ -2508,7 +2526,7 @@ namespace IBSampleApp
             this.conditionList.Dock = System.Windows.Forms.DockStyle.Top;
             this.conditionList.Location = new System.Drawing.Point(0, 0);
             this.conditionList.Name = "conditionList";
-            this.conditionList.Size = new System.Drawing.Size(740, 283);
+            this.conditionList.Size = new System.Drawing.Size(795, 283);
             this.conditionList.TabIndex = 3;
             this.conditionList.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.conditionList_CellDoubleClick);
             // 
@@ -2566,7 +2584,7 @@ namespace IBSampleApp
             this.PegBestPegMidTab.Controls.Add(this.labelMinTradeQty);
             this.PegBestPegMidTab.Location = new System.Drawing.Point(4, 22);
             this.PegBestPegMidTab.Name = "PegBestPegMidTab";
-            this.PegBestPegMidTab.Size = new System.Drawing.Size(740, 364);
+            this.PegBestPegMidTab.Size = new System.Drawing.Size(795, 364);
             this.PegBestPegMidTab.TabIndex = 9;
             this.PegBestPegMidTab.Text = "PegBest / PegMid";
             // 
@@ -2679,7 +2697,7 @@ namespace IBSampleApp
             // sendOrderButton
             // 
             this.sendOrderButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.sendOrderButton.Location = new System.Drawing.Point(132, 425);
+            this.sendOrderButton.Location = new System.Drawing.Point(207, 425);
             this.sendOrderButton.Name = "sendOrderButton";
             this.sendOrderButton.Size = new System.Drawing.Size(83, 23);
             this.sendOrderButton.TabIndex = 0;
@@ -2714,7 +2732,7 @@ namespace IBSampleApp
             // checkMarginButton
             // 
             this.checkMarginButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.checkMarginButton.Location = new System.Drawing.Point(306, 425);
+            this.checkMarginButton.Location = new System.Drawing.Point(381, 425);
             this.checkMarginButton.Name = "checkMarginButton";
             this.checkMarginButton.Size = new System.Drawing.Size(87, 23);
             this.checkMarginButton.TabIndex = 1;
@@ -2725,7 +2743,7 @@ namespace IBSampleApp
             // closeOrderDialogButton
             // 
             this.closeOrderDialogButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.closeOrderDialogButton.Location = new System.Drawing.Point(674, 425);
+            this.closeOrderDialogButton.Location = new System.Drawing.Point(749, 425);
             this.closeOrderDialogButton.Name = "closeOrderDialogButton";
             this.closeOrderDialogButton.Size = new System.Drawing.Size(75, 23);
             this.closeOrderDialogButton.TabIndex = 2;
@@ -2736,7 +2754,7 @@ namespace IBSampleApp
             // cancelOrderButton
             // 
             this.cancelOrderButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.cancelOrderButton.Location = new System.Drawing.Point(221, 425);
+            this.cancelOrderButton.Location = new System.Drawing.Point(296, 425);
             this.cancelOrderButton.Name = "cancelOrderButton";
             this.cancelOrderButton.Size = new System.Drawing.Size(83, 23);
             this.cancelOrderButton.TabIndex = 3;
@@ -2744,27 +2762,23 @@ namespace IBSampleApp
             this.cancelOrderButton.UseVisualStyleBackColor = true;
             this.cancelOrderButton.Click += new System.EventHandler(this.cancelOrderButton_Click);
             // 
-            // labelCustomerAccount
+            // professionalCustomer
             // 
-            this.labelCustomerAccount.AutoSize = true;
-            this.labelCustomerAccount.Location = new System.Drawing.Point(443, 330);
-            this.labelCustomerAccount.Name = "labelCustomerAccount";
-            this.labelCustomerAccount.Size = new System.Drawing.Size(94, 13);
-            this.labelCustomerAccount.TabIndex = 60;
-            this.labelCustomerAccount.Text = "Customer Account";
-            // 
-            // customerAccount
-            // 
-            this.customerAccount.Location = new System.Drawing.Point(546, 327);
-            this.customerAccount.Name = "customerAccount";
-            this.customerAccount.Size = new System.Drawing.Size(70, 20);
-            this.customerAccount.TabIndex = 61;
+            this.professionalCustomer.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.professionalCustomer.AutoSize = true;
+            this.professionalCustomer.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.professionalCustomer.Location = new System.Drawing.Point(566, 141);
+            this.professionalCustomer.Name = "professionalCustomer";
+            this.professionalCustomer.Size = new System.Drawing.Size(130, 17);
+            this.professionalCustomer.TabIndex = 62;
+            this.professionalCustomer.Text = "Professional Customer";
+            this.professionalCustomer.UseVisualStyleBackColor = true;
             // 
             // OrderDialog
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(761, 453);
+            this.ClientSize = new System.Drawing.Size(836, 453);
             this.ControlBox = false;
             this.Controls.Add(this.cancelOrderButton);
             this.Controls.Add(this.closeOrderDialogButton);
@@ -3052,5 +3066,6 @@ namespace IBSampleApp
         private System.Windows.Forms.CheckBox solicited;
         private System.Windows.Forms.TextBox customerAccount;
         private System.Windows.Forms.Label labelCustomerAccount;
+        private System.Windows.Forms.CheckBox professionalCustomer;
     }
 }

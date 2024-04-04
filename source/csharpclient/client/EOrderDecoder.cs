@@ -818,5 +818,13 @@ namespace IBApi
                 order.CustomerAccount = eDecoder.ReadString();
             }
         }
+
+        public void readProfessionalCustomer()
+        {
+            if (serverVersion >= MinServerVer.MIN_SERVER_VER_PROFESSIONAL_CUSTOMER)
+            {
+                order.ProfessionalCustomer = eDecoder.ReadBoolFromInt();
+            }
+        }
     }
 }

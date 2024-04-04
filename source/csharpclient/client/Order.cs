@@ -777,6 +777,11 @@ namespace IBApi
          */
         public string CustomerAccount { get; set; }
 
+        /**
+         * @brief Professional customer
+         */
+        public bool ProfessionalCustomer { get; set; }
+
         public Order()
         {
             LmtPrice = double.MaxValue;
@@ -860,6 +865,7 @@ namespace IBApi
             MidOffsetAtWhole = double.MaxValue;
             MidOffsetAtHalf = double.MaxValue;
             CustomerAccount = EMPTY_STR;
+            ProfessionalCustomer = false;
         }
 
         // Note: Two orders can be 'equivalent' even if all fields do not match. This function is not intended to be used with Order objects returned from TWS.
@@ -952,7 +958,8 @@ namespace IBApi
                 MinCompeteSize != l_theOther.MinCompeteSize ||
                 CompeteAgainstBestOffset != l_theOther.CompeteAgainstBestOffset ||
                 MidOffsetAtWhole != l_theOther.MidOffsetAtWhole ||
-                MidOffsetAtHalf != l_theOther.MidOffsetAtHalf)
+                MidOffsetAtHalf != l_theOther.MidOffsetAtHalf ||
+                ProfessionalCustomer != l_theOther.ProfessionalCustomer)
             {
                 return false;
             }
@@ -1156,6 +1163,7 @@ namespace IBApi
             hashCode *= -1521134295 + MidOffsetAtWhole.GetHashCode();
             hashCode *= -1521134295 + MidOffsetAtHalf.GetHashCode();
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(CustomerAccount);
+            hashCode *= -1521134295 + ProfessionalCustomer.GetHashCode();
 
             return hashCode;
         }

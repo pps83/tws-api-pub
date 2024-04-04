@@ -99,6 +99,7 @@ public:
 	bool decodePostToAts(const char*& ptr, const char* endPtr);
 	bool decodePegBestPegMidOrderAttributes(const char*& ptr, const char* endPtr);
 	bool decodeCustomerAccount(const char*& ptr, const char* endPtr);
+	bool decodeProfessionalCustomer(const char*& ptr, const char* endPtr);
 
 private:
 	Contract* m_contract;

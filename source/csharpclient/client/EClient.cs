@@ -551,8 +551,9 @@ namespace IBApi
          * @param ovrd Specifies whether your setting will override the system's natural action. For example, if your action is "exercise" and the option is not in-the-money, by natural action the option would not exercise. If you have override set to "yes" the natural action would be overridden and the out-of-the money option would be exercised. Set to 1 to override, set to 0 not to.
          * @param manualOrderTime Manual Order Time
          * @param customerAccount Customer Account
+         * @param professionalCustomer Professional Customer
          */
-        public void exerciseOptions(int tickerId, Contract contract, int exerciseAction, int exerciseQuantity, string account, int ovrd, string manualOrderTime, string customerAccount)
+        public void exerciseOptions(int tickerId, Contract contract, int exerciseAction, int exerciseQuantity, string account, int ovrd, string manualOrderTime, string customerAccount, bool professionalCustomer)
         {
             //WARN needs to be tested!
             if (!CheckConnection()) return;
@@ -571,6 +572,12 @@ namespace IBApi
 
             if ((!Util.StringIsEmpty(customerAccount)) &&
                 !CheckServerVersion(MinServerVer.MIN_SERVER_VER_CUSTOMER_ACCOUNT, " It does not support customer account parameter when exercising options."))
+            {
+                return;
+            }
+
+            if (professionalCustomer &&
+                !CheckServerVersion(MinServerVer.MIN_SERVER_VER_PROFESSIONAL_CUSTOMER, " It does not support professional customer parameter when exercising options."))
             {
                 return;
             }
@@ -602,6 +609,7 @@ namespace IBApi
                 paramsList.AddParameter(ovrd);
                 if (serverVersion >= MinServerVer.MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS) paramsList.AddParameter(manualOrderTime);
                 if (serverVersion >= MinServerVer.MIN_SERVER_VER_CUSTOMER_ACCOUNT) paramsList.AddParameter(customerAccount);
+                if (serverVersion >= MinServerVer.MIN_SERVER_VER_PROFESSIONAL_CUSTOMER) paramsList.AddParameter(professionalCustomer);
             }
             catch (EClientException e)
             {
@@ -1034,6 +1042,7 @@ namespace IBApi
                     }
                 }
                 if (serverVersion >= MinServerVer.MIN_SERVER_VER_CUSTOMER_ACCOUNT) paramsList.AddParameter(order.CustomerAccount);
+                if (serverVersion >= MinServerVer.MIN_SERVER_VER_PROFESSIONAL_CUSTOMER) paramsList.AddParameter(order.ProfessionalCustomer);
             }
             catch (EClientException e)
             {
@@ -3325,6 +3334,12 @@ namespace IBApi
             if (serverVersion < MinServerVer.MIN_SERVER_VER_CUSTOMER_ACCOUNT && !IsEmpty(order.CustomerAccount))
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support customer account parameter.");
+                return false;
+            }
+
+            if (serverVersion < MinServerVer.MIN_SERVER_VER_PROFESSIONAL_CUSTOMER && order.ProfessionalCustomer)
+            {
+                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support professional customer parameter.");
                 return false;
             }
 

@@ -1632,6 +1632,11 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
         return;
     }
 
+    if (m_serverVersion < MIN_SERVER_VER_PROFESSIONAL_CUSTOMER && order.professionalCustomer) {
+        m_pEWrapper->error(id, UPDATE_TWS.code(), UPDATE_TWS.msg() + " It does not support professional customer parameter", "");
+        return;
+    }
+
     std::stringstream msg;
     prepareBuffer( msg);
 
@@ -2092,6 +2097,10 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
         if (m_serverVersion >= MIN_SERVER_VER_CUSTOMER_ACCOUNT) {
             ENCODE_FIELD(order.customerAccount);
         }
+
+        if (m_serverVersion >= MIN_SERVER_VER_PROFESSIONAL_CUSTOMER) {
+            ENCODE_FIELD(order.professionalCustomer);
+        }
     }
     catch (EClientException& ex) {
         m_pEWrapper->error(id, ex.error().code(), ex.error().msg() + ex.text(), "");
@@ -2431,7 +2440,7 @@ void EClient::replaceFA(int reqId, faDataType pFaDataType, const std::string& cx
 
 void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
                               int exerciseAction, int exerciseQuantity,
-                              const std::string& account, int override, const std::string& manualOrderTime, const std::string& customerAccount)
+                              const std::string& account, int override, const std::string& manualOrderTime, const std::string& customerAccount, bool professionalCustomer)
 {
     // not connected?
     if( !isConnected()) {
@@ -2462,6 +2471,12 @@ void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
     if (m_serverVersion < MIN_SERVER_VER_CUSTOMER_ACCOUNT && !customerAccount.empty()) {
         m_pEWrapper->error(tickerId, UPDATE_TWS.code(), UPDATE_TWS.msg() +
             "  It does not support customer account parameter in exerciseOptions.", "");
+        return;
+    }
+
+    if (m_serverVersion < MIN_SERVER_VER_PROFESSIONAL_CUSTOMER && professionalCustomer) {
+        m_pEWrapper->error(tickerId, UPDATE_TWS.code(), UPDATE_TWS.msg() +
+            "  It does not support professional customer parameter in exerciseOptions.", "");
         return;
     }
 
@@ -2500,6 +2515,9 @@ void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
         }
         if (m_serverVersion >= MIN_SERVER_VER_CUSTOMER_ACCOUNT) {
             ENCODE_FIELD(customerAccount);
+        }
+        if (m_serverVersion >= MIN_SERVER_VER_PROFESSIONAL_CUSTOMER) {
+            ENCODE_FIELD(professionalCustomer);
         }
     }
     catch (EClientException& ex) {

@@ -45,7 +45,8 @@ public class ExerciseOptionsHandler extends BaseHandler {
         m_exerciseOptionsRequests.put(request.requestId(), dataMap);
         updateExerciseOptionsRequestStatus(request.requestId(), dataMap, DdeRequestStatus.REQUESTED);
         clientSocket().exerciseOptions(request.requestId(), request.contract(), request.exerciseAction(), 
-                request.exerciseQuantity(), request.account(), request.override(), request.manualOrderTime(), request.customerAccount()); 
+                request.exerciseQuantity(), request.account(), request.override(), request.manualOrderTime(), 
+                request.customerAccount(), request.professionalCustomer()); 
         return null;
     }
     
@@ -115,6 +116,7 @@ public class ExerciseOptionsHandler extends BaseHandler {
             int override = Integer.MAX_VALUE;
             String manualOrderTime = "";
             String customerAccount = "";
+            boolean professionalCustomer = false;
             
             String messageParamsStr = "";
             
@@ -139,8 +141,11 @@ public class ExerciseOptionsHandler extends BaseHandler {
                 if (messageParams.length > 5) {
                     customerAccount = messageParams[5];
                 }
+                if (messageParams.length > 6) {
+                    professionalCustomer = getBooleanFromString(messageParams[6]);
+                }
             }
-            return new ExerciseOptionsRequest(requestId, contract, account, exerciseAction, exerciseQuantity, override, manualOrderTime, customerAccount, requestStr);
+            return new ExerciseOptionsRequest(requestId, contract, account, exerciseAction, exerciseQuantity, override, manualOrderTime, customerAccount, professionalCustomer, requestStr);
         }
     }
 }

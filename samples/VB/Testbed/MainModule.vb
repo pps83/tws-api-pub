@@ -472,7 +472,7 @@ Module MainModule
 
         '! [exercise_options]
         '** Exercising options ***
-        client.exerciseOptions(5003, ContractSamples.OptionWithTradingClass(), 1, 1, Nothing, 1, "20231018-12:00:00", "CustAcct")
+        client.exerciseOptions(5003, ContractSamples.OptionWithTradingClass(), 1, 1, Nothing, 1, "20231018-12:00:00", "CustAcct", True)
         '! [exercise_options]
     End Sub
 

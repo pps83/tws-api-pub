@@ -244,6 +244,7 @@ struct Order
 	double midOffsetAtWhole = UNSET_DOUBLE;
 	double midOffsetAtHalf = UNSET_DOUBLE;
 	std::string customerAccount = "";
+	bool professionalCustomer = false;
 
 public:
 

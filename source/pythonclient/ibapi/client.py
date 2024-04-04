@@ -114,7 +114,8 @@ from ibapi.server_versions import (
     MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS,
     MIN_SERVER_VER_USER_INFO,
     MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS,
-    MIN_SERVER_VER_CUSTOMER_ACCOUNT
+    MIN_SERVER_VER_CUSTOMER_ACCOUNT,
+    MIN_SERVER_VER_PROFESSIONAL_CUSTOMER
 )
 
 from ibapi.utils import ClientException, log_
@@ -1009,7 +1010,8 @@ class EClient(object):
         account: str,
         override: int,
         manualOrderTime: str,
-        customerAccount: str
+        customerAccount: str,
+        professionalCustomer: bool
     ):
         """reqId:TickerId - The ticker id. multipleust be a unique value.
         contract:Contract - This structure contains a description of the
@@ -1026,7 +1028,8 @@ class EClient(object):
              be overridden and the out-of-the money option would be exercised.
             Values are: 0 = no, 1 = yes.
         manualOrderTime:str - manual order time
-        customerAccount:str - customer account"""
+        customerAccount:str - customer account
+        professionalCustomer:bool - professinal customer"""
 
         self.logRequest(current_fn_name(), vars())
 
@@ -1061,6 +1064,17 @@ class EClient(object):
                 reqId,
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support customer account parameter in exerciseOptions.",
+            )
+            return
+
+        if (
+            self.serverVersion() < MIN_SERVER_VER_PROFESSIONAL_CUSTOMER
+            and professionalCustomer
+        ):
+            self.wrapper.error(
+                reqId,
+                UPDATE_TWS.code(),
+                UPDATE_TWS.msg() + "  It does not support professional customer parameter in exerciseOptions.",
             )
             return
 
@@ -1107,6 +1121,10 @@ class EClient(object):
             if self.serverVersion() >= MIN_SERVER_VER_CUSTOMER_ACCOUNT:
                 fields += [
                     make_field(customerAccount),
+                ]
+            if self.serverVersion() >= MIN_SERVER_VER_PROFESSIONAL_CUSTOMER:
+                fields += [
+                    make_field(professionalCustomer),
                 ]
 
             msg = "".join(fields)
@@ -1526,6 +1544,17 @@ class EClient(object):
                 orderId,
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support customer account parameter",
+            )
+            return
+
+        if (
+            self.serverVersion() < MIN_SERVER_VER_PROFESSIONAL_CUSTOMER
+            and order.professionalCustomer
+        ):
+            self.wrapper.error(
+                orderId,
+                UPDATE_TWS.code(),
+                UPDATE_TWS.msg() + "  It does not support professional customer parameter",
             )
             return
 
@@ -1956,6 +1985,9 @@ class EClient(object):
 
             if self.serverVersion() >= MIN_SERVER_VER_CUSTOMER_ACCOUNT:
                 flds.append(make_field(order.customerAccount))
+
+            if self.serverVersion() >= MIN_SERVER_VER_PROFESSIONAL_CUSTOMER:
+                flds.append(make_field(order.professionalCustomer))
 
             msg = "".join(flds)
 

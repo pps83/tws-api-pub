@@ -120,6 +120,7 @@ public class ExtOrdDlg extends JDialog {
     private JTextField  m_midOffsetAtWhole = new JTextField();
     private JTextField  m_midOffsetAtHalf = new JTextField();
     private JTextField  m_customerAccount = new JTextField();
+    private JCheckBox   m_professionalCustomer = new JCheckBox("Professional Customer", false);
 
     ExtOrdDlg( OrderDlg owner) {
         super( owner, true);
@@ -312,6 +313,7 @@ public class ExtOrdDlg extends JDialog {
         extOrderDetailsPanel.add(m_midOffsetAtWhole);
         extOrderDetailsPanel.add(new JLabel("Mid Offset At Half"));
         extOrderDetailsPanel.add(m_midOffsetAtHalf);
+        extOrderDetailsPanel.add(m_professionalCustomer);
         
         // add listeners
         m_competeAgainstBestOffsetUpToMid.addItemListener(new ItemListener() {
@@ -440,6 +442,7 @@ public class ExtOrdDlg extends JDialog {
             m_order.midOffsetAtWhole(parseMaxDouble(m_midOffsetAtWhole));
             m_order.midOffsetAtHalf(parseMaxDouble(m_midOffsetAtHalf));
             m_order.customerAccount(m_customerAccount.getText());
+            m_order.professionalCustomer(m_professionalCustomer.isSelected());
         }
         catch( Exception e) {
             Main.inform( this, "Error - " + e);
@@ -498,5 +501,8 @@ public class ExtOrdDlg extends JDialog {
     public String customerAccount() {
         return m_customerAccount.getText();
     }
-    
+
+    public boolean professionalCustomer() {
+        return m_professionalCustomer.isSelected();
+    }
 }

@@ -188,8 +188,9 @@ public class OrderUtils {
             item.add(Utils.toString(completedOrderData.order().midOffsetAtWhole()));
             item.add(Utils.toString(completedOrderData.order().midOffsetAtHalf()));
             item.add(Utils.toString(completedOrderData.order().customerAccount()));
+            item.add(Utils.toString(completedOrderData.order().professionalCustomer()));
         } else {
-            for (int j = 0; j < 91; j++) {
+            for (int j = 0; j < 92; j++) {
                 item.add(Utils.toString(""));
             }
         }
@@ -370,8 +371,9 @@ public class OrderUtils {
                 item.add(Utils.toString(openOrderData.order().midOffsetAtWhole()));
                 item.add(Utils.toString(openOrderData.order().midOffsetAtHalf()));
                 item.add(Utils.toString(openOrderData.order().customerAccount()));
+                item.add(Utils.toString(openOrderData.order().professionalCustomer()));
             } else {
-                for (int j = 0; j < 105; j++) {
+                for (int j = 0; j < 106; j++) {
                     item.add(Utils.toString(""));
                 }
             }

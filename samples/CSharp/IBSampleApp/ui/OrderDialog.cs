@@ -340,6 +340,7 @@ namespace IBSampleApp
             order.ManualOrderTime = manualOrderTime.Text;
             order.Solicited = solicited.Checked;
             order.CustomerAccount = customerAccount.Text;
+            order.ProfessionalCustomer = professionalCustomer.Checked;
         }
 
         private void FillVolatilityAttributes(Order order)

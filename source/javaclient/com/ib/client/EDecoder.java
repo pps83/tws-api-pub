@@ -1501,6 +1501,7 @@ class EDecoder implements ObjectInput {
         eOrderDecoder.readAutoCancelParent(EClient.MIN_SERVER_VER_AUTO_CANCEL_PARENT);
         eOrderDecoder.readPegBestPegMidOrderAttributes();
         eOrderDecoder.readCustomerAccount();
+        eOrderDecoder.readProfessionalCustomer();
 
         m_EWrapper.openOrder(order.orderId(), contract, order, orderState);
     }
@@ -2033,6 +2034,7 @@ class EDecoder implements ObjectInput {
         eOrderDecoder.readCompletedStatus();
         eOrderDecoder.readPegBestPegMidOrderAttributes();
         eOrderDecoder.readCustomerAccount();
+        eOrderDecoder.readProfessionalCustomer();
 
         m_EWrapper.completedOrder(contract, order, orderState);
     }

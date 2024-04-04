@@ -480,6 +480,7 @@ namespace IBApi
             eOrderDecoder.readCompletedStatus();
             eOrderDecoder.readPegBestPegMidOrderAttributes();
             eOrderDecoder.readCustomerAccount();
+            eOrderDecoder.readProfessionalCustomer();
 
             eWrapper.completedOrder(contract, order, orderState);
         }
@@ -1503,6 +1504,7 @@ namespace IBApi
             eOrderDecoder.readAutoCancelParent(MinServerVer.AUTO_CANCEL_PARENT);
             eOrderDecoder.readPegBestPegMidOrderAttributes();
             eOrderDecoder.readCustomerAccount();
+            eOrderDecoder.readProfessionalCustomer();
 
             eWrapper.openOrder(order.OrderId, contract, order, orderState);
         }

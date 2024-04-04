@@ -46,10 +46,10 @@ Const COLUMN_PORTFOLIO_REALIZED_PNL = 27
 Const COLUMN_PORTFOLIO_CONID = 20
 Const COLUMN_PORTFOLIO_ACCOUNT = 21
 Const EXERCISE_OPTIONS_ACTION = 28
-Const EXERCISE_OPTIONS_ID = 33
-Const EXERCISE_OPTIONS_STATUS = 34
-Const EXERCISE_OPTIONS_ORDER_STATUS = 35
-Const EXERCISE_OPTIONS_ERROR = 36
+Const EXERCISE_OPTIONS_ID = 34
+Const EXERCISE_OPTIONS_STATUS = 35
+Const EXERCISE_OPTIONS_ORDER_STATUS = 36
+Const EXERCISE_OPTIONS_ERROR = 37
 
 ' range
 Const ACCOUNT_UPDATES_TABLE_RANGE = "A" & ACCOUNT_UPDATES_START_ROW & ":H" & ACCOUNT_UPDATES_END_ROW
@@ -140,12 +140,13 @@ Sub exerciseOptions()
             Exit Sub
         End If
 
-        Dim action As String, quantity As String, override As String, account As String, manualOrderTime As String, customerAccount As String
+        Dim action As String, quantity As String, override As String, account As String, manualOrderTime As String, customerAccount As String, professionalCustomer As String
         action = .Cells(ActiveCell.row, EXERCISE_OPTIONS_ACTION).value
         quantity = .Cells(ActiveCell.row, EXERCISE_OPTIONS_ACTION + 1).value
         override = .Cells(ActiveCell.row, EXERCISE_OPTIONS_ACTION + 2).value
         manualOrderTime = .Cells(ActiveCell.row, EXERCISE_OPTIONS_ACTION + 3).value
         customerAccount = .Cells(ActiveCell.row, EXERCISE_OPTIONS_ACTION + 4).value
+        professionalCustomer = .Cells(ActiveCell.row, EXERCISE_OPTIONS_ACTION + 5).value
         account = .Cells(ActiveCell.row, COLUMN_PORTFOLIO_ACCOUNT).value
 
         ' range to poke
@@ -153,7 +154,7 @@ Sub exerciseOptions()
         Set rangeToPoke = .Range(.Cells(ActiveCell.row, COLUMN_PORTFOLIO_SYMBOL), .Cells(ActiveCell.row, COLUMN_PORTFOLIO_SYMBOL + 10))
 
         ' send request
-        util.sendPokeSimple Worksheets(STR_SHEET_NAME), server, STR_EXERCISE_OPTIONS, id & util.QMARK & account & util.UNDERSCORE & action & util.UNDERSCORE & quantity & util.UNDERSCORE & override & util.UNDERSCORE & manualOrderTime & util.UNDERSCORE & customerAccount, rangeToPoke
+        util.sendPokeSimple Worksheets(STR_SHEET_NAME), server, STR_EXERCISE_OPTIONS, id & util.QMARK & account & util.UNDERSCORE & action & util.UNDERSCORE & quantity & util.UNDERSCORE & override & util.UNDERSCORE & manualOrderTime & util.UNDERSCORE & customerAccount & util.UNDERSCORE & professionalCustomer, rangeToPoke
 
         ' fill order status column with formula
         .Cells(ActiveCell.row, EXERCISE_OPTIONS_ORDER_STATUS).Formula = util.composeLink(server, STR_EXERCISE_OPTIONS_TICK, id, STR_EXERCISE_OPTIONS_ORDER_STATUS_TICK)

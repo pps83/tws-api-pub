@@ -136,5 +136,6 @@ namespace IBApi
         public const int MIN_SERVER_VER_OPEN_ORDER_AD_STRATEGY = 181;
         public const int MIN_SERVER_VER_LAST_TRADE_DATE = 182;
         public const int MIN_SERVER_VER_CUSTOMER_ACCOUNT = 183;
+        public const int MIN_SERVER_VER_PROFESSIONAL_CUSTOMER = 184;
     }
 }

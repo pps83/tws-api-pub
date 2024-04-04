@@ -1584,7 +1584,8 @@ Friend Class MainForm
             ' TODO: get account in a less convoluted way
             m_api.exerciseOptions(m_dlgOrder.orderId, m_contractInfo,
                             m_dlgOrder.exerciseAction, m_dlgOrder.exerciseQuantity,
-                            m_orderInfo.Account, m_dlgOrder.exerciseOverride, m_dlgOrderAttribs.getManualOrderTime(), m_dlgOrderAttribs.getCustomerAccount())
+                            m_orderInfo.Account, m_dlgOrder.exerciseOverride, m_dlgOrderAttribs.getManualOrderTime(), m_dlgOrderAttribs.getCustomerAccount(),
+                            m_dlgOrderAttribs.getProfessionalCustomer())
         End If
 
     End Sub
@@ -3778,6 +3779,7 @@ Friend Class MainForm
         appendValidDoubleValue(Utils.ListType.ServerResponses, "midOffsetAtWhole", order.MidOffsetAtWhole)
         appendValidDoubleValue(Utils.ListType.ServerResponses, "midOffsetAtHalf", order.MidOffsetAtHalf)
         appendNonEmptyString(Utils.ListType.ServerResponses, "customerAccount", order.CustomerAccount)
+        appendBooleanFlag(Utils.ListType.ServerResponses, "professionalCustomer", order.ProfessionalCustomer)
 
         m_utils.addListItem(Utils.ListType.ServerResponses, "===============================")
     End Sub

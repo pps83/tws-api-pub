@@ -552,7 +552,7 @@ namespace Samples
             client.cancelCalculateOptionPrice(5002);
             /*** Exercising options ***/
             //! [exercise_options]
-            client.exerciseOptions(5003, ContractSamples.OptionWithTradingClass(), 1, 1, null, 1, "20231018-12:00:00", "CustAcct");
+            client.exerciseOptions(5003, ContractSamples.OptionWithTradingClass(), 1, 1, null, 1, "20231018-12:00:00", "CustAcct", true);
             //! [exercise_options]
         }
 

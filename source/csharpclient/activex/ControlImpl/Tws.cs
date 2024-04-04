@@ -549,7 +549,7 @@ namespace TWSLib
             contract.Exchange = exchange;
             contract.Currency = curency;
 
-            this.socket.exerciseOptions(id, contract, exerciseAction, exerciseQuantity, (this as ITws).account, @override, "", "");
+            this.socket.exerciseOptions(id, contract, exerciseAction, exerciseQuantity, (this as ITws).account, @override, "", "", false);
         }
 
 
@@ -790,9 +790,9 @@ namespace TWSLib
 
 
         void ITws.exerciseOptionsEx(int tickerId, IContract contract, int exerciseAction,
-            int exerciseQuantity, string account, int @override, string manualOrderTime, string customerAccount)
+            int exerciseQuantity, string account, int @override, string manualOrderTime, string customerAccount, bool professionalCustomer)
         {
-            this.socket.exerciseOptions(tickerId, (Contract)(contract as ComContract), exerciseAction, exerciseQuantity, account, @override, manualOrderTime, customerAccount);
+            this.socket.exerciseOptions(tickerId, (Contract)(contract as ComContract), exerciseAction, exerciseQuantity, account, @override, manualOrderTime, customerAccount, professionalCustomer);
         }
 
 
