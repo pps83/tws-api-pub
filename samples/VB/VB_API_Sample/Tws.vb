@@ -1,4 +1,4 @@
-﻿' Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+' Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 Imports IBApi
@@ -29,7 +29,8 @@ Friend Class Tws
         End Get
     End Property
 
-    Friend Sub Connect(host As String, port As Integer, clientId As Integer, extraAuth As Boolean, optcapts As String)
+    Friend Sub Connect(host As String, port As Integer, clientId As Integer, extraAuth As Boolean, connectOptions As String, optcapts As String)
+        m_client.SetConnectOptions(connectOptions)
         m_client.optionalCapabilities = optcapts
 
         DirectCast(m_client, EClientSocket).eConnect(host, port, clientId, extraAuth)

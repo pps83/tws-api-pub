@@ -16,6 +16,7 @@ Option Explicit
 Const CELL_CONNECTION_HOST = "A5"
 Const CELL_CONNECTION_PORT = "C5"
 Const CELL_CLIENT_ID = "E5"
+Const CELL_CONNECT_OPTIONS = "G5"
 Const CELL_SERVER_LOG_LEVEL = "A8"
 Const CELL_CURRENT_TIME = "D8"
 Const CELL_CONNECTION_STATUS = "Q7"
@@ -66,18 +67,19 @@ Private Sub ConnectToTWS_Click()
         Exit Sub
     End If
     
-    Dim connectionHost As String, connectionPort As Long, clientId As Long
+    Dim connectionHost As String, connectionPort As Long, clientId As Long, connectOptions As String
 
     ' load connectionHost, connectionPort and clientID from worksheet
     connectionHost = Range(CELL_CONNECTION_HOST).value
     connectionPort = Range(CELL_CONNECTION_PORT).value
+    connectOptions = Range(CELL_CONNECT_OPTIONS).value
     clientId = Range(CELL_CLIENT_ID).value
     
     If connectionPort Like STR_EMPTY Or clientId Like STR_EMPTY Then
         MsgBox INCORRECT_HOST_PORT_STR
     Else
         SetConnecting
-        Api.Tws.Connect connectionHost, connectionPort, clientId, False
+        Api.Tws.Connect connectionHost, connectionPort, clientId, connectOptions, False
     End If
 End Sub
 

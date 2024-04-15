@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.main;
@@ -13,11 +13,13 @@ public class Main {
     private static final String DEFAULT_TWS_HOST = "127.0.0.1";
     private static final int DEFAULT_TWS_PORT = 7496;
     private static final int DEFAULT_TWS_CLIENT_ID = 0;
+    private static final String DEFAULT_TWS_CONNECT_OPTIONS = "+PACEAPI";
 
-    private static String m_ddeServiceName = DEFAULT_DDE_SERVICE_NAME;
-    private static String m_host = DEFAULT_TWS_HOST;
-    private static int m_port = DEFAULT_TWS_PORT;
-    private static int m_clientId = DEFAULT_TWS_CLIENT_ID;
+    private static String s_ddeServiceName = DEFAULT_DDE_SERVICE_NAME;
+    private static String s_host = DEFAULT_TWS_HOST;
+    private static int s_port = DEFAULT_TWS_PORT;
+    private static int s_clientId = DEFAULT_TWS_CLIENT_ID;
+    private static String s_connectOptions = DEFAULT_TWS_CONNECT_OPTIONS;
 
     /** Main */
     public static void main(String[] args) throws InterruptedException, DDEException {
@@ -27,7 +29,7 @@ public class Main {
             
             MainFrame mainFrame = new MainFrame();
             mainFrame.setVisible(true);
-            mainFrame.start(m_ddeServiceName, m_host, m_port, m_clientId);
+            mainFrame.start(s_ddeServiceName, s_host, s_port, s_clientId, s_connectOptions);
         } catch (Exception e) {
             System.out.println("Failed! " + e);
         }
@@ -41,16 +43,19 @@ public class Main {
             if (args[i].length() > 2 && args[i].charAt(0) == '-') {
                 switch(args[i].charAt(1)) {
                     case 'h':
-                        m_host = args[i].substring(2);
+                        s_host = args[i].substring(2);
                         break;
                     case 'p':
-                        m_port = Integer.parseInt(args[i].substring(2));
+                        s_port = Integer.parseInt(args[i].substring(2));
                         break;
                     case 'c':
-                        m_clientId = Integer.parseInt(args[i].substring(2));
+                        s_clientId = Integer.parseInt(args[i].substring(2));
                         break;
                     case 's':
-                        m_ddeServiceName = "S" + args[i].substring(2);
+                        s_ddeServiceName = "S" + args[i].substring(2);
+                        break;
+                    case 'o':
+                        s_connectOptions = args[i].substring(2);
                         break;
                     default:
                         ret = false;
@@ -69,6 +74,6 @@ public class Main {
 
     /** Method shows command line arguments */
     private static void showArgs() {
-        System.out.println("Valid command line arguments: -h<host> -p<port> -c<clientId> -s<servicename>, e.g. -h127.0.0.1 -p7496 -c0 -stwsserver");
+        System.out.println("Valid command line arguments: -h<host> -p<port> -c<clientId> -s<servicename> -o<connectOptions>, e.g. -h127.0.0.1 -p7496 -c0 -stwsserver -o+PACEAPI");
     }
 }

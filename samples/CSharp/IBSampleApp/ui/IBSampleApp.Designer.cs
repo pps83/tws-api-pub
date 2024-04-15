@@ -36,16 +36,16 @@ namespace IBSampleApp
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(IBSampleAppDialog));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea4 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend4 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.connectButton = new System.Windows.Forms.Button();
             this.clientid_CT = new System.Windows.Forms.TextBox();
-            this.cliet_label_CT = new System.Windows.Forms.Label();
+            this.clientId_label_CT = new System.Windows.Forms.Label();
             this.port_CT = new System.Windows.Forms.TextBox();
             this.port_label_CT = new System.Windows.Forms.Label();
             this.host_label_CT = new System.Windows.Forms.Label();
@@ -732,6 +732,8 @@ namespace IBSampleApp
             this.labelWshConId = new System.Windows.Forms.Label();
             this.button6 = new System.Windows.Forms.Button();
             this.dataGridViewWsh = new System.Windows.Forms.DataGridView();
+            this.connectOptions_CT = new System.Windows.Forms.TextBox();
+            this.connectOptions_label_CT = new System.Windows.Forms.Label();
             this.comboTab.SuspendLayout();
             this.comboDeltaNeutralBox.SuspendLayout();
             this.comboLegsBox.SuspendLayout();
@@ -878,25 +880,25 @@ namespace IBSampleApp
             // 
             // clientid_CT
             // 
-            this.clientid_CT.Location = new System.Drawing.Point(1092, 15);
+            this.clientid_CT.Location = new System.Drawing.Point(893, 15);
             this.clientid_CT.Name = "clientid_CT";
             this.clientid_CT.Size = new System.Drawing.Size(83, 20);
             this.clientid_CT.TabIndex = 5;
             this.clientid_CT.Text = "1";
             this.informationTooltip.SetToolTip(this.clientid_CT, "Each TWS can handle up to 8 simultaneous clients identifed by a unique Id.");
             // 
-            // cliet_label_CT
+            // clientId_label_CT
             // 
-            this.cliet_label_CT.AutoSize = true;
-            this.cliet_label_CT.Location = new System.Drawing.Point(1041, 22);
-            this.cliet_label_CT.Name = "cliet_label_CT";
-            this.cliet_label_CT.Size = new System.Drawing.Size(45, 13);
-            this.cliet_label_CT.TabIndex = 4;
-            this.cliet_label_CT.Text = "Client Id";
+            this.clientId_label_CT.AutoSize = true;
+            this.clientId_label_CT.Location = new System.Drawing.Point(842, 22);
+            this.clientId_label_CT.Name = "clientId_label_CT";
+            this.clientId_label_CT.Size = new System.Drawing.Size(45, 13);
+            this.clientId_label_CT.TabIndex = 4;
+            this.clientId_label_CT.Text = "Client Id";
             // 
             // port_CT
             // 
-            this.port_CT.Location = new System.Drawing.Point(952, 16);
+            this.port_CT.Location = new System.Drawing.Point(753, 16);
             this.port_CT.Name = "port_CT";
             this.port_CT.Size = new System.Drawing.Size(83, 20);
             this.port_CT.TabIndex = 3;
@@ -906,7 +908,7 @@ namespace IBSampleApp
             // port_label_CT
             // 
             this.port_label_CT.AutoSize = true;
-            this.port_label_CT.Location = new System.Drawing.Point(920, 22);
+            this.port_label_CT.Location = new System.Drawing.Point(721, 22);
             this.port_label_CT.Name = "port_label_CT";
             this.port_label_CT.Size = new System.Drawing.Size(26, 13);
             this.port_label_CT.TabIndex = 2;
@@ -915,7 +917,7 @@ namespace IBSampleApp
             // host_label_CT
             // 
             this.host_label_CT.AutoSize = true;
-            this.host_label_CT.Location = new System.Drawing.Point(796, 22);
+            this.host_label_CT.Location = new System.Drawing.Point(597, 22);
             this.host_label_CT.Name = "host_label_CT";
             this.host_label_CT.Size = new System.Drawing.Size(29, 13);
             this.host_label_CT.TabIndex = 0;
@@ -923,7 +925,7 @@ namespace IBSampleApp
             // 
             // host_CT
             // 
-            this.host_CT.Location = new System.Drawing.Point(831, 16);
+            this.host_CT.Location = new System.Drawing.Point(632, 16);
             this.host_CT.Name = "host_CT";
             this.host_CT.Size = new System.Drawing.Size(83, 20);
             this.host_CT.TabIndex = 1;
@@ -5243,14 +5245,14 @@ namespace IBSampleApp
             this.askBookPrice,
             this.askBookSize,
             this.askBookMaker});
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.deepBookGrid.DefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.deepBookGrid.DefaultCellStyle = dataGridViewCellStyle2;
             this.deepBookGrid.Location = new System.Drawing.Point(4, 19);
             this.deepBookGrid.Name = "deepBookGrid";
             this.deepBookGrid.ReadOnly = true;
@@ -5396,27 +5398,27 @@ namespace IBSampleApp
             this.historicalChart.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.historicalChart.BackImageTransparentColor = System.Drawing.Color.Silver;
             this.historicalChart.BackSecondaryColor = System.Drawing.Color.Silver;
-            chartArea1.AxisX.MajorGrid.Enabled = false;
-            chartArea1.AxisX.MajorTickMark.Enabled = false;
-            chartArea1.AxisY.IsStartedFromZero = false;
-            chartArea1.Name = "ChartArea1";
-            chartArea1.Position.Auto = false;
-            chartArea1.Position.Height = 100F;
-            chartArea1.Position.Width = 100F;
-            this.historicalChart.ChartAreas.Add(chartArea1);
-            legend1.Name = "Legend1";
-            this.historicalChart.Legends.Add(legend1);
+            chartArea3.AxisX.MajorGrid.Enabled = false;
+            chartArea3.AxisX.MajorTickMark.Enabled = false;
+            chartArea3.AxisY.IsStartedFromZero = false;
+            chartArea3.Name = "ChartArea1";
+            chartArea3.Position.Auto = false;
+            chartArea3.Position.Height = 100F;
+            chartArea3.Position.Width = 100F;
+            this.historicalChart.ChartAreas.Add(chartArea3);
+            legend3.Name = "Legend1";
+            this.historicalChart.Legends.Add(legend3);
             this.historicalChart.Location = new System.Drawing.Point(529, 3);
             this.historicalChart.Name = "historicalChart";
-            series1.ChartArea = "ChartArea1";
-            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
-            series1.IsVisibleInLegend = false;
-            series1.IsXValueIndexed = true;
-            series1.Legend = "Legend1";
-            series1.Name = "Series1";
-            series1.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
-            series1.YValuesPerPoint = 4;
-            this.historicalChart.Series.Add(series1);
+            series3.ChartArea = "ChartArea1";
+            series3.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
+            series3.IsVisibleInLegend = false;
+            series3.IsXValueIndexed = true;
+            series3.Legend = "Legend1";
+            series3.Name = "Series1";
+            series3.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
+            series3.YValuesPerPoint = 4;
+            this.historicalChart.Series.Add(series3);
             this.historicalChart.Size = new System.Drawing.Size(699, 199);
             this.historicalChart.TabIndex = 0;
             this.historicalChart.Text = "Historical Data";
@@ -5523,26 +5525,26 @@ namespace IBSampleApp
             this.rtBarsChart.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.rtBarsChart.BackImageTransparentColor = System.Drawing.Color.Silver;
             this.rtBarsChart.BackSecondaryColor = System.Drawing.Color.Silver;
-            chartArea2.AxisX.MajorGrid.Enabled = false;
-            chartArea2.AxisX.MajorTickMark.Enabled = false;
-            chartArea2.AxisY.IsStartedFromZero = false;
-            chartArea2.Name = "ChartArea1";
-            chartArea2.Position.Auto = false;
-            chartArea2.Position.Height = 100F;
-            chartArea2.Position.Width = 100F;
-            this.rtBarsChart.ChartAreas.Add(chartArea2);
-            legend2.Name = "Legend1";
-            this.rtBarsChart.Legends.Add(legend2);
+            chartArea4.AxisX.MajorGrid.Enabled = false;
+            chartArea4.AxisX.MajorTickMark.Enabled = false;
+            chartArea4.AxisY.IsStartedFromZero = false;
+            chartArea4.Name = "ChartArea1";
+            chartArea4.Position.Auto = false;
+            chartArea4.Position.Height = 100F;
+            chartArea4.Position.Width = 100F;
+            this.rtBarsChart.ChartAreas.Add(chartArea4);
+            legend4.Name = "Legend1";
+            this.rtBarsChart.Legends.Add(legend4);
             this.rtBarsChart.Location = new System.Drawing.Point(531, 4);
             this.rtBarsChart.Name = "rtBarsChart";
-            series2.ChartArea = "ChartArea1";
-            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
-            series2.IsVisibleInLegend = false;
-            series2.Legend = "Legend1";
-            series2.Name = "Series1";
-            series2.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
-            series2.YValuesPerPoint = 4;
-            this.rtBarsChart.Series.Add(series2);
+            series4.ChartArea = "ChartArea1";
+            series4.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
+            series4.IsVisibleInLegend = false;
+            series4.Legend = "Legend1";
+            series4.Name = "Series1";
+            series4.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
+            series4.YValuesPerPoint = 4;
+            this.rtBarsChart.Series.Add(series4);
             this.rtBarsChart.Size = new System.Drawing.Size(699, 199);
             this.rtBarsChart.TabIndex = 2;
             this.rtBarsChart.Text = "Historical Data";
@@ -7624,19 +7626,39 @@ namespace IBSampleApp
             this.dataGridViewWsh.Size = new System.Drawing.Size(593, 442);
             this.dataGridViewWsh.TabIndex = 9;
             // 
+            // connectOptions_CT
+            // 
+            this.connectOptions_CT.Location = new System.Drawing.Point(1074, 15);
+            this.connectOptions_CT.Name = "connectOptions_CT";
+            this.connectOptions_CT.Size = new System.Drawing.Size(83, 20);
+            this.connectOptions_CT.TabIndex = 11;
+            this.connectOptions_CT.Text = "+PACEAPI";
+            this.informationTooltip.SetToolTip(this.connectOptions_CT, "Each TWS can handle up to 8 simultaneous clients identifed by a unique Id.");
+            // 
+            // connectOptions_label_CT
+            // 
+            this.connectOptions_label_CT.AutoSize = true;
+            this.connectOptions_label_CT.Location = new System.Drawing.Point(984, 22);
+            this.connectOptions_label_CT.Name = "connectOptions_label_CT";
+            this.connectOptions_label_CT.Size = new System.Drawing.Size(84, 13);
+            this.connectOptions_label_CT.TabIndex = 12;
+            this.connectOptions_label_CT.Text = "Connect options";
+            // 
             // IBSampleAppDialog
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.Control;
             this.ClientSize = new System.Drawing.Size(1263, 740);
+            this.Controls.Add(this.connectOptions_label_CT);
+            this.Controls.Add(this.connectOptions_CT);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.ib_banner);
             this.Controls.Add(this.connectButton);
             this.Controls.Add(this.tabControl2);
             this.Controls.Add(this.clientid_CT);
             this.Controls.Add(this.TabControl);
-            this.Controls.Add(this.cliet_label_CT);
+            this.Controls.Add(this.clientId_label_CT);
             this.Controls.Add(this.host_CT);
             this.Controls.Add(this.port_CT);
             this.Controls.Add(this.host_label_CT);
@@ -7832,7 +7854,7 @@ namespace IBSampleApp
 
         #endregion
 
-        private System.Windows.Forms.Label cliet_label_CT;
+        private System.Windows.Forms.Label clientId_label_CT;
         private System.Windows.Forms.TextBox port_CT;
         private System.Windows.Forms.Label port_label_CT;
         private System.Windows.Forms.Label host_label_CT;
@@ -8545,6 +8567,8 @@ namespace IBSampleApp
         private System.Windows.Forms.DataGridViewTextBoxColumn professionalCustomerColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn statusColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn cashQtyColumn;
+        private System.Windows.Forms.TextBox connectOptions_CT;
+        private System.Windows.Forms.Label connectOptions_label_CT;
     }
 }
 

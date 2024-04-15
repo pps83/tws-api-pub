@@ -345,7 +345,7 @@ class SampleFrame extends JFrame implements EWrapper {
     }
 
     private void onCancelWshEventData() {
-        m_client.cancelWshMetaData(m_wshEventDlg.m_reqId);
+        m_client.cancelWshEventData(m_wshEventDlg.m_reqId);
     }
 
     private void onReqWshEventData() {
@@ -532,6 +532,7 @@ class SampleFrame extends JFrame implements EWrapper {
         // connect to TWS
         m_disconnectInProgress = false;
         
+        m_client.setConnectOptions(dlg.m_retConnectOptions);
         m_client.optionalCapabilities(dlg.m_retOptCapts);
         m_client.eConnect( dlg.m_retIpAddress, dlg.m_retPort, dlg.m_retClientId);
         if (m_client.isConnected()) {
@@ -1639,6 +1640,8 @@ class SampleFrame extends JFrame implements EWrapper {
 
 	@Override
 	public void securityDefinitionOptionalParameterEnd(int reqId) {
+		String msg = EWrapperMsgGenerator.securityDefinitionOptionalParameterEnd(reqId);		
+		m_TWS.add(msg);
 	}
 
 	@Override

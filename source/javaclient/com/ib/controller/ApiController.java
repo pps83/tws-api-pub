@@ -121,8 +121,9 @@ public class ApiController implements EWrapper {
         }).start();
 	}
 
-	public void connect( String host, int port, int clientId, String connectionOpts ) {
+	public void connect( String host, int port, int clientId, String connectOptions ) {
 		if(!m_client.isConnected()){
+			m_client.setConnectOptions(connectOptions);
 			m_client.eConnect(host, port, clientId);
 			startMsgProcessingThread();
 	        sendEOM();

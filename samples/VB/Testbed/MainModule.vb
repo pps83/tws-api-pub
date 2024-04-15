@@ -20,6 +20,8 @@ Module MainModule
     Sub Main()
         Dim socketClient As EClientSocket = wrapperImpl.socketClient
 
+        socketClient.SetConnectOptions("+PACEAPI")
+
         ' [connect]
         socketClient.eConnect("127.0.0.1", 7497, 0)
         ' [connect]

@@ -155,7 +155,7 @@ class EClient(object):
         self.reader = None
         self.decode = None
         self.setConnState(EClient.DISCONNECTED)
-        self.connectionOptions = None
+        self.connectOptions = None
         self.reset()
 
     def reset(self):
@@ -173,7 +173,7 @@ class EClient(object):
         self.reader = None
         self.decode = None
         self.setConnState(EClient.DISCONNECTED)
-        self.connectionOptions = None
+        self.connectOptions = None
 
     def setConnState(self, connState):
         _connState = self.connState
@@ -245,8 +245,8 @@ class EClient(object):
             v100prefix = "API\0"
             v100version = "v%d..%d" % (MIN_CLIENT_VER, MAX_CLIENT_VER)
 
-            if self.connectionOptions:
-                v100version = v100version + " " + self.connectionOptions
+            if self.connectOptions:
+                v100version = v100version + " " + self.connectOptions
 
             # v100version = "v%d..%d" % (MIN_CLIENT_VER, 101)
             msg = comm.make_msg(v100version)
@@ -327,8 +327,8 @@ class EClient(object):
         if self.nKeybIntHard > 5:
             raise SystemExit()
 
-    def setConnectionOptions(self, opts):
-        self.connectionOptions = opts
+    def setConnectOptions(self, opts):
+        self.connectOptions = opts
 
     def msgLoopTmo(self):
         # intended to be overloaded

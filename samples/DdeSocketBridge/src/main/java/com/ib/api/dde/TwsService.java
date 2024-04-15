@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde;
@@ -88,6 +88,7 @@ public class TwsService {
     private final String m_host;
     private final int m_port;
     private final int m_clientId;
+    private final String m_connectOptions;
     private final EReaderSignal m_readerSignal;
     private final EClientSocket m_clientSocket;
 
@@ -139,12 +140,13 @@ public class TwsService {
 
     public void incrementNextValidId() { m_nextValidId++; } 
     
-    public TwsService(String host, int port, int clientId, 
+    public TwsService(String host, int port, int clientId, String connectOptions,
             Consumer<DdeNotificationEvent> notifyClients,
             Runnable stopDdeSocketBridge) {
         m_host = host;
         m_port = port;
         m_clientId = clientId;
+        m_connectOptions = connectOptions;
         m_notifyClients = notifyClients;
         m_stopDdeSocketBridge = stopDdeSocketBridge;
         m_readerSignal = new EJavaSignal();
@@ -749,8 +751,9 @@ public class TwsService {
     /* *****************************************************************************************************/
     /** Connect to TWS */
     public boolean connect() throws InterruptedException {
-        System.out.println("Connecting to host [" + m_host + "] port [" + m_port + "] clientId [" + m_clientId + "]");
+        System.out.println("Connecting to host [" + m_host + "] port [" + m_port + "] clientId [" + m_clientId + "] connectOptions [" + m_connectOptions + "]");
 
+        m_clientSocket.setConnectOptions(m_connectOptions);
         m_clientSocket.eConnect(m_host, m_port, m_clientId);
 
         if (m_clientSocket.isConnected()) {

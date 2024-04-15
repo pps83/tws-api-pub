@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.main;
@@ -25,15 +25,16 @@ public class MainFrame extends JFrame {
     }
     
     /** Starts DdeSocket bridge */
-    public void start(String ddeServiceName, String host, int port, int clientId) {
+    public void start(String ddeServiceName, String host, int port, int clientId, String connectOptions) {
         String text = "Service name: " + ddeServiceName + "\n" +
                 "Host: " + host + "\n" +
                 "Port: " + port + "\n" + 
-                "Client Id: " + clientId + "\n";
+                "Client Id: " + clientId + "\n" +
+                "Connect options: " + connectOptions + "\n";
         m_textArea.setText(text);
         System.out.println("Starting DdeSocket bridge server [" + ddeServiceName + "]");
         
-        SocketDdeBridge bridge = new SocketDdeBridge(ddeServiceName, host, port, clientId);
+        SocketDdeBridge bridge = new SocketDdeBridge(ddeServiceName, host, port, clientId, connectOptions);
         
         try {
             bridge.start(new Runnable() {

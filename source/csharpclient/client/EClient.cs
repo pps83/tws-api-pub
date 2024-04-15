@@ -113,7 +113,7 @@ namespace IBApi
 
                     var lengthPos = prepareBuffer(paramsList);
 
-                    paramsList.Write(Encoding.ASCII.GetBytes($"v{encodedVersion}{connectOptions}"));
+                    paramsList.Write(Encoding.ASCII.GetBytes($"v{encodedVersion}{' '}{connectOptions}"));
 
                     CloseAndSend(paramsList, lengthPos);
                 }

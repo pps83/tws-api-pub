@@ -21,6 +21,9 @@ public class Testbed {
 		
 		final EClientSocket m_client = wrapper.getClient();
 		final EReaderSignal m_signal = wrapper.getSignal();
+		
+		m_client.setConnectOptions("+PACEAPI");
+		
 		//! [connect]
 		m_client.eConnect("127.0.0.1", 7497, 2);
 		//! [connect]

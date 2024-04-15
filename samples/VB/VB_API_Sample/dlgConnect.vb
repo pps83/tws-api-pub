@@ -1,4 +1,4 @@
-﻿' Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+' Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 Option Explicit On
@@ -45,6 +45,8 @@ Friend Class dlgConnect
     Public WithEvents txtOptCapts As System.Windows.Forms.TextBox
     Public WithEvents Label4 As System.Windows.Forms.Label
     Public WithEvents Label5 As System.Windows.Forms.Label
+    Public WithEvents Label6 As Label
+    Public WithEvents txtConnectOptions As TextBox
     Public WithEvents Label1 As System.Windows.Forms.Label
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.
@@ -63,6 +65,8 @@ Friend Class dlgConnect
         Me.txtOptCapts = New System.Windows.Forms.TextBox()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.Label5 = New System.Windows.Forms.Label()
+        Me.Label6 = New System.Windows.Forms.Label()
+        Me.txtConnectOptions = New System.Windows.Forms.TextBox()
         Me.SuspendLayout()
         '
         'cmdOk
@@ -72,7 +76,7 @@ Friend Class dlgConnect
         Me.cmdOk.Cursor = System.Windows.Forms.Cursors.Default
         Me.cmdOk.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cmdOk.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.cmdOk.Location = New System.Drawing.Point(60, 315)
+        Me.cmdOk.Location = New System.Drawing.Point(60, 341)
         Me.cmdOk.Name = "cmdOk"
         Me.cmdOk.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.cmdOk.Size = New System.Drawing.Size(73, 25)
@@ -87,7 +91,7 @@ Friend Class dlgConnect
         Me.cmdCancel.Cursor = System.Windows.Forms.Cursors.Default
         Me.cmdCancel.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cmdCancel.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.cmdCancel.Location = New System.Drawing.Point(148, 315)
+        Me.cmdCancel.Location = New System.Drawing.Point(148, 341)
         Me.cmdCancel.Name = "cmdCancel"
         Me.cmdCancel.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.cmdCancel.Size = New System.Drawing.Size(73, 25)
@@ -189,7 +193,7 @@ Friend Class dlgConnect
         Me.txtOptCapts.Cursor = System.Windows.Forms.Cursors.IBeam
         Me.txtOptCapts.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtOptCapts.ForeColor = System.Drawing.SystemColors.WindowText
-        Me.txtOptCapts.Location = New System.Drawing.Point(16, 206)
+        Me.txtOptCapts.Location = New System.Drawing.Point(16, 242)
         Me.txtOptCapts.MaxLength = 0
         Me.txtOptCapts.Name = "txtOptCapts"
         Me.txtOptCapts.RightToLeft = System.Windows.Forms.RightToLeft.No
@@ -202,7 +206,7 @@ Friend Class dlgConnect
         Me.Label4.Cursor = System.Windows.Forms.Cursors.Default
         Me.Label4.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.Label4.Location = New System.Drawing.Point(16, 190)
+        Me.Label4.Location = New System.Drawing.Point(16, 226)
         Me.Label4.Name = "Label4"
         Me.Label4.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.Label4.Size = New System.Drawing.Size(117, 17)
@@ -215,7 +219,7 @@ Friend Class dlgConnect
         Me.Label5.Cursor = System.Windows.Forms.Cursors.Default
         Me.Label5.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.Label5.Location = New System.Drawing.Point(16, 239)
+        Me.Label5.Location = New System.Drawing.Point(16, 275)
         Me.Label5.Name = "Label5"
         Me.Label5.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.Label5.Size = New System.Drawing.Size(252, 60)
@@ -223,11 +227,42 @@ Friend Class dlgConnect
         Me.Label5.Text = "Live Trading ports: TWS: 7496; IB Gateway: 4001. Simulated Trading ports for new " &
     "installations of version 954.1 or newer:  TWS: 7497; IB Gateway: 4002"
         '
+        'Label6
+        '
+        Me.Label6.BackColor = System.Drawing.Color.Gainsboro
+        Me.Label6.Cursor = System.Windows.Forms.Cursors.Default
+        Me.Label6.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label6.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.Label6.Location = New System.Drawing.Point(16, 178)
+        Me.Label6.Name = "Label6"
+        Me.Label6.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Me.Label6.Size = New System.Drawing.Size(117, 17)
+        Me.Label6.TabIndex = 11
+        Me.Label6.Text = "Connect options"
+        '
+        'txtConnectOptions
+        '
+        Me.txtConnectOptions.AcceptsReturn = True
+        Me.txtConnectOptions.BackColor = System.Drawing.SystemColors.Window
+        Me.txtConnectOptions.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtConnectOptions.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtConnectOptions.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtConnectOptions.ForeColor = System.Drawing.SystemColors.WindowText
+        Me.txtConnectOptions.Location = New System.Drawing.Point(16, 198)
+        Me.txtConnectOptions.MaxLength = 0
+        Me.txtConnectOptions.Name = "txtConnectOptions"
+        Me.txtConnectOptions.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Me.txtConnectOptions.Size = New System.Drawing.Size(241, 13)
+        Me.txtConnectOptions.TabIndex = 12
+        Me.txtConnectOptions.Text = "+PACEAPI"
+        '
         'dlgConnect
         '
         Me.AutoScaleBaseSize = New System.Drawing.Size(5, 13)
         Me.BackColor = System.Drawing.Color.Gainsboro
-        Me.ClientSize = New System.Drawing.Size(280, 348)
+        Me.ClientSize = New System.Drawing.Size(280, 374)
+        Me.Controls.Add(Me.txtConnectOptions)
+        Me.Controls.Add(Me.Label6)
         Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.txtOptCapts)
         Me.Controls.Add(Me.Label4)
@@ -281,6 +316,7 @@ Friend Class dlgConnect
 	Private m_port As Integer
 	Private m_clientId As Integer
     Private m_ok As Boolean = False
+    Private m_connectOptions As String
     Private m_optcapts As String
 	
 	' ===============================================================================
@@ -290,6 +326,12 @@ Friend Class dlgConnect
 		Get
 			hostIP = m_hostIP
 		End Get
+    End Property
+
+    Public ReadOnly Property connectOptions As String
+        Get
+            connectOptions = m_connectOptions
+        End Get
     End Property
 
     Public ReadOnly Property optCaps As String
@@ -324,6 +366,7 @@ Friend Class dlgConnect
 		m_port = CInt(txtPort.Text)
 		m_clientId = CInt(txtClientId.Text)
         m_ok = True
+        m_connectOptions = txtConnectOptions.Text
         m_optcapts = txtOptCapts.Text
 		
         Close()

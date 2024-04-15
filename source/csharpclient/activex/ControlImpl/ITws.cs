@@ -132,7 +132,7 @@ namespace TWSLib
         void disconnect();
 
         [DispId(59)]
-        void connect(string host, int port, int clientId, bool extraAuth);
+        void connect(string host, int port, int clientId, string connectOptions, bool extraAuth);
 
         [DispId(60)]
         void reqMktData(int id, string symbol, string secType, string lastTradeDate, double strike,

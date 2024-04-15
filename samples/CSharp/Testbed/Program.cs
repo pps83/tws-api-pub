@@ -20,6 +20,9 @@ namespace Samples
 
             EClientSocket clientSocket = testImpl.ClientSocket;
             EReaderSignal readerSignal = testImpl.Signal;
+
+            clientSocket.SetConnectOptions("+PACEAPI");
+
             //! [connect]
             clientSocket.eConnect("127.0.0.1", 7497, 0);
             //! [connect]

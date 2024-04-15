@@ -217,8 +217,9 @@ namespace TWSLib
         }
 
 
-        void ITws.connect(string host, int port, int clientId, bool extraAuth)
+        void ITws.connect(string host, int port, int clientId, string connectOptions, bool extraAuth)
         {
+            this.socket.SetConnectOptions(connectOptions);
             this.socket.eConnect(host, port, clientId, extraAuth);
 
             if (socket.ServerVersion == 0)

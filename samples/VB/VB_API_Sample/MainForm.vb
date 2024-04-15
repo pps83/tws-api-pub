@@ -1333,7 +1333,7 @@ Friend Class MainForm
                 m_apiEvents = m_Tws.ApiEvents
                 m_api = m_Tws.ApiClient
 
-                m_Tws.Connect(.hostIP, .port, .clientId, False, m_dlgConnect.optCaps)
+                m_Tws.Connect(.hostIP, .port, .clientId, False, m_dlgConnect.connectOptions, m_dlgConnect.optCaps)
                 If (m_api.ServerVersion() > 0) Then
                     Dim msg = "Connected to Tws server version " & m_api.ServerVersion() &
                           " at " & m_api.ServerTime()

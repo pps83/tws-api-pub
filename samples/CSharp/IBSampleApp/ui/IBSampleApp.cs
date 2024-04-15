@@ -541,6 +541,7 @@ namespace IBSampleApp
             {
                 int port;
                 string host = host_CT.Text;
+                string connectOptions = connectOptions_CT.Text;
 
                 if (host == null || host.Equals(""))
                     host = "127.0.0.1";
@@ -548,6 +549,7 @@ namespace IBSampleApp
                 {
                     port = int.Parse(port_CT.Text);
                     ibClient.ClientId = int.Parse(clientid_CT.Text);
+                    ibClient.ClientSocket.SetConnectOptions(connectOptions);
                     ibClient.ClientSocket.eConnect(host, port, ibClient.ClientId);
 
                     var reader = new EReader(ibClient.ClientSocket, signal);
