@@ -257,7 +257,6 @@ class HistoricalTickLast(Object):
         self.exchange = ""
         self.specialConditions = ""
 
-    @property
     def __str__(self):
         return (
             f"Time: {intMaxString(self.time)}, "
