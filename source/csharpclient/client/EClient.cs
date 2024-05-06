@@ -62,6 +62,11 @@ namespace IBApi
             this.connectOptions = connectOptions;
         }
 
+        public void SetOptionalCapabilities(string optionalCapabilities)
+        {
+            this.optionalCapabilities = optionalCapabilities;
+        }
+
         /**
          * @brief Allows to switch between different current (V100+) and previous connection mechanisms.
          */
@@ -133,6 +138,21 @@ namespace IBApi
             }
         }
 
+        protected void validateInvalidSymbols(string host)
+        {
+            if (host != null && !IBParamsList.isAsciiPrintable(host))
+            {
+                throw new EClientException(EClientErrors.INVALID_SYMBOL, host);
+            }
+            if (connectOptions != null && !IBParamsList.isAsciiPrintable(connectOptions))
+            {
+                throw new EClientException(EClientErrors.INVALID_SYMBOL, connectOptions);
+            }
+            if (optionalCapabilities != null && !IBParamsList.isAsciiPrintable(optionalCapabilities))
+            {
+                throw new EClientException(EClientErrors.INVALID_SYMBOL, optionalCapabilities);
+            }
+        }
         /**
          * @brief Initiates the message exchange between the client application and the TWS/IB Gateway
          */
@@ -144,11 +164,19 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.StartApi);
-            paramsList.AddParameter(VERSION);
-            paramsList.AddParameter(clientId);
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.StartApi);
+                paramsList.AddParameter(VERSION);
+                paramsList.AddParameter(clientId);
 
-            if (serverVersion >= MinServerVer.OPTIONAL_CAPABILITIES) paramsList.AddParameter(optionalCapabilities);
+                if (serverVersion >= MinServerVer.OPTIONAL_CAPABILITIES) paramsList.AddParameter(optionalCapabilities);
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(IncomingMessage.NotValid, e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
 
             CloseAndSend(paramsList, lengthPos);
         }
@@ -496,10 +524,18 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.CancelOrder);
-            paramsList.AddParameter(VERSION);
-            paramsList.AddParameter(orderId);
-            if (serverVersion >= MinServerVer.MANUAL_ORDER_TIME) paramsList.AddParameter(manualOrderCancelTime);
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelOrder);
+                paramsList.AddParameter(VERSION);
+                paramsList.AddParameter(orderId);
+                if (serverVersion >= MinServerVer.MANUAL_ORDER_TIME) paramsList.AddParameter(manualOrderCancelTime);
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(orderId, e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
 
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELPNL);
         }

@@ -252,6 +252,7 @@ public:
 
 	const std::string& host() const { return m_host; }
 	int port() const { return m_port; }
+	void validateInvalidSymbols(const std::string& host);
 
 public:
 

@@ -2339,6 +2339,9 @@ public abstract class EClient {
 
             closeAndSend(b);
         }
+        catch( EClientException e) {
+            error( id, e.error(), e.text());
+        }
         catch( Exception e) {
             error( id, EClientErrors.FAIL_SEND_CORDER, e.toString());
             close();
@@ -4231,6 +4234,9 @@ public abstract class EClient {
             
             closeAndSend(b);
         }
+        catch( EClientException e) {
+            error( reqId, e.error(), e.text());
+        }
         catch( Exception e) {
             error( EClientErrors.NO_VALID_ID,
                    EClientErrors.FAIL_SEND_REQ_WSH_EVENT_DATA, e.toString());
@@ -4318,6 +4324,21 @@ public abstract class EClient {
     
     protected abstract void closeAndSend(Builder buf) throws IOException;
     
+    
+    protected void validateInvalidSymbols(String host) throws EClientException {
+        if (host != null && !Builder.isAsciiPrintable(host)) {
+            throw new EClientException(EClientErrors.INVALID_SYMBOL, host);
+        }
+
+        if (m_connectOptions != null && !Builder.isAsciiPrintable(m_connectOptions)) {
+            throw new EClientException(EClientErrors.INVALID_SYMBOL, m_connectOptions);
+        }
+
+        if (m_optionalCapabilities != null && !Builder.isAsciiPrintable(m_optionalCapabilities)) {
+            throw new EClientException(EClientErrors.INVALID_SYMBOL, m_optionalCapabilities);
+        }
+    }
+
     private void sendV100APIHeader() throws IOException {
     	try (Builder builder = new Builder(1024)) {
             builder.send("API\0".getBytes(StandardCharsets.UTF_8));

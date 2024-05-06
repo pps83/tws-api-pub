@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System.Collections.Generic;
@@ -64,7 +64,7 @@ namespace IBApi
             else source.AddParameter(value);
         }
 
-        private static bool isAsciiPrintable(string str)
+        public static bool isAsciiPrintable(string str)
         {
             if (str == null) return false;
             for (var i = 0; i < str.Length; i++)

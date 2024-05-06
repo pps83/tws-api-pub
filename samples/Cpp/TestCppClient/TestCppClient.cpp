@@ -101,6 +101,11 @@ void TestCppClient::setConnectOptions(const std::string& connectOptions)
 	m_pClient->setConnectOptions(connectOptions);
 }
 
+void TestCppClient::setOptionalCapabilities(const std::string& optionalCapabilities)
+{
+    m_pClient->setOptionalCapabilities(optionalCapabilities);
+}
+
 void TestCppClient::processMessages()
 {
 	time_t now = time(NULL);

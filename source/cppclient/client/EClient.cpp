@@ -2123,18 +2123,24 @@ void EClient::cancelOrder( OrderId id, const std::string& manualOrderCancelTime)
         return;
     }
 
-    const int VERSION = 1;
-
     // send cancel order msg
     std::stringstream msg;
-    prepareBuffer( msg);
+    prepareBuffer(msg);
 
-    ENCODE_FIELD( CANCEL_ORDER);
-    ENCODE_FIELD( VERSION);
-    ENCODE_FIELD( id);
+    try {
+        const int VERSION = 1;
 
-    if (m_serverVersion >= MIN_SERVER_VER_MANUAL_ORDER_TIME) {
-        ENCODE_FIELD(manualOrderCancelTime);
+        ENCODE_FIELD( CANCEL_ORDER);
+        ENCODE_FIELD( VERSION);
+        ENCODE_FIELD( id);
+
+        if (m_serverVersion >= MIN_SERVER_VER_MANUAL_ORDER_TIME) {
+            ENCODE_FIELD(manualOrderCancelTime);
+        }
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(id, ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
     }
 
     closeAndSend( msg.str());
@@ -3771,21 +3777,27 @@ void EClient::reqWshEventData(int reqId, const WshEventData &wshEventData) {
     std::stringstream msg;
     prepareBuffer(msg);
 
-    ENCODE_FIELD(REQ_WSH_EVENT_DATA)
-    ENCODE_FIELD(reqId)
-    ENCODE_FIELD(wshEventData.conId)
+    try {
+        ENCODE_FIELD(REQ_WSH_EVENT_DATA)
+        ENCODE_FIELD(reqId)
+        ENCODE_FIELD(wshEventData.conId)
 
-    if (m_serverVersion >= MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS) {
-        ENCODE_FIELD(wshEventData.filter);
-        ENCODE_FIELD(wshEventData.fillWatchlist);
-        ENCODE_FIELD(wshEventData.fillPortfolio);
-        ENCODE_FIELD(wshEventData.fillCompetitors);
+        if (m_serverVersion >= MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS) {
+            ENCODE_FIELD(wshEventData.filter);
+            ENCODE_FIELD(wshEventData.fillWatchlist);
+            ENCODE_FIELD(wshEventData.fillPortfolio);
+            ENCODE_FIELD(wshEventData.fillCompetitors);
+        }
+
+        if (m_serverVersion >= MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS_DATE) {
+            ENCODE_FIELD(wshEventData.startDate);
+            ENCODE_FIELD(wshEventData.endDate);
+            ENCODE_FIELD(wshEventData.totalLimit);
+        }
     }
-
-    if (m_serverVersion >= MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS_DATE) {
-        ENCODE_FIELD(wshEventData.startDate);
-        ENCODE_FIELD(wshEventData.endDate);
-        ENCODE_FIELD(wshEventData.totalLimit);
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
     }
 
     closeAndSend(msg.str());
@@ -3851,6 +3863,21 @@ void EClient::reqUserInfo(int reqId) {
         ENCODE_FIELD(reqId)
 
         closeAndSend(msg.str());
+}
+
+void EClient::validateInvalidSymbols(const std::string& host) {
+
+    if (!host.empty() && !isAsciiPrintable(host)) {
+        throw EClientException(INVALID_SYMBOL, host);
+    }
+
+    if (!m_connectOptions.empty() && !isAsciiPrintable(m_connectOptions)) {
+        throw EClientException(INVALID_SYMBOL, m_connectOptions);
+    }
+
+    if (!m_optionalCapabilities.empty() && !isAsciiPrintable(m_optionalCapabilities)) {
+        throw EClientException(INVALID_SYMBOL, m_optionalCapabilities);
+    }
 }
 
 bool EClient::extraAuth() {

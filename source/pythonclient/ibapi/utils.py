@@ -1,5 +1,5 @@
 """
-Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
@@ -167,7 +167,7 @@ def intMaxString(val):
 
 
 def isAsciiPrintable(val):
-    return all(ord(c) >= 32 and ord(c) < 128 for c in val)
+    return all(ord(c) >= 32 and ord(c) < 127 or ord(c) == 9 or ord(c) == 10 or ord(c) == 13 for c in val)
 
 
 def decimalMaxString(val: Decimal):

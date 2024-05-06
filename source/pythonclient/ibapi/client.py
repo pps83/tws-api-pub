@@ -13,6 +13,7 @@ The user just needs to override EWrapper methods to receive the answers.
 import logging
 import queue
 import socket
+import sys
 
 from ibapi import decoder, reader, comm
 from ibapi.comm import make_field, make_field_handle_empty
@@ -126,6 +127,8 @@ from ibapi.utils import (
     isPegMidOrder,
     isPegBestOrder,
 )
+from ibapi.errors import INVALID_SYMBOL
+from ibapi.utils import isAsciiPrintable
 
 # TODO: use pylint
 
@@ -150,7 +153,7 @@ class EClient(object):
         self.serverVersion_ = None
         self.connTime = None
         self.connState = None
-        self.optCapab = ""
+        self.optCapab = None
         self.asynchronous = False
         self.reader = None
         self.decode = None
@@ -168,7 +171,7 @@ class EClient(object):
         self.serverVersion_ = None
         self.connTime = None
         self.connState = None
-        self.optCapab = ""
+        self.optCapab = None
         self.asynchronous = False
         self.reader = None
         self.decode = None
@@ -188,6 +191,28 @@ class EClient(object):
     def logRequest(self, fnName, fnParams):
         log_(fnName, fnParams, "REQUEST")
 
+    def validateInvalidSymbols(self, host):
+        if host is not None and not isAsciiPrintable(host):
+            raise ClientException(
+                INVALID_SYMBOL.code(),
+                INVALID_SYMBOL.msg(),
+                host.encode(sys.stdout.encoding, errors="ignore").decode(sys.stdout.encoding),
+            )
+
+        if self.connectOptions is not None and not isAsciiPrintable(self.connectOptions):
+            raise ClientException(
+                INVALID_SYMBOL.code(),
+                INVALID_SYMBOL.msg(),
+                self.connectOptions.encode(sys.stdout.encoding, errors="ignore").decode(sys.stdout.encoding),
+            )
+
+        if self.optCapab is not None and not isAsciiPrintable(self.optCapab):
+            raise ClientException(
+                INVALID_SYMBOL.code(),
+                INVALID_SYMBOL.msg(),
+                self.optCapab.encode(sys.stdout.encoding, errors="ignore").decode(sys.stdout.encoding),
+            )
+
     def startApi(self):
         """Initiates the message exchange between the client application and
         the TWS/IB Gateway."""
@@ -204,7 +229,7 @@ class EClient(object):
             msg = f"{make_field(OUT.START_API)}{make_field(VERSION)}{make_field(self.clientId)}"
 
             if self.serverVersion() >= MIN_SERVER_VER_OPTIONAL_CAPABILITIES:
-                msg += make_field(self.optCapab)
+                msg += make_field(self.optCapab if self.optCapab is not None else "")
 
         except ClientException as ex:
             self.wrapper.error(NO_VALID_ID, ex.code, ex.msg + ex.text)
@@ -226,6 +251,12 @@ class EClient(object):
             this client identifier.
 
             Note: Each client MUST connect with a unique clientId."""
+
+        try:
+            self.validateInvalidSymbols(host)
+        except ClientException as ex:
+            self.wrapper.error(NO_VALID_ID, ex.code, ex.msg + ex.text)
+            return
 
         try:
             self.host = host
@@ -329,6 +360,9 @@ class EClient(object):
 
     def setConnectOptions(self, opts):
         self.connectOptions = opts
+
+    def setOptionalCapabilities(self, optCapab):
+        self.optCapab = optCapab
 
     def msgLoopTmo(self):
         # intended to be overloaded
@@ -2021,17 +2055,22 @@ class EClient(object):
             )
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        flds = []
-        flds += [make_field(OUT.CANCEL_ORDER)]
-        flds += [make_field(VERSION)]
-        flds += [make_field(orderId)]
+            flds = []
+            flds += [make_field(OUT.CANCEL_ORDER)]
+            flds += [make_field(VERSION)]
+            flds += [make_field(orderId)]
 
-        if self.serverVersion() >= MIN_SERVER_VER_MANUAL_ORDER_TIME:
-            flds += [make_field(manualCancelOrderTime)]
+            if self.serverVersion() >= MIN_SERVER_VER_MANUAL_ORDER_TIME:
+                flds += [make_field(manualCancelOrderTime)]
 
-        msg = "".join(flds)
+            msg = "".join(flds)
+
+        except ClientException as ex:
+            self.wrapper.error(orderId, ex.code, ex.msg + ex.text)
+            return
 
         self.sendMsg(msg)
 

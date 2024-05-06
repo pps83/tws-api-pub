@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 #include "StdAfx.h"
@@ -13,6 +13,7 @@
 #include "EReaderSignal.h"
 #include "EReader.h"
 #include "EMessage.h"
+#include "EClientException.h"
 
 #include <string.h>
 #include <assert.h>
@@ -56,6 +57,14 @@ void EClientSocket::asyncEConnect(bool val) {
 
 bool EClientSocket::eConnect(const char *host, int port, int clientId, bool extraAuth)
 {
+    try {
+        validateInvalidSymbols(host);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error( NO_VALID_ID, ex.error().code(), ex.error().msg() + ex.text(), "");
+        return false;
+    }
+
 	if( m_fd == -2) {
 		getWrapper()->error( NO_VALID_ID, FAIL_CREATE_SOCK.code(), FAIL_CREATE_SOCK.msg(), "");
 		return false;
