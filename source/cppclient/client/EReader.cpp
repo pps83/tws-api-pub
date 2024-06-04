@@ -37,8 +37,15 @@ EReader::EReader(EClientSocket* clientSocket, EReaderSignal* signal)
 EReader::~EReader(void) {
   stop();
 
-  if (m_hReadThread)
+#if defined(IB_POSIX)
+  if (!pthread_equal(pthread_self(), m_hReadThread)) {
     m_pClientSocket->eDisconnect();
+  }
+#elif defined(IB_WIN32)
+  if (m_hReadThread) {
+    m_pClientSocket->eDisconnect();
+  }
+#endif
 }
 
 void EReader::start() {
