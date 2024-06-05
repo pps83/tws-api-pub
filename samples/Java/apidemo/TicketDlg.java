@@ -52,6 +52,8 @@ import apidemo.util.VerticalPanel.HorzPanel;
 import apidemo.util.VerticalPanel.StackPanel;
 
 class TicketDlg extends JDialog {
+	private final String DOUBLE_MAX_STR = "1.7976931348623157E308";
+
 	private boolean m_editContract;
 	private final Contract m_contract;
 	private final Order m_order;
@@ -171,7 +173,7 @@ class TicketDlg extends JDialog {
 		}
 
 		ApiDemo.INSTANCE.controller().placeOrModifyOrder( m_contract, m_order, new IOrderHandler() {
-			@Override public void orderState(OrderState orderState) {
+			@Override public void orderState(OrderState orderState, Order order) {
 				ApiDemo.INSTANCE.controller().removeOrderHandler( this);
 				SwingUtilities.invokeLater(() -> dispose());
 			}
@@ -205,8 +207,8 @@ class TicketDlg extends JDialog {
 		
 		m_order.whatIf( true);
 		ApiDemo.INSTANCE.controller().placeOrModifyOrder( m_contract, m_order, new IOrderHandler() {
-			@Override public void orderState(final OrderState orderState) {
-				SwingUtilities.invokeLater(() -> displayMargin( orderState));
+			@Override public void orderState(final OrderState orderState, final Order order) {
+				SwingUtilities.invokeLater(() -> displayMargin(orderState, order));
 			}
 			@Override public void handle(int errorCode, final String errorMsg) {
 				SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog( TicketDlg.this, errorMsg));
@@ -219,22 +221,43 @@ class TicketDlg extends JDialog {
 		m_order.orderId( 0);
 	}
 
-	private void displayMargin(OrderState orderState) {
-		String str = String.format( "Current:%nEquity with loan: %s%nInitial margin: %s%nMaintenance margin: %s%n%n"
-				+ "Change:%nEquity with loan: %s%nInitial margin: %s%nMaintenance margin: %s%n%n"
-				+ "Post-Trade:%nEquity with loan: %s%nInitial margin: %s%nMaintenance margin: %s%n%n",
-				orderState.equityWithLoanBefore() != null ? fmt(Double.parseDouble(orderState.equityWithLoanBefore())) : "",
-				orderState.initMarginBefore() != null ? fmt(Double.parseDouble(orderState.initMarginBefore())) : "",
-				orderState.maintMarginBefore() != null ? fmt(Double.parseDouble(orderState.maintMarginBefore())) : "",
-				orderState.equityWithLoanChange() != null ? fmt(Double.parseDouble(orderState.equityWithLoanChange())) : "",
-				orderState.initMarginChange() != null ? fmt(Double.parseDouble(orderState.initMarginChange())) : "",
-				orderState.maintMarginChange() != null ? fmt(Double.parseDouble(orderState.maintMarginChange())) : "",
-				fmt( Double.parseDouble(orderState.equityWithLoanAfter() ) ),
-				fmt( Double.parseDouble( orderState.initMarginAfter() ) ),
-				fmt( Double.parseDouble(orderState.maintMarginAfter() ) ) 
-				);
-		
-		JOptionPane.showMessageDialog( this, str, "Margin Requirements", JOptionPane.INFORMATION_MESSAGE);
+	private void displayMargin(OrderState orderState, Order order) {
+		StringBuilder sb = new StringBuilder();
+		if (canDisplay(orderState.equityWithLoanBefore()) && canDisplay(orderState.initMarginBefore()) && canDisplay(orderState.maintMarginBefore())) {
+			sb.append("Current:\n");
+			format(sb, "Equity with loan: ", orderState.equityWithLoanBefore()); 
+			format(sb, "Initial margin: ", orderState.initMarginBefore()); 
+			format(sb, "Maintenance margin: ", orderState.maintMarginBefore()); 
+			sb.append("\n");
+		}
+		if (canDisplay(orderState.equityWithLoanChange()) && canDisplay(orderState.initMarginChange()) && canDisplay(orderState.maintMarginChange())) {
+			sb.append("Change:\n");
+			format(sb, "Equity with loan: ", orderState.equityWithLoanChange()); 
+			format(sb, "Initial margin: ", orderState.initMarginChange()); 
+			format(sb, "Maintenance margin: ", orderState.maintMarginChange()); 
+			sb.append("\n");
+		}
+		if (canDisplay(orderState.equityWithLoanAfter()) && canDisplay(orderState.initMarginAfter()) && canDisplay(orderState.maintMarginAfter())) {
+			sb.append("Post-Trade:\n");
+			format(sb, "Equity with loan: ", orderState.equityWithLoanAfter()); 
+			format(sb, "Initial margin: ", orderState.initMarginAfter()); 
+			format(sb, "Maintenance margin: ", orderState.maintMarginAfter()); 
+			sb.append("\n");
+		}
+		if (order.bondAccruedInterest() != null && !order.bondAccruedInterest().isEmpty()) {
+			sb.append("Bond Accrued Interest: ").append(order.bondAccruedInterest());
+		}
+		if (sb.length() > 0) {
+			JOptionPane.showMessageDialog( this, sb.toString(), "Margin Requirements", JOptionPane.INFORMATION_MESSAGE);
+		}
+	}
+	
+	private boolean canDisplay(String str) {
+		return str != null && !str.equals(DOUBLE_MAX_STR);
+	}
+
+	private void format(StringBuilder sb, String header, String value) { 
+		sb.append(header).append(fmt(Double.parseDouble(value))).append("\n");
 	}
 
 	private void scrape() {

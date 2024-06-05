@@ -98,7 +98,7 @@ namespace Samples
             /****************************/
             /*** Contract information ***/
             /****************************/
-            contractOperations(client);
+            //contractOperations(client);
 
             /***********************/
             /*** Market Scanners ***/
@@ -194,7 +194,7 @@ namespace Samples
             /***********************/
             /*** What-If samples ***/
             /***********************/
-            //whatIfSamples(client, nextValidId);
+            whatIfSamples(client, nextValidId);
 
             /***********************/
             /*** WSHE Calendar API samples ***/
@@ -1159,7 +1159,7 @@ namespace Samples
         {
             /*** Placing what-if order ***/
             //! [whatiforder]
-            client.placeOrder(nextOrderId++, ContractSamples.USStockAtSmart(), OrderSamples.WhatIfLimitOrder("BUY", 200, 120));
+            client.placeOrder(nextOrderId++, ContractSamples.BondWithCusip(), OrderSamples.WhatIfLimitOrder("BUY", 100, 20));
             //! [whatiforder]
         }
 		

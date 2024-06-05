@@ -704,4 +704,10 @@ public class EOrderDecoder {
             m_order.professionalCustomer(m_eDecoder.readBoolFromInt());
         }
     }
+
+    public void readBondAccruedInterest() throws IOException {
+        if (m_serverVersion >= EClient.MIN_SERVER_VER_BOND_ACCRUED_INTEREST) {
+            m_order.bondAccruedInterest(m_eDecoder.readStr());
+        }
+    }
 }

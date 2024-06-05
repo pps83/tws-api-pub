@@ -82,8 +82,8 @@ Public Sub Initialise()
     Set contractTable = AdvancedOrders.Range("$A$7:$M$125")
     Set orderTable = AdvancedOrders.Range("$N$7:$S$125")
     Set orderStatusTable = AdvancedOrders.Range("$T$7:$Z$125")
-    Set commissionMarginTable = AdvancedOrders.Range("$AA$7:$AK$125")
-    Set extendedAttributeTable = AdvancedOrders.Range("$AL$7:$EL$125")
+    Set commissionMarginTable = AdvancedOrders.Range("$AA$7:$AL$125")
+    Set extendedAttributeTable = AdvancedOrders.Range("$AM$7:$EM$125")
 End Sub
 
 Private Sub Worksheet_Activate()

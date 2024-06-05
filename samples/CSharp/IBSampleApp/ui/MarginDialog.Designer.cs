@@ -1,4 +1,4 @@
-﻿/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 namespace IBSampleApp.ui
 {
@@ -47,6 +47,8 @@ namespace IBSampleApp.ui
             this.equityWithLoanAfter = new System.Windows.Forms.Label();
             this.initialMarginAfter = new System.Windows.Forms.Label();
             this.maintenanceMarginAfter = new System.Windows.Forms.Label();
+            this.bondAccruedInterestLabel = new System.Windows.Forms.Label();
+            this.bondAccruedInterest = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // equityWithLoanLabel
@@ -109,7 +111,7 @@ namespace IBSampleApp.ui
             // 
             // acceptMarginButton
             // 
-            this.acceptMarginButton.Location = new System.Drawing.Point(223, 129);
+            this.acceptMarginButton.Location = new System.Drawing.Point(215, 184);
             this.acceptMarginButton.Name = "acceptMarginButton";
             this.acceptMarginButton.Size = new System.Drawing.Size(49, 23);
             this.acceptMarginButton.TabIndex = 6;
@@ -201,12 +203,33 @@ namespace IBSampleApp.ui
             this.maintenanceMarginAfter.Text = "0.00";
             this.maintenanceMarginAfter.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
+            // bondAccruedInterestLabel
+            // 
+            this.bondAccruedInterestLabel.AutoSize = true;
+            this.bondAccruedInterestLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.bondAccruedInterestLabel.Location = new System.Drawing.Point(12, 136);
+            this.bondAccruedInterestLabel.Name = "bondAccruedInterestLabel";
+            this.bondAccruedInterestLabel.Size = new System.Drawing.Size(136, 13);
+            this.bondAccruedInterestLabel.TabIndex = 16;
+            this.bondAccruedInterestLabel.Text = "Bond accrued interest:";
+            // 
+            // bondAccruedInterest
+            // 
+            this.bondAccruedInterest.Location = new System.Drawing.Point(179, 136);
+            this.bondAccruedInterest.Name = "bondAccruedInterest";
+            this.bondAccruedInterest.Size = new System.Drawing.Size(81, 13);
+            this.bondAccruedInterest.TabIndex = 17;
+            this.bondAccruedInterest.Text = "0.00";
+            this.bondAccruedInterest.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
             // MarginDialog
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(492, 164);
+            this.ClientSize = new System.Drawing.Size(492, 219);
             this.ControlBox = false;
+            this.Controls.Add(this.bondAccruedInterest);
+            this.Controls.Add(this.bondAccruedInterestLabel);
             this.Controls.Add(this.maintenanceMarginAfter);
             this.Controls.Add(this.initialMarginAfter);
             this.Controls.Add(this.equityWithLoanAfter);
@@ -249,5 +272,7 @@ namespace IBSampleApp.ui
         private System.Windows.Forms.Label equityWithLoanAfter;
         private System.Windows.Forms.Label initialMarginAfter;
         private System.Windows.Forms.Label maintenanceMarginAfter;
+        private System.Windows.Forms.Label bondAccruedInterestLabel;
+        private System.Windows.Forms.Label bondAccruedInterest;
     }
 }

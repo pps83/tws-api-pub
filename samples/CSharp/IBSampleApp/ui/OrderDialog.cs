@@ -103,7 +103,7 @@ namespace IBSampleApp
         public void HandleOpenOrder(OpenOrderMessage openOrderMessage)
         {
             if (openOrderMessage.Order.WhatIf)
-                marginDialog.UpdateMarginInformation(openOrderMessage.OrderState);
+                marginDialog.UpdateMarginInformation(openOrderMessage.OrderState, openOrderMessage.Order);
         }
 
         private void closeOrderDialogButton_Click(object sender, EventArgs e)

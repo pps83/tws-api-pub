@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 #include "StdAfx.h"
 
@@ -200,7 +200,7 @@ Contract ContractSamples::BondWithCusip() {
 	//! [bondwithcusip]
 	Contract contract;
 	// enter CUSIP as symbol
-	contract.symbol= "912828C57";
+	contract.symbol= "449276AA2";
 	contract.secType = "BOND";
 	contract.exchange = "SMART";
 	contract.currency = "USD";

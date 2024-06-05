@@ -961,6 +961,7 @@ public class EWrapperMsgGenerator {
         Util.appendValidDoubleValue(sb, "midOffsetAtHalf", order.midOffsetAtHalf());
         Util.appendNonEmptyString(sb, "customerAccount", order.customerAccount());
         Util.appendBooleanFlag(sb, "professionalCustomer", order.professionalCustomer());
+        Util.appendNonEmptyString(sb, "bondAccruedInterest", order.bondAccruedInterest());
         
         Util.appendNonEmptyString(sb, "status", orderState.getStatus());
         Util.appendNonEmptyString(sb, "completedTime", orderState.completedTime());

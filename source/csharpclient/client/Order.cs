@@ -782,6 +782,11 @@ namespace IBApi
          */
         public bool ProfessionalCustomer { get; set; }
 
+        /**
+         * @brief Bond accrued interest
+         */
+        public string BondAccruedInterest { get; set; }
+
         public Order()
         {
             LmtPrice = double.MaxValue;
@@ -866,6 +871,7 @@ namespace IBApi
             MidOffsetAtHalf = double.MaxValue;
             CustomerAccount = EMPTY_STR;
             ProfessionalCustomer = false;
+            BondAccruedInterest = EMPTY_STR;
         }
 
         // Note: Two orders can be 'equivalent' even if all fields do not match. This function is not intended to be used with Order objects returned from TWS.
@@ -1000,7 +1006,8 @@ namespace IBApi
                 Util.StringCompare(Shareholder, l_theOther.Shareholder) != 0 ||
                 Util.StringCompare(AdvancedErrorOverride, l_theOther.AdvancedErrorOverride) != 0 ||
                 Util.StringCompare(ManualOrderTime, l_theOther.ManualOrderTime) != 0 ||
-                Util.StringCompare(CustomerAccount, l_theOther.CustomerAccount) != 0)
+                Util.StringCompare(CustomerAccount, l_theOther.CustomerAccount) != 0 ||
+                Util.StringCompare(BondAccruedInterest, l_theOther.BondAccruedInterest) != 0)
             {
                 return false;
             }
@@ -1164,6 +1171,7 @@ namespace IBApi
             hashCode *= -1521134295 + MidOffsetAtHalf.GetHashCode();
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(CustomerAccount);
             hashCode *= -1521134295 + ProfessionalCustomer.GetHashCode();
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(BondAccruedInterest);
 
             return hashCode;
         }

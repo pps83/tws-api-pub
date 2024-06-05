@@ -106,7 +106,7 @@ Module MainModule
         '***************************
         '** Contract information ***
         '***************************
-        contractOperations(client)
+        'contractOperations(client)
 
         '**********************
         '** Market Scanners ***
@@ -198,7 +198,7 @@ Module MainModule
         '**********************
         '** What-If samples ***
         '**********************
-        'whatIfSamples(client, nextValidId)
+        whatIfSamples(client, nextValidId)
 
         '*******************
         '** WSH Calendar ***
@@ -1179,7 +1179,7 @@ Module MainModule
     Private Sub whatIfSamples(client As EClientSocket, nextOrderId As Integer)
         '** Placing what-if order ***
         '! [whatiforder]
-        client.placeOrder(increment(nextOrderId), ContractSamples.USStockAtSmart(), OrderSamples.WhatIfLimitOrder("BUY", 200, 120))
+        client.placeOrder(increment(nextOrderId), ContractSamples.BondWithCusip(), OrderSamples.WhatIfLimitOrder("BUY", 100, 20))
         '! [whatiforder]
     End Sub
 	

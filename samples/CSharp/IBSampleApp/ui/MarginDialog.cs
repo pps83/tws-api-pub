@@ -1,4 +1,4 @@
-﻿/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
@@ -17,7 +17,7 @@ namespace IBSampleApp.ui
             InitializeComponent();
         }
 
-        public void FillAndDisplay(OrderState state)
+        public void FillAndDisplay(OrderState state, Order order)
         {
             equityWithLoanBefore.Text = Util.formatDoubleString(state.EquityWithLoanBefore);
             initialMarginBefore.Text = Util.formatDoubleString(state.InitMarginBefore);
@@ -28,11 +28,12 @@ namespace IBSampleApp.ui
             equityWithLoanAfter.Text = Util.formatDoubleString(state.EquityWithLoanAfter);
             initialMarginAfter.Text = Util.formatDoubleString(state.InitMarginAfter);
             maintenanceMarginAfter.Text = Util.formatDoubleString(state.MaintMarginAfter);
+            bondAccruedInterest.Text = order.BondAccruedInterest;
         }
 
-        public void UpdateMarginInformation(OrderState state)
+        public void UpdateMarginInformation(OrderState state, Order order)
         {
-            FillAndDisplay(state);
+            FillAndDisplay(state, order);
             ShowDialog();  
         }
 
@@ -47,6 +48,7 @@ namespace IBSampleApp.ui
             equityWithLoanAfter.Text = "";
             initialMarginAfter.Text = "";
             maintenanceMarginAfter.Text = "";
+            bondAccruedInterest.Text = "";
             Visible = false;
         }
 

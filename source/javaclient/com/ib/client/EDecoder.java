@@ -1502,6 +1502,7 @@ class EDecoder implements ObjectInput {
         eOrderDecoder.readPegBestPegMidOrderAttributes();
         eOrderDecoder.readCustomerAccount();
         eOrderDecoder.readProfessionalCustomer();
+        eOrderDecoder.readBondAccruedInterest();
 
         m_EWrapper.openOrder(order.orderId(), contract, order, orderState);
     }

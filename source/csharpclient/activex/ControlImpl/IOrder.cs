@@ -367,5 +367,9 @@ namespace TWSLib
 
         [DispId(195)]
         bool professionalCustomer { get; set; }
+
+        [DispId(196)]
+        string bondAccruedInterest { get; set; }
+
     }
 }

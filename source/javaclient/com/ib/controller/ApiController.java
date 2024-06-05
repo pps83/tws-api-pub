@@ -416,7 +416,7 @@ public class ApiController implements EWrapper {
 		m_orderHandlers.put(reqId, new IOrderHandler() { public void handle(int errorCode, String errorMsg) { processor.contractDetailsEnd();}
 
 		@Override
-		public void orderState(OrderState orderState) {
+		public void orderState(OrderState orderState, Order order) {
 			// TODO Auto-generated method stub
 			
 		}
@@ -830,7 +830,7 @@ public class ApiController implements EWrapper {
 	/** This interface is for receiving events for a specific order placed from the API.
 	 *  Compare to ILiveOrderHandler. */
 	public interface IOrderHandler {
-		void orderState(OrderState orderState);
+		void orderState(OrderState orderState, Order order);
 		void orderStatus(OrderStatus status, Decimal filled, Decimal remaining, double avgFillPrice, int permId, int parentId, double lastFillPrice, int clientId, String whyHeld, double mktCapPrice);
 		void handle(int errorCode, String errorMsg);
 	}
@@ -936,7 +936,7 @@ public class ApiController implements EWrapper {
 	@Override public void openOrder(int orderId, Contract contract, Order order, OrderState orderState) {
 		IOrderHandler handler = m_orderHandlers.get( orderId);
 		if (handler != null) {
-			handler.orderState(orderState);
+			handler.orderState(orderState, order);
 		}
 
 		if (!order.whatIf() ) {

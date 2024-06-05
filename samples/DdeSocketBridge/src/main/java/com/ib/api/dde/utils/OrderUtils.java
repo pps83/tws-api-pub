@@ -482,5 +482,54 @@ public class OrderUtils {
                 break;
         }
         return ret;
-    }    
+    }
+
+    /** Methods returns whatIf field value of particular type */
+    public static String getFieldValueFromWhatIfRequest(OrderStatusRequest whatIfRequest, OpenOrderData openOrderData) {
+        String ret = "";
+        if (whatIfRequest != null && openOrderData != null && openOrderData.orderState() != null) {
+            DdeRequestType requestType = DdeRequestType.getRequestType(whatIfRequest.field()); 
+            switch(requestType) {
+                case WHAT_IF_COMMISSION:
+                    ret = Utils.toString(openOrderData.orderState().commission());
+                    break;
+                case WHAT_IF_COMMISSION_CURRENCY:
+                    ret = openOrderData.orderState().commissionCurrency();
+                    break;
+                case WHAT_IF_CURRENT_EQUITY_WITH_LOAN:
+                    ret = openOrderData.orderState().equityWithLoanBefore();
+                    break;
+                case WHAT_IF_CURRENT_INIT_MARGIN:
+                    ret = openOrderData.orderState().initMarginBefore();
+                    break;
+                case WHAT_IF_CURRENT_MAINT_MARGIN:
+                    ret = openOrderData.orderState().maintMarginBefore();
+                    break;
+                case WHAT_IF_CHANGE_EQUITY_WITH_LOAN:
+                    ret = openOrderData.orderState().equityWithLoanChange();
+                    break;
+                case WHAT_IF_CHANGE_INIT_MARGIN:
+                    ret = openOrderData.orderState().initMarginChange();
+                    break;
+                case WHAT_IF_CHANGE_MAINT_MARGIN:
+                    ret = openOrderData.orderState().maintMarginChange();
+                    break;
+                case WHAT_IF_POST_EQUITY_WITH_LOAN:
+                    ret = openOrderData.orderState().equityWithLoanAfter();
+                    break;
+                case WHAT_IF_POST_INIT_MARGIN:
+                    ret = openOrderData.orderState().initMarginAfter();
+                    break;
+                case WHAT_IF_POST_MAINT_MARGIN:
+                    ret = openOrderData.orderState().maintMarginAfter();
+                    break;
+                case WHAT_IF_BOND_ACCRUED_INTEREST:
+                    ret = openOrderData.order().bondAccruedInterest();
+                    break;
+                default:
+                    break;
+            }
+        }
+        return ret;
+    }
 }

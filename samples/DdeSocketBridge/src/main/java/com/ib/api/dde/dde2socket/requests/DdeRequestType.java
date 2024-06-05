@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.dde2socket.requests;
@@ -44,6 +44,8 @@ public enum DdeRequestType {
     CANCEL_ORDER("cancelOrder"),
     CLEAR_ORDER("clearOrder"),
     GLOBAL_CANCEL("globalCancel"),
+    WHAT_IF("whatIf"),
+    WHAT_IF_REQUEST("whatIfRequest"),
     ORD("ord"), // old-style
 
     // order status
@@ -58,7 +60,21 @@ public enum DdeRequestType {
     PARENT_ID("parentId"),
     CLIENT_ID("clientId"),
     PERM_ID("permId"),
-    
+
+    // what-if request
+    WHAT_IF_COMMISSION("commission"),
+    WHAT_IF_COMMISSION_CURRENCY("commissionCurrency"),
+    WHAT_IF_CURRENT_EQUITY_WITH_LOAN("currentEquityWithLoan"),
+    WHAT_IF_CURRENT_INIT_MARGIN("currentInitMargin"),
+    WHAT_IF_CURRENT_MAINT_MARGIN("currentMaintMargin"),
+    WHAT_IF_CHANGE_EQUITY_WITH_LOAN("changeEquityWithLoan"),
+    WHAT_IF_CHANGE_INIT_MARGIN("changeInitMargin"),
+    WHAT_IF_CHANGE_MAINT_MARGIN("changeMaintMargin"),
+    WHAT_IF_POST_EQUITY_WITH_LOAN("postEquityWithLoan"),
+    WHAT_IF_POST_INIT_MARGIN("postInitMargin"),
+    WHAT_IF_POST_MAINT_MARGIN("postMaintMargin"),
+    WHAT_IF_BOND_ACCRUED_INTEREST("bondAccruedInterest"),
+
     // open orders
     REQ_OPEN_ORDERS("reqOpenOrders"),
     REQ_ALL_OPEN_ORDERS("reqAllOpenOrders"),

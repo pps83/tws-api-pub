@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using System;
 using System.Collections.Generic;
@@ -127,7 +127,7 @@ namespace Samples
             //! [bondwithcusip]
             Contract contract = new Contract();
             // enter CUSIP as symbol
-            contract.Symbol = "912828C57";
+            contract.Symbol = "449276AA2";
             contract.SecType = "BOND";
             contract.Exchange = "SMART";
             contract.Currency = "USD";

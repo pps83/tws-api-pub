@@ -269,7 +269,7 @@ class TestApp(TestWrapper, TestClient):
             #self.marketScannersOperations_req()
             #self.fundamentalsOperations_req()
             #self.bulletinsOperations_req()
-            self.contractOperations()
+            #self.contractOperations()
             #self.newsOperations_req()
             #self.miscelaneousOperations()
             #self.linkingOperations()
@@ -283,7 +283,7 @@ class TestApp(TestWrapper, TestClient):
             #self.continuousFuturesOperations_req()
             #self.historicalTicksOperations()
             #self.tickByTickOperations_req()
-            #self.whatIfOrderOperations()
+            self.whatIfOrderOperations()
             #self.wshCalendarOperations()
             
             print("Executing requests ... finished")
@@ -350,7 +350,8 @@ class TestApp(TestWrapper, TestClient):
               "MinTradeQty:", intMaxString(order.minTradeQty), "MinCompeteSize:", intMaxString(order.minCompeteSize),
               "competeAgainstBestOffset:", "UpToMid" if order.competeAgainstBestOffset == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID else floatMaxString(order.competeAgainstBestOffset),
               "MidOffsetAtWhole:", floatMaxString(order.midOffsetAtWhole),"MidOffsetAtHalf:" ,floatMaxString(order.midOffsetAtHalf),
-              "FAGroup:", order.faGroup, "FAMethod:", order.faMethod, "CustomerAccount:", order.customerAccount, "ProfessionalCustomer:", order.professionalCustomer)
+              "FAGroup:", order.faGroup, "FAMethod:", order.faMethod, "CustomerAccount:", order.customerAccount, "ProfessionalCustomer:", order.professionalCustomer, 
+              "BondAccruedInterest:", order.bondAccruedInterest)
 
         order.contract = contract
         self.permId2ord[order.permId] = order
@@ -1701,9 +1702,9 @@ class TestApp(TestWrapper, TestClient):
     @printWhenExecuting
     def whatIfOrderOperations(self):
     # ! [whatiflimitorder]
-        whatIfOrder = OrderSamples.LimitOrder("SELL", 5, 70)
+        whatIfOrder = OrderSamples.LimitOrder("BUY", 100, 20)
         whatIfOrder.whatIf = True
-        self.placeOrder(self.nextOrderId(), ContractSamples.USStockAtSmart(), whatIfOrder)
+        self.placeOrder(self.nextOrderId(), ContractSamples.BondWithCusip(), whatIfOrder)
     # ! [whatiflimitorder]
         time.sleep(2)
 

@@ -226,7 +226,8 @@ public class Order {
     private double  m_midOffsetAtHalf;
     private String  m_customerAccount;
     private boolean m_professionalCustomer;
-	
+    private String  m_bondAccruedInterest;
+
 	// getters
     public Action  action()                         { return Action.get(m_action); }
     public String  getAction()                      { return m_action; }
@@ -377,6 +378,7 @@ public class Order {
     public double midOffsetAtHalf()                 { return m_midOffsetAtHalf; }
     public String customerAccount()                 { return m_customerAccount; }
     public boolean professionalCustomer()           { return m_professionalCustomer; }
+    public String bondAccruedInterest()             { return m_bondAccruedInterest; }
   
 	// setters
 	public void referenceContractId(int m_referenceContractId)          { this.m_referenceContractId = m_referenceContractId; }
@@ -529,6 +531,7 @@ public class Order {
     public void midOffsetAtHalf(double v)                               { m_midOffsetAtHalf = v; }
     public void customerAccount(String v)                               { m_customerAccount = v; }
     public void professionalCustomer(boolean v)                         { m_professionalCustomer = v; }
+    public void bondAccruedInterest(String v)                           { m_bondAccruedInterest = v; }
 
 
     public Order() {
@@ -587,6 +590,7 @@ public class Order {
         m_midOffsetAtHalf = Double.MAX_VALUE;
         m_customerAccount = EMPTY_STR;
         m_professionalCustomer = false;
+        m_bondAccruedInterest = EMPTY_STR;
     }
 
     public List<TagValue> algoParams() {
@@ -742,6 +746,7 @@ public class Order {
             || Util.StringCompare(m_advancedErrorOverride, l_theOther.m_advancedErrorOverride) != 0 
             || Util.StringCompare(m_manualOrderTime, l_theOther.m_manualOrderTime) != 0 
             || Util.StringCompare(m_customerAccount, l_theOther.m_customerAccount) != 0 
+            || Util.StringCompare(m_bondAccruedInterest, l_theOther.m_bondAccruedInterest) != 0 
             ) {
         	return false;
         }

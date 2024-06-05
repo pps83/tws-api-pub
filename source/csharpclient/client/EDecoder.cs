@@ -1505,6 +1505,7 @@ namespace IBApi
             eOrderDecoder.readPegBestPegMidOrderAttributes();
             eOrderDecoder.readCustomerAccount();
             eOrderDecoder.readProfessionalCustomer();
+            eOrderDecoder.readBondAccruedInterest();
 
             eWrapper.openOrder(order.OrderId, contract, order, orderState);
         }

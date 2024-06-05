@@ -3780,6 +3780,7 @@ Friend Class MainForm
         appendValidDoubleValue(Utils.ListType.ServerResponses, "midOffsetAtHalf", order.MidOffsetAtHalf)
         appendNonEmptyString(Utils.ListType.ServerResponses, "customerAccount", order.CustomerAccount)
         appendBooleanFlag(Utils.ListType.ServerResponses, "professionalCustomer", order.ProfessionalCustomer)
+        appendNonEmptyString(Utils.ListType.ServerResponses, "bondAccruedInterest", order.BondAccruedInterest)
 
         m_utils.addListItem(Utils.ListType.ServerResponses, "===============================")
     End Sub

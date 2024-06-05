@@ -210,13 +210,17 @@ public class TwsService {
 
             // place order
             case PLACE_ORDER:
-                return (T) m_ordersHandler.handlePlaceOrderRequest(requestStr, (byte[]) data);
+                return (T) m_ordersHandler.handlePlaceOrderRequest(requestStr, (byte[]) data, false);
             case CANCEL_ORDER:
                 return (T) m_ordersHandler.handleCancelOrderRequest(requestStr);
             case CLEAR_ORDER:
                 return (T) m_ordersHandler.handleClearOrderRequest(requestStr);
             case ORDER_STATUS:
                 return (T) m_ordersHandler.handleOrderStatusRequest(requestStr);
+            case WHAT_IF:
+                return (T) m_ordersHandler.handlePlaceOrderRequest(requestStr, (byte[]) data, true);
+            case WHAT_IF_REQUEST:
+                return (T) m_ordersHandler.handleWhatIfRequest(requestStr);
 
             // market data
             case REQUEST_MARKET_DATA:

@@ -826,5 +826,14 @@ namespace IBApi
                 order.ProfessionalCustomer = eDecoder.ReadBoolFromInt();
             }
         }
+
+        public void readBondAccruedInterest()
+        {
+            if (serverVersion >= MinServerVer.MIN_SERVER_VER_BOND_ACCRUED_INTEREST)
+            {
+                order.BondAccruedInterest = eDecoder.ReadString();
+            }
+        }
+
     }
 }

@@ -370,5 +370,6 @@ namespace TWSLib
         double TWSLib.IOrder.midOffsetAtHalf { get { return (double)data.MidOffsetAtHalf; } set { data.MidOffsetAtHalf = value; } }
         string TWSLib.IOrder.customerAccount { get { return data.CustomerAccount; } set { data.CustomerAccount = value; } }
         bool TWSLib.IOrder.professionalCustomer { get { return data.ProfessionalCustomer; } set { data.ProfessionalCustomer = value; } }
+        string TWSLib.IOrder.bondAccruedInterest { get { return data.BondAccruedInterest; } set { data.BondAccruedInterest = value; } }
     }
 }

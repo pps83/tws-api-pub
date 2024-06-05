@@ -1,4 +1,4 @@
-' Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+' Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 Imports IBApi
@@ -156,9 +156,9 @@ Namespace Samples
 		Public Shared Function BondWithCusip() As Contract
 			'! [bondwithcusip]
 			Dim Contract As Contract = New Contract
-			' enter CUSIP as symbol
-			contract.symbol= "912828C57"
-			contract.secType = "BOND"
+            ' enter CUSIP as symbol
+            Contract.Symbol = "449276AA2"
+            Contract.secType = "BOND"
 			contract.exchange = "SMART"
 			contract.currency = "USD"
 			'! [bondwithcusip]

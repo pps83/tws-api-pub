@@ -134,12 +134,30 @@ public class OrdersHandler extends BaseHandler {
         }
     }
 
+    /** Method handles what-if request */
+    public String handleWhatIfRequest(String requestStr) {
+        OrderStatusRequest whatIfRequest = m_requestParser.parseOrderStatusRequest(requestStr);
+        System.out.println("Handling what-if request: id=" + whatIfRequest.requestId() + " field=" + whatIfRequest.field());
+        OpenOrderData openOrderData = m_openOrderDataMap.get(whatIfRequest.requestId());
+        if (openOrderData != null) {
+            return OrderUtils.getFieldValueFromWhatIfRequest(whatIfRequest, openOrderData);
+        }
+        else {
+            return "";
+        }
+    }
+    
     /** Method sends place order request to TWS */
-    public byte[] handlePlaceOrderRequest(String requestStr, byte[] data) {
+    public byte[] handlePlaceOrderRequest(String requestStr, byte[] data, boolean whatIf) {
         PlaceOrderRequest request = m_requestParser.parsePlaceOrderRequest(requestStr, data);
         if (request != null) {
+            request.order().whatIf(whatIf);
                     
-            System.out.println("Placing order: id=" + request.requestId() + " for contract=" + Utils.shortContractString(request.contract()) + " order=" + Utils.shortOrderString(request.order()));
+            if (whatIf) {
+                System.out.println("Sending what-if request: id=" + request.requestId() + " for contract=" + Utils.shortContractString(request.contract()) + " order=" + Utils.shortOrderString(request.order()));
+            } else {
+                System.out.println("Placing order: id=" + request.requestId() + " for contract=" + Utils.shortContractString(request.contract()) + " order=" + Utils.shortOrderString(request.order()));
+            }
             twsService().incrementNextValidId();
             
             OrderStatusData orderStatus = new OrderStatusData(request.requestId(), "Sent", Decimal.INVALID, 
@@ -280,10 +298,25 @@ public class OrdersHandler extends BaseHandler {
                 m_openOrderDataMap.put(newOpenOrderData.orderId(), newOpenOrderData);
             }
         }
-        if (m_openOrdersSubscriptionStatus == DdeRequestStatus.SUBSCRIBED) {
-            m_openOrdersSubscriptionStatus = DdeRequestStatus.RECEIVED;
-            if (m_openOrdersRequest != null) {
-                notifyDde(m_allOrders, m_openOrdersRequest.ddeRequestString());
+        if (newOpenOrderData.order().whatIf()) {
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_COMMISSION.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_COMMISSION_CURRENCY.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_CURRENT_EQUITY_WITH_LOAN.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_CURRENT_INIT_MARGIN.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_CURRENT_MAINT_MARGIN.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_CHANGE_EQUITY_WITH_LOAN.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_CHANGE_INIT_MARGIN.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_CHANGE_MAINT_MARGIN.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_POST_EQUITY_WITH_LOAN.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_POST_INIT_MARGIN.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_POST_MAINT_MARGIN.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_BOND_ACCRUED_INTEREST.topic());
+        } else {
+            if (m_openOrdersSubscriptionStatus == DdeRequestStatus.SUBSCRIBED) {
+                m_openOrdersSubscriptionStatus = DdeRequestStatus.RECEIVED;
+                if (m_openOrdersRequest != null) {
+                    notifyDde(m_allOrders, m_openOrdersRequest.ddeRequestString());
+                }
             }
         }
     }

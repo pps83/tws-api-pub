@@ -40,6 +40,7 @@ Public Enum CommissionMarginColumns
     Col_EQUITYWITHLOANAFTER
     Col_INITMARGINAFTER
     Col_MAINTMARGINAFTER
+    Col_BONDACCRUEDINTEREST
 End Enum
 
 Public Enum ExtendedOrderAttributesColumns
@@ -512,6 +513,7 @@ Public Sub UpdateWhatIfInfo(orderStatusTable As Range, commissionMarginTable As 
     commissionMarginTable(i, Col_EQUITYWITHLOANAFTER).value = orderState.equityWithLoanAfter
     commissionMarginTable(i, Col_INITMARGINAFTER).value = orderState.initMarginAfter
     commissionMarginTable(i, Col_MAINTMARGINAFTER).value = orderState.maintMarginAfter
+    commissionMarginTable(i, Col_BONDACCRUEDINTEREST).value = order.bondAccruedInterest
 End Sub
 
 
