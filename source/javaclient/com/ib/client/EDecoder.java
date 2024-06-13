@@ -1372,7 +1372,19 @@ class EDecoder implements ObjectInput {
             contract.fundDistributionPolicyIndicator(FundDistributionPolicyIndicator.get(readStr()));
             contract.fundAssetType(FundAssetType.get(readStr()));
         }
-		
+        
+        if (m_serverVersion >= EClient.MIN_SERVER_VER_INELIGIBILITY_REASONS) {
+            int ineligibilityReasonCount = readInt();
+            List<IneligibilityReason> ineligibilityReasonList = new ArrayList<>();
+
+            for (int i = 0; i < ineligibilityReasonCount; i++) {
+                String id = readStr();
+                String description = readStr();
+                ineligibilityReasonList.add(new IneligibilityReason(id, description));
+            }
+            contract.ineligibilityReasonList(ineligibilityReasonList);
+        }
+
 		m_EWrapper.contractDetails( reqId, contract);
 	}
 

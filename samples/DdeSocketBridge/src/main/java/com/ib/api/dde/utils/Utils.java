@@ -48,23 +48,18 @@ import com.ib.client.Decimal;
 import com.ib.client.DeltaNeutralContract;
 import com.ib.client.DepthMktDataDescription;
 import com.ib.client.Execution;
-import com.ib.client.ExecutionCondition;
 import com.ib.client.FamilyCode;
 import com.ib.client.HistogramEntry;
-import com.ib.client.MarginCondition;
+import com.ib.client.IneligibilityReason;
 import com.ib.client.NewsProvider;
 import com.ib.client.Order;
 import com.ib.client.OrderComboLeg;
 import com.ib.client.OrderCondition;
-import com.ib.client.PercentChangeCondition;
-import com.ib.client.PriceCondition;
 import com.ib.client.PriceIncrement;
 import com.ib.client.SoftDollarTier;
 import com.ib.client.TagValue;
 import com.ib.client.TickType;
-import com.ib.client.TimeCondition;
 import com.ib.client.Types.SecType;
-import com.ib.client.VolumeCondition;
 
 /** Class contains some utility methods */
 public class Utils {
@@ -727,5 +722,15 @@ public class Utils {
      * Also replaces delayed TickType strings with regular */
     public static String getField(int field) {
         return delayedToRegularMap.containsKey(field) ? delayedToRegularMap.get(field) : TickType.getField(field);
+    }
+
+    public static String ineligibiltyReasonListToString(List<IneligibilityReason> ineligibilityReasonList) {
+        StringBuilder sb = new StringBuilder();
+        if (ineligibilityReasonList != null) {
+            for (IneligibilityReason ineligibilityReason : ineligibilityReasonList) {
+                sb.append("[id: ").append(ineligibilityReason.id()).append(", description: ").append(ineligibilityReason.description()).append("];");
+            }
+        }
+        return sb.toString();
     }
 }

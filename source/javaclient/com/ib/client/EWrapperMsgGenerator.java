@@ -140,7 +140,8 @@ public class EWrapperMsgGenerator {
         + "sizeIncrement = " + contractDetails.sizeIncrement() + "\n"
         + "suggestedSizeIncrement = " + contractDetails.suggestedSizeIncrement() + "\n"
         + contractDetailsFundData(contractDetails)
-        + contractDetailsSecIdList(contractDetails);
+        + contractDetailsSecIdList(contractDetails) 
+        + contractDetailsIneligibilityReasons(contractDetails);
     }
 
     private static String contractDetailsFundData(ContractDetails contractDetails) {
@@ -246,7 +247,25 @@ public class EWrapperMsgGenerator {
         sb.append("}\n");
         return sb.toString();
     }
+    
+    public static String contractDetailsIneligibilityReasons(ContractDetails contractDetails) {
+        final StringBuilder sb = new StringBuilder();
+        sb.append("ineligibilityReasonList={");
+        sb.append(contractDetailsIneligibilityReasonList(contractDetails));
+        sb.append("}\n");
+        return sb.toString();
+    }
 
+    public static String contractDetailsIneligibilityReasonList(ContractDetails contractDetails) {
+        final StringBuilder sb = new StringBuilder();
+        if (contractDetails.ineligibilityReasonList() != null) {
+            for (IneligibilityReason ineligibilityReason : contractDetails.ineligibilityReasonList()) {
+                sb.append(ineligibilityReason).append(";");
+            }
+        }
+        return sb.toString();
+    }
+    
     public static String contractDetailsEnd(int reqId) {
     	return "reqId = " + reqId + " =============== end ===============";
     }

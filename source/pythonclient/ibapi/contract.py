@@ -1,5 +1,5 @@
 """
-Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
@@ -186,6 +186,7 @@ class ContractDetails(Object):
         self.fundBlueSkyTerritories = ""
         self.fundDistributionPolicyIndicator = FundDistributionPolicyIndicator.NoneItem
         self.fundAssetType = FundAssetType.NoneItem
+        self.ineligibilityReasonList = None
 
     def __str__(self):
         s = ",".join(
@@ -232,6 +233,7 @@ class ContractDetails(Object):
                 decimalMaxString(self.minSize),
                 decimalMaxString(self.sizeIncrement),
                 decimalMaxString(self.suggestedSizeIncrement),
+                str(self.ineligibilityReasonList),
             )
         )
 

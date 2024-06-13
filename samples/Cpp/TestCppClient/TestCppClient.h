@@ -185,6 +185,7 @@ private:
 	void printContractDetailsMsg(const ContractDetails& contractDetails);
 	void printContractDetailsSecIdList(const TagValueListSPtr &secIdList);
 	void printBondContractDetailsMsg(const ContractDetails& contractDetails);
+	void printContractDetailsIneligibilityReasonList(const IneligibilityReasonListSPtr &ineligibilityReasonList);
 
 private:
 	//! [socket_declare]

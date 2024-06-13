@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using IBApi;
@@ -578,6 +578,14 @@ namespace TWSLib
             set { if (data != null) data.FundAssetType = CFundAssetType.getFundAssetType(value); }
         }
 
+        /**
+        * @brief A list of ineligibility reasons
+        */
+        ComList<ComIneligibilityReason, IneligibilityReason> IneligibilityReasonList
+        {
+            get { return data != null ? data.IneligibilityReasonList != null ? new ComList<ComIneligibilityReason, IneligibilityReason>(data.IneligibilityReasonList) : null : null; }
+        }
+
         string TWSLib.IContractDetails.marketName
         {
             get { return MarketName; }
@@ -876,6 +884,11 @@ namespace TWSLib
         string TWSLib.IContractDetails.fundAssetType
         {
             get { return FundAssetType; }
+        }
+
+        object TWSLib.IContractDetails.ineligibilityReasonList
+        {
+            get { return new TWSLib.ComIneligibilityReasonList(IneligibilityReasonList); }
         }
 
         public static explicit operator ComContractDetails(ContractDetails cd)

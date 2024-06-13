@@ -36,13 +36,13 @@ namespace IBSampleApp
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(IBSampleAppDialog));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea4 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend4 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea5 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend5 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series5 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea6 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend6 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series6 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.connectButton = new System.Windows.Forms.Button();
             this.clientid_CT = new System.Windows.Forms.TextBox();
             this.clientId_label_CT = new System.Windows.Forms.Label();
@@ -116,6 +116,7 @@ namespace IBSampleApp
             this.comboBoxMarketRuleId = new System.Windows.Forms.ComboBox();
             this.labelMarketRuleId = new System.Windows.Forms.Label();
             this.buttonReqMarketRule = new System.Windows.Forms.Button();
+            this.connectOptions_CT = new System.Windows.Forms.TextBox();
             this.ib_banner = new System.Windows.Forms.PictureBox();
             this.label7 = new System.Windows.Forms.Label();
             this.newsTab = new System.Windows.Forms.TabPage();
@@ -732,8 +733,31 @@ namespace IBSampleApp
             this.labelWshConId = new System.Windows.Forms.Label();
             this.button6 = new System.Windows.Forms.Button();
             this.dataGridViewWsh = new System.Windows.Forms.DataGridView();
-            this.connectOptions_CT = new System.Windows.Forms.TextBox();
             this.connectOptions_label_CT = new System.Windows.Forms.Label();
+            this.contractDeatilsSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLocalSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsSecType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsCurrency = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsExchange = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsPrimaryExch = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLastTradeDateOrContractMonth = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLastTradeDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsMultiplier = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsStrike = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsRight = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDeatilsConId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsAggGroup = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsUnderSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsUnderSecType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsMarketRuleIds = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsRealExpirationDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsContractMonth = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLastTradeTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsTimeZoneId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsStockType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsMinSize = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsSuggestedSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.comboTab.SuspendLayout();
             this.comboDeltaNeutralBox.SuspendLayout();
             this.comboLegsBox.SuspendLayout();
@@ -1635,6 +1659,15 @@ namespace IBSampleApp
             this.informationTooltip.SetToolTip(this.buttonReqMarketRule, "Request market rule");
             this.buttonReqMarketRule.UseVisualStyleBackColor = true;
             this.buttonReqMarketRule.Click += new System.EventHandler(this.buttonReqMarketRule_Click);
+            // 
+            // connectOptions_CT
+            // 
+            this.connectOptions_CT.Location = new System.Drawing.Point(1074, 15);
+            this.connectOptions_CT.Name = "connectOptions_CT";
+            this.connectOptions_CT.Size = new System.Drawing.Size(83, 20);
+            this.connectOptions_CT.TabIndex = 11;
+            this.connectOptions_CT.Text = "+PACEAPI";
+            this.informationTooltip.SetToolTip(this.connectOptions_CT, "Each TWS can handle up to 8 simultaneous clients identifed by a unique Id.");
             // 
             // ib_banner
             // 
@@ -3243,6 +3276,31 @@ namespace IBSampleApp
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.contractDetailsGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.contractDetailsGrid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.contractDeatilsSymbol,
+            this.contractDetailsLocalSymbol,
+            this.contractDetailsSecType,
+            this.contractDetailsCurrency,
+            this.contractDetailsExchange,
+            this.contractDetailsPrimaryExch,
+            this.contractDetailsLastTradeDateOrContractMonth,
+            this.contractDetailsLastTradeDate,
+            this.contractDetailsMultiplier,
+            this.contractDetailsStrike,
+            this.contractDetailsRight,
+            this.contractDeatilsConId,
+            this.contractDetailsAggGroup,
+            this.contractDetailsUnderSymbol,
+            this.contractDetailsUnderSecType,
+            this.contractDetailsMarketRuleIds,
+            this.contractDetailsRealExpirationDate,
+            this.contractDetailsContractMonth,
+            this.contractDetailsLastTradeTime,
+            this.contractDetailsTimeZoneId,
+            this.contractDetailsStockType,
+            this.contractDetailsMinSize,
+            this.contractDetailsSizeIncrement,
+            this.contractDetailsSuggestedSizeIncrement});
             this.contractDetailsGrid.Location = new System.Drawing.Point(6, 6);
             this.contractDetailsGrid.Name = "contractDetailsGrid";
             this.contractDetailsGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -5245,14 +5303,14 @@ namespace IBSampleApp
             this.askBookPrice,
             this.askBookSize,
             this.askBookMaker});
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.deepBookGrid.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.deepBookGrid.DefaultCellStyle = dataGridViewCellStyle3;
             this.deepBookGrid.Location = new System.Drawing.Point(4, 19);
             this.deepBookGrid.Name = "deepBookGrid";
             this.deepBookGrid.ReadOnly = true;
@@ -5398,27 +5456,27 @@ namespace IBSampleApp
             this.historicalChart.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.historicalChart.BackImageTransparentColor = System.Drawing.Color.Silver;
             this.historicalChart.BackSecondaryColor = System.Drawing.Color.Silver;
-            chartArea3.AxisX.MajorGrid.Enabled = false;
-            chartArea3.AxisX.MajorTickMark.Enabled = false;
-            chartArea3.AxisY.IsStartedFromZero = false;
-            chartArea3.Name = "ChartArea1";
-            chartArea3.Position.Auto = false;
-            chartArea3.Position.Height = 100F;
-            chartArea3.Position.Width = 100F;
-            this.historicalChart.ChartAreas.Add(chartArea3);
-            legend3.Name = "Legend1";
-            this.historicalChart.Legends.Add(legend3);
+            chartArea5.AxisX.MajorGrid.Enabled = false;
+            chartArea5.AxisX.MajorTickMark.Enabled = false;
+            chartArea5.AxisY.IsStartedFromZero = false;
+            chartArea5.Name = "ChartArea1";
+            chartArea5.Position.Auto = false;
+            chartArea5.Position.Height = 100F;
+            chartArea5.Position.Width = 100F;
+            this.historicalChart.ChartAreas.Add(chartArea5);
+            legend5.Name = "Legend1";
+            this.historicalChart.Legends.Add(legend5);
             this.historicalChart.Location = new System.Drawing.Point(529, 3);
             this.historicalChart.Name = "historicalChart";
-            series3.ChartArea = "ChartArea1";
-            series3.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
-            series3.IsVisibleInLegend = false;
-            series3.IsXValueIndexed = true;
-            series3.Legend = "Legend1";
-            series3.Name = "Series1";
-            series3.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
-            series3.YValuesPerPoint = 4;
-            this.historicalChart.Series.Add(series3);
+            series5.ChartArea = "ChartArea1";
+            series5.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
+            series5.IsVisibleInLegend = false;
+            series5.IsXValueIndexed = true;
+            series5.Legend = "Legend1";
+            series5.Name = "Series1";
+            series5.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
+            series5.YValuesPerPoint = 4;
+            this.historicalChart.Series.Add(series5);
             this.historicalChart.Size = new System.Drawing.Size(699, 199);
             this.historicalChart.TabIndex = 0;
             this.historicalChart.Text = "Historical Data";
@@ -5525,26 +5583,26 @@ namespace IBSampleApp
             this.rtBarsChart.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.rtBarsChart.BackImageTransparentColor = System.Drawing.Color.Silver;
             this.rtBarsChart.BackSecondaryColor = System.Drawing.Color.Silver;
-            chartArea4.AxisX.MajorGrid.Enabled = false;
-            chartArea4.AxisX.MajorTickMark.Enabled = false;
-            chartArea4.AxisY.IsStartedFromZero = false;
-            chartArea4.Name = "ChartArea1";
-            chartArea4.Position.Auto = false;
-            chartArea4.Position.Height = 100F;
-            chartArea4.Position.Width = 100F;
-            this.rtBarsChart.ChartAreas.Add(chartArea4);
-            legend4.Name = "Legend1";
-            this.rtBarsChart.Legends.Add(legend4);
+            chartArea6.AxisX.MajorGrid.Enabled = false;
+            chartArea6.AxisX.MajorTickMark.Enabled = false;
+            chartArea6.AxisY.IsStartedFromZero = false;
+            chartArea6.Name = "ChartArea1";
+            chartArea6.Position.Auto = false;
+            chartArea6.Position.Height = 100F;
+            chartArea6.Position.Width = 100F;
+            this.rtBarsChart.ChartAreas.Add(chartArea6);
+            legend6.Name = "Legend1";
+            this.rtBarsChart.Legends.Add(legend6);
             this.rtBarsChart.Location = new System.Drawing.Point(531, 4);
             this.rtBarsChart.Name = "rtBarsChart";
-            series4.ChartArea = "ChartArea1";
-            series4.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
-            series4.IsVisibleInLegend = false;
-            series4.Legend = "Legend1";
-            series4.Name = "Series1";
-            series4.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
-            series4.YValuesPerPoint = 4;
-            this.rtBarsChart.Series.Add(series4);
+            series6.ChartArea = "ChartArea1";
+            series6.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
+            series6.IsVisibleInLegend = false;
+            series6.Legend = "Legend1";
+            series6.Name = "Series1";
+            series6.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
+            series6.YValuesPerPoint = 4;
+            this.rtBarsChart.Series.Add(series6);
             this.rtBarsChart.Size = new System.Drawing.Size(699, 199);
             this.rtBarsChart.TabIndex = 2;
             this.rtBarsChart.Text = "Historical Data";
@@ -7626,15 +7684,6 @@ namespace IBSampleApp
             this.dataGridViewWsh.Size = new System.Drawing.Size(593, 442);
             this.dataGridViewWsh.TabIndex = 9;
             // 
-            // connectOptions_CT
-            // 
-            this.connectOptions_CT.Location = new System.Drawing.Point(1074, 15);
-            this.connectOptions_CT.Name = "connectOptions_CT";
-            this.connectOptions_CT.Size = new System.Drawing.Size(83, 20);
-            this.connectOptions_CT.TabIndex = 11;
-            this.connectOptions_CT.Text = "+PACEAPI";
-            this.informationTooltip.SetToolTip(this.connectOptions_CT, "Each TWS can handle up to 8 simultaneous clients identifed by a unique Id.");
-            // 
             // connectOptions_label_CT
             // 
             this.connectOptions_label_CT.AutoSize = true;
@@ -7643,6 +7692,126 @@ namespace IBSampleApp
             this.connectOptions_label_CT.Size = new System.Drawing.Size(84, 13);
             this.connectOptions_label_CT.TabIndex = 12;
             this.connectOptions_label_CT.Text = "Connect options";
+            // 
+            // contractDeatilsSymbol
+            // 
+            this.contractDeatilsSymbol.HeaderText = "Symbol";
+            this.contractDeatilsSymbol.Name = "contractDeatilsSymbol";
+            // 
+            // contractDetailsLocalSymbol
+            // 
+            this.contractDetailsLocalSymbol.HeaderText = "LocalSymbol";
+            this.contractDetailsLocalSymbol.Name = "contractDetailsLocalSymbol";
+            // 
+            // contractDetailsSecType
+            // 
+            this.contractDetailsSecType.HeaderText = "SecType";
+            this.contractDetailsSecType.Name = "contractDetailsSecType";
+            // 
+            // contractDetailsCurrency
+            // 
+            this.contractDetailsCurrency.HeaderText = "Currency";
+            this.contractDetailsCurrency.Name = "contractDetailsCurrency";
+            // 
+            // contractDetailsExchange
+            // 
+            this.contractDetailsExchange.HeaderText = "Exchange";
+            this.contractDetailsExchange.Name = "contractDetailsExchange";
+            // 
+            // contractDetailsPrimaryExch
+            // 
+            this.contractDetailsPrimaryExch.HeaderText = "PrimaryExch";
+            this.contractDetailsPrimaryExch.Name = "contractDetailsPrimaryExch";
+            // 
+            // contractDetailsLastTradeDateOrContractMonth
+            // 
+            this.contractDetailsLastTradeDateOrContractMonth.HeaderText = "LastTradeDateOrContractMonth";
+            this.contractDetailsLastTradeDateOrContractMonth.Name = "contractDetailsLastTradeDateOrContractMonth";
+            // 
+            // contractDetailsLastTradeDate
+            // 
+            this.contractDetailsLastTradeDate.HeaderText = "LastTradeDate";
+            this.contractDetailsLastTradeDate.Name = "contractDetailsLastTradeDate";
+            // 
+            // contractDetailsMultiplier
+            // 
+            this.contractDetailsMultiplier.HeaderText = "Multiplier";
+            this.contractDetailsMultiplier.Name = "contractDetailsMultiplier";
+            // 
+            // contractDetailsStrike
+            // 
+            this.contractDetailsStrike.HeaderText = "Strike";
+            this.contractDetailsStrike.Name = "contractDetailsStrike";
+            // 
+            // contractDetailsRight
+            // 
+            this.contractDetailsRight.HeaderText = "Right";
+            this.contractDetailsRight.Name = "contractDetailsRight";
+            // 
+            // contractDeatilsConId
+            // 
+            this.contractDeatilsConId.HeaderText = "ConId";
+            this.contractDeatilsConId.Name = "contractDeatilsConId";
+            // 
+            // contractDetailsAggGroup
+            // 
+            this.contractDetailsAggGroup.HeaderText = "AggGroup";
+            this.contractDetailsAggGroup.Name = "contractDetailsAggGroup";
+            // 
+            // contractDetailsUnderSymbol
+            // 
+            this.contractDetailsUnderSymbol.HeaderText = "UnderSymbol";
+            this.contractDetailsUnderSymbol.Name = "contractDetailsUnderSymbol";
+            // 
+            // contractDetailsUnderSecType
+            // 
+            this.contractDetailsUnderSecType.HeaderText = "UnderSecType";
+            this.contractDetailsUnderSecType.Name = "contractDetailsUnderSecType";
+            // 
+            // contractDetailsMarketRuleIds
+            // 
+            this.contractDetailsMarketRuleIds.HeaderText = "MarketRuleIds";
+            this.contractDetailsMarketRuleIds.Name = "contractDetailsMarketRuleIds";
+            // 
+            // contractDetailsRealExpirationDate
+            // 
+            this.contractDetailsRealExpirationDate.HeaderText = "RealExpirationDate";
+            this.contractDetailsRealExpirationDate.Name = "contractDetailsRealExpirationDate";
+            // 
+            // contractDetailsContractMonth
+            // 
+            this.contractDetailsContractMonth.HeaderText = "ContractMonth";
+            this.contractDetailsContractMonth.Name = "contractDetailsContractMonth";
+            // 
+            // contractDetailsLastTradeTime
+            // 
+            this.contractDetailsLastTradeTime.HeaderText = "LastTradeTime";
+            this.contractDetailsLastTradeTime.Name = "contractDetailsLastTradeTime";
+            // 
+            // contractDetailsTimeZoneId
+            // 
+            this.contractDetailsTimeZoneId.HeaderText = "TimeZoneId";
+            this.contractDetailsTimeZoneId.Name = "contractDetailsTimeZoneId";
+            // 
+            // contractDetailsStockType
+            // 
+            this.contractDetailsStockType.HeaderText = "StockType";
+            this.contractDetailsStockType.Name = "contractDetailsStockType";
+            // 
+            // contractDetailsMinSize
+            // 
+            this.contractDetailsMinSize.HeaderText = "MinSize";
+            this.contractDetailsMinSize.Name = "contractDetailsMinSize";
+            // 
+            // contractDetailsSizeIncrement
+            // 
+            this.contractDetailsSizeIncrement.HeaderText = "SizeIncrement";
+            this.contractDetailsSizeIncrement.Name = "contractDetailsSizeIncrement";
+            // 
+            // contractDetailsSuggestedSizeIncrement
+            // 
+            this.contractDetailsSuggestedSizeIncrement.HeaderText = "SuggestedSizeIncrement";
+            this.contractDetailsSuggestedSizeIncrement.Name = "contractDetailsSuggestedSizeIncrement";
             // 
             // IBSampleAppDialog
             // 
@@ -8569,6 +8738,30 @@ namespace IBSampleApp
         private System.Windows.Forms.DataGridViewTextBoxColumn cashQtyColumn;
         private System.Windows.Forms.TextBox connectOptions_CT;
         private System.Windows.Forms.Label connectOptions_label_CT;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDeatilsSymbol;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsLocalSymbol;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsSecType;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsCurrency;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsExchange;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsPrimaryExch;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsLastTradeDateOrContractMonth;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsLastTradeDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsMultiplier;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsStrike;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsRight;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDeatilsConId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsAggGroup;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsUnderSymbol;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsUnderSecType;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsMarketRuleIds;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsRealExpirationDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsContractMonth;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsLastTradeTime;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsTimeZoneId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsStockType;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsMinSize;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsSizeIncrement;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsSuggestedSizeIncrement;
     }
 }
 

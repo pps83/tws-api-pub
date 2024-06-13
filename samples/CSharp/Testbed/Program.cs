@@ -98,7 +98,7 @@ namespace Samples
             /****************************/
             /*** Contract information ***/
             /****************************/
-            //contractOperations(client);
+            contractOperations(client);
 
             /***********************/
             /*** Market Scanners ***/
@@ -194,7 +194,7 @@ namespace Samples
             /***********************/
             /*** What-If samples ***/
             /***********************/
-            whatIfSamples(client, nextValidId);
+            //whatIfSamples(client, nextValidId);
 
             /***********************/
             /*** WSHE Calendar API samples ***/
@@ -571,6 +571,8 @@ namespace Samples
             client.reqContractDetails(215, ContractSamples.CryptoContract());
             client.reqContractDetails(216, ContractSamples.ByIssuerId()); 
             client.reqContractDetails(217, ContractSamples.Fund());
+            client.reqContractDetails(218, ContractSamples.USStock());
+            client.reqContractDetails(219, ContractSamples.USStockAtSmart());
             //! [reqcontractdetails]
 
             Thread.Sleep(2000);

@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.utils;
@@ -99,6 +99,12 @@ public class ContractDetailsUtils {
         item.add(Utils.toString(contractDetails.fundBlueSkyTerritories()));
         item.add(Utils.toString(contractDetails.fundDistributionPolicyIndicator() != null ? contractDetails.fundDistributionPolicyIndicator().getName() : ""));
         item.add(Utils.toString(contractDetails.fundAssetType() != null ? contractDetails.fundAssetType().getName() : ""));
+        String ineligibilityReasons = Utils.ineligibiltyReasonListToString(contractDetails.ineligibilityReasonList());
+        if (Utils.isNotNull(ineligibilityReasons)) {
+            item.add(Utils.LONGVALUE + RequestParser.PARAM_SEPARATOR + Utils.toString(Utils.calcNumOfChunks(ineligibilityReasons, 255)));
+            item.addAll(Utils.chunkStringByLength(ineligibilityReasons, 255)); // long string
+        }
+
         return item;
     }
     

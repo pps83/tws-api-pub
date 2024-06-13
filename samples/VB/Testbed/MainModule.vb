@@ -106,7 +106,7 @@ Module MainModule
         '***************************
         '** Contract information ***
         '***************************
-        'contractOperations(client)
+        contractOperations(client)
 
         '**********************
         '** Market Scanners ***
@@ -198,7 +198,7 @@ Module MainModule
         '**********************
         '** What-If samples ***
         '**********************
-        whatIfSamples(client, nextValidId)
+        'whatIfSamples(client, nextValidId)
 
         '*******************
         '** WSH Calendar ***
@@ -490,6 +490,8 @@ Module MainModule
         client.reqContractDetails(215, ContractSamples.CryptoContract())
         client.reqContractDetails(216, ContractSamples.ByIssuerId())
         client.reqContractDetails(219, ContractSamples.FundContract())
+        client.reqContractDetails(220, ContractSamples.USStock())
+        client.reqContractDetails(221, ContractSamples.USStockAtSmart())
         '! [reqcontractdetails]
 
         '! [reqcontractdetailsnews]

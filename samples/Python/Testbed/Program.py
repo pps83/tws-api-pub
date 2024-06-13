@@ -38,6 +38,7 @@ from ScannerSubscriptionSamples import ScannerSubscriptionSamples
 from FaAllocationSamples import FaAllocationSamples
 from ibapi.scanner import ScanData
 from decimal import Decimal
+from ibapi.ineligibility_reason import IneligibilityReason
 
 
 def SetupLogger():
@@ -72,12 +73,12 @@ def printWhenExecuting(fn):
 
 def printinstance(inst:Object):
     attrs = vars(inst)
-    #print(', '.join('{}:{}'.format(key, decimalMaxString(value) if type(value) is Decimal else value) for key, value in attrs.items()))
     print(', '.join('{}:{}'.format(key, decimalMaxString(value) if type(value) is Decimal else
                                    floatMaxString(value) if type(value) is float else
                                    intMaxString(value) if type(value) is int else
                                    getEnumTypeName(FundAssetType, value) if type(value) is FundAssetType else
                                    getEnumTypeName(FundDistributionPolicyIndicator, value) if type(value) is FundDistributionPolicyIndicator else  
+                                   "{%s}" % "; ".join(map(str, value)) if type(value) is list else  
                                    value) for key, value in attrs.items()))
 
 class Activity(Object):
@@ -269,7 +270,7 @@ class TestApp(TestWrapper, TestClient):
             #self.marketScannersOperations_req()
             #self.fundamentalsOperations_req()
             #self.bulletinsOperations_req()
-            #self.contractOperations()
+            self.contractOperations()
             #self.newsOperations_req()
             #self.miscelaneousOperations()
             #self.linkingOperations()
@@ -283,7 +284,7 @@ class TestApp(TestWrapper, TestClient):
             #self.continuousFuturesOperations_req()
             #self.historicalTicksOperations()
             #self.tickByTickOperations_req()
-            self.whatIfOrderOperations()
+            #self.whatIfOrderOperations()
             #self.wshCalendarOperations()
             
             print("Executing requests ... finished")
@@ -1168,6 +1169,8 @@ class TestApp(TestWrapper, TestClient):
         self.reqContractDetails(216, ContractSamples.CryptoContract())
         self.reqContractDetails(217, ContractSamples.ByIssuerId())
         self.reqContractDetails(219, ContractSamples.FundContract())
+        self.reqContractDetails(220, ContractSamples.USStock())
+        self.reqContractDetails(221, ContractSamples.USStockAtSmart())
         # ! [reqcontractdetails]
 
         # ! [reqmatchingsymbols]

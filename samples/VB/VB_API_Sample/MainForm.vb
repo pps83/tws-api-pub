@@ -2573,6 +2573,16 @@ Friend Class MainForm
         End If
         m_utils.addListItem(Utils.ListType.ServerResponses, "  }")
 
+        ' ineligibility reasons
+        m_utils.addListItem(Utils.ListType.ServerResponses, "  ineligibilityReasonList={")
+        Dim ineligibilityReasonList = contractDetails.IneligibilityReasonList
+        If (Not ineligibilityReasonList Is Nothing) Then
+            For Each ineligibilityReason In ineligibilityReasonList
+                m_utils.addListItem(Utils.ListType.ServerResponses, "    [id: " & ineligibilityReason.Id & ", description: " & ineligibilityReason.Description & "]")
+            Next
+        End If
+        m_utils.addListItem(Utils.ListType.ServerResponses, "  }")
+
         m_utils.addListItem(Utils.ListType.ServerResponses, " ---- Contract Details End ----")
 
         ' move into view

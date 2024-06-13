@@ -312,6 +312,7 @@ namespace Samples
             }
 
             printContractDetailsSecIdList(contractDetails.SecIdList);
+            printContractDetailsIneligibilityReasonList(contractDetails.IneligibilityReasonList);
         }
 
         public void printContractDetailsSecIdList(List<TagValue> secIdList)
@@ -321,6 +322,19 @@ namespace Samples
                 foreach (TagValue tagValue in secIdList)
                 {
                     Console.Write(tagValue.Tag + "=" + tagValue.Value + ";");
+                }
+                Console.WriteLine("}");
+            }
+        }
+
+        public void printContractDetailsIneligibilityReasonList(List<IneligibilityReason> ineligibilityReasonList)
+        {
+            if (ineligibilityReasonList != null && ineligibilityReasonList.Count > 0)
+            {
+                Console.Write("\tIneligibilityReasonList: {");
+                foreach (IneligibilityReason ineligibilityReason in ineligibilityReasonList)
+                {
+                    Console.Write("[id: " + ineligibilityReason.Id + ", description: " + ineligibilityReason.Description + "];");
                 }
                 Console.WriteLine("}");
             }

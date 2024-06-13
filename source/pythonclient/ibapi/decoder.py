@@ -26,6 +26,7 @@ from ibapi.common import *  # @UnusedWildImport
 from ibapi.orderdecoder import OrderDecoder
 from ibapi.contract import FundDistributionPolicyIndicator
 from ibapi.contract import FundAssetType
+from ibapi.ineligibility_reason import IneligibilityReason
 
 logger = logging.getLogger(__name__)
 
@@ -391,6 +392,16 @@ class Decoder(Object):
             contract.fundBlueSkyTerritories = decode(str, fields)
             contract.fundDistributionPolicyIndicator = getEnumTypeFromString(FundDistributionPolicyIndicator, decode(str, fields))
             contract.fundAssetType = getEnumTypeFromString(FundAssetType, decode(str, fields))
+
+        if self.serverVersion >= MIN_SERVER_VER_INELIGIBILITY_REASONS:
+            ineligibilityReasonListCount = decode(int, fields)
+            if ineligibilityReasonListCount > 0:
+                contract.ineligibilityReasonList = []
+                for _ in range(ineligibilityReasonListCount):
+                    ineligibilityReason = IneligibilityReason()
+                    ineligibilityReason.id_ = decode(str, fields)
+                    ineligibilityReason.description = decode(str, fields)
+                    contract.ineligibilityReasonList.append(ineligibilityReason)
 
         self.wrapper.contractDetails(reqId, contract)
 

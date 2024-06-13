@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -163,6 +163,9 @@
     <Compile Include="..\client\IncomingMessage.cs">
       <Link>CSharpAPI\IncomingMessage.cs</Link>
     </Compile>
+    <Compile Include="..\client\IneligibilityReason.cs">
+      <Link>CSharpAPI\IneligibilityReason.cs</Link>
+    </Compile>
     <Compile Include="..\client\MarginCondition.cs">
       <Link>CSharpAPI\MarginCondition.cs</Link>
     </Compile>
@@ -253,6 +256,7 @@
     <Compile Include="ComWrappers\comOrderState.cs" />
     <Compile Include="ComWrappers\comScannerSubscription.cs" />
     <Compile Include="ComWrappers\ComSoftDollarTier.cs" />
+    <Compile Include="ComWrappers\ComIneligibilityReason.cs" />
     <Compile Include="ComWrappers\ComTagValue.cs" />
     <Compile Include="ComWrappers\ComWrapper.cs" />
     <Compile Include="ComWrappers\ComDepthMktDataDescription.cs" />
@@ -271,6 +275,8 @@
     <Compile Include="ControlImpl\IHistoricalSessionList.cs" />
     <Compile Include="ControlImpl\ISoftDollarTier.cs" />
     <Compile Include="ComWrappers\ComSoftDollarTierList.cs" />
+    <Compile Include="ControlImpl\IIneligibilityReason.cs" />
+    <Compile Include="ControlImpl\IIneligibilityReasonList.cs" />
     <Compile Include="ControlImpl\ITickAtrribBidAsk.cs" />
     <Compile Include="ControlImpl\ITickAtrribLast.cs" />
     <Compile Include="ControlImpl\IHistoricalTickList.cs" />

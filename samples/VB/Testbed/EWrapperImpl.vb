@@ -170,6 +170,7 @@ Namespace Samples
             End If
 
             printContractDetailsSecIdList(contractDetails.SecIdList)
+            printContractDetailsIneligibilityReasonList(contractDetails.IneligibilityReasonList)
         End Sub
 
         Public Sub printContractDetailsSecIdList(secIdList As List(Of IBApi.TagValue))
@@ -177,6 +178,16 @@ Namespace Samples
                 Console.Write(vbTab & "SecIdList: {")
                 For Each tagValue In secIdList
                     Console.Write(tagValue.Tag & "=" & tagValue.Value & ";")
+                Next
+                Console.WriteLine("}")
+            End If
+        End Sub
+
+        Public Sub printContractDetailsIneligibilityReasonList(ineligibilityReasonList As List(Of IBApi.IneligibilityReason))
+            If Not ineligibilityReasonList Is Nothing Then
+                Console.Write(vbTab & "IneligibilityReasonList: {")
+                For Each ineligibilityReason In ineligibilityReasonList
+                    Console.Write("[id: " & ineligibilityReason.Id & ", description: " & ineligibilityReason.Description & "];")
                 Next
                 Console.WriteLine("}")
             End If

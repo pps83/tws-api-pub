@@ -28,6 +28,7 @@
 #include "CommonDefs.h"
 #include "AccountSummaryTags.h"
 #include "Utils.h"
+#include "IneligibilityReason.h"
 
 #include <stdio.h>
 #include <chrono>
@@ -652,6 +653,8 @@ void TestCppClient::contractOperations()
 	m_pClient->reqContractDetails(215, ContractSamples::FuturesOnOptions());
 	m_pClient->reqContractDetails(216, ContractSamples::SimpleFuture());
 	m_pClient->reqContractDetails(219, ContractSamples::Fund());
+	m_pClient->reqContractDetails(220, ContractSamples::USStock());
+	m_pClient->reqContractDetails(221, ContractSamples::USStockAtSmart());
 	//! [reqcontractdetails]
 
 	//! [reqcontractdetailsnews]
@@ -1479,7 +1482,7 @@ void TestCppClient::nextValidId( OrderId orderId)
 	//m_state = ST_REALTIMEBARS;
 	//m_state = ST_MARKETDATATYPE;
 	//m_state = ST_HISTORICALDATAREQUESTS;
-	//m_state = ST_CONTRACTOPERATION;
+	m_state = ST_CONTRACTOPERATION;
 	//m_state = ST_MARKETSCANNERS;
 	//m_state = ST_FUNDAMENTALS;
 	//m_state = ST_BULLETINS;
@@ -1507,7 +1510,7 @@ void TestCppClient::nextValidId( OrderId orderId)
 	//m_state = ST_REROUTECFD;
 	//m_state = ST_MARKETRULE;
 	//m_state = ST_PING;
-	m_state = ST_WHATIFSAMPLES;
+	//m_state = ST_WHATIFSAMPLES;
 	//m_state = ST_WSH;
 }
 
@@ -1734,6 +1737,7 @@ void TestCppClient::printContractDetailsMsg(const ContractDetails& contractDetai
 		printf("\t\tFundAssetType: %s\n", Utils::getFundAssetTypeName(contractDetails.fundAssetType).c_str());
 	}
 	printContractDetailsSecIdList(contractDetails.secIdList);
+	printContractDetailsIneligibilityReasonList(contractDetails.ineligibilityReasonList);
 }
 
 void TestCppClient::printContractDetailsSecIdList(const TagValueListSPtr &secIdList) {
@@ -1743,6 +1747,18 @@ void TestCppClient::printContractDetailsSecIdList(const TagValueListSPtr &secIdL
 		for (int i = 0; i < secIdListCount; ++i) {
 			const TagValue* tagValue = ((*secIdList)[i]).get();
 			printf("%s=%s;",tagValue->tag.c_str(), tagValue->value.c_str());
+		}
+		printf("}\n");
+	}
+}
+
+void TestCppClient::printContractDetailsIneligibilityReasonList(const IneligibilityReasonListSPtr &ineligibilityReasonList) {
+	const int ineligibilityReasonListCount = ineligibilityReasonList.get() ? ineligibilityReasonList->size() : 0;
+	if (ineligibilityReasonListCount > 0) {
+		printf("\tIneligibilityReasonList: {");
+		for (int i = 0; i < ineligibilityReasonListCount; ++i) {
+			const IneligibilityReason* ineligibilityReason = ((*ineligibilityReasonList)[i]).get();
+			printf("[id: %s, description: %s];", ineligibilityReason->id.c_str(), ineligibilityReason->description.c_str());
 		}
 		printf("}\n");
 	}

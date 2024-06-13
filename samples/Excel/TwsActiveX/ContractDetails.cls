@@ -92,6 +92,10 @@ Public Sub UpdateContractDetails(ByVal reqId As Long, ByVal ContractDetails As T
     
     Dim contract As TWSLib.IContract
     Set contract = ContractDetails.contract
+    Dim i As Integer
+    Dim ineligibilityReason As TWSLib.ComIneligibilityReason
+    Dim ineligibilityReasons As String
+    
     With sheet.Rows(rowId)
         .Cells(1).value = contract.conId
         .Cells(2).value = contract.Symbol
@@ -148,6 +152,12 @@ Public Sub UpdateContractDetails(ByVal reqId As Long, ByVal ContractDetails As T
         .Cells(53).value = ContractDetails.fundBlueSkyTerritories
         .Cells(54).value = ContractDetails.FundDistributionPolicyIndicator
         .Cells(55).value = ContractDetails.FundAssetType
+        For i = 1 To ContractDetails.ineligibilityReasonList.Count
+            Set ineligibilityReason = ContractDetails.ineligibilityReasonList.Item(i - 1)
+            ineligibilityReasons = ineligibilityReasons & "[id: " & ineligibilityReason.id & ", description: " & ineligibilityReason.Description & "];"
+        Next
+        .Cells(56).value = ineligibilityReasons
+        
     End With
     
     IncrementSheetRowId sheet
@@ -214,6 +224,7 @@ Private Sub InitialiseSheet(sheet As Worksheet)
     sheet.Cells(2, 53).value = "Fund Blue Sky Territories"
     sheet.Cells(2, 54).value = "Fund Distribution Policy Indicator"
     sheet.Cells(2, 55).value = "Fund Asset Type"
+    sheet.Cells(2, 56).value = "Ineligibility Reasons"
 End Sub
 
 

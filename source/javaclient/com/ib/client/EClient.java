@@ -310,9 +310,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_CUSTOMER_ACCOUNT = 183;
     protected static final int MIN_SERVER_VER_PROFESSIONAL_CUSTOMER = 184;
     protected static final int MIN_SERVER_VER_BOND_ACCRUED_INTEREST = 185;
+    protected static final int MIN_SERVER_VER_INELIGIBILITY_REASONS = 186;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_BOND_ACCRUED_INTEREST; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_INELIGIBILITY_REASONS; // ditto
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler

@@ -1615,6 +1615,25 @@ namespace IBApi
                 contract.FundDistributionPolicyIndicator = CFundDistributionPolicyIndicator.getFundDistributionPolicyIndicator(ReadString());
                 contract.FundAssetType = CFundAssetType.getFundAssetType(ReadString());
             }
+
+            if (serverVersion >= MinServerVer.MIN_SERVER_VER_INELIGIBILITY_REASONS)
+            {
+                var ineligibilityReasonCount = ReadInt();
+                if (ineligibilityReasonCount > 0)
+                {
+                    contract.IneligibilityReasonList = new List<IneligibilityReason>();
+                    for (var i = 0; i < ineligibilityReasonCount; ++i)
+                    {
+                        var ineligibilityReason = new IneligibilityReason
+                        {
+                            Id = ReadString(),
+                            Description = ReadString()
+                        };
+                        contract.IneligibilityReasonList.Add(ineligibilityReason);
+                    }
+                }
+            }
+
             eWrapper.contractDetails(requestId, contract);
         }
 
