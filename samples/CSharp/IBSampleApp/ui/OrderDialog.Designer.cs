@@ -80,6 +80,13 @@ namespace IBSampleApp
             this.contractCurrency = new System.Windows.Forms.TextBox();
             this.contractExchange = new System.Windows.Forms.TextBox();
             this.extendedOrderTab = new System.Windows.Forms.TabPage();
+            this.manualOrderIndicator = new System.Windows.Forms.TextBox();
+            this.labelManualOrderIndicator = new System.Windows.Forms.Label();
+            this.externalUserId = new System.Windows.Forms.TextBox();
+            this.labelExternalUserId = new System.Windows.Forms.Label();
+            this.extOperator = new System.Windows.Forms.TextBox();
+            this.labelExtOperator = new System.Windows.Forms.Label();
+            this.professionalCustomer = new System.Windows.Forms.CheckBox();
             this.customerAccount = new System.Windows.Forms.TextBox();
             this.labelCustomerAccount = new System.Windows.Forms.Label();
             this.solicited = new System.Windows.Forms.CheckBox();
@@ -272,7 +279,6 @@ namespace IBSampleApp
             this.checkMarginButton = new System.Windows.Forms.Button();
             this.closeOrderDialogButton = new System.Windows.Forms.Button();
             this.cancelOrderButton = new System.Windows.Forms.Button();
-            this.professionalCustomer = new System.Windows.Forms.CheckBox();
             this.conditionsTab.SuspendLayout();
             this.orderContractTab.SuspendLayout();
             this.baseGroup.SuspendLayout();
@@ -315,7 +321,7 @@ namespace IBSampleApp
             this.conditionsTab.Location = new System.Drawing.Point(1, 1);
             this.conditionsTab.Name = "conditionsTab";
             this.conditionsTab.SelectedIndex = 0;
-            this.conditionsTab.Size = new System.Drawing.Size(823, 390);
+            this.conditionsTab.Size = new System.Drawing.Size(823, 421);
             this.conditionsTab.TabIndex = 1;
             // 
             // orderContractTab
@@ -326,7 +332,7 @@ namespace IBSampleApp
             this.orderContractTab.Location = new System.Drawing.Point(4, 22);
             this.orderContractTab.Name = "orderContractTab";
             this.orderContractTab.Padding = new System.Windows.Forms.Padding(3);
-            this.orderContractTab.Size = new System.Drawing.Size(902, 364);
+            this.orderContractTab.Size = new System.Drawing.Size(815, 395);
             this.orderContractTab.TabIndex = 0;
             this.orderContractTab.Text = "Basic Order";
             // 
@@ -359,7 +365,7 @@ namespace IBSampleApp
             this.baseGroup.Controls.Add(this.accountLabel);
             this.baseGroup.Location = new System.Drawing.Point(362, 6);
             this.baseGroup.Name = "baseGroup";
-            this.baseGroup.Size = new System.Drawing.Size(519, 325);
+            this.baseGroup.Size = new System.Drawing.Size(519, 356);
             this.baseGroup.TabIndex = 0;
             this.baseGroup.TabStop = false;
             this.baseGroup.Text = "Order Base Attributes";
@@ -479,6 +485,7 @@ namespace IBSampleApp
             "PEG MKT",
             "PEG PRIM",
             "PEG STK",
+            "QUOTE",
             "REL +LMT",
             "REL + MKT",
             "STP PRT",
@@ -631,7 +638,7 @@ namespace IBSampleApp
             this.contractGroup.Controls.Add(this.contractExchange);
             this.contractGroup.Location = new System.Drawing.Point(6, 6);
             this.contractGroup.Name = "contractGroup";
-            this.contractGroup.Size = new System.Drawing.Size(627, 302);
+            this.contractGroup.Size = new System.Drawing.Size(627, 333);
             this.contractGroup.TabIndex = 14;
             this.contractGroup.TabStop = false;
             this.contractGroup.Text = "Contract";
@@ -819,6 +826,12 @@ namespace IBSampleApp
             // extendedOrderTab
             // 
             this.extendedOrderTab.BackColor = System.Drawing.Color.LightGray;
+            this.extendedOrderTab.Controls.Add(this.manualOrderIndicator);
+            this.extendedOrderTab.Controls.Add(this.labelManualOrderIndicator);
+            this.extendedOrderTab.Controls.Add(this.externalUserId);
+            this.extendedOrderTab.Controls.Add(this.labelExternalUserId);
+            this.extendedOrderTab.Controls.Add(this.extOperator);
+            this.extendedOrderTab.Controls.Add(this.labelExtOperator);
             this.extendedOrderTab.Controls.Add(this.professionalCustomer);
             this.extendedOrderTab.Controls.Add(this.customerAccount);
             this.extendedOrderTab.Controls.Add(this.labelCustomerAccount);
@@ -885,9 +898,69 @@ namespace IBSampleApp
             this.extendedOrderTab.Location = new System.Drawing.Point(4, 22);
             this.extendedOrderTab.Name = "extendedOrderTab";
             this.extendedOrderTab.Padding = new System.Windows.Forms.Padding(3);
-            this.extendedOrderTab.Size = new System.Drawing.Size(815, 364);
+            this.extendedOrderTab.Size = new System.Drawing.Size(815, 395);
             this.extendedOrderTab.TabIndex = 1;
             this.extendedOrderTab.Text = "Extended Attributes";
+            // 
+            // manualOrderIndicator
+            // 
+            this.manualOrderIndicator.Location = new System.Drawing.Point(546, 355);
+            this.manualOrderIndicator.Name = "manualOrderIndicator";
+            this.manualOrderIndicator.Size = new System.Drawing.Size(70, 20);
+            this.manualOrderIndicator.TabIndex = 68;
+            // 
+            // labelManualOrderIndicator
+            // 
+            this.labelManualOrderIndicator.AutoSize = true;
+            this.labelManualOrderIndicator.Location = new System.Drawing.Point(424, 358);
+            this.labelManualOrderIndicator.Name = "labelManualOrderIndicator";
+            this.labelManualOrderIndicator.Size = new System.Drawing.Size(115, 13);
+            this.labelManualOrderIndicator.TabIndex = 67;
+            this.labelManualOrderIndicator.Text = "Manual Order Indicator";
+            // 
+            // externalUserId
+            // 
+            this.externalUserId.Location = new System.Drawing.Point(339, 355);
+            this.externalUserId.Name = "externalUserId";
+            this.externalUserId.Size = new System.Drawing.Size(70, 20);
+            this.externalUserId.TabIndex = 66;
+            // 
+            // labelExternalUserId
+            // 
+            this.labelExternalUserId.AutoSize = true;
+            this.labelExternalUserId.Location = new System.Drawing.Point(205, 358);
+            this.labelExternalUserId.Name = "labelExternalUserId";
+            this.labelExternalUserId.Size = new System.Drawing.Size(82, 13);
+            this.labelExternalUserId.TabIndex = 65;
+            this.labelExternalUserId.Text = "External User Id";
+            // 
+            // extOperator
+            // 
+            this.extOperator.Location = new System.Drawing.Point(125, 355);
+            this.extOperator.Name = "extOperator";
+            this.extOperator.Size = new System.Drawing.Size(70, 20);
+            this.extOperator.TabIndex = 64;
+            // 
+            // labelExtOperator
+            // 
+            this.labelExtOperator.AutoSize = true;
+            this.labelExtOperator.Location = new System.Drawing.Point(22, 358);
+            this.labelExtOperator.Name = "labelExtOperator";
+            this.labelExtOperator.Size = new System.Drawing.Size(66, 13);
+            this.labelExtOperator.TabIndex = 63;
+            this.labelExtOperator.Text = "Ext Operator";
+            // 
+            // professionalCustomer
+            // 
+            this.professionalCustomer.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.professionalCustomer.AutoSize = true;
+            this.professionalCustomer.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.professionalCustomer.Location = new System.Drawing.Point(566, 141);
+            this.professionalCustomer.Name = "professionalCustomer";
+            this.professionalCustomer.Size = new System.Drawing.Size(130, 17);
+            this.professionalCustomer.TabIndex = 62;
+            this.professionalCustomer.Text = "Professional Customer";
+            this.professionalCustomer.UseVisualStyleBackColor = true;
             // 
             // customerAccount
             // 
@@ -1470,7 +1543,7 @@ namespace IBSampleApp
             this.advisorTab.Location = new System.Drawing.Point(4, 22);
             this.advisorTab.Name = "advisorTab";
             this.advisorTab.Padding = new System.Windows.Forms.Padding(3);
-            this.advisorTab.Size = new System.Drawing.Size(795, 364);
+            this.advisorTab.Size = new System.Drawing.Size(815, 395);
             this.advisorTab.TabIndex = 2;
             this.advisorTab.Text = "Advisor";
             // 
@@ -1545,7 +1618,7 @@ namespace IBSampleApp
             this.volatilityTab.Location = new System.Drawing.Point(4, 22);
             this.volatilityTab.Name = "volatilityTab";
             this.volatilityTab.Padding = new System.Windows.Forms.Padding(3);
-            this.volatilityTab.Size = new System.Drawing.Size(795, 364);
+            this.volatilityTab.Size = new System.Drawing.Size(815, 395);
             this.volatilityTab.TabIndex = 3;
             this.volatilityTab.Text = "Volatility";
             // 
@@ -1744,7 +1817,7 @@ namespace IBSampleApp
             this.scaleTab.Location = new System.Drawing.Point(4, 22);
             this.scaleTab.Name = "scaleTab";
             this.scaleTab.Padding = new System.Windows.Forms.Padding(3);
-            this.scaleTab.Size = new System.Drawing.Size(795, 364);
+            this.scaleTab.Size = new System.Drawing.Size(815, 395);
             this.scaleTab.TabIndex = 4;
             this.scaleTab.Text = "Scale";
             // 
@@ -1941,7 +2014,7 @@ namespace IBSampleApp
             this.algoTab.Location = new System.Drawing.Point(4, 22);
             this.algoTab.Name = "algoTab";
             this.algoTab.Padding = new System.Windows.Forms.Padding(3);
-            this.algoTab.Size = new System.Drawing.Size(795, 364);
+            this.algoTab.Size = new System.Drawing.Size(815, 395);
             this.algoTab.TabIndex = 5;
             this.algoTab.Text = "IB Algo";
             // 
@@ -2212,7 +2285,7 @@ namespace IBSampleApp
             this.peg2benchTab.Controls.Add(this.label4);
             this.peg2benchTab.Location = new System.Drawing.Point(4, 22);
             this.peg2benchTab.Name = "peg2benchTab";
-            this.peg2benchTab.Size = new System.Drawing.Size(795, 364);
+            this.peg2benchTab.Size = new System.Drawing.Size(815, 395);
             this.peg2benchTab.TabIndex = 6;
             this.peg2benchTab.Text = "Pegged to Benchmark";
             // 
@@ -2365,7 +2438,7 @@ namespace IBSampleApp
             this.adjustStopTab.Controls.Add(this.label11);
             this.adjustStopTab.Location = new System.Drawing.Point(4, 22);
             this.adjustStopTab.Name = "adjustStopTab";
-            this.adjustStopTab.Size = new System.Drawing.Size(795, 364);
+            this.adjustStopTab.Size = new System.Drawing.Size(815, 395);
             this.adjustStopTab.TabIndex = 7;
             this.adjustStopTab.Text = "Adjustable stops";
             // 
@@ -2488,7 +2561,7 @@ namespace IBSampleApp
             this.tabPage1.Controls.Add(this.lbRemoveCondition);
             this.tabPage1.Location = new System.Drawing.Point(4, 22);
             this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Size = new System.Drawing.Size(795, 364);
+            this.tabPage1.Size = new System.Drawing.Size(815, 395);
             this.tabPage1.TabIndex = 8;
             this.tabPage1.Text = "Conditions";
             // 
@@ -2526,7 +2599,7 @@ namespace IBSampleApp
             this.conditionList.Dock = System.Windows.Forms.DockStyle.Top;
             this.conditionList.Location = new System.Drawing.Point(0, 0);
             this.conditionList.Name = "conditionList";
-            this.conditionList.Size = new System.Drawing.Size(795, 283);
+            this.conditionList.Size = new System.Drawing.Size(815, 283);
             this.conditionList.TabIndex = 3;
             this.conditionList.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.conditionList_CellDoubleClick);
             // 
@@ -2584,7 +2657,7 @@ namespace IBSampleApp
             this.PegBestPegMidTab.Controls.Add(this.labelMinTradeQty);
             this.PegBestPegMidTab.Location = new System.Drawing.Point(4, 22);
             this.PegBestPegMidTab.Name = "PegBestPegMidTab";
-            this.PegBestPegMidTab.Size = new System.Drawing.Size(795, 364);
+            this.PegBestPegMidTab.Size = new System.Drawing.Size(815, 395);
             this.PegBestPegMidTab.TabIndex = 9;
             this.PegBestPegMidTab.Text = "PegBest / PegMid";
             // 
@@ -2697,7 +2770,7 @@ namespace IBSampleApp
             // sendOrderButton
             // 
             this.sendOrderButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.sendOrderButton.Location = new System.Drawing.Point(207, 425);
+            this.sendOrderButton.Location = new System.Drawing.Point(207, 456);
             this.sendOrderButton.Name = "sendOrderButton";
             this.sendOrderButton.Size = new System.Drawing.Size(83, 23);
             this.sendOrderButton.TabIndex = 0;
@@ -2732,7 +2805,7 @@ namespace IBSampleApp
             // checkMarginButton
             // 
             this.checkMarginButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.checkMarginButton.Location = new System.Drawing.Point(381, 425);
+            this.checkMarginButton.Location = new System.Drawing.Point(381, 456);
             this.checkMarginButton.Name = "checkMarginButton";
             this.checkMarginButton.Size = new System.Drawing.Size(87, 23);
             this.checkMarginButton.TabIndex = 1;
@@ -2743,7 +2816,7 @@ namespace IBSampleApp
             // closeOrderDialogButton
             // 
             this.closeOrderDialogButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.closeOrderDialogButton.Location = new System.Drawing.Point(749, 425);
+            this.closeOrderDialogButton.Location = new System.Drawing.Point(749, 456);
             this.closeOrderDialogButton.Name = "closeOrderDialogButton";
             this.closeOrderDialogButton.Size = new System.Drawing.Size(75, 23);
             this.closeOrderDialogButton.TabIndex = 2;
@@ -2754,7 +2827,7 @@ namespace IBSampleApp
             // cancelOrderButton
             // 
             this.cancelOrderButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.cancelOrderButton.Location = new System.Drawing.Point(296, 425);
+            this.cancelOrderButton.Location = new System.Drawing.Point(296, 456);
             this.cancelOrderButton.Name = "cancelOrderButton";
             this.cancelOrderButton.Size = new System.Drawing.Size(83, 23);
             this.cancelOrderButton.TabIndex = 3;
@@ -2762,23 +2835,11 @@ namespace IBSampleApp
             this.cancelOrderButton.UseVisualStyleBackColor = true;
             this.cancelOrderButton.Click += new System.EventHandler(this.cancelOrderButton_Click);
             // 
-            // professionalCustomer
-            // 
-            this.professionalCustomer.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.professionalCustomer.AutoSize = true;
-            this.professionalCustomer.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.professionalCustomer.Location = new System.Drawing.Point(566, 141);
-            this.professionalCustomer.Name = "professionalCustomer";
-            this.professionalCustomer.Size = new System.Drawing.Size(130, 17);
-            this.professionalCustomer.TabIndex = 62;
-            this.professionalCustomer.Text = "Professional Customer";
-            this.professionalCustomer.UseVisualStyleBackColor = true;
-            // 
             // OrderDialog
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(836, 453);
+            this.ClientSize = new System.Drawing.Size(836, 484);
             this.ControlBox = false;
             this.Controls.Add(this.cancelOrderButton);
             this.Controls.Add(this.closeOrderDialogButton);
@@ -3067,5 +3128,11 @@ namespace IBSampleApp
         private System.Windows.Forms.TextBox customerAccount;
         private System.Windows.Forms.Label labelCustomerAccount;
         private System.Windows.Forms.CheckBox professionalCustomer;
+        private System.Windows.Forms.TextBox manualOrderIndicator;
+        private System.Windows.Forms.Label labelManualOrderIndicator;
+        private System.Windows.Forms.TextBox externalUserId;
+        private System.Windows.Forms.Label labelExternalUserId;
+        private System.Windows.Forms.TextBox extOperator;
+        private System.Windows.Forms.Label labelExtOperator;
     }
 }

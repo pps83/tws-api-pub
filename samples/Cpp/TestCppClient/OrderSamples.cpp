@@ -3,6 +3,7 @@
 #include "StdAfx.h"
 
 #include "Order.h"
+#include "OrderCancel.h"
 #include "OrderSamples.h"
 #include "PriceCondition.h"
 #include "executioncondition.h"
@@ -1076,4 +1077,48 @@ Order OrderSamples::LimitOrderWithCustomerAccount(std::string action, Decimal qu
 	order.customerAccount = customerAccount;
 	// ! [limit_order_with_customer_account]
 	return order;
+}
+
+OrderCancel OrderSamples::OrderCancelEmpty() {
+	// ! [order_cancel_empty]
+	OrderCancel orderCancel;
+	// ! [order_cancel_empty]
+	return orderCancel;
+}
+
+OrderCancel OrderSamples::OrderCancelWithManualTime(std::string manualOrderCancelTime) {
+	// ! [order_cancel_with_manual_time]
+	OrderCancel orderCancel;
+	orderCancel.manualOrderCancelTime = manualOrderCancelTime;
+	// ! [order_cancel_with_manual_time]
+	return orderCancel;
+}
+
+Order OrderSamples::Rfq() {
+	// ! [rfq]
+	Order order = OrderSamples::RfqEmpty();
+	order.extOperator = "Ext Operator 1";
+	order.externalUserId = "External User Id 1";
+	order.manualOrderIndicator = 1;
+	// ! [rfq]
+	return order;
+}
+
+Order OrderSamples::RfqEmpty() {
+	// ! [rfq_empty]
+	Order order;
+	order.orderType = "QUOTE";
+	order.totalQuantity = DecimalFunctions::stringToDecimal("1");
+	// ! [rfq_empty]
+	return order;
+}
+
+OrderCancel OrderSamples::RfqCancel() {
+	// ! [rfq_cancel]
+	OrderCancel orderCancel;
+	orderCancel.extOperator = "Ext Operator 2";
+	orderCancel.externalUserId = "External User Id 2";
+	orderCancel.manualOrderIndicator = 1;
+	// ! [rfq_cancel]
+	return orderCancel;
 }

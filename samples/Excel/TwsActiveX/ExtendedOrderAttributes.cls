@@ -18,7 +18,7 @@ End Enum
 Public ExtendedAttributesTable As Range
 
 Public Sub Initialise()
-    Set ExtendedAttributesTable = ExtendedOrderAttributes.Range("$A$7:$J$111")
+    Set ExtendedAttributesTable = ExtendedOrderAttributes.Range("$A$7:$J$113")
 End Sub
 
 Private Sub Worksheet_Activate()

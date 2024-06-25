@@ -98,7 +98,7 @@ namespace Samples
             /****************************/
             /*** Contract information ***/
             /****************************/
-            contractOperations(client);
+            //contractOperations(client);
 
             /***********************/
             /*** Market Scanners ***/
@@ -169,6 +169,11 @@ namespace Samples
             /*** Market rule     ***/
             /***********************/
             //marketRuleOperations(client);
+
+            /************/
+            /*** RFQ  ***/
+            /************/
+            rfqOperations(client, nextValidId);
 
             //pnl(client);
 
@@ -840,7 +845,7 @@ namespace Samples
             //TestAlgoSamples(client, nextOrderId);
             //Thread.Sleep(30000);
             //! [cancelorder]
-            client.cancelOrder(nextOrderId - 1, "");
+            client.cancelOrder(nextOrderId - 1, OrderSamples.OrderCancelEmpty());
             //! [cancelorder]
             /*** Cancel all orders for all accounts ***/
             //! [reqglobalcancel]
@@ -867,7 +872,7 @@ namespace Samples
             Thread.Sleep(3000);
 
             //! [cancel_order_with_manual_order_cancel_time]
-            client.cancelOrder(nextOrderId - 1, "20220314-19:00:00");
+            client.cancelOrder(nextOrderId - 1, OrderSamples.OrderCancelWithManualTime("20240614-00:00:08"));
             //! [cancel_order_with_manual_order_cancel_time]
 
             //! [pegbest_up_to_mid_order_submission]
@@ -1171,6 +1176,25 @@ namespace Samples
             Order ibkratsOrder = OrderSamples.LimitIBKRATS("BUY", 100, 330);
             client.placeOrder(nextOrderId++, ContractSamples.IBKRATSContract(), ibkratsOrder);
             //! [ibkratssubmit]
+        }
+
+        private static void rfqOperations(EClientSocket client, int nextOrderId)
+        {
+            //! [rfq_submission]
+            client.placeOrder(nextOrderId++, ContractSamples.BondWithCusip(), OrderSamples.RfqEmpty());
+            //! [rfq_submission]
+
+            Thread.Sleep(5000);
+
+            //! [rfq_cancel]
+            client.cancelOrder(nextOrderId - 1, OrderSamples.RfqCancel());
+            //! [rfq_cancel]
+
+            Thread.Sleep(5000);
+
+            //! [rfq_submission]
+            client.placeOrder(nextOrderId++, ContractSamples.BondWithCusip(), OrderSamples.Rfq());
+            //! [rfq_submission]
         }
     }
 }

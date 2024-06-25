@@ -21,6 +21,7 @@ import javax.swing.SwingUtilities;
 import com.ib.client.Contract;
 import com.ib.client.Decimal;
 import com.ib.client.Order;
+import com.ib.client.OrderCancel;
 import com.ib.client.OrderState;
 import com.ib.client.OrderStatus;
 import com.ib.client.OrderType;
@@ -57,6 +58,7 @@ class TicketDlg extends JDialog {
 	private boolean m_editContract;
 	private final Contract m_contract;
 	private final Order m_order;
+	private final OrderCancel m_orderCancel;
 	private final ContractPanel m_contractPanel;
 	private final OrderPanel m_orderPanel;
 	private final AdvisorTicketPanel m_advisorPanel;
@@ -71,10 +73,10 @@ class TicketDlg extends JDialog {
 	private final ConditionsPanel m_conditionPanel;
 
     TicketDlg(Contract contract, Order order) {
-        this(contract, order, false);
+        this(contract, order, null);
     }
 
-    TicketDlg(Contract contract, Order order, boolean cancel) {
+    TicketDlg(Contract contract, Order order, OrderCancel orderCancel) {
 		super( ApiDemo.INSTANCE.frame());
 		
 		if (contract == null) {
@@ -90,6 +92,7 @@ class TicketDlg extends JDialog {
 		
 		m_contract = contract;
 		m_order = order;
+		m_orderCancel = orderCancel;
 		
 		m_contractPanel = new ContractPanel( m_contract);
 		m_pegBenchPanel = new PegBenchPanel(this, m_order,
@@ -106,9 +109,9 @@ class TicketDlg extends JDialog {
 		m_conditionPanel = new ConditionsPanel(this, m_order,
 				c -> lookupContract(ApiDemo.INSTANCE.controller(), c));
 		
-        HtmlButton transmitOrder = new HtmlButton(cancel ? "Cancel Order" : "Transmit Order") {
+        HtmlButton transmitOrder = new HtmlButton(m_orderCancel != null ? "Cancel Order" : "Transmit Order") {
 			@Override public void actionPerformed() {
-                if (cancel) {
+                if (m_orderCancel != null) {
                     onCancelOrder();
                 } else {
                     onTransmitOrder();
@@ -187,10 +190,13 @@ class TicketDlg extends JDialog {
 	}
 
     private void onCancelOrder() {
-        String manualOrderCancelTime = m_orderPanel.m_manualOrderCancelTime.getText();
+        m_orderCancel.manualOrderCancelTime(m_orderPanel.m_manualOrderCancelTime.getText());
+        m_orderCancel.extOperator(m_attribTicketPanel.m_extOperator.getText());
+        m_orderCancel.externalUserId(m_attribTicketPanel.m_externalUserId.getText());
+        m_orderCancel.manualOrderIndicator(!m_attribTicketPanel.m_manualOrderIndicator.getText().isEmpty() ? m_attribTicketPanel.m_manualOrderIndicator.getInt() : Integer.MAX_VALUE);
 
         if (m_order != null) {
-            ApiDemo.INSTANCE.controller().cancelOrder(m_order.orderId(), manualOrderCancelTime, new IOrderCancelHandler() {
+            ApiDemo.INSTANCE.controller().cancelOrder(m_order.orderId(), m_orderCancel, new IOrderCancelHandler() {
                 @Override public void orderStatus(String orderStatus) {
                     ApiDemo.INSTANCE.controller().removeOrderCancelHandler(this);
                     SwingUtilities.invokeLater(() -> dispose());
@@ -453,7 +459,9 @@ class TicketDlg extends JDialog {
 		final UpperField m_trailingPercent = new UpperField();
 		final UpperField m_discretionaryAmt = new UpperField();
 		final UpperField m_algoId = new UpperField();
-		final UpperField m_extOperator = new UpperField();
+		final JTextField m_extOperator = new JTextField();
+        final JTextField m_externalUserId = new JTextField();
+        final UpperField m_manualOrderIndicator = new UpperField();
 		final TCombo<SoftDollarTier> m_softDollarTiers = new TCombo<>();
 
 		final TCombo<OcaType> m_ocaType = new TCombo<>( OcaType.values() );
@@ -498,6 +506,9 @@ class TicketDlg extends JDialog {
 			top.add("OCA group and type", m_ocaGroup, m_ocaType);
 			top.add("Hedge type and param" , m_hedgeType, m_hedgeParam);
 			top.add("Ext operator", m_extOperator);
+			top.add("External User Id", m_externalUserId);
+			top.add("Manual Order Indicator", m_manualOrderIndicator);
+			
 			top.add("Soft dollar tier", m_softDollarTiers);
 			
 			VerticalPanel left = new VerticalPanel();
@@ -555,6 +566,8 @@ class TicketDlg extends JDialog {
 			m_algoId.setText( m_order.algoId() );
 			m_transmit.setSelected( true);
 			m_extOperator.setText(m_order.extOperator());
+			m_externalUserId.setText(m_order.externalUserId());
+			m_manualOrderIndicator.setText(m_order.manualOrderIndicator());
 			m_softDollarTiers.removeAllItems();
 			m_dontUseAutoPriceForHedge.setSelected( m_order.dontUseAutoPriceForHedge());
 			m_omsContainer.setSelected(m_order.isOmsContainer());
@@ -600,7 +613,9 @@ class TicketDlg extends JDialog {
 			m_order.optOutSmartRouting( m_optOutSmartRouting.isSelected() );
 			m_order.algoId( m_algoId.getText() );
 			m_order.transmit( m_transmit.isSelected() );
-			m_order.extOperator(m_extOperator .getText());
+			m_order.extOperator(m_extOperator.getText());
+			m_order.externalUserId(m_externalUserId.getText());
+			m_order.manualOrderIndicator(m_manualOrderIndicator.getInt());
 			m_order.softDollarTier(m_softDollarTiers.getSelectedItem());
 			m_order.dontUseAutoPriceForHedge( m_dontUseAutoPriceForHedge.isSelected() );
 			m_order.isOmsContainer(m_omsContainer.isSelected());

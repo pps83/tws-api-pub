@@ -371,5 +371,11 @@ namespace TWSLib
         [DispId(196)]
         string bondAccruedInterest { get; set; }
 
+        [DispId(197)]
+        string externalUserId { get; set; }
+
+        [DispId(198)]
+        int manualOrderIndicator { get; set; }
+
     }
 }

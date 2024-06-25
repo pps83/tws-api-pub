@@ -52,7 +52,7 @@ public class Testbed {
 		//tickOptionComputations(wrapper.getClient());
 		//optionsOperations(wrapper.getClient());
 		//orderOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
-		contractOperations(wrapper.getClient());
+		//contractOperations(wrapper.getClient());
 		//hedgeSample(wrapper.getClient(), wrapper.getCurrentOrderId());
 		//testAlgoSamples(wrapper.getClient(), wrapper.getCurrentOrderId());
 		//bracketSample(wrapper.getClient(), wrapper.getCurrentOrderId());
@@ -76,6 +76,7 @@ public class Testbed {
 		//financialAdvisorOperations(wrapper.getClient());
 		//realTimeBars(wrapper.getClient());    
 		//wshCalendarOperations(wrapper.getClient());
+		rfqOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
 
 		Thread.sleep(100000);
 		m_client.eDisconnect();
@@ -193,7 +194,7 @@ public class Testbed {
 
 		int cancelID = nextOrderId -1;
 		//! [cancelorder]
-		client.cancelOrder(cancelID, Order.EMPTY_STR);
+		client.cancelOrder(cancelID, new OrderCancel("20240614-00:00:04"));
 		//! [cancelorder]
 
 		//! [reqglobalcancel]
@@ -215,7 +216,7 @@ public class Testbed {
         
         //! [manual_order_cancel_time]
         cancelID = nextOrderId - 1;
-        client.cancelOrder(cancelID, "20220314-19:00:00");
+        client.cancelOrder(cancelID, new OrderCancel("20220314-19:00:00"));
         //! [manual_order_cancel_time]
 
         //! [pegbest_up_to_mid_order_submission]
@@ -1022,4 +1023,23 @@ public class Testbed {
 		//! [ibkratssubmit]
 		
 	}
+
+    private static void rfqOperations(EClientSocket client, int nextOrderId) throws InterruptedException {
+        //! [rfq_submission]
+        client.placeOrder(nextOrderId++, ContractSamples.BondWithCusip(), OrderSamples.RfqEmpty());
+        //! [rfq_submission]
+
+        Thread.sleep(5000);
+
+        int cancelID = nextOrderId - 1;
+        //! [rfq_cancel]
+        client.cancelOrder(cancelID, OrderSamples.RfqCancel());
+        //! [rfq_cancel]
+
+        Thread.sleep(1000);
+
+        //! [rfq_submission]
+        client.placeOrder(nextOrderId++, ContractSamples.BondWithCusip(), OrderSamples.Rfq());
+        //! [rfq_submission]
+    }
 }

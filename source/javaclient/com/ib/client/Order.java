@@ -228,6 +228,9 @@ public class Order {
     private boolean m_professionalCustomer;
     private String  m_bondAccruedInterest;
 
+    private String  m_externalUserId;
+    private int     m_manualOrderIndicator;
+
 	// getters
     public Action  action()                         { return Action.get(m_action); }
     public String  getAction()                      { return m_action; }
@@ -379,6 +382,8 @@ public class Order {
     public String customerAccount()                 { return m_customerAccount; }
     public boolean professionalCustomer()           { return m_professionalCustomer; }
     public String bondAccruedInterest()             { return m_bondAccruedInterest; }
+    public String externalUserId()                  { return m_externalUserId; }
+    public int manualOrderIndicator()               { return m_manualOrderIndicator; }
   
 	// setters
 	public void referenceContractId(int m_referenceContractId)          { this.m_referenceContractId = m_referenceContractId; }
@@ -532,6 +537,8 @@ public class Order {
     public void customerAccount(String v)                               { m_customerAccount = v; }
     public void professionalCustomer(boolean v)                         { m_professionalCustomer = v; }
     public void bondAccruedInterest(String v)                           { m_bondAccruedInterest = v; }
+    public void externalUserId(String v)                                { m_externalUserId = v; }
+    public void manualOrderIndicator(int v)                             { m_manualOrderIndicator = v; }
 
 
     public Order() {
@@ -591,6 +598,8 @@ public class Order {
         m_customerAccount = EMPTY_STR;
         m_professionalCustomer = false;
         m_bondAccruedInterest = EMPTY_STR;
+        m_externalUserId = EMPTY_STR;
+        m_manualOrderIndicator = Integer.MAX_VALUE;
     }
 
     public List<TagValue> algoParams() {
@@ -700,6 +709,7 @@ public class Order {
             || m_midOffsetAtWhole != l_theOther.m_midOffsetAtWhole
             || m_midOffsetAtHalf != l_theOther.m_midOffsetAtHalf
             || m_professionalCustomer != l_theOther.m_professionalCustomer
+            || m_manualOrderIndicator != l_theOther.m_manualOrderIndicator
             ) {
         	return false;
         }
@@ -747,6 +757,7 @@ public class Order {
             || Util.StringCompare(m_manualOrderTime, l_theOther.m_manualOrderTime) != 0 
             || Util.StringCompare(m_customerAccount, l_theOther.m_customerAccount) != 0 
             || Util.StringCompare(m_bondAccruedInterest, l_theOther.m_bondAccruedInterest) != 0 
+            || Util.StringCompare(m_externalUserId, l_theOther.m_externalUserId) != 0 
             ) {
         	return false;
         }

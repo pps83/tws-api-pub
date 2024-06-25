@@ -178,11 +178,6 @@ namespace IBSampleApp
             return contract;
         }
 
-        private string GetManualOrderCancelTime()
-        {
-            return manualOrderCancelTime.Text;
-        }
-
         public void SetOrderContract(Contract contract)
         {
             contractSymbol.Text = contract.Symbol;
@@ -231,6 +226,13 @@ namespace IBSampleApp
             FillPegBestPegMid(order);
 
             return order;
+        }
+
+        private OrderCancel GetOrderCancel()
+        {
+            OrderCancel orderCancel = new OrderCancel();
+            FillExtendedOrderCancelAttributes(orderCancel);
+            return orderCancel;
         }
 
         private void FillConditions(Order order)
@@ -341,6 +343,20 @@ namespace IBSampleApp
             order.Solicited = solicited.Checked;
             order.CustomerAccount = customerAccount.Text;
             order.ProfessionalCustomer = professionalCustomer.Checked;
+
+            order.ExtOperator = extOperator.Text;
+            order.ExternalUserId = externalUserId.Text;
+            if (!manualOrderIndicator.Text.Equals(""))
+                order.ManualOrderIndicator = int.Parse(manualOrderIndicator.Text);
+        }
+
+        private void FillExtendedOrderCancelAttributes(OrderCancel orderCancel)
+        {
+            orderCancel.ManualOrderCancelTime = manualOrderCancelTime.Text;
+            orderCancel.ExtOperator = extOperator.Text;
+            orderCancel.ExternalUserId = externalUserId.Text;
+            if (!manualOrderIndicator.Text.Equals(""))
+                orderCancel.ManualOrderIndicator = int.Parse(manualOrderIndicator.Text);
         }
 
         private void FillVolatilityAttributes(Order order)
@@ -371,7 +387,7 @@ namespace IBSampleApp
         {
             order.FaGroup = faGroup.Text;
             order.FaPercentage = faPercentage.Text;
-            order.FaMethod = (string)((IBType)faMethod.SelectedItem).Value;
+            order.FaMethod = faMethod.SelectedItem != null ? (string)((IBType)faMethod.SelectedItem).Value : "";
         }
 
         private void FillScaleAttributes(Order order)
@@ -710,8 +726,8 @@ namespace IBSampleApp
         private void cancelOrderButton_Click(object sender, EventArgs e)
         {
             Order order = GetOrder();
-            String manualOrderCancelTime = GetManualOrderCancelTime();
-            orderManager.CancelOrder(order, manualOrderCancelTime);
+            OrderCancel orderCancel = GetOrderCancel();
+            orderManager.CancelOrder(order, orderCancel);
             if (orderId != 0)
                 orderId = 0;
             Visible = false;

@@ -1228,6 +1228,7 @@ Friend Class MainForm
     ' data members
     Private m_contractInfo As IBApi.Contract
     Private m_orderInfo As IBApi.Order
+    Private m_orderCancel As IBApi.OrderCancel
     Private m_execFilter As IBApi.ExecutionFilter
     Private m_deltaNeutralContract As IBApi.DeltaNeutralContract
     Private m_mktDataOptions As List(Of IBApi.TagValue)
@@ -1284,6 +1285,7 @@ Friend Class MainForm
 
         m_contractInfo = New IBApi.Contract
         m_orderInfo = New IBApi.Order
+        m_orderCancel = New IBApi.OrderCancel
         m_execFilter = New IBApi.ExecutionFilter
         m_deltaNeutralContract = New IBApi.DeltaNeutralContract
 
@@ -1567,7 +1569,7 @@ Friend Class MainForm
 
         m_dlgOrder.ShowDialog()
         If m_dlgOrder.ok Then
-            m_api.cancelOrder(m_dlgOrder.orderId, m_dlgOrderAttribs.getManualOrderCancelTime)
+            m_api.cancelOrder(m_dlgOrder.orderId, m_orderCancel)
         End If
     End Sub
 
@@ -1594,7 +1596,7 @@ Friend Class MainForm
     ' Sets the extended order attributes
     '--------------------------------------------------------------------------------
     Private Sub cmdExtendedOrderAtribs_Click(sender As Object, e As EventArgs) Handles cmdExtendedOrderAtribs.Click
-        m_dlgOrderAttribs.init(Me, m_orderInfo)
+        m_dlgOrderAttribs.init(Me, m_orderInfo, m_orderCancel)
         m_dlgOrderAttribs.ShowDialog()
         ' nothing to do besides that
     End Sub

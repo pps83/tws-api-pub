@@ -311,9 +311,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_PROFESSIONAL_CUSTOMER = 184;
     protected static final int MIN_SERVER_VER_BOND_ACCRUED_INTEREST = 185;
     protected static final int MIN_SERVER_VER_INELIGIBILITY_REASONS = 186;
+    protected static final int MIN_SERVER_VER_RFQ_FIELDS = 187;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_INELIGIBILITY_REASONS; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_RFQ_FIELDS; // ditto
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler
@@ -1604,8 +1605,9 @@ public abstract class EClient {
         }
         
         if (m_serverVersion < MIN_SERVER_VER_ALGO_ID && !IsEmpty(order.algoId()) ) {
-        		  error(id, EClientErrors.UPDATE_TWS, " It does not support algoId parameter");
-        	}
+            error(id, EClientErrors.UPDATE_TWS, " It does not support algoId parameter");
+            return;
+        }
 
         if (m_serverVersion < MIN_SERVER_VER_SCALE_TABLE) {
             if (!IsEmpty(order.scaleTable()) || !IsEmpty(order.activeStartTime()) || !IsEmpty(order.activeStopTime())) {
@@ -1632,12 +1634,14 @@ public abstract class EClient {
         }
         
         if (m_serverVersion < MIN_SERVER_VER_EXT_OPERATOR && !IsEmpty(order.extOperator()) ) {
-        	error(id, EClientErrors.UPDATE_TWS, " It does not support ext operator");
+            error(id, EClientErrors.UPDATE_TWS, " It does not support ext operator");
+            return;
         }
 
         if (m_serverVersion < MIN_SERVER_VER_SOFT_DOLLAR_TIER && 
-        		(!IsEmpty(order.softDollarTier().name()) || !IsEmpty(order.softDollarTier().value()))) {
-        	error(id, EClientErrors.UPDATE_TWS, " It does not support soft dollar tier");
+                (!IsEmpty(order.softDollarTier().name()) || !IsEmpty(order.softDollarTier().value()))) {
+            error(id, EClientErrors.UPDATE_TWS, " It does not support soft dollar tier");
+            return;
         }
         
 
@@ -1749,6 +1753,12 @@ public abstract class EClient {
                 error(id, EClientErrors.UPDATE_TWS, "  It does not support professional customer parameter");
                 return;
             }
+        }
+
+        if (m_serverVersion < MIN_SERVER_VER_RFQ_FIELDS && 
+                (!IsEmpty(order.externalUserId()) || order.manualOrderIndicator() != Integer.MAX_VALUE)) {
+            error(id, EClientErrors.UPDATE_TWS, " It does not support external user id and manual order indicator parameters");
+            return;
         }
 
         int VERSION = (m_serverVersion < MIN_SERVER_VER_NOT_HELD) ? 27 : 45;
@@ -2225,6 +2235,11 @@ public abstract class EClient {
                b.send(order.professionalCustomer());
            }
 
+           if (m_serverVersion >= MIN_SERVER_VER_RFQ_FIELDS) {
+               b.send(order.externalUserId());
+               b.send(order.manualOrderIndicator());
+           }
+
            closeAndSend(b);
         }
         catch(EClientException e) {
@@ -2311,7 +2326,7 @@ public abstract class EClient {
         }
     }
 
-    public synchronized void cancelOrder( int id, String manualOrderCancelTime) {
+    public synchronized void cancelOrder( int id, OrderCancel orderCancel) {
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -2319,12 +2334,20 @@ public abstract class EClient {
         }
 
         if (m_serverVersion < MIN_SERVER_VER_MANUAL_ORDER_TIME) {
-            if (!IsEmpty(manualOrderCancelTime)) {
+            if (!IsEmpty(orderCancel.manualOrderCancelTime())) {
                 error(id, EClientErrors.UPDATE_TWS, "  It does not support manual order cancel time attribute");
                 return;
             }
         }
 
+        if (m_serverVersion < MIN_SERVER_VER_RFQ_FIELDS) { 
+            if (!IsEmpty(orderCancel.extOperator()) || !IsEmpty(orderCancel.externalUserId()) || orderCancel.manualOrderIndicator() != Integer.MAX_VALUE) {
+                error(id, EClientErrors.UPDATE_TWS, " It does not support ext operator, external user id and manual order indicator parameters");
+                return;
+            }
+        }
+        
+        
         final int VERSION = 1;
 
         // send cancel order msg
@@ -2336,9 +2359,15 @@ public abstract class EClient {
             b.send( id);
 
             if (m_serverVersion >= MIN_SERVER_VER_MANUAL_ORDER_TIME) {
-                b.send(manualOrderCancelTime);
+                b.send(orderCancel.manualOrderCancelTime());
             }
 
+            if (m_serverVersion >= MIN_SERVER_VER_RFQ_FIELDS) {
+                b.send(orderCancel.extOperator());
+                b.send(orderCancel.externalUserId());
+                b.send(orderCancel.manualOrderIndicator());
+            }
+            
             closeAndSend(b);
         }
         catch( EClientException e) {

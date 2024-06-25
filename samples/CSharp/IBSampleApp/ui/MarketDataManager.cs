@@ -113,7 +113,11 @@ namespace IBSampleApp.ui
         {
             DataGridView grid = (DataGridView)uiControl;
 
-            grid[MARKET_DATA_TYPE_INDEX, GetIndex(dataMessage.RequestId)].Value = MarketDataType.get(dataMessage.MarketDataType).Name;
+            int index = GetIndex(dataMessage.RequestId);
+
+            if (index < 0) return;
+
+            grid[MARKET_DATA_TYPE_INDEX, index].Value = MarketDataType.get(dataMessage.MarketDataType).Name;
         }
 
         public bool IsUIUpdateRequired(MarketDataMessage dataMessage)
@@ -127,7 +131,11 @@ namespace IBSampleApp.ui
         {
             DataGridView grid = (DataGridView)uiControl;
 
-            if ((grid[MARKET_DATA_TYPE_INDEX, GetIndex(dataMessage.RequestId)].Value.Equals(MarketDataType.Real_Time.Name)) &&
+            int index = GetIndex(dataMessage.RequestId);
+
+            if (index < 0) return;
+
+            if ((grid[MARKET_DATA_TYPE_INDEX, index].Value.Equals(MarketDataType.Real_Time.Name)) &&
                 (dataMessage.Field == TickType.DELAYED_BID ||
                 dataMessage.Field == TickType.DELAYED_ASK ||
                 dataMessage.Field == TickType.DELAYED_CLOSE ||
@@ -136,7 +144,7 @@ namespace IBSampleApp.ui
                 dataMessage.Field == TickType.DELAYED_HIGH ||
                 dataMessage.Field == TickType.DELAYED_LOW))
             {
-                grid[MARKET_DATA_TYPE_INDEX, GetIndex(dataMessage.RequestId)].Value = MarketDataType.Delayed.Name;
+                grid[MARKET_DATA_TYPE_INDEX, index].Value = MarketDataType.Delayed.Name;
             }
 
             switch (dataMessage.Field)
@@ -145,77 +153,77 @@ namespace IBSampleApp.ui
                 case TickType.DELAYED_BID:
                     {
                         //BID, DELAYED_BID
-                        grid[BID_PRICE_INDEX, GetIndex(dataMessage.RequestId)].Value = Util.DoubleMaxString(dataMessage.Price);
-                        grid[PRE_OPEN_BID, GetIndex(dataMessage.RequestId)].Value = dataMessage.Attribs.PreOpen;
+                        grid[BID_PRICE_INDEX, index].Value = Util.DoubleMaxString(dataMessage.Price);
+                        grid[PRE_OPEN_BID, index].Value = dataMessage.Attribs.PreOpen;
                         break;
                     }
                 case TickType.ASK:
                 case TickType.DELAYED_ASK:
                     {
                         //ASK, DELAYED_ASK
-                        grid[ASK_PRICE_INDEX, GetIndex(dataMessage.RequestId)].Value = Util.DoubleMaxString(dataMessage.Price);
-                        grid[PRE_OPEN_ASK, GetIndex(dataMessage.RequestId)].Value = dataMessage.Attribs.PreOpen;
+                        grid[ASK_PRICE_INDEX, index].Value = Util.DoubleMaxString(dataMessage.Price);
+                        grid[PRE_OPEN_ASK, index].Value = dataMessage.Attribs.PreOpen;
                         break;
                     }
                 case TickType.CLOSE:
                 case TickType.DELAYED_CLOSE:
                     {
                         //CLOSE, DELAYED_CLOSE
-                        grid[CLOSE_PRICE_INDEX, GetIndex(dataMessage.RequestId)].Value = Util.DoubleMaxString(dataMessage.Price);
+                        grid[CLOSE_PRICE_INDEX, index].Value = Util.DoubleMaxString(dataMessage.Price);
                         break;
                     }
                 case TickType.OPEN:
                 case TickType.DELAYED_OPEN:
                     {
                         //OPEN, DELAYED_OPEN
-                        grid[OPEN_PRICE_INDEX, GetIndex(dataMessage.RequestId)].Value = Util.DoubleMaxString(dataMessage.Price);
+                        grid[OPEN_PRICE_INDEX, index].Value = Util.DoubleMaxString(dataMessage.Price);
                         break;
                     }
                 case TickType.LAST:
                 case TickType.DELAYED_LAST:
                     {
                         //LAST, DELAYED_LAST
-                        grid[LAST_PRICE_INDEX, GetIndex(dataMessage.RequestId)].Value = Util.DoubleMaxString(dataMessage.Price);
+                        grid[LAST_PRICE_INDEX, index].Value = Util.DoubleMaxString(dataMessage.Price);
                         break;
                     }
                 case TickType.HIGH:
                 case TickType.DELAYED_HIGH:
                     {
                         //HIGH, DELAYED_HIGH
-                        grid[HIGH_PRICE_INDEX, GetIndex(dataMessage.RequestId)].Value = Util.DoubleMaxString(dataMessage.Price);
+                        grid[HIGH_PRICE_INDEX, index].Value = Util.DoubleMaxString(dataMessage.Price);
                         break;
                     }
                 case TickType.LOW:
                 case TickType.DELAYED_LOW:
                     {
                         //LOW, DELAYED_LOW
-                        grid[LOW_PRICE_INDEX, GetIndex(dataMessage.RequestId)].Value = Util.DoubleMaxString(dataMessage.Price);
+                        grid[LOW_PRICE_INDEX, index].Value = Util.DoubleMaxString(dataMessage.Price);
                         break;
                     }
                 case TickType.ESTIMATED_IPO_MIDPOINT:
                     {
                         //ESTIMATED_IPO_MIDPOINT
-                        grid[ESTIMATED_IPO_MIDPOINT, GetIndex(dataMessage.RequestId)].Value = Util.DoubleMaxString(dataMessage.Price);
+                        grid[ESTIMATED_IPO_MIDPOINT, index].Value = Util.DoubleMaxString(dataMessage.Price);
                         break;
                     }
                 case TickType.FINAL_IPO_LAST:
                     {
                         //FINAL_IPO_LAST
-                        grid[FINAL_IPO_LAST, GetIndex(dataMessage.RequestId)].Value = Util.DoubleMaxString(dataMessage.Price);
+                        grid[FINAL_IPO_LAST, index].Value = Util.DoubleMaxString(dataMessage.Price);
                         break;
                     }
                 case TickType.BID_YIELD:
                 case TickType.DELAYED_YIELD_BID:
                     {
                         //BID_YIELD
-                        grid[BID_YIELD, GetIndex(dataMessage.RequestId)].Value = Util.DoubleMaxString(dataMessage.Price);
+                        grid[BID_YIELD, index].Value = Util.DoubleMaxString(dataMessage.Price);
                         break;
                     }
                 case TickType.ASK_YIELD:
                 case TickType.DELAYED_YIELD_ASK:
                     {
                         //ASK_YIELD
-                        grid[ASK_YIELD, GetIndex(dataMessage.RequestId)].Value = Util.DoubleMaxString(dataMessage.Price);
+                        grid[ASK_YIELD, index].Value = Util.DoubleMaxString(dataMessage.Price);
                         break;
                     }
             }
@@ -225,13 +233,17 @@ namespace IBSampleApp.ui
         {
             DataGridView grid = (DataGridView)uiControl;
 
-            if ((grid[MARKET_DATA_TYPE_INDEX, GetIndex(dataMessage.RequestId)].Value.Equals(MarketDataType.Real_Time.Name)) &&
+            int index = GetIndex(dataMessage.RequestId);
+
+            if (index < 0) return;
+
+            if ((grid[MARKET_DATA_TYPE_INDEX, index].Value.Equals(MarketDataType.Real_Time.Name)) &&
                 (dataMessage.Field == TickType.DELAYED_BID_SIZE ||
                 dataMessage.Field == TickType.DELAYED_ASK_SIZE ||
                 dataMessage.Field == TickType.DELAYED_LAST_SIZE ||
                 dataMessage.Field == TickType.DELAYED_VOLUME))
             {
-                grid[MARKET_DATA_TYPE_INDEX, GetIndex(dataMessage.RequestId)].Value = MarketDataType.Delayed.Name;
+                grid[MARKET_DATA_TYPE_INDEX, index].Value = MarketDataType.Delayed.Name;
             }
             switch (dataMessage.Field)
             {
@@ -239,46 +251,46 @@ namespace IBSampleApp.ui
                 case TickType.DELAYED_BID_SIZE:
                     {
                         //BID SIZE, DELAYED_BID_SIZE
-                        grid[BID_SIZE_INDEX, GetIndex(dataMessage.RequestId)].Value = Util.DecimalMaxString(dataMessage.Size);
+                        grid[BID_SIZE_INDEX, index].Value = Util.DecimalMaxString(dataMessage.Size);
                         break;
                     }
                 case TickType.ASK_SIZE:
                 case TickType.DELAYED_ASK_SIZE:
                     {
                         //ASK SIZE, DELAYED_ASK_SIZE
-                        grid[ASK_SIZE_INDEX, GetIndex(dataMessage.RequestId)].Value = Util.DecimalMaxString(dataMessage.Size);
+                        grid[ASK_SIZE_INDEX, index].Value = Util.DecimalMaxString(dataMessage.Size);
                         break;
                     }
                 case TickType.LAST_SIZE:
                 case TickType.DELAYED_LAST_SIZE:
                     {
                         //LAST_SIZE, DELAYED_LAST_SIZE
-                        grid[LAST_SIZE_INDEX, GetIndex(dataMessage.RequestId)].Value = Util.DecimalMaxString(dataMessage.Size);
+                        grid[LAST_SIZE_INDEX, index].Value = Util.DecimalMaxString(dataMessage.Size);
                         break;
                     }
                 case TickType.VOLUME:
                 case TickType.DELAYED_VOLUME:
                     {
                         //VOLUME, DELAYED_VOLUME
-                        grid[VOLUME_SIZE_INDEX, GetIndex(dataMessage.RequestId)].Value = Util.DecimalMaxString(dataMessage.Size);
+                        grid[VOLUME_SIZE_INDEX, index].Value = Util.DecimalMaxString(dataMessage.Size);
                         break;
                     }
                 case TickType.FUTURES_OPEN_INTEREST:
                     {
                         //FUTURES_OPEN_INTEREST
-                        grid[FUTURES_OPEN_INTEREST_INDEX, GetIndex(dataMessage.RequestId)].Value = Util.DecimalMaxString(dataMessage.Size);
+                        grid[FUTURES_OPEN_INTEREST_INDEX, index].Value = Util.DecimalMaxString(dataMessage.Size);
                         break;
                     }
                 case TickType.AVG_OPT_VOLUME:
                     {
                         //AVG_OPT_VOLUME
-                        grid[AVG_OPT_VOLUME_INDEX, GetIndex(dataMessage.RequestId)].Value = Util.DecimalMaxString(dataMessage.Size);
+                        grid[AVG_OPT_VOLUME_INDEX, index].Value = Util.DecimalMaxString(dataMessage.Size);
                         break;
                     }
                 case TickType.SHORTABLE_SHARES:
                     {
                         //SHORTABLE_SHARES
-                        grid[SHORTABLE_SHARES_INDEX, GetIndex(dataMessage.RequestId)].Value = Util.DecimalMaxString(dataMessage.Size);
+                        grid[SHORTABLE_SHARES_INDEX, index].Value = Util.DecimalMaxString(dataMessage.Size);
                         break;
                     }
             }
@@ -288,18 +300,22 @@ namespace IBSampleApp.ui
         {
             DataGridView grid = (DataGridView)uiControl;
 
+            int index = GetIndex(dataMessage.RequestId);
+
+            if (index < 0) return;
+
             switch (dataMessage.Field)
             {
                 case TickType.ESTIMATED_IPO_MIDPOINT:
                     {
                         //ESTIMATED_IPO_MIDPOINT
-                        grid[ESTIMATED_IPO_MIDPOINT, GetIndex(dataMessage.RequestId)].Value = Util.DoubleMaxString(dataMessage.Price);
+                        grid[ESTIMATED_IPO_MIDPOINT, index].Value = Util.DoubleMaxString(dataMessage.Price);
                         break;
                     }
                 case TickType.FINAL_IPO_LAST:
                     {
                         //FINAL_IPO_LAST
-                        grid[FINAL_IPO_LAST, GetIndex(dataMessage.RequestId)].Value = Util.DoubleMaxString(dataMessage.Price);
+                        grid[FINAL_IPO_LAST, index].Value = Util.DoubleMaxString(dataMessage.Price);
                         break;
                     }
             }

@@ -188,6 +188,9 @@
     <Compile Include="..\client\Order.cs">
       <Link>CSharpApi\Order.cs</Link>
     </Compile>
+    <Compile Include="..\client\OrderCancel.cs">
+      <Link>CSharpApi\OrderCancel.cs</Link>
+    </Compile>
     <Compile Include="..\client\OrderComboLeg.cs">
       <Link>CSharpApi\OrderComboLeg.cs</Link>
     </Compile>

@@ -267,5 +267,8 @@
     <ClInclude Include="IneligibilityReason.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="OrderCancel.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

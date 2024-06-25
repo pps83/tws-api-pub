@@ -270,7 +270,7 @@ class TestApp(TestWrapper, TestClient):
             #self.marketScannersOperations_req()
             #self.fundamentalsOperations_req()
             #self.bulletinsOperations_req()
-            self.contractOperations()
+            #self.contractOperations()
             #self.newsOperations_req()
             #self.miscelaneousOperations()
             #self.linkingOperations()
@@ -286,6 +286,7 @@ class TestApp(TestWrapper, TestClient):
             #self.tickByTickOperations_req()
             #self.whatIfOrderOperations()
             #self.wshCalendarOperations()
+            self.rfqOperations()
             
             print("Executing requests ... finished")
 
@@ -1901,7 +1902,7 @@ class TestApp(TestWrapper, TestClient):
     def orderOperations_cancel(self):
         if self.simplePlaceOid is not None:
             # ! [cancelorder]
-            self.cancelOrder(self.simplePlaceOid, "")
+            self.cancelOrder(self.simplePlaceOid, OrderSamples.CancelOrderEmpty())
             # ! [cancelorder]
             
         # Cancel all orders for all accounts
@@ -1912,7 +1913,7 @@ class TestApp(TestWrapper, TestClient):
         # Cancel limit order with manual order cancel time
         if self.simplePlaceOid is not None:
             # ! [cancel_order_with_manual_order_time]
-            self.cancelOrder(self.simplePlaceOid, "20220303-13:00:00")
+            self.cancelOrder(self.simplePlaceOid, OrderSamples.CancelOrderWithManualTime("20240614-00:00:10"))
             # ! [cancel_order_with_manual_order_time]
 
     def rerouteCFDOperations(self):
@@ -1942,6 +1943,26 @@ class TestApp(TestWrapper, TestClient):
         ibkratsOrder = OrderSamples.LimitIBKRATS("BUY", 100, 330)
         self.placeOrder(self.nextOrderId(), ContractSamples.IBKRATSContract(), ibkratsOrder)
         # ! [ibkratssubmit]
+
+    @printWhenExecuting
+    def rfqOperations(self):
+        # ! [rfq_submission]
+        self.simplePlaceOid = self.nextOrderId()
+        self.placeOrder(self.simplePlaceOid, ContractSamples.BondWithCusip(), OrderSamples.RfqEmpty())
+        # ! [rfq_submission]
+
+        time.sleep(5)
+
+        if self.simplePlaceOid is not None:
+            # ! [rfq_cancel]
+            self.cancelOrder(self.simplePlaceOid, OrderSamples.RfqCancel())
+            # ! [rfq_cancel]
+
+        time.sleep(1)
+
+        # ! [rfq_submission]
+        self.placeOrder(self.nextOrderId(), ContractSamples.BondWithCusip(), OrderSamples.Rfq())
+        # ! [rfq_submission]
 
     @iswrapper
     # ! [execdetails]

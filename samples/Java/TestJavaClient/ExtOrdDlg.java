@@ -18,11 +18,13 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 
 import com.ib.client.Order;
+import com.ib.client.OrderCancel;
 
 import apidemo.util.UpperField;
 
 public class ExtOrdDlg extends JDialog {
     public Order 		m_order = new Order();
+    public OrderCancel  m_orderCancel = new OrderCancel();
     public boolean 		m_rc;
 
     private JTextField 	m_tif = new JTextField( "DAY");
@@ -121,6 +123,9 @@ public class ExtOrdDlg extends JDialog {
     private JTextField  m_midOffsetAtHalf = new JTextField();
     private JTextField  m_customerAccount = new JTextField();
     private JCheckBox   m_professionalCustomer = new JCheckBox("Professional Customer", false);
+    private JTextField  m_extOperator = new JTextField();
+    private JTextField  m_externalUserId = new JTextField();
+    private JTextField  m_manualOrderIndicator = new JTextField();
 
     ExtOrdDlg( OrderDlg owner) {
         super( owner, true);
@@ -314,6 +319,13 @@ public class ExtOrdDlg extends JDialog {
         extOrderDetailsPanel.add(new JLabel("Mid Offset At Half"));
         extOrderDetailsPanel.add(m_midOffsetAtHalf);
         extOrderDetailsPanel.add(m_professionalCustomer);
+        extOrderDetailsPanel.add( new JLabel(""));
+        extOrderDetailsPanel.add(new JLabel("Ext Operator"));
+        extOrderDetailsPanel.add(m_extOperator);
+        extOrderDetailsPanel.add(new JLabel("External User Id"));
+        extOrderDetailsPanel.add(m_externalUserId);
+        extOrderDetailsPanel.add(new JLabel("ManualOrderIndicator"));
+        extOrderDetailsPanel.add(m_manualOrderIndicator);
         
         // add listeners
         m_competeAgainstBestOffsetUpToMid.addItemListener(new ItemListener() {
@@ -443,6 +455,14 @@ public class ExtOrdDlg extends JDialog {
             m_order.midOffsetAtHalf(parseMaxDouble(m_midOffsetAtHalf));
             m_order.customerAccount(m_customerAccount.getText());
             m_order.professionalCustomer(m_professionalCustomer.isSelected());
+            m_order.extOperator(m_extOperator.getText());
+            m_order.externalUserId(m_externalUserId.getText());
+            m_order.manualOrderIndicator(parseMaxInt(m_manualOrderIndicator));
+
+            m_orderCancel.manualOrderCancelTime(m_manualOrderCancelTime.getText());
+            m_orderCancel.extOperator(m_extOperator.getText());
+            m_orderCancel.externalUserId(m_externalUserId.getText());
+            m_orderCancel.manualOrderIndicator(parseMaxInt(m_manualOrderIndicator));
         }
         catch( Exception e) {
             Main.inform( this, "Error - " + e);
@@ -492,10 +512,6 @@ public class ExtOrdDlg extends JDialog {
 
     public String manualOrderTime() {
         return m_manualOrderTime.getText();
-    }
-    
-    public String manualOrderCancelTime() {
-        return m_manualOrderCancelTime.getText();
     }
     
     public String customerAccount() {

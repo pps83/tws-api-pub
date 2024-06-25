@@ -56,11 +56,11 @@ namespace IBSampleApp.ui
             }
         }
 
-        public void CancelOrder(Order order, string manualOrderCancelTime)
+        public void CancelOrder(Order order, OrderCancel orderCancel)
         {
             if (order.OrderId != 0)
             {
-                IBClient.ClientSocket.cancelOrder(order.OrderId, manualOrderCancelTime);
+                IBClient.ClientSocket.cancelOrder(order.OrderId, orderCancel);
             }
         }
 

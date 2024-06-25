@@ -184,6 +184,9 @@
     <Compile Include="..\client\Order.cs">
       <Link>CSharpAPI\Order.cs</Link>
     </Compile>
+    <Compile Include="..\client\OrderCancel.cs">
+      <Link>CSharpAPI\OrderCancel.cs</Link>
+    </Compile>
     <Compile Include="..\client\OrderComboLeg.cs">
       <Link>CSharpAPI\OrderComboLeg.cs</Link>
     </Compile>
@@ -251,6 +254,7 @@
     <Compile Include="ComWrappers\ComHistoricalSession.cs" />
     <Compile Include="ComWrappers\ComList.cs" />
     <Compile Include="ComWrappers\ComNewsProvider.cs" />
+    <Compile Include="ComWrappers\comOrderCancel.cs" />
     <Compile Include="ComWrappers\comOrder.cs" />
     <Compile Include="ComWrappers\comOrderComboLeg.cs" />
     <Compile Include="ComWrappers\comOrderState.cs" />
@@ -273,6 +277,7 @@
     <Compile Include="ControlImpl\IComList.cs" />
     <Compile Include="ControlImpl\IHistoricalSession.cs" />
     <Compile Include="ControlImpl\IHistoricalSessionList.cs" />
+    <Compile Include="ControlImpl\IOrderCancel.cs" />
     <Compile Include="ControlImpl\ISoftDollarTier.cs" />
     <Compile Include="ComWrappers\ComSoftDollarTierList.cs" />
     <Compile Include="ControlImpl\IIneligibilityReason.cs" />

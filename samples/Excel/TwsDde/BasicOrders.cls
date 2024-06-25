@@ -29,9 +29,12 @@ Const orderBaseColumnsEnd = 21 ' index of last column in Order Description
 Const errorColumnIndex = 22 ' index of error column
 Const idColumnIndex = 23 ' index of id column
 Const idCommissionIndex = 34 ' index of commission column
-Const idManualOrderCancelTime = 161 ' index of manual order cancel time column
+Const idManualOrderCancelTime = 160 ' index of manual order cancel time column
+Const idExtOperator = 145 ' index of ext operator column
+Const idExternalUserId = 168 ' index of external user id column
+Const idManualOrderIndicator = 169 ' index of manual order indicator column
 Const orderExtColumnsStart = 46 ' index of first column in Extended Order Attributes
-Const orderExtColumnsEnd = 167 ' index of last column in Extended Order Attributes
+Const orderExtColumnsEnd = 169 ' index of last column in Extended Order Attributes
 
 ' rows
 Const dataStartRowIndex = 10 ' starting row of data
@@ -175,6 +178,7 @@ End Sub
 ' ========================================================
 Sub cancelOrder()
     Dim server As String, id As String, manualOrderCancelTime As String, i As Integer, row As Range, lastRowIndex As Integer
+    Dim extOperator As String, externalUserId As String, manualOrderIndicator As String
     
     server = util.getServerVal(STR_SHEET_NAME, CELL_SERVER_NAME)
     If server = util.STR_EMPTY Then Exit Sub
@@ -187,8 +191,11 @@ Sub cancelOrder()
             
             id = .Cells(row.row, idColumnIndex).value
             manualOrderCancelTime = .Cells(row.row, idManualOrderCancelTime).value
+            extOperator = .Cells(row.row, idExtOperator).value
+            externalUserId = .Cells(row.row, idExternalUserId).value
+            manualOrderIndicator = .Cells(row.row, idManualOrderIndicator).value
             
-            util.sendRequest server, STR_CANCELORDER, id & util.QMARK & manualOrderCancelTime
+            util.sendRequest server, STR_CANCELORDER, id & util.QMARK & manualOrderCancelTime & util.UNDERSCORE & extOperator & util.UNDERSCORE & externalUserId & util.UNDERSCORE & manualOrderIndicator
             
 Continue:
         Next row

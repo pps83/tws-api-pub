@@ -856,7 +856,7 @@ public class ApiController implements EWrapper {
 		sendEOM();
 	}
 
-    public void cancelOrder(int orderId, String manualOrderCancelTime, final IOrderCancelHandler orderCancelHandler) {
+    public void cancelOrder(int orderId, OrderCancel orderCancel, final IOrderCancelHandler orderCancelHandler) {
 		if (!checkConnection())
 			return;
 
@@ -864,7 +864,7 @@ public class ApiController implements EWrapper {
             m_orderCancelHandlers.put( orderId, orderCancelHandler);
         }
 
-        m_client.cancelOrder( orderId, manualOrderCancelTime);
+        m_client.cancelOrder( orderId, orderCancel);
 		sendEOM();
 	}
 

@@ -378,12 +378,14 @@ namespace TWSLib
         [DispId(239)]
         void reqUserInfo(int reqId);
         [DispId(240)]
-        void cancelOrder(int reqId, string manualOrderCancelTime);
+        void cancelOrder(int reqId, IOrderCancel orderCancel);
         [DispId(241)]
         IWshEventData createWshEventData();
         [DispId(242)]
         void exerciseOptionsEx(int tickerId, IContract contract, int exerciseAction,
            int exerciseQuantity, string account, int @override, string manualOrderTime, string customerAccount, bool professionalCustomer);
+        [DispId(243)]
+        IOrderCancel createOrderCancel();
         #endregion
     }
 }

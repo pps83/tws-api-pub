@@ -20,6 +20,7 @@ import javax.swing.table.AbstractTableModel;
 import com.ib.client.Contract;
 import com.ib.client.Decimal;
 import com.ib.client.Order;
+import com.ib.client.OrderCancel;
 import com.ib.client.OrderState;
 import com.ib.client.OrderStatus;
 import com.ib.client.OrderType;
@@ -126,8 +127,10 @@ public class OrdersPanel extends JPanel {
 
     protected void onCancelOrder() {
         OrderRow order = getSelectedOrder();
+        OrderCancel orderCancel = new OrderCancel();
+
         if (order != null) {
-            TicketDlg dlg = new TicketDlg( order.m_contract, order.m_order, true);
+            TicketDlg dlg = new TicketDlg( order.m_contract, order.m_order, orderCancel);
             dlg.setVisible( true);
         }
     }

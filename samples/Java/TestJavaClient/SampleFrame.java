@@ -842,7 +842,7 @@ class SampleFrame extends JFrame implements EWrapper {
         }
 
         // cancel order
-        m_client.cancelOrder( m_orderDlg.id(), m_extOrdDlg.manualOrderCancelTime() );
+        m_client.cancelOrder( m_orderDlg.id(), m_orderDlg.m_orderCancel);
     }
 
     private void onExtendedOrder() {
@@ -854,6 +854,9 @@ class SampleFrame extends JFrame implements EWrapper {
 
         // Copy over the extended order details
         copyExtendedOrderDetails( m_orderDlg.m_order, m_extOrdDlg.m_order);
+        
+        // Copy over the extended order cancel details
+        copyExtendedOrderCancelDetails( m_orderDlg.m_orderCancel, m_extOrdDlg.m_orderCancel);
     }
 
     private void onReqAcctData() {
@@ -1571,6 +1574,18 @@ class SampleFrame extends JFrame implements EWrapper {
         destOrder.midOffsetAtHalf(srcOrder.midOffsetAtHalf());
         destOrder.customerAccount(srcOrder.customerAccount());
         destOrder.professionalCustomer(srcOrder.professionalCustomer());
+        
+        destOrder.professionalCustomer(srcOrder.professionalCustomer());
+        destOrder.extOperator(srcOrder.extOperator());
+        destOrder.externalUserId(srcOrder.externalUserId());
+        destOrder.manualOrderIndicator(srcOrder.manualOrderIndicator());
+    }
+
+    private static void copyExtendedOrderCancelDetails(OrderCancel destOrderCancel, OrderCancel srcOrderCancel) {
+        destOrderCancel.manualOrderCancelTime(srcOrderCancel.manualOrderCancelTime());
+        destOrderCancel.extOperator(srcOrderCancel.extOperator());
+        destOrderCancel.externalUserId(srcOrderCancel.externalUserId());
+        destOrderCancel.manualOrderIndicator(srcOrderCancel.manualOrderIndicator());
     }
 
     public void position(String account, Contract contract, Decimal pos, double avgCost) {

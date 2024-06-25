@@ -8,6 +8,7 @@
 #include <vector>
 
 struct Order;
+struct OrderCancel;
 class OrderCondition;
 
 class OrderSamples {
@@ -69,6 +70,11 @@ public:
 	static Order PegBestOrder(std::string action, Decimal quantity, double limitPrice, int minTradeQty, int minCompeteSize, double competeAgainstBestOffset);
 	static Order PegMidOrder(std::string action, Decimal quantity, double limitPrice, int minTradeQty, double midOffsetAtWhole, double midOffsetAtHalf);
 	static Order LimitOrderWithCustomerAccount(std::string action, Decimal quantity, double limitPrice, std::string customerAccount);
+	static OrderCancel OrderCancelEmpty();
+	static OrderCancel OrderCancelWithManualTime(std::string manualOrderCancelTime);
+	static Order Rfq();
+	static Order RfqEmpty();
+	static OrderCancel RfqCancel();
 };
 
 #endif

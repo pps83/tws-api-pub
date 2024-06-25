@@ -139,5 +139,6 @@ namespace IBApi
         public const int MIN_SERVER_VER_PROFESSIONAL_CUSTOMER = 184;
         public const int MIN_SERVER_VER_BOND_ACCRUED_INTEREST = 185;
         public const int MIN_SERVER_VER_INELIGIBILITY_REASONS = 186;
+        public const int MIN_SERVER_VER_RFQ_FIELDS = 187;
     }
 }

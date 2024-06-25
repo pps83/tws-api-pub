@@ -106,7 +106,7 @@ Module MainModule
         '***************************
         '** Contract information ***
         '***************************
-        contractOperations(client)
+        'contractOperations(client)
 
         '**********************
         '** Market Scanners ***
@@ -204,6 +204,11 @@ Module MainModule
         '** WSH Calendar ***
         '*******************
         'wshCalendarOperations(client)
+
+        '**********
+        '** RFQ ***
+        '**********
+        rfqOperations(client, nextValidId)
 
         Thread.Sleep(15000)
         Console.WriteLine("Done")
@@ -770,7 +775,7 @@ Module MainModule
 
         'Thread.Sleep(3000)
         '! [cancelorder]
-        client.cancelOrder(nextOrderId - 1, "")
+        client.cancelOrder(nextOrderId - 1, OrderSamples.OrderCancelEmpty())
         '! [cancelorder]
         '** Cancel all orders for all accounts ***
         '! [reqglobalcancel]
@@ -794,7 +799,7 @@ Module MainModule
         '! [order_submission_with_manual_order_time]
         Thread.Sleep(3000)
         '! [cancel_order_with_manual_order_cancel_time]
-        client.cancelOrder(nextOrderId - 1, "20220314-19:00:00")
+        client.cancelOrder(nextOrderId - 1, OrderSamples.OrderCancelWithManualTime("20240614-00:00:09"))
         '! [cancel_order_with_manual_order_cancel_time]
 
         '! [pegbest_up_to_mid_order_submission]]
@@ -1184,13 +1189,30 @@ Module MainModule
         client.placeOrder(increment(nextOrderId), ContractSamples.BondWithCusip(), OrderSamples.WhatIfLimitOrder("BUY", 100, 20))
         '! [whatiforder]
     End Sub
-	
-	Private Sub ibkratsSample(client As EClientSocket, nextOrderId As Integer)
 
+    Private Sub ibkratsSample(client As EClientSocket, nextOrderId As Integer)
         '! [ibkratssubmit]
         Dim ibkratsOrder As Order = OrderSamples.LimitIBKRATS("BUY", 100, 330)
         client.placeOrder(increment(nextOrderId), ContractSamples.IBKRATSContract(), ibkratsOrder)
         '! [ibkratssubmit]
+    End Sub
+
+    Private Sub rfqOperations(client As EClientSocket, nextOrderId As Integer)
+        '! [rfq_submission]
+        client.placeOrder(increment(nextOrderId), ContractSamples.BondWithCusip(), OrderSamples.RfqEmpty())
+        '! [rfq_submission]
+
+        'Thread.Sleep(5000)
+
+        '! [rfq_cancel]
+        client.cancelOrder(nextOrderId - 1, OrderSamples.RfqCancel())
+        '! [rfq_cancel]
+
+        Thread.Sleep(1000)
+
+        '! [rfq_submission]
+        client.placeOrder(increment(nextOrderId), ContractSamples.BondWithCusip(), OrderSamples.Rfq())
+        '! [rfq_submission]
     End Sub
 
 End Module

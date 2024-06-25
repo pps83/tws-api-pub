@@ -149,6 +149,8 @@ Public Enum ExtendedOrderAttributesColumns
     Col_MID_OFFSET_AT_HALF
     Col_CUSTOMER_ACCOUNT
     Col_PROFESSIONAL_CUSTOMER
+    Col_EXTERNAL_USER_ID
+    Col_MANUAL_ORDER_INDICATOR
 End Enum
 
 ' other constants
@@ -168,13 +170,18 @@ Public Sub CancelOrders(orderStatusTable As Range, extendedOrderAttributesTable 
     
     Dim i As Long
     Dim row As Object
-    Dim manualOrderCancelTime As String
+    Dim orderCancel As TWSLib.IOrderCancel
+    Set orderCancel = Api.Tws.createOrderCancel()
+    
     For Each row In Selection.Rows
         i = row.row - orderStatusTable.Rows(1).row + 1
-        manualOrderCancelTime = Util.SetNonEmptyValue(extendedOrderAttributesTable(i, Col_MANUAL_ORDER_CANCEL_TIME).value, manualOrderCancelTime)
+        orderCancel.manualOrderCancelTime = Util.SetNonEmptyValue(extendedOrderAttributesTable(i, Col_MANUAL_ORDER_CANCEL_TIME).value, orderCancel.manualOrderCancelTime)
+        orderCancel.extOperator = Util.SetNonEmptyValue(extendedOrderAttributesTable(i, Col_EXT_OPERATOR).value, orderCancel.extOperator)
+        orderCancel.externalUserId = Util.SetNonEmptyValue(extendedOrderAttributesTable(i, Col_EXTERNAL_USER_ID).value, orderCancel.externalUserId)
+        orderCancel.manualOrderIndicator = Util.SetNonEmptyValue(extendedOrderAttributesTable(i, Col_MANUAL_ORDER_INDICATOR).value, orderCancel.manualOrderIndicator)
         
         If orderStatusTable(i, Col_ORDERSTATUS).value <> "" Then
-            Api.Tws.CancelOrder orderStatusTable(i, Col_ORDERID).value, manualOrderCancelTime
+            Api.Tws.CancelOrder orderStatusTable(i, Col_ORDERID).value, orderCancel
 
             orderStatusTable(i, Col_ORDERSTATUS).value = STR_ORDER_CANCELLED
         End If
@@ -409,6 +416,8 @@ Private Sub PlaceModifyOrder( _
         .midOffsetAtHalf = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_MID_OFFSET_AT_HALF).value, .midOffsetAtHalf)
         .customerAccount = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_CUSTOMER_ACCOUNT).value, .customerAccount)
         .professionalCustomer = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_PROFESSIONAL_CUSTOMER).value, .professionalCustomer)
+        .externalUserId = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_EXTERNAL_USER_ID).value, .externalUserId)
+        .manualOrderIndicator = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_MANUAL_ORDER_INDICATOR).value, .manualOrderIndicator)
     End With
 
     ' combo legs

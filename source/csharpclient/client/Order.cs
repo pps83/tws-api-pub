@@ -787,6 +787,16 @@ namespace IBApi
          */
         public string BondAccruedInterest { get; set; }
 
+        /**
+         * @brief External User Id
+         */
+        public string ExternalUserId { get; set; }
+
+        /**
+         * @brief Manual Order Indicator
+         */
+        public int ManualOrderIndicator { get; set; }
+
         public Order()
         {
             LmtPrice = double.MaxValue;
@@ -872,6 +882,8 @@ namespace IBApi
             CustomerAccount = EMPTY_STR;
             ProfessionalCustomer = false;
             BondAccruedInterest = EMPTY_STR;
+            ExternalUserId = EMPTY_STR;
+            ManualOrderIndicator = int.MaxValue;
         }
 
         // Note: Two orders can be 'equivalent' even if all fields do not match. This function is not intended to be used with Order objects returned from TWS.
@@ -965,7 +977,8 @@ namespace IBApi
                 CompeteAgainstBestOffset != l_theOther.CompeteAgainstBestOffset ||
                 MidOffsetAtWhole != l_theOther.MidOffsetAtWhole ||
                 MidOffsetAtHalf != l_theOther.MidOffsetAtHalf ||
-                ProfessionalCustomer != l_theOther.ProfessionalCustomer)
+                ProfessionalCustomer != l_theOther.ProfessionalCustomer ||
+                ManualOrderIndicator != l_theOther.ManualOrderIndicator)
             {
                 return false;
             }
@@ -1007,7 +1020,8 @@ namespace IBApi
                 Util.StringCompare(AdvancedErrorOverride, l_theOther.AdvancedErrorOverride) != 0 ||
                 Util.StringCompare(ManualOrderTime, l_theOther.ManualOrderTime) != 0 ||
                 Util.StringCompare(CustomerAccount, l_theOther.CustomerAccount) != 0 ||
-                Util.StringCompare(BondAccruedInterest, l_theOther.BondAccruedInterest) != 0)
+                Util.StringCompare(BondAccruedInterest, l_theOther.BondAccruedInterest) != 0 ||
+                Util.StringCompare(ExternalUserId, l_theOther.ExternalUserId) != 0)
             {
                 return false;
             }
@@ -1172,6 +1186,8 @@ namespace IBApi
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(CustomerAccount);
             hashCode *= -1521134295 + ProfessionalCustomer.GetHashCode();
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(BondAccruedInterest);
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(ExternalUserId);
+            hashCode *= -1521134295 + ManualOrderIndicator.GetHashCode();
 
             return hashCode;
         }

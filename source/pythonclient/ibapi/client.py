@@ -32,6 +32,7 @@ from ibapi.errors import (
 from ibapi.execution import ExecutionFilter
 from ibapi.message import OUT
 from ibapi.order import Order, COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID
+from ibapi.order_cancel import OrderCancel
 from ibapi.scanner import ScannerSubscription
 from ibapi.server_versions import (
     MIN_SERVER_VER_OPTIONAL_CAPABILITIES,
@@ -116,7 +117,8 @@ from ibapi.server_versions import (
     MIN_SERVER_VER_USER_INFO,
     MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS,
     MIN_SERVER_VER_CUSTOMER_ACCOUNT,
-    MIN_SERVER_VER_PROFESSIONAL_CUSTOMER
+    MIN_SERVER_VER_PROFESSIONAL_CUSTOMER,
+    MIN_SERVER_VER_RFQ_FIELDS
 )
 
 from ibapi.utils import ClientException, log_
@@ -1592,6 +1594,17 @@ class EClient(object):
             )
             return
 
+        if (
+            self.serverVersion() < MIN_SERVER_VER_RFQ_FIELDS
+            and (order.externalUserId or order.manualOrderIndicator != UNSET_INTEGER)
+        ):
+            self.wrapper.error(
+                orderId,
+                UPDATE_TWS.code(),
+                UPDATE_TWS.msg() + "  It does not support external user id and manual order indicator parameters",
+            )
+            return
+
         try:
             VERSION = 27 if (self.serverVersion() < MIN_SERVER_VER_NOT_HELD) else 45
 
@@ -2023,6 +2036,10 @@ class EClient(object):
             if self.serverVersion() >= MIN_SERVER_VER_PROFESSIONAL_CUSTOMER:
                 flds.append(make_field(order.professionalCustomer))
 
+            if self.serverVersion() >= MIN_SERVER_VER_RFQ_FIELDS:
+                flds.append(make_field(order.externalUserId))
+                flds.append(make_field(order.manualOrderIndicator))
+
             msg = "".join(flds)
 
         except ClientException as ex:
@@ -2031,7 +2048,7 @@ class EClient(object):
 
         self.sendMsg(msg)
 
-    def cancelOrder(self, orderId: OrderId, manualCancelOrderTime: str):
+    def cancelOrder(self, orderId: OrderId, orderCancel: OrderCancel):
         """Call this function to cancel an order.
 
         orderId:OrderId - The order ID that was specified previously in the call
@@ -2045,13 +2062,24 @@ class EClient(object):
 
         if (
             self.serverVersion() < MIN_SERVER_VER_MANUAL_ORDER_TIME
-            and manualCancelOrderTime
+            and orderCancel.manualOrderCancelTime
         ):
             self.wrapper.error(
                 orderId,
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + "  It does not support manual order cancel time attribute",
+            )
+            return
+
+        if (
+            self.serverVersion() < MIN_SERVER_VER_RFQ_FIELDS
+            and (orderCancel.extOperator or orderCancel.externalUserId or orderCancel.manualOrderIndicator != UNSET_INTEGER) 
+        ):
+            self.wrapper.error(
+                orderId,
+                UPDATE_TWS.code(),
+                UPDATE_TWS.msg() + "  It does not support ext operator, external user id and manual order indicator parameters",
             )
             return
 
@@ -2064,7 +2092,12 @@ class EClient(object):
             flds += [make_field(orderId)]
 
             if self.serverVersion() >= MIN_SERVER_VER_MANUAL_ORDER_TIME:
-                flds += [make_field(manualCancelOrderTime)]
+                flds += [make_field(orderCancel.manualOrderCancelTime)]
+
+            if self.serverVersion() >= MIN_SERVER_VER_RFQ_FIELDS:
+                flds += [make_field(orderCancel.extOperator)]
+                flds += [make_field(orderCancel.externalUserId)]
+                flds += [make_field(orderCancel.manualOrderIndicator)]
 
             msg = "".join(flds)
 

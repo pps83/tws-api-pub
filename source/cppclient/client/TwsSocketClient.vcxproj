@@ -295,6 +295,7 @@
     <ClInclude Include="MarginCondition.h" />
     <ClInclude Include="NewsProvider.h" />
     <ClInclude Include="OperatorCondition.h" />
+    <ClInclude Include="OrderCancel.h" />
     <ClInclude Include="OrderCondition.h" />
     <ClInclude Include="PercentChangeCondition.h" />
     <ClInclude Include="platformspecific.h" />

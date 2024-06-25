@@ -320,6 +320,12 @@ void TestCppClient::processMessages()
 			break;
 		case ST_WSH_ACK:
 			break;
+		case ST_RFQOPERATIONS:
+			rfqOperations();
+			break;
+		case ST_RFQOPERATIONS_ACK:
+			break;
+
 		case ST_PING:
 			reqCurrentTime();
 			break;
@@ -870,7 +876,7 @@ void TestCppClient::orderOperations()
 
 	/*** Cancel one order ***/
 	//! [cancelorder]
-	m_pClient->cancelOrder(m_orderId-1, "");
+	m_pClient->cancelOrder(m_orderId-1, OrderSamples::OrderCancelEmpty());
 	//! [cancelorder]
 	
 	/*** Cancel all orders for all accounts ***/
@@ -896,7 +902,7 @@ void TestCppClient::orderOperations()
 	//! [manual_order_time]
 
 	//! [manual_order_cancel_time]
-	m_pClient->cancelOrder(m_orderId - 1, "20220314-19:00:00");
+	m_pClient->cancelOrder(m_orderId - 1, OrderSamples::OrderCancelWithManualTime("20240614-00:00:05"));
 	//! [manual_order_cancel_time]
 
 	//! [pegbest_up_to_mid_order_submission]
@@ -1462,6 +1468,27 @@ void TestCppClient::wshCalendarOperations() {
 	m_state = ST_WSH_ACK;
 }
 
+void TestCppClient::rfqOperations()
+{
+	//! [rfq_submission]
+	m_pClient->placeOrder(m_orderId++, ContractSamples::BondWithCusip(), OrderSamples::RfqEmpty());
+	//! [rfq_submission]
+
+	std::this_thread::sleep_for(std::chrono::seconds(5));
+
+	//! [rfq_cancel]
+	m_pClient->cancelOrder(m_orderId - 1, OrderSamples::RfqCancel());
+	//! [rfq_cancel]
+
+	std::this_thread::sleep_for(std::chrono::seconds(1));
+
+	//! [rfq_submission]
+	//m_pClient->placeOrder(m_orderId++, ContractSamples::BondWithCusip(), OrderSamples::Rfq());
+	//! [rfq_submission]
+
+	m_state = ST_RFQOPERATIONS_ACK;
+}
+
 //! [nextvalidid]
 void TestCppClient::nextValidId( OrderId orderId)
 {
@@ -1482,7 +1509,7 @@ void TestCppClient::nextValidId( OrderId orderId)
 	//m_state = ST_REALTIMEBARS;
 	//m_state = ST_MARKETDATATYPE;
 	//m_state = ST_HISTORICALDATAREQUESTS;
-	m_state = ST_CONTRACTOPERATION;
+	//m_state = ST_CONTRACTOPERATION;
 	//m_state = ST_MARKETSCANNERS;
 	//m_state = ST_FUNDAMENTALS;
 	//m_state = ST_BULLETINS;
@@ -1512,6 +1539,7 @@ void TestCppClient::nextValidId( OrderId orderId)
 	//m_state = ST_PING;
 	//m_state = ST_WHATIFSAMPLES;
 	//m_state = ST_WSH;
+	m_state = ST_RFQOPERATIONS;
 }
 
 

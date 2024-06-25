@@ -1637,6 +1637,14 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
         return;
     }
 
+    if (m_serverVersion < MIN_SERVER_VER_RFQ_FIELDS) {
+        if (!order.externalUserId.empty() || order.manualOrderIndicator != UNSET_INTEGER) {
+            m_pEWrapper->error(id, UPDATE_TWS.code(), UPDATE_TWS.msg() +
+                "  It does not support external user id and manual order indicator parameters", "");
+            return;
+        }
+    }
+
     std::stringstream msg;
     prepareBuffer( msg);
 
@@ -2101,6 +2109,11 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
         if (m_serverVersion >= MIN_SERVER_VER_PROFESSIONAL_CUSTOMER) {
             ENCODE_FIELD(order.professionalCustomer);
         }
+
+        if (m_serverVersion >= MIN_SERVER_VER_RFQ_FIELDS) {
+            ENCODE_FIELD(order.externalUserId);
+            ENCODE_FIELD(order.manualOrderIndicator);
+        }
     }
     catch (EClientException& ex) {
         m_pEWrapper->error(id, ex.error().code(), ex.error().msg() + ex.text(), "");
@@ -2110,7 +2123,7 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
     closeAndSend(msg.str());
 }
 
-void EClient::cancelOrder( OrderId id, const std::string& manualOrderCancelTime)
+void EClient::cancelOrder(OrderId id, const OrderCancel& orderCancel)
 {
     // not connected?
     if( !isConnected()) {
@@ -2118,9 +2131,17 @@ void EClient::cancelOrder( OrderId id, const std::string& manualOrderCancelTime)
         return;
     }
 
-    if (m_serverVersion < MIN_SERVER_VER_MANUAL_ORDER_TIME && !manualOrderCancelTime.empty()) {
+    if (m_serverVersion < MIN_SERVER_VER_MANUAL_ORDER_TIME && !orderCancel.manualOrderCancelTime.empty()) {
         m_pEWrapper->error(id, UPDATE_TWS.code(), UPDATE_TWS.msg() + " It does not support manual order cancel time attribute", "");
         return;
+    }
+
+    if (m_serverVersion < MIN_SERVER_VER_RFQ_FIELDS) {
+        if (!orderCancel.extOperator.empty() || !orderCancel.externalUserId.empty() || orderCancel.manualOrderIndicator != UNSET_INTEGER) {
+            m_pEWrapper->error(id, UPDATE_TWS.code(), UPDATE_TWS.msg() +
+                "  It does not support ext operator, external user id and manual order indicator parameters", "");
+            return;
+        }
     }
 
     // send cancel order msg
@@ -2135,7 +2156,13 @@ void EClient::cancelOrder( OrderId id, const std::string& manualOrderCancelTime)
         ENCODE_FIELD( id);
 
         if (m_serverVersion >= MIN_SERVER_VER_MANUAL_ORDER_TIME) {
-            ENCODE_FIELD(manualOrderCancelTime);
+            ENCODE_FIELD(orderCancel.manualOrderCancelTime);
+        }
+
+        if (m_serverVersion >= MIN_SERVER_VER_RFQ_FIELDS) {
+            ENCODE_FIELD(orderCancel.extOperator);
+            ENCODE_FIELD(orderCancel.externalUserId);
+            ENCODE_FIELD(orderCancel.manualOrderIndicator);
         }
     }
     catch (EClientException& ex) {

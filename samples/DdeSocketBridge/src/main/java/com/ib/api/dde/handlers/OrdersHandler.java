@@ -35,6 +35,7 @@ import com.ib.client.Contract;
 import com.ib.client.Decimal;
 import com.ib.client.EClientSocket;
 import com.ib.client.Order;
+import com.ib.client.OrderCancel;
 import com.ib.client.OrderComboLeg;
 import com.ib.client.OrderCondition;
 import com.ib.client.OrderConditionType;
@@ -176,8 +177,8 @@ public class OrdersHandler extends BaseHandler {
     /** Method sends cancel order request to TWS */
     public byte[] handleCancelOrderRequest(String requestStr) {
         CancelOrderRequest request = m_requestParser.parseCancelOrderRequest(requestStr);
-        System.out.println("Cancelling order: id=" + request.requestId() + " manualOrderCancelTime=" + request.manualOrderCancelTime());
-        clientSocket().cancelOrder(request.requestId(), request.manualOrderCancelTime()); 
+        System.out.println("Cancelling order: id=" + request.requestId() + " manualOrderCancelTime=" + request.orderCancel().manualOrderCancelTime());
+        clientSocket().cancelOrder(request.requestId(), request.orderCancel()); 
         return null;
     }
 
@@ -472,12 +473,25 @@ public class OrdersHandler extends BaseHandler {
             if (messageTokens.length > 0) {
                 requestId = parseRequestId(messageTokens[0]);
             }
-            String manualOrderCancelTime = RequestParser.EMPTY_STR;
+            OrderCancel orderCancel = new OrderCancel();
+            String messageParamsStr = "";
             if (messageTokens.length > 1) {
-            	manualOrderCancelTime = messageTokens[1];
+                messageParamsStr = messageTokens[1];
+                String[] messageParams = messageParamsStr.split(PARAM_SEPARATOR);
+                if (messageParams.length > 0) {
+                    orderCancel.manualOrderCancelTime(messageParams[0]);
+                }
+                if (messageParams.length > 1) {
+                    orderCancel.extOperator(messageParams[1]);
+                }
+                if (messageParams.length > 2) {
+                    orderCancel.externalUserId(messageParams[2]);
+                }
+                if (messageParams.length > 3) {
+                    orderCancel.manualOrderIndicator(getIntFromString(messageParams[3]));
+                }
             }
-
-            return new CancelOrderRequest(requestId, manualOrderCancelTime, requestStr);
+            return new CancelOrderRequest(requestId, orderCancel, requestStr);
         }
 
         /** Method parses DDE request string to OrderStatusRequest */
@@ -905,7 +919,12 @@ public class OrdersHandler extends BaseHandler {
             if (Utils.isNotNull(table2.get(121))) {
                 order.professionalCustomer(getBooleanFromString(table2.get(121)));
             }
-            
+            if (Utils.isNotNull(table2.get(122))) {
+                order.externalUserId(table2.get(122));
+            }
+            if (Utils.isNotNull(table2.get(123))) {
+                order.manualOrderIndicator(getIntFromString(table2.get(123)));
+            }
             return order;
         }
 

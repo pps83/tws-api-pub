@@ -167,9 +167,9 @@ namespace TWSLib
         }
 
 
-        void ITws.cancelOrder(int id, string manualOrderCancelTime)
+        void ITws.cancelOrder(int id, IOrderCancel orderCancel)
         {
-            socket.cancelOrder(id, manualOrderCancelTime);
+            socket.cancelOrder(id, (OrderCancel)(orderCancel as ComOrderCancel));
         }
 
 
@@ -890,6 +890,8 @@ namespace TWSLib
         ITagValueList ITws.createTagValueList() { return new ComTagValueList(); }
 
         IOrderComboLegList ITws.createOrderComboLegList() { return new ComOrderComboLegList(); }
+
+        IOrderCancel ITws.createOrderCancel() { return new ComOrderCancel(); }
 
 
         void ITws.verifyRequest(string apiName, string apiVersion)

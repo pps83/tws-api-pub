@@ -9,6 +9,7 @@ from ibapi.common import * # @UnusedWildImport
 from ibapi.tag_value import TagValue
 from ibapi import order_condition
 from ibapi.order_condition import * # @UnusedWildImport
+from ibapi.order_cancel import OrderCancel
 from decimal import Decimal
 
 
@@ -1195,6 +1196,50 @@ class OrderSamples:
         order.customerAccount = customerAccount
         # ! [limit_order_with_customer_account]
         return order
+
+    @staticmethod
+    def CancelOrderEmpty():
+        # ! [cancel_order_empty]
+        orderCancel = OrderCancel()
+        # ! [cancel_order_empty]
+        return orderCancel
+
+    @staticmethod
+    def CancelOrderWithManualTime(manualOrderCancelTime: str):
+        # ! [cancel_order_with_manual_time]
+        orderCancel = OrderCancel()
+        orderCancel.manualOrderCancelTime = manualOrderCancelTime
+        # ! [cancel_order_with_manual_time]
+        return orderCancel
+    
+    @staticmethod
+    def Rfq():
+        # ! [rfq]
+        order = OrderSamples.RfqEmpty()
+        order.extOperator = "Ext Operator 1"
+        order.externalUserId = "External User Id 1"
+        order.manualOrderIndicator = 1
+        # ! [rfq]
+        return order
+    
+    @staticmethod
+    def RfqEmpty():
+        # ! [rfq_empty]
+        order = Order()
+        order.orderType = "QUOTE"
+        order.totalQuantity = Decimal("1")
+        # ! [rfq_empty]
+        return order
+
+    @staticmethod
+    def RfqCancel():
+        # ! [rfq_cancel]
+        orderCancel = OrderCancel()
+        orderCancel.extOperator = "Ext Operator 2"
+        orderCancel.externalUserId = "External User Id 2"
+        orderCancel.manualOrderIndicator = 1
+        # ! [rfq_cancel]
+        return orderCancel
 
 def Test():
     os = OrderSamples() # @UnusedVariable

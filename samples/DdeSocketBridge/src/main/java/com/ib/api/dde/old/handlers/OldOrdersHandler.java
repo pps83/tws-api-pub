@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.old.handlers;
@@ -28,6 +28,7 @@ import com.ib.client.Contract;
 import com.ib.client.Decimal;
 import com.ib.client.EClientSocket;
 import com.ib.client.Order;
+import com.ib.client.OrderCancel;
 
 /** Class handles orders related requests and messages */
 public class OldOrdersHandler extends OrdersHandler {
@@ -109,7 +110,7 @@ public class OldOrdersHandler extends OrdersHandler {
             } else {
                 // cancel order
                 System.out.println("Cancelling order: id=" + ddeRequest.requestId());
-                clientSocket().cancelOrder(ddeRequest.requestId(), Order.EMPTY_STR); 
+                clientSocket().cancelOrder(ddeRequest.requestId(), new OrderCancel()); 
             }
         }
             
