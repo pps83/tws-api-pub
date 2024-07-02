@@ -237,10 +237,16 @@ public class EClientSocket extends EClient implements EClientMsgSink  {
 	}
 
 	public int read(byte[] buf, int off, int len) throws IOException {
+        if (m_dis == null) {
+            throw new EClientException(EClientErrors.FAIL_READ_MESSAGE, "");
+        }
 		return m_dis.read(buf, off, len);
 	}
 
 	public int readInt() throws IOException {
+        if (m_dis == null) {
+            throw new EClientException(EClientErrors.FAIL_READ_MESSAGE, "");
+        }
 		return m_dis.readInt();
 	}
 
