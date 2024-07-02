@@ -54,7 +54,7 @@ void EClient::EncodeField<double>(std::ostream& os, double doubleValue)
         snprintf(str, sizeof(str), "%s", INFINITY_STR.c_str());
     } 
     else {
-        snprintf(str, sizeof(str), "%.10g", doubleValue);
+        snprintf(str, sizeof(str), "%.14g", doubleValue);
     }
 
     EncodeField<const char*>(os, str);
