@@ -1198,7 +1198,7 @@ namespace TWSLib
                                 order.GoodAfterTime,
                                 order.GoodTillDate), null);
 
-            // send order and contract fields, and etended order attributes
+            // send order and contract fields, and extended order attributes
             var t_openOrder4 = this.openOrder4;
             if (t_openOrder4 != null)
                 sc.Post(state => t_openOrder4(

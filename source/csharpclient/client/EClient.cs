@@ -307,7 +307,7 @@ namespace IBApi
         public void cancelHistoricalData(int reqId)
         {
             if (!CheckConnection()) return;
-            if (!CheckServerVersion(24, " It does not support historical data cancelations.")) return;
+            if (!CheckServerVersion(24, " It does not support historical data cancellations.")) return;
             const int VERSION = 1;
             //No server version validation takes place here since minimum is already higher
             SendCancelRequest(OutgoingMessages.CancelHistoricalData, VERSION, reqId, EClientErrors.FAIL_SEND_CANHISTDATA);
@@ -2458,7 +2458,7 @@ namespace IBApi
         public void reqMatchingSymbols(int reqId, string pattern)
         {
             if (!CheckConnection()) return;
-            if (!CheckServerVersion(MinServerVer.REQ_MATCHING_SYMBOLS, " It does not support mathing symbols requests.")) return;
+            if (!CheckServerVersion(MinServerVer.REQ_MATCHING_SYMBOLS, " It does not support matching symbols requests.")) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);

@@ -35,7 +35,7 @@
 using namespace ibapi::client_constants;
 
 ///////////////////////////////////////////////////////////
-// define explict specialization of int encoder before first use
+// define explicit specialization of int encoder before first use
 template void EClient::EncodeField<int>(std::ostream&, int);
 
 // encoders
@@ -3149,7 +3149,7 @@ void EClient::reqSecDefOptParams(int reqId, const std::string& underlyingSymbol,
 
     if( m_serverVersion < MIN_SERVER_VER_SEC_DEF_OPT_PARAMS_REQ) {
         m_pEWrapper->error(NO_VALID_ID, UPDATE_TWS.code(), UPDATE_TWS.msg() +
-            "  It does not support security definiton option requests.", "");
+            "  It does not support security definition option requests.", "");
         return;
     }
 

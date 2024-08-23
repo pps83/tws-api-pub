@@ -2806,24 +2806,24 @@ const char* EDecoder::decodeLastTradeDate(const char* ptr, const char* endPtr, C
 		if (lastTradeDateOrContractMonth.find("-") != std::string::npos) {
 			split_with = '-';
 		}
-		std::vector<std::string> splitted;
+		std::vector<std::string> split;
 		std::istringstream buf(lastTradeDateOrContractMonth);
 		std::string s;
 		while (getline(buf, s, split_with)) {
-			splitted.push_back(s);
+			split.push_back(s);
 		}
-		if (splitted.size() > 0) {
+		if (split.size() > 0) {
 			if (isBond) {
-				contract.maturity = splitted[0];
+				contract.maturity = split[0];
 			} else {
-				contract.contract.lastTradeDateOrContractMonth = splitted[0];
+				contract.contract.lastTradeDateOrContractMonth = split[0];
 			}
 		}
-		if (splitted.size() > 1) {
-			contract.lastTradeTime = splitted[1];
+		if (split.size() > 1) {
+			contract.lastTradeTime = split[1];
 		}
-		if (isBond && splitted.size() > 2) {
-			contract.timeZoneId = splitted[2];
+		if (isBond && split.size() > 2) {
+			contract.timeZoneId = split[2];
 		}
 	}
 	return ptr;

@@ -2105,19 +2105,19 @@ class EDecoder implements ObjectInput {
     private void readLastTradeDate(ContractDetails contract, boolean isBond) throws IOException {
         String lastTradeDateOrContractMonth = readStr();
         if (lastTradeDateOrContractMonth != null) {
-            String[] splitted = lastTradeDateOrContractMonth.contains("-") ? lastTradeDateOrContractMonth.split("-") : lastTradeDateOrContractMonth.split("\\s+");
-            if (splitted.length > 0) {
+            String[] split = lastTradeDateOrContractMonth.contains("-") ? lastTradeDateOrContractMonth.split("-") : lastTradeDateOrContractMonth.split("\\s+");
+            if (split.length > 0) {
                 if (isBond) {
-                    contract.maturity(splitted[0]);
+                    contract.maturity(split[0]);
                 } else {
-                    contract.contract().lastTradeDateOrContractMonth(splitted[0]);
+                    contract.contract().lastTradeDateOrContractMonth(split[0]);
                 }
             }
-            if (splitted.length > 1) {
-                contract.lastTradeTime(splitted[1]);
+            if (split.length > 1) {
+                contract.lastTradeTime(split[1]);
             }
-            if (isBond && splitted.length > 2) {
-                contract.timeZoneId(splitted[2]);
+            if (isBond && split.length > 2) {
+                contract.timeZoneId(split[2]);
             }
         }
     }
