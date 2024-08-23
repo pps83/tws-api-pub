@@ -17,7 +17,7 @@
 	
 	To define a contract <b>Ticker</b> properly, you would need to find the correct contract attributes first. The easiest way to find contract attributes is to directly look at the \ref contracts "Contract Description" page in TWS.
 	
-	The syntax for <b>Ticker</b> should strictly follow the below squence:
+	The syntax for <b>Ticker</b> should strictly follow the below sequence:
 	
 	<b>Forex Contract:</b>	
 	
@@ -35,7 +35,7 @@
 	<b>Notes: </b>
 	
 	1. Not all contract attributes are required to be specified. You can leave the field to be blank to make that field un-specified. 
-	Sequencially, if you only need to specify several contract attributes at the begining part of the <b>Ticker</b> string, you can leave out the rest of the string entriely as well. For example, instead of specifying "SPY@SMART//////", "SPY@SMART" would be sufficient to define the contract properly.
+	Sequentially, if you only need to specify several contract attributes at the beginning part of the <b>Ticker</b> string, you can leave out the rest of the string entriely as well. For example, instead of specifying "SPY@SMART//////", "SPY@SMART" would be sufficient to define the contract properly.
 	
 	2. There are several default contract attributes in the Ticker string. If you leave them un-specified, they will take the default values as following:
 	 - <b>EXCHANGE = </b>"SMART"
@@ -52,7 +52,7 @@
 	The second (or other strings) can be <b>Topic</b>. <b>Topic</b> string defines the tick type you would like to receive in the formula cell. 
 	<b>Topic</b> can be specified within the <b>Ticker</b> string, or as a separate string.
 	
-	For exmaple, the two formulas below both request the Bid Size for SPY from ARCA exchange, where the first formula includes <b>Topic</b> in <b>Ticker</b> and the second formula specifies <b>Topic</b> as a separate string:
+	For example, the two formulas below both request the Bid Size for SPY from ARCA exchange, where the first formula includes <b>Topic</b> in <b>Ticker</b> and the second formula specifies <b>Topic</b> as a separate string:
 	
 	<DFN class="rtd_formula">
 	=RTD("Tws.TwsRtdServerCtrl",,"SPY@ARCA BidSize")
@@ -169,7 +169,7 @@
 	<tr><td>Volume Rate</td><td>"VolumeRate"</td><td>Volume per minute.</td><td>295</td></tr>
 	<tr><td>Last RTH Trade</td><td>"LastRthTrade"</td><td>Last Regular Trading Hours traded price.</td><td>318</td></tr>
 	<tr><td>IB Dividends</td><td>"IBDividends"</td><td>Contract's dividends. See \ref ib_dividends .</td><td>456</td></tr>
-	<tr class="gray"><td>Bond Factor Multipler</td><td>"BondMultiplier"</td><td>Not currenctly available.</td><td>460</td></tr>
+	<tr class="gray"><td>Bond Factor Multiplier</td><td>"BondMultiplier"</td><td>Not currently available.</td><td>460</td></tr>
 	<tr><td>Average Volume</td><td>"AvgVolume"</td><td>The average daily trading volume over 90 days (multiply this value times 100).</td><td>165</td></tr>
 	<tr><td>High 13 Weeks</td><td>"Week13Hi"</td><td>Highest price for the last 13 weeks.</td><td>165</td></tr>
 	<tr><td>Low 13 Weeks</td><td>"Week13Lo"</td><td>Lowest price for the last 13 weeks.</td><td>165</td></tr>
@@ -196,7 +196,7 @@
 	
 	\subsection rtd_simple_syntax_delayed_ticks Delayed Tick Types
 	
-	When live streaming market data is not availale because of missing \ref market_subscriptions "Market Data Subscription", delayed data will be automatically relayed back. To request delayed data via RTD, you need to specify delayed tick types for the <b>Topic</b>. The table below shows a full list of available delayed tick types:
+	When live streaming market data is not available because of missing \ref market_subscriptions "Market Data Subscription", delayed data will be automatically relayed back. To request delayed data via RTD, you need to specify delayed tick types for the <b>Topic</b>. The table below shows a full list of available delayed tick types:
 	
 	<table>
 	<tr><th>Tick Name</th><th>Topic String</th><th>Description</th></tr>

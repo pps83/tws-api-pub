@@ -77,7 +77,7 @@
 		=RTD("Tws.TwsRtdServerCtrl",,"sym=SPY", "sec=STK", "exch=SMART", "cur=USD", "prim=ARCA", "qt=Open")
 	</DFN>
 
-	<i>Comment: Specifying the <b>PrimaryExchange</b> as a seprate string to resolve contract ambiguity.</i>
+	<i>Comment: Specifying the <b>PrimaryExchange</b> as a separate string to resolve contract ambiguity.</i>
 
 	\subsection rtd_sample_stk_mixed - Mixed Syntax
 
@@ -164,7 +164,7 @@
 		=RTD("Tws.TwsRtdServerCtrl",,"DAX@EUREX//FUT/201706///EUR", "mult=5", "Low")
 	</DFN>
 
-	<i>Comment: For futures that have multipler <b>Multipliers</b> (e.g. DAX has 5 and 25), Simple Syntax is not adequate to define the contract uniquely. Mixed Syntax can help to add addition specification for the <b>Multiplier</b>.</i>
+	<i>Comment: For futures that have multiplier <b>Multipliers</b> (e.g. DAX has 5 and 25), Simple Syntax is not adequate to define the contract uniquely. Mixed Syntax can help to add addition specification for the <b>Multiplier</b>.</i>
 
 	<br>
 	\section rtd_samples_opt Options
@@ -191,7 +191,7 @@
 		=RTD("Tws.TwsRtdServerCtrl",,"SANT@MEFFRV//OPT/20190621/C/7.5/EUR", "mult=100", "tc=SANEU", "Close")
 	</DFN>
 
-	<i>Comment: For options that have multiple <b>Multipliers</b> or <b>TradingClasses</b>, Simple Syntax is not adequate to define the contract uniquely. Mixed Syntax can help to add addition specifications for <b>Multipler</b> and <b>TradingClass</b> properly.</i>
+	<i>Comment: For options that have multiple <b>Multipliers</b> or <b>TradingClasses</b>, Simple Syntax is not adequate to define the contract uniquely. Mixed Syntax can help to add addition specifications for <b>Multiplier</b> and <b>TradingClass</b> properly.</i>
 
 	<br>
 	\section rtd_samples_fop Futures Options
@@ -241,7 +241,7 @@
 		=RTD("tws.twsrtdserverctrl",,"GOOG@SWB//WAR/202401/P/1500/EUR","mult=0.01", "Last")
 	</DFN>
 
-	<i>Comment: For warrants that have multiple <b>Multipliers</b> or <b>TradingClasses</b>, Simple Syntax is not adequate to define the contract uniquely. Mixed Syntax can help to add addition specifications for <b>Multipler</b> and <b>TradingClass</b> properly.</i>
+	<i>Comment: For warrants that have multiple <b>Multipliers</b> or <b>TradingClasses</b>, Simple Syntax is not adequate to define the contract uniquely. Mixed Syntax can help to add addition specifications for <b>Multiplier</b> and <b>TradingClass</b> properly.</i>
 
 	<br>
 	\section rtd_samples_bond Bonds

@@ -90,7 +90,7 @@
 	
 	\section acct_update_cancel Cancelling
 	
-	Once the subscription to account updates is no longer needed, it can be cancelled by invoking the @ref IBApi::EClient::reqAccountUpdates method while specifying the susbcription flag to be False:
+	Once the subscription to account updates is no longer needed, it can be cancelled by invoking the @ref IBApi::EClient::reqAccountUpdates method while specifying the subscription flag to be False:
 	
 	<ul id="tab">
 		<li class="active">
