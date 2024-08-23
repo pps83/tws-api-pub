@@ -245,7 +245,7 @@ public class ApiDemo implements IConnectionHandler {
 // more dn work, e.g. deltaNeutralValidation
 // add a "newAPI" signature
 // probably should not send F..A position updates to listeners, at least not to API; also probably not send FX positions; or maybe we should support that?; filter out models or include it 
-// finish or remove strat panel
+// finish or remove start panel
 // check all ps
 // must allow normal summary and ledger at the same time
 // you could create an enum for normal account events and pass segment as a separate field

@@ -41,7 +41,7 @@ Private exerciseOptionsTable As Range
 ' methods
 '=================
 
-' exersice options
+' exercise options
 Private Sub ExerciseOptions_Click()
     If Not CheckConnected Then Exit Sub
     

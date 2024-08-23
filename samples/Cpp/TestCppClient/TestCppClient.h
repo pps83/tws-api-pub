@@ -155,7 +155,7 @@ private:
 	void financialAdvisorOrderSamples();
 	void financialAdvisorOperations();
 	void testDisplayGroups();
-	void miscelaneous();
+	void miscellaneous();
 	void reqFamilyCodes();
 	void reqMatchingSymbols();
 	void reqMktDepthExchanges();

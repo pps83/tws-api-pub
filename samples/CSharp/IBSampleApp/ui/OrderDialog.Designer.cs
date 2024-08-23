@@ -2493,7 +2493,7 @@ namespace IBSampleApp
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(115, 13);
             this.label14.TabIndex = 6;
-            this.label14.Text = "Adusted stop limit price";
+            this.label14.Text = "Adjusted stop limit price";
             // 
             // tbAdjustedStopPrice
             // 

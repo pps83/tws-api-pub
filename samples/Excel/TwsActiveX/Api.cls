@@ -142,7 +142,7 @@ Private Sub m_Tws_historicalNewsEnd(ByVal requestId As Long, ByVal hasMore As Bo
 End Sub
 
 
-' market data type responce
+' market data type response
 Private Sub m_Tws_marketDataType(ByVal reqId As Long, ByVal marketDataType As Long)
     On Error Resume Next
     Tickers.UpdateMarketDataType reqId, marketDataType
@@ -343,9 +343,9 @@ Private Sub m_Tws_updateAccountTime(ByVal timeStamp As String)
     Account.UpdateTimeStamp timeStamp
 End Sub
 
-Private Sub m_Tws_updateAccountValue(ByVal key As String, ByVal value As String, ByVal curency As String, ByVal accountName As String)
+Private Sub m_Tws_updateAccountValue(ByVal key As String, ByVal value As String, ByVal currency As String, ByVal accountName As String)
     On Error Resume Next
-    Account.UpdateAccountValue key, value, curency, accountName
+    Account.UpdateAccountValue key, value, currency, accountName
 End Sub
 
 Private Sub m_Tws_updatePortfolioEx(ByVal contract As TWSLib.IContract, ByVal position As Variant, ByVal marketPrice As Double, ByVal marketValue As Double, ByVal averageCost As Double, ByVal unrealizedPNL As Double, ByVal realizedPNL As Double, ByVal accountName As String)
@@ -445,9 +445,9 @@ End Sub
 '-----------------------------
 ' account update  multi
 '-----------------------------
-Private Sub m_Tws_accountUpdateMulti(ByVal requestId As Long, ByVal Account As String, ByVal modelCode As String, ByVal key As String, ByVal value As String, ByVal curency As String)
+Private Sub m_Tws_accountUpdateMulti(ByVal requestId As Long, ByVal Account As String, ByVal modelCode As String, ByVal key As String, ByVal value As String, ByVal currency As String)
     On Error Resume Next
-    AcctUpdMulti.AccountUpdateMulti requestId, Account, modelCode, key, value, curency
+    AcctUpdMulti.AccountUpdateMulti requestId, Account, modelCode, key, value, currency
 End Sub
 
 '-----------------------------

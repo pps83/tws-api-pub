@@ -165,7 +165,7 @@ Private Sub reqNewsTicks_Click()
     Dim contractInfo As IContract
     Set contractInfo = Api.Tws.createContract()
 
-    ' fill contract strcuture
+    ' fill contract structure
     With contractInfo
         .Symbol = UCase(Range(CELL_SYMBOL).value)
         .SecType = UCase(Range(CELL_SECTYPE).value)

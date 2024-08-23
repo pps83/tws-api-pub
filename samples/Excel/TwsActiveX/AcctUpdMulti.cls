@@ -94,11 +94,11 @@ Private Sub ClearAccountUpdatesMulti_Click()
 End Sub
 
 ' find row in account table by key and currency
-Private Function FindRowByKeyAndCurency(key As String, curency As String)
+Private Function FindRowByKeyAndCurency(key As String, currency As String)
     Dim i As Long
     For i = 1 To accountUpdatesTable.Rows.Count
         If (accountUpdatesTable(i, Col_ACCOUNT_KEY).value Like key And _
-                accountUpdatesTable(i, Col_ACCOUNT_CURRENCY).value Like curency) Or _
+                accountUpdatesTable(i, Col_ACCOUNT_CURRENCY).value Like currency) Or _
             accountUpdatesTable(i, Col_ACCOUNT_KEY).value = STR_EMPTY _
         Then
             Exit For
@@ -111,15 +111,15 @@ End Function
 ' public methods
 '=================
 ' account update multi
-Public Sub AccountUpdateMulti(ByVal requestId As Long, ByVal Account As String, ByVal modelCode As String, ByVal key As String, ByVal value As String, ByVal curency As String)
+Public Sub AccountUpdateMulti(ByVal requestId As Long, ByVal Account As String, ByVal modelCode As String, ByVal key As String, ByVal value As String, ByVal currency As String)
     Dim rowId As Long
-    rowId = FindRowByKeyAndCurency(key, curency)
+    rowId = FindRowByKeyAndCurency(key, currency)
     
     accountUpdatesTable(rowId, Col_ACCOUNT_KEY).value = key
     accountUpdatesTable(rowId, Col_ACCOUNT_ID).value = Account
     accountUpdatesTable(rowId, Col_MODELCODE).value = modelCode
     accountUpdatesTable(rowId, Col_ACCOUNT_VALUE).value = value
-    accountUpdatesTable(rowId, Col_ACCOUNT_CURRENCY).value = curency
+    accountUpdatesTable(rowId, Col_ACCOUNT_CURRENCY).value = currency
     
 End Sub
 

@@ -32,7 +32,7 @@ Private headTimestampTable As Range
 '==================
 
 
-' clear head timestemp table
+' clear head timestamp table
 Private Sub ClearHeadTimestampTable_Click()
     headTimestampTable.ClearContents
 End Sub
@@ -42,7 +42,7 @@ Private Sub CreateTicker_Click()
     TickerForm.ShowForm contractTable
 End Sub
 
-' request head timestemp
+' request head timestamp
 Public Sub RequestHeadTimestamp_Click()
 Attribute RequestHeadTimestamp_Click.VB_Description = "Request Real Time Bars"
 Attribute RequestHeadTimestamp_Click.VB_ProcData.VB_Invoke_Func = "T\n14"

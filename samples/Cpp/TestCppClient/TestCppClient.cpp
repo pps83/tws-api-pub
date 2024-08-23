@@ -236,7 +236,7 @@ void TestCppClient::processMessages()
 		case ST_DISPLAYGROUPS_ACK:
 			break;
 		case ST_MISCELANEOUS:
-			miscelaneous();
+			miscellaneous();
 			break;
 		case ST_MISCELANEOUS_ACK:
 			break;
@@ -1175,7 +1175,7 @@ void TestCppClient::testDisplayGroups(){
 	m_state = ST_TICKDATAOPERATION_ACK;
 }
 
-void TestCppClient::miscelaneous()
+void TestCppClient::miscellaneous()
 {
 	/*** Request TWS' current time ***/
 	m_pClient->reqCurrentTime();
@@ -1197,7 +1197,7 @@ void TestCppClient::reqFamilyCodes()
 
 void TestCppClient::reqMatchingSymbols()
 {
-	/*** Request TWS' mathing symbols ***/
+	/*** Request TWS' matching symbols ***/
 	//! [reqmatchingsymbols]
 	m_pClient->reqMatchingSymbols(11001, "IBM");
 	//! [reqmatchingsymbols]

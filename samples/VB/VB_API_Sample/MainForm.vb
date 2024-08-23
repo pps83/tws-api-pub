@@ -1560,7 +1560,7 @@ Friend Class MainForm
     End Sub
 
     '--------------------------------------------------------------------------------
-    ' Cancel an exisiting order
+    ' Cancel an existing order
     '--------------------------------------------------------------------------------
     Private Sub cmdCancelOrder_Click(sender As Object, e As EventArgs) Handles cmdCancelOrder.Click
         ' Set the dialog state
@@ -1618,7 +1618,7 @@ Friend Class MainForm
     '--------------------------------------------------------------------------------
     ' Request all the API open orders that were placed by this client. Note the
     ' clientID with a client id of 0 returns its, plus the TWS TWS open orders. Once
-    ' requested the TWS orders retain their API asociation.
+    ' requested the TWS orders retain their API association.
     '--------------------------------------------------------------------------------
     Private Sub cmdReqOpenOrders_Click(sender As Object, e As EventArgs) Handles cmdReqOpenOrders.Click
         m_api.reqOpenOrders()
@@ -1626,7 +1626,7 @@ Friend Class MainForm
 
     '--------------------------------------------------------------------------------
     ' Request the list of all the current open orders (from API clients and TWS). Note
-    ' that no API order assoication is made.
+    ' that no API order association is made.
     '--------------------------------------------------------------------------------
     Private Sub cmdReqAllOpenOrders_Click(sender As Object, e As EventArgs) Handles cmdReqAllOpenOrders.Click
         m_api.reqAllOpenOrders()
@@ -1672,7 +1672,7 @@ Friend Class MainForm
     End Sub
 
     '--------------------------------------------------------------------------------
-    ' Requests the next avaliable order id for placing an order
+    ' Requests the next available order id for placing an order
     '--------------------------------------------------------------------------------
     Private Sub cmdReqIds_Click(sender As Object, e As EventArgs) Handles cmdReqIds.Click
         m_api.reqIds(1)
@@ -2665,7 +2665,7 @@ Friend Class MainForm
     End Sub
 
     '--------------------------------------------------------------------------------
-    ' Notification of an account proprty update - triggered by the reqAcctUpdates() method
+    ' Notification of an account property update - triggered by the reqAcctUpdates() method
     '--------------------------------------------------------------------------------
     Private Sub Api_updateAccountValue(sender As Object, e As UpdateAccountValueEventArgs) Handles m_apiEvents.UpdateAccountValue
         m_dlgAcctData.updateAccountValue(e.key, e.value, e.currency, e.accountName)

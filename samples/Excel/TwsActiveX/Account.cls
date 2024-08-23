@@ -107,11 +107,11 @@ Private Sub RequestAccountUpdates_Click()
 End Sub
 
 ' find row in account table by key and currency
-Private Function FindRowByKeyAndCurency(key As String, curency As String)
+Private Function FindRowByKeyAndCurency(key As String, currency As String)
     Dim i As Long
     i = 1
     Do While (Not (accountsTable(i, Col_ACCT_KEY).value Like key And _
-            accountsTable(i, Col_ACCT_CURRENCY).value Like curency) And _
+            accountsTable(i, Col_ACCT_CURRENCY).value Like currency) And _
             accountsTable(i, Col_ACCT_KEY).value <> STR_EMPTY And _
             i <= accountsTable.Rows.Count)
         i = i + 1
@@ -128,13 +128,13 @@ Public Sub UpdateTimeStamp(timeStamp As String)
 End Sub
 
 ' update account values
-Public Sub UpdateAccountValue(key As String, value As String, curency As String, accountName As String)
+Public Sub UpdateAccountValue(key As String, value As String, currency As String, accountName As String)
     Dim rowId As Long
-    rowId = FindRowByKeyAndCurency(key, curency)
+    rowId = FindRowByKeyAndCurency(key, currency)
     
     accountsTable(rowId, Col_ACCT_KEY).value = key
     accountsTable(rowId, Col_ACCT_VALUE).value = value
-    accountsTable(rowId, Col_ACCT_CURRENCY).value = curency
+    accountsTable(rowId, Col_ACCT_CURRENCY).value = currency
     accountsTable(rowId, Col_ACCT_NAME).value = accountName
 End Sub
 

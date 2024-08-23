@@ -698,7 +698,7 @@ public class EWrapperImpl implements EWrapper {
     public void securityDefinitionOptionalParameter(int reqId, String exchange, int underlyingConId,
             String tradingClass, String multiplier, Set<String> expirations, Set<Double> strikes) {
         System.out.println("securityDefinitionOptionParameter ReqId [" + reqId + "] Exchange [" + exchange + "] UnderlyingConId [" + underlyingConId + "]"
-                + " TradingClass [" + tradingClass + "] Multipier [" + multiplier + "]"
+                + " TradingClass [" + tradingClass + "] Multiplier [" + multiplier + "]"
                 + " Expirations [" + expirations + "] Strikes [" + strikes + "]");
         m_twsService.updateSecDefOptParams(reqId, new SecDefOptParamsData(exchange, underlyingConId, tradingClass, 
                 multiplier, expirations, strikes));
