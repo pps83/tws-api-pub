@@ -1270,16 +1270,16 @@ const char* EDecoder::processAccountSummaryMsg(const char* ptr, const char* endP
 	std::string account;
 	std::string tag;
 	std::string value;
-	std::string curency;
+	std::string currency;
 
 	DECODE_FIELD( version);
 	DECODE_FIELD( reqId);
 	DECODE_FIELD( account);
 	DECODE_FIELD( tag);
 	DECODE_FIELD( value);
-	DECODE_FIELD( curency);
+	DECODE_FIELD( currency);
 
-	m_pEWrapper->accountSummary( reqId, account, tag, value, curency);
+	m_pEWrapper->accountSummary( reqId, account, tag, value, currency);
 
 	return ptr;
 }

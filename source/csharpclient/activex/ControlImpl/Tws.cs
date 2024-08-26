@@ -175,7 +175,7 @@ namespace TWSLib
 
         void ITws.placeOrder(int id, string action, double quantity, string localSymbol, string secType,
                    string lastTradeDateOrContractMonth, double strike, string right, string multiplier,
-                   string exchange, string primaryExchange, string curency, string orderType,
+                   string exchange, string primaryExchange, string currency, string orderType,
                    double lmtPrice, double auxPrice, string goodAfterTime, string faGroup,
                    string faMethod, string faPercentage, /* deprecated */ string faProfile, string goodTillDate)
         {
@@ -199,7 +199,7 @@ namespace TWSLib
                 SecType = secType,
                 Exchange = exchange,
                 PrimaryExch = primaryExchange,
-                Currency = curency,
+                Currency = currency,
                 ComboLegs = this.comboLegs,
                 LastTradeDateOrContractMonth = lastTradeDateOrContractMonth,
                 Strike = strike,
@@ -322,7 +322,7 @@ namespace TWSLib
 
 
         void ITws.placeOrder2(int id, string action, double quantity, string localSymbol,
-                   string secType, string exchange, string primaryExchange, string curency,
+                   string secType, string exchange, string primaryExchange, string currency,
                    string orderType, double lmtPrice, double auxPrice,
                    string goodAfterTime, string faGroup,
                    string faMethod, string faPercentage, /* deprecated */ string faProfile, string goodTillDate)
@@ -334,7 +334,7 @@ namespace TWSLib
             contract.SecType = secType;
             contract.Exchange = exchange;
             contract.PrimaryExch = primaryExchange;
-            contract.Currency = curency;
+            contract.Currency = currency;
 
             // add the combo order legs, if any
             contract.ComboLegs = this.comboLegs;
@@ -362,7 +362,7 @@ namespace TWSLib
 
 
         void ITws.reqContractDetails(string symbol, string secType, string lastTradeDateOrContractMonth, double strike,
-                   string right, string multiplier, string exchange, string curency, int includeExpired)
+                   string right, string multiplier, string exchange, string currency, int includeExpired)
         {
             // set contract fields
             Contract contract = new Contract();
@@ -374,7 +374,7 @@ namespace TWSLib
             contract.Right = right;
             contract.Multiplier = multiplier;
             contract.Exchange = exchange;
-            contract.Currency = curency;
+            contract.Currency = currency;
             contract.IncludeExpired = includeExpired != 0;
 
             // request contract details
@@ -382,7 +382,7 @@ namespace TWSLib
         }
 
 
-        void ITws.reqContractDetails2(string localSymbol, string secType, string exchange, string curency, int includeExpired)
+        void ITws.reqContractDetails2(string localSymbol, string secType, string exchange, string currency, int includeExpired)
         {
             // set contract fields
             Contract contract = new Contract();
@@ -390,7 +390,7 @@ namespace TWSLib
             contract.LocalSymbol = localSymbol;
             contract.SecType = secType;
             contract.Exchange = exchange;
-            contract.Currency = curency;
+            contract.Currency = currency;
             contract.IncludeExpired = includeExpired != 0;
 
             // request contract details
@@ -399,7 +399,7 @@ namespace TWSLib
 
 
         void ITws.reqMktDepth(int id, string symbol, string secType, string lastTradeDateOrContractMonth, double strike,
-                   string right, string multiplier, string exchange, string curency, int numRows, bool isSmartDepth, ITagValueList options)
+                   string right, string multiplier, string exchange, string currency, int numRows, bool isSmartDepth, ITagValueList options)
         {
             // set contract fields
             Contract contract = new Contract();
@@ -411,14 +411,14 @@ namespace TWSLib
             contract.Right = right;
             contract.Multiplier = multiplier;
             contract.Exchange = exchange;
-            contract.Currency = curency;
+            contract.Currency = currency;
 
             // request market depth
             this.socket.reqMarketDepth(id, contract, numRows, isSmartDepth, ITagValueListToListTagValue(options));
         }
 
 
-        void ITws.reqMktDepth2(int id, string localSymbol, string secType, string exchange, string curency, int numRows, bool isSmartDepth, ITagValueList options)
+        void ITws.reqMktDepth2(int id, string localSymbol, string secType, string exchange, string currency, int numRows, bool isSmartDepth, ITagValueList options)
         {
 
             Contract contract = new Contract();
@@ -426,7 +426,7 @@ namespace TWSLib
             contract.LocalSymbol = localSymbol;
             contract.SecType = secType;
             contract.Exchange = exchange;
-            contract.Currency = curency;
+            contract.Currency = currency;
 
             // request market depth
             this.socket.reqMarketDepth(id, contract, numRows, isSmartDepth, ITagValueListToListTagValue(options));
@@ -511,7 +511,7 @@ namespace TWSLib
 
 
         void ITws.reqHistoricalData(int id, string symbol, string secType, string lastTradeDateOrContractMonth, double strike,
-                   string right, string multiplier, string exchange, string curency, int isExpired,
+                   string right, string multiplier, string exchange, string currency, int isExpired,
                    string endDateTime, string durationStr, string barSizeSetting, string whatToShow,
                    int useRTH, int formatDate, bool keepUpToDate, ITagValueList options)
         {
@@ -524,7 +524,7 @@ namespace TWSLib
             contract.Right = right;
             contract.Multiplier = multiplier;
             contract.Exchange = exchange;
-            contract.Currency = curency;
+            contract.Currency = currency;
             contract.IncludeExpired = isExpired != 0;
 
             // add the combo order legs, if any
@@ -536,7 +536,7 @@ namespace TWSLib
 
 
         void ITws.exerciseOptions(int id, string symbol, string secType, string lastTradeDateOrContractMonth, double strike,
-                   string right, string multiplier, string exchange, string curency,
+                   string right, string multiplier, string exchange, string currency,
                    int exerciseAction, int exerciseQuantity, int @override)
         {
             Contract contract = new Contract();
@@ -548,7 +548,7 @@ namespace TWSLib
             contract.Right = right;
             contract.Multiplier = multiplier;
             contract.Exchange = exchange;
-            contract.Currency = curency;
+            contract.Currency = currency;
 
             this.socket.exerciseOptions(id, contract, exerciseAction, exerciseQuantity, (this as ITws).account, @override, "", "", false);
         }
@@ -1117,16 +1117,16 @@ namespace TWSLib
         }
 
 
-        public delegate void openOrder1Delegate(int id, string symbol, string secType, string lastTradeDate, double strike, string right, string exchange, string curency, string localSymbol);
+        public delegate void openOrder1Delegate(int id, string symbol, string secType, string lastTradeDate, double strike, string right, string exchange, string currency, string localSymbol);
         public event openOrder1Delegate openOrder1;
 
         public delegate void openOrder2Delegate(int id, string action, double quantity, string orderType, double lmtPrice, double auxPrice, string tif, string ocaGroup, string account, string openClose, int origin, string orderRef, int clientId);
         public event openOrder2Delegate openOrder2;
 
-        public delegate void openOrder3Delegate(int id, string symbol, string secType, string lastTradeDate, double strike, string right, string exchange, string curency, string localSymbol, string action, double quantity, string orderType, double lmtPrice, double auxPrice, string tif, string ocaGroup, string account, string openClose, int origin, string orderRef, int clientId, int permId, string sharesAllocation, string faGroup, string faMethod, string faPercentage, /* deprecated */ string faProfile, string goodAfterTime, string goodTillDate);
+        public delegate void openOrder3Delegate(int id, string symbol, string secType, string lastTradeDate, double strike, string right, string exchange, string currency, string localSymbol, string action, double quantity, string orderType, double lmtPrice, double auxPrice, string tif, string ocaGroup, string account, string openClose, int origin, string orderRef, int clientId, int permId, string sharesAllocation, string faGroup, string faMethod, string faPercentage, /* deprecated */ string faProfile, string goodAfterTime, string goodTillDate);
         public event openOrder3Delegate openOrder3;
 
-        public delegate void openOrder4Delegate(int id, string symbol, string secType, string lastTradeDate, double strike, string right, string exchange, string curency, string localSymbol, string action, double quantity, string orderType, double lmtPrice, double auxPrice, string tif, string ocaGroup, string account, string openClose, int origin, string orderRef, int clientId, int permId, string sharesAllocation, string faGroup, string faMethod, string faPercentage, /* deprecated */ string faProfile, string goodAfterTime, string goodTillDate, int ocaType, string rule80A, string settlingFirm, int allOrNone, int minQty, double percentOffset, int eTradeOnly, int firmQuoteOnly, double nbboPriceCap, int auctionStrategy, double startingPrice, double stockRefPrice, double delta, double stockRangeLower, double stockRangeUpper, int blockOrder, int sweepToFill, int ignoreRth, int hidden, double discretionaryAmt, int displaySize, int parentId, int triggerMethod, int shortSaleSlot, string designatedLocation, double volatility, int volatilityType, string deltaNeutralOrderType, double deltaNeutralAuxPrice, int continuousUpdate, int referencePriceType, double trailStopPrice, double basisPoints, int basisPointsType, string legsStr, int scaleInitLevelSize, int scaleSubsLevelSize, double scalePriceIncrement);
+        public delegate void openOrder4Delegate(int id, string symbol, string secType, string lastTradeDate, double strike, string right, string exchange, string currency, string localSymbol, string action, double quantity, string orderType, double lmtPrice, double auxPrice, string tif, string ocaGroup, string account, string openClose, int origin, string orderRef, int clientId, int permId, string sharesAllocation, string faGroup, string faMethod, string faPercentage, /* deprecated */ string faProfile, string goodAfterTime, string goodTillDate, int ocaType, string rule80A, string settlingFirm, int allOrNone, int minQty, double percentOffset, int eTradeOnly, int firmQuoteOnly, double nbboPriceCap, int auctionStrategy, double startingPrice, double stockRefPrice, double delta, double stockRangeLower, double stockRangeUpper, int blockOrder, int sweepToFill, int ignoreRth, int hidden, double discretionaryAmt, int displaySize, int parentId, int triggerMethod, int shortSaleSlot, string designatedLocation, double volatility, int volatilityType, string deltaNeutralOrderType, double deltaNeutralAuxPrice, int continuousUpdate, int referencePriceType, double trailStopPrice, double basisPoints, int basisPointsType, string legsStr, int scaleInitLevelSize, int scaleSubsLevelSize, double scalePriceIncrement);
         public event openOrder4Delegate openOrder4;
 
         public delegate void openOrderExDelegate(int orderId, IContract contract, IOrder order, IOrderState orderState);
@@ -1290,7 +1290,7 @@ namespace TWSLib
                 sc.Post(state => t_updateAccountTime(timestamp), null);
         }
 
-        public delegate void updateAccountValueDelegate(string key, string value, string curency, string accountName);
+        public delegate void updateAccountValueDelegate(string key, string value, string currency, string accountName);
         public event updateAccountValueDelegate updateAccountValue;
         void EWrapper.updateAccountValue(string key, string value, string currency, string accountName)
         {
@@ -1335,7 +1335,7 @@ namespace TWSLib
         }
 
 
-        public delegate void updatePortfolioDelegate(string symbol, string secType, string lastTradeDate, double strike, string right, string curency, string localSymbol, int position, double marketPrice, double marketValue, double averageCost, double unrealizedPNL, double realizedPNL, string accountName);
+        public delegate void updatePortfolioDelegate(string symbol, string secType, string lastTradeDate, double strike, string right, string currency, string localSymbol, int position, double marketPrice, double marketValue, double averageCost, double unrealizedPNL, double realizedPNL, string accountName);
         public event updatePortfolioDelegate updatePortfolio;
 
         public delegate void updatePortfolioExDelegate(IContract contract, object position, double marketPrice,
@@ -1375,7 +1375,7 @@ namespace TWSLib
                 sc.Post(state => t_orderStatus(orderId, status, filled, remaining, avgFillPrice, permId, parentId, lastFillPrice, clientId, whyHeld, mktCapPrice), null);
         }
 
-        public delegate void contractDetailsDelegate(string symbol, string secType, string lastTradeDate, double strike, string right, string exchange, string curency, string localSymbol, string marketName, string tradingClass, int conId, double minTick, int priceMagnifier, string multiplier, string orderTypes, string validExchanges);
+        public delegate void contractDetailsDelegate(string symbol, string secType, string lastTradeDate, double strike, string right, string exchange, string currency, string localSymbol, string marketName, string tradingClass, int conId, double minTick, int priceMagnifier, string multiplier, string orderTypes, string validExchanges);
         public event contractDetailsDelegate contractDetails;
 
         public delegate void contractDetailsExDelegate(int reqId, IContractDetails contractDetails);
@@ -1407,7 +1407,7 @@ namespace TWSLib
                 sc.Post(state => t_contractDetailsEx(reqId, (ComContractDetails)contractDetails), null);
         }
 
-        public delegate void execDetailsDelegate(int id, string symbol, string secType, string lastTradeDate, double strike, string right, string cExchange, string curency, string localSymbol, string execId, string time, string acctNumber, string eExchange, string side, double shares, double price, int permId, int clientId, int isLiquidation, string lastLiquidity);
+        public delegate void execDetailsDelegate(int id, string symbol, string secType, string lastTradeDate, double strike, string right, string cExchange, string currency, string localSymbol, string execId, string time, string acctNumber, string eExchange, string side, double shares, double price, int permId, int clientId, int isLiquidation, string lastLiquidity);
         public event execDetailsDelegate execDetails;
 
         public delegate void execDetailsExDelegate(int reqId, IContract contract, IExecution execution);
@@ -1514,7 +1514,7 @@ namespace TWSLib
                 sc.Post(state => t_historicalUpdateData(reqId, bar.Time, bar.Open, bar.High, bar.Low, bar.Close, bar.Volume, bar.Count, bar.WAP, 0), null);
         }
 
-        public delegate void bondContractDetailsDelegate(string symbol, string secType, string cusip, double coupon, string maturity, string issueDate, string ratings, string bondType, string couponType, int convertible, int callable, int putable, string descAppend, string exchange, string curency, string marketName, string tradingClass, int conId, double minTick, string orderTypes, string validExchanges, string nextOptionDate, string nextOptionType, int nextOptionPartial, string notes);
+        public delegate void bondContractDetailsDelegate(string symbol, string secType, string cusip, double coupon, string maturity, string issueDate, string ratings, string bondType, string couponType, int convertible, int callable, int putable, string descAppend, string exchange, string currency, string marketName, string tradingClass, int conId, double minTick, string orderTypes, string validExchanges, string nextOptionDate, string nextOptionType, int nextOptionPartial, string notes);
         public event bondContractDetailsDelegate bondContractDetails;
 
         public delegate void bondContractDetailsExDelegate(int reqId, IContractDetails contractDetails);
@@ -1556,7 +1556,7 @@ namespace TWSLib
         }
 
 
-        public delegate void scannerDataDelegate(int reqId, int rank, string symbol, string secType, string lastTradeDate, double strike, string right, string exchange, string curency, string localSymbol, string marketName, string tradingClass, string distance, string benchmark, string projection, string legsStr);
+        public delegate void scannerDataDelegate(int reqId, int rank, string symbol, string secType, string lastTradeDate, double strike, string right, string exchange, string currency, string localSymbol, string marketName, string tradingClass, string distance, string benchmark, string projection, string legsStr);
         public event scannerDataDelegate scannerData;
 
         public delegate void tickGenericDelegate(int id, int tickType, double value);
@@ -1734,7 +1734,7 @@ namespace TWSLib
                 sc.Post(state => t_positionEnd(), null);
         }
 
-        public delegate void accountSummaryDelegate(int reqId, string account, string tag, string value, string curency);
+        public delegate void accountSummaryDelegate(int reqId, string account, string tag, string value, string currency);
         public event accountSummaryDelegate accountSummary;
         void EWrapper.accountSummary(int reqId, string account, string tag, string value, string currency)
         {
