@@ -230,7 +230,7 @@ Friend Class dlgAcctData
     ' Public methods
     ' ========================================================
     '--------------------------------------------------------------------------------
-    ' Class initializer. Make utilites available to this class
+    ' Class initializer. Make utilities available to this class
     '--------------------------------------------------------------------------------
     Public Sub init(utilities As Utils)
         m_utils = utilities

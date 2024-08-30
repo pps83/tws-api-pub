@@ -11,7 +11,7 @@
 	 - <b>ProgID</b> = "Tws.TwsRtdServerCtrl"
 	 - <b>Server</b> = \"\" (empty string)
 	
-	For exmaple, the formula below will request the Ask Size for SPY\@ARCA:
+	For example, the formula below will request the Ask Size for SPY\@ARCA:
 	
 	<DFN class="rtd_formula">
 	=RTD("Tws.TwsRtdServerCtrl",,"sym=SPY", "sec=STK", "exch=ARCA", "qt=AskSize") 

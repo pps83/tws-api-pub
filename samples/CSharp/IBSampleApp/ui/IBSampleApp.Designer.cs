@@ -909,7 +909,7 @@ namespace IBSampleApp
             this.clientid_CT.Size = new System.Drawing.Size(83, 20);
             this.clientid_CT.TabIndex = 5;
             this.clientid_CT.Text = "1";
-            this.informationTooltip.SetToolTip(this.clientid_CT, "Each TWS can handle up to 8 simultaneous clients identifed by a unique Id.");
+            this.informationTooltip.SetToolTip(this.clientid_CT, "Each TWS can handle up to 8 simultaneous clients identified by a unique Id.");
             // 
             // clientId_label_CT
             // 
@@ -1667,7 +1667,7 @@ namespace IBSampleApp
             this.connectOptions_CT.Size = new System.Drawing.Size(83, 20);
             this.connectOptions_CT.TabIndex = 11;
             this.connectOptions_CT.Text = "+PACEAPI";
-            this.informationTooltip.SetToolTip(this.connectOptions_CT, "Each TWS can handle up to 8 simultaneous clients identifed by a unique Id.");
+            this.informationTooltip.SetToolTip(this.connectOptions_CT, "Each TWS can handle up to 8 simultaneous clients identified by a unique Id.");
             // 
             // ib_banner
             // 
@@ -5937,7 +5937,7 @@ namespace IBSampleApp
             // 
             // dataGridViewTextBoxColumn27
             // 
-            this.dataGridViewTextBoxColumn27.HeaderText = "Exchange single-letter abbrevation";
+            this.dataGridViewTextBoxColumn27.HeaderText = "Exchange single-letter abbreviation";
             this.dataGridViewTextBoxColumn27.Name = "dataGridViewTextBoxColumn27";
             this.dataGridViewTextBoxColumn27.ReadOnly = true;
             this.dataGridViewTextBoxColumn27.Width = 200;

@@ -51,7 +51,7 @@ class Order(Object):
             0  # 1 = CANCEL_WITH_BLOCK, 2 = REDUCE_WITH_BLOCK, 3 = REDUCE_NON_BLOCK
         )
         self.orderRef = ""
-        self.transmit = True  # if false, order will be created but not transmited
+        self.transmit = True  # if false, order will be created but not transmitted
         self.parentId = 0  # Parent order id, to associate Auto STP or TRAIL orders with the original order.
         self.blockOrder = False
         self.sweepToFill = False

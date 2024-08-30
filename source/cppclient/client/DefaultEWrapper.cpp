@@ -57,7 +57,7 @@ void DefaultEWrapper::marketDataType( TickerId reqId, int marketDataType) { }
 void DefaultEWrapper::commissionReport( const CommissionReport& commissionReport) { }
 void DefaultEWrapper::position( const std::string& account, const Contract& contract, Decimal position, double avgCost) { }
 void DefaultEWrapper::positionEnd() { }
-void DefaultEWrapper::accountSummary( int reqId, const std::string& account, const std::string& tag, const std::string& value, const std::string& curency) { }
+void DefaultEWrapper::accountSummary( int reqId, const std::string& account, const std::string& tag, const std::string& value, const std::string& currency) { }
 void DefaultEWrapper::accountSummaryEnd( int reqId) { }
 void DefaultEWrapper::verifyMessageAPI( const std::string& apiData) { }
 void DefaultEWrapper::verifyCompleted( bool isSuccessful, const std::string& errorText) { }

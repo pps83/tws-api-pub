@@ -1393,21 +1393,21 @@ class Decoder(Object):
         lastTradeDateOrContractMonth = decode(str, fields)
         if lastTradeDateOrContractMonth is not None:
             if "-" in lastTradeDateOrContractMonth:
-                splitted = lastTradeDateOrContractMonth.split("-")
+                split = lastTradeDateOrContractMonth.split("-")
             else:
-                splitted = lastTradeDateOrContractMonth.split()
+                split = lastTradeDateOrContractMonth.split()
 
-            if len(splitted) > 0:
+            if len(split) > 0:
                 if isBond:
-                    contract.maturity = splitted[0]
+                    contract.maturity = split[0]
                 else:
-                    contract.contract.lastTradeDateOrContractMonth = splitted[0]
+                    contract.contract.lastTradeDateOrContractMonth = split[0]
 
-            if len(splitted) > 1:
-                contract.lastTradeTime = splitted[1]
+            if len(split) > 1:
+                contract.lastTradeTime = split[1]
 
-            if isBond and len(splitted) > 2:
-                contract.timeZoneId = splitted[2]
+            if isBond and len(split) > 2:
+                contract.timeZoneId = split[2]
 
     ######################################################################
 

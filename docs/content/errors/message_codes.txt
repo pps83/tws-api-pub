@@ -1180,7 +1180,7 @@
             <td>10237</td><td>All or None ticket can route entire unfilled size only</td><td></td>
         </tr>
 		<tr>
-            <td>10238</td><td>Some error occured during communication with Advisor Setup web-app</td><td></td>
+            <td>10238</td><td>Some error occurred during communication with Advisor Setup web-app</td><td></td>
         </tr>
 		<tr>
             <td>10239</td><td>This order will affect one or more accounts that are flagged because they do not fit the required risk score criteria prescribed by the group/profile/model allocation.</td><td></td>

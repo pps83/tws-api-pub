@@ -455,7 +455,7 @@ class EWrapper:
 
     def currentTime(self, time: int):
         """Server's current time. This method will receive IB server's system
-        time resulting after the invokation of reqCurrentTime."""
+        time resulting after the invocation of reqCurrentTime."""
 
         logAnswer(current_fn_name(), vars())
 

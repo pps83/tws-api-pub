@@ -1060,8 +1060,8 @@
 	</ul>
 
 	<b>Canceling a Limit Order With Manual Order Time</b><br>
-	The <i>Manual Order Cancel Time</i> field is required for, and becomes editable for, "manual" order cancelations, which are order cancelations that originate from a client (whether by phone, email, chat, verbally from the floor, from another desk, etc.) and are then entered into the system.<br>
-	The <i>Manual Order Cancel Time</i> field is not used for client orders cancelations received electronically, nor for orders that originate from the account manager (with discretion) in the client's accounts, or when an order is allocated to ALL accounts or among multiple accounts using an account group or model portfolio.
+	The <i>Manual Order Cancel Time</i> field is required for, and becomes editable for, "manual" order cancellations, which are order cancellations that originate from a client (whether by phone, email, chat, verbally from the floor, from another desk, etc.) and are then entered into the system.<br>
+	The <i>Manual Order Cancel Time</i> field is not used for client orders cancellations received electronically, nor for orders that originate from the account manager (with discretion) in the client's accounts, or when an order is allocated to ALL accounts or among multiple accounts using an account group or model portfolio.
 
 	<ul id="tab">
 		<li class="active">

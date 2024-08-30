@@ -33,7 +33,7 @@ Private conditionTable As Range
 '=================
 ' methods
 '=================
-' apply template from Extended Order Atributes sheet
+' apply template from Extended Order Attributes sheet
 Private Sub ApplyExtendedTemplate_Click()
     OrderUtils.ApplyExtendedTemplate getActiveOrderIndex, extendedAttributeTable
 End Sub

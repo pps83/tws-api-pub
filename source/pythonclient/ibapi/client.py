@@ -472,7 +472,7 @@ class EClient(object):
             also used when canceling the market data.
         contract:Contract - This structure contains a description of the
             Contractt for which market data is being requested.
-        genericTickList:str - A commma delimited list of generic tick types.
+        genericTickList:str - A comma delimited list of generic tick types.
             Tick types can be found in the Generic Tick Types page.
             Prefixing w/ 'mdoff' indicates that top mkt data shouldn't tick.
             You can specify the news source by postfixing w/ ':<source>.
@@ -1065,7 +1065,7 @@ class EClient(object):
             Values are: 0 = no, 1 = yes.
         manualOrderTime:str - manual order time
         customerAccount:str - customer account
-        professionalCustomer:bool - professinal customer"""
+        professionalCustomer:bool - professional customer"""
 
         self.logRequest(current_fn_name(), vars())
 

@@ -37,7 +37,7 @@ namespace TWSLib
         }
 
         /**
-         * @brief Time from which the executions will be brough yyyymmdd hh:mm:ss
+         * @brief Time from which the executions will be brought yyyymmdd hh:mm:ss
          * Only those executions reported after the specified time will be returned.
          */
         string Time

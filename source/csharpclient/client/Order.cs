@@ -230,7 +230,7 @@ namespace IBApi
 
         /**
          * @brief Overrides TWS constraints.\n
-         * Precautionary constraints are defined on the TWS Presets page, and help ensure tha tyour price and size order values are reasonable. Orders sent from the API are also validated against these safety constraints, and may be rejected if any constraint is violated. To override validation, set this parameter’s value to True.
+         * Precautionary constraints are defined on the TWS Presets page, and help ensure that your price and size order values are reasonable. Orders sent from the API are also validated against these safety constraints, and may be rejected if any constraint is violated. To override validation, set this parameter’s value to True.
          */
         public bool OverridePercentageConstraints { get; set; }
 
@@ -560,7 +560,7 @@ namespace IBApi
 
         /**
          * @brief The algorithm strategy.\n
-         * As of API verion 9.6, the following algorithms are supported:\n
+         * As of API version 9.6, the following algorithms are supported:\n
          *      <b>ArrivalPx</b> - Arrival Price \n
          *      <b>DarkIce</b> - Dark Ice \n
          *      <b>PctVol</b> - Percentage of Volume \n
@@ -1292,7 +1292,7 @@ namespace IBApi
         public bool DiscretionaryUpToLimitPrice { get; set; }
 
         /**
-         * @brief Specifies wether to use Price Management Algo. <i>CTCI users only.</i>
+         * @brief Specifies whether to use Price Management Algo. <i>CTCI users only.</i>
          */
         public bool? UsePriceMgmtAlgo { get; set; }
 

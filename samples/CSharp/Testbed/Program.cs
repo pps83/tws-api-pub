@@ -131,9 +131,9 @@ namespace Samples
             //financialAdvisorOperations(client);
 
             /********************/
-            /*** Miscelaneous ***/
+            /*** Miscellaneous ***/
             /********************/
-            //miscelaneous(client);
+            //miscellaneous(client);
 
             /********************/
             /*** Linking ***/
@@ -1107,7 +1107,7 @@ namespace Samples
             //! [reqSoftDollarTiers]
         }
 
-        private static void miscelaneous(EClientSocket client)
+        private static void miscellaneous(EClientSocket client)
         {
             /*** Request TWS' current time ***/
             client.reqCurrentTime();

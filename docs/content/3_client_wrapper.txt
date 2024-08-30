@@ -29,7 +29,7 @@
 	
 	\section client_socket The EClientSocket Class
 	
-	The class used to send messages to TWS is @ref IBApi::EClientSocket. Unlike EWrapper, this class is not overriden as the provided functions in EClientSocket are invoked to send messages to TWS. To use EClientSocket, first it may be necessary to implement the @ref IBApi::EWrapper interface as part of its constructor parameters so that the application can handle all returned messages. Messages sent from TWS as a response to function calls in @ref IBApi::EClientSocket require a EWrapper implementation so they can processed to meet the needs of the API client. 
+	The class used to send messages to TWS is @ref IBApi::EClientSocket. Unlike EWrapper, this class is not overridden as the provided functions in EClientSocket are invoked to send messages to TWS. To use EClientSocket, first it may be necessary to implement the @ref IBApi::EWrapper interface as part of its constructor parameters so that the application can handle all returned messages. Messages sent from TWS as a response to function calls in @ref IBApi::EClientSocket require a EWrapper implementation so they can processed to meet the needs of the API client.
 	
 	Another crucial element is the @ref IBApi::EReaderSignal object passed to theEClientSocket's constructor. With the exception of Python, this object is used in APIs to signal a message is ready for processing in the queue. (In Python the Queue class handles this task directly). We will discuss this object in more detail in the @ref ereader section.
 	

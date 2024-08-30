@@ -2098,14 +2098,14 @@ namespace IBApi
             var lastTradeDateOrContractMonth = ReadString();
             if (lastTradeDateOrContractMonth != null)
             {
-                var splitted = lastTradeDateOrContractMonth.Contains("-") ? Regex.Split(lastTradeDateOrContractMonth, "-") : Regex.Split(lastTradeDateOrContractMonth, "\\s+");
-                if (splitted.Length > 0)
+                var split = lastTradeDateOrContractMonth.Contains("-") ? Regex.Split(lastTradeDateOrContractMonth, "-") : Regex.Split(lastTradeDateOrContractMonth, "\\s+");
+                if (split.Length > 0)
                 {
-                    if (isBond) contract.Maturity = splitted[0];
-                    else contract.Contract.LastTradeDateOrContractMonth = splitted[0];
+                    if (isBond) contract.Maturity = split[0];
+                    else contract.Contract.LastTradeDateOrContractMonth = split[0];
                 }
-                if (splitted.Length > 1) contract.LastTradeTime = splitted[1];
-                if (isBond && splitted.Length > 2) contract.TimeZoneId = splitted[2];
+                if (split.Length > 1) contract.LastTradeTime = split[1];
+                if (isBond && split.Length > 2) contract.TimeZoneId = split[2];
             }
         }
     }
