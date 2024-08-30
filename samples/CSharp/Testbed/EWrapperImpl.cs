@@ -368,12 +368,14 @@ namespace Samples
             Console.WriteLine("\tNextOptionPartial: " + contractDetails.NextOptionPartial);
             Console.WriteLine("\tNotes: " + contractDetails.Notes);
             Console.WriteLine("\tLong Name: " + contractDetails.LongName);
+            Console.WriteLine("\tTimeZoneId: " + contractDetails.TimeZoneId);
+            Console.WriteLine("\tTradingHours: " + contractDetails.TradingHours);
+            Console.WriteLine("\tLiquidHours: " + contractDetails.LiquidHours);
             Console.WriteLine("\tEvRule: " + contractDetails.EvRule);
             Console.WriteLine("\tEvMultiplier: " + Util.DoubleMaxString(contractDetails.EvMultiplier));
             Console.WriteLine("\tAggGroup: " + Util.IntMaxString(contractDetails.AggGroup));
             Console.WriteLine("\tMarketRuleIds: " + contractDetails.MarketRuleIds);
             Console.WriteLine("\tLastTradeTime: " + contractDetails.LastTradeTime);
-            Console.WriteLine("\tTimeZoneId: " + contractDetails.TimeZoneId);
             Console.WriteLine("\tMinSize: " + Util.DecimalMaxString(contractDetails.MinSize));
             Console.WriteLine("\tSizeIncrement: " + Util.DecimalMaxString(contractDetails.SizeIncrement));
             Console.WriteLine("\tSuggestedSizeIncrement: " + Util.DecimalMaxString(contractDetails.SuggestedSizeIncrement));

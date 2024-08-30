@@ -1819,6 +1819,9 @@ void TestCppClient::printBondContractDetailsMsg(const ContractDetails& contractD
 	printf("\tNextOptionPartial: %s\n", contractDetails.nextOptionPartial ? "yes" : "no");
 	printf("\tNotes: %s\n", contractDetails.notes.c_str());
 	printf("\tLong Name: %s\n", contractDetails.longName.c_str());
+	printf("\tTimeZoneId: %s\n", contractDetails.timeZoneId.c_str());
+	printf("\tTradingHours: %s\n", contractDetails.tradingHours.c_str());
+	printf("\tLiquidHours: %s\n", contractDetails.liquidHours.c_str());
 	printf("\tEvRule: %s\n", contractDetails.evRule.c_str());
 	printf("\tEvMultiplier: %s\n", Utils::doubleMaxString(contractDetails.evMultiplier).c_str());
 	printf("\tAggGroup: %s\n", Utils::intMaxString(contractDetails.aggGroup).c_str());

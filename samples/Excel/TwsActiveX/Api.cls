@@ -343,9 +343,9 @@ Private Sub m_Tws_updateAccountTime(ByVal timeStamp As String)
     Account.UpdateTimeStamp timeStamp
 End Sub
 
-Private Sub m_Tws_updateAccountValue(ByVal key As String, ByVal value As String, ByVal currency As String, ByVal accountName As String)
+Private Sub m_Tws_updateAccountValue(ByVal accountKey As String, ByVal accountValue As String, ByVal accountCurrency As String, ByVal accountName As String)
     On Error Resume Next
-    Account.UpdateAccountValue key, value, currency, accountName
+    Account.UpdateAccountValue accountKey, accountValue, accountCurrency, accountName
 End Sub
 
 Private Sub m_Tws_updatePortfolioEx(ByVal contract As TWSLib.IContract, ByVal position As Variant, ByVal marketPrice As Double, ByVal marketValue As Double, ByVal averageCost As Double, ByVal unrealizedPNL As Double, ByVal realizedPNL As Double, ByVal accountName As String)
@@ -445,9 +445,9 @@ End Sub
 '-----------------------------
 ' account update  multi
 '-----------------------------
-Private Sub m_Tws_accountUpdateMulti(ByVal requestId As Long, ByVal Account As String, ByVal modelCode As String, ByVal key As String, ByVal value As String, ByVal currency As String)
+Private Sub m_Tws_accountUpdateMulti(ByVal requestId As Long, ByVal accountId As String, ByVal modelCode As String, ByVal accountKey As String, ByVal accountValue As String, ByVal accountCurrency As String)
     On Error Resume Next
-    AcctUpdMulti.AccountUpdateMulti requestId, Account, modelCode, key, value, currency
+    AcctUpdMulti.AccountUpdateMulti requestId, accountId, modelCode, accountKey, accountValue, accountCurrency
 End Sub
 
 '-----------------------------

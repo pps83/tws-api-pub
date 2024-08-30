@@ -1300,6 +1300,12 @@ namespace IBApi
                 contract.Notes = ReadString();
             }
             if (msgVersion >= 4) contract.LongName = ReadString();
+            if (serverVersion >= MinServerVer.MIN_SERVER_VER_BOND_TRADING_HOURS)
+            {
+                contract.TimeZoneId = ReadString();
+                contract.TradingHours = ReadString();
+                contract.LiquidHours = ReadString();
+            }
             if (msgVersion >= 6)
             {
                 contract.EvRule = ReadString();

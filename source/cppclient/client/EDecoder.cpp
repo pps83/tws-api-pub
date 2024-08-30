@@ -702,6 +702,11 @@ const char* EDecoder::processBondContractDataMsg(const char* ptr, const char* en
 	if( version >= 4) {
 		DECODE_FIELD( contract.longName);
 	}
+	if (m_serverVersion >= MIN_SERVER_VER_BOND_TRADING_HOURS) {
+		DECODE_FIELD(contract.timeZoneId);
+		DECODE_FIELD(contract.tradingHours);
+		DECODE_FIELD(contract.liquidHours);
+	}
 	if( version >= 6) {
 		DECODE_FIELD( contract.evRule);
 		DECODE_FIELD( contract.evMultiplier);

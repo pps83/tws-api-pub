@@ -44,7 +44,6 @@ End Sub
 
 ' place / modify order
 Public Sub PlaceModifyOrder_Click()
-Attribute PlaceModifyOrder_Click.VB_ProcData.VB_Invoke_Func = "P\n14"
     If Not CheckConnected Then Exit Sub
     
     OrderUtils.PlaceModifyOrders _

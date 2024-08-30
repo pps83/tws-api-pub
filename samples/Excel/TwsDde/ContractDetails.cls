@@ -79,7 +79,8 @@ End Function
 Private Function getHeaderColumnsFixedIncome() As Variant()
     getHeaderColumnsFixedIncome = Array("Symbol", "SecType", "Cusip", "Coupon", "Maturity", "LastTradeTime", "TimeZoneId", "IssueDate", "Ratings", "BondType", "CouponType", "Convertible", _
                             "Callable", "Putable", "DescAppend", "Exchange", "Currency", "MarketName", "TradingClass", "ConId", "MinTick", "OrderTypes", _
-                            "ValidExchanges", "NextOptionDate", "NextOptionType", "NextOptionPartial", "Notes", "LongName", "EvRule", "EvMultiplier", "SecIdList", "AggGroup", _
+                            "ValidExchanges", "NextOptionDate", "NextOptionType", "NextOptionPartial", "Notes", "LongName", "TimeZoneId", "TradingHours", "LiquidHours", _
+                            "EvRule", "EvMultiplier", "SecIdList", "AggGroup", _
                             "MarketRuleIds", "MinSize", "SizeIncrement", "SuggestedSizeIncrement")
                             
 End Function

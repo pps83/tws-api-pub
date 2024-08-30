@@ -44,8 +44,6 @@ End Sub
 
 ' request head timestamp
 Public Sub RequestHeadTimestamp_Click()
-Attribute RequestHeadTimestamp_Click.VB_Description = "Request Real Time Bars"
-Attribute RequestHeadTimestamp_Click.VB_ProcData.VB_Invoke_Func = "T\n14"
     If Not CheckConnected Then Exit Sub
     
     Dim id As Integer

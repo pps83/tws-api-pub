@@ -448,6 +448,10 @@ class Decoder(Object):
         contract.notes = decode(str, fields)  # ver 2 field
         if version >= 4:
             contract.longName = decode(str, fields)
+        if self.serverVersion >= MIN_SERVER_VER_BOND_TRADING_HOURS:
+            contract.timeZoneId = decode(str, fields)
+            contract.tradingHours = decode(str, fields)
+            contract.liquidHours = decode(str, fields)
         if version >= 6:
             contract.evRule = decode(str, fields)
             contract.evMultiplier = decode(int, fields)

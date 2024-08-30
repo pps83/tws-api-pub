@@ -312,9 +312,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_BOND_ACCRUED_INTEREST = 185;
     protected static final int MIN_SERVER_VER_INELIGIBILITY_REASONS = 186;
     protected static final int MIN_SERVER_VER_RFQ_FIELDS = 187;
+    protected static final int MIN_SERVER_VER_BOND_TRADING_HOURS = 188;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_RFQ_FIELDS; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_BOND_TRADING_HOURS; // ditto
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler

@@ -1230,6 +1230,11 @@ class EDecoder implements ObjectInput {
 		if( version >= 4) {
 		   contract.longName(readStr());
 		}
+		if (m_serverVersion >= EClient.MIN_SERVER_VER_BOND_TRADING_HOURS) {
+		    contract.timeZoneId(readStr());
+		    contract.tradingHours(readStr());
+		    contract.liquidHours(readStr());
+		}
 		if ( version >= 6) {
 		    contract.evRule(readStr());
 		    contract.evMultiplier(readDouble());

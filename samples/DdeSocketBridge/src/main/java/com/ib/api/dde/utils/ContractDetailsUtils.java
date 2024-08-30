@@ -145,6 +145,15 @@ public class ContractDetailsUtils {
         item.add(Utils.toString(contractDetails.nextOptionPartial()));
         item.add(Utils.toString(contractDetails.notes()));
         item.add(Utils.toString(contractDetails.longName()));
+        item.add(Utils.toString(contractDetails.timeZoneId()));
+        if (Utils.isNotNull(contractDetails.tradingHours())) {
+            item.add(Utils.LONGVALUE + RequestParser.PARAM_SEPARATOR + Utils.toString(Utils.calcNumOfChunks(contractDetails.tradingHours(), 255)));
+            item.addAll(Utils.chunkStringByLength(contractDetails.tradingHours(), 255)); // long string
+        }
+        if (Utils.isNotNull(contractDetails.liquidHours())) {
+            item.add(Utils.LONGVALUE + RequestParser.PARAM_SEPARATOR + Utils.toString(Utils.calcNumOfChunks(contractDetails.liquidHours(), 255)));
+            item.addAll(Utils.chunkStringByLength(contractDetails.liquidHours(), 255)); // long string
+        }
         item.add(Utils.toString(contractDetails.evRule()));
         item.add(Utils.toString(contractDetails.evMultiplier()));
         item.add(Utils.tagValueListToString(contractDetails.secIdList()));
