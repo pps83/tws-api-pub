@@ -75,6 +75,7 @@ public:
 	static Order Rfq();
 	static Order RfqEmpty();
 	static OrderCancel RfqCancel();
+	static Order LimitOrderWithIncludeOvernight(std::string action, Decimal quantity, double limitPrice);
 };
 
 #endif

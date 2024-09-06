@@ -1512,6 +1512,7 @@ namespace IBApi
             eOrderDecoder.readCustomerAccount();
             eOrderDecoder.readProfessionalCustomer();
             eOrderDecoder.readBondAccruedInterest();
+            eOrderDecoder.readIncludeOvernight();
 
             eWrapper.openOrder(order.OrderId, contract, order, orderState);
         }

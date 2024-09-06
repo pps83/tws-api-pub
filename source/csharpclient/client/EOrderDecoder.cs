@@ -834,6 +834,12 @@ namespace IBApi
                 order.BondAccruedInterest = eDecoder.ReadString();
             }
         }
-
+        public void readIncludeOvernight()
+        {
+            if (serverVersion >= MinServerVer.MIN_SERVER_VER_INCLUDE_OVERNIGHT)
+            {
+                order.IncludeOvernight = eDecoder.ReadBoolFromInt();
+            }
+        }
     }
 }

@@ -1574,11 +1574,10 @@ class SampleFrame extends JFrame implements EWrapper {
         destOrder.midOffsetAtHalf(srcOrder.midOffsetAtHalf());
         destOrder.customerAccount(srcOrder.customerAccount());
         destOrder.professionalCustomer(srcOrder.professionalCustomer());
-        
-        destOrder.professionalCustomer(srcOrder.professionalCustomer());
         destOrder.extOperator(srcOrder.extOperator());
         destOrder.externalUserId(srcOrder.externalUserId());
         destOrder.manualOrderIndicator(srcOrder.manualOrderIndicator());
+        destOrder.includeOvernight(srcOrder.includeOvernight());
     }
 
     private static void copyExtendedOrderCancelDetails(OrderCancel destOrderCancel, OrderCancel srcOrderCancel) {

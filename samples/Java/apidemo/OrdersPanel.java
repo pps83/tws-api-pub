@@ -229,7 +229,7 @@ public class OrdersPanel extends JPanel {
 		}
 		
 		@Override public int getColumnCount() {
-			return 12;
+			return 13;
 		}
 		
 		@Override public String getColumnName(int col) {
@@ -245,7 +245,8 @@ public class OrdersPanel extends JPanel {
 				case 8: return "Contract";
 				case 9: return "Cust Acct";
 				case 10: return "Prof Cust";
-				case 11: return "Status";
+				case 11: return "Incl Overnight";
+				case 12: return "Status";
 				default: return null;
 			}
 		}
@@ -265,7 +266,8 @@ public class OrdersPanel extends JPanel {
 				case 8: return fullOrder.m_contract.textDescription();
 				case 9: return order.customerAccount();
 				case 10: return order.professionalCustomer();
-				case 11: return fullOrder.m_state.status();
+				case 11: return order.includeOvernight();
+				case 12: return fullOrder.m_state.status();
 				default: return null;
 			}
 		}

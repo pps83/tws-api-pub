@@ -1140,6 +1140,15 @@ namespace Samples
             return order;
         }
 
+        public static Order LimitOrderWithIncludeOvernight(string action, decimal quantity, double limitPrice)
+        {
+            // ! [limit_order_with_include_overnight]
+            Order order = OrderSamples.LimitOrder(action, quantity, limitPrice);
+            order.IncludeOvernight = true;
+            // ! [limit_order_with_include_overnight]
+            return order;
+        }
+
         public static OrderCancel OrderCancelEmpty()
         {
             // ! [order_cancel_empty]

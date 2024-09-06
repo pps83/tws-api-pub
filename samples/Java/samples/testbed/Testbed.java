@@ -51,7 +51,7 @@ public class Testbed {
 		//tickDataOperations(wrapper.getClient());
 		//tickOptionComputations(wrapper.getClient());
 		//optionsOperations(wrapper.getClient());
-		//orderOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
+		orderOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
 		//contractOperations(wrapper.getClient());
 		//hedgeSample(wrapper.getClient(), wrapper.getCurrentOrderId());
 		//testAlgoSamples(wrapper.getClient(), wrapper.getCurrentOrderId());
@@ -76,7 +76,7 @@ public class Testbed {
 		//financialAdvisorOperations(wrapper.getClient());
 		//realTimeBars(wrapper.getClient());    
 		//wshCalendarOperations(wrapper.getClient());
-		rfqOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
+		//rfqOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
 
 		Thread.sleep(100000);
 		m_client.eDisconnect();
@@ -213,6 +213,10 @@ public class Testbed {
         //! [manual_order_time]
         client.placeOrder(nextOrderId++, ContractSamples.USStockAtSmart(), OrderSamples.LimitOrderWithManualOrderTime("BUY", Decimal.get(100), 111.11, "20220314-13:00:00"));
         //! [manual_order_time]
+        
+        //! [include_overnight]
+        client.placeOrder(nextOrderId++, ContractSamples.USStockAtSmart(), OrderSamples.LimitOrderWithIncludeOvernight("BUY", Decimal.get(100), 110.11));
+        //! [include_overnight]
         
         //! [manual_order_cancel_time]
         cancelID = nextOrderId - 1;

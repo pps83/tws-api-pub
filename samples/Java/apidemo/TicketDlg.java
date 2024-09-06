@@ -336,7 +336,8 @@ class TicketDlg extends JDialog {
         final JTextField m_manualOrderTime = new JTextField();
         final JTextField m_manualOrderCancelTime = new JTextField();
         final JTextField m_customerAccount = new JTextField();
-		final JCheckBox m_professionalCustomer = new JCheckBox();
+        final JCheckBox m_professionalCustomer = new JCheckBox();
+        final JCheckBox m_includeOvernight = new JCheckBox();
 
 		OrderPanel() {
 			m_orderType.removeItemAt( 0); // remove None
@@ -361,6 +362,7 @@ class TicketDlg extends JDialog {
 			m_usePriceMgmtAlgo.setSelectedIndex(m_order.usePriceMgmtAlgo() == null ? 0 : m_order.usePriceMgmtAlgo() ? 2 : 1);
 			m_customerAccount.setText(m_order.customerAccount());
 			m_professionalCustomer.setSelected(m_order.professionalCustomer());
+			m_includeOvernight.setSelected(m_order.includeOvernight());
 			
 			add("Account", m_account);
 			
@@ -392,6 +394,7 @@ class TicketDlg extends JDialog {
             add("Manual Order Cancel Time", m_manualOrderCancelTime);
             add("Customer Account", m_customerAccount);
             add("Professional Customer", m_professionalCustomer);
+            add("Include Overnight", m_includeOvernight);
 		}
 		
 		private void onOK() {
@@ -416,6 +419,7 @@ class TicketDlg extends JDialog {
             m_order.manualOrderTime(m_manualOrderTime.getText());
             m_order.customerAccount(m_customerAccount.getText());
             m_order.professionalCustomer(m_professionalCustomer.isSelected());
+            m_order.includeOvernight(m_includeOvernight.isSelected());
 			
 			if (m_contract.isCombo() ) {
 				TagValue tv = new TagValue( ComboParam.NonGuaranteed.toString(), m_nonGuaranteed.isSelected() ? "1" : "0");

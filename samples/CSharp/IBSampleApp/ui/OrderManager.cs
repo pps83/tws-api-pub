@@ -281,8 +281,9 @@ namespace IBSampleApp.ui
             liveOrdersGrid[7, rowIndex].Value = orderMessage.Contract.Symbol+" "+orderMessage.Contract.SecType+" "+orderMessage.Contract.Exchange;
             liveOrdersGrid[8, rowIndex].Value = orderMessage.Order.CustomerAccount;
             liveOrdersGrid[9, rowIndex].Value = orderMessage.Order.ProfessionalCustomer;
-            liveOrdersGrid[10, rowIndex].Value = orderMessage.OrderState.Status;
-            liveOrdersGrid[11, rowIndex].Value = Util.DoubleMaxString(orderMessage.Order.CashQty);
+            liveOrdersGrid[10, rowIndex].Value = orderMessage.Order.IncludeOvernight;
+            liveOrdersGrid[11, rowIndex].Value = orderMessage.OrderState.Status;
+            liveOrdersGrid[12, rowIndex].Value = Util.DoubleMaxString(orderMessage.Order.CashQty);
         }
 
         private void PopulateCompletedOrderRow(int rowIndex, CompletedOrderMessage completedOrderMessage)

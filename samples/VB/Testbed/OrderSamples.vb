@@ -1172,6 +1172,14 @@ Namespace Samples
             Return order
         End Function
 
+        Public Shared Function LimitOrderWithIncludeOvernight(action As String, quantity As Decimal, limitPrice As Double) As Order
+            '! [limit_order_with_include_overnight]
+            Dim order As Order = OrderSamples.LimitOrder(action, quantity, limitPrice)
+            order.IncludeOvernight = True
+            '! [limit_order_with_include_overnight]
+            Return order
+        End Function
+
         Public Shared Function OrderCancelEmpty() As OrderCancel
             '! [order_cancel_empty]
             Dim orderCancel As OrderCancel = New OrderCancel

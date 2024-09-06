@@ -710,4 +710,10 @@ public class EOrderDecoder {
             m_order.bondAccruedInterest(m_eDecoder.readStr());
         }
     }
+
+    public void readIncludeOvernight() throws IOException {
+        if (m_serverVersion >= EClient.MIN_SERVER_VER_INCLUDE_OVERNIGHT) {
+            m_order.includeOvernight(m_eDecoder.readBoolFromInt());
+        }
+    }
 }

@@ -131,7 +131,7 @@ Module MainModule
         '*********************
         '** Order handling ***
         '*********************
-        'orderOperations(client, nextValidId)
+        orderOperations(client, nextValidId)
 
         '***********************************
         '** Financial Advisor Exclusive Operations ***
@@ -208,7 +208,7 @@ Module MainModule
         '**********
         '** RFQ ***
         '**********
-        rfqOperations(client, nextValidId)
+        'rfqOperations(client, nextValidId)
 
         Thread.Sleep(15000)
         Console.WriteLine("Done")
@@ -817,6 +817,10 @@ Module MainModule
         '! [order_submission_with_customer_account]
         client.placeOrder(increment(nextOrderId), ContractSamples.USStockAtSmart(), OrderSamples.LimitOrderWithCustomerAccount("BUY", Util.StringToDecimal("100"), 111.11, "CustAcct"))
         '! [order_submission_with_customer_account]
+
+        '! [order_submission_with_include_overnight]
+        client.placeOrder(increment(nextOrderId), ContractSamples.USStockAtSmart(), OrderSamples.LimitOrderWithIncludeOvernight("BUY", Util.StringToDecimal("100"), 111.11))
+        '! [order_submission_with_include_overnight]
     End Sub
 
     Private Sub newsOperations(client As EClientSocket)

@@ -123,7 +123,7 @@ namespace Samples
             /**********************/
             /*** Order handling ***/
             /**********************/
-            //orderOperations(client, nextValidId);
+            orderOperations(client, nextValidId);
 
             /************************************/
             /*** Financial Advisor Exclusive Operations ***/
@@ -173,7 +173,7 @@ namespace Samples
             /************/
             /*** RFQ  ***/
             /************/
-            rfqOperations(client, nextValidId);
+            //rfqOperations(client, nextValidId);
 
             //pnl(client);
 
@@ -890,6 +890,10 @@ namespace Samples
             //! [order_submission_with_customer_account]
             client.placeOrder(nextOrderId++, ContractSamples.USStockAtSmart(), OrderSamples.LimitOrderWithCustomerAccount("BUY", Util.StringToDecimal("100"), 111.11, "CustAcct"));
             //! [order_submission_with_customer_account]
+
+            //! [order_submission_with_include_overnight]
+            client.placeOrder(nextOrderId++, ContractSamples.USStockAtSmart(), OrderSamples.LimitOrderWithIncludeOvernight("BUY", Util.StringToDecimal("100"), 111.11));
+            //! [order_submission_with_include_overnight]
         }
 
         private static void newsOperations(EClientSocket client)

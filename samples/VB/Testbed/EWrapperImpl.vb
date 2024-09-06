@@ -350,7 +350,7 @@ Namespace Samples
                               ", CompeteAgainstBestOffset: " & If(order.CompeteAgainstBestOffset = Order.COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID, "UpToMid", Util.DoubleMaxString(order.CompeteAgainstBestOffset)) &
                               ", MidOffsetAtWhole: " & Util.DoubleMaxString(order.MidOffsetAtWhole) & ", MidOffsetAtHalf: " & Util.DoubleMaxString(order.MidOffsetAtHalf) &
                               ", FAGroup: " & order.FaGroup & ", FAMethod: " & order.FaMethod & ", CustAcct: " & order.CustomerAccount & ", ProfCust: " & order.ProfessionalCustomer &
-                              ", BondAccruedInterest: " & order.BondAccruedInterest)
+                              ", BondAccruedInterest: " & order.BondAccruedInterest & ", IncludeOvernight: " & order.IncludeOvernight)
         End Sub
         '! [openorder]
 

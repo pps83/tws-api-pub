@@ -231,6 +231,7 @@ class Decoder(Object):
         OrderDecoder.decodeCustomerAccount(self, fields)
         OrderDecoder.decodeProfessionalCustomer(self, fields)
         OrderDecoder.decodeBondAccruedInterest(self, fields)
+        OrderDecoder.decodeIncludeOvernight(self, fields)
 
         self.wrapper.openOrder(order.orderId, contract, order, orderState)
 

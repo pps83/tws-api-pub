@@ -925,6 +925,9 @@ public class OrdersHandler extends BaseHandler {
             if (Utils.isNotNull(table2.get(123))) {
                 order.manualOrderIndicator(getIntFromString(table2.get(123)));
             }
+            if (Utils.isNotNull(table2.get(124))) {
+                order.includeOvernight(getBooleanFromString(table2.get(124)));
+            }
             return order;
         }
 

@@ -34,7 +34,7 @@ Const idExtOperator = 145 ' index of ext operator column
 Const idExternalUserId = 168 ' index of external user id column
 Const idManualOrderIndicator = 169 ' index of manual order indicator column
 Const orderExtColumnsStart = 46 ' index of first column in Extended Order Attributes
-Const orderExtColumnsEnd = 169 ' index of last column in Extended Order Attributes
+Const orderExtColumnsEnd = 170 ' index of last column in Extended Order Attributes
 
 ' rows
 Const dataStartRowIndex = 10 ' starting row of data

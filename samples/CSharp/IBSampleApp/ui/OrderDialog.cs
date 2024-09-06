@@ -348,6 +348,7 @@ namespace IBSampleApp
             order.ExternalUserId = externalUserId.Text;
             if (!manualOrderIndicator.Text.Equals(""))
                 order.ManualOrderIndicator = int.Parse(manualOrderIndicator.Text);
+            order.IncludeOvernight = includeOvernight.Checked;
         }
 
         private void FillExtendedOrderCancelAttributes(OrderCancel orderCancel)

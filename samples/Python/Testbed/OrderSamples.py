@@ -1198,6 +1198,15 @@ class OrderSamples:
         return order
 
     @staticmethod
+    def LimitOrderWithIncludeOvernight(action:str, quantity:Decimal, limitPrice:float):
+
+        # ! [limit_order_with_include_overnight]
+        order = OrderSamples.LimitOrder(action, quantity, limitPrice)
+        order.includeOvernight = True
+        # ! [limit_order_with_include_overnight]
+        return order
+
+    @staticmethod
     def CancelOrderEmpty():
         # ! [cancel_order_empty]
         orderCancel = OrderCancel()

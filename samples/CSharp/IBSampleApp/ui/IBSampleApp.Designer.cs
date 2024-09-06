@@ -36,13 +36,13 @@ namespace IBSampleApp
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(IBSampleAppDialog));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea4 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend4 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.connectButton = new System.Windows.Forms.Button();
             this.clientid_CT = new System.Windows.Forms.TextBox();
             this.clientId_label_CT = new System.Windows.Forms.Label();
@@ -277,6 +277,32 @@ namespace IBSampleApp
             this.contractInfoTab = new System.Windows.Forms.TabControl();
             this.contractDetailsPage = new System.Windows.Forms.TabPage();
             this.contractDetailsGrid = new System.Windows.Forms.DataGridView();
+            this.contractDeatilsSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLocalSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsSecType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsCurrency = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsExchange = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsPrimaryExch = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLastTradeDateOrContractMonth = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLastTradeDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsMultiplier = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsStrike = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsRight = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDeatilsConId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsAggGroup = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsUnderSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsUnderSecType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsMarketRuleIds = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsRealExpirationDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsContractMonth = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLastTradeTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsTimeZoneId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsTradingHours = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLiquidHours = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsStockType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsMinSize = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsSuggestedSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.fundamentalsPage = new System.Windows.Forms.TabPage();
             this.fundamentalsOutput = new System.Windows.Forms.TextBox();
             this.optionChainPage = new System.Windows.Forms.TabPage();
@@ -319,6 +345,40 @@ namespace IBSampleApp
             this.symbolSamplesIssuerId2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bondContractDetailsPage = new System.Windows.Forms.TabPage();
             this.bondContractDetailsGrid = new System.Windows.Forms.DataGridView();
+            this.bondContractDetailsConId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsExchange = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsCurrency = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsTradingClass = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsMarketName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsMinTick = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsOrderTypes = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsValidExchanges = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsLongName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsAggGroup = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsMarketRuleIds = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsCusip = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsRatings = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsDescAppend = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsBondType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsCouponType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsCallable = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsPutable = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsCoupon = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsConvertible = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsMaturity = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsIssueDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsNextOptionDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsNextOptionType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsNextOptionPartial = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsNotes = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsLastTradeTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsTimeZoneId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsTradingHours = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsLiqudHours = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsMinSize = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bondContractDetailsSuggestedSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.marketRulePage = new System.Windows.Forms.TabPage();
             this.labelMarketRuleIdRes = new System.Windows.Forms.Label();
             this.dataGridViewMarketRule = new System.Windows.Forms.DataGridView();
@@ -435,18 +495,6 @@ namespace IBSampleApp
             this.PendingPriceRevision = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.liveOrdersGroup = new System.Windows.Forms.GroupBox();
             this.liveOrdersGrid = new System.Windows.Forms.DataGridView();
-            this.permIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.clientIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.orderIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.accountColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.modelCodeColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.actionColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.quantityColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.customerAccountColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.professionalCustomerColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.statusColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cashQtyColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.marketDataTab = new System.Windows.Forms.TabPage();
             this.marketData_MDT = new System.Windows.Forms.TabControl();
             this.topMarketDataTab_MDT = new System.Windows.Forms.TabPage();
@@ -702,66 +750,19 @@ namespace IBSampleApp
             this.button6 = new System.Windows.Forms.Button();
             this.dataGridViewWsh = new System.Windows.Forms.DataGridView();
             this.connectOptions_label_CT = new System.Windows.Forms.Label();
-            this.bondContractDetailsConId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsExchange = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsCurrency = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsTradingClass = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsMarketName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsMinTick = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsOrderTypes = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsValidExchanges = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsLongName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsAggGroup = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsMarketRuleIds = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsCusip = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsRatings = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsDescAppend = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsBondType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsCouponType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsCallable = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsPutable = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsCoupon = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsConvertible = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsMaturity = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsIssueDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsNextOptionDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsNextOptionType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsNextOptionPartial = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsNotes = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsLastTradeTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsTimeZoneId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsTradingHours = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsLiqudHours = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsMinSize = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bondContractDetailsSuggestedSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDeatilsSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsLocalSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsSecType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsCurrency = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsExchange = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsPrimaryExch = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsLastTradeDateOrContractMonth = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsLastTradeDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsMultiplier = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsStrike = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsRight = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDeatilsConId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsAggGroup = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsUnderSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsUnderSecType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsMarketRuleIds = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsRealExpirationDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsContractMonth = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsLastTradeTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsTimeZoneId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsTradingHours = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsLiquidHours = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsStockType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsMinSize = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsSuggestedSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.permIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.clientIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.orderIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.accountColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.modelCodeColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.actionColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.quantityColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.customerAccountColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.professionalCustomerColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.includeOvernightColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.statusColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cashQtyColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.comboTab.SuspendLayout();
             this.comboDeltaNeutralBox.SuspendLayout();
             this.comboLegsBox.SuspendLayout();
@@ -3313,6 +3314,136 @@ namespace IBSampleApp
             this.contractDetailsGrid.Size = new System.Drawing.Size(1216, 231);
             this.contractDetailsGrid.TabIndex = 0;
             // 
+            // contractDeatilsSymbol
+            // 
+            this.contractDeatilsSymbol.HeaderText = "Symbol";
+            this.contractDeatilsSymbol.Name = "contractDeatilsSymbol";
+            // 
+            // contractDetailsLocalSymbol
+            // 
+            this.contractDetailsLocalSymbol.HeaderText = "LocalSymbol";
+            this.contractDetailsLocalSymbol.Name = "contractDetailsLocalSymbol";
+            // 
+            // contractDetailsSecType
+            // 
+            this.contractDetailsSecType.HeaderText = "SecType";
+            this.contractDetailsSecType.Name = "contractDetailsSecType";
+            // 
+            // contractDetailsCurrency
+            // 
+            this.contractDetailsCurrency.HeaderText = "Currency";
+            this.contractDetailsCurrency.Name = "contractDetailsCurrency";
+            // 
+            // contractDetailsExchange
+            // 
+            this.contractDetailsExchange.HeaderText = "Exchange";
+            this.contractDetailsExchange.Name = "contractDetailsExchange";
+            // 
+            // contractDetailsPrimaryExch
+            // 
+            this.contractDetailsPrimaryExch.HeaderText = "PrimaryExch";
+            this.contractDetailsPrimaryExch.Name = "contractDetailsPrimaryExch";
+            // 
+            // contractDetailsLastTradeDateOrContractMonth
+            // 
+            this.contractDetailsLastTradeDateOrContractMonth.HeaderText = "LastTradeDateOrContractMonth";
+            this.contractDetailsLastTradeDateOrContractMonth.Name = "contractDetailsLastTradeDateOrContractMonth";
+            // 
+            // contractDetailsLastTradeDate
+            // 
+            this.contractDetailsLastTradeDate.HeaderText = "LastTradeDate";
+            this.contractDetailsLastTradeDate.Name = "contractDetailsLastTradeDate";
+            // 
+            // contractDetailsMultiplier
+            // 
+            this.contractDetailsMultiplier.HeaderText = "Multiplier";
+            this.contractDetailsMultiplier.Name = "contractDetailsMultiplier";
+            // 
+            // contractDetailsStrike
+            // 
+            this.contractDetailsStrike.HeaderText = "Strike";
+            this.contractDetailsStrike.Name = "contractDetailsStrike";
+            // 
+            // contractDetailsRight
+            // 
+            this.contractDetailsRight.HeaderText = "Right";
+            this.contractDetailsRight.Name = "contractDetailsRight";
+            // 
+            // contractDeatilsConId
+            // 
+            this.contractDeatilsConId.HeaderText = "ConId";
+            this.contractDeatilsConId.Name = "contractDeatilsConId";
+            // 
+            // contractDetailsAggGroup
+            // 
+            this.contractDetailsAggGroup.HeaderText = "AggGroup";
+            this.contractDetailsAggGroup.Name = "contractDetailsAggGroup";
+            // 
+            // contractDetailsUnderSymbol
+            // 
+            this.contractDetailsUnderSymbol.HeaderText = "UnderSymbol";
+            this.contractDetailsUnderSymbol.Name = "contractDetailsUnderSymbol";
+            // 
+            // contractDetailsUnderSecType
+            // 
+            this.contractDetailsUnderSecType.HeaderText = "UnderSecType";
+            this.contractDetailsUnderSecType.Name = "contractDetailsUnderSecType";
+            // 
+            // contractDetailsMarketRuleIds
+            // 
+            this.contractDetailsMarketRuleIds.HeaderText = "MarketRuleIds";
+            this.contractDetailsMarketRuleIds.Name = "contractDetailsMarketRuleIds";
+            // 
+            // contractDetailsRealExpirationDate
+            // 
+            this.contractDetailsRealExpirationDate.HeaderText = "RealExpirationDate";
+            this.contractDetailsRealExpirationDate.Name = "contractDetailsRealExpirationDate";
+            // 
+            // contractDetailsContractMonth
+            // 
+            this.contractDetailsContractMonth.HeaderText = "ContractMonth";
+            this.contractDetailsContractMonth.Name = "contractDetailsContractMonth";
+            // 
+            // contractDetailsLastTradeTime
+            // 
+            this.contractDetailsLastTradeTime.HeaderText = "LastTradeTime";
+            this.contractDetailsLastTradeTime.Name = "contractDetailsLastTradeTime";
+            // 
+            // contractDetailsTimeZoneId
+            // 
+            this.contractDetailsTimeZoneId.HeaderText = "TimeZoneId";
+            this.contractDetailsTimeZoneId.Name = "contractDetailsTimeZoneId";
+            // 
+            // contractDetailsTradingHours
+            // 
+            this.contractDetailsTradingHours.HeaderText = "Trading Hours";
+            this.contractDetailsTradingHours.Name = "contractDetailsTradingHours";
+            // 
+            // contractDetailsLiquidHours
+            // 
+            this.contractDetailsLiquidHours.HeaderText = "Liquid Hours";
+            this.contractDetailsLiquidHours.Name = "contractDetailsLiquidHours";
+            // 
+            // contractDetailsStockType
+            // 
+            this.contractDetailsStockType.HeaderText = "StockType";
+            this.contractDetailsStockType.Name = "contractDetailsStockType";
+            // 
+            // contractDetailsMinSize
+            // 
+            this.contractDetailsMinSize.HeaderText = "MinSize";
+            this.contractDetailsMinSize.Name = "contractDetailsMinSize";
+            // 
+            // contractDetailsSizeIncrement
+            // 
+            this.contractDetailsSizeIncrement.HeaderText = "SizeIncrement";
+            this.contractDetailsSizeIncrement.Name = "contractDetailsSizeIncrement";
+            // 
+            // contractDetailsSuggestedSizeIncrement
+            // 
+            this.contractDetailsSuggestedSizeIncrement.HeaderText = "SuggestedSizeIncrement";
+            this.contractDetailsSuggestedSizeIncrement.Name = "contractDetailsSuggestedSizeIncrement";
+            // 
             // fundamentalsPage
             // 
             this.fundamentalsPage.BackColor = System.Drawing.Color.LightGray;
@@ -3722,6 +3853,177 @@ namespace IBSampleApp
             this.bondContractDetailsGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.bondContractDetailsGrid.Size = new System.Drawing.Size(1216, 231);
             this.bondContractDetailsGrid.TabIndex = 1;
+            // 
+            // bondContractDetailsConId
+            // 
+            this.bondContractDetailsConId.HeaderText = "ConId";
+            this.bondContractDetailsConId.Name = "bondContractDetailsConId";
+            this.bondContractDetailsConId.ReadOnly = true;
+            // 
+            // bondContractDetailsSymbol
+            // 
+            this.bondContractDetailsSymbol.HeaderText = "Symbol";
+            this.bondContractDetailsSymbol.Name = "bondContractDetailsSymbol";
+            // 
+            // bondContractDetailsExchange
+            // 
+            this.bondContractDetailsExchange.HeaderText = "Exchange";
+            this.bondContractDetailsExchange.Name = "bondContractDetailsExchange";
+            // 
+            // bondContractDetailsCurrency
+            // 
+            this.bondContractDetailsCurrency.HeaderText = "Currency";
+            this.bondContractDetailsCurrency.Name = "bondContractDetailsCurrency";
+            // 
+            // bondContractDetailsTradingClass
+            // 
+            this.bondContractDetailsTradingClass.HeaderText = "TradingClass";
+            this.bondContractDetailsTradingClass.Name = "bondContractDetailsTradingClass";
+            // 
+            // bondContractDetailsMarketName
+            // 
+            this.bondContractDetailsMarketName.HeaderText = "MarketName";
+            this.bondContractDetailsMarketName.Name = "bondContractDetailsMarketName";
+            // 
+            // bondContractDetailsMinTick
+            // 
+            this.bondContractDetailsMinTick.HeaderText = "MinTick";
+            this.bondContractDetailsMinTick.Name = "bondContractDetailsMinTick";
+            // 
+            // bondContractDetailsOrderTypes
+            // 
+            this.bondContractDetailsOrderTypes.HeaderText = "OrderTypes";
+            this.bondContractDetailsOrderTypes.Name = "bondContractDetailsOrderTypes";
+            // 
+            // bondContractDetailsValidExchanges
+            // 
+            this.bondContractDetailsValidExchanges.HeaderText = "ValidExchanges";
+            this.bondContractDetailsValidExchanges.Name = "bondContractDetailsValidExchanges";
+            // 
+            // bondContractDetailsLongName
+            // 
+            this.bondContractDetailsLongName.HeaderText = "LongName";
+            this.bondContractDetailsLongName.Name = "bondContractDetailsLongName";
+            // 
+            // bondContractDetailsAggGroup
+            // 
+            this.bondContractDetailsAggGroup.HeaderText = "Agg Group";
+            this.bondContractDetailsAggGroup.Name = "bondContractDetailsAggGroup";
+            // 
+            // bondContractDetailsMarketRuleIds
+            // 
+            this.bondContractDetailsMarketRuleIds.HeaderText = "Market Rule Ids";
+            this.bondContractDetailsMarketRuleIds.Name = "bondContractDetailsMarketRuleIds";
+            // 
+            // bondContractDetailsCusip
+            // 
+            this.bondContractDetailsCusip.HeaderText = "Cusip";
+            this.bondContractDetailsCusip.Name = "bondContractDetailsCusip";
+            // 
+            // bondContractDetailsRatings
+            // 
+            this.bondContractDetailsRatings.HeaderText = "Ratings";
+            this.bondContractDetailsRatings.Name = "bondContractDetailsRatings";
+            // 
+            // bondContractDetailsDescAppend
+            // 
+            this.bondContractDetailsDescAppend.HeaderText = "DescAppend";
+            this.bondContractDetailsDescAppend.Name = "bondContractDetailsDescAppend";
+            // 
+            // bondContractDetailsBondType
+            // 
+            this.bondContractDetailsBondType.HeaderText = "BondType";
+            this.bondContractDetailsBondType.Name = "bondContractDetailsBondType";
+            // 
+            // bondContractDetailsCouponType
+            // 
+            this.bondContractDetailsCouponType.HeaderText = "CouponType";
+            this.bondContractDetailsCouponType.Name = "bondContractDetailsCouponType";
+            // 
+            // bondContractDetailsCallable
+            // 
+            this.bondContractDetailsCallable.HeaderText = "Callable";
+            this.bondContractDetailsCallable.Name = "bondContractDetailsCallable";
+            // 
+            // bondContractDetailsPutable
+            // 
+            this.bondContractDetailsPutable.HeaderText = "Putable";
+            this.bondContractDetailsPutable.Name = "bondContractDetailsPutable";
+            // 
+            // bondContractDetailsCoupon
+            // 
+            this.bondContractDetailsCoupon.HeaderText = "Coupon";
+            this.bondContractDetailsCoupon.Name = "bondContractDetailsCoupon";
+            // 
+            // bondContractDetailsConvertible
+            // 
+            this.bondContractDetailsConvertible.HeaderText = "Convertible";
+            this.bondContractDetailsConvertible.Name = "bondContractDetailsConvertible";
+            // 
+            // bondContractDetailsMaturity
+            // 
+            this.bondContractDetailsMaturity.HeaderText = "Maturity";
+            this.bondContractDetailsMaturity.Name = "bondContractDetailsMaturity";
+            // 
+            // bondContractDetailsIssueDate
+            // 
+            this.bondContractDetailsIssueDate.HeaderText = "IsuueDate";
+            this.bondContractDetailsIssueDate.Name = "bondContractDetailsIssueDate";
+            // 
+            // bondContractDetailsNextOptionDate
+            // 
+            this.bondContractDetailsNextOptionDate.HeaderText = "NextOptionDate";
+            this.bondContractDetailsNextOptionDate.Name = "bondContractDetailsNextOptionDate";
+            // 
+            // bondContractDetailsNextOptionType
+            // 
+            this.bondContractDetailsNextOptionType.HeaderText = "NextOptionType";
+            this.bondContractDetailsNextOptionType.Name = "bondContractDetailsNextOptionType";
+            // 
+            // bondContractDetailsNextOptionPartial
+            // 
+            this.bondContractDetailsNextOptionPartial.HeaderText = "NextOptionPartial";
+            this.bondContractDetailsNextOptionPartial.Name = "bondContractDetailsNextOptionPartial";
+            // 
+            // bondContractDetailsNotes
+            // 
+            this.bondContractDetailsNotes.HeaderText = "Notes";
+            this.bondContractDetailsNotes.Name = "bondContractDetailsNotes";
+            // 
+            // bondContractDetailsLastTradeTime
+            // 
+            this.bondContractDetailsLastTradeTime.HeaderText = "Last Trade Time";
+            this.bondContractDetailsLastTradeTime.Name = "bondContractDetailsLastTradeTime";
+            // 
+            // bondContractDetailsTimeZoneId
+            // 
+            this.bondContractDetailsTimeZoneId.HeaderText = "Time Zone";
+            this.bondContractDetailsTimeZoneId.Name = "bondContractDetailsTimeZoneId";
+            // 
+            // bondContractDetailsTradingHours
+            // 
+            this.bondContractDetailsTradingHours.HeaderText = "Trading Hours";
+            this.bondContractDetailsTradingHours.Name = "bondContractDetailsTradingHours";
+            // 
+            // bondContractDetailsLiqudHours
+            // 
+            this.bondContractDetailsLiqudHours.HeaderText = "Liquid Hours";
+            this.bondContractDetailsLiqudHours.Name = "bondContractDetailsLiqudHours";
+            // 
+            // bondContractDetailsMinSize
+            // 
+            this.bondContractDetailsMinSize.HeaderText = "Min Size";
+            this.bondContractDetailsMinSize.Name = "bondContractDetailsMinSize";
+            // 
+            // bondContractDetailsSizeIncrement
+            // 
+            this.bondContractDetailsSizeIncrement.HeaderText = "Size Incr";
+            this.bondContractDetailsSizeIncrement.Name = "bondContractDetailsSizeIncrement";
+            // 
+            // bondContractDetailsSuggestedSizeIncrement
+            // 
+            this.bondContractDetailsSuggestedSizeIncrement.HeaderText = "Sugg Size Incr";
+            this.bondContractDetailsSuggestedSizeIncrement.Name = "bondContractDetailsSuggestedSizeIncrement";
             // 
             // marketRulePage
             // 
@@ -4792,6 +5094,7 @@ namespace IBSampleApp
             this.contractColumn,
             this.customerAccountColumn,
             this.professionalCustomerColumn,
+            this.includeOvernightColumn,
             this.statusColumn,
             this.cashQtyColumn});
             this.liveOrdersGrid.Location = new System.Drawing.Point(6, 19);
@@ -4801,79 +5104,6 @@ namespace IBSampleApp
             this.liveOrdersGrid.Size = new System.Drawing.Size(946, 118);
             this.liveOrdersGrid.TabIndex = 0;
             this.liveOrdersGrid.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.liveOrdersGrid_CellCoubleClick);
-            // 
-            // permIdColumn
-            // 
-            this.permIdColumn.HeaderText = "Perm ID";
-            this.permIdColumn.Name = "permIdColumn";
-            this.permIdColumn.ReadOnly = true;
-            // 
-            // clientIdColumn
-            // 
-            this.clientIdColumn.HeaderText = "Client ID";
-            this.clientIdColumn.Name = "clientIdColumn";
-            this.clientIdColumn.ReadOnly = true;
-            // 
-            // orderIdColumn
-            // 
-            this.orderIdColumn.HeaderText = "Order ID";
-            this.orderIdColumn.Name = "orderIdColumn";
-            this.orderIdColumn.ReadOnly = true;
-            // 
-            // accountColumn
-            // 
-            this.accountColumn.HeaderText = "Account";
-            this.accountColumn.Name = "accountColumn";
-            this.accountColumn.ReadOnly = true;
-            // 
-            // modelCodeColumn
-            // 
-            this.modelCodeColumn.HeaderText = "Model Code";
-            this.modelCodeColumn.Name = "modelCodeColumn";
-            this.modelCodeColumn.ReadOnly = true;
-            // 
-            // actionColumn
-            // 
-            this.actionColumn.HeaderText = "Action";
-            this.actionColumn.Name = "actionColumn";
-            this.actionColumn.ReadOnly = true;
-            // 
-            // quantityColumn
-            // 
-            this.quantityColumn.HeaderText = "Quantity";
-            this.quantityColumn.Name = "quantityColumn";
-            this.quantityColumn.ReadOnly = true;
-            // 
-            // contractColumn
-            // 
-            this.contractColumn.HeaderText = "Contract";
-            this.contractColumn.Name = "contractColumn";
-            this.contractColumn.ReadOnly = true;
-            this.contractColumn.Width = 120;
-            // 
-            // customerAccountColumn
-            // 
-            this.customerAccountColumn.HeaderText = "Cust Acct";
-            this.customerAccountColumn.Name = "customerAccountColumn";
-            this.customerAccountColumn.ReadOnly = true;
-            // 
-            // professionalCustomerColumn
-            // 
-            this.professionalCustomerColumn.HeaderText = "Prof Cust";
-            this.professionalCustomerColumn.Name = "professionalCustomerColumn";
-            this.professionalCustomerColumn.ReadOnly = true;
-            // 
-            // statusColumn
-            // 
-            this.statusColumn.HeaderText = "Status";
-            this.statusColumn.Name = "statusColumn";
-            this.statusColumn.ReadOnly = true;
-            // 
-            // cashQtyColumn
-            // 
-            this.cashQtyColumn.HeaderText = "Cash Qty";
-            this.cashQtyColumn.Name = "cashQtyColumn";
-            this.cashQtyColumn.ReadOnly = true;
             // 
             // marketDataTab
             // 
@@ -5150,14 +5380,14 @@ namespace IBSampleApp
             this.askBookPrice,
             this.askBookSize,
             this.askBookMaker});
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.deepBookGrid.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.deepBookGrid.DefaultCellStyle = dataGridViewCellStyle1;
             this.deepBookGrid.Location = new System.Drawing.Point(4, 19);
             this.deepBookGrid.Name = "deepBookGrid";
             this.deepBookGrid.ReadOnly = true;
@@ -5303,27 +5533,27 @@ namespace IBSampleApp
             this.historicalChart.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.historicalChart.BackImageTransparentColor = System.Drawing.Color.Silver;
             this.historicalChart.BackSecondaryColor = System.Drawing.Color.Silver;
-            chartArea3.AxisX.MajorGrid.Enabled = false;
-            chartArea3.AxisX.MajorTickMark.Enabled = false;
-            chartArea3.AxisY.IsStartedFromZero = false;
-            chartArea3.Name = "ChartArea1";
-            chartArea3.Position.Auto = false;
-            chartArea3.Position.Height = 100F;
-            chartArea3.Position.Width = 100F;
-            this.historicalChart.ChartAreas.Add(chartArea3);
-            legend3.Name = "Legend1";
-            this.historicalChart.Legends.Add(legend3);
+            chartArea1.AxisX.MajorGrid.Enabled = false;
+            chartArea1.AxisX.MajorTickMark.Enabled = false;
+            chartArea1.AxisY.IsStartedFromZero = false;
+            chartArea1.Name = "ChartArea1";
+            chartArea1.Position.Auto = false;
+            chartArea1.Position.Height = 100F;
+            chartArea1.Position.Width = 100F;
+            this.historicalChart.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            this.historicalChart.Legends.Add(legend1);
             this.historicalChart.Location = new System.Drawing.Point(529, 3);
             this.historicalChart.Name = "historicalChart";
-            series3.ChartArea = "ChartArea1";
-            series3.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
-            series3.IsVisibleInLegend = false;
-            series3.IsXValueIndexed = true;
-            series3.Legend = "Legend1";
-            series3.Name = "Series1";
-            series3.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
-            series3.YValuesPerPoint = 4;
-            this.historicalChart.Series.Add(series3);
+            series1.ChartArea = "ChartArea1";
+            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
+            series1.IsVisibleInLegend = false;
+            series1.IsXValueIndexed = true;
+            series1.Legend = "Legend1";
+            series1.Name = "Series1";
+            series1.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
+            series1.YValuesPerPoint = 4;
+            this.historicalChart.Series.Add(series1);
             this.historicalChart.Size = new System.Drawing.Size(699, 199);
             this.historicalChart.TabIndex = 0;
             this.historicalChart.Text = "Historical Data";
@@ -5430,26 +5660,26 @@ namespace IBSampleApp
             this.rtBarsChart.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.rtBarsChart.BackImageTransparentColor = System.Drawing.Color.Silver;
             this.rtBarsChart.BackSecondaryColor = System.Drawing.Color.Silver;
-            chartArea4.AxisX.MajorGrid.Enabled = false;
-            chartArea4.AxisX.MajorTickMark.Enabled = false;
-            chartArea4.AxisY.IsStartedFromZero = false;
-            chartArea4.Name = "ChartArea1";
-            chartArea4.Position.Auto = false;
-            chartArea4.Position.Height = 100F;
-            chartArea4.Position.Width = 100F;
-            this.rtBarsChart.ChartAreas.Add(chartArea4);
-            legend4.Name = "Legend1";
-            this.rtBarsChart.Legends.Add(legend4);
+            chartArea2.AxisX.MajorGrid.Enabled = false;
+            chartArea2.AxisX.MajorTickMark.Enabled = false;
+            chartArea2.AxisY.IsStartedFromZero = false;
+            chartArea2.Name = "ChartArea1";
+            chartArea2.Position.Auto = false;
+            chartArea2.Position.Height = 100F;
+            chartArea2.Position.Width = 100F;
+            this.rtBarsChart.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            this.rtBarsChart.Legends.Add(legend2);
             this.rtBarsChart.Location = new System.Drawing.Point(531, 4);
             this.rtBarsChart.Name = "rtBarsChart";
-            series4.ChartArea = "ChartArea1";
-            series4.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
-            series4.IsVisibleInLegend = false;
-            series4.Legend = "Legend1";
-            series4.Name = "Series1";
-            series4.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
-            series4.YValuesPerPoint = 4;
-            this.rtBarsChart.Series.Add(series4);
+            series2.ChartArea = "ChartArea1";
+            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Candlestick;
+            series2.IsVisibleInLegend = false;
+            series2.Legend = "Legend1";
+            series2.Name = "Series1";
+            series2.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.DateTime;
+            series2.YValuesPerPoint = 4;
+            this.rtBarsChart.Series.Add(series2);
             this.rtBarsChart.Size = new System.Drawing.Size(699, 199);
             this.rtBarsChart.TabIndex = 2;
             this.rtBarsChart.Text = "Historical Data";
@@ -7540,306 +7770,84 @@ namespace IBSampleApp
             this.connectOptions_label_CT.TabIndex = 12;
             this.connectOptions_label_CT.Text = "Connect options";
             // 
-            // bondContractDetailsConId
+            // permIdColumn
             // 
-            this.bondContractDetailsConId.HeaderText = "ConId";
-            this.bondContractDetailsConId.Name = "bondContractDetailsConId";
-            this.bondContractDetailsConId.ReadOnly = true;
+            this.permIdColumn.HeaderText = "Perm ID";
+            this.permIdColumn.Name = "permIdColumn";
+            this.permIdColumn.ReadOnly = true;
             // 
-            // bondContractDetailsSymbol
+            // clientIdColumn
             // 
-            this.bondContractDetailsSymbol.HeaderText = "Symbol";
-            this.bondContractDetailsSymbol.Name = "bondContractDetailsSymbol";
+            this.clientIdColumn.HeaderText = "Client ID";
+            this.clientIdColumn.Name = "clientIdColumn";
+            this.clientIdColumn.ReadOnly = true;
             // 
-            // bondContractDetailsExchange
+            // orderIdColumn
             // 
-            this.bondContractDetailsExchange.HeaderText = "Exchange";
-            this.bondContractDetailsExchange.Name = "bondContractDetailsExchange";
+            this.orderIdColumn.HeaderText = "Order ID";
+            this.orderIdColumn.Name = "orderIdColumn";
+            this.orderIdColumn.ReadOnly = true;
             // 
-            // bondContractDetailsCurrency
+            // accountColumn
             // 
-            this.bondContractDetailsCurrency.HeaderText = "Currency";
-            this.bondContractDetailsCurrency.Name = "bondContractDetailsCurrency";
+            this.accountColumn.HeaderText = "Account";
+            this.accountColumn.Name = "accountColumn";
+            this.accountColumn.ReadOnly = true;
             // 
-            // bondContractDetailsTradingClass
+            // modelCodeColumn
             // 
-            this.bondContractDetailsTradingClass.HeaderText = "TradingClass";
-            this.bondContractDetailsTradingClass.Name = "bondContractDetailsTradingClass";
+            this.modelCodeColumn.HeaderText = "Model Code";
+            this.modelCodeColumn.Name = "modelCodeColumn";
+            this.modelCodeColumn.ReadOnly = true;
             // 
-            // bondContractDetailsMarketName
+            // actionColumn
             // 
-            this.bondContractDetailsMarketName.HeaderText = "MarketName";
-            this.bondContractDetailsMarketName.Name = "bondContractDetailsMarketName";
+            this.actionColumn.HeaderText = "Action";
+            this.actionColumn.Name = "actionColumn";
+            this.actionColumn.ReadOnly = true;
             // 
-            // bondContractDetailsMinTick
+            // quantityColumn
             // 
-            this.bondContractDetailsMinTick.HeaderText = "MinTick";
-            this.bondContractDetailsMinTick.Name = "bondContractDetailsMinTick";
+            this.quantityColumn.HeaderText = "Quantity";
+            this.quantityColumn.Name = "quantityColumn";
+            this.quantityColumn.ReadOnly = true;
             // 
-            // bondContractDetailsOrderTypes
+            // contractColumn
             // 
-            this.bondContractDetailsOrderTypes.HeaderText = "OrderTypes";
-            this.bondContractDetailsOrderTypes.Name = "bondContractDetailsOrderTypes";
+            this.contractColumn.HeaderText = "Contract";
+            this.contractColumn.Name = "contractColumn";
+            this.contractColumn.ReadOnly = true;
+            this.contractColumn.Width = 120;
             // 
-            // bondContractDetailsValidExchanges
+            // customerAccountColumn
             // 
-            this.bondContractDetailsValidExchanges.HeaderText = "ValidExchanges";
-            this.bondContractDetailsValidExchanges.Name = "bondContractDetailsValidExchanges";
+            this.customerAccountColumn.HeaderText = "Cust Acct";
+            this.customerAccountColumn.Name = "customerAccountColumn";
+            this.customerAccountColumn.ReadOnly = true;
             // 
-            // bondContractDetailsLongName
+            // professionalCustomerColumn
             // 
-            this.bondContractDetailsLongName.HeaderText = "LongName";
-            this.bondContractDetailsLongName.Name = "bondContractDetailsLongName";
+            this.professionalCustomerColumn.HeaderText = "Prof Cust";
+            this.professionalCustomerColumn.Name = "professionalCustomerColumn";
+            this.professionalCustomerColumn.ReadOnly = true;
             // 
-            // bondContractDetailsAggGroup
+            // includeOvernightColumn
             // 
-            this.bondContractDetailsAggGroup.HeaderText = "Agg Group";
-            this.bondContractDetailsAggGroup.Name = "bondContractDetailsAggGroup";
+            this.includeOvernightColumn.HeaderText = "Incl Overnight";
+            this.includeOvernightColumn.Name = "includeOvernightColumn";
+            this.includeOvernightColumn.ReadOnly = true;
             // 
-            // bondContractDetailsMarketRuleIds
+            // statusColumn
             // 
-            this.bondContractDetailsMarketRuleIds.HeaderText = "Market Rule Ids";
-            this.bondContractDetailsMarketRuleIds.Name = "bondContractDetailsMarketRuleIds";
+            this.statusColumn.HeaderText = "Status";
+            this.statusColumn.Name = "statusColumn";
+            this.statusColumn.ReadOnly = true;
             // 
-            // bondContractDetailsCusip
+            // cashQtyColumn
             // 
-            this.bondContractDetailsCusip.HeaderText = "Cusip";
-            this.bondContractDetailsCusip.Name = "bondContractDetailsCusip";
-            // 
-            // bondContractDetailsRatings
-            // 
-            this.bondContractDetailsRatings.HeaderText = "Ratings";
-            this.bondContractDetailsRatings.Name = "bondContractDetailsRatings";
-            // 
-            // bondContractDetailsDescAppend
-            // 
-            this.bondContractDetailsDescAppend.HeaderText = "DescAppend";
-            this.bondContractDetailsDescAppend.Name = "bondContractDetailsDescAppend";
-            // 
-            // bondContractDetailsBondType
-            // 
-            this.bondContractDetailsBondType.HeaderText = "BondType";
-            this.bondContractDetailsBondType.Name = "bondContractDetailsBondType";
-            // 
-            // bondContractDetailsCouponType
-            // 
-            this.bondContractDetailsCouponType.HeaderText = "CouponType";
-            this.bondContractDetailsCouponType.Name = "bondContractDetailsCouponType";
-            // 
-            // bondContractDetailsCallable
-            // 
-            this.bondContractDetailsCallable.HeaderText = "Callable";
-            this.bondContractDetailsCallable.Name = "bondContractDetailsCallable";
-            // 
-            // bondContractDetailsPutable
-            // 
-            this.bondContractDetailsPutable.HeaderText = "Putable";
-            this.bondContractDetailsPutable.Name = "bondContractDetailsPutable";
-            // 
-            // bondContractDetailsCoupon
-            // 
-            this.bondContractDetailsCoupon.HeaderText = "Coupon";
-            this.bondContractDetailsCoupon.Name = "bondContractDetailsCoupon";
-            // 
-            // bondContractDetailsConvertible
-            // 
-            this.bondContractDetailsConvertible.HeaderText = "Convertible";
-            this.bondContractDetailsConvertible.Name = "bondContractDetailsConvertible";
-            // 
-            // bondContractDetailsMaturity
-            // 
-            this.bondContractDetailsMaturity.HeaderText = "Maturity";
-            this.bondContractDetailsMaturity.Name = "bondContractDetailsMaturity";
-            // 
-            // bondContractDetailsIssueDate
-            // 
-            this.bondContractDetailsIssueDate.HeaderText = "IsuueDate";
-            this.bondContractDetailsIssueDate.Name = "bondContractDetailsIssueDate";
-            // 
-            // bondContractDetailsNextOptionDate
-            // 
-            this.bondContractDetailsNextOptionDate.HeaderText = "NextOptionDate";
-            this.bondContractDetailsNextOptionDate.Name = "bondContractDetailsNextOptionDate";
-            // 
-            // bondContractDetailsNextOptionType
-            // 
-            this.bondContractDetailsNextOptionType.HeaderText = "NextOptionType";
-            this.bondContractDetailsNextOptionType.Name = "bondContractDetailsNextOptionType";
-            // 
-            // bondContractDetailsNextOptionPartial
-            // 
-            this.bondContractDetailsNextOptionPartial.HeaderText = "NextOptionPartial";
-            this.bondContractDetailsNextOptionPartial.Name = "bondContractDetailsNextOptionPartial";
-            // 
-            // bondContractDetailsNotes
-            // 
-            this.bondContractDetailsNotes.HeaderText = "Notes";
-            this.bondContractDetailsNotes.Name = "bondContractDetailsNotes";
-            // 
-            // bondContractDetailsLastTradeTime
-            // 
-            this.bondContractDetailsLastTradeTime.HeaderText = "Last Trade Time";
-            this.bondContractDetailsLastTradeTime.Name = "bondContractDetailsLastTradeTime";
-            // 
-            // bondContractDetailsTimeZoneId
-            // 
-            this.bondContractDetailsTimeZoneId.HeaderText = "Time Zone";
-            this.bondContractDetailsTimeZoneId.Name = "bondContractDetailsTimeZoneId";
-            // 
-            // bondContractDetailsTradingHours
-            // 
-            this.bondContractDetailsTradingHours.HeaderText = "Trading Hours";
-            this.bondContractDetailsTradingHours.Name = "bondContractDetailsTradingHours";
-            // 
-            // bondContractDetailsLiqudHours
-            // 
-            this.bondContractDetailsLiqudHours.HeaderText = "Liquid Hours";
-            this.bondContractDetailsLiqudHours.Name = "bondContractDetailsLiqudHours";
-            // 
-            // bondContractDetailsMinSize
-            // 
-            this.bondContractDetailsMinSize.HeaderText = "Min Size";
-            this.bondContractDetailsMinSize.Name = "bondContractDetailsMinSize";
-            // 
-            // bondContractDetailsSizeIncrement
-            // 
-            this.bondContractDetailsSizeIncrement.HeaderText = "Size Incr";
-            this.bondContractDetailsSizeIncrement.Name = "bondContractDetailsSizeIncrement";
-            // 
-            // bondContractDetailsSuggestedSizeIncrement
-            // 
-            this.bondContractDetailsSuggestedSizeIncrement.HeaderText = "Sugg Size Incr";
-            this.bondContractDetailsSuggestedSizeIncrement.Name = "bondContractDetailsSuggestedSizeIncrement";
-            // 
-            // contractDeatilsSymbol
-            // 
-            this.contractDeatilsSymbol.HeaderText = "Symbol";
-            this.contractDeatilsSymbol.Name = "contractDeatilsSymbol";
-            // 
-            // contractDetailsLocalSymbol
-            // 
-            this.contractDetailsLocalSymbol.HeaderText = "LocalSymbol";
-            this.contractDetailsLocalSymbol.Name = "contractDetailsLocalSymbol";
-            // 
-            // contractDetailsSecType
-            // 
-            this.contractDetailsSecType.HeaderText = "SecType";
-            this.contractDetailsSecType.Name = "contractDetailsSecType";
-            // 
-            // contractDetailsCurrency
-            // 
-            this.contractDetailsCurrency.HeaderText = "Currency";
-            this.contractDetailsCurrency.Name = "contractDetailsCurrency";
-            // 
-            // contractDetailsExchange
-            // 
-            this.contractDetailsExchange.HeaderText = "Exchange";
-            this.contractDetailsExchange.Name = "contractDetailsExchange";
-            // 
-            // contractDetailsPrimaryExch
-            // 
-            this.contractDetailsPrimaryExch.HeaderText = "PrimaryExch";
-            this.contractDetailsPrimaryExch.Name = "contractDetailsPrimaryExch";
-            // 
-            // contractDetailsLastTradeDateOrContractMonth
-            // 
-            this.contractDetailsLastTradeDateOrContractMonth.HeaderText = "LastTradeDateOrContractMonth";
-            this.contractDetailsLastTradeDateOrContractMonth.Name = "contractDetailsLastTradeDateOrContractMonth";
-            // 
-            // contractDetailsLastTradeDate
-            // 
-            this.contractDetailsLastTradeDate.HeaderText = "LastTradeDate";
-            this.contractDetailsLastTradeDate.Name = "contractDetailsLastTradeDate";
-            // 
-            // contractDetailsMultiplier
-            // 
-            this.contractDetailsMultiplier.HeaderText = "Multiplier";
-            this.contractDetailsMultiplier.Name = "contractDetailsMultiplier";
-            // 
-            // contractDetailsStrike
-            // 
-            this.contractDetailsStrike.HeaderText = "Strike";
-            this.contractDetailsStrike.Name = "contractDetailsStrike";
-            // 
-            // contractDetailsRight
-            // 
-            this.contractDetailsRight.HeaderText = "Right";
-            this.contractDetailsRight.Name = "contractDetailsRight";
-            // 
-            // contractDeatilsConId
-            // 
-            this.contractDeatilsConId.HeaderText = "ConId";
-            this.contractDeatilsConId.Name = "contractDeatilsConId";
-            // 
-            // contractDetailsAggGroup
-            // 
-            this.contractDetailsAggGroup.HeaderText = "AggGroup";
-            this.contractDetailsAggGroup.Name = "contractDetailsAggGroup";
-            // 
-            // contractDetailsUnderSymbol
-            // 
-            this.contractDetailsUnderSymbol.HeaderText = "UnderSymbol";
-            this.contractDetailsUnderSymbol.Name = "contractDetailsUnderSymbol";
-            // 
-            // contractDetailsUnderSecType
-            // 
-            this.contractDetailsUnderSecType.HeaderText = "UnderSecType";
-            this.contractDetailsUnderSecType.Name = "contractDetailsUnderSecType";
-            // 
-            // contractDetailsMarketRuleIds
-            // 
-            this.contractDetailsMarketRuleIds.HeaderText = "MarketRuleIds";
-            this.contractDetailsMarketRuleIds.Name = "contractDetailsMarketRuleIds";
-            // 
-            // contractDetailsRealExpirationDate
-            // 
-            this.contractDetailsRealExpirationDate.HeaderText = "RealExpirationDate";
-            this.contractDetailsRealExpirationDate.Name = "contractDetailsRealExpirationDate";
-            // 
-            // contractDetailsContractMonth
-            // 
-            this.contractDetailsContractMonth.HeaderText = "ContractMonth";
-            this.contractDetailsContractMonth.Name = "contractDetailsContractMonth";
-            // 
-            // contractDetailsLastTradeTime
-            // 
-            this.contractDetailsLastTradeTime.HeaderText = "LastTradeTime";
-            this.contractDetailsLastTradeTime.Name = "contractDetailsLastTradeTime";
-            // 
-            // contractDetailsTimeZoneId
-            // 
-            this.contractDetailsTimeZoneId.HeaderText = "TimeZoneId";
-            this.contractDetailsTimeZoneId.Name = "contractDetailsTimeZoneId";
-            // 
-            // contractDetailsTradingHours
-            // 
-            this.contractDetailsTradingHours.HeaderText = "Trading Hours";
-            this.contractDetailsTradingHours.Name = "contractDetailsTradingHours";
-            // 
-            // contractDetailsLiquidHours
-            // 
-            this.contractDetailsLiquidHours.HeaderText = "Liquid Hours";
-            this.contractDetailsLiquidHours.Name = "contractDetailsLiquidHours";
-            // 
-            // contractDetailsStockType
-            // 
-            this.contractDetailsStockType.HeaderText = "StockType";
-            this.contractDetailsStockType.Name = "contractDetailsStockType";
-            // 
-            // contractDetailsMinSize
-            // 
-            this.contractDetailsMinSize.HeaderText = "MinSize";
-            this.contractDetailsMinSize.Name = "contractDetailsMinSize";
-            // 
-            // contractDetailsSizeIncrement
-            // 
-            this.contractDetailsSizeIncrement.HeaderText = "SizeIncrement";
-            this.contractDetailsSizeIncrement.Name = "contractDetailsSizeIncrement";
-            // 
-            // contractDetailsSuggestedSizeIncrement
-            // 
-            this.contractDetailsSuggestedSizeIncrement.HeaderText = "SuggestedSizeIncrement";
-            this.contractDetailsSuggestedSizeIncrement.Name = "contractDetailsSuggestedSizeIncrement";
+            this.cashQtyColumn.HeaderText = "Cash Qty";
+            this.cashQtyColumn.Name = "cashQtyColumn";
+            this.cashQtyColumn.ReadOnly = true;
             // 
             // IBSampleAppDialog
             // 
@@ -8720,18 +8728,6 @@ namespace IBSampleApp
         private System.Windows.Forms.DataGridViewTextBoxColumn completedOrdersBoxColumn12;
         private System.Windows.Forms.DataGridViewTextBoxColumn completedOrdersBoxColumn13;
         private System.Windows.Forms.DataGridViewTextBoxColumn completedOrdersBoxColumn14;
-        private System.Windows.Forms.DataGridViewTextBoxColumn permIdColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn clientIdColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn orderIdColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn accountColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn modelCodeColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn actionColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn quantityColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn customerAccountColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn professionalCustomerColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn statusColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cashQtyColumn;
         private System.Windows.Forms.TextBox connectOptions_CT;
         private System.Windows.Forms.Label connectOptions_label_CT;
         private System.Windows.Forms.DataGridViewTextBoxColumn bondContractDetailsConId;
@@ -8794,6 +8790,19 @@ namespace IBSampleApp
         private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsMinSize;
         private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsSizeIncrement;
         private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsSuggestedSizeIncrement;
+        private System.Windows.Forms.DataGridViewTextBoxColumn permIdColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn clientIdColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn orderIdColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn accountColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn modelCodeColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn actionColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn quantityColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn customerAccountColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn professionalCustomerColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn includeOvernightColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn statusColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cashQtyColumn;
     }
 }
 

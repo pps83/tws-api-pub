@@ -275,7 +275,7 @@ class TestApp(TestWrapper, TestClient):
             #self.miscelaneousOperations()
             #self.linkingOperations()
             #self.financialAdvisorOperations()
-            #self.orderOperations_req()
+            self.orderOperations_req()
             #self.orderOperations_cancel()
             #self.rerouteCFDOperations()
             #self.marketRuleOperations()
@@ -286,7 +286,7 @@ class TestApp(TestWrapper, TestClient):
             #self.tickByTickOperations_req()
             #self.whatIfOrderOperations()
             #self.wshCalendarOperations()
-            self.rfqOperations()
+            #self.rfqOperations()
             
             print("Executing requests ... finished")
 
@@ -353,7 +353,7 @@ class TestApp(TestWrapper, TestClient):
               "competeAgainstBestOffset:", "UpToMid" if order.competeAgainstBestOffset == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID else floatMaxString(order.competeAgainstBestOffset),
               "MidOffsetAtWhole:", floatMaxString(order.midOffsetAtWhole),"MidOffsetAtHalf:" ,floatMaxString(order.midOffsetAtHalf),
               "FAGroup:", order.faGroup, "FAMethod:", order.faMethod, "CustomerAccount:", order.customerAccount, "ProfessionalCustomer:", order.professionalCustomer, 
-              "BondAccruedInterest:", order.bondAccruedInterest)
+              "BondAccruedInterest:", order.bondAccruedInterest, "IncludeOvernight:", order.includeOvernight)
 
         order.contract = contract
         self.permId2ord[order.permId] = order
@@ -1898,6 +1898,11 @@ class TestApp(TestWrapper, TestClient):
         # ! [place_order_with_customer_account]
         self.placeOrder(self.nextOrderId(), ContractSamples.USStockAtSmart(), OrderSamples.LimitOrderWithCustomerAccount("BUY", Decimal("100"), 111.11, "CustAcct"))
         # ! [place_order_with_customer_account]
+
+        # Placing limit order with include overnight
+        # ! [place_order_with_include_overnight]
+        self.placeOrder(self.nextOrderId(), ContractSamples.USStockAtSmart(), OrderSamples.LimitOrderWithIncludeOvernight("BUY", Decimal("100"), 111.11))
+        # ! [place_order_with_include_overnight]
 
     def orderOperations_cancel(self):
         if self.simplePlaceOid is not None:

@@ -1096,6 +1096,8 @@ namespace IBApi
                     paramsList.AddParameter(order.ExternalUserId);
                     paramsList.AddParameter(order.ManualOrderIndicator);
                 }
+
+                if (serverVersion >= MinServerVer.MIN_SERVER_VER_INCLUDE_OVERNIGHT) paramsList.AddParameter(order.IncludeOvernight);
             }
             catch (EClientException e)
             {
@@ -3399,6 +3401,12 @@ namespace IBApi
             if (serverVersion < MinServerVer.MIN_SERVER_VER_RFQ_FIELDS && (!IsEmpty(order.ExternalUserId) || order.ManualOrderIndicator != int.MaxValue))
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support external user id and manual order indicator parameters");
+                return false;
+            }
+
+            if (serverVersion < MinServerVer.MIN_SERVER_VER_INCLUDE_OVERNIGHT && order.IncludeOvernight)
+            {
+                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support include overnight parameter.");
                 return false;
             }
 

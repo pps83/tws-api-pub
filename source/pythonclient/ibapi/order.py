@@ -230,6 +230,7 @@ class Order(Object):
 
         self.externalUserId = ""
         self.manualOrderIndicator = UNSET_INTEGER
+        self.includeOvernight = False
 
     def __str__(self):
         s = "%s,%s,%s:" % (

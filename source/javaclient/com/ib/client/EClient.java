@@ -313,9 +313,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_INELIGIBILITY_REASONS = 186;
     protected static final int MIN_SERVER_VER_RFQ_FIELDS = 187;
     protected static final int MIN_SERVER_VER_BOND_TRADING_HOURS = 188;
+    protected static final int MIN_SERVER_VER_INCLUDE_OVERNIGHT = 189;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_BOND_TRADING_HOURS; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_INCLUDE_OVERNIGHT; // ditto
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler
@@ -1762,6 +1763,13 @@ public abstract class EClient {
             return;
         }
 
+        if (m_serverVersion < MIN_SERVER_VER_INCLUDE_OVERNIGHT) {
+            if (order.includeOvernight()) {
+                error(id, EClientErrors.UPDATE_TWS, "  It does not support include overnight parameter");
+                return;
+            }
+        }
+
         int VERSION = (m_serverVersion < MIN_SERVER_VER_NOT_HELD) ? 27 : 45;
 
         // send place order msg
@@ -2239,6 +2247,10 @@ public abstract class EClient {
            if (m_serverVersion >= MIN_SERVER_VER_RFQ_FIELDS) {
                b.send(order.externalUserId());
                b.send(order.manualOrderIndicator());
+           }
+
+           if (m_serverVersion >= MIN_SERVER_VER_INCLUDE_OVERNIGHT) {
+               b.send(order.includeOvernight());
            }
 
            closeAndSend(b);

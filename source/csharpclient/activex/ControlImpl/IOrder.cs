@@ -377,5 +377,7 @@ namespace TWSLib
         [DispId(198)]
         int manualOrderIndicator { get; set; }
 
+        [DispId(199)]
+        bool includeOvernight { get; set; }
     }
 }

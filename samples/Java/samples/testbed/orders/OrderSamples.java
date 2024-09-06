@@ -805,7 +805,15 @@ public class OrderSamples {
         // ! [limitorderwithcustomeraccount]
         return order;
     }
-    
+
+    public static Order LimitOrderWithIncludeOvernight(String action, Decimal quantity, double limitPrice) {
+        // ! [limitorderwithincludeovernight]
+        Order order = OrderSamples.LimitOrder(action, quantity, limitPrice);
+        order.includeOvernight(true);
+        // ! [limitorderwithincludeovernight]
+        return order;
+    }
+
     public static OrderCancel OrderCancelEmpty() {
         // ! [ordercancelempty]
         OrderCancel orderCancel = new OrderCancel();

@@ -118,7 +118,8 @@ from ibapi.server_versions import (
     MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS,
     MIN_SERVER_VER_CUSTOMER_ACCOUNT,
     MIN_SERVER_VER_PROFESSIONAL_CUSTOMER,
-    MIN_SERVER_VER_RFQ_FIELDS
+    MIN_SERVER_VER_RFQ_FIELDS,
+    MIN_SERVER_VER_INCLUDE_OVERNIGHT
 )
 
 from ibapi.utils import ClientException, log_
@@ -1605,6 +1606,17 @@ class EClient(object):
             )
             return
 
+        if (
+            self.serverVersion() < MIN_SERVER_VER_INCLUDE_OVERNIGHT
+            and order.includeOvernight
+        ):
+            self.wrapper.error(
+                orderId,
+                UPDATE_TWS.code(),
+                UPDATE_TWS.msg() + "  It does not support include overnight parameter",
+            )
+            return
+
         try:
             VERSION = 27 if (self.serverVersion() < MIN_SERVER_VER_NOT_HELD) else 45
 
@@ -2039,6 +2051,9 @@ class EClient(object):
             if self.serverVersion() >= MIN_SERVER_VER_RFQ_FIELDS:
                 flds.append(make_field(order.externalUserId))
                 flds.append(make_field(order.manualOrderIndicator))
+
+            if self.serverVersion() >= MIN_SERVER_VER_INCLUDE_OVERNIGHT:
+                flds.append(make_field(order.includeOvernight))
 
             msg = "".join(flds)
 

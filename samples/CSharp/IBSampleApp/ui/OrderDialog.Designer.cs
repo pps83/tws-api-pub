@@ -279,6 +279,7 @@ namespace IBSampleApp
             this.checkMarginButton = new System.Windows.Forms.Button();
             this.closeOrderDialogButton = new System.Windows.Forms.Button();
             this.cancelOrderButton = new System.Windows.Forms.Button();
+            this.includeOvernight = new System.Windows.Forms.CheckBox();
             this.conditionsTab.SuspendLayout();
             this.orderContractTab.SuspendLayout();
             this.baseGroup.SuspendLayout();
@@ -826,6 +827,7 @@ namespace IBSampleApp
             // extendedOrderTab
             // 
             this.extendedOrderTab.BackColor = System.Drawing.Color.LightGray;
+            this.extendedOrderTab.Controls.Add(this.includeOvernight);
             this.extendedOrderTab.Controls.Add(this.manualOrderIndicator);
             this.extendedOrderTab.Controls.Add(this.labelManualOrderIndicator);
             this.extendedOrderTab.Controls.Add(this.externalUserId);
@@ -2835,6 +2837,18 @@ namespace IBSampleApp
             this.cancelOrderButton.UseVisualStyleBackColor = true;
             this.cancelOrderButton.Click += new System.EventHandler(this.cancelOrderButton_Click);
             // 
+            // includeOvernight
+            // 
+            this.includeOvernight.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.includeOvernight.AutoSize = true;
+            this.includeOvernight.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.includeOvernight.Location = new System.Drawing.Point(568, 165);
+            this.includeOvernight.Name = "includeOvernight";
+            this.includeOvernight.Size = new System.Drawing.Size(128, 17);
+            this.includeOvernight.TabIndex = 69;
+            this.includeOvernight.Text = "Include Overnight";
+            this.includeOvernight.UseVisualStyleBackColor = true;
+            // 
             // OrderDialog
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -3134,5 +3148,6 @@ namespace IBSampleApp
         private System.Windows.Forms.Label labelExternalUserId;
         private System.Windows.Forms.TextBox extOperator;
         private System.Windows.Forms.Label labelExtOperator;
+        private System.Windows.Forms.CheckBox includeOvernight;
     }
 }

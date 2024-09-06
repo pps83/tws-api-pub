@@ -151,6 +151,7 @@ Public Enum ExtendedOrderAttributesColumns
     Col_PROFESSIONAL_CUSTOMER
     Col_EXTERNAL_USER_ID
     Col_MANUAL_ORDER_INDICATOR
+    Col_INCLUDE_OVERNIGHT
 End Enum
 
 ' other constants
@@ -418,6 +419,7 @@ Private Sub PlaceModifyOrder( _
         .professionalCustomer = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_PROFESSIONAL_CUSTOMER).value, .professionalCustomer)
         .externalUserId = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_EXTERNAL_USER_ID).value, .externalUserId)
         .manualOrderIndicator = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_MANUAL_ORDER_INDICATOR).value, .manualOrderIndicator)
+        .includeOvernight = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_INCLUDE_OVERNIGHT).value, .includeOvernight)
     End With
 
     ' combo legs

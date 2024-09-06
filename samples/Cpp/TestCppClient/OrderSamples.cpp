@@ -1079,6 +1079,14 @@ Order OrderSamples::LimitOrderWithCustomerAccount(std::string action, Decimal qu
 	return order;
 }
 
+Order OrderSamples::LimitOrderWithIncludeOvernight(std::string action, Decimal quantity, double limitPrice) {
+	// ! [limit_order_with_include_overnight]
+	Order order = OrderSamples::LimitOrder(action, quantity, limitPrice);
+	order.includeOvernight = true;
+	// ! [limit_order_with_include_overnight]
+	return order;
+}
+
 OrderCancel OrderSamples::OrderCancelEmpty() {
 	// ! [order_cancel_empty]
 	OrderCancel orderCancel;

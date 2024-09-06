@@ -214,6 +214,7 @@ Public Class dlgOrderAttribs
     Public WithEvents LabelExternalUserId As Label
     Public WithEvents txtManualOrderIndicator As TextBox
     Public WithEvents LabelManualOrderIndicator As Label
+    Friend WithEvents checkIncludeOvernight As CheckBox
     Public WithEvents Label41 As System.Windows.Forms.Label
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
@@ -394,6 +395,7 @@ Public Class dlgOrderAttribs
         Me.LabelExternalUserId = New System.Windows.Forms.Label()
         Me.txtManualOrderIndicator = New System.Windows.Forms.TextBox()
         Me.LabelManualOrderIndicator = New System.Windows.Forms.Label()
+        Me.checkIncludeOvernight = New System.Windows.Forms.CheckBox()
         Me.SuspendLayout()
         '
         'txtHedgeParam
@@ -2811,11 +2813,22 @@ Public Class dlgOrderAttribs
         Me.LabelManualOrderIndicator.TabIndex = 180
         Me.LabelManualOrderIndicator.Text = "Manual Order Indicator"
         '
+        'checkIncludeOvernight
+        '
+        Me.checkIncludeOvernight.AutoSize = True
+        Me.checkIncludeOvernight.Location = New System.Drawing.Point(267, 728)
+        Me.checkIncludeOvernight.Name = "checkIncludeOvernight"
+        Me.checkIncludeOvernight.Size = New System.Drawing.Size(122, 18)
+        Me.checkIncludeOvernight.TabIndex = 182
+        Me.checkIncludeOvernight.Text = "Include Overnight"
+        Me.checkIncludeOvernight.UseVisualStyleBackColor = True
+        '
         'dlgOrderAttribs
         '
         Me.AutoScaleBaseSize = New System.Drawing.Size(5, 13)
         Me.BackColor = System.Drawing.Color.Gainsboro
         Me.ClientSize = New System.Drawing.Size(850, 818)
+        Me.Controls.Add(Me.checkIncludeOvernight)
         Me.Controls.Add(Me.txtManualOrderIndicator)
         Me.Controls.Add(Me.LabelManualOrderIndicator)
         Me.Controls.Add(Me.txtExternalUserId)
@@ -3329,6 +3342,7 @@ Public Class dlgOrderAttribs
         m_orderInfo.ExtOperator = txtExtOperator.Text
         m_orderInfo.ExternalUserId = txtExternalUserId.Text
         m_orderInfo.ManualOrderIndicator = ival(txtManualOrderIndicator.Text)
+        m_orderInfo.IncludeOvernight = checkIncludeOvernight.Checked
 
         m_orderCancel.ManualOrderCancelTime = txtManualOrderCancelTime.Text
         m_orderCancel.ExtOperator = txtExtOperator.Text
