@@ -72,9 +72,6 @@ public:
 	static Order LimitOrderWithCustomerAccount(std::string action, Decimal quantity, double limitPrice, std::string customerAccount);
 	static OrderCancel OrderCancelEmpty();
 	static OrderCancel OrderCancelWithManualTime(std::string manualOrderCancelTime);
-	static Order Rfq();
-	static Order RfqEmpty();
-	static OrderCancel RfqCancel();
 	static Order LimitOrderWithIncludeOvernight(std::string action, Decimal quantity, double limitPrice);
 };
 

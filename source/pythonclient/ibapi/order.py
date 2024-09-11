@@ -227,9 +227,6 @@ class Order(Object):
         self.customerAccount = ""
         self.professionalCustomer = False
         self.bondAccruedInterest = ""
-
-        self.externalUserId = ""
-        self.manualOrderIndicator = UNSET_INTEGER
         self.includeOvernight = False
 
     def __str__(self):

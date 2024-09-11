@@ -1101,32 +1101,3 @@ OrderCancel OrderSamples::OrderCancelWithManualTime(std::string manualOrderCance
 	// ! [order_cancel_with_manual_time]
 	return orderCancel;
 }
-
-Order OrderSamples::Rfq() {
-	// ! [rfq]
-	Order order = OrderSamples::RfqEmpty();
-	order.extOperator = "Ext Operator 1";
-	order.externalUserId = "External User Id 1";
-	order.manualOrderIndicator = 1;
-	// ! [rfq]
-	return order;
-}
-
-Order OrderSamples::RfqEmpty() {
-	// ! [rfq_empty]
-	Order order;
-	order.orderType = "QUOTE";
-	order.totalQuantity = DecimalFunctions::stringToDecimal("1");
-	// ! [rfq_empty]
-	return order;
-}
-
-OrderCancel OrderSamples::RfqCancel() {
-	// ! [rfq_cancel]
-	OrderCancel orderCancel;
-	orderCancel.extOperator = "Ext Operator 2";
-	orderCancel.externalUserId = "External User Id 2";
-	orderCancel.manualOrderIndicator = 1;
-	// ! [rfq_cancel]
-	return orderCancel;
-}

@@ -372,12 +372,6 @@ namespace TWSLib
         string bondAccruedInterest { get; set; }
 
         [DispId(197)]
-        string externalUserId { get; set; }
-
-        [DispId(198)]
-        int manualOrderIndicator { get; set; }
-
-        [DispId(199)]
         bool includeOvernight { get; set; }
     }
 }

@@ -119,7 +119,8 @@ from ibapi.server_versions import (
     MIN_SERVER_VER_CUSTOMER_ACCOUNT,
     MIN_SERVER_VER_PROFESSIONAL_CUSTOMER,
     MIN_SERVER_VER_RFQ_FIELDS,
-    MIN_SERVER_VER_INCLUDE_OVERNIGHT
+    MIN_SERVER_VER_INCLUDE_OVERNIGHT,
+    MIN_SERVER_VER_UNDO_RFQ_FIELDS
 )
 
 from ibapi.utils import ClientException, log_
@@ -1596,17 +1597,6 @@ class EClient(object):
             return
 
         if (
-            self.serverVersion() < MIN_SERVER_VER_RFQ_FIELDS
-            and (order.externalUserId or order.manualOrderIndicator != UNSET_INTEGER)
-        ):
-            self.wrapper.error(
-                orderId,
-                UPDATE_TWS.code(),
-                UPDATE_TWS.msg() + "  It does not support external user id and manual order indicator parameters",
-            )
-            return
-
-        if (
             self.serverVersion() < MIN_SERVER_VER_INCLUDE_OVERNIGHT
             and order.includeOvernight
         ):
@@ -2048,9 +2038,9 @@ class EClient(object):
             if self.serverVersion() >= MIN_SERVER_VER_PROFESSIONAL_CUSTOMER:
                 flds.append(make_field(order.professionalCustomer))
 
-            if self.serverVersion() >= MIN_SERVER_VER_RFQ_FIELDS:
-                flds.append(make_field(order.externalUserId))
-                flds.append(make_field(order.manualOrderIndicator))
+            if self.serverVersion() >= MIN_SERVER_VER_RFQ_FIELDS and self.serverVersion() < MIN_SERVER_VER_UNDO_RFQ_FIELDS:
+                flds.append(make_field(""))
+                flds.append(make_field(UNSET_INTEGER))
 
             if self.serverVersion() >= MIN_SERVER_VER_INCLUDE_OVERNIGHT:
                 flds.append(make_field(order.includeOvernight))
@@ -2087,17 +2077,6 @@ class EClient(object):
             )
             return
 
-        if (
-            self.serverVersion() < MIN_SERVER_VER_RFQ_FIELDS
-            and (orderCancel.extOperator or orderCancel.externalUserId or orderCancel.manualOrderIndicator != UNSET_INTEGER) 
-        ):
-            self.wrapper.error(
-                orderId,
-                UPDATE_TWS.code(),
-                UPDATE_TWS.msg() + "  It does not support ext operator, external user id and manual order indicator parameters",
-            )
-            return
-
         try:
             VERSION = 1
 
@@ -2109,10 +2088,10 @@ class EClient(object):
             if self.serverVersion() >= MIN_SERVER_VER_MANUAL_ORDER_TIME:
                 flds += [make_field(orderCancel.manualOrderCancelTime)]
 
-            if self.serverVersion() >= MIN_SERVER_VER_RFQ_FIELDS:
-                flds += [make_field(orderCancel.extOperator)]
-                flds += [make_field(orderCancel.externalUserId)]
-                flds += [make_field(orderCancel.manualOrderIndicator)]
+            if self.serverVersion() >= MIN_SERVER_VER_RFQ_FIELDS and self.serverVersion() < MIN_SERVER_VER_UNDO_RFQ_FIELDS:
+                flds += [make_field("")]
+                flds += [make_field("")]
+                flds += [make_field(UNSET_INTEGER)]
 
             msg = "".join(flds)
 

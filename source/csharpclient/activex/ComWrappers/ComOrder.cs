@@ -371,8 +371,6 @@ namespace TWSLib
         string TWSLib.IOrder.customerAccount { get { return data.CustomerAccount; } set { data.CustomerAccount = value; } }
         bool TWSLib.IOrder.professionalCustomer { get { return data.ProfessionalCustomer; } set { data.ProfessionalCustomer = value; } }
         string TWSLib.IOrder.bondAccruedInterest { get { return data.BondAccruedInterest; } set { data.BondAccruedInterest = value; } }
-        string TWSLib.IOrder.externalUserId { get { return data.ExternalUserId; } set { data.ExternalUserId = value; } }
-        int TWSLib.IOrder.manualOrderIndicator { get { return (int)data.ManualOrderIndicator; } set { data.ManualOrderIndicator = value; } }
         bool TWSLib.IOrder.includeOvernight { get { return data.IncludeOvernight; } set { data.IncludeOvernight = value; } }
     }
 }

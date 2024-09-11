@@ -1195,34 +1195,6 @@ Namespace Samples
             Return orderCancel
         End Function
 
-        Public Shared Function Rfq() As Order
-            '! [rfq]
-            Dim order As Order = OrderSamples.RfqEmpty()
-            order.ExtOperator = "Ext Operator 1"
-            order.ExternalUserId = "External User Id 1"
-            order.ManualOrderIndicator = 1
-            '! [rfq]
-            Return Order
-        End Function
-
-        Public Shared Function RfqEmpty() As Order
-            '! [rfq_empty]
-            Dim order As Order = New Order
-            order.OrderType = "QUOTE"
-            order.TotalQuantity = 1
-            '! [rfq_empty]
-            Return order
-        End Function
-
-        Public Shared Function RfqCancel() As OrderCancel
-            '! [rfq_cancel]
-            Dim orderCancel As OrderCancel = New OrderCancel
-            orderCancel.ExtOperator = "Ext Operator 2"
-            orderCancel.ExternalUserId = "External User Id 2"
-            orderCancel.ManualOrderIndicator = 1
-            '! [rfq_cancel]
-            Return orderCancel
-        End Function
     End Class
 
 End Namespace

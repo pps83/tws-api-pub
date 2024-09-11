@@ -7,14 +7,9 @@
 
 #include <string>
 
-#define UNSET_INTEGER INT_MAX
-
 struct OrderCancel
 {
     std::string manualOrderCancelTime = "";
-    std::string extOperator = "";
-    std::string externalUserId = "";
-    int manualOrderIndicator = UNSET_INTEGER;
 };
 
 #endif

@@ -343,21 +343,12 @@ namespace IBSampleApp
             order.Solicited = solicited.Checked;
             order.CustomerAccount = customerAccount.Text;
             order.ProfessionalCustomer = professionalCustomer.Checked;
-
-            order.ExtOperator = extOperator.Text;
-            order.ExternalUserId = externalUserId.Text;
-            if (!manualOrderIndicator.Text.Equals(""))
-                order.ManualOrderIndicator = int.Parse(manualOrderIndicator.Text);
             order.IncludeOvernight = includeOvernight.Checked;
         }
 
         private void FillExtendedOrderCancelAttributes(OrderCancel orderCancel)
         {
             orderCancel.ManualOrderCancelTime = manualOrderCancelTime.Text;
-            orderCancel.ExtOperator = extOperator.Text;
-            orderCancel.ExternalUserId = externalUserId.Text;
-            if (!manualOrderIndicator.Text.Equals(""))
-                orderCancel.ManualOrderIndicator = int.Parse(manualOrderIndicator.Text);
         }
 
         private void FillVolatilityAttributes(Order order)

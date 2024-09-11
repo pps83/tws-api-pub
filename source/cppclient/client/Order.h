@@ -246,9 +246,6 @@ struct Order
 	std::string customerAccount = "";
 	bool professionalCustomer = false;
 	std::string bondAccruedInterest = "";
-
-	std::string externalUserId = "";
-	int manualOrderIndicator = UNSET_INTEGER;
 	bool includeOvernight = false;
 
 public:

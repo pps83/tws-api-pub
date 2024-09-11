@@ -123,9 +123,6 @@ public class ExtOrdDlg extends JDialog {
     private JTextField  m_midOffsetAtHalf = new JTextField();
     private JTextField  m_customerAccount = new JTextField();
     private JCheckBox   m_professionalCustomer = new JCheckBox("Professional Customer", false);
-    private JTextField  m_extOperator = new JTextField();
-    private JTextField  m_externalUserId = new JTextField();
-    private JTextField  m_manualOrderIndicator = new JTextField();
     private JCheckBox   m_includeOvernight = new JCheckBox("Include Overnight", false);
 
     ExtOrdDlg( OrderDlg owner) {
@@ -321,12 +318,6 @@ public class ExtOrdDlg extends JDialog {
         extOrderDetailsPanel.add(m_midOffsetAtHalf);
         extOrderDetailsPanel.add(m_professionalCustomer);
         extOrderDetailsPanel.add( new JLabel(""));
-        extOrderDetailsPanel.add(new JLabel("Ext Operator"));
-        extOrderDetailsPanel.add(m_extOperator);
-        extOrderDetailsPanel.add(new JLabel("External User Id"));
-        extOrderDetailsPanel.add(m_externalUserId);
-        extOrderDetailsPanel.add(new JLabel("ManualOrderIndicator"));
-        extOrderDetailsPanel.add(m_manualOrderIndicator);
         extOrderDetailsPanel.add(m_includeOvernight);
         extOrderDetailsPanel.add( new JLabel(""));
         
@@ -458,15 +449,9 @@ public class ExtOrdDlg extends JDialog {
             m_order.midOffsetAtHalf(parseMaxDouble(m_midOffsetAtHalf));
             m_order.customerAccount(m_customerAccount.getText());
             m_order.professionalCustomer(m_professionalCustomer.isSelected());
-            m_order.extOperator(m_extOperator.getText());
-            m_order.externalUserId(m_externalUserId.getText());
-            m_order.manualOrderIndicator(parseMaxInt(m_manualOrderIndicator));
             m_order.includeOvernight(m_includeOvernight.isSelected());
 
             m_orderCancel.manualOrderCancelTime(m_manualOrderCancelTime.getText());
-            m_orderCancel.extOperator(m_extOperator.getText());
-            m_orderCancel.externalUserId(m_externalUserId.getText());
-            m_orderCancel.manualOrderIndicator(parseMaxInt(m_manualOrderIndicator));
         }
         catch( Exception e) {
             Main.inform( this, "Error - " + e);

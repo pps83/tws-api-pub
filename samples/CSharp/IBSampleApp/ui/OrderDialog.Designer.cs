@@ -80,12 +80,7 @@ namespace IBSampleApp
             this.contractCurrency = new System.Windows.Forms.TextBox();
             this.contractExchange = new System.Windows.Forms.TextBox();
             this.extendedOrderTab = new System.Windows.Forms.TabPage();
-            this.manualOrderIndicator = new System.Windows.Forms.TextBox();
-            this.labelManualOrderIndicator = new System.Windows.Forms.Label();
-            this.externalUserId = new System.Windows.Forms.TextBox();
-            this.labelExternalUserId = new System.Windows.Forms.Label();
-            this.extOperator = new System.Windows.Forms.TextBox();
-            this.labelExtOperator = new System.Windows.Forms.Label();
+            this.includeOvernight = new System.Windows.Forms.CheckBox();
             this.professionalCustomer = new System.Windows.Forms.CheckBox();
             this.customerAccount = new System.Windows.Forms.TextBox();
             this.labelCustomerAccount = new System.Windows.Forms.Label();
@@ -279,7 +274,6 @@ namespace IBSampleApp
             this.checkMarginButton = new System.Windows.Forms.Button();
             this.closeOrderDialogButton = new System.Windows.Forms.Button();
             this.cancelOrderButton = new System.Windows.Forms.Button();
-            this.includeOvernight = new System.Windows.Forms.CheckBox();
             this.conditionsTab.SuspendLayout();
             this.orderContractTab.SuspendLayout();
             this.baseGroup.SuspendLayout();
@@ -828,12 +822,6 @@ namespace IBSampleApp
             // 
             this.extendedOrderTab.BackColor = System.Drawing.Color.LightGray;
             this.extendedOrderTab.Controls.Add(this.includeOvernight);
-            this.extendedOrderTab.Controls.Add(this.manualOrderIndicator);
-            this.extendedOrderTab.Controls.Add(this.labelManualOrderIndicator);
-            this.extendedOrderTab.Controls.Add(this.externalUserId);
-            this.extendedOrderTab.Controls.Add(this.labelExternalUserId);
-            this.extendedOrderTab.Controls.Add(this.extOperator);
-            this.extendedOrderTab.Controls.Add(this.labelExtOperator);
             this.extendedOrderTab.Controls.Add(this.professionalCustomer);
             this.extendedOrderTab.Controls.Add(this.customerAccount);
             this.extendedOrderTab.Controls.Add(this.labelCustomerAccount);
@@ -904,53 +892,17 @@ namespace IBSampleApp
             this.extendedOrderTab.TabIndex = 1;
             this.extendedOrderTab.Text = "Extended Attributes";
             // 
-            // manualOrderIndicator
+            // includeOvernight
             // 
-            this.manualOrderIndicator.Location = new System.Drawing.Point(546, 355);
-            this.manualOrderIndicator.Name = "manualOrderIndicator";
-            this.manualOrderIndicator.Size = new System.Drawing.Size(70, 20);
-            this.manualOrderIndicator.TabIndex = 68;
-            // 
-            // labelManualOrderIndicator
-            // 
-            this.labelManualOrderIndicator.AutoSize = true;
-            this.labelManualOrderIndicator.Location = new System.Drawing.Point(424, 358);
-            this.labelManualOrderIndicator.Name = "labelManualOrderIndicator";
-            this.labelManualOrderIndicator.Size = new System.Drawing.Size(115, 13);
-            this.labelManualOrderIndicator.TabIndex = 67;
-            this.labelManualOrderIndicator.Text = "Manual Order Indicator";
-            // 
-            // externalUserId
-            // 
-            this.externalUserId.Location = new System.Drawing.Point(339, 355);
-            this.externalUserId.Name = "externalUserId";
-            this.externalUserId.Size = new System.Drawing.Size(70, 20);
-            this.externalUserId.TabIndex = 66;
-            // 
-            // labelExternalUserId
-            // 
-            this.labelExternalUserId.AutoSize = true;
-            this.labelExternalUserId.Location = new System.Drawing.Point(205, 358);
-            this.labelExternalUserId.Name = "labelExternalUserId";
-            this.labelExternalUserId.Size = new System.Drawing.Size(82, 13);
-            this.labelExternalUserId.TabIndex = 65;
-            this.labelExternalUserId.Text = "External User Id";
-            // 
-            // extOperator
-            // 
-            this.extOperator.Location = new System.Drawing.Point(125, 355);
-            this.extOperator.Name = "extOperator";
-            this.extOperator.Size = new System.Drawing.Size(70, 20);
-            this.extOperator.TabIndex = 64;
-            // 
-            // labelExtOperator
-            // 
-            this.labelExtOperator.AutoSize = true;
-            this.labelExtOperator.Location = new System.Drawing.Point(22, 358);
-            this.labelExtOperator.Name = "labelExtOperator";
-            this.labelExtOperator.Size = new System.Drawing.Size(66, 13);
-            this.labelExtOperator.TabIndex = 63;
-            this.labelExtOperator.Text = "Ext Operator";
+            this.includeOvernight.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.includeOvernight.AutoSize = true;
+            this.includeOvernight.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.includeOvernight.Location = new System.Drawing.Point(586, 165);
+            this.includeOvernight.Name = "includeOvernight";
+            this.includeOvernight.Size = new System.Drawing.Size(110, 17);
+            this.includeOvernight.TabIndex = 69;
+            this.includeOvernight.Text = "Include Overnight";
+            this.includeOvernight.UseVisualStyleBackColor = true;
             // 
             // professionalCustomer
             // 
@@ -2493,7 +2445,7 @@ namespace IBSampleApp
             this.label14.AutoSize = true;
             this.label14.Location = new System.Drawing.Point(14, 85);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(115, 13);
+            this.label14.Size = new System.Drawing.Size(117, 13);
             this.label14.TabIndex = 6;
             this.label14.Text = "Adjusted stop limit price";
             // 
@@ -2837,18 +2789,6 @@ namespace IBSampleApp
             this.cancelOrderButton.UseVisualStyleBackColor = true;
             this.cancelOrderButton.Click += new System.EventHandler(this.cancelOrderButton_Click);
             // 
-            // includeOvernight
-            // 
-            this.includeOvernight.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.includeOvernight.AutoSize = true;
-            this.includeOvernight.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.includeOvernight.Location = new System.Drawing.Point(568, 165);
-            this.includeOvernight.Name = "includeOvernight";
-            this.includeOvernight.Size = new System.Drawing.Size(128, 17);
-            this.includeOvernight.TabIndex = 69;
-            this.includeOvernight.Text = "Include Overnight";
-            this.includeOvernight.UseVisualStyleBackColor = true;
-            // 
             // OrderDialog
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -3142,12 +3082,6 @@ namespace IBSampleApp
         private System.Windows.Forms.TextBox customerAccount;
         private System.Windows.Forms.Label labelCustomerAccount;
         private System.Windows.Forms.CheckBox professionalCustomer;
-        private System.Windows.Forms.TextBox manualOrderIndicator;
-        private System.Windows.Forms.Label labelManualOrderIndicator;
-        private System.Windows.Forms.TextBox externalUserId;
-        private System.Windows.Forms.Label labelExternalUserId;
-        private System.Windows.Forms.TextBox extOperator;
-        private System.Windows.Forms.Label labelExtOperator;
         private System.Windows.Forms.CheckBox includeOvernight;
     }
 }

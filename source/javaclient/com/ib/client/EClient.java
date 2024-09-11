@@ -314,9 +314,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_RFQ_FIELDS = 187;
     protected static final int MIN_SERVER_VER_BOND_TRADING_HOURS = 188;
     protected static final int MIN_SERVER_VER_INCLUDE_OVERNIGHT = 189;
+    protected static final int MIN_SERVER_VER_UNDO_RFQ_FIELDS = 190;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_INCLUDE_OVERNIGHT; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_UNDO_RFQ_FIELDS; // ditto
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler
@@ -1757,12 +1758,6 @@ public abstract class EClient {
             }
         }
 
-        if (m_serverVersion < MIN_SERVER_VER_RFQ_FIELDS && 
-                (!IsEmpty(order.externalUserId()) || order.manualOrderIndicator() != Integer.MAX_VALUE)) {
-            error(id, EClientErrors.UPDATE_TWS, " It does not support external user id and manual order indicator parameters");
-            return;
-        }
-
         if (m_serverVersion < MIN_SERVER_VER_INCLUDE_OVERNIGHT) {
             if (order.includeOvernight()) {
                 error(id, EClientErrors.UPDATE_TWS, "  It does not support include overnight parameter");
@@ -2244,9 +2239,9 @@ public abstract class EClient {
                b.send(order.professionalCustomer());
            }
 
-           if (m_serverVersion >= MIN_SERVER_VER_RFQ_FIELDS) {
-               b.send(order.externalUserId());
-               b.send(order.manualOrderIndicator());
+           if (m_serverVersion >= MIN_SERVER_VER_RFQ_FIELDS && m_serverVersion < MIN_SERVER_VER_UNDO_RFQ_FIELDS) {
+               b.send("");
+               b.send(Integer.MAX_VALUE);
            }
 
            if (m_serverVersion >= MIN_SERVER_VER_INCLUDE_OVERNIGHT) {
@@ -2353,14 +2348,6 @@ public abstract class EClient {
             }
         }
 
-        if (m_serverVersion < MIN_SERVER_VER_RFQ_FIELDS) { 
-            if (!IsEmpty(orderCancel.extOperator()) || !IsEmpty(orderCancel.externalUserId()) || orderCancel.manualOrderIndicator() != Integer.MAX_VALUE) {
-                error(id, EClientErrors.UPDATE_TWS, " It does not support ext operator, external user id and manual order indicator parameters");
-                return;
-            }
-        }
-        
-        
         final int VERSION = 1;
 
         // send cancel order msg
@@ -2375,10 +2362,10 @@ public abstract class EClient {
                 b.send(orderCancel.manualOrderCancelTime());
             }
 
-            if (m_serverVersion >= MIN_SERVER_VER_RFQ_FIELDS) {
-                b.send(orderCancel.extOperator());
-                b.send(orderCancel.externalUserId());
-                b.send(orderCancel.manualOrderIndicator());
+            if (m_serverVersion >= MIN_SERVER_VER_RFQ_FIELDS && m_serverVersion < MIN_SERVER_VER_UNDO_RFQ_FIELDS) {
+                b.send("");
+                b.send("");
+                b.send(Integer.MAX_VALUE);
             }
             
             closeAndSend(b);

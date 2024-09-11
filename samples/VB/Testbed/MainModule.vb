@@ -205,11 +205,6 @@ Module MainModule
         '*******************
         'wshCalendarOperations(client)
 
-        '**********
-        '** RFQ ***
-        '**********
-        'rfqOperations(client, nextValidId)
-
         Thread.Sleep(15000)
         Console.WriteLine("Done")
         Thread.Sleep(500000)
@@ -1199,24 +1194,6 @@ Module MainModule
         Dim ibkratsOrder As Order = OrderSamples.LimitIBKRATS("BUY", 100, 330)
         client.placeOrder(increment(nextOrderId), ContractSamples.IBKRATSContract(), ibkratsOrder)
         '! [ibkratssubmit]
-    End Sub
-
-    Private Sub rfqOperations(client As EClientSocket, nextOrderId As Integer)
-        '! [rfq_submission]
-        client.placeOrder(increment(nextOrderId), ContractSamples.BondWithCusip(), OrderSamples.RfqEmpty())
-        '! [rfq_submission]
-
-        'Thread.Sleep(5000)
-
-        '! [rfq_cancel]
-        client.cancelOrder(nextOrderId - 1, OrderSamples.RfqCancel())
-        '! [rfq_cancel]
-
-        Thread.Sleep(1000)
-
-        '! [rfq_submission]
-        client.placeOrder(increment(nextOrderId), ContractSamples.BondWithCusip(), OrderSamples.Rfq())
-        '! [rfq_submission]
     End Sub
 
 End Module

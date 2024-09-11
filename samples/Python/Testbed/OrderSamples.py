@@ -1220,35 +1220,6 @@ class OrderSamples:
         orderCancel.manualOrderCancelTime = manualOrderCancelTime
         # ! [cancel_order_with_manual_time]
         return orderCancel
-    
-    @staticmethod
-    def Rfq():
-        # ! [rfq]
-        order = OrderSamples.RfqEmpty()
-        order.extOperator = "Ext Operator 1"
-        order.externalUserId = "External User Id 1"
-        order.manualOrderIndicator = 1
-        # ! [rfq]
-        return order
-    
-    @staticmethod
-    def RfqEmpty():
-        # ! [rfq_empty]
-        order = Order()
-        order.orderType = "QUOTE"
-        order.totalQuantity = Decimal("1")
-        # ! [rfq_empty]
-        return order
-
-    @staticmethod
-    def RfqCancel():
-        # ! [rfq_cancel]
-        orderCancel = OrderCancel()
-        orderCancel.extOperator = "Ext Operator 2"
-        orderCancel.externalUserId = "External User Id 2"
-        orderCancel.manualOrderIndicator = 1
-        # ! [rfq_cancel]
-        return orderCancel
 
 def Test():
     os = OrderSamples() # @UnusedVariable

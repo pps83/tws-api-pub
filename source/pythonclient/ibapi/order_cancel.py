@@ -10,16 +10,10 @@ from ibapi.utils import intMaxString
 class OrderCancel(Object):
     def __init__(self):
         self.manualOrderCancelTime = ""
-        self.extOperator = ""
-        self.externalUserId = ""
-        self.manualOrderIndicator = UNSET_INTEGER
 
     def __str__(self):
-        s = "manualOrderCancelTime: %s, extOperator: %s, externalUserId: %s, manualOrderIndicator: %s" % (
+        s = "manualOrderCancelTime: %s" % (
             self.manualOrderCancelTime,
-            self.extOperator,
-            self.externalUserId,
-            intMaxString(self.manualOrderIndicator),
         )
 
         return s

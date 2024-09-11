@@ -481,15 +481,6 @@ public class OrdersHandler extends BaseHandler {
                 if (messageParams.length > 0) {
                     orderCancel.manualOrderCancelTime(messageParams[0]);
                 }
-                if (messageParams.length > 1) {
-                    orderCancel.extOperator(messageParams[1]);
-                }
-                if (messageParams.length > 2) {
-                    orderCancel.externalUserId(messageParams[2]);
-                }
-                if (messageParams.length > 3) {
-                    orderCancel.manualOrderIndicator(getIntFromString(messageParams[3]));
-                }
             }
             return new CancelOrderRequest(requestId, orderCancel, requestStr);
         }
@@ -920,13 +911,7 @@ public class OrdersHandler extends BaseHandler {
                 order.professionalCustomer(getBooleanFromString(table2.get(121)));
             }
             if (Utils.isNotNull(table2.get(122))) {
-                order.externalUserId(table2.get(122));
-            }
-            if (Utils.isNotNull(table2.get(123))) {
-                order.manualOrderIndicator(getIntFromString(table2.get(123)));
-            }
-            if (Utils.isNotNull(table2.get(124))) {
-                order.includeOvernight(getBooleanFromString(table2.get(124)));
+                order.includeOvernight(getBooleanFromString(table2.get(122)));
             }
             return order;
         }

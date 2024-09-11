@@ -286,7 +286,6 @@ class TestApp(TestWrapper, TestClient):
             #self.tickByTickOperations_req()
             #self.whatIfOrderOperations()
             #self.wshCalendarOperations()
-            #self.rfqOperations()
             
             print("Executing requests ... finished")
 
@@ -1948,26 +1947,6 @@ class TestApp(TestWrapper, TestClient):
         ibkratsOrder = OrderSamples.LimitIBKRATS("BUY", 100, 330)
         self.placeOrder(self.nextOrderId(), ContractSamples.IBKRATSContract(), ibkratsOrder)
         # ! [ibkratssubmit]
-
-    @printWhenExecuting
-    def rfqOperations(self):
-        # ! [rfq_submission]
-        self.simplePlaceOid = self.nextOrderId()
-        self.placeOrder(self.simplePlaceOid, ContractSamples.BondWithCusip(), OrderSamples.RfqEmpty())
-        # ! [rfq_submission]
-
-        time.sleep(5)
-
-        if self.simplePlaceOid is not None:
-            # ! [rfq_cancel]
-            self.cancelOrder(self.simplePlaceOid, OrderSamples.RfqCancel())
-            # ! [rfq_cancel]
-
-        time.sleep(1)
-
-        # ! [rfq_submission]
-        self.placeOrder(self.nextOrderId(), ContractSamples.BondWithCusip(), OrderSamples.Rfq())
-        # ! [rfq_submission]
 
     @iswrapper
     # ! [execdetails]

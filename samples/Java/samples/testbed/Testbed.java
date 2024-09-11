@@ -76,7 +76,6 @@ public class Testbed {
 		//financialAdvisorOperations(wrapper.getClient());
 		//realTimeBars(wrapper.getClient());    
 		//wshCalendarOperations(wrapper.getClient());
-		//rfqOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
 
 		Thread.sleep(100000);
 		m_client.eDisconnect();
@@ -1027,23 +1026,4 @@ public class Testbed {
 		//! [ibkratssubmit]
 		
 	}
-
-    private static void rfqOperations(EClientSocket client, int nextOrderId) throws InterruptedException {
-        //! [rfq_submission]
-        client.placeOrder(nextOrderId++, ContractSamples.BondWithCusip(), OrderSamples.RfqEmpty());
-        //! [rfq_submission]
-
-        Thread.sleep(5000);
-
-        int cancelID = nextOrderId - 1;
-        //! [rfq_cancel]
-        client.cancelOrder(cancelID, OrderSamples.RfqCancel());
-        //! [rfq_cancel]
-
-        Thread.sleep(1000);
-
-        //! [rfq_submission]
-        client.placeOrder(nextOrderId++, ContractSamples.BondWithCusip(), OrderSamples.Rfq());
-        //! [rfq_submission]
-    }
 }

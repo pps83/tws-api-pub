@@ -149,8 +149,6 @@ Public Enum ExtendedOrderAttributesColumns
     Col_MID_OFFSET_AT_HALF
     Col_CUSTOMER_ACCOUNT
     Col_PROFESSIONAL_CUSTOMER
-    Col_EXTERNAL_USER_ID
-    Col_MANUAL_ORDER_INDICATOR
     Col_INCLUDE_OVERNIGHT
 End Enum
 
@@ -177,9 +175,6 @@ Public Sub CancelOrders(orderStatusTable As Range, extendedOrderAttributesTable 
     For Each row In Selection.Rows
         i = row.row - orderStatusTable.Rows(1).row + 1
         orderCancel.manualOrderCancelTime = Util.SetNonEmptyValue(extendedOrderAttributesTable(i, Col_MANUAL_ORDER_CANCEL_TIME).value, orderCancel.manualOrderCancelTime)
-        orderCancel.extOperator = Util.SetNonEmptyValue(extendedOrderAttributesTable(i, Col_EXT_OPERATOR).value, orderCancel.extOperator)
-        orderCancel.externalUserId = Util.SetNonEmptyValue(extendedOrderAttributesTable(i, Col_EXTERNAL_USER_ID).value, orderCancel.externalUserId)
-        orderCancel.manualOrderIndicator = Util.SetNonEmptyValue(extendedOrderAttributesTable(i, Col_MANUAL_ORDER_INDICATOR).value, orderCancel.manualOrderIndicator)
         
         If orderStatusTable(i, Col_ORDERSTATUS).value <> "" Then
             Api.Tws.CancelOrder orderStatusTable(i, Col_ORDERID).value, orderCancel
@@ -417,8 +412,6 @@ Private Sub PlaceModifyOrder( _
         .midOffsetAtHalf = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_MID_OFFSET_AT_HALF).value, .midOffsetAtHalf)
         .customerAccount = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_CUSTOMER_ACCOUNT).value, .customerAccount)
         .professionalCustomer = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_PROFESSIONAL_CUSTOMER).value, .professionalCustomer)
-        .externalUserId = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_EXTERNAL_USER_ID).value, .externalUserId)
-        .manualOrderIndicator = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_MANUAL_ORDER_INDICATOR).value, .manualOrderIndicator)
         .includeOvernight = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_INCLUDE_OVERNIGHT).value, .includeOvernight)
     End With
 

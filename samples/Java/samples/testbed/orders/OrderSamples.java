@@ -828,31 +828,4 @@ public class OrderSamples {
         // ! [ordercancelwithmanualtime]
         return orderCancel;
     }
-
-    public static Order Rfq() {
-        // ! [rfq]
-        Order order = OrderSamples.RfqEmpty();
-        order.extOperator("Ext Operator 1");
-        order.externalUserId("External User Id 1");
-        order.manualOrderIndicator(1);
-        // ! [rfq]
-        return order;
-    }
-
-    public static Order RfqEmpty() {
-        // ! [rfq_empty]
-        Order order = new Order();
-        order.orderType("QUOTE");
-        order.totalQuantity(Decimal.ONE);
-        // ! [rfq_empty]
-        return order;
-    }
-
-    public static OrderCancel RfqCancel() {
-        // ! [rfq_cancel]
-        OrderCancel orderCancel = new OrderCancel("", "Ext Operator 2", "External User Id 2", 1);
-        // ! [rfq_cancel]
-        return orderCancel;
-    }
-
 }

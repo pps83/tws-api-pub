@@ -1637,14 +1637,6 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
         return;
     }
 
-    if (m_serverVersion < MIN_SERVER_VER_RFQ_FIELDS) {
-        if (!order.externalUserId.empty() || order.manualOrderIndicator != UNSET_INTEGER) {
-            m_pEWrapper->error(id, UPDATE_TWS.code(), UPDATE_TWS.msg() +
-                "  It does not support external user id and manual order indicator parameters", "");
-            return;
-        }
-    }
-
     if (m_serverVersion < MIN_SERVER_VER_INCLUDE_OVERNIGHT && order.includeOvernight) {
         m_pEWrapper->error(id, UPDATE_TWS.code(), UPDATE_TWS.msg() + " It does not support include overnight parameter", "");
         return;
@@ -2115,9 +2107,9 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
             ENCODE_FIELD(order.professionalCustomer);
         }
 
-        if (m_serverVersion >= MIN_SERVER_VER_RFQ_FIELDS) {
-            ENCODE_FIELD(order.externalUserId);
-            ENCODE_FIELD(order.manualOrderIndicator);
+        if (m_serverVersion >= MIN_SERVER_VER_RFQ_FIELDS && m_serverVersion < MIN_SERVER_VER_UNDO_RFQ_FIELDS) {
+            ENCODE_FIELD("");
+            ENCODE_FIELD(UNSET_INTEGER);
         }
 
         if (m_serverVersion >= MIN_SERVER_VER_INCLUDE_OVERNIGHT) {
@@ -2145,14 +2137,6 @@ void EClient::cancelOrder(OrderId id, const OrderCancel& orderCancel)
         return;
     }
 
-    if (m_serverVersion < MIN_SERVER_VER_RFQ_FIELDS) {
-        if (!orderCancel.extOperator.empty() || !orderCancel.externalUserId.empty() || orderCancel.manualOrderIndicator != UNSET_INTEGER) {
-            m_pEWrapper->error(id, UPDATE_TWS.code(), UPDATE_TWS.msg() +
-                "  It does not support ext operator, external user id and manual order indicator parameters", "");
-            return;
-        }
-    }
-
     // send cancel order msg
     std::stringstream msg;
     prepareBuffer(msg);
@@ -2168,10 +2152,10 @@ void EClient::cancelOrder(OrderId id, const OrderCancel& orderCancel)
             ENCODE_FIELD(orderCancel.manualOrderCancelTime);
         }
 
-        if (m_serverVersion >= MIN_SERVER_VER_RFQ_FIELDS) {
-            ENCODE_FIELD(orderCancel.extOperator);
-            ENCODE_FIELD(orderCancel.externalUserId);
-            ENCODE_FIELD(orderCancel.manualOrderIndicator);
+        if (m_serverVersion >= MIN_SERVER_VER_RFQ_FIELDS && m_serverVersion < MIN_SERVER_VER_UNDO_RFQ_FIELDS) {
+            ENCODE_FIELD("");
+            ENCODE_FIELD("");
+            ENCODE_FIELD(UNSET_INTEGER);
         }
     }
     catch (EClientException& ex) {

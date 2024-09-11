@@ -1165,37 +1165,5 @@ namespace Samples
             // ! [order_cancel_with_manual_time]
             return orderCancel;
         }
-
-        public static Order Rfq()
-        {
-            // ! [rfq]
-            Order order = OrderSamples.RfqEmpty();
-            order.ExtOperator = "Ext Operator 1";
-            order.ExternalUserId = "External User Id 1";
-            order.ManualOrderIndicator = 1;
-            // ! [rfq]
-            return order;
-        }
-
-        public static Order RfqEmpty()
-        {
-            // ! [rfq_empty]
-            Order order = new Order();
-            order.OrderType = "QUOTE";
-            order.TotalQuantity = 1;
-            // ! [rfq_empty]
-            return order;
-        }
-
-        public static OrderCancel RfqCancel()
-        {
-            // ! [rfq_cancel]
-            OrderCancel orderCancel = new OrderCancel();
-            orderCancel.ExtOperator = "Ext Operator 2";
-            orderCancel.ExternalUserId = "External User Id 2";
-            orderCancel.ManualOrderIndicator = 1;
-            // ! [rfq_cancel]
-            return orderCancel;
-        }
     }
 }

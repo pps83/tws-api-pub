@@ -521,9 +521,6 @@ namespace IBApi
             if (!IsEmpty(orderCancel.ManualOrderCancelTime) && 
                 !CheckServerVersion(orderId, MinServerVer.MANUAL_ORDER_TIME, " It does not support manual order cancel time attribute")) return;
 
-            if ((!IsEmpty(orderCancel.ExtOperator) || !IsEmpty(orderCancel.ExternalUserId) || orderCancel.ManualOrderIndicator != int.MaxValue) && 
-                !CheckServerVersion(orderId, MinServerVer.MIN_SERVER_VER_RFQ_FIELDS, " It does not support ext operator, external user id and manual order indicator attributes")) return;
-
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -535,11 +532,11 @@ namespace IBApi
                 paramsList.AddParameter(orderId);
                 if (serverVersion >= MinServerVer.MANUAL_ORDER_TIME) paramsList.AddParameter(orderCancel.ManualOrderCancelTime);
 
-                if (serverVersion >= MinServerVer.MIN_SERVER_VER_RFQ_FIELDS)
+                if (serverVersion >= MinServerVer.MIN_SERVER_VER_RFQ_FIELDS && serverVersion < MinServerVer.MIN_SERVER_VER_UNDO_RFQ_FIELDS)
                 {
-                    paramsList.AddParameter(orderCancel.ExtOperator);
-                    paramsList.AddParameter(orderCancel.ExternalUserId);
-                    paramsList.AddParameter(orderCancel.ManualOrderIndicator);
+                    paramsList.AddParameter("");
+                    paramsList.AddParameter("");
+                    paramsList.AddParameter(int.MaxValue);
                 }
             }
             catch (EClientException e)
@@ -1091,10 +1088,10 @@ namespace IBApi
                 if (serverVersion >= MinServerVer.MIN_SERVER_VER_CUSTOMER_ACCOUNT) paramsList.AddParameter(order.CustomerAccount);
                 if (serverVersion >= MinServerVer.MIN_SERVER_VER_PROFESSIONAL_CUSTOMER) paramsList.AddParameter(order.ProfessionalCustomer);
 
-                if (serverVersion >= MinServerVer.MIN_SERVER_VER_RFQ_FIELDS)
+                if (serverVersion >= MinServerVer.MIN_SERVER_VER_RFQ_FIELDS && serverVersion < MinServerVer.MIN_SERVER_VER_UNDO_RFQ_FIELDS)
                 {
-                    paramsList.AddParameter(order.ExternalUserId);
-                    paramsList.AddParameter(order.ManualOrderIndicator);
+                    paramsList.AddParameter("");
+                    paramsList.AddParameter(int.MaxValue);
                 }
 
                 if (serverVersion >= MinServerVer.MIN_SERVER_VER_INCLUDE_OVERNIGHT) paramsList.AddParameter(order.IncludeOvernight);
@@ -3395,12 +3392,6 @@ namespace IBApi
             if (serverVersion < MinServerVer.MIN_SERVER_VER_PROFESSIONAL_CUSTOMER && order.ProfessionalCustomer)
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support professional customer parameter.");
-                return false;
-            }
-
-            if (serverVersion < MinServerVer.MIN_SERVER_VER_RFQ_FIELDS && (!IsEmpty(order.ExternalUserId) || order.ManualOrderIndicator != int.MaxValue))
-            {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support external user id and manual order indicator parameters");
                 return false;
             }
 

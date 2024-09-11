@@ -1575,16 +1575,11 @@ class SampleFrame extends JFrame implements EWrapper {
         destOrder.customerAccount(srcOrder.customerAccount());
         destOrder.professionalCustomer(srcOrder.professionalCustomer());
         destOrder.extOperator(srcOrder.extOperator());
-        destOrder.externalUserId(srcOrder.externalUserId());
-        destOrder.manualOrderIndicator(srcOrder.manualOrderIndicator());
         destOrder.includeOvernight(srcOrder.includeOvernight());
     }
 
     private static void copyExtendedOrderCancelDetails(OrderCancel destOrderCancel, OrderCancel srcOrderCancel) {
         destOrderCancel.manualOrderCancelTime(srcOrderCancel.manualOrderCancelTime());
-        destOrderCancel.extOperator(srcOrderCancel.extOperator());
-        destOrderCancel.externalUserId(srcOrderCancel.externalUserId());
-        destOrderCancel.manualOrderIndicator(srcOrderCancel.manualOrderIndicator());
     }
 
     public void position(String account, Contract contract, Decimal pos, double avgCost) {

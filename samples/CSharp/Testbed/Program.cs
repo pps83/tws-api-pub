@@ -170,11 +170,6 @@ namespace Samples
             /***********************/
             //marketRuleOperations(client);
 
-            /************/
-            /*** RFQ  ***/
-            /************/
-            //rfqOperations(client, nextValidId);
-
             //pnl(client);
 
             //pnlSingle(client);
@@ -1180,25 +1175,6 @@ namespace Samples
             Order ibkratsOrder = OrderSamples.LimitIBKRATS("BUY", 100, 330);
             client.placeOrder(nextOrderId++, ContractSamples.IBKRATSContract(), ibkratsOrder);
             //! [ibkratssubmit]
-        }
-
-        private static void rfqOperations(EClientSocket client, int nextOrderId)
-        {
-            //! [rfq_submission]
-            client.placeOrder(nextOrderId++, ContractSamples.BondWithCusip(), OrderSamples.RfqEmpty());
-            //! [rfq_submission]
-
-            Thread.Sleep(5000);
-
-            //! [rfq_cancel]
-            client.cancelOrder(nextOrderId - 1, OrderSamples.RfqCancel());
-            //! [rfq_cancel]
-
-            Thread.Sleep(5000);
-
-            //! [rfq_submission]
-            client.placeOrder(nextOrderId++, ContractSamples.BondWithCusip(), OrderSamples.Rfq());
-            //! [rfq_submission]
         }
     }
 }

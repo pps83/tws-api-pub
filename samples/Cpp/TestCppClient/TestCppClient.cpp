@@ -320,12 +320,6 @@ void TestCppClient::processMessages()
 			break;
 		case ST_WSH_ACK:
 			break;
-		case ST_RFQOPERATIONS:
-			rfqOperations();
-			break;
-		case ST_RFQOPERATIONS_ACK:
-			break;
-
 		case ST_PING:
 			reqCurrentTime();
 			break;
@@ -1472,27 +1466,6 @@ void TestCppClient::wshCalendarOperations() {
 	m_state = ST_WSH_ACK;
 }
 
-void TestCppClient::rfqOperations()
-{
-	//! [rfq_submission]
-	m_pClient->placeOrder(m_orderId++, ContractSamples::BondWithCusip(), OrderSamples::RfqEmpty());
-	//! [rfq_submission]
-
-	std::this_thread::sleep_for(std::chrono::seconds(5));
-
-	//! [rfq_cancel]
-	m_pClient->cancelOrder(m_orderId - 1, OrderSamples::RfqCancel());
-	//! [rfq_cancel]
-
-	std::this_thread::sleep_for(std::chrono::seconds(1));
-
-	//! [rfq_submission]
-	//m_pClient->placeOrder(m_orderId++, ContractSamples::BondWithCusip(), OrderSamples::Rfq());
-	//! [rfq_submission]
-
-	m_state = ST_RFQOPERATIONS_ACK;
-}
-
 //! [nextvalidid]
 void TestCppClient::nextValidId( OrderId orderId)
 {
@@ -1543,7 +1516,6 @@ void TestCppClient::nextValidId( OrderId orderId)
 	//m_state = ST_PING;
 	//m_state = ST_WHATIFSAMPLES;
 	//m_state = ST_WSH;
-	//m_state = ST_RFQOPERATIONS;
 }
 
 
