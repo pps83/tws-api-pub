@@ -143,5 +143,6 @@ namespace IBApi
         public const int MIN_SERVER_VER_BOND_TRADING_HOURS = 188;
         public const int MIN_SERVER_VER_INCLUDE_OVERNIGHT = 189;
         public const int MIN_SERVER_VER_UNDO_RFQ_FIELDS = 190;
+        public const int MIN_SERVER_VER_PERM_ID_AS_LONG = 191;
     }
 }

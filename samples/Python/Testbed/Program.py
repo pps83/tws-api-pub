@@ -343,7 +343,7 @@ class TestApp(TestWrapper, TestClient):
     def openOrder(self, orderId: OrderId, contract: Contract, order: Order,
                   orderState: OrderState):
         super().openOrder(orderId, contract, order, orderState)
-        print("OpenOrder. PermId:", intMaxString(order.permId), "ClientId:", intMaxString(order.clientId), " OrderId:", intMaxString(orderId), 
+        print("OpenOrder. PermId:", longMaxString(order.permId), "ClientId:", intMaxString(order.clientId), " OrderId:", intMaxString(orderId), 
               "Account:", order.account, "Symbol:", contract.symbol, "SecType:", contract.secType,
               "Exchange:", contract.exchange, "Action:", order.action, "OrderType:", order.orderType,
               "TotalQty:", decimalMaxString(order.totalQuantity), "CashQty:", floatMaxString(order.cashQty), 
@@ -377,7 +377,7 @@ class TestApp(TestWrapper, TestClient):
                             avgFillPrice, permId, parentId, lastFillPrice, clientId, whyHeld, mktCapPrice)
         print("OrderStatus. Id:", orderId, "Status:", status, "Filled:", decimalMaxString(filled),
               "Remaining:", decimalMaxString(remaining), "AvgFillPrice:", floatMaxString(avgFillPrice),
-              "PermId:", intMaxString(permId), "ParentId:", intMaxString(parentId), "LastFillPrice:",
+              "PermId:", longMaxString(permId), "ParentId:", intMaxString(parentId), "LastFillPrice:",
               floatMaxString(lastFillPrice), "ClientId:", intMaxString(clientId), "WhyHeld:",
               whyHeld, "MktCapPrice:", floatMaxString(mktCapPrice))
     # ! [orderstatus]
@@ -880,9 +880,9 @@ class TestApp(TestWrapper, TestClient):
         
     @iswrapper
     # ! [orderbound]
-    def orderBound(self, orderId: int, apiClientId: int, apiOrderId: int):
-        super().orderBound(orderId, apiClientId, apiOrderId)
-        print("OrderBound.", "OrderId:", intMaxString(orderId), "ApiClientId:", intMaxString(apiClientId), "ApiOrderId:", intMaxString(apiOrderId))
+    def orderBound(self, permId: int, clientId: int, orderId: int):
+        super().orderBound(permId, clientId, orderId)
+        print("OrderBound.", "PermId:", longMaxString(permId), "ClientId:", intMaxString(clientId), "OrderId:", intMaxString(orderId))
     # ! [orderbound]
 
     @iswrapper
@@ -1981,7 +1981,7 @@ class TestApp(TestWrapper, TestClient):
     def completedOrder(self, contract: Contract, order: Order,
                   orderState: OrderState):
         super().completedOrder(contract, order, orderState)
-        print("CompletedOrder. PermId:", intMaxString(order.permId), "ParentPermId:", longMaxString(order.parentPermId), "Account:", order.account, 
+        print("CompletedOrder. PermId:", longMaxString(order.permId), "ParentPermId:", longMaxString(order.parentPermId), "Account:", order.account, 
               "Symbol:", contract.symbol, "SecType:", contract.secType, "Exchange:", contract.exchange, 
               "Action:", order.action, "OrderType:", order.orderType, "TotalQty:", decimalMaxString(order.totalQuantity), 
               "CashQty:", floatMaxString(order.cashQty), "FilledQty:", decimalMaxString(order.filledQuantity), 

@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System.Collections.Generic;
@@ -96,7 +96,7 @@ namespace IBApi
         /**
          * @brief The TWS order identifier. The PermId can be 0 for trades originating outside IB. 
          */
-        public int PermId { get; set; }
+        public long PermId { get; set; }
 
         /**
          * @brief Identifies whether an execution occurred because of an IB-initiated liquidation. 
@@ -164,7 +164,7 @@ namespace IBApi
 
         public Execution(int orderId, int clientId, string execId, string time,
                           string acctNumber, string exchange, string side, decimal shares,
-                          double price, int permId, int liquidation, decimal cumQty,
+                          double price, long permId, int liquidation, decimal cumQty,
                           double avgPrice, string orderRef, string evRule, double evMultiplier,
                           string modelCode, Liquidity lastLiquidity, bool pendingPriceRevision)
         {

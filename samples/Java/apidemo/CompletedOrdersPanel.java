@@ -89,7 +89,7 @@ public class CompletedOrdersPanel extends JPanel implements ICompletedOrdersHand
             CompletedOrder completedOrder = m_completedOrders.get( row);
 
             switch( col) {
-                case 0: return Util.IntMaxString(completedOrder.m_order.permId());
+                case 0: return Util.LongMaxString(completedOrder.m_order.permId());
                 case 1: return Util.LongMaxString(completedOrder.m_order.parentPermId());
                 case 2: return completedOrder.m_order.account();
                 case 3: return completedOrder.m_order.action();

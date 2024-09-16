@@ -217,6 +217,7 @@ namespace IBSampleApp.ui
             tradeLogGrid[7, index].Value = Util.DoubleMaxString(message.Execution.Price);
             tradeLogGrid["LastLiquidity", index].Value = message.Execution.LastLiquidity;
             tradeLogGrid["PendingPriceRevision", index].Value = message.Execution.PendingPriceRevision;
+            tradeLogGrid["PermId", index].Value = message.Execution.PermId;
         }
 
         public void HandleOrderStatus(OrderStatusMessage statusMessage)
@@ -271,7 +272,7 @@ namespace IBSampleApp.ui
 
         private void PopulateOrderRow(int rowIndex, OpenOrderMessage orderMessage)
         {
-            liveOrdersGrid[0, rowIndex].Value = Util.IntMaxString(orderMessage.Order.PermId);
+            liveOrdersGrid[0, rowIndex].Value = Util.LongMaxString(orderMessage.Order.PermId);
             liveOrdersGrid[1, rowIndex].Value = Util.IntMaxString(orderMessage.Order.ClientId);
             liveOrdersGrid[2, rowIndex].Value = Util.IntMaxString(orderMessage.Order.OrderId);
             liveOrdersGrid[3, rowIndex].Value = orderMessage.Order.Account;
@@ -288,7 +289,7 @@ namespace IBSampleApp.ui
 
         private void PopulateCompletedOrderRow(int rowIndex, CompletedOrderMessage completedOrderMessage)
         {
-            completedOrdersGrid[0, rowIndex].Value = Util.IntMaxString(completedOrderMessage.Order.PermId);
+            completedOrdersGrid[0, rowIndex].Value = Util.LongMaxString(completedOrderMessage.Order.PermId);
             completedOrdersGrid[1, rowIndex].Value = Util.LongMaxString(completedOrderMessage.Order.ParentPermId);
             completedOrdersGrid[2, rowIndex].Value = completedOrderMessage.Order.Account;
             completedOrdersGrid[3, rowIndex].Value = completedOrderMessage.Order.Action;

@@ -1203,7 +1203,7 @@ class SampleFrame extends JFrame implements EWrapper {
     }
 
     public void orderStatus( int orderId, String status, Decimal filled, Decimal remaining,
-    						 double avgFillPrice, int permId, int parentId,
+    						 double avgFillPrice, long permId, int parentId,
     						 double lastFillPrice, int clientId, String whyHeld, double mktCapPrice) {
         // received order status
     	String msg = EWrapperMsgGenerator.orderStatus( orderId, status, filled, remaining,
@@ -1851,8 +1851,8 @@ class SampleFrame extends JFrame implements EWrapper {
     }
 
 	@Override
-	public void orderBound(long orderId, int apiClientId, int apiOrderId) {
-        String msg = EWrapperMsgGenerator.orderBound(orderId, apiClientId, apiOrderId);
+	public void orderBound(long permId, int clientId, int orderId) {
+        String msg = EWrapperMsgGenerator.orderBound(permId, clientId, orderId);
 
         m_TWS.add(msg);
 	}

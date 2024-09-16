@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using IBApi;
@@ -103,9 +103,9 @@ namespace TWSLib
         /**
          * @brief The TWS order identifier.
          */
-        int PermId
+        long PermId
         {
-            get { return data != null ? data.PermId : default(int); }
+            get { return data != null ? data.PermId : default(long); }
             set { if (data != null) data.PermId = value; }
         }
 
@@ -221,7 +221,7 @@ namespace TWSLib
             get { return ClientId; }
         }
 
-        int TWSLib.IExecution.permId
+        long TWSLib.IExecution.permId
         {
             get { return PermId; }
         }

@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
@@ -380,7 +380,7 @@ namespace IBApi
          * @param mktCapPrice If an order has been capped, this indicates the current capped price. Requires TWS 967+ and API v973.04+. Python API specifically requires API v973.06+.
          * @sa openOrder, openOrderEnd, EClientSocket::placeOrder, EClientSocket::reqAllOpenOrders, EClientSocket::reqAutoOpenOrders
          */
-        void orderStatus(int orderId, string status, decimal filled, decimal remaining, double avgFillPrice, int permId, int parentId, double lastFillPrice, int clientId, string whyHeld, double mktCapPrice);
+        void orderStatus(int orderId, string status, decimal filled, decimal remaining, double avgFillPrice, long permId, int parentId, double lastFillPrice, int clientId, string whyHeld, double mktCapPrice);
 
         /**
          * @brief Feeds in currently open orders.
@@ -900,12 +900,12 @@ namespace IBApi
 
         /**
          * @brief response to API bind order control message
-         * @param orderId - permId
-         * @param apiClientId - API client id
-         * @param apiOrderId - API order id
+         * @param permId - permId
+         * @param clientId - API client id
+         * @param orderId - API order id
          * @sa EClient::reqOpenOrders
          */
-        void orderBound(long orderId, int apiClientId, int apiOrderId);
+        void orderBound(long permId, int clientId, int orderId);
 
         /**
          * @brief Feeds in completed orders.

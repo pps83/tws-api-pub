@@ -235,7 +235,7 @@ namespace IBSampleApp
             ibClient.tickByTickAllLast += UpdateUI;
             ibClient.tickByTickBidAsk += UpdateUI;
             ibClient.tickByTickMidPoint += UpdateUI;
-            ibClient.OrderBound += msg => addTextToBox("Order bound. OrderId: " + Util.LongMaxString(msg.OrderId) + ", ApiClientId: " + Util.IntMaxString(msg.ApiClientId) + ", ApiOrderId: " + Util.IntMaxString(msg.ApiOrderId));
+            ibClient.OrderBound += msg => addTextToBox("Order bound. PermId: " + Util.LongMaxString(msg.PermId) + ", ClientId: " + Util.IntMaxString(msg.ClientId) + ", OrderId: " + Util.IntMaxString(msg.OrderId));
             ibClient.CompletedOrder += orderManager.handleCompletedOrder;
             ibClient.WshMetaData += (reqId, dataJson) => wshMetaDataTable.Rows.Add(reqId, dataJson);
             ibClient.WshEventData += (reqId, dataJson) => wshEventDataTable.Rows.Add(reqId, dataJson);

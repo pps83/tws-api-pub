@@ -177,7 +177,7 @@ public class OrdersPanel extends JPanel {
 	}
 	
 	static class OrdersModel extends AbstractTableModel implements ILiveOrderHandler {
-		private Map<Integer,OrderRow> m_map = new HashMap<>();
+		private Map<Long,OrderRow> m_map = new HashMap<>();
 		private List<OrderRow> m_orders = new ArrayList<>();
 
 		@Override public int getRowCount() {
@@ -220,7 +220,7 @@ public class OrdersPanel extends JPanel {
 		@Override public void openOrderEnd() {
 		}
 		
-		@Override public void orderStatus(int orderId, OrderStatus status, Decimal filled, Decimal remaining, double avgFillPrice, int permId, int parentId, double lastFillPrice, int clientId, String whyHeld, double mktCapPrice) {
+		@Override public void orderStatus(int orderId, OrderStatus status, Decimal filled, Decimal remaining, double avgFillPrice, long permId, int parentId, double lastFillPrice, int clientId, String whyHeld, double mktCapPrice) {
 			OrderRow full = m_map.get( permId);
 			if (full != null) {
 				full.m_state.status( status);
@@ -255,7 +255,7 @@ public class OrdersPanel extends JPanel {
 			OrderRow fullOrder = m_orders.get( row);
 			Order order = fullOrder.m_order;
 			switch( col) {
-				case 0: return Util.IntMaxString(order.permId());
+				case 0: return Util.LongMaxString(order.permId());
 				case 1: return Util.IntMaxString(order.clientId());
 				case 2: return Util.IntMaxString(order.orderId());
 				case 3: return order.account();

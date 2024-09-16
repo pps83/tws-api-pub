@@ -31,6 +31,7 @@ Private Type TIME_ZONE_INFORMATION
 End Type
 
 Public Const MaxLongValue As Long = &H7FFFFFFF
+Public Const MaxLongPtrValue As LongPtr = (2 ^ 63) - 1
 Public Const MaxDoubleValue As Double = (2 - 2 ^ -52) * 2 ^ 1023
 Public Const MaxDecimalString As String = "79228162514264337593543950335"
 
@@ -473,6 +474,14 @@ Public Function GetStringTimeStamp() As String
     GetSystemTime sysTime
     GetStringTimeStamp = sysTime.wYear & sysTime.wMonth & sysTime.wDay & _
                         sysTime.wHour & sysTime.wMinute & sysTime.wSecond & sysTime.wMilliseconds
+End Function
+
+Public Function LongMaxStr(longVal As LongPtr) As String
+    If longVal = MaxLongPtrValue Then
+        LongMaxStr = ""
+    Else
+        LongMaxStr = CStr(longVal)
+    End If
 End Function
 
 Public Function IntMaxStr(intVal As Long) As String

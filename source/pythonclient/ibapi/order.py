@@ -9,6 +9,7 @@ from ibapi.softdollartier import SoftDollarTier
 from ibapi.utils import decimalMaxString
 from ibapi.utils import intMaxString
 from ibapi.utils import floatMaxString
+from ibapi.utils import longMaxString
 
 # enum Origin
 (CUSTOMER, FIRM, UNKNOWN) = range(3)
@@ -233,7 +234,7 @@ class Order(Object):
         s = "%s,%s,%s:" % (
             intMaxString(self.orderId),
             intMaxString(self.clientId),
-            intMaxString(self.permId),
+            longMaxString(self.permId),
         )
 
         s += " %s %s %s@%s" % (

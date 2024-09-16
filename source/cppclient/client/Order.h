@@ -54,7 +54,7 @@ struct Order
 	// order identifier
 	long     orderId = 0;
 	long     clientId = 0;
-	int      permId = 0;
+	long long permId = 0;
 
 	// main order fields
 	std::string action;

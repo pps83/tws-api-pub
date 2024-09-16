@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
@@ -18,7 +18,7 @@ namespace TWSLib
         [DispId(3)]
         int clientId { get; }
         [DispId(4)]
-        int permId { get; }
+        long permId { get; }
         [DispId(5)]
         string time { get; }
         [DispId(6)]

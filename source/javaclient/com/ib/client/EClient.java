@@ -315,9 +315,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_BOND_TRADING_HOURS = 188;
     protected static final int MIN_SERVER_VER_INCLUDE_OVERNIGHT = 189;
     protected static final int MIN_SERVER_VER_UNDO_RFQ_FIELDS = 190;
+    protected static final int MIN_SERVER_VER_PERM_ID_AS_LONG = 191;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_UNDO_RFQ_FIELDS; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_PERM_ID_AS_LONG; // ditto
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler

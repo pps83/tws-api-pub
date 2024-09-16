@@ -41,7 +41,7 @@ namespace TWSLib
 
         int TWSLib.IOrder.clientId { get { return data.ClientId; } set { data.ClientId = value; } }
 
-        int TWSLib.IOrder.permId { get { return data.PermId; } set { data.PermId = value; } }
+        long TWSLib.IOrder.permId { get { return data.PermId; } set { data.PermId = value; } }
 
         string TWSLib.IOrder.action { get { return data.Action; } set { data.Action = value; } }
 
@@ -357,7 +357,7 @@ namespace TWSLib
         string TWSLib.IOrder.shareholder { get { return data.Shareholder; } set { data.Shareholder = value; } }
         bool TWSLib.IOrder.imbalanceOnly { get { return data.ImbalanceOnly; } set { data.ImbalanceOnly = value; } }
         bool TWSLib.IOrder.routeMarketableToBbo { get { return data.RouteMarketableToBbo; } set { data.RouteMarketableToBbo = value; } }
-        int TWSLib.IOrder.parentPermId { get { return (int)data.ParentPermId; } set { data.ParentPermId = value; } }
+        long TWSLib.IOrder.parentPermId { get { return data.ParentPermId; } set { data.ParentPermId = value; } }
         bool TWSLib.IOrder.usePriceMgmtAlgo { get { return data.UsePriceMgmtAlgo ?? false; } set { data.UsePriceMgmtAlgo = value; } }
         int TWSLib.IOrder.duration { get { return (int)data.Duration; } set { data.Duration = value; } }
         int TWSLib.IOrder.postToAts { get { return (int)data.PostToAts; } set { data.PostToAts = value; } }

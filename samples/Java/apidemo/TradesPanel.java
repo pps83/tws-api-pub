@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package apidemo;
@@ -88,7 +88,7 @@ public class TradesPanel extends JPanel implements ITradeReportHandler {
 		}
 
 		@Override public int getColumnCount() {
-			return 10;
+			return 11;
 		}
 		
 		@Override public String getColumnName(int col) {
@@ -103,6 +103,7 @@ public class TradesPanel extends JPanel implements ITradeReportHandler {
 				case 7: return "Commission";
 				case 8: return "Last Liquidity";
 				case 9: return "Pending Price Revision";
+				case 10: return "PermId";
 				default: return null;
 			}
 		}
@@ -121,6 +122,7 @@ public class TradesPanel extends JPanel implements ITradeReportHandler {
 				case 7: return full.m_commissionReport != null ? Util.DoubleMaxString(full.m_commissionReport.commission()) : null;
 				case 8: return full.m_trade.lastLiquidity();
 				case 9: return full.m_trade.pendingPriceRevision();
+				case 10: return Util.LongMaxString(full.m_trade.permId());
 				default: return null;
 			}
 		}

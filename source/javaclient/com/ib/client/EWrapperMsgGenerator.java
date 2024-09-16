@@ -59,9 +59,9 @@ public class EWrapperMsgGenerator {
     }
     
     public static String orderStatus( int orderId, String status, Decimal filled, Decimal remaining,
-            double avgFillPrice, int permId, int parentId, double lastFillPrice,
+            double avgFillPrice, long permId, int parentId, double lastFillPrice,
             int clientId, String whyHeld, double mktCapPrice) {
-    	return "order status: orderId=" + orderId + " clientId=" + Util.IntMaxString(clientId) + " permId=" + Util.IntMaxString(permId) +
+    	return "order status: orderId=" + orderId + " clientId=" + Util.IntMaxString(clientId) + " permId=" + Util.LongMaxString(permId) +
         " status=" + status + " filled=" + filled + " remaining=" + remaining +
         " avgFillPrice=" + Util.DoubleMaxString(avgFillPrice) + " lastFillPrice=" + Util.DoubleMaxString(lastFillPrice) +
         " parent Id=" + Util.IntMaxString(parentId) + " whyHeld=" + whyHeld + " mktCapPrice=" + Util.DoubleMaxString(mktCapPrice);
@@ -285,7 +285,7 @@ public class EWrapperMsgGenerator {
         + "side = " + execution.side() + "\n"
         + "shares = " + execution.shares() + "\n"
         + "price = " + Util.DoubleMaxString(execution.price()) + "\n"
-        + "permId = " + Util.IntMaxString(execution.permId()) + "\n"
+        + "permId = " + Util.LongMaxString(execution.permId()) + "\n"
         + "liquidation = " + Util.IntMaxString(execution.liquidation()) + "\n"
         + "cumQty = " + execution.cumQty() + "\n"
         + "avgPrice = " + Util.DoubleMaxString(execution.avgPrice()) + "\n"
@@ -721,8 +721,8 @@ public class EWrapperMsgGenerator {
         return "MidPoint. Req Id: " + reqId + " Time: " + Util.UnixSecondsToString(time, "yyyyMMdd-HH:mm:ss") + " MidPoint: " + Util.DoubleMaxString(midPoint);
     }
     
-    public static String orderBound(long orderId, int apiClientId, int apiOrderId){
-        return "order bound: apiOrderId=" + Util.IntMaxString(apiOrderId) + " apiClientId=" + Util.IntMaxString(apiClientId) + " permId=" + Util.LongMaxString(orderId);
+    public static String orderBound(long permId, int clientId, int orderId){
+        return "order bound: orderId=" + Util.IntMaxString(orderId) + " clientId=" + Util.IntMaxString(clientId) + " permId=" + Util.LongMaxString(permId);
     }
     
     public static String completedOrder( Contract contract, Order order, OrderState orderState) {
@@ -798,7 +798,7 @@ public class EWrapperMsgGenerator {
         Util.appendNonEmptyString(sb, "orderRef", order.orderRef());
         Util.appendValidIntValue(sb, "clientId", order.clientId());
         Util.appendValidIntValue(sb, "parentId", order.parentId());
-        Util.appendValidIntValue(sb, "permId", order.permId());
+        Util.appendValidLongValue(sb, "permId", order.permId());
         Util.appendBooleanFlag(sb, "outsideRth", order.outsideRth());
         Util.appendBooleanFlag(sb, "hidden", order.hidden());
         Util.appendValidDoubleValue(sb, "discretionaryAmt", order.discretionaryAmt());

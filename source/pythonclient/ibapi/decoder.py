@@ -1204,11 +1204,11 @@ class Decoder(Object):
 
     def processOrderBoundMsg(self, fields):
         next(fields)
-        reqId = decode(int, fields)
-        apiClientId = decode(int, fields)
-        apiOrderId = decode(int, fields)
+        permId = decode(int, fields)
+        clientId = decode(int, fields)
+        orderId = decode(int, fields)
 
-        self.wrapper.orderBound(reqId, apiClientId, apiOrderId)
+        self.wrapper.orderBound(permId, clientId, orderId)
 
     def processMarketDepthMsg(self, fields):
         next(fields)

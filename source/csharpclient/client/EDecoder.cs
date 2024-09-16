@@ -489,11 +489,11 @@ namespace IBApi
 
         private void OrderBoundEvent()
         {
-            var orderId = ReadLong();
-            var apiClientId = ReadInt();
-            var apiOrderId = ReadInt();
+            var permId = ReadLong();
+            var clientId = ReadInt();
+            var orderId = ReadInt();
 
-            eWrapper.orderBound(orderId, apiClientId, apiOrderId);
+            eWrapper.orderBound(permId, clientId, orderId);
         }
 
         private void TickByTickEvent()
@@ -1403,8 +1403,8 @@ namespace IBApi
             var remaining = ReadDecimal();
             var avgFillPrice = ReadDouble();
 
-            var permId = 0;
-            if (msgVersion >= 2) permId = ReadInt();
+            long permId = 0;
+            if (msgVersion >= 2) permId = ReadLong();
 
             var parentId = 0;
             if (msgVersion >= 3) parentId = ReadInt();
@@ -1685,7 +1685,7 @@ namespace IBApi
                 Shares = ReadDecimal(),
                 Price = ReadDouble()
             };
-            if (msgVersion >= 2) exec.PermId = ReadInt();
+            if (msgVersion >= 2) exec.PermId = ReadLong();
             if (msgVersion >= 3) exec.ClientId = ReadInt();
             if (msgVersion >= 4) exec.Liquidation = ReadInt();
             if (msgVersion >= 6)

@@ -14,7 +14,7 @@ namespace IBApi
         public const int FaGroups = 1;
         public const int FaAliases = 3;
         public const int MinVersion = 100;
-        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_UNDO_RFQ_FIELDS;
+        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PERM_ID_AS_LONG;
         public const int MaxMsgSize = 0x00FFFFFF;
     }
 }

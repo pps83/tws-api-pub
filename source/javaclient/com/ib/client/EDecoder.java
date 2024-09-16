@@ -1149,7 +1149,7 @@ class EDecoder implements ObjectInput {
 		exec.shares(readDecimal());
 		exec.price(readDouble());
 		if ( version >= 2 ) {
-		    exec.permId(readInt());
+		    exec.permId(readLong());
 		}
 		if ( version >= 3) {
 		    exec.clientId(readInt());
@@ -1616,9 +1616,9 @@ class EDecoder implements ObjectInput {
 		Decimal remaining = readDecimal();
 		double avgFillPrice = readDouble();
 
-		int permId = 0;
+		long permId = 0;
 		if( version >= 2) {
-		    permId = readInt();
+		    permId = readLong();
 		}
 
 		int parentId = 0;
@@ -1974,10 +1974,10 @@ class EDecoder implements ObjectInput {
     }
 
     private void processOrderBoundMsg() throws IOException {
-        long orderId = readLong();
-        int apiClientId = readInt();
-        int apiOrderId = readInt();
-        m_EWrapper.orderBound(orderId, apiClientId, apiOrderId);
+        long permId = readLong();
+        int clientId = readInt();
+        int orderId = readInt();
+        m_EWrapper.orderBound(permId, clientId, orderId);
     }
     
     private void processCompletedOrderMsg() throws IOException {

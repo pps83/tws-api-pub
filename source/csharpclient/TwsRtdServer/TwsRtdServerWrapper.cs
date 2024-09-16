@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
@@ -222,7 +222,7 @@ namespace TwsRtdServer
         public void updateAccountTime(string timestamp) { }
         public void accountDownloadEnd(string account) { }
         public void orderStatus(int orderId, string status, decimal filled, decimal remaining, double avgFillPrice,
-            int permId, int parentId, double lastFillPrice, int clientId, string whyHeld, double mktCapPrice) { }
+            long permId, int parentId, double lastFillPrice, int clientId, string whyHeld, double mktCapPrice) { }
         public void openOrder(int orderId, Contract contract, Order order, OrderState orderState) { }
         public void openOrderEnd() { }
         public void contractDetails(int reqId, ContractDetails contractDetails) { }
@@ -293,7 +293,7 @@ namespace TwsRtdServer
         public void tickByTickAllLast(int reqId, int tickType, long time, double price, decimal size, TickAttribLast tickAttribLast, string exchange, string specialConditions) { }
         public void tickByTickBidAsk(int reqId, long time, double bidPrice, double askPrice, decimal bidSize, decimal askSize, TickAttribBidAsk tickAttribBidAsk) { }
         public void tickByTickMidPoint(int reqId, long time, double midPoint) { }
-        public void orderBound(long orderId, int apiClientId, int apiOrderId) { }
+        public void orderBound(long permId, int clientId, int orderId) { }
         public void completedOrder(Contract contract, Order order, OrderState orderState) { }
         public void completedOrdersEnd() { }
         public void replaceFAEnd(int reqId, string text) { }

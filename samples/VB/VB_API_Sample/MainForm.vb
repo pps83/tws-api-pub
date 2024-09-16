@@ -2141,8 +2141,8 @@ Friend Class MainForm
 #Region "API event handlers"
 
     Private Sub m_apiEvents_OrderBound(sender As Object, e As OrderBoundEventArgs) Handles m_apiEvents.OrderBound
-        m_utils.addListItem(Utils.ListType.ServerResponses, String.Format("Order bound. Order Id: {0}, Api Client Id: {1}, Api Order Id: {2}",
-                                                                          Util.LongMaxString(e.orderId), Util.IntMaxString(e.apiClientId), Util.IntMaxString(e.apiOrderId)))
+        m_utils.addListItem(Utils.ListType.ServerResponses, String.Format("Order bound. PermId: {0}, ClientId: {1}, OrderId: {2}",
+                                                                          Util.LongMaxString(e.permId), Util.IntMaxString(e.clientId), Util.IntMaxString(e.orderId)))
     End Sub
 
     Private Sub m_apiEvents_TickByTickAllLast(sender As Object, e As TickByTickAllLastEventArgs) Handles m_apiEvents.TickByTickAllLast
@@ -2458,7 +2458,7 @@ Friend Class MainForm
     '--------------------------------------------------------------------------------
     Private Sub Api_orderStatus(sender As Object, e As OrderStatusEventArgs) Handles m_apiEvents.OrderStatus
         Dim offset = lstServerResponses.Items.Count
-        Dim msg = "order status: orderId=" & e.orderId & " client id=" & Util.IntMaxString(e.clientId) & " permId=" & Util.IntMaxString(e.permId) &
+        Dim msg = "order status: orderId=" & e.orderId & " client id=" & Util.IntMaxString(e.clientId) & " permId=" & Util.LongMaxString(e.permId) &
               " status=" & e.status & " filled=" & Util.DecimalMaxString(e.filled) & " remaining=" & Util.DecimalMaxString(e.remaining) &
               " avgFillPrice=" & Util.DoubleMaxString(e.avgFillPrice) & " lastFillPrice=" & Util.DoubleMaxString(e.lastFillPrice) &
               " parentId=" & Util.IntMaxString(e.parentId) & " whyHeld=" & e.whyHeld & " mktCapPrice=" & Util.DoubleMaxString(e.mktCapPrice)
@@ -2711,7 +2711,7 @@ Friend Class MainForm
             m_utils.addListItem(Utils.ListType.ServerResponses, "  execId = " & .ExecId)
             m_utils.addListItem(Utils.ListType.ServerResponses, "  orderId = " & Util.IntMaxString(.OrderId))
             m_utils.addListItem(Utils.ListType.ServerResponses, "  clientId = " & Util.IntMaxString(.ClientId))
-            m_utils.addListItem(Utils.ListType.ServerResponses, "  permId = " & Util.IntMaxString(.PermId))
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  permId = " & Util.LongMaxString(.PermId))
             m_utils.addListItem(Utils.ListType.ServerResponses, "  time = " & .Time)
             m_utils.addListItem(Utils.ListType.ServerResponses, "  acctNumber = " & .AcctNumber)
             m_utils.addListItem(Utils.ListType.ServerResponses, "  modelCode = " & .ModelCode)
@@ -3579,7 +3579,7 @@ Friend Class MainForm
         appendNonEmptyString(Utils.ListType.ServerResponses, "orderRef", order.OrderRef)
         appendValidIntValue(Utils.ListType.ServerResponses, "clientId", order.ClientId)
         appendValidIntValue(Utils.ListType.ServerResponses, "parentId", order.ParentId())
-        appendValidIntValue(Utils.ListType.ServerResponses, "permId", order.PermId)
+        appendValidLongValue(Utils.ListType.ServerResponses, "permId", order.PermId)
         appendBooleanFlag(Utils.ListType.ServerResponses, "outsideRth", order.OutsideRth)
         appendBooleanFlag(Utils.ListType.ServerResponses, "hidden", order.Hidden)
         appendValidDoubleValue(Utils.ListType.ServerResponses, "discretionaryAmt", order.DiscretionaryAmt)

@@ -260,7 +260,7 @@ const char* EDecoder::processOrderStatusMsg(const char* ptr, const char* endPtr)
 	Decimal filled;
 	Decimal remaining;
 	double avgFillPrice;
-	int permId;
+	long long permId;
 	int parentId;
 	double lastFillPrice;
 	int clientId;
@@ -2104,15 +2104,15 @@ const char* EDecoder::processTickByTickDataMsg(const char* ptr, const char* endP
 }
 
 const char* EDecoder::processOrderBoundMsg(const char* ptr, const char* endPtr) {
-	long long orderId;
-	int apiClientId;
-	int apiOrderId;
+	long long permId;
+	int clientId;
+	int orderId;
 
+	DECODE_FIELD( permId);
+	DECODE_FIELD( clientId);
 	DECODE_FIELD( orderId);
-	DECODE_FIELD( apiClientId);
-	DECODE_FIELD( apiOrderId);
 
-	m_pEWrapper->orderBound( orderId, apiClientId, apiOrderId);
+	m_pEWrapper->orderBound( permId, clientId, orderId);
 
 	return ptr;
 }

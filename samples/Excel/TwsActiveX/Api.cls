@@ -171,7 +171,7 @@ End Sub
 '-----------------------------
 ' orders events
 '-----------------------------
-Private Sub m_Tws_orderStatus(ByVal id As Long, ByVal status As String, ByVal filled As Variant, ByVal remaining As Variant, ByVal avgFillPrice As Double, ByVal permId As Long, ByVal parentId As Long, ByVal lastFillPrice As Double, ByVal clientId As Long, ByVal whyHeld As String, ByVal mktCapPrice As Double)
+Private Sub m_Tws_orderStatus(ByVal id As Long, ByVal status As String, ByVal filled As Variant, ByVal remaining As Variant, ByVal avgFillPrice As Double, ByVal permId As LongPtr, ByVal parentId As Long, ByVal lastFillPrice As Double, ByVal clientId As Long, ByVal whyHeld As String, ByVal mktCapPrice As Double)
     On Error Resume Next
     ' update Orders sheet data
         

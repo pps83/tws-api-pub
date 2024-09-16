@@ -95,7 +95,7 @@ namespace IBApi
         /**
          * @brief The Host order identifier.
          */
-        public int PermId { get; set; }
+        public long PermId { get; set; }
 
         /**
          * @brief Identifies the side. \n

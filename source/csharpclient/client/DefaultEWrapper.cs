@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using System;
 using System.Collections.Generic;
@@ -62,7 +62,7 @@ namespace IBApi
 
         public virtual void accountDownloadEnd(string account) { }
 
-        public virtual void orderStatus(int orderId, string status, decimal filled, decimal remaining, double avgFillPrice, int permId, int parentId, double lastFillPrice, int clientId, string whyHeld, double mktCapPrice) { }
+        public virtual void orderStatus(int orderId, string status, decimal filled, decimal remaining, double avgFillPrice, long permId, int parentId, double lastFillPrice, int clientId, string whyHeld, double mktCapPrice) { }
 
         public virtual void openOrder(int orderId, Contract contract, Order order, OrderState orderState) { }
 
@@ -185,7 +185,7 @@ namespace IBApi
 
         public virtual void tickByTickMidPoint(int reqId, long time, double midPoint) { }
 
-        public virtual void orderBound(long orderId, int apiClientId, int apiOrderId) { }
+        public virtual void orderBound(long permId, int clientId, int orderId) { }
 
         public virtual void completedOrder(Contract contract, Order order, OrderState orderState) { }
 

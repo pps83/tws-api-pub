@@ -113,7 +113,7 @@ public class EOrderDecoder {
 
     public void readPermId() throws IOException {
         if( m_version >= 4 ) {
-            m_order.permId(m_eDecoder.readInt());
+            m_order.permId(m_eDecoder.readLong());
         }
     }
 

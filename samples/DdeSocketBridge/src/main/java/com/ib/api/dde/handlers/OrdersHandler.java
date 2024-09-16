@@ -51,7 +51,7 @@ public class OrdersHandler extends BaseHandler {
     private OpenOrdersRequest m_openOrdersRequest;
     boolean m_allOrders = false;
     private SortedMap<Integer, OpenOrderData> m_openOrderDataMap = Collections.synchronizedSortedMap(new TreeMap<Integer, OpenOrderData>()); // map orderId->OpenOrderData
-    private SortedMap<Integer, OpenOrderData> m_allOpenOrderDataMap = Collections.synchronizedSortedMap(new TreeMap<Integer, OpenOrderData>()); // map permId->OpenOrderData (if orderId == 0)
+    private SortedMap<Long, OpenOrderData> m_allOpenOrderDataMap = Collections.synchronizedSortedMap(new TreeMap<Long, OpenOrderData>()); // map permId->OpenOrderData (if orderId == 0)
     private DdeRequestStatus m_openOrdersSubscriptionStatus = DdeRequestStatus.UNKNOWN;
 
     // completed orders

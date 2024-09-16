@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using System;
 using System.Collections.Generic;
@@ -327,7 +327,7 @@ namespace IBSampleApp
 
         public event Action<OrderStatusMessage> OrderStatus;
 
-        void EWrapper.orderStatus(int orderId, string status, decimal filled, decimal remaining, double avgFillPrice, int permId, int parentId, double lastFillPrice, int clientId, string whyHeld, double mktCapPrice)
+        void EWrapper.orderStatus(int orderId, string status, decimal filled, decimal remaining, double avgFillPrice, long permId, int parentId, double lastFillPrice, int clientId, string whyHeld, double mktCapPrice)
         {
             var tmp = OrderStatus;
 
@@ -936,12 +936,12 @@ namespace IBSampleApp
 
         public event Action<OrderBoundMessage> OrderBound;
 
-        void EWrapper.orderBound(long orderId, int apiClientId, int apiOrderId)
+        void EWrapper.orderBound(long permId, int clientId, int orderId)
         {
             var tmp = OrderBound;
 
             if (tmp != null)
-                sc.Post(t => tmp(new OrderBoundMessage(orderId, apiClientId, apiOrderId)), null);
+                sc.Post(t => tmp(new OrderBoundMessage(permId, clientId, orderId)), null);
         }
 
         public event Action<CompletedOrderMessage> CompletedOrder;

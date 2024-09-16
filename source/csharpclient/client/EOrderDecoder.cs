@@ -107,7 +107,7 @@ namespace IBApi
         {
             if (msgVersion >= 4)
             {
-                order.PermId = eDecoder.ReadInt();
+                order.PermId = eDecoder.ReadLong();
             }
         }
 
