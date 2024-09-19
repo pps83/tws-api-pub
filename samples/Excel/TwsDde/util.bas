@@ -73,6 +73,10 @@ Public Const ID_REQ_SMART_COMPONENTS = 2500001
 Public Const ID_REQ_HISTOGRAM_DATA = 2600001
 Public Const ID_REQ_HISTORICAL_SCHEDULE = 2700001
 
+Public Function GetDecimalSeparator()
+    GetDecimalSeparator = Mid(Format(1000, "#,##0.00"), 6, 1)
+End Function
+
 Public Function sheetExists(sheetToFind As String) As Boolean
     Dim sheet As Worksheet
     sheetExists = False
@@ -204,12 +208,17 @@ Sub sendPoke(sheet As Worksheet, serverName As String, topic As String, request 
     Dim chan As Integer, i As Integer
     chan = Application.DDEInitiate(serverName, topic)
     
+    Dim oldValues() As String
+    Dim oldFormats() As String
+    Dim genericTicksOldStr As String
+    Dim genericTicksOldFormat As String
+    Dim oldOrderBaseValues() As String
+    Dim oldOrderBaseFormats() As String
+    Dim oldOrderExtValues() As String
+    Dim oldOrderExtFormats() As String
+    
     ' change contract values to sent
     If startOfContractColumns > 0 Then
-        Dim oldValues() As String
-        Dim oldFormats() As String
-        
-        
         Dim size As Integer
         size = UBound(contractColumnsArray) - LBound(contractColumnsArray)
     
@@ -222,7 +231,7 @@ Sub sendPoke(sheet As Worksheet, serverName As String, topic As String, request 
                 oldValues(i) = sheet.Cells(cell.row, i + startOfContractColumns).Value2
                 
                 sheet.Cells(cell.row, i + startOfContractColumns).NumberFormat = "@"
-                sheet.Cells(cell.row, i + startOfContractColumns).Value2 = CStr(sheet.Cells(cell.row, i + startOfContractColumns).Value2)
+                sheet.Cells(cell.row, i + startOfContractColumns).Value2 = Replace(CStr(sheet.Cells(cell.row, i + startOfContractColumns).Value2), GetDecimalSeparator(), ".")
             End If
         Next
 
@@ -233,12 +242,10 @@ Sub sendPoke(sheet As Worksheet, serverName As String, topic As String, request 
     ' change generic ticks value to sent
     If genericTicksColumnIndex > 0 Then
         If sheet.Cells(cell.row, genericTicksColumnIndex).value <> util.STR_EMPTY Then
-            Dim genericTicksOldStr As String
-            Dim genericTicksOldFormat As String
             genericTicksOldStr = sheet.Cells(cell.row, genericTicksColumnIndex).Value2
             genericTicksOldFormat = sheet.Cells(cell.row, genericTicksColumnIndex).NumberFormat
             sheet.Cells(cell.row, genericTicksColumnIndex).NumberFormat = "@"
-            sheet.Cells(cell.row, genericTicksColumnIndex).Value2 = CStr(sheet.Cells(cell.row, genericTicksColumnIndex).Value2)
+            sheet.Cells(cell.row, genericTicksColumnIndex).Value2 = Replace(CStr(sheet.Cells(cell.row, genericTicksColumnIndex).Value2), GetDecimalSeparator(), ".")
         End If
         
         Set rangeToPoke = Union(rangeToPoke, sheet.Range(sheet.Cells(cell.row, genericTicksColumnIndex), sheet.Cells(cell.row, genericTicksColumnIndex)))
@@ -246,8 +253,6 @@ Sub sendPoke(sheet As Worksheet, serverName As String, topic As String, request 
         
     ' change order base values to sent
     If orderBaseColumnsStart > 0 And orderBaseColumnsEnd > 0 And orderBaseColumnsStart <= orderBaseColumnsEnd Then
-        Dim oldOrderBaseValues() As String
-        Dim oldOrderBaseFormats() As String
         ReDim oldOrderBaseValues(orderBaseColumnsEnd - orderBaseColumnsStart)
         ReDim oldOrderBaseFormats(orderBaseColumnsEnd - orderBaseColumnsStart)
         For i = 0 To orderBaseColumnsEnd - orderBaseColumnsStart
@@ -256,7 +261,7 @@ Sub sendPoke(sheet As Worksheet, serverName As String, topic As String, request 
                 oldOrderBaseValues(i) = sheet.Cells(cell.row, i + orderBaseColumnsStart).Value2
                 
                 sheet.Cells(cell.row, i + orderBaseColumnsStart).NumberFormat = "@"
-                sheet.Cells(cell.row, i + orderBaseColumnsStart).Value2 = CStr(sheet.Cells(cell.row, i + orderBaseColumnsStart).Value2)
+                sheet.Cells(cell.row, i + orderBaseColumnsStart).Value2 = Replace(CStr(sheet.Cells(cell.row, i + orderBaseColumnsStart).Value2), GetDecimalSeparator(), ".")
             End If
         Next
 
@@ -265,8 +270,6 @@ Sub sendPoke(sheet As Worksheet, serverName As String, topic As String, request 
         
     ' change order extended values to sent
     If orderExtColumnsStart > 0 And orderExtColumnsEnd > 0 And orderExtColumnsStart <= orderExtColumnsEnd Then
-        Dim oldOrderExtValues() As String
-        Dim oldOrderExtFormats() As String
         ReDim oldOrderExtValues(orderExtColumnsEnd - orderExtColumnsStart)
         ReDim oldOrderExtFormats(orderExtColumnsEnd - orderExtColumnsStart)
         For i = 0 To orderExtColumnsEnd - orderExtColumnsStart
@@ -275,7 +278,7 @@ Sub sendPoke(sheet As Worksheet, serverName As String, topic As String, request 
                 oldOrderExtValues(i) = sheet.Cells(cell.row, i + orderExtColumnsStart).Value2
 
                 sheet.Cells(cell.row, i + orderExtColumnsStart).NumberFormat = "@"
-                sheet.Cells(cell.row, i + orderExtColumnsStart).Value2 = CStr(sheet.Cells(cell.row, i + orderExtColumnsStart).Value2)
+                sheet.Cells(cell.row, i + orderExtColumnsStart).Value2 = Replace(CStr(sheet.Cells(cell.row, i + orderExtColumnsStart).Value2), GetDecimalSeparator(), ".")
             End If
         Next
 
@@ -359,7 +362,7 @@ Sub sendPokeSimple(sheet As Worksheet, serverName As String, topic As String, re
             oldValues(i) = sheet.Cells(rowNumber, i + columnNumber).Value2
             
             sheet.Cells(rowNumber, i + columnNumber).NumberFormat = "@"
-            sheet.Cells(rowNumber, i + columnNumber).Value2 = CStr(sheet.Cells(rowNumber, i + columnNumber).Value2)
+            sheet.Cells(rowNumber, i + columnNumber).Value2 = Replace(CStr(sheet.Cells(rowNumber, i + columnNumber).Value2), GetDecimalSeparator(), ".")
         End If
     Next i
 
@@ -373,7 +376,7 @@ Sub sendPokeSimple(sheet As Worksheet, serverName As String, topic As String, re
     
     Application.DDETerminate chan
     
-        ' restore initial contract values
+    ' restore initial contract values
     For i = 0 To numOfColumns
         If oldValues(i) <> STR_EMPTY Then
             sheet.Cells(rowNumber, i + columnNumber).NumberFormat = oldFormats(i)

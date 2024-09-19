@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
@@ -73,7 +73,7 @@ namespace IBApi
 
         public static string DoubleMaxString(double value) => DoubleMaxString(value, string.Empty);
 
-        public static string DoubleMaxString(double d, string def) => d != double.MaxValue ? d.ToString("0.########") : def;
+        public static string DoubleMaxString(double value, string def) => value != double.MaxValue ? value.ToString(NumberFormatInfo.InvariantInfo) : def;
 
         public static string DecimalMaxString(decimal value) => value == decimal.MaxValue ? string.Empty : string.Empty + value;
 

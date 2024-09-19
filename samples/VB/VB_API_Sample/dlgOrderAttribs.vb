@@ -3108,14 +3108,6 @@ Public Class dlgOrderAttribs
         End If
     End Function
 
-    Private Function dval(text As String) As Double
-        If Len(text) = 0 Then
-            Return Double.MaxValue
-        Else
-            Return CDbl(text)
-        End If
-    End Function
-
     ' ========================================================
     ' Button Events
     ' ========================================================
@@ -3139,9 +3131,9 @@ Public Class dlgOrderAttribs
         m_orderInfo.Rule80A = txtRule80A.Text
         m_orderInfo.AllOrNone = bval(txtAllOrNone.Text)
         m_orderInfo.MinQty = ival(txtMinQty.Text)
-        m_orderInfo.PercentOffset = dval(txtPercentOffset.Text)
-        m_orderInfo.TrailStopPrice = dval(txtTrailStopPrice.Text)
-        m_orderInfo.TrailingPercent = dval(txtTrailingPercent.Text)
+        m_orderInfo.PercentOffset = Utils.StringToDouble(txtPercentOffset.Text)
+        m_orderInfo.TrailStopPrice = Utils.StringToDouble(txtTrailStopPrice.Text)
+        m_orderInfo.TrailingPercent = Utils.StringToDouble(txtTrailingPercent.Text)
 
         ' Institutional orders only
         m_orderInfo.OpenClose = txtOpenClose.Text
@@ -3155,28 +3147,28 @@ Public Class dlgOrderAttribs
         End If
 
         'SMART routing only
-        m_orderInfo.DiscretionaryAmt = dval(txtDiscretionaryAmt.Text)
+        m_orderInfo.DiscretionaryAmt = Utils.StringToDouble(txtDiscretionaryAmt.Text)
         m_orderInfo.OptOutSmartRouting = checkOptOutSmartRouting.Checked
 
         ' BOX or VOL orders only
         m_orderInfo.AuctionStrategy = ival(txtAuctionStrategy.Text)
 
         'BOX orders only
-        m_orderInfo.StartingPrice = dval(txtStartingPrice.Text)
-        m_orderInfo.StockRefPrice = dval(txtStockRefPrice.Text)
-        m_orderInfo.Delta = dval(txtDelta.Text)
+        m_orderInfo.StartingPrice = Utils.StringToDouble(txtStartingPrice.Text)
+        m_orderInfo.StockRefPrice = Utils.StringToDouble(txtStockRefPrice.Text)
+        m_orderInfo.Delta = Utils.StringToDouble(txtDelta.Text)
 
         ' pegged to stock or VOL orders
-        m_orderInfo.StockRangeLower = dval(txtStockRangeLower.Text)
-        m_orderInfo.StockRangeUpper = dval(txtStockRangeUpper.Text)
+        m_orderInfo.StockRangeLower = Utils.StringToDouble(txtStockRangeLower.Text)
+        m_orderInfo.StockRangeUpper = Utils.StringToDouble(txtStockRangeUpper.Text)
 
         ' VOLATILITY orders only
-        m_orderInfo.Volatility = dval(txtVolatility.Text)
+        m_orderInfo.Volatility = Utils.StringToDouble(txtVolatility.Text)
         m_orderInfo.VolatilityType = ival(txtVolatilityType.Text)
         m_orderInfo.ContinuousUpdate = bval(txtContinuousUpdate.Text)
         m_orderInfo.ReferencePriceType = ival(txtReferencePriceType.Text)
         m_orderInfo.DeltaNeutralOrderType = txtDeltaNeutralOrderType.Text
-        m_orderInfo.DeltaNeutralAuxPrice = dval(txtDeltaNeutralAuxPrice.Text)
+        m_orderInfo.DeltaNeutralAuxPrice = Utils.StringToDouble(txtDeltaNeutralAuxPrice.Text)
         m_orderInfo.DeltaNeutralConId = ival(txtDeltaNeutralConId.Text)
         m_orderInfo.DeltaNeutralSettlingFirm = txtDeltaNeutralSettlingFirm.Text
         m_orderInfo.DeltaNeutralClearingAccount = txtDeltaNeutralClearingAccount.Text
@@ -3189,10 +3181,10 @@ Public Class dlgOrderAttribs
         ' SCALE orders only
         m_orderInfo.ScaleInitLevelSize = ival(txtScaleInitLevelSize.Text)
         m_orderInfo.ScaleSubsLevelSize = ival(txtScaleSubsLevelSize.Text)
-        m_orderInfo.ScalePriceIncrement = dval(txtScalePriceIncr.Text)
-        m_orderInfo.ScalePriceAdjustValue = dval(txtScalePriceAdjustValue.Text)
+        m_orderInfo.ScalePriceIncrement = Utils.StringToDouble(txtScalePriceIncr.Text)
+        m_orderInfo.ScalePriceAdjustValue = Utils.StringToDouble(txtScalePriceAdjustValue.Text)
         m_orderInfo.ScalePriceAdjustInterval = ival(txtScalePriceAdjustInterval.Text)
-        m_orderInfo.ScaleProfitOffset = dval(txtScaleProfitOffset.Text)
+        m_orderInfo.ScaleProfitOffset = Utils.StringToDouble(txtScaleProfitOffset.Text)
         m_orderInfo.ScaleAutoReset = checkScaleAutoReset.Checked
         m_orderInfo.ScaleInitPosition = ival(txtScaleInitPosition.Text)
         m_orderInfo.ScaleInitFillQty = ival(txtScaleInitFillQty.Text)
@@ -3229,9 +3221,9 @@ Public Class dlgOrderAttribs
         m_orderInfo.ManualOrderTime = txtManualOrderTime.Text
         m_orderInfo.MinTradeQty = ival(txtMinTradeQty.Text)
         m_orderInfo.MinCompeteSize = ival(txtMinCompeteSize.Text)
-        m_orderInfo.CompeteAgainstBestOffset = If(checkCompeteAgainstBestOffsetUpToMid.Checked, dval(IBApi.Order.COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID), dval(txtCompeteAgainstBestOffset.Text))
-        m_orderInfo.MidOffsetAtWhole = dval(txtMidOffsetAtWhole.Text)
-        m_orderInfo.MidOffsetAtHalf = dval(txtMidOffsetAtHalf.Text)
+        m_orderInfo.CompeteAgainstBestOffset = If(checkCompeteAgainstBestOffsetUpToMid.Checked, Utils.StringToDouble(IBApi.Order.COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID), Utils.StringToDouble(txtCompeteAgainstBestOffset.Text))
+        m_orderInfo.MidOffsetAtWhole = Utils.StringToDouble(txtMidOffsetAtWhole.Text)
+        m_orderInfo.MidOffsetAtHalf = Utils.StringToDouble(txtMidOffsetAtHalf.Text)
         m_orderInfo.CustomerAccount = txtCustomerAccount.Text
         m_orderInfo.ProfessionalCustomer = checkProfessionalCustomer.Checked
         m_orderInfo.IncludeOvernight = checkIncludeOvernight.Checked

@@ -2158,9 +2158,9 @@ Friend Class dlgOrder
         m_orderInfo.Action = txtAction.Text
         m_orderInfo.TotalQuantity = CDbl(txtQuantity.Text)
         m_orderInfo.OrderType = txtOrderType.Text
-        m_orderInfo.LmtPrice = dval(txtLmtPrice.Text)
-        m_orderInfo.AuxPrice = dval(txtAuxPrice.Text)
-        m_orderInfo.CashQty = dval(txtCashQty.Text)
+        m_orderInfo.LmtPrice = Utils.StringToDouble(txtLmtPrice.Text)
+        m_orderInfo.AuxPrice = Utils.StringToDouble(txtAuxPrice.Text)
+        m_orderInfo.CashQty = Utils.StringToDouble(txtCashQty.Text)
 
         m_orderInfo.GoodAfterTime = tGAT.Text
         m_orderInfo.GoodTillDate = tGTD.Text
@@ -2473,15 +2473,6 @@ Friend Class dlgOrder
         End If
 
     End Sub
-
-
-    Private Function dval(text As String) As Double
-        If Len(text) = 0 Then
-            dval = Double.MaxValue
-        Else
-            dval = CDbl(text)
-        End If
-    End Function
 
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles cmdPegBench.Click
         Dim dlg = New dlgPegBench(m_orderInfo)
