@@ -70,8 +70,6 @@ public class MiscHandler extends BaseHandler {
     /** Method updates managed accounts */
     public void updateManagedAccounts(String accountsList) {
         m_accountsList = accountsList;
-        DdeNotificationEvent oldEvent = RequestParser.createDdeNotificationEvent(DdeRequestType.FAACCTS.topic(), "id1?value");
-        twsService().notifyDde(oldEvent);
     }
     
     /* *****************************************************************************************************

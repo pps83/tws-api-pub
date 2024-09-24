@@ -38,17 +38,6 @@ import com.ib.api.dde.handlers.RealTimeBarsHandler;
 import com.ib.api.dde.handlers.ScannerDataHandler;
 import com.ib.api.dde.handlers.SecDefOptParamsHandler;
 import com.ib.api.dde.handlers.TickByTickDataHandler;
-import com.ib.api.dde.old.handlers.OldAccountPortfolioHandler;
-import com.ib.api.dde.old.handlers.OldContractDetailsHandler;
-import com.ib.api.dde.old.handlers.OldErrorsHandler;
-import com.ib.api.dde.old.handlers.OldExecutionsHandler;
-import com.ib.api.dde.old.handlers.OldHistoricalDataHandler;
-import com.ib.api.dde.old.handlers.OldMarketDataHandler;
-import com.ib.api.dde.old.handlers.OldMarketDepthHandler;
-import com.ib.api.dde.old.handlers.OldMiscHandler;
-import com.ib.api.dde.old.handlers.OldNewsHandler;
-import com.ib.api.dde.old.handlers.OldOrdersHandler;
-import com.ib.api.dde.old.handlers.OldScannerDataHandler;
 import com.ib.api.dde.socket2dde.data.AccountUpdateData;
 import com.ib.api.dde.socket2dde.data.ErrorData;
 import com.ib.api.dde.socket2dde.data.ExecutionData;
@@ -124,19 +113,6 @@ public class TwsService {
     private final HistoricalScheduleHandler m_historicalScheduleHandler;
     
     private int m_nextValidId = 0;
-    
-    // old-style
-    private final OldMarketDataHandler m_oldMarketDataHandler;
-    private final OldErrorsHandler m_oldErrorsHandler;
-    private final OldNewsHandler m_oldNewsHandler;
-    private final OldOrdersHandler m_oldOrdersHandler;
-    private final OldExecutionsHandler m_oldExecutionsHandler;
-    private final OldAccountPortfolioHandler m_oldAccountPortfolioHandler;
-    private final OldMarketDepthHandler m_oldMarketDepthHandler;
-    private final OldScannerDataHandler m_oldScannerDataHandler;
-    private final OldContractDetailsHandler m_oldContractDetailsHandler;
-    private final OldHistoricalDataHandler m_oldHistoricalDataHandler;
-    private final OldMiscHandler m_oldMiscHandler;
 
     public void incrementNextValidId() { m_nextValidId++; } 
     
@@ -179,27 +155,12 @@ public class TwsService {
         m_miscHandler = new MiscHandler(m_clientSocket, this);
         m_histogramDataHandler = new HistogramDataHandler(m_clientSocket, this);
         m_historicalScheduleHandler = new HistoricalScheduleHandler(m_clientSocket, this);
-
-        // old-style
-        m_oldMarketDataHandler = new OldMarketDataHandler(m_clientSocket, this);
-        m_oldErrorsHandler = new OldErrorsHandler(this);
-        m_oldNewsHandler = new OldNewsHandler(m_clientSocket, this);
-        m_oldOrdersHandler = new OldOrdersHandler(m_clientSocket, this);
-        m_oldExecutionsHandler = new OldExecutionsHandler(m_clientSocket, this);
-        m_oldAccountPortfolioHandler = new OldAccountPortfolioHandler(m_clientSocket, this);
-        m_oldMarketDepthHandler = new OldMarketDepthHandler(m_clientSocket, this);
-        m_oldScannerDataHandler = new OldScannerDataHandler(m_clientSocket, this);
-        m_oldContractDetailsHandler = new OldContractDetailsHandler(m_clientSocket, this);
-        m_oldHistoricalDataHandler = new OldHistoricalDataHandler(m_clientSocket, this);
-        m_oldMiscHandler = new OldMiscHandler(m_clientSocket, this);
-
     }
 
     /** Method sends DDE message to TWS */
     @SuppressWarnings("unchecked") 
     public <T> T sendDdeToTws(String topic, String requestStr, T data, boolean withData) {
         m_miscHandler.resetAccountTime();
-        m_oldMiscHandler.resetAccountTime();
         
         DdeRequestType requestType = DdeRequestType.getRequestType(topic);
         switch(requestType) {
@@ -530,48 +491,6 @@ public class TwsService {
             case REQ_USER_INFO:
                 return (T) m_miscHandler.handleUserInfoRequest();
                 
-            // old-style
-            case TIK:
-                return (T) m_oldMarketDataHandler.handleTickRequest(requestStr, false);
-            case ERR:
-                return (T) m_oldErrorsHandler.handleErrorRequest(requestStr);
-            case GEN_TIK:
-                return (T) m_oldMarketDataHandler.handleTickRequest(requestStr, true);
-            case PROCESS_RATE:
-                return (T) "Setting processing rate is not supported";
-            case REFRESH_RATE:
-                return (T) "Setting refresh rate is not supported";
-            case LOG_LEVEL:
-                setServerLogLevel(requestStr);
-                return (T) requestStr;
-            case CALC_IMPL_VOL:
-                return (T) m_oldMarketDataHandler.handleCalcImplVolRequest(requestStr);
-            case CALC_OPTION_PRICE:
-                return (T) m_oldMarketDataHandler.handleCalcOptionPriceRequest(requestStr);
-            case NEWS:
-                return (T) m_oldNewsHandler.handleNewsBulletinsRequest(requestStr);
-            case ORD:
-                return (T) m_oldOrdersHandler.handlePlaceOrderRequest(requestStr);
-            case OPENS:
-                return withData ? (T) m_oldOrdersHandler.handleOpenOrdersArrayRequest(requestStr) : (T) m_oldOrdersHandler.handleOpenOrdersRequest(requestStr);
-            case EXECS:
-                return withData ? (T) m_oldExecutionsHandler.handleExecutionsArrayRequest(requestStr) : (T) m_oldExecutionsHandler.handleExecutionsRequest(requestStr);
-            case ACCT:
-                return (T) m_oldMiscHandler.handleAccountUpdateTimeRequest();
-            case ACCTS:
-                return withData ? (T) m_oldAccountPortfolioHandler.handleAccountDataArrayRequest(requestStr) : (T) m_oldAccountPortfolioHandler.handleAccountDataRequest(requestStr);
-            case PORTS:
-                return withData ? (T) m_oldAccountPortfolioHandler.handlePortfolioArrayRequest(requestStr) : (T) m_oldAccountPortfolioHandler.handlePortfolioRequest(requestStr);
-            case FAACCTS:
-                return (T) m_oldMiscHandler.handleManagedAccountsRequestOld(requestStr);
-            case MKTDEPTH:
-                return (T) m_oldMarketDepthHandler.handleMktDepthTickRequest(requestStr);
-            case SCAN:
-                return withData ? (T) m_oldScannerDataHandler.handleScannerDataArrayRequest(requestStr) : (T) m_oldScannerDataHandler.handleScannerSubscriptionRequest(requestStr);
-            case CONTRACT:
-                return (T) m_oldContractDetailsHandler.handleContractDetailsTickRequest(requestStr);
-            case HIST:
-                return withData ? (T) m_oldHistoricalDataHandler.handleHistoricalDataArrayRequest(requestStr) : (T) m_oldHistoricalDataHandler.handleHistoricalDataRequest(requestStr);
             default:
                 break;
         }
@@ -707,40 +626,7 @@ public class TwsService {
             case HISTORICAL_SCHEDULE_TICK:
                 m_historicalScheduleHandler.handleHistoricalScheduleCancel(requestStr);
                 break;
-                
-            
-            // old-style
-            case TIK:
-                m_oldMarketDataHandler.handleTickStopAdvise(requestStr);
-                break;
-            case ERR:
-                m_oldErrorsHandler.handleErrorStopAdvise(requestStr);
-                break;
-            case NEWS:
-                m_oldNewsHandler.handleNewsBulletinsStopAdvise(requestStr);
-                break;
-            case OPENS:
-                m_oldOrdersHandler.handleOpenOrdersStopAdvise(requestStr);
-                break;
-            case EXECS:
-                m_oldExecutionsHandler.handleExecutionsStopAdvise(requestStr);
-                break;
-            case ACCTS:
-                m_oldAccountPortfolioHandler.handleAccountDataStopAdvise(requestStr);
-                break;
-            case PORTS:
-                m_oldAccountPortfolioHandler.handlePortfolioStopAdvise(requestStr);
-                break;
-            case MKTDEPTH:
-                m_oldMarketDepthHandler.handleMktDepthTickStopAdvise(requestStr);
-                break;
-            case SCAN:
-                m_oldScannerDataHandler.handleScannerSubscriptionStopAdvise(requestStr);
-                break;
-            case CONTRACT:
-                m_oldContractDetailsHandler.handleContractDetailsTickStopAdvise(requestStr);
-            case HIST:
-                m_oldHistoricalDataHandler.handleHistoricalDataStopAdvise(requestStr);
+
             default:
                 break;
         }
@@ -811,7 +697,6 @@ public class TwsService {
     /** Method updates market data */
     public void updateMarketData(int requestId, String fieldStr, Object value, DdeRequestStatus status) {
         m_marketDataHandler.updateMarketData(requestId, DdeRequestType.TICK.topic(), fieldStr, value, status);
-        m_oldMarketDataHandler.updateMarketData(requestId, fieldStr, value, status);
     }
     
     /** Method updates market data error */
@@ -835,19 +720,16 @@ public class TwsService {
     /** Method updates order status for orderId */
     public void updateOrderStatus(OrderStatusData orderStatus) {
         m_ordersHandler.updateOrderStatus(orderStatus);
-        m_oldOrdersHandler.updateOrderStatus(orderStatus);
     }
 
     /** Method updates open order data */
     public void updateOpenOrderData(OpenOrderData openOrderData) {
         m_ordersHandler.updateOpenOrderData(openOrderData);
-        m_oldOrdersHandler.updateOpenOrderData(openOrderData);
     }
 
     /** Method updates open order end */
     public void updateOpenOrderEnd() {
         m_ordersHandler.updateOpenOrderEnd();
-        m_oldOrdersHandler.updateOpenOrderEnd();
     }
 
     /** Method updates completed order data */
@@ -866,7 +748,6 @@ public class TwsService {
     /** Method updates error data */
     public void addErrorMessage(ErrorData errorData) {
         m_errorsHandler.addErrorData(errorData);
-        m_oldErrorsHandler.updateErrorData(errorData);
     }
 
     /* *****************************************************************************************************
@@ -917,13 +798,11 @@ public class TwsService {
     /** Method updates execution data */
     public void updateExecution(int requestId, ExecutionData executionData) {
         m_executionsHandler.updateExecution(requestId, executionData);
-        m_oldExecutionsHandler.updateExecution(requestId, executionData);
     }
 
     /** Method updates execution end */
     public void updateExecutionEnd(int requestId) {
         m_executionsHandler.updateExecutionEnd(requestId);
-        m_oldExecutionsHandler.updateExecutionEnd(requestId);
     }
 
     /** Method updates execution error */
@@ -950,7 +829,6 @@ public class TwsService {
                 break;
             case REQ_ACCOUNT_PORTFOLIO:
                 m_accountPortfolioHandler.updateAccountData(accountUpdateData, ddeRequestType);
-                m_oldAccountPortfolioHandler.updateAccountData(accountUpdateData, DdeRequestType.ACCTS);
                 break;
             default:
                 break;
@@ -968,8 +846,6 @@ public class TwsService {
                 break;
             case REQ_ACCOUNT_PORTFOLIO:
                 m_accountPortfolioHandler.updateAccountDataEnd(requestId, ddeRequestType);
-                m_oldAccountPortfolioHandler.updateAccountDataEnd(requestId, DdeRequestType.ACCTS);
-                m_oldAccountPortfolioHandler.updatePortfolioDataEnd(requestId, DdeRequestType.PORTS);
                 break;
             default:
                 break;
@@ -999,7 +875,6 @@ public class TwsService {
     /** Method updates account time */
     public void updateAccountTime(String timeStamp) {
         m_miscHandler.updateAccountTime(timeStamp);
-        m_oldMiscHandler.updateAccountTime(timeStamp);
     }
 
     /* *****************************************************************************************************
@@ -1008,7 +883,6 @@ public class TwsService {
     /** Method updates managed accounts */
     public void updateManagedAccounts(String accountsList) {
         m_miscHandler.updateManagedAccounts(accountsList);
-        m_oldMiscHandler.updateManagedAccounts(accountsList);
     }
     
     /* *****************************************************************************************************
@@ -1016,7 +890,6 @@ public class TwsService {
     /* *****************************************************************************************************/
     public void updatePortfolio(PositionData positionData) {
         m_accountPortfolioHandler.updatePortfolio(positionData);
-        m_oldAccountPortfolioHandler.updatePortfolio(positionData);
     }
 
     /* *****************************************************************************************************
@@ -1025,7 +898,6 @@ public class TwsService {
     /** Method updates market depth */
     public void updateMarketDepthData(int requestId, MarketDepthData marketDepthData, DdeRequestStatus status) {
         m_marketDepthHandler.updateMarketDepthData(requestId, marketDepthData, status);
-        m_oldMarketDepthHandler.updateMarketDepthData(requestId, marketDepthData, status);
     }
     
     /** Method updates market depth error */
@@ -1044,13 +916,11 @@ public class TwsService {
     /** Method updates scanner data */
     public void updateScannerData(int requestId, ScannerData scannerData) {
         m_scannerDataHandler.updateScannerData(requestId, scannerData);
-        m_oldScannerDataHandler.updateScannerData(requestId, scannerData);
     }
 
     /** Method updates scanner data end */
     public void updateScannerDataEnd(int requestId) {
         m_scannerDataHandler.updateScannerDataEnd(requestId);
-        m_oldScannerDataHandler.updateScannerDataEnd(requestId);
     }
     
     /** Method updates scanner subscription error */
@@ -1069,13 +939,11 @@ public class TwsService {
     /** Method updates contract details */
     public void updateContractDetails(int requestId, ContractDetails contractDetails) {
         m_contractDetailsHandler.updateContractDetails(requestId, contractDetails);
-        m_oldContractDetailsHandler.updateContractDetails(requestId, contractDetails);
     }
 
     /** Method updates contract details end */
     public void updateContractDetailsEnd(int requestId) {
         m_contractDetailsHandler.updateContractDetailsEnd(requestId);
-        m_oldContractDetailsHandler.updateContractDetailsEnd(requestId);
     }
 
     /** Method updates contract details request error */
@@ -1089,13 +957,11 @@ public class TwsService {
     /** Method updates historical data */
     public void updateHistoricalData(int requestId, Bar bar) {
         m_historicalDataHandler.updateHistoricalData(requestId, bar);
-        m_oldHistoricalDataHandler.updateHistoricalData(requestId, bar);
     }
 
     /** Method updates historical data end */
     public void updateHistoricalDataEnd(int requestId) {
         m_historicalDataHandler.updateHistoricalDataEnd(requestId, DdeRequestType.HISTORICAL_DATA_TICK.topic());
-        m_oldHistoricalDataHandler.updateHistoricalDataEnd(requestId);
     }
 
     public void liveUpdateHistoricalData(int requestId, Bar bar) {
@@ -1235,7 +1101,6 @@ public class TwsService {
     /** Method updates news bulletins */
     public void updateNewsBulletins(NewsBulletinData newsBulletinData) {
         m_newsDataHandler.updateNewsBulletinData(newsBulletinData);
-        m_oldNewsHandler.updateNewsBulletinData(newsBulletinData);
     }
     
     /** Method updates news data */
@@ -1287,7 +1152,6 @@ public class TwsService {
     /** Method updates custom option computation */
     public void updateCustomOptionComputation(int requestId, String fieldStr, Object value, DdeRequestStatus status, DdeRequestType requestType) {
         m_calcImplVolOptPriceHandler.updateMarketData(requestId, requestType.topic(), fieldStr, value, status);
-        m_oldMarketDataHandler.updateCustomOptionComputation(requestId, fieldStr, value, status);
     }
     
     /** Method updates calculate implied volatility/option price request error */

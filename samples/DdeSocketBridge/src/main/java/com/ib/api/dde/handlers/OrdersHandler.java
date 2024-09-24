@@ -94,7 +94,7 @@ public class OrdersHandler extends BaseHandler {
     /** Method handles open orders array request */
     public byte[] handleOpenOrdersArrayRequest(String requestStr) {
         System.out.println("Handling open orders array request: id=" + m_openOrdersRequest.requestId() + " type=" + m_openOrdersRequest.ddeRequestType().topic());
-        byte[] array = OrderUtils.openOrderDataListToByteArray(syncCopyOpenOrderDataValues(), null, true);
+        byte[] array = OrderUtils.openOrderDataListToByteArray(syncCopyOpenOrderDataValues(), null);
         m_openOrdersSubscriptionStatus = DdeRequestStatus.SUBSCRIBED;
         if (m_openOrdersRequest != null) {
             notifyDde(false, m_openOrdersRequest.ddeRequestString());
@@ -105,7 +105,7 @@ public class OrdersHandler extends BaseHandler {
     /** Method handles all open orders array request */
     public byte[] handleAllOpenOrdersArrayRequest(String requestStr) {
         System.out.println("Handling all open orders array request: id=" + m_openOrdersRequest.requestId() + " type=" + m_openOrdersRequest.ddeRequestType().topic());
-        byte[] array = OrderUtils.openOrderDataListToByteArray(syncCopyOpenOrderDataValues(), syncCopyAllOpenOrderDataValues(), true);
+        byte[] array = OrderUtils.openOrderDataListToByteArray(syncCopyOpenOrderDataValues(), syncCopyAllOpenOrderDataValues());
         m_openOrdersSubscriptionStatus = DdeRequestStatus.SUBSCRIBED;
         if (m_openOrdersRequest != null) {
             notifyDde(true, m_openOrdersRequest.ddeRequestString());
@@ -211,7 +211,7 @@ public class OrdersHandler extends BaseHandler {
     /** Method handles completed orders array request */
     public byte[] handleCompletedOrdersArrayRequest(String requestStr) {
         System.out.println("Handling completed orders array request: id=" + m_completedOrdersRequest.requestId() + " type=" + m_completedOrdersRequest.ddeRequestType().topic());
-        byte[] array = OrderUtils.openOrderDataListToByteArray(syncCopyCompletedOrdersList(), null, true);
+        byte[] array = OrderUtils.openOrderDataListToByteArray(syncCopyCompletedOrdersList(), null);
         m_completedOrdersRequestStatus = DdeRequestStatus.RECEIVED;
         if (m_completedOrdersRequest != null) {
             notifyDde(false, m_completedOrdersRequest.ddeRequestString());

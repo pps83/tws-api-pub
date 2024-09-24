@@ -8,16 +8,10 @@ public enum DdeRequestType {
 
     NOTHING("nothing"),
     VALUE("value"),
-    REQ("req"), // old-style
-    REQ2("req2"), // old-style
     
     // errors
     ERROR("error"),
     REQUEST_ERRORS("reqErrors"),
-    ERR("err"), // old-style
-    ERR_ID("id"), // old-style
-    ERR_CODE("errorCode"), // old-style
-    ERR_MSG("errorMsg"), // old-style
 
     // market data
     REQUEST_MARKET_DATA("reqMktData"), 
@@ -34,10 +28,6 @@ public enum DdeRequestType {
     
     // market data tick
     TICK("tick"), 
-    TIK("tik"), // old-style 
-    GEN_TIK("gentik"), // old-style
-    CALC_IMPL_VOL("calcimplvol"), // old-style
-    CALC_OPTION_PRICE("calcoptionprice"),  // old-style
     
     // place order
     PLACE_ORDER("placeOrder"),
@@ -46,7 +36,6 @@ public enum DdeRequestType {
     GLOBAL_CANCEL("globalCancel"),
     WHAT_IF("whatIf"),
     WHAT_IF_REQUEST("whatIfRequest"),
-    ORD("ord"), // old-style
 
     // order status
     ORDER_STATUS("orderStatus"),
@@ -80,7 +69,6 @@ public enum DdeRequestType {
     REQ_ALL_OPEN_ORDERS("reqAllOpenOrders"),
     REQ_AUTO_OPEN_ORDERS("reqAutoOpenOrders"),
     CANCEL_OPEN_ORDERS("cancelOpenOrders"),
-    OPENS("opens"), // old-style
 
     // positions
     REQ_POSITIONS("reqPositions"),
@@ -93,7 +81,6 @@ public enum DdeRequestType {
     REQ_EXECUTIONS("reqExecutions"),
     REQ_EXECUTIONS_ERROR("reqExecutionsError"),
     CANCEL_EXECUTIONS("cancelExecutions"),
-    EXECS("execs"), // old-style
 
     // account updates multi
     REQ_ACCOUNT_UPDATES_MULTI("reqAccountUpdatesMulti"),
@@ -111,16 +98,11 @@ public enum DdeRequestType {
     REQ_PORTFOLIO("reqPortfolio"),
     REQ_ACCOUNT_PORTFOLIO_ERROR("reqAccountPortfolioError"),
     CANCEL_ACCOUNT_PORTFOLIO("cancelAccountPortfolio"),
-    ACCT("acct"), // old-style
-    ACCTS("accts"), // old-style
-    PORTS("ports"), // old-style
-    FAACCTS("FAaccts"), // old-style
     
     // market depth
     REQUEST_MARKET_DEPTH("reqMktDepth"),
     CANCEL_MARKET_DEPTH("cancelMktDepth"),
     MARKET_DEPTH_TICK("mktDepthTick"),
-    MKTDEPTH("mktDepth"), // old-style
     
     // market depth exchanges
     REQUEST_MARKET_DEPTH_EXCHANGES("reqMktDepthExchanges"),
@@ -131,9 +113,6 @@ public enum DdeRequestType {
     // news
     REQ_NEWS_BULLETINS("reqNewsBulletins"),
     CANCEL_NEWS_BULLETINS("cancelNewsBulletins"),
-    NEWS("news"), // old-style
-    NEWS_SUB("sub"), // old-style
-    NEWS_MSG("msg"), // old-style
     
     // news ticks
     REQ_NEWS_TICKS("reqNewsTicks"),
@@ -148,19 +127,16 @@ public enum DdeRequestType {
     CANCEL_SCANNER_SUBSCRIPTION("cancelScannerSubscription"),
     SCANNER_SUBSCRIPTION_TICK("scannerSubscriptionTick"),
     REQUEST_SCANNER_PARAMETERS("reqScannerParameters"),
-    SCAN("scan"), // old-style
     
     // contract details
     REQUEST_CONTRACT_DETAILS("reqContractDetails"),
     CANCEL_CONTRACT_DETAILS("cancelContractDetails"),
     CONTRACT_DETAILS_TICK("contractDetailsTick"),
-    CONTRACT("contract"), // old-style
 
     // historical data
     REQUEST_HISTORICAL_DATA("reqHistoricalData"),
     CANCEL_HISTORICAL_DATA("cancelHistoricalData"),
     HISTORICAL_DATA_TICK("historicalDataTick"),
-    HIST("hist"), // old-style
     
     // real time bars
     REQUEST_REAL_TIME_BARS("reqRealTimeBars"),
@@ -266,11 +242,7 @@ public enum DdeRequestType {
     HISTORICAL_SCHEDULE("historicalSchedule"),
     
     // user info
-    REQ_USER_INFO("reqUserInfo"),
-
-    // other old-style requests (not supported anymore)
-    PROCESS_RATE("processRate"),
-    REFRESH_RATE("refreshRate");
+    REQ_USER_INFO("reqUserInfo");
     
     private final String m_topic;
 
