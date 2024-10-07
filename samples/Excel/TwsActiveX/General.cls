@@ -20,6 +20,8 @@ Const CELL_CONNECT_OPTIONS = "G5"
 Const CELL_SERVER_LOG_LEVEL = "A8"
 Const CELL_CURRENT_TIME = "D8"
 Const CELL_CONNECTION_STATUS = "Q7"
+Const CELL_GLOBAL_CANCEL_EXT_OPERATOR = "J8"
+Const CELL_GLOBAL_CANCEL_MANUAL_ORDER_INDICATOR = "L8"
 
 'other constants
 Const INCORRECT_HOST_PORT_STR = "You should enter valid Connection Host, Connection Port and Client ID"
@@ -42,7 +44,13 @@ End Sub
 Private Sub RequestGlobalCancel_Click()
     If Not CheckConnected Then Exit Sub
     
-    Api.Tws.ReqGlobalCancel
+    Dim orderCancel As TWSLib.IOrderCancel
+    Set orderCancel = Api.Tws.createOrderCancel()
+    
+    orderCancel.extOperator = Util.SetNonEmptyValue(Range(CELL_GLOBAL_CANCEL_EXT_OPERATOR).value, orderCancel.extOperator)
+    orderCancel.manualOrderIndicator = Util.SetNonEmptyValue(Range(CELL_GLOBAL_CANCEL_MANUAL_ORDER_INDICATOR).value, orderCancel.manualOrderIndicator)
+    
+    Api.Tws.ReqGlobalCancel orderCancel
 End Sub
 
 ' request current time

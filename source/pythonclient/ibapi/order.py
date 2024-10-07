@@ -229,6 +229,7 @@ class Order(Object):
         self.professionalCustomer = False
         self.bondAccruedInterest = ""
         self.includeOvernight = False
+        self.manualOrderIndicator = UNSET_INTEGER
 
     def __str__(self):
         s = "%s,%s,%s:" % (

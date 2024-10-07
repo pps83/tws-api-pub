@@ -844,7 +844,7 @@ namespace Samples
             //! [cancelorder]
             /*** Cancel all orders for all accounts ***/
             //! [reqglobalcancel]
-            client.reqGlobalCancel();
+            client.reqGlobalCancel(OrderSamples.OrderCancelEmpty());
             //! [reqglobalcancel]
             /*** Request the day's executions ***/
             //! [reqexecutions]
@@ -889,6 +889,16 @@ namespace Samples
             //! [order_submission_with_include_overnight]
             client.placeOrder(nextOrderId++, ContractSamples.USStockAtSmart(), OrderSamples.LimitOrderWithIncludeOvernight("BUY", Util.StringToDecimal("100"), 111.11));
             //! [order_submission_with_include_overnight]
+
+            //! [cme_tagging_fields]
+            client.placeOrder(nextOrderId++, ContractSamples.SimpleFuture(), OrderSamples.LimitOrderWithCmeTaggingFields("BUY", Util.StringToDecimal("1"), 5333, "ABCD", 1));
+            Thread.Sleep(5000);
+            client.cancelOrder(nextOrderId - 1, OrderSamples.OrderCancelWithCmeTaggingFields("BCDE", 0));
+            Thread.Sleep(2000);
+            client.placeOrder(nextOrderId++, ContractSamples.SimpleFuture(), OrderSamples.LimitOrderWithCmeTaggingFields("BUY", Util.StringToDecimal("1"), 5444, "CDEF", 0));
+            Thread.Sleep(5000);
+            client.reqGlobalCancel(OrderSamples.OrderCancelWithCmeTaggingFields("DEFG", 1));
+            //! [cme_tagging_fields]
         }
 
         private static void newsOperations(EClientSocket client)

@@ -73,6 +73,8 @@ public:
 	static OrderCancel OrderCancelEmpty();
 	static OrderCancel OrderCancelWithManualTime(std::string manualOrderCancelTime);
 	static Order LimitOrderWithIncludeOvernight(std::string action, Decimal quantity, double limitPrice);
+	static Order LimitOrderWithCmeTaggingFields(std::string action, Decimal quantity, double limitPrice, std::string extOperator, int manualOrderIndicator);
+	static OrderCancel OrderCancelWithCmeTaggingFields(std::string extOperator, int manualOrderIndicator);
 };
 
 #endif

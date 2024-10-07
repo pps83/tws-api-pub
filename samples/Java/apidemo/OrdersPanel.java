@@ -130,14 +130,19 @@ public class OrdersPanel extends JPanel {
         OrderCancel orderCancel = new OrderCancel();
 
         if (order != null) {
-            TicketDlg dlg = new TicketDlg( order.m_contract, order.m_order, orderCancel);
+            TicketDlg dlg = new TicketDlg( order.m_contract, order.m_order, orderCancel, false);
             dlg.setVisible( true);
         }
     }
 
-	protected void onCancelAll() {
-		ApiDemo.INSTANCE.controller().cancelAllOrders();
-	}
+    protected void onCancelAll() {
+        OrderCancel orderCancel = new OrderCancel();
+
+        if (orderCancel != null) {
+            TicketDlg dlg = new TicketDlg( null, null, orderCancel, true);
+            dlg.setVisible( true);
+        }
+    }
 
 	private OrderRow getSelectedOrder() {
 		int i = m_table.getSelectedRow();

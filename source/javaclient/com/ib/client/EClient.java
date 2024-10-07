@@ -316,9 +316,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_INCLUDE_OVERNIGHT = 189;
     protected static final int MIN_SERVER_VER_UNDO_RFQ_FIELDS = 190;
     protected static final int MIN_SERVER_VER_PERM_ID_AS_LONG = 191;
+    protected static final int MIN_SERVER_VER_CME_TAGGING_FIELDS = 192;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_PERM_ID_AS_LONG; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_CME_TAGGING_FIELDS; // ditto
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler
@@ -1766,6 +1767,13 @@ public abstract class EClient {
             }
         }
 
+        if (m_serverVersion < MIN_SERVER_VER_CME_TAGGING_FIELDS) {
+            if (order.manualOrderIndicator() != Integer.MAX_VALUE) {
+                error(id, EClientErrors.UPDATE_TWS, "  It does not support manual order indicator parameter");
+                return;
+            }
+        }
+
         int VERSION = (m_serverVersion < MIN_SERVER_VER_NOT_HELD) ? 27 : 45;
 
         // send place order msg
@@ -2249,6 +2257,10 @@ public abstract class EClient {
                b.send(order.includeOvernight());
            }
 
+           if (m_serverVersion >= MIN_SERVER_VER_CME_TAGGING_FIELDS) {
+               b.send(order.manualOrderIndicator());
+           }
+
            closeAndSend(b);
         }
         catch(EClientException e) {
@@ -2349,6 +2361,13 @@ public abstract class EClient {
             }
         }
 
+        if (m_serverVersion < MIN_SERVER_VER_CME_TAGGING_FIELDS) {
+            if (!IsEmpty(orderCancel.extOperator()) || orderCancel.manualOrderIndicator() != Integer.MAX_VALUE) {
+                error(id, EClientErrors.UPDATE_TWS, "  It does not support ext operator and manual order indicator parameters");
+                return;
+            }
+        }
+
         final int VERSION = 1;
 
         // send cancel order msg
@@ -2356,7 +2375,9 @@ public abstract class EClient {
             Builder b = prepareBuffer(); 
 
             b.send( CANCEL_ORDER);
-            b.send( VERSION);
+            if (m_serverVersion < MIN_SERVER_VER_CME_TAGGING_FIELDS) {
+                b.send( VERSION);
+            }
             b.send( id);
 
             if (m_serverVersion >= MIN_SERVER_VER_MANUAL_ORDER_TIME) {
@@ -2368,7 +2389,12 @@ public abstract class EClient {
                 b.send("");
                 b.send(Integer.MAX_VALUE);
             }
-            
+
+            if (m_serverVersion >= MIN_SERVER_VER_CME_TAGGING_FIELDS) {
+                b.send(orderCancel.extOperator());
+                b.send(orderCancel.manualOrderIndicator());
+            }
+
             closeAndSend(b);
         }
         catch( EClientException e) {
@@ -2976,7 +3002,7 @@ public abstract class EClient {
         }
     }
 
-    public synchronized void reqGlobalCancel() {
+    public synchronized void reqGlobalCancel(OrderCancel orderCancel) {
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -2989,6 +3015,13 @@ public abstract class EClient {
             return;
         }
 
+        if (m_serverVersion < MIN_SERVER_VER_CME_TAGGING_FIELDS) {
+            if (!IsEmpty(orderCancel.extOperator()) || orderCancel.manualOrderIndicator() != Integer.MAX_VALUE) {
+                error(EClientErrors.NO_VALID_ID, EClientErrors.UPDATE_TWS, "  It does not support ext operator and manual order indicator parameters");
+                return;
+            }
+        }
+
         final int VERSION = 1;
 
         // send request global cancel msg
@@ -2996,7 +3029,14 @@ public abstract class EClient {
             Builder b = prepareBuffer(); 
 
             b.send( REQ_GLOBAL_CANCEL);
-            b.send( VERSION);
+            if (m_serverVersion < MIN_SERVER_VER_CME_TAGGING_FIELDS) {
+                b.send( VERSION);
+            }
+
+            if (m_serverVersion >= MIN_SERVER_VER_CME_TAGGING_FIELDS) {
+                b.send(orderCancel.extOperator());
+                b.send(orderCancel.manualOrderIndicator());
+            }
 
             closeAndSend(b);
         }

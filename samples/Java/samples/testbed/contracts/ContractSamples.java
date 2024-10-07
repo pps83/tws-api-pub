@@ -255,11 +255,11 @@ public class ContractSamples {
 	public static Contract SimpleFuture() {
 		//! [futcontract]
 		Contract contract = new Contract();
-		contract.symbol("GBL");
+		contract.symbol("ES");
 		contract.secType("FUT");
-		contract.currency("EUR");
-		contract.exchange("EUREX");
-		contract.lastTradeDateOrContractMonth("202303");
+		contract.currency("USD");
+		contract.exchange("CME");
+		contract.lastTradeDateOrContractMonth("202503");
 		//! [futcontract]
 		return contract;
 	}

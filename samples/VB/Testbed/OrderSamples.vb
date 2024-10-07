@@ -1195,6 +1195,23 @@ Namespace Samples
             Return orderCancel
         End Function
 
+        Public Shared Function LimitOrderWithCmeTaggingFields(action As String, quantity As Decimal, limitPrice As Double, extOperator As String, manualOrderIndicator As Integer) As Order
+            '! [limit_order_with_cme_tagging_fields]
+            Dim order As Order = OrderSamples.LimitOrder(action, quantity, limitPrice)
+            order.ExtOperator = extOperator
+            order.ManualOrderIndicator = manualOrderIndicator
+            ' ! [limit_order_with_cme_tagging_fields]
+            Return order
+        End Function
+
+        Public Shared Function OrderCancelWithCmeTaggingFields(extOperator As String, manualOrderIndicator As Integer) As OrderCancel
+            '! [order_cancel_with_cme_tagging_fields]
+            Dim orderCancel As OrderCancel = New OrderCancel
+            orderCancel.ExtOperator = extOperator
+            orderCancel.ManualOrderIndicator = manualOrderIndicator
+            '! [order_cancel_with_cme_tagging_fields]
+            Return orderCancel
+        End Function
     End Class
 
 End Namespace

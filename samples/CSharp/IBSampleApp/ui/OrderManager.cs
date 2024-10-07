@@ -64,6 +64,11 @@ namespace IBSampleApp.ui
             }
         }
 
+        public void GlobalCancel(OrderCancel orderCancel)
+        {
+            IBClient.ClientSocket.reqGlobalCancel(orderCancel);
+        }
+
         public void OpenOrderDialog()
         {
             orderDialog.ShowDialog();

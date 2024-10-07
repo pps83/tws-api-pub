@@ -1101,3 +1101,21 @@ OrderCancel OrderSamples::OrderCancelWithManualTime(std::string manualOrderCance
 	// ! [order_cancel_with_manual_time]
 	return orderCancel;
 }
+
+Order OrderSamples::LimitOrderWithCmeTaggingFields(std::string action, Decimal quantity, double limitPrice, std::string extOperator, int manualOrderIndicator) {
+	// ! [limit_order_with_cme_tagging_fields]
+	Order order = OrderSamples::LimitOrder(action, quantity, limitPrice);
+	order.extOperator = extOperator;
+	order.manualOrderIndicator = manualOrderIndicator;
+	// ! [limit_order_with_cme_tagging_fields]
+	return order;
+}
+
+OrderCancel OrderSamples::OrderCancelWithCmeTaggingFields(std::string extOperator, int manualOrderIndicator) {
+	// ! [order_cancel_with_cme_tagging_fields]
+	OrderCancel orderCancel;
+	orderCancel.extOperator = extOperator;
+	orderCancel.manualOrderIndicator = manualOrderIndicator;
+	// ! [order_cancel_with_cme_tagging_fields]
+	return orderCancel;
+}

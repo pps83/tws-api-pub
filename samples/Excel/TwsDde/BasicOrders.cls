@@ -21,6 +21,8 @@ Const STR_WHAT_IF_REQUEST = "whatIfRequest"
 
 ' cells
 Const CELL_SERVER_NAME = "B5" ' cell with server name
+Const CELL_GLOBAL_CANCEL_EXT_OPERATOR = "M5" ' cell with global cancel ext operator value
+Const CELL_GLOBAL_CANCEL_MANUAL_ORDER_INDICATOR = "N5" ' cell with global cancel manual order indicator
 
 ' columns
 Const startOfContractColumns = 1 ' contract first column index (symbol)
@@ -30,8 +32,10 @@ Const errorColumnIndex = 22 ' index of error column
 Const idColumnIndex = 23 ' index of id column
 Const idCommissionIndex = 34 ' index of commission column
 Const idManualOrderCancelTime = 160 ' index of manual order cancel time column
+Const idExtOperator = 145 ' index of ext operator column
+Const idManualOrderIndicator = 169 ' index of manual order indicator column
 Const orderExtColumnsStart = 46 ' index of first column in Extended Order Attributes
-Const orderExtColumnsEnd = 170 ' index of last column in Extended Order Attributes
+Const orderExtColumnsEnd = 169 ' index of last column in Extended Order Attributes
 
 ' rows
 Const dataStartRowIndex = 10 ' starting row of data
@@ -165,9 +169,17 @@ End Sub
 ' ========================================================
 Sub globalCancel()
     Dim server As String
+    Dim extOperator As String, manualOrderIndicator As String
+    
     server = util.getServerVal(STR_SHEET_NAME, CELL_SERVER_NAME)
     If server = util.STR_EMPTY Then Exit Sub
-    util.sendRequest server, STR_GLOBAL_CANCEL, util.IDENTIFIER_ZERO
+    
+    With Worksheets(STR_SHEET_NAME)
+        extOperator = .Range(CELL_GLOBAL_CANCEL_EXT_OPERATOR).value
+        manualOrderIndicator = .Range(CELL_GLOBAL_CANCEL_MANUAL_ORDER_INDICATOR).value
+    End With
+    
+    util.sendRequest server, STR_GLOBAL_CANCEL, IDENTIFIER_ZERO & util.QMARK & STR_EMPTY & util.UNDERSCORE & extOperator & util.UNDERSCORE & manualOrderIndicator
 End Sub
 
 ' ========================================================
@@ -175,6 +187,7 @@ End Sub
 ' ========================================================
 Sub cancelOrder()
     Dim server As String, id As String, manualOrderCancelTime As String, i As Integer, row As Range, lastRowIndex As Integer
+    Dim extOperator As String, manualOrderIndicator As String
     
     server = util.getServerVal(STR_SHEET_NAME, CELL_SERVER_NAME)
     If server = util.STR_EMPTY Then Exit Sub
@@ -187,8 +200,10 @@ Sub cancelOrder()
             
             id = .Cells(row.row, idColumnIndex).value
             manualOrderCancelTime = .Cells(row.row, idManualOrderCancelTime).value
+            extOperator = .Cells(row.row, idExtOperator).value
+            manualOrderIndicator = .Cells(row.row, idManualOrderIndicator).value
             
-            util.sendRequest server, STR_CANCELORDER, id & util.QMARK & manualOrderCancelTime
+            util.sendRequest server, STR_CANCELORDER, id & util.QMARK & manualOrderCancelTime & util.UNDERSCORE & extOperator & util.UNDERSCORE & manualOrderIndicator
             
 Continue:
         Next row

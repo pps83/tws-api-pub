@@ -1903,6 +1903,20 @@ class TestApp(TestWrapper, TestClient):
         self.placeOrder(self.nextOrderId(), ContractSamples.USStockAtSmart(), OrderSamples.LimitOrderWithIncludeOvernight("BUY", Decimal("100"), 111.11))
         # ! [place_order_with_include_overnight]
 
+        # Placing limit order with CME tagging fields
+        # ! [cme_tagging_fields]
+        self.simplePlaceOid = self.nextOrderId()
+        self.placeOrder(self.simplePlaceOid, ContractSamples.SimpleFuture(), OrderSamples.LimitOrderWithCmeTaggingFields("BUY", Decimal("1"), 5333, "ABCD", 1))
+        time.sleep(5)
+        if self.simplePlaceOid is not None:
+            self.cancelOrder(self.simplePlaceOid, OrderSamples.OrderCancelWithCmeTaggingFields("BCDE", 0));
+        time.sleep(2)
+        self.simplePlaceOid = self.nextOrderId()
+        self.placeOrder(self.simplePlaceOid, ContractSamples.SimpleFuture(), OrderSamples.LimitOrderWithCmeTaggingFields("BUY", Decimal("1"), 5444, "CDEF", 0))
+        time.sleep(5)
+        self.reqGlobalCancel(OrderSamples.OrderCancelWithCmeTaggingFields("DEFG", 1))
+        # ! [cme_tagging_fields]
+
     def orderOperations_cancel(self):
         if self.simplePlaceOid is not None:
             # ! [cancelorder]
@@ -1911,7 +1925,7 @@ class TestApp(TestWrapper, TestClient):
             
         # Cancel all orders for all accounts
         # ! [reqglobalcancel]
-        self.reqGlobalCancel()
+        self.reqGlobalCancel(OrderSamples.CancelOrderEmpty())
         # ! [reqglobalcancel]
          
         # Cancel limit order with manual order cancel time

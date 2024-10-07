@@ -1642,6 +1642,14 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
         return;
     }
 
+    if (m_serverVersion < MIN_SERVER_VER_CME_TAGGING_FIELDS) {
+        if (order.manualOrderIndicator != UNSET_INTEGER) {
+            m_pEWrapper->error(id, UPDATE_TWS.code(), UPDATE_TWS.msg() +
+                "  It does not support manual order indicator parameter", "");
+            return;
+        }
+    }
+
     std::stringstream msg;
     prepareBuffer( msg);
 
@@ -2115,6 +2123,11 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
         if (m_serverVersion >= MIN_SERVER_VER_INCLUDE_OVERNIGHT) {
             ENCODE_FIELD(order.includeOvernight);
         }
+        
+        if (m_serverVersion >= MIN_SERVER_VER_CME_TAGGING_FIELDS) {
+            ENCODE_FIELD(order.manualOrderIndicator);
+        }
+        
     }
     catch (EClientException& ex) {
         m_pEWrapper->error(id, ex.error().code(), ex.error().msg() + ex.text(), "");
@@ -2137,6 +2150,14 @@ void EClient::cancelOrder(OrderId id, const OrderCancel& orderCancel)
         return;
     }
 
+    if (m_serverVersion < MIN_SERVER_VER_CME_TAGGING_FIELDS) {
+        if (!orderCancel.extOperator.empty() || orderCancel.manualOrderIndicator != UNSET_INTEGER) {
+            m_pEWrapper->error(id, UPDATE_TWS.code(), UPDATE_TWS.msg() +
+                "  It does not support ext operator and manual order indicator parameters", "");
+            return;
+        }
+    }
+
     // send cancel order msg
     std::stringstream msg;
     prepareBuffer(msg);
@@ -2145,7 +2166,9 @@ void EClient::cancelOrder(OrderId id, const OrderCancel& orderCancel)
         const int VERSION = 1;
 
         ENCODE_FIELD( CANCEL_ORDER);
-        ENCODE_FIELD( VERSION);
+        if (m_serverVersion < MIN_SERVER_VER_CME_TAGGING_FIELDS) {
+            ENCODE_FIELD( VERSION);
+        }
         ENCODE_FIELD( id);
 
         if (m_serverVersion >= MIN_SERVER_VER_MANUAL_ORDER_TIME) {
@@ -2156,6 +2179,11 @@ void EClient::cancelOrder(OrderId id, const OrderCancel& orderCancel)
             ENCODE_FIELD("");
             ENCODE_FIELD("");
             ENCODE_FIELD(UNSET_INTEGER);
+        }
+        
+        if (m_serverVersion >= MIN_SERVER_VER_CME_TAGGING_FIELDS) {
+            ENCODE_FIELD(orderCancel.extOperator);
+            ENCODE_FIELD(orderCancel.manualOrderIndicator);
         }
     }
     catch (EClientException& ex) {
@@ -2554,7 +2582,7 @@ void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
     closeAndSend( msg.str());
 }
 
-void EClient::reqGlobalCancel()
+void EClient::reqGlobalCancel(const OrderCancel& orderCancel)
 {
     // not connected?
     if( !isConnected()) {
@@ -2568,6 +2596,14 @@ void EClient::reqGlobalCancel()
         return;
     }
 
+    if (m_serverVersion < MIN_SERVER_VER_CME_TAGGING_FIELDS) {
+        if (!orderCancel.extOperator.empty() || orderCancel.manualOrderIndicator != UNSET_INTEGER) {
+            m_pEWrapper->error(NO_VALID_ID, UPDATE_TWS.code(), UPDATE_TWS.msg() +
+                "  It does not support ext operator and manual order indicator parameters", "");
+            return;
+        }
+    }
+
     std::stringstream msg;
     prepareBuffer( msg);
 
@@ -2575,7 +2611,14 @@ void EClient::reqGlobalCancel()
 
     // send current time req
     ENCODE_FIELD( REQ_GLOBAL_CANCEL);
-    ENCODE_FIELD( VERSION);
+    if (m_serverVersion < MIN_SERVER_VER_CME_TAGGING_FIELDS) {
+        ENCODE_FIELD(VERSION);
+    }
+
+    if (m_serverVersion >= MIN_SERVER_VER_CME_TAGGING_FIELDS) {
+        ENCODE_FIELD(orderCancel.extOperator);
+        ENCODE_FIELD(orderCancel.manualOrderIndicator);
+    }
 
     closeAndSend( msg.str());
 }

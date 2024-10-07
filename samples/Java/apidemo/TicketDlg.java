@@ -73,10 +73,10 @@ class TicketDlg extends JDialog {
 	private final ConditionsPanel m_conditionPanel;
 
     TicketDlg(Contract contract, Order order) {
-        this(contract, order, null);
+        this(contract, order, null, false);
     }
 
-    TicketDlg(Contract contract, Order order, OrderCancel orderCancel) {
+    TicketDlg(Contract contract, Order order, OrderCancel orderCancel, boolean cancelAllOrders) {
 		super( ApiDemo.INSTANCE.frame());
 		
 		if (contract == null) {
@@ -109,10 +109,14 @@ class TicketDlg extends JDialog {
 		m_conditionPanel = new ConditionsPanel(this, m_order,
 				c -> lookupContract(ApiDemo.INSTANCE.controller(), c));
 		
-        HtmlButton transmitOrder = new HtmlButton(m_orderCancel != null ? "Cancel Order" : "Transmit Order") {
+        HtmlButton transmitOrder = new HtmlButton(m_orderCancel != null ? (cancelAllOrders ? "Cancel All Orders" : "Cancel Order") : "Transmit Order") {
 			@Override public void actionPerformed() {
                 if (m_orderCancel != null) {
-                    onCancelOrder();
+                    if (cancelAllOrders) {
+                        onCancelAllOrders();
+                    } else {
+                        onCancelOrder();
+                    }
                 } else {
                     onTransmitOrder();
                 }
@@ -191,6 +195,8 @@ class TicketDlg extends JDialog {
 
     private void onCancelOrder() {
         m_orderCancel.manualOrderCancelTime(m_orderPanel.m_manualOrderCancelTime.getText());
+        m_orderCancel.extOperator(m_orderPanel.m_extOperator.getText());
+        m_orderCancel.manualOrderIndicator(m_orderPanel.m_manualOrderIndicator.getInt());
 
         if (m_order != null) {
             ApiDemo.INSTANCE.controller().cancelOrder(m_order.orderId(), m_orderCancel, new IOrderCancelHandler() {
@@ -205,6 +211,14 @@ class TicketDlg extends JDialog {
         }
     }
 
+    private void onCancelAllOrders() {
+        m_orderCancel.extOperator(m_orderPanel.m_extOperator.getText());
+        m_orderCancel.manualOrderIndicator(m_orderPanel.m_manualOrderIndicator.getInt());
+
+        ApiDemo.INSTANCE.controller().cancelAllOrders(m_orderCancel);
+        SwingUtilities.invokeLater(() -> dispose());
+    }
+    
 	private void onCheckMargin() {
 		scrape();
 		
@@ -335,6 +349,8 @@ class TicketDlg extends JDialog {
         final JTextField m_customerAccount = new JTextField();
         final JCheckBox m_professionalCustomer = new JCheckBox();
         final JCheckBox m_includeOvernight = new JCheckBox();
+        final JTextField m_extOperator = new JTextField();
+        final UpperField m_manualOrderIndicator = new UpperField();
 
 		OrderPanel() {
 			m_orderType.removeItemAt( 0); // remove None
@@ -360,6 +376,8 @@ class TicketDlg extends JDialog {
 			m_customerAccount.setText(m_order.customerAccount());
 			m_professionalCustomer.setSelected(m_order.professionalCustomer());
 			m_includeOvernight.setSelected(m_order.includeOvernight());
+			m_extOperator.setText(m_order.extOperator());
+			m_manualOrderIndicator.setText(m_order.manualOrderIndicator());
 			
 			add("Account", m_account);
 			
@@ -392,6 +410,8 @@ class TicketDlg extends JDialog {
             add("Customer Account", m_customerAccount);
             add("Professional Customer", m_professionalCustomer);
             add("Include Overnight", m_includeOvernight);
+            add("Ext Operator", m_extOperator);
+            add("Manual Order Indicator", m_manualOrderIndicator);
 		}
 		
 		private void onOK() {
@@ -417,6 +437,8 @@ class TicketDlg extends JDialog {
             m_order.customerAccount(m_customerAccount.getText());
             m_order.professionalCustomer(m_professionalCustomer.isSelected());
             m_order.includeOvernight(m_includeOvernight.isSelected());
+            m_order.extOperator(m_extOperator.getText());
+            m_order.manualOrderIndicator(m_manualOrderIndicator.getInt());
 			
 			if (m_contract.isCombo() ) {
 				TagValue tv = new TagValue( ComboParam.NonGuaranteed.toString(), m_nonGuaranteed.isSelected() ? "1" : "0");

@@ -209,6 +209,10 @@ Public Class dlgOrderAttribs
     Public WithEvents txtCustomerAccount As TextBox
     Friend WithEvents checkProfessionalCustomer As CheckBox
     Friend WithEvents checkIncludeOvernight As CheckBox
+    Public WithEvents txtExtOperator As TextBox
+    Public WithEvents LabelExtOperator As Label
+    Public WithEvents txtManualOrderIndicator As TextBox
+    Public WithEvents LabelManualOrderIndicator As Label
     Public WithEvents Label41 As System.Windows.Forms.Label
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
@@ -384,6 +388,10 @@ Public Class dlgOrderAttribs
         Me.txtCustomerAccount = New System.Windows.Forms.TextBox()
         Me.checkProfessionalCustomer = New System.Windows.Forms.CheckBox()
         Me.checkIncludeOvernight = New System.Windows.Forms.CheckBox()
+        Me.txtExtOperator = New System.Windows.Forms.TextBox()
+        Me.LabelExtOperator = New System.Windows.Forms.Label()
+        Me.txtManualOrderIndicator = New System.Windows.Forms.TextBox()
+        Me.LabelManualOrderIndicator = New System.Windows.Forms.Label()
         Me.SuspendLayout()
         '
         'txtHedgeParam
@@ -2727,11 +2735,71 @@ Public Class dlgOrderAttribs
         Me.checkIncludeOvernight.Text = "Include Overnight"
         Me.checkIncludeOvernight.UseVisualStyleBackColor = True
         '
+        'txtExtOperator
+        '
+        Me.txtExtOperator.AcceptsReturn = True
+        Me.txtExtOperator.BackColor = System.Drawing.SystemColors.Window
+        Me.txtExtOperator.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtExtOperator.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtExtOperator.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtExtOperator.ForeColor = System.Drawing.SystemColors.WindowText
+        Me.txtExtOperator.Location = New System.Drawing.Point(143, 752)
+        Me.txtExtOperator.MaxLength = 0
+        Me.txtExtOperator.Name = "txtExtOperator"
+        Me.txtExtOperator.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Me.txtExtOperator.Size = New System.Drawing.Size(85, 13)
+        Me.txtExtOperator.TabIndex = 184
+        '
+        'LabelExtOperator
+        '
+        Me.LabelExtOperator.BackColor = System.Drawing.Color.Gainsboro
+        Me.LabelExtOperator.Cursor = System.Windows.Forms.Cursors.Default
+        Me.LabelExtOperator.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.LabelExtOperator.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.LabelExtOperator.Location = New System.Drawing.Point(12, 752)
+        Me.LabelExtOperator.Name = "LabelExtOperator"
+        Me.LabelExtOperator.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Me.LabelExtOperator.Size = New System.Drawing.Size(117, 17)
+        Me.LabelExtOperator.TabIndex = 183
+        Me.LabelExtOperator.Text = "Ext Operator"
+        '
+        'txtManualOrderIndicator
+        '
+        Me.txtManualOrderIndicator.AcceptsReturn = True
+        Me.txtManualOrderIndicator.BackColor = System.Drawing.SystemColors.Window
+        Me.txtManualOrderIndicator.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtManualOrderIndicator.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtManualOrderIndicator.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtManualOrderIndicator.ForeColor = System.Drawing.SystemColors.WindowText
+        Me.txtManualOrderIndicator.Location = New System.Drawing.Point(432, 752)
+        Me.txtManualOrderIndicator.MaxLength = 0
+        Me.txtManualOrderIndicator.Name = "txtManualOrderIndicator"
+        Me.txtManualOrderIndicator.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Me.txtManualOrderIndicator.Size = New System.Drawing.Size(85, 13)
+        Me.txtManualOrderIndicator.TabIndex = 186
+        '
+        'LabelManualOrderIndicator
+        '
+        Me.LabelManualOrderIndicator.BackColor = System.Drawing.Color.Gainsboro
+        Me.LabelManualOrderIndicator.Cursor = System.Windows.Forms.Cursors.Default
+        Me.LabelManualOrderIndicator.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.LabelManualOrderIndicator.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.LabelManualOrderIndicator.Location = New System.Drawing.Point(265, 752)
+        Me.LabelManualOrderIndicator.Name = "LabelManualOrderIndicator"
+        Me.LabelManualOrderIndicator.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Me.LabelManualOrderIndicator.Size = New System.Drawing.Size(117, 17)
+        Me.LabelManualOrderIndicator.TabIndex = 185
+        Me.LabelManualOrderIndicator.Text = "Manual Order Indicator"
+        '
         'dlgOrderAttribs
         '
         Me.AutoScaleBaseSize = New System.Drawing.Size(5, 13)
         Me.BackColor = System.Drawing.Color.Gainsboro
         Me.ClientSize = New System.Drawing.Size(850, 818)
+        Me.Controls.Add(Me.txtManualOrderIndicator)
+        Me.Controls.Add(Me.LabelManualOrderIndicator)
+        Me.Controls.Add(Me.txtExtOperator)
+        Me.Controls.Add(Me.LabelExtOperator)
         Me.Controls.Add(Me.checkIncludeOvernight)
         Me.Controls.Add(Me.checkProfessionalCustomer)
         Me.Controls.Add(Me.txtCustomerAccount)
@@ -3227,8 +3295,12 @@ Public Class dlgOrderAttribs
         m_orderInfo.CustomerAccount = txtCustomerAccount.Text
         m_orderInfo.ProfessionalCustomer = checkProfessionalCustomer.Checked
         m_orderInfo.IncludeOvernight = checkIncludeOvernight.Checked
+        m_orderInfo.ExtOperator = txtExtOperator.Text
+        m_orderInfo.ManualOrderIndicator = ival(txtManualOrderIndicator.Text)
 
         m_orderCancel.ManualOrderCancelTime = txtManualOrderCancelTime.Text
+        m_orderCancel.ExtOperator = txtExtOperator.Text
+        m_orderCancel.ManualOrderIndicator = ival(txtManualOrderIndicator.Text)
 
         m_ok = True
         Hide()

@@ -992,7 +992,7 @@ class SampleFrame extends JFrame implements EWrapper {
     }
 
     private void onGlobalCancel() {
-        m_client.reqGlobalCancel();
+        m_client.reqGlobalCancel(m_orderDlg.m_orderCancel);
     }
 
     private void onReqMarketDataType() {
@@ -1576,10 +1576,13 @@ class SampleFrame extends JFrame implements EWrapper {
         destOrder.professionalCustomer(srcOrder.professionalCustomer());
         destOrder.extOperator(srcOrder.extOperator());
         destOrder.includeOvernight(srcOrder.includeOvernight());
+        destOrder.manualOrderIndicator(srcOrder.manualOrderIndicator());
     }
 
     private static void copyExtendedOrderCancelDetails(OrderCancel destOrderCancel, OrderCancel srcOrderCancel) {
         destOrderCancel.manualOrderCancelTime(srcOrderCancel.manualOrderCancelTime());
+        destOrderCancel.extOperator(srcOrderCancel.extOperator());
+        destOrderCancel.manualOrderIndicator(srcOrderCancel.manualOrderIndicator());
     }
 
     public void position(String account, Contract contract, Decimal pos, double avgCost) {

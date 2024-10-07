@@ -192,8 +192,9 @@ public class OrdersHandler extends BaseHandler {
 
     /** Method sends global cancel to TWS */
     public byte[] handleGlobalCancel(String requestStr) {
+        CancelOrderRequest request = m_requestParser.parseCancelOrderRequest(requestStr);
         System.out.println("Handling global cancel.");
-        clientSocket().reqGlobalCancel(); 
+        clientSocket().reqGlobalCancel(request.orderCancel()); 
         return null;
     }
     
@@ -481,6 +482,12 @@ public class OrdersHandler extends BaseHandler {
                 if (messageParams.length > 0) {
                     orderCancel.manualOrderCancelTime(messageParams[0]);
                 }
+                if (messageParams.length > 1) {
+                    orderCancel.extOperator(messageParams[1]);
+                }
+                if (messageParams.length > 2) {
+                    orderCancel.manualOrderIndicator(getIntFromString(messageParams[2]));
+                }
             }
             return new CancelOrderRequest(requestId, orderCancel, requestStr);
         }
@@ -521,7 +528,7 @@ public class OrdersHandler extends BaseHandler {
                 System.out.println("Cannot extract base order fields");
                 return null;
             }
-            if (table2.size() < 122) {
+            if (table2.size() < 123) {
                 System.out.println("Cannot extract extended order attributes");
                 return null;
             }
@@ -913,6 +920,10 @@ public class OrdersHandler extends BaseHandler {
             if (Utils.isNotNull(table2.get(122))) {
                 order.includeOvernight(getBooleanFromString(table2.get(122)));
             }
+            if (Utils.isNotNull(table2.get(123))) {
+                order.manualOrderIndicator(getIntFromString(table2.get(123)));
+            }
+            
             return order;
         }
 

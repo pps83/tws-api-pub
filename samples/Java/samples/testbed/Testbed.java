@@ -197,7 +197,7 @@ public class Testbed {
 		//! [cancelorder]
 
 		//! [reqglobalcancel]
-		client.reqGlobalCancel();
+		client.reqGlobalCancel(OrderSamples.OrderCancelEmpty());
 		//! [reqglobalcancel]
 		
         /*** Completed orders ***/
@@ -219,7 +219,7 @@ public class Testbed {
         
         //! [manual_order_cancel_time]
         cancelID = nextOrderId - 1;
-        client.cancelOrder(cancelID, new OrderCancel("20220314-19:00:00"));
+        client.cancelOrder(cancelID,  OrderSamples.OrderCancelWithManualTime("20220314-19:00:00"));
         //! [manual_order_cancel_time]
 
         //! [pegbest_up_to_mid_order_submission]
@@ -238,6 +238,17 @@ public class Testbed {
         client.placeOrder(nextOrderId++, ContractSamples.USStockAtSmart(), OrderSamples.LimitOrderWithCustomerAccount("BUY", Decimal.get(100), 111.11, "CustAcct"));
         //! [customer_account]
 
+        //! [cme_tagging_fields]
+        client.placeOrder(nextOrderId++, ContractSamples.SimpleFuture(), OrderSamples.LimitOrderWithCmeTaggingFields("BUY", Decimal.get(1), 5333, "ABCD", 1));
+        Thread.sleep(5000);
+        cancelID = nextOrderId - 1;
+        client.cancelOrder(cancelID, OrderSamples.OrderCancelWithCmeTaggingFields("BCDE", 0));
+        Thread.sleep(2000);
+        client.placeOrder(nextOrderId++, ContractSamples.SimpleFuture(), OrderSamples.LimitOrderWithCmeTaggingFields("BUY", Decimal.get(1), 5444, "CDEF", 0));
+        Thread.sleep(5000);
+        client.reqGlobalCancel(OrderSamples.OrderCancelWithCmeTaggingFields("DEFG", 1));
+        //! [cme_tagging_fields]
+        
         Thread.sleep(10000);
         
     }

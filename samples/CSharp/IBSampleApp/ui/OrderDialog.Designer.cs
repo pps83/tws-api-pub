@@ -80,6 +80,10 @@ namespace IBSampleApp
             this.contractCurrency = new System.Windows.Forms.TextBox();
             this.contractExchange = new System.Windows.Forms.TextBox();
             this.extendedOrderTab = new System.Windows.Forms.TabPage();
+            this.manualOrderIndicator = new System.Windows.Forms.TextBox();
+            this.labelManualOrderIndicator = new System.Windows.Forms.Label();
+            this.extOperator = new System.Windows.Forms.TextBox();
+            this.labelExtOperator = new System.Windows.Forms.Label();
             this.includeOvernight = new System.Windows.Forms.CheckBox();
             this.professionalCustomer = new System.Windows.Forms.CheckBox();
             this.customerAccount = new System.Windows.Forms.TextBox();
@@ -274,6 +278,7 @@ namespace IBSampleApp
             this.checkMarginButton = new System.Windows.Forms.Button();
             this.closeOrderDialogButton = new System.Windows.Forms.Button();
             this.cancelOrderButton = new System.Windows.Forms.Button();
+            this.globalCancelButton = new System.Windows.Forms.Button();
             this.conditionsTab.SuspendLayout();
             this.orderContractTab.SuspendLayout();
             this.baseGroup.SuspendLayout();
@@ -821,6 +826,10 @@ namespace IBSampleApp
             // extendedOrderTab
             // 
             this.extendedOrderTab.BackColor = System.Drawing.Color.LightGray;
+            this.extendedOrderTab.Controls.Add(this.manualOrderIndicator);
+            this.extendedOrderTab.Controls.Add(this.labelManualOrderIndicator);
+            this.extendedOrderTab.Controls.Add(this.extOperator);
+            this.extendedOrderTab.Controls.Add(this.labelExtOperator);
             this.extendedOrderTab.Controls.Add(this.includeOvernight);
             this.extendedOrderTab.Controls.Add(this.professionalCustomer);
             this.extendedOrderTab.Controls.Add(this.customerAccount);
@@ -891,6 +900,38 @@ namespace IBSampleApp
             this.extendedOrderTab.Size = new System.Drawing.Size(815, 395);
             this.extendedOrderTab.TabIndex = 1;
             this.extendedOrderTab.Text = "Extended Attributes";
+            // 
+            // manualOrderIndicator
+            // 
+            this.manualOrderIndicator.Location = new System.Drawing.Point(339, 353);
+            this.manualOrderIndicator.Name = "manualOrderIndicator";
+            this.manualOrderIndicator.Size = new System.Drawing.Size(70, 20);
+            this.manualOrderIndicator.TabIndex = 73;
+            // 
+            // labelManualOrderIndicator
+            // 
+            this.labelManualOrderIndicator.AutoSize = true;
+            this.labelManualOrderIndicator.Location = new System.Drawing.Point(205, 356);
+            this.labelManualOrderIndicator.Name = "labelManualOrderIndicator";
+            this.labelManualOrderIndicator.Size = new System.Drawing.Size(115, 13);
+            this.labelManualOrderIndicator.TabIndex = 72;
+            this.labelManualOrderIndicator.Text = "Manual Order Indicator";
+            // 
+            // extOperator
+            // 
+            this.extOperator.Location = new System.Drawing.Point(125, 353);
+            this.extOperator.Name = "extOperator";
+            this.extOperator.Size = new System.Drawing.Size(70, 20);
+            this.extOperator.TabIndex = 71;
+            // 
+            // labelExtOperator
+            // 
+            this.labelExtOperator.AutoSize = true;
+            this.labelExtOperator.Location = new System.Drawing.Point(22, 356);
+            this.labelExtOperator.Name = "labelExtOperator";
+            this.labelExtOperator.Size = new System.Drawing.Size(66, 13);
+            this.labelExtOperator.TabIndex = 70;
+            this.labelExtOperator.Text = "Ext Operator";
             // 
             // includeOvernight
             // 
@@ -2759,7 +2800,7 @@ namespace IBSampleApp
             // checkMarginButton
             // 
             this.checkMarginButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.checkMarginButton.Location = new System.Drawing.Point(381, 456);
+            this.checkMarginButton.Location = new System.Drawing.Point(474, 456);
             this.checkMarginButton.Name = "checkMarginButton";
             this.checkMarginButton.Size = new System.Drawing.Size(87, 23);
             this.checkMarginButton.TabIndex = 1;
@@ -2789,12 +2830,24 @@ namespace IBSampleApp
             this.cancelOrderButton.UseVisualStyleBackColor = true;
             this.cancelOrderButton.Click += new System.EventHandler(this.cancelOrderButton_Click);
             // 
+            // globalCancelButton
+            // 
+            this.globalCancelButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.globalCancelButton.Location = new System.Drawing.Point(385, 456);
+            this.globalCancelButton.Name = "globalCancelButton";
+            this.globalCancelButton.Size = new System.Drawing.Size(83, 23);
+            this.globalCancelButton.TabIndex = 4;
+            this.globalCancelButton.Text = "Global Cancel";
+            this.globalCancelButton.UseVisualStyleBackColor = true;
+            this.globalCancelButton.Click += new System.EventHandler(this.globalCancelButton_Click);
+            // 
             // OrderDialog
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(836, 484);
             this.ControlBox = false;
+            this.Controls.Add(this.globalCancelButton);
             this.Controls.Add(this.cancelOrderButton);
             this.Controls.Add(this.closeOrderDialogButton);
             this.Controls.Add(this.checkMarginButton);
@@ -3083,5 +3136,10 @@ namespace IBSampleApp
         private System.Windows.Forms.Label labelCustomerAccount;
         private System.Windows.Forms.CheckBox professionalCustomer;
         private System.Windows.Forms.CheckBox includeOvernight;
+        private System.Windows.Forms.TextBox manualOrderIndicator;
+        private System.Windows.Forms.Label labelManualOrderIndicator;
+        private System.Windows.Forms.TextBox extOperator;
+        private System.Windows.Forms.Label labelExtOperator;
+        private System.Windows.Forms.Button globalCancelButton;
     }
 }

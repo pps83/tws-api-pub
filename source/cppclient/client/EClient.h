@@ -319,7 +319,7 @@ public:
         const TagValueListSPtr& miscOptions);
 	void cancelCalculateImpliedVolatility(TickerId reqId);
 	void cancelCalculateOptionPrice(TickerId reqId);
-	void reqGlobalCancel();
+	void reqGlobalCancel(const OrderCancel& orderCancel);
 	void reqMarketDataType(int marketDataType);
 	void reqPositions();
 	void cancelPositions();

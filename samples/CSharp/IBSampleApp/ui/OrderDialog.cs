@@ -344,11 +344,17 @@ namespace IBSampleApp
             order.CustomerAccount = customerAccount.Text;
             order.ProfessionalCustomer = professionalCustomer.Checked;
             order.IncludeOvernight = includeOvernight.Checked;
+            order.ExtOperator = extOperator.Text;
+            if (!manualOrderIndicator.Text.Equals("")) 
+                order.ManualOrderIndicator = int.Parse(manualOrderIndicator.Text);
         }
 
         private void FillExtendedOrderCancelAttributes(OrderCancel orderCancel)
         {
             orderCancel.ManualOrderCancelTime = manualOrderCancelTime.Text;
+            orderCancel.ExtOperator = extOperator.Text;
+            if (!manualOrderIndicator.Text.Equals(""))
+                orderCancel.ManualOrderIndicator = int.Parse(manualOrderIndicator.Text);
         }
 
         private void FillVolatilityAttributes(Order order)
@@ -728,6 +734,13 @@ namespace IBSampleApp
         private void cbCompeteAgainstBestOffsetUpToMid_CheckedChanged(object sender, EventArgs e)
         {
             tbCompeteAgainstBestOffset.Enabled = !cbCompeteAgainstBestOffsetUpToMid.Checked;
+        }
+
+        private void globalCancelButton_Click(object sender, EventArgs e)
+        {
+            OrderCancel orderCancel = GetOrderCancel();
+            orderManager.GlobalCancel(orderCancel);
+            Visible = false;
         }
     }
 }

@@ -1779,7 +1779,7 @@ Friend Class MainForm
     ' Request global cancel
     '--------------------------------------------------------------------------------
     Private Sub cmdReqGlobalCancel_Click(sender As Object, e As EventArgs) Handles cmdReqGlobalCancel.Click
-        m_api.reqGlobalCancel()
+        m_api.reqGlobalCancel(m_orderCancel)
     End Sub
 
     '--------------------------------------------------------------------------------

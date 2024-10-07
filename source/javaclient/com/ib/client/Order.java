@@ -228,6 +228,7 @@ public class Order {
     private boolean m_professionalCustomer;
     private String  m_bondAccruedInterest;
     private boolean m_includeOvernight;
+    private int     m_manualOrderIndicator;
 
 	// getters
     public Action  action()                         { return Action.get(m_action); }
@@ -381,6 +382,7 @@ public class Order {
     public boolean professionalCustomer()           { return m_professionalCustomer; }
     public String bondAccruedInterest()             { return m_bondAccruedInterest; }
     public boolean includeOvernight()               { return m_includeOvernight; }
+    public int manualOrderIndicator()               { return m_manualOrderIndicator; }
   
 	// setters
 	public void referenceContractId(int m_referenceContractId)          { this.m_referenceContractId = m_referenceContractId; }
@@ -535,6 +537,7 @@ public class Order {
     public void professionalCustomer(boolean v)                         { m_professionalCustomer = v; }
     public void bondAccruedInterest(String v)                           { m_bondAccruedInterest = v; }
     public void includeOvernight(boolean v)                             { m_includeOvernight = v; }
+    public void manualOrderIndicator(int v)                             { m_manualOrderIndicator = v; }
 
 
     public Order() {
@@ -595,6 +598,7 @@ public class Order {
         m_professionalCustomer = false;
         m_bondAccruedInterest = EMPTY_STR;
         m_includeOvernight = false;
+        m_manualOrderIndicator = Integer.MAX_VALUE;
     }
 
     public List<TagValue> algoParams() {
@@ -705,6 +709,7 @@ public class Order {
             || m_midOffsetAtHalf != l_theOther.m_midOffsetAtHalf
             || m_professionalCustomer != l_theOther.m_professionalCustomer
             || m_includeOvernight != l_theOther.m_includeOvernight
+            || m_manualOrderIndicator != l_theOther.m_manualOrderIndicator
             ) {
         	return false;
         }

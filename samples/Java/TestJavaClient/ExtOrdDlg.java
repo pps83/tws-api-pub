@@ -124,6 +124,8 @@ public class ExtOrdDlg extends JDialog {
     private JTextField  m_customerAccount = new JTextField();
     private JCheckBox   m_professionalCustomer = new JCheckBox("Professional Customer", false);
     private JCheckBox   m_includeOvernight = new JCheckBox("Include Overnight", false);
+    private JTextField  m_extOperator = new JTextField();
+    private UpperField  m_manualOrderIndicator = new UpperField();
 
     ExtOrdDlg( OrderDlg owner) {
         super( owner, true);
@@ -320,6 +322,10 @@ public class ExtOrdDlg extends JDialog {
         extOrderDetailsPanel.add( new JLabel(""));
         extOrderDetailsPanel.add(m_includeOvernight);
         extOrderDetailsPanel.add( new JLabel(""));
+        extOrderDetailsPanel.add(new JLabel("Ext Operator"));
+        extOrderDetailsPanel.add(m_extOperator);
+        extOrderDetailsPanel.add(new JLabel("Manual Order Indicator"));
+        extOrderDetailsPanel.add(m_manualOrderIndicator);
         
         // add listeners
         m_competeAgainstBestOffsetUpToMid.addItemListener(new ItemListener() {
@@ -450,8 +456,12 @@ public class ExtOrdDlg extends JDialog {
             m_order.customerAccount(m_customerAccount.getText());
             m_order.professionalCustomer(m_professionalCustomer.isSelected());
             m_order.includeOvernight(m_includeOvernight.isSelected());
+            m_order.extOperator(m_extOperator.getText());
+            m_order.manualOrderIndicator(parseMaxInt(m_manualOrderIndicator));
 
             m_orderCancel.manualOrderCancelTime(m_manualOrderCancelTime.getText());
+            m_orderCancel.extOperator(m_extOperator.getText());
+            m_orderCancel.manualOrderIndicator(parseMaxInt(m_manualOrderIndicator));
         }
         catch( Exception e) {
             Main.inform( this, "Error - " + e);

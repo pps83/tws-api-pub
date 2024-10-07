@@ -740,9 +740,9 @@ namespace TWSLib
         }
 
 
-        void ITws.reqGlobalCancel()
+        void ITws.reqGlobalCancel(IOrderCancel orderCancel)
         {
-            this.socket.reqGlobalCancel();
+            this.socket.reqGlobalCancel((OrderCancel)(orderCancel as ComOrderCancel));
         }
 
 

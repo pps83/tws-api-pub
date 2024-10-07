@@ -120,7 +120,8 @@ from ibapi.server_versions import (
     MIN_SERVER_VER_PROFESSIONAL_CUSTOMER,
     MIN_SERVER_VER_RFQ_FIELDS,
     MIN_SERVER_VER_INCLUDE_OVERNIGHT,
-    MIN_SERVER_VER_UNDO_RFQ_FIELDS
+    MIN_SERVER_VER_UNDO_RFQ_FIELDS,
+    MIN_SERVER_VER_CME_TAGGING_FIELDS
 )
 
 from ibapi.utils import ClientException, log_
@@ -1607,6 +1608,17 @@ class EClient(object):
             )
             return
 
+        if (
+            self.serverVersion() < MIN_SERVER_VER_CME_TAGGING_FIELDS 
+            and order.manualOrderIndicator != UNSET_INTEGER
+        ):
+            self.wrapper.error(
+                NO_VALID_ID,
+                UPDATE_TWS.code(),
+                UPDATE_TWS.msg() + " It does not support manual order indicator parameters",
+            )
+            return
+
         try:
             VERSION = 27 if (self.serverVersion() < MIN_SERVER_VER_NOT_HELD) else 45
 
@@ -2045,6 +2057,9 @@ class EClient(object):
             if self.serverVersion() >= MIN_SERVER_VER_INCLUDE_OVERNIGHT:
                 flds.append(make_field(order.includeOvernight))
 
+            if self.serverVersion() >= MIN_SERVER_VER_CME_TAGGING_FIELDS:
+                flds.append(make_field(order.manualOrderIndicator))
+
             msg = "".join(flds)
 
         except ClientException as ex:
@@ -2077,12 +2092,23 @@ class EClient(object):
             )
             return
 
+        if self.serverVersion() < MIN_SERVER_VER_CME_TAGGING_FIELDS and (
+            orderCancel.extOperator != "" or orderCancel.manualOrderIndicator != UNSET_INTEGER
+        ):
+            self.wrapper.error(
+                orderId,
+                UPDATE_TWS.code(),
+                UPDATE_TWS.msg() + " It does not support ext operator and manual order indicator parameters",
+            )
+            return
+
         try:
             VERSION = 1
 
             flds = []
             flds += [make_field(OUT.CANCEL_ORDER)]
-            flds += [make_field(VERSION)]
+            if self.serverVersion() < MIN_SERVER_VER_CME_TAGGING_FIELDS:
+                flds += [make_field(VERSION)]
             flds += [make_field(orderId)]
 
             if self.serverVersion() >= MIN_SERVER_VER_MANUAL_ORDER_TIME:
@@ -2092,6 +2118,10 @@ class EClient(object):
                 flds += [make_field("")]
                 flds += [make_field("")]
                 flds += [make_field(UNSET_INTEGER)]
+
+            if self.serverVersion() >= MIN_SERVER_VER_CME_TAGGING_FIELDS:
+                flds += [make_field(orderCancel.extOperator)]
+                flds += [make_field(orderCancel.manualOrderIndicator)]
 
             msg = "".join(flds)
 
@@ -2171,7 +2201,7 @@ class EClient(object):
 
         self.sendMsg(msg)
 
-    def reqGlobalCancel(self):
+    def reqGlobalCancel(self, orderCancel: OrderCancel):
         """Use this function to cancel all open orders globally. It
         cancels both API and TWS open orders.
 
@@ -2184,9 +2214,33 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        VERSION = 1
+        if self.serverVersion() < MIN_SERVER_VER_CME_TAGGING_FIELDS and (
+            orderCancel.extOperator != "" or orderCancel.manualOrderIndicator != UNSET_INTEGER
+        ):
+            self.wrapper.error(
+                NO_VALID_ID,
+                UPDATE_TWS.code(),
+                UPDATE_TWS.msg() + " It does not support ext operator and manual order indicator parameters",
+            )
+            return
 
-        msg = make_field(OUT.REQ_GLOBAL_CANCEL) + make_field(VERSION)
+        try:
+            VERSION = 1
+
+            flds = []
+            flds += [make_field(OUT.REQ_GLOBAL_CANCEL)]
+            if self.serverVersion() < MIN_SERVER_VER_CME_TAGGING_FIELDS:
+                flds += [make_field(VERSION)]
+
+            if self.serverVersion() >= MIN_SERVER_VER_CME_TAGGING_FIELDS:
+                flds += [make_field(orderCancel.extOperator)]
+                flds += [make_field(orderCancel.manualOrderIndicator)]
+
+            msg = "".join(flds)
+
+        except ClientException as ex:
+            self.wrapper.error(NO_VALID_ID, ex.code, ex.msg + ex.text)
+            return
 
         self.sendMsg(msg)
 

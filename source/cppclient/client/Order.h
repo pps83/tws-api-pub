@@ -247,6 +247,7 @@ struct Order
 	bool professionalCustomer = false;
 	std::string bondAccruedInterest = "";
 	bool includeOvernight = false;
+	int manualOrderIndicator = UNSET_INTEGER;
 
 public:
 

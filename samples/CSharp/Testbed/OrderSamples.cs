@@ -1165,5 +1165,25 @@ namespace Samples
             // ! [order_cancel_with_manual_time]
             return orderCancel;
         }
+
+        public static Order LimitOrderWithCmeTaggingFields(string action, Decimal quantity, double limitPrice, string extOperator, int manualOrderIndicator)
+        {
+            // ! [limit_order_with_cme_tagging_fields]
+            Order order = OrderSamples.LimitOrder(action, quantity, limitPrice);
+            order.ExtOperator = extOperator;
+            order.ManualOrderIndicator = manualOrderIndicator;
+            // ! [limit_order_with_cme_tagging_fields]
+            return order;
+        }
+
+        public static OrderCancel OrderCancelWithCmeTaggingFields(string extOperator, int manualOrderIndicator)
+        {
+            // ! [order_cancel_with_cme_tagging_fields]
+            OrderCancel orderCancel = new OrderCancel();
+            orderCancel.ExtOperator = extOperator;
+            orderCancel.ManualOrderIndicator = manualOrderIndicator;
+            // ! [order_cancel_with_cme_tagging_fields]
+            return orderCancel;
+        }
     }
 }

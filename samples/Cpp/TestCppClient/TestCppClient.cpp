@@ -875,7 +875,7 @@ void TestCppClient::orderOperations()
 	
 	/*** Cancel all orders for all accounts ***/
 	//! [reqglobalcancel]
-	m_pClient->reqGlobalCancel();
+	m_pClient->reqGlobalCancel(OrderSamples::OrderCancelEmpty());
 	//! [reqglobalcancel]
 
 	/*** Request the day's executions ***/
@@ -918,6 +918,16 @@ void TestCppClient::orderOperations()
 	//! [include_overnight]
 	m_pClient->placeOrder(m_orderId++, ContractSamples::USStockAtSmart(), OrderSamples::LimitOrderWithIncludeOvernight("BUY", DecimalFunctions::stringToDecimal("100"), 111.11));
 	//! [include_overnight]
+
+	//! [cme_tagging_fields]
+	m_pClient->placeOrder(m_orderId++, ContractSamples::SimpleFuture(), OrderSamples::LimitOrderWithCmeTaggingFields("BUY", DecimalFunctions::stringToDecimal("1"), 5333, "ABCD", 1));
+	std::this_thread::sleep_for(std::chrono::seconds(5));
+	m_pClient->cancelOrder(m_orderId - 1, OrderSamples::OrderCancelWithCmeTaggingFields("BCDE", 0));
+	std::this_thread::sleep_for(std::chrono::seconds(2));
+	m_pClient->placeOrder(m_orderId++, ContractSamples::SimpleFuture(), OrderSamples::LimitOrderWithCmeTaggingFields("BUY", DecimalFunctions::stringToDecimal("1"), 5444, "CDEF", 0));
+	std::this_thread::sleep_for(std::chrono::seconds(5));
+	m_pClient->reqGlobalCancel(OrderSamples::OrderCancelWithCmeTaggingFields("DEFG", 1));
+	//! [cme_tagging_fields]
 
 	m_state = ST_ORDEROPERATIONS_ACK;
 }

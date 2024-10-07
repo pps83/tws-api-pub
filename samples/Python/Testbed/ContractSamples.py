@@ -261,11 +261,11 @@ class ContractSamples:
     def SimpleFuture():
         #! [futcontract]
         contract = Contract()
-        contract.symbol = "GBL"
+        contract.symbol = "ES"
         contract.secType = "FUT"
-        contract.exchange = "EUREX"
-        contract.currency = "EUR"
-        contract.lastTradeDateOrContractMonth = "202303"
+        contract.exchange = "CME"
+        contract.currency = "USD"
+        contract.lastTradeDateOrContractMonth = "202503"
         #! [futcontract]
         return contract
 

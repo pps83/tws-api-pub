@@ -1221,6 +1221,24 @@ class OrderSamples:
         # ! [cancel_order_with_manual_time]
         return orderCancel
 
+    @staticmethod
+    def LimitOrderWithCmeTaggingFields(action: str, quantity: Decimal, limitPrice: float, extOperator: str, manualOrderIndicator: int):
+        # ! [limit_order_with_cme_tagging_fields]
+        order = OrderSamples.LimitOrder(action, quantity, limitPrice)
+        order.extOperator = extOperator
+        order.manualOrderIndicator = manualOrderIndicator
+        # ! [limit_order_with_cme_tagging_fields]
+        return order
+
+    @staticmethod
+    def OrderCancelWithCmeTaggingFields(extOperator: str, manualOrderIndicator: int):
+        # ! [order_cancel_with_cme_tagging_fields]
+        orderCancel = OrderCancel()
+        orderCancel.extOperator = extOperator
+        orderCancel.manualOrderIndicator = manualOrderIndicator
+        # ! [order_cancel_with_cme_tagging_fields]
+        return orderCancel
+
 def Test():
     os = OrderSamples() # @UnusedVariable
 

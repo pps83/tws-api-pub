@@ -240,7 +240,7 @@ namespace TWSLib
         [DispId(97)]
         void cancelCalculateOptionPrice(int reqId);
         [DispId(98)]
-        void reqGlobalCancel();
+        void reqGlobalCancel(IOrderCancel orderCancel);
         [DispId(99)]
         void reqMarketDataType(int marketDataType);
 

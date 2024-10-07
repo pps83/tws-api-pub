@@ -868,11 +868,11 @@ public class ApiController implements EWrapper {
 		sendEOM();
 	}
 
-	public void cancelAllOrders() {
+	public void cancelAllOrders(OrderCancel orderCancel) {
 		if (!checkConnection())
 			return;
 		
-		m_client.reqGlobalCancel();
+		m_client.reqGlobalCancel(orderCancel);
 		sendEOM();
 	}
 

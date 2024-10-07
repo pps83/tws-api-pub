@@ -323,11 +323,11 @@ Contract ContractSamples::DutchWarrant(){
 Contract ContractSamples::SimpleFuture(){
 	//! [futcontract]
 	Contract contract;
-	contract.symbol = "GBL";
+	contract.symbol = "ES";
 	contract.secType = "FUT";
-	contract.exchange = "EUREX";
-	contract.currency = "EUR";
-	contract.lastTradeDateOrContractMonth = "202303";
+	contract.exchange = "CME";
+	contract.currency = "USD";
+	contract.lastTradeDateOrContractMonth = "202503";
 	//! [futcontract]
 	return contract;
 }

@@ -792,6 +792,11 @@ namespace IBApi
          */
         public bool IncludeOvernight { get; set; }
 
+        /**
+         * @brief Manual Order Indicator
+         */
+        public int ManualOrderIndicator { get; set; }
+
         public Order()
         {
             LmtPrice = double.MaxValue;
@@ -878,6 +883,7 @@ namespace IBApi
             ProfessionalCustomer = false;
             BondAccruedInterest = EMPTY_STR;
             IncludeOvernight = false;
+            ManualOrderIndicator = int.MaxValue;
         }
 
         // Note: Two orders can be 'equivalent' even if all fields do not match. This function is not intended to be used with Order objects returned from TWS.
@@ -972,7 +978,8 @@ namespace IBApi
                 MidOffsetAtWhole != l_theOther.MidOffsetAtWhole ||
                 MidOffsetAtHalf != l_theOther.MidOffsetAtHalf ||
                 ProfessionalCustomer != l_theOther.ProfessionalCustomer ||
-                IncludeOvernight != l_theOther.IncludeOvernight)
+                IncludeOvernight != l_theOther.IncludeOvernight ||
+                ManualOrderIndicator != l_theOther.ManualOrderIndicator)
             {
                 return false;
             }
@@ -1180,6 +1187,7 @@ namespace IBApi
             hashCode *= -1521134295 + ProfessionalCustomer.GetHashCode();
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(BondAccruedInterest);
             hashCode *= -1521134295 + IncludeOvernight.GetHashCode();
+            hashCode *= -1521134295 + ManualOrderIndicator.GetHashCode();
 
             return hashCode;
         }

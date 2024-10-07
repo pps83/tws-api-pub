@@ -521,6 +521,9 @@ namespace IBApi
             if (!IsEmpty(orderCancel.ManualOrderCancelTime) && 
                 !CheckServerVersion(orderId, MinServerVer.MANUAL_ORDER_TIME, " It does not support manual order cancel time attribute")) return;
 
+            if ((!IsEmpty(orderCancel.ExtOperator) || orderCancel.ManualOrderIndicator != int.MaxValue) && 
+                !CheckServerVersion(orderId, MinServerVer.MIN_SERVER_VER_CME_TAGGING_FIELDS, " It does not support ext operator and manual order indicator parameters")) return;
+
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
@@ -528,7 +531,10 @@ namespace IBApi
             try
             {
                 paramsList.AddParameter(OutgoingMessages.CancelOrder);
-                paramsList.AddParameter(VERSION);
+                if (serverVersion < MinServerVer.MIN_SERVER_VER_CME_TAGGING_FIELDS)
+                {
+                    paramsList.AddParameter(VERSION);
+                }
                 paramsList.AddParameter(orderId);
                 if (serverVersion >= MinServerVer.MANUAL_ORDER_TIME) paramsList.AddParameter(orderCancel.ManualOrderCancelTime);
 
@@ -537,6 +543,11 @@ namespace IBApi
                     paramsList.AddParameter("");
                     paramsList.AddParameter("");
                     paramsList.AddParameter(int.MaxValue);
+                }
+                if (serverVersion >= MinServerVer.MIN_SERVER_VER_CME_TAGGING_FIELDS)
+                {
+                    paramsList.AddParameter(orderCancel.ExtOperator);
+                    paramsList.AddParameter(orderCancel.ManualOrderIndicator);
                 }
             }
             catch (EClientException e)
@@ -1095,6 +1106,7 @@ namespace IBApi
                 }
 
                 if (serverVersion >= MinServerVer.MIN_SERVER_VER_INCLUDE_OVERNIGHT) paramsList.AddParameter(order.IncludeOvernight);
+                if (serverVersion >= MinServerVer.MIN_SERVER_VER_CME_TAGGING_FIELDS) paramsList.AddParameter(order.ManualOrderIndicator);
             }
             catch (EClientException e)
             {
@@ -1501,10 +1513,13 @@ namespace IBApi
          * This method will cancel ALL open orders including those placed directly from TWS.
          * @sa cancelOrder
          */
-        public void reqGlobalCancel()
+        public void reqGlobalCancel(OrderCancel orderCancel)
         {
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.REQ_GLOBAL_CANCEL, "It does not support global cancel requests.")) return;
+
+            if ((!IsEmpty(orderCancel.ExtOperator) || orderCancel.ManualOrderIndicator != int.MaxValue) &&
+                !CheckServerVersion(MinServerVer.MIN_SERVER_VER_CME_TAGGING_FIELDS, " It does not support ext operator and manual order indicator parameters")) return;
 
             const int VERSION = 1;
 
@@ -1512,7 +1527,15 @@ namespace IBApi
             var lengthPos = prepareBuffer(paramsList);
 
             paramsList.AddParameter(OutgoingMessages.RequestGlobalCancel);
-            paramsList.AddParameter(VERSION);
+            if (serverVersion < MinServerVer.MIN_SERVER_VER_CME_TAGGING_FIELDS)
+            {
+                paramsList.AddParameter(VERSION);
+            }
+            if (serverVersion >= MinServerVer.MIN_SERVER_VER_CME_TAGGING_FIELDS)
+            {
+                paramsList.AddParameter(orderCancel.ExtOperator);
+                paramsList.AddParameter(orderCancel.ManualOrderIndicator);
+            }
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQGLOBALCANCEL);
         }
 
@@ -3398,6 +3421,12 @@ namespace IBApi
             if (serverVersion < MinServerVer.MIN_SERVER_VER_INCLUDE_OVERNIGHT && order.IncludeOvernight)
             {
                 ReportError(id, EClientErrors.UPDATE_TWS, " It does not support include overnight parameter.");
+                return false;
+            }
+
+            if (serverVersion < MinServerVer.MIN_SERVER_VER_CME_TAGGING_FIELDS && order.ManualOrderIndicator != int.MaxValue)
+            {
+                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support manual order indicator parameter.");
                 return false;
             }
 

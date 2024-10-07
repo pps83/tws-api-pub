@@ -771,7 +771,7 @@ namespace IBSampleApp
 
         private void globalCancelButton_Click(object sender, EventArgs e)
         {
-            ibClient.ClientSocket.reqGlobalCancel();
+            orderManager.OpenNewOrderDialog();
         }
 
         private void accSummaryRequest_Click(object sender, EventArgs e)

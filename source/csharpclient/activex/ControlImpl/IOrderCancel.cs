@@ -11,5 +11,12 @@ namespace TWSLib
     {
         [DispId(1)]
         string manualOrderCancelTime { get; set; }
+
+        [DispId(2)]
+        string extOperator { get; set; }
+
+        [DispId(3)]
+        int manualOrderIndicator { get; set; }
+
     }
 }

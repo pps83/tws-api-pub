@@ -828,4 +828,22 @@ public class OrderSamples {
         // ! [ordercancelwithmanualtime]
         return orderCancel;
     }
+
+    public static Order LimitOrderWithCmeTaggingFields(String action, Decimal quantity, double limitPrice, String extOperator, int manualOrderIndicator) {
+        // ! [limit_order_with_cme_tagging_fields]
+        Order order = OrderSamples.LimitOrder(action, quantity, limitPrice);
+        order.extOperator(extOperator);
+        order.manualOrderIndicator(manualOrderIndicator);
+        // ! [limit_order_with_cme_tagging_fields]
+        return order;
+    }
+
+    public static OrderCancel OrderCancelWithCmeTaggingFields(String extOperator, int manualOrderIndicator) {
+        // ! [order_cancel_with_cme_tagging_fields]
+        OrderCancel orderCancel = new OrderCancel();
+        orderCancel.extOperator(extOperator);
+        orderCancel.manualOrderIndicator(manualOrderIndicator);
+        // ! [order_cancel_with_cme_tagging_fields]
+        return orderCancel;
+    }
 }
