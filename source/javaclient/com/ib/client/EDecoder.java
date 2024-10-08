@@ -1521,6 +1521,7 @@ class EDecoder implements ObjectInput {
         eOrderDecoder.readProfessionalCustomer();
         eOrderDecoder.readBondAccruedInterest();
         eOrderDecoder.readIncludeOvernight();
+        eOrderDecoder.readCMETaggingFields();
 
         m_EWrapper.openOrder(order.orderId(), contract, order, orderState);
     }

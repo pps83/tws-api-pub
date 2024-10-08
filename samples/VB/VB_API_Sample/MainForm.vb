@@ -3796,6 +3796,8 @@ Friend Class MainForm
         appendBooleanFlag(Utils.ListType.ServerResponses, "professionalCustomer", order.ProfessionalCustomer)
         appendNonEmptyString(Utils.ListType.ServerResponses, "bondAccruedInterest", order.BondAccruedInterest)
         appendBooleanFlag(Utils.ListType.ServerResponses, "includeOvernight", order.IncludeOvernight)
+        appendNonEmptyString(Utils.ListType.ServerResponses, "extOperator", order.ExtOperator)
+        appendValidIntValue(Utils.ListType.ServerResponses, "manualOrderIndicator", order.ManualOrderIndicator)
 
         m_utils.addListItem(Utils.ListType.ServerResponses, "===============================")
     End Sub

@@ -841,5 +841,13 @@ namespace IBApi
                 order.IncludeOvernight = eDecoder.ReadBoolFromInt();
             }
         }
+        public void readCMETaggingFields()
+        {
+            if (serverVersion >= MinServerVer.MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER)
+            {
+                order.ExtOperator = eDecoder.ReadString();
+                order.ManualOrderIndicator = eDecoder.ReadIntMax();
+            }
+        }
     }
 }

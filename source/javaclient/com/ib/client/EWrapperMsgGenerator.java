@@ -984,6 +984,8 @@ public class EWrapperMsgGenerator {
         Util.appendBooleanFlag(sb, "professionalCustomer", order.professionalCustomer());
         Util.appendNonEmptyString(sb, "bondAccruedInterest", order.bondAccruedInterest());
         Util.appendBooleanFlag(sb, "includeOvernight", order.includeOvernight());
+        Util.appendNonEmptyString(sb, "extOperator", order.extOperator());
+        Util.appendValidIntValue(sb, "manualOrderIndicator", order.manualOrderIndicator());
         
         Util.appendNonEmptyString(sb, "status", orderState.getStatus());
         Util.appendNonEmptyString(sb, "completedTime", orderState.completedTime());

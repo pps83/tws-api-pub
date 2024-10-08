@@ -414,7 +414,8 @@ const char* EDecoder::processOpenOrderMsg(const char* ptr, const char* endPtr) {
           && eOrderDecoder.decodeCustomerAccount(ptr, endPtr)
           && eOrderDecoder.decodeProfessionalCustomer(ptr, endPtr)
           && eOrderDecoder.decodeBondAccruedInterest(ptr, endPtr)
-          && eOrderDecoder.decodeIncludeOvernight(ptr, endPtr);
+          && eOrderDecoder.decodeIncludeOvernight(ptr, endPtr)
+          && eOrderDecoder.decodeCMETaggingFields(ptr, endPtr);
 
         if (!success) {
           return nullptr;

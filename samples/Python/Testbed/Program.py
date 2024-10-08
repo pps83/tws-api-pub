@@ -352,7 +352,8 @@ class TestApp(TestWrapper, TestClient):
               "competeAgainstBestOffset:", "UpToMid" if order.competeAgainstBestOffset == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID else floatMaxString(order.competeAgainstBestOffset),
               "MidOffsetAtWhole:", floatMaxString(order.midOffsetAtWhole),"MidOffsetAtHalf:" ,floatMaxString(order.midOffsetAtHalf),
               "FAGroup:", order.faGroup, "FAMethod:", order.faMethod, "CustomerAccount:", order.customerAccount, "ProfessionalCustomer:", order.professionalCustomer, 
-              "BondAccruedInterest:", order.bondAccruedInterest, "IncludeOvernight:", order.includeOvernight)
+              "BondAccruedInterest:", order.bondAccruedInterest, "IncludeOvernight:", order.includeOvernight, "ExtOperator:", order.extOperator, 
+              "ManualOrderIndicator:", intMaxString(order.manualOrderIndicator))
 
         order.contract = contract
         self.permId2ord[order.permId] = order

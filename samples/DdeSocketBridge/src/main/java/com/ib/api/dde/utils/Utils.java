@@ -633,6 +633,11 @@ public class Utils {
         return b ? "1" : "0";
     }
     
+    /** Method converts integer to non-null string */
+    public static String toStringMax(Integer i) {
+        return (i == Integer.MAX_VALUE) ? "" : String.valueOf(i);
+    }
+    
     /** Method converts SoftDollarTier to non-null string */
     public static String toString(SoftDollarTier softDollarTier) {
         StringBuilder sb = new StringBuilder();

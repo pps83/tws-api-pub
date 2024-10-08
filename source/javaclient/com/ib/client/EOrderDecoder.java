@@ -716,4 +716,11 @@ public class EOrderDecoder {
             m_order.includeOvernight(m_eDecoder.readBoolFromInt());
         }
     }
+
+    public void readCMETaggingFields() throws IOException {
+        if (m_serverVersion >= EClient.MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER) {
+            m_order.extOperator(m_eDecoder.readStr());
+            m_order.manualOrderIndicator(m_eDecoder.readIntMax());
+        }
+    }
 }

@@ -360,8 +360,10 @@ public class OrderUtils {
             item.add(Utils.toString(openOrderData.order().customerAccount()));
             item.add(Utils.toString(openOrderData.order().professionalCustomer()));
             item.add(Utils.toString(openOrderData.order().includeOvernight()));
+            item.add(Utils.toString(openOrderData.order().extOperator()));
+            item.add(Utils.toStringMax(openOrderData.order().manualOrderIndicator()));
         } else {
-            for (int j = 0; j < 107; j++) {
+            for (int j = 0; j < 109; j++) {
                 item.add(Utils.toString(""));
             }
         }

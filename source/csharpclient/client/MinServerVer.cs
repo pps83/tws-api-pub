@@ -145,5 +145,6 @@ namespace IBApi
         public const int MIN_SERVER_VER_UNDO_RFQ_FIELDS = 190;
         public const int MIN_SERVER_VER_PERM_ID_AS_LONG = 191;
         public const int MIN_SERVER_VER_CME_TAGGING_FIELDS = 192;
+        public const int MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER = 193;
     }
 }

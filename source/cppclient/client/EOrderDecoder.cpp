@@ -817,3 +817,12 @@ bool EOrderDecoder::decodeIncludeOvernight(const char*& ptr, const char* endPtr)
 
     return true;
 }
+
+bool EOrderDecoder::decodeCMETaggingFields(const char*& ptr, const char* endPtr) {
+    if (m_serverVersion >= MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER) {
+        DECODE_FIELD(m_order->extOperator);
+        DECODE_FIELD(m_order->manualOrderIndicator);
+    }
+
+    return true;
+}

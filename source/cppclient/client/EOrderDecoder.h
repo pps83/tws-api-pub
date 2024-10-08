@@ -102,6 +102,7 @@ public:
 	bool decodeProfessionalCustomer(const char*& ptr, const char* endPtr);
 	bool decodeBondAccruedInterest(const char*& ptr, const char* endPtr);
 	bool decodeIncludeOvernight(const char*& ptr, const char* endPtr);
+	bool decodeCMETaggingFields(const char*& ptr, const char* endPtr);
 
 private:
 	Contract* m_contract;

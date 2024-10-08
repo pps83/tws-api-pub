@@ -14,7 +14,7 @@ namespace IBApi
         public const int FaGroups = 1;
         public const int FaAliases = 3;
         public const int MinVersion = 100;
-        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_CME_TAGGING_FIELDS;
+        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER;
         public const int MaxMsgSize = 0x00FFFFFF;
     }
 }

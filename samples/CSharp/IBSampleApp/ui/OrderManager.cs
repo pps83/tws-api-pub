@@ -290,6 +290,8 @@ namespace IBSampleApp.ui
             liveOrdersGrid[10, rowIndex].Value = orderMessage.Order.IncludeOvernight;
             liveOrdersGrid[11, rowIndex].Value = orderMessage.OrderState.Status;
             liveOrdersGrid[12, rowIndex].Value = Util.DoubleMaxString(orderMessage.Order.CashQty);
+            liveOrdersGrid[13, rowIndex].Value = orderMessage.Order.ExtOperator;
+            liveOrdersGrid[14, rowIndex].Value = Util.IntMaxString(orderMessage.Order.ManualOrderIndicator);
         }
 
         private void PopulateCompletedOrderRow(int rowIndex, CompletedOrderMessage completedOrderMessage)

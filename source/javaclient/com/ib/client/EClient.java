@@ -317,9 +317,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_UNDO_RFQ_FIELDS = 190;
     protected static final int MIN_SERVER_VER_PERM_ID_AS_LONG = 191;
     protected static final int MIN_SERVER_VER_CME_TAGGING_FIELDS = 192;
+    protected static final int MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER = 193;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_CME_TAGGING_FIELDS; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER; // ditto
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler
