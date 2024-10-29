@@ -479,12 +479,12 @@ Private Sub PlaceModifyOrder( _
     End If
 End Sub
 
-Public Sub ProcessError(orderStatusTable As Range, ByVal orderId As Long, ByVal errorCode As Long, ByVal errorMsg As String)
+Public Sub ProcessError(orderStatusTable As Range, ByVal orderId As Long, ByVal errorTime As String, ByVal errorCode As Long, ByVal errorMsg As String)
     Dim i As Long
     i = FindOrderRowIndex(orderId, orderStatusTable)
     If i = 0 Then Exit Sub
     
-    orderStatusTable(i, Col_ORDERSTATUS).value = STR_ERROR + STR_COLON + str(errorCode) + STR_SPACE + errorMsg
+    orderStatusTable(i, Col_ORDERSTATUS).value = STR_ERROR + STR_COLON + errorTime + STR_COLON + str(errorCode) + STR_SPACE + errorMsg
 End Sub
 
 ' update order status

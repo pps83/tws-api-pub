@@ -79,7 +79,9 @@ namespace IBApi
 
         public static string DecimalMaxStringNoZero(decimal value) => value == decimal.MaxValue || value == 0 ? string.Empty : string.Empty + value;
 
-        public static string UnixSecondsToString(long seconds, string format) => new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(seconds)).ToString(format);
+        public static string UnixSecondsToString(long seconds, string format) => new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(seconds)).ToLocalTime().ToString(format);
+
+        public static string UnixMilliSecondsToString(long milliSeconds, string format) => new DateTime(1970, 1, 1, 0, 0, 0).AddMilliseconds(Convert.ToDouble(milliSeconds)).ToLocalTime().ToString(format);
 
         public static string formatDoubleString(string str) => string.IsNullOrEmpty(str) ? string.Empty : DoubleMaxString(double.Parse(str));
 
@@ -107,5 +109,7 @@ namespace IBApi
         public static bool IsPegMidOrder(string orderType) => orderType.Equals("PEG MID") || orderType.Equals("PEGMID");
 
         public static bool IsPegBestOrder(string orderType) => orderType.Equals("PEG BEST") || orderType.Equals("PEGBEST");
+
+        public static long CurrentTimeMillis() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
     }
 }

@@ -358,7 +358,7 @@ namespace IBSampleApp
             UpdateUI(new ConnectionStatusMessage(false));
         }
 
-        void ibClient_Error(int id, int errorCode, string str, string advancedOrderRejectjson, Exception ex)
+        void ibClient_Error(int id, long errorTime, int errorCode, string str, string advancedOrderRejectjson, Exception ex)
         {
             if (ex != null)
             {
@@ -374,7 +374,7 @@ namespace IBSampleApp
                 return;
             }
 
-            ErrorMessage error = new ErrorMessage(id, errorCode, str, advancedOrderRejectjson);
+            ErrorMessage error = new ErrorMessage(id, errorTime, errorCode, str, advancedOrderRejectjson);
 
             HandleErrorMessage(error);
         }
@@ -382,7 +382,7 @@ namespace IBSampleApp
 
         private void addTextToBox(string text)
         {
-            HandleErrorMessage(new ErrorMessage(-1, -1, text, ""));
+            HandleErrorMessage(new ErrorMessage(-1, Util.CurrentTimeMillis(), -1, text, ""));
         }
 
 
@@ -493,13 +493,14 @@ namespace IBSampleApp
 
         private void HandleErrorMessage(ErrorMessage message)
         {
+            string errorTimeStr = message.ErrorTime > 0 ? Util.UnixMilliSecondsToString(message.ErrorTime, "yyyyMMdd-HH:mm:ss") : "";
             if (!Util.StringIsEmpty(message.AdvancedOrderRejectJson))
             {
-                ShowMessageOnPanel("Request " + message.RequestId + ", Code: " + message.ErrorCode + " - " + message.Message + ", AdvancedOrderRejectJson: " + message.AdvancedOrderRejectJson + Environment.NewLine);
+                ShowMessageOnPanel("Request " + message.RequestId + ", Time: " + errorTimeStr + ", Code: " + message.ErrorCode + " - " + message.Message + ", AdvancedOrderRejectJson: " + message.AdvancedOrderRejectJson + Environment.NewLine);
             }
             else
             {
-                ShowMessageOnPanel("Request " + message.RequestId + ", Code: " + message.ErrorCode + " - " + message.Message);
+                ShowMessageOnPanel("Request " + message.RequestId + ", Time: " + errorTimeStr + ", Code: " + message.ErrorCode + " - " + message.Message);
             }
 
             if (message.RequestId > MarketDataManager.TICK_ID_BASE && message.RequestId < DeepBookManager.TICK_ID_BASE)
@@ -560,7 +561,7 @@ namespace IBSampleApp
                 }
                 catch (Exception)
                 {
-                    HandleErrorMessage(new ErrorMessage(-1, -1, "Please check your connection attributes.", ""));
+                    HandleErrorMessage(new ErrorMessage(-1, Util.CurrentTimeMillis(), - 1, "Please check your connection attributes.", ""));
                 }
             }
             else

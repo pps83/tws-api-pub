@@ -2215,7 +2215,8 @@ Friend Class MainForm
     ' server responses listbox
     '--------------------------------------------------------------------------------
     Private Sub Api_errMsg(sender As Object, e As ErrMsgEventArgs) Handles m_apiEvents.ErrMsg
-        Dim msg = "id: " & e.id & " | Error Code: " & e.errorCode & " | Error Msg: " & e.errorMsg
+        Dim errorTimeStr As String = If(e.errorTime > 0, Util.UnixMilliSecondsToString(e.errorTime, "yyyyMMdd-HH:mm:ss"), "")
+        Dim msg = "id: " & e.id & " | Error Time: " & errorTimeStr & " | Error Code: " & e.errorCode & " | Error Msg: " & e.errorMsg
         If e.advancedOrderRejectJson <> "" Then
             msg = msg & " | AdvancedOrderRejectJson: " & e.advancedOrderRejectJson
         End If

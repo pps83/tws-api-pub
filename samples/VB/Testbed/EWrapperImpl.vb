@@ -265,11 +265,12 @@ Namespace Samples
         '! [displaygroupupdated]
 
         '! [errors]
-        Public Sub [error](id As Integer, errorCode As Integer, errorMsg As String, advancedOrderRejectJson As String) Implements IBApi.EWrapper.error
+        Public Sub [error](id As Integer, errorTime As Long, errorCode As Integer, errorMsg As String, advancedOrderRejectJson As String) Implements IBApi.EWrapper.error
+            Dim errorTimeStr As String = If(errorTime > 0, Util.UnixMilliSecondsToString(errorTime, "yyyyMMdd-HH:mm:ss"), "")
             If advancedOrderRejectJson <> "" Then
-                Console.WriteLine("Error - Id [" & id & "] ErrorCode [" & errorCode & "] ErrorMsg [" & errorMsg & "] AdvancedOrderRejectJson [" & advancedOrderRejectJson & "]")
+                Console.WriteLine("Error - Id [" & id & "] ErrorTime [" & errorTimeStr & "] ErrorCode [" & errorCode & "] ErrorMsg [" & errorMsg & "] AdvancedOrderRejectJson [" & advancedOrderRejectJson & "]")
             Else
-                Console.WriteLine("Error - Id [" & id & "] ErrorCode [" & errorCode & "] ErrorMsg [" & errorMsg & "]")
+                Console.WriteLine("Error - Id [" & id & "] ErrorTime [" & errorTimeStr & "] ErrorCode [" & errorCode & "] ErrorMsg [" & errorMsg & "]")
             End If
         End Sub
         '! [errors]

@@ -151,12 +151,13 @@ const int MIN_SERVER_VER_UNDO_RFQ_FIELDS             = 190;
 const int MIN_SERVER_VER_PERM_ID_AS_LONG             = 191;
 const int MIN_SERVER_VER_CME_TAGGING_FIELDS          = 192;
 const int MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER = 193;
+const int MIN_SERVER_VER_ERROR_TIME                  = 194;
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_ERROR_TIME;
 
 
 // incoming msg id's

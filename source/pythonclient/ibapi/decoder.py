@@ -1381,7 +1381,8 @@ class Decoder(Object):
 
     def processErrorMsg(self, fields):
         next(fields)
-        decode(int, fields)
+        if self.serverVersion < MIN_SERVER_VER_ERROR_TIME:
+            decode(int, fields)
         reqId = decode(TickerId, fields)
         errorCode = decode(int, fields)
         errorString = decode(
@@ -1390,8 +1391,11 @@ class Decoder(Object):
         advancedOrderRejectJson = ""
         if self.serverVersion >= MIN_SERVER_VER_ADVANCED_ORDER_REJECT:
             advancedOrderRejectJson = decode(str, fields, False, True)
+        errorTime = 0
+        if self.serverVersion >= MIN_SERVER_VER_ERROR_TIME:
+            errorTime = decode(int, fields)
 
-        self.wrapper.error(reqId, errorCode, errorString, advancedOrderRejectJson)
+        self.wrapper.error(reqId, errorTime, errorCode, errorString, advancedOrderRejectJson)
 
     ######################################################################
 
@@ -1513,7 +1517,7 @@ class Decoder(Object):
         except BadMessage:
             theBadMsg = ",".join(fields)
             self.wrapper.error(
-                NO_VALID_ID, BAD_MESSAGE.code(), BAD_MESSAGE.msg() + theBadMsg
+                NO_VALID_ID, currentTimeMillis(), BAD_MESSAGE.code(), BAD_MESSAGE.msg() + theBadMsg
             )
             raise
 

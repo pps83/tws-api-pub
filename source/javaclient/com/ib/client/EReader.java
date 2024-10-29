@@ -61,11 +61,11 @@ public class EReader extends Thread {
         catch ( Exception ex ) {
         	//if (parent().isConnected()) {
         		if( ex instanceof EOFException ) {
-            		eWrapper().error(EClientErrors.NO_VALID_ID, EClientErrors.BAD_LENGTH.code(),
+            		eWrapper().error(EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.BAD_LENGTH.code(),
             				EClientErrors.BAD_LENGTH.msg() + " " + ex.getMessage(), null);
                 } else if (ex instanceof EClientException) {
                     EClientException eClientException = (EClientException)ex;
-                    eWrapper().error(EClientErrors.NO_VALID_ID, eClientException.error().code(), eClientException.error().msg(), null);
+                    eWrapper().error(EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), eClientException.error().code(), eClientException.error().msg(), null);
                 } else {
         			eWrapper().error( ex);
         		}

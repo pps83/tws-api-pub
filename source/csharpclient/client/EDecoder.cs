@@ -400,7 +400,7 @@ namespace IBApi
                     break;
 
                 default:
-                    eWrapper.error(IncomingMessage.NotValid, EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
+                    eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
                     return false;
             }
 
@@ -1110,25 +1110,26 @@ namespace IBApi
 
         private void ErrorEvent()
         {
-            var msgVersion = ReadInt();
-            if (msgVersion < 2)
+            if (serverVersion < MinServerVer.MIN_SERVER_VER_ERROR_TIME) 
             {
-                var msg = ReadString();
-                eWrapper.error(msg);
+                _ = ReadInt(); //msgVersion
             }
-            else
+            var id = ReadInt();
+            var errorCode = ReadInt();
+            var errorMsg = serverVersion >= MinServerVer.ENCODE_MSG_ASCII7 ? Regex.Unescape(ReadString()) : ReadString();
+            var advancedOrderRejectJson = "";
+            if (serverVersion >= MinServerVer.ADVANCED_ORDER_REJECT)
             {
-                var id = ReadInt();
-                var errorCode = ReadInt();
-                var errorMsg = serverVersion >= MinServerVer.ENCODE_MSG_ASCII7 ? Regex.Unescape(ReadString()) : ReadString();
-                var advancedOrderRejectJson = "";
-                if (serverVersion >= MinServerVer.ADVANCED_ORDER_REJECT)
-                {
-                    var tempStr = ReadString();
-                    if (!Util.StringIsEmpty(tempStr)) advancedOrderRejectJson = Regex.Unescape(tempStr);
-                }
-                eWrapper.error(id, errorCode, errorMsg, advancedOrderRejectJson);
+                var tempStr = ReadString();
+                if (!Util.StringIsEmpty(tempStr)) advancedOrderRejectJson = Regex.Unescape(tempStr);
             }
+            var errorTime = 0L;
+            if (serverVersion >= MinServerVer.MIN_SERVER_VER_ERROR_TIME)
+            {
+                errorTime = ReadLong();
+            }
+
+            eWrapper.error(id, errorTime, errorCode, errorMsg, advancedOrderRejectJson);
         }
 
         private void CurrentTimeEvent()

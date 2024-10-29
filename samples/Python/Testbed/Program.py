@@ -14,7 +14,7 @@ import os.path
 
 from ibapi import wrapper
 from ibapi.client import EClient
-from ibapi.utils import longMaxString
+from ibapi.utils import getTimeStrFromMillis, longMaxString
 from ibapi.utils import iswrapper
 
 # types
@@ -255,10 +255,10 @@ class TestApp(TestWrapper, TestClient):
 
         if self.globalCancelOnly:
             print("Executing GlobalCancel only")
-            self.reqGlobalCancel()
+            self.reqGlobalCancel(OrderSamples.CancelOrderEmpty())
         else:
             print("Executing requests")
-            #self.reqGlobalCancel()
+            #self.reqGlobalCancel(OrderSamples.CancelOrderEmpty()))
             #self.marketDataTypeOperations()
             #self.accountOperations_req()
             #self.tickDataOperations_req()
@@ -324,12 +324,13 @@ class TestApp(TestWrapper, TestClient):
 
     @iswrapper
     # ! [error]
-    def error(self, reqId: TickerId, errorCode: int, errorString: str, advancedOrderRejectJson = ""):
-        super().error(reqId, errorCode, errorString, advancedOrderRejectJson)
+    def error(self, reqId: TickerId, errorTime: int, errorCode: int, errorString: str, advancedOrderRejectJson = ""):
+        super().error(reqId, errorTime, errorCode, errorString, advancedOrderRejectJson)
+        errorTimeStr = getTimeStrFromMillis(errorTime)
         if advancedOrderRejectJson:
-            print("Error. Id:", reqId, "Code:", errorCode, "Msg:", errorString, "AdvancedOrderRejectJson:", advancedOrderRejectJson)
+            print("Error. Id:", reqId, "Time:", errorTimeStr, "Code:", errorCode, "Msg:", errorString, "AdvancedOrderRejectJson:", advancedOrderRejectJson)
         else:
-            print("Error. Id:", reqId, "Code:", errorCode, "Msg:", errorString)
+            print("Error. Id:", reqId, "Time:", errorTimeStr, "Code:", errorCode, "Msg:", errorString)
 
     # ! [error] self.reqId2nErr[reqId] += 1
 
@@ -898,7 +899,7 @@ class TestApp(TestWrapper, TestClient):
         else:
             print("AllLast.", end='')
         print(" ReqId:", reqId,
-              "Time:", datetime.datetime.fromtimestamp(time).strftime("%Y%m%d-%H:%M:%S"),
+              "Time:", getTimeStrFromMillis(time),
               "Price:", floatMaxString(price), "Size:", decimalMaxString(size), "Exch:" , exchange,
               "Spec Cond:", specialConditions, "PastLimit:", tickAtrribLast.pastLimit, "Unreported:", tickAtrribLast.unreported)
     # ! [tickbytickalllast]
@@ -910,7 +911,7 @@ class TestApp(TestWrapper, TestClient):
         super().tickByTickBidAsk(reqId, time, bidPrice, askPrice, bidSize,
                                  askSize, tickAttribBidAsk)
         print("BidAsk. ReqId:", reqId,
-              "Time:", datetime.datetime.fromtimestamp(time).strftime("%Y%m%d-%H:%M:%S"),
+              "Time:", getTimeStrFromMillis(time),
               "BidPrice:", floatMaxString(bidPrice), "AskPrice:", floatMaxString(askPrice), "BidSize:", decimalMaxString(bidSize),
               "AskSize:", decimalMaxString(askSize), "BidPastLow:", tickAttribBidAsk.bidPastLow, "AskPastHigh:", tickAttribBidAsk.askPastHigh)
     # ! [tickbytickbidask]
@@ -920,7 +921,7 @@ class TestApp(TestWrapper, TestClient):
     def tickByTickMidPoint(self, reqId: int, time: int, midPoint: float):
         super().tickByTickMidPoint(reqId, time, midPoint)
         print("Midpoint. ReqId:", reqId,
-              "Time:", datetime.datetime.fromtimestamp(time).strftime("%Y%m%d-%H:%M:%S"),
+              "Time:", getTimeStrFromMillis(time),
               "MidPoint:", floatMaxString(midPoint))
     # ! [tickbytickmidpoint]
 
@@ -1988,7 +1989,7 @@ class TestApp(TestWrapper, TestClient):
     # ! [currenttime]
     def currentTime(self, time:int):
         super().currentTime(time)
-        print("CurrentTime:", datetime.datetime.fromtimestamp(time).strftime("%Y%m%d-%H:%M:%S"))
+        print("CurrentTime:", getTimeStrFromMillis(time))
     # ! [currenttime]
 
     @iswrapper

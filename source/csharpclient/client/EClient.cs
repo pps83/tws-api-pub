@@ -55,7 +55,7 @@ namespace IBApi
         {
             if (IsConnected())
             {
-                wrapper.error(clientId, EClientErrors.AlreadyConnected.Code, EClientErrors.AlreadyConnected.Message, "");
+                wrapper.error(clientId, Util.CurrentTimeMillis(), EClientErrors.AlreadyConnected.Code, EClientErrors.AlreadyConnected.Message, "");
                 return;
             }
 
@@ -133,7 +133,7 @@ namespace IBApi
             }
             catch (IOException)
             {
-                wrapper.error(clientId, EClientErrors.CONNECT_FAIL.Code, EClientErrors.CONNECT_FAIL.Message, "");
+                wrapper.error(clientId, Util.CurrentTimeMillis(), EClientErrors.CONNECT_FAIL.Code, EClientErrors.CONNECT_FAIL.Message, "");
                 throw;
             }
         }
@@ -174,7 +174,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(IncomingMessage.NotValid, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -292,7 +292,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(requestId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(requestId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -357,7 +357,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -408,7 +408,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -552,7 +552,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(orderId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(orderId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -668,7 +668,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(tickerId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(tickerId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -1110,7 +1110,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(id, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(id, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -1132,7 +1132,7 @@ namespace IBApi
             if (!CheckConnection()) return;
             if (serverVersion >= MinServerVer.MIN_SERVER_VER_FA_PROFILE_DESUPPORT && faDataType == 2)
             {
-                wrapper.error(reqId, EClientErrors.FA_PROFILE_NOT_SUPPORTED.Code, EClientErrors.FA_PROFILE_NOT_SUPPORTED.Message, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), EClientErrors.FA_PROFILE_NOT_SUPPORTED.Code, EClientErrors.FA_PROFILE_NOT_SUPPORTED.Message, "");
                 return;
             }
 
@@ -1152,7 +1152,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -1173,7 +1173,7 @@ namespace IBApi
             if (!CheckConnection()) return;
             if (serverVersion >= MinServerVer.MIN_SERVER_VER_FA_PROFILE_DESUPPORT && faDataType == 2)
             {
-                wrapper.error(IncomingMessage.NotValid, EClientErrors.FA_PROFILE_NOT_SUPPORTED.Code, EClientErrors.FA_PROFILE_NOT_SUPPORTED.Message, "");
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.FA_PROFILE_NOT_SUPPORTED.Code, EClientErrors.FA_PROFILE_NOT_SUPPORTED.Message, "");
                 return;
             }
 
@@ -1247,7 +1247,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -1278,7 +1278,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(IncomingMessage.NotValid, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -1383,7 +1383,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -1446,7 +1446,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -1501,7 +1501,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -1646,7 +1646,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(tickerId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(tickerId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -1783,7 +1783,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(tickerId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(tickerId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -1858,7 +1858,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(tickerId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(tickerId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -1967,7 +1967,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(tickerId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(tickerId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2046,7 +2046,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2089,7 +2089,7 @@ namespace IBApi
             if (!CheckServerVersion(MinServerVer.LINKING, " It does not support verification request.")) return;
             if (!extraAuth)
             {
-                ReportError(IncomingMessage.NotValid, EClientErrors.FAIL_SEND_VERIFYMESSAGE, " Intent to authenticate needs to be expressed during initial connect request.");
+                ReportError(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.FAIL_SEND_VERIFYMESSAGE, " Intent to authenticate needs to be expressed during initial connect request.");
                 return;
             }
 
@@ -2106,7 +2106,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(IncomingMessage.NotValid, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2133,7 +2133,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(IncomingMessage.NotValid, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2149,7 +2149,7 @@ namespace IBApi
             if (!CheckServerVersion(MinServerVer.LINKING_AUTH, " It does not support verification request.")) return;
             if (!extraAuth)
             {
-                ReportError(IncomingMessage.NotValid, EClientErrors.FAIL_SEND_VERIFYANDAUTHMESSAGE, " Intent to authenticate needs to be expressed during initial connect request.");
+                ReportError(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.FAIL_SEND_VERIFYANDAUTHMESSAGE, " Intent to authenticate needs to be expressed during initial connect request.");
                 return;
             }
 
@@ -2167,7 +2167,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(IncomingMessage.NotValid, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2195,7 +2195,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(IncomingMessage.NotValid, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2269,7 +2269,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(requestId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(requestId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2321,7 +2321,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(requestId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(requestId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2376,7 +2376,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(requestId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(requestId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2431,7 +2431,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2493,7 +2493,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2538,7 +2538,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2587,7 +2587,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(requestId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(requestId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2626,7 +2626,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(requestId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(requestId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2661,7 +2661,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(tickerId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(tickerId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2712,7 +2712,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(tickerId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(tickerId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2781,7 +2781,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2832,7 +2832,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2894,7 +2894,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2920,7 +2920,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -2959,7 +2959,7 @@ namespace IBApi
             {
                 if (!IsEmpty(wshEventData.Filter) || wshEventData.FillWatchlist || wshEventData.FillPortfolio || wshEventData.FillCompetitors)
                 {
-                    ReportError(reqId, EClientErrors.UPDATE_TWS, "  It does not support WSH event data filters.");
+                    ReportError(reqId, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support WSH event data filters.");
                     return;
                 }
             }
@@ -2968,7 +2968,7 @@ namespace IBApi
             {
                 if (!IsEmpty(wshEventData.StartDate) || !IsEmpty(wshEventData.EndDate) || wshEventData.TotalLimit != int.MaxValue)
                 {
-                    ReportError(reqId, EClientErrors.UPDATE_TWS, "  It does not support WSH event data date filters.");
+                    ReportError(reqId, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support WSH event data date filters.");
                     return;
                 }
             }
@@ -2999,7 +2999,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -3043,7 +3043,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -3073,7 +3073,7 @@ namespace IBApi
             }
             catch (Exception)
             {
-                wrapper.error(reqId, error.Code, error.Message, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), error.Code, error.Message, "");
                 Close();
             }
         }
@@ -3083,17 +3083,17 @@ namespace IBApi
         protected bool CheckConnection()
         {
             if (isConnected) return true;
-            wrapper.error(IncomingMessage.NotValid, EClientErrors.NOT_CONNECTED.Code, EClientErrors.NOT_CONNECTED.Message, "");
+            wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.NOT_CONNECTED.Code, EClientErrors.NOT_CONNECTED.Message, "");
             return false;
         }
 
-        protected void ReportError(int reqId, CodeMsgPair error, string tail) => ReportError(reqId, error.Code, error.Message + tail);
+        protected void ReportError(int reqId, long errorTime, CodeMsgPair error, string tail) => ReportError(reqId, errorTime, error.Code, error.Message + tail);
 
-        protected void ReportUpdateTWS(int reqId, string tail) => ReportError(reqId, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
+        protected void ReportUpdateTWS(int reqId, long errorTime, string tail) => ReportError(reqId, errorTime, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
 
-        protected void ReportUpdateTWS(string tail) => ReportError(IncomingMessage.NotValid, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
+        protected void ReportUpdateTWS(long errorTime, string tail) => ReportError(IncomingMessage.NotValid, errorTime, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
 
-        protected void ReportError(int reqId, int code, string message) => wrapper.error(reqId, code, message, "");
+        protected void ReportError(int reqId, long errorTime, int code, string message) => wrapper.error(reqId, errorTime, code, message, "");
 
         protected void SendCancelRequest(OutgoingMessages msgType, int version, int reqId, CodeMsgPair errorMessage)
         {
@@ -3108,7 +3108,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(reqId, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -3118,7 +3118,7 @@ namespace IBApi
             }
             catch (Exception)
             {
-                wrapper.error(reqId, errorMessage.Code, errorMessage.Message, "");
+                wrapper.error(reqId, Util.CurrentTimeMillis(), errorMessage.Code, errorMessage.Message, "");
                 Close();
             }
         }
@@ -3135,7 +3135,7 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(IncomingMessage.NotValid, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
@@ -3145,7 +3145,7 @@ namespace IBApi
             }
             catch (Exception)
             {
-                wrapper.error(IncomingMessage.NotValid, errorMessage.Code, errorMessage.Message, "");
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), errorMessage.Code, errorMessage.Message, "");
                 Close();
             }
         }
@@ -3161,7 +3161,7 @@ namespace IBApi
                     {
                         comboLeg = contract.ComboLegs[i];
                         if (comboLeg.ShortSaleSlot == 0 && IsEmpty(comboLeg.DesignatedLocation)) continue;
-                        ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support SSHORT flag for combo legs.");
+                        ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support SSHORT flag for combo legs.");
                         return false;
                     }
                 }
@@ -3169,19 +3169,19 @@ namespace IBApi
 
             if (serverVersion < MinServerVer.DELTA_NEUTRAL && contract.DeltaNeutralContract != null)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support delta-neutral orders.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support delta-neutral orders.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.PLACE_ORDER_CONID && contract.ConId > 0)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support conId parameter.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support conId parameter.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.SEC_ID_TYPE && (!IsEmpty(contract.SecIdType) || !IsEmpty(contract.SecId)))
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support secIdType and secId parameters.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support secIdType and secId parameters.");
                 return false;
             }
             if (serverVersion < MinServerVer.SSHORTX && contract.ComboLegs.Count > 0)
@@ -3191,13 +3191,13 @@ namespace IBApi
                 {
                     comboLeg = contract.ComboLegs[i];
                     if (comboLeg.ExemptCode == -1) continue;
-                    ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support exemptCode parameter.");
+                    ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support exemptCode parameter.");
                     return false;
                 }
             }
             if (serverVersion < MinServerVer.TRADING_CLASS && !IsEmpty(contract.TradingClass))
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support tradingClass parameters in placeOrder.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support tradingClass parameters in placeOrder.");
                 return false;
             }
             return true;
@@ -3207,48 +3207,48 @@ namespace IBApi
         {
             if (serverVersion < MinServerVer.SCALE_ORDERS && (order.ScaleInitLevelSize != int.MaxValue || order.ScalePriceIncrement != double.MaxValue))
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support Scale orders.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support Scale orders.");
                 return false;
             }
             if (serverVersion < MinServerVer.WHAT_IF_ORDERS && order.WhatIf)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support what-if orders.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support what-if orders.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.SCALE_ORDERS2 && order.ScaleSubsLevelSize != int.MaxValue)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support Subsequent Level Size for Scale orders.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support Subsequent Level Size for Scale orders.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.ALGO_ORDERS && !IsEmpty(order.AlgoStrategy))
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support algo orders.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support algo orders.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.NOT_HELD && order.NotHeld)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support notHeld parameter.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support notHeld parameter.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.SSHORTX && order.ExemptCode != -1)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support exemptCode parameter.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support exemptCode parameter.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.HEDGE_ORDERS && !IsEmpty(order.HedgeType))
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support hedge orders.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support hedge orders.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.OPT_OUT_SMART_ROUTING && order.OptOutSmartRouting)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support optOutSmartRouting parameter.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support optOutSmartRouting parameter.");
                 return false;
             }
 
@@ -3257,7 +3257,7 @@ namespace IBApi
                                                                      || !IsEmpty(order.DeltaNeutralClearingAccount)
                                                                      || !IsEmpty(order.DeltaNeutralClearingIntent)))
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support deltaNeutral parameters: ConId, SettlingFirm, ClearingAccount, ClearingIntent");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support deltaNeutral parameters: ConId, SettlingFirm, ClearingAccount, ClearingIntent");
                 return false;
             }
 
@@ -3266,7 +3266,7 @@ namespace IBApi
                                                                           || order.DeltaNeutralShortSaleSlot > 0
                                                                           || !IsEmpty(order.DeltaNeutralDesignatedLocation)))
             {
-                ReportError(id, EClientErrors.UPDATE_TWS,
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS,
                     "  It does not support deltaNeutral parameters: OpenClose, ShortSale, ShortSaleSlot, DesignatedLocation");
                 return false;
             }
@@ -3281,7 +3281,7 @@ namespace IBApi
                     order.ScaleInitFillQty != int.MaxValue ||
                     order.ScaleRandomPercent)
                 {
-                    ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support Scale order parameters: PriceAdjustValue, PriceAdjustInterval, ProfitOffset, AutoReset, InitPosition, InitFillQty and RandomPercent");
+                    ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support Scale order parameters: PriceAdjustValue, PriceAdjustInterval, ProfitOffset, AutoReset, InitPosition, InitFillQty and RandomPercent");
                     return false;
                 }
             }
@@ -3293,106 +3293,106 @@ namespace IBApi
                 {
                     orderComboLeg = order.OrderComboLegs[i];
                     if (orderComboLeg.Price == double.MaxValue) continue;
-                    ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support per-leg prices for order combo legs.");
+                    ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support per-leg prices for order combo legs.");
                     return false;
                 }
             }
 
             if (serverVersion < MinServerVer.TRAILING_PERCENT && order.TrailingPercent != double.MaxValue)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support trailing percent parameter.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support trailing percent parameter.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.ALGO_ID && !IsEmpty(order.AlgoId))
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support algoId parameter");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support algoId parameter");
                 return false;
             }
 
             if (serverVersion < MinServerVer.SCALE_TABLE && (!IsEmpty(order.ScaleTable) || !IsEmpty(order.ActiveStartTime) || !IsEmpty(order.ActiveStopTime)))
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support scaleTable, activeStartTime nor activeStopTime parameters.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support scaleTable, activeStartTime nor activeStopTime parameters.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.EXT_OPERATOR && !IsEmpty(order.ExtOperator))
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support extOperator parameter");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support extOperator parameter");
                 return false;
             }
 
             if (serverVersion < MinServerVer.CASH_QTY && order.CashQty != double.MaxValue)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support cashQty parameter");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support cashQty parameter");
                 return false;
             }
 
             if (serverVersion < MinServerVer.DECISION_MAKER && (!IsEmpty(order.Mifid2DecisionMaker)
                                                                 || !IsEmpty(order.Mifid2DecisionAlgo)))
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support MIFID II decision maker parameters");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support MIFID II decision maker parameters");
                 return false;
             }
 
             if (serverVersion < MinServerVer.DECISION_MAKER && (!IsEmpty(order.Mifid2ExecutionTrader)
                                                                 || !IsEmpty(order.Mifid2ExecutionAlgo)))
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support MIFID II execution parameters");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support MIFID II execution parameters");
                 return false;
             }
 
             if (serverVersion < MinServerVer.AUTO_PRICE_FOR_HEDGE && order.DontUseAutoPriceForHedge)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support don't use auto price for hedge parameter");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support don't use auto price for hedge parameter");
                 return false;
             }
 
             if (serverVersion < MinServerVer.ORDER_CONTAINER && order.IsOmsContainer)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support oms container parameter.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support oms container parameter.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.D_PEG_ORDERS && order.DiscretionaryUpToLimitPrice)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support D-Peg orders.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support D-Peg orders.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.PRICE_MGMT_ALGO && order.UsePriceMgmtAlgo.HasValue)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support Use Price Management Algo requests.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support Use Price Management Algo requests.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.DURATION && order.Duration != int.MaxValue)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support duration attribute.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support duration attribute.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.POST_TO_ATS && order.PostToAts != int.MaxValue)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support postToAts attribute.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support postToAts attribute.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.AUTO_CANCEL_PARENT && order.AutoCancelParent)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support autoCancelParent attribute.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support autoCancelParent attribute.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.ADVANCED_ORDER_REJECT && !IsEmpty(order.AdvancedErrorOverride))
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support advanced error override attribute.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support advanced error override attribute.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.MANUAL_ORDER_TIME && !IsEmpty(order.ManualOrderTime))
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support manual order time attribute.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support manual order time attribute.");
                 return false;
             }
 
@@ -3402,31 +3402,31 @@ namespace IBApi
                                                                         order.MidOffsetAtWhole != double.MaxValue ||
                                                                         order.MidOffsetAtHalf != double.MaxValue))
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, "  It does not support PEG BEST / PEG MID order parameters: minTradeQty, minCompeteSize, competeAgainstBestOffset, midOffsetAtWhole and midOffsetAtHalf");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support PEG BEST / PEG MID order parameters: minTradeQty, minCompeteSize, competeAgainstBestOffset, midOffsetAtWhole and midOffsetAtHalf");
                 return false;
             }
 
             if (serverVersion < MinServerVer.MIN_SERVER_VER_CUSTOMER_ACCOUNT && !IsEmpty(order.CustomerAccount))
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support customer account parameter.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support customer account parameter.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.MIN_SERVER_VER_PROFESSIONAL_CUSTOMER && order.ProfessionalCustomer)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support professional customer parameter.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support professional customer parameter.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.MIN_SERVER_VER_INCLUDE_OVERNIGHT && order.IncludeOvernight)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support include overnight parameter.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support include overnight parameter.");
                 return false;
             }
 
             if (serverVersion < MinServerVer.MIN_SERVER_VER_CME_TAGGING_FIELDS && order.ManualOrderIndicator != int.MaxValue)
             {
-                ReportError(id, EClientErrors.UPDATE_TWS, " It does not support manual order indicator parameter.");
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support manual order indicator parameter.");
                 return false;
             }
 

@@ -238,14 +238,14 @@ Private Function GenerateSheetName(subscriptionInfo As TWSLib.IScannerSubscripti
     GenerateSheetName = Left(s, 31)
 End Function
 
-Public Sub ProcessError(ByVal id As Long, ByVal errorCode As Long, ByVal errorMsg As String)
+Public Sub ProcessError(ByVal id As Long, ByVal errorTime As String, ByVal errorCode As Long, ByVal errorMsg As String)
     
     ' handle errors
     If errorCode = ERROR_DUPLICATE_TICKER_ID Then
         MsgBox STR_ALREADY_SUBSCRIBED
         controlTable(id - ID_MARKETSCANNER, Col_STATUS).value = STR_SUBSCRIBED
     Else
-        controlTable(id - ID_MARKETSCANNER, Col_STATUS).value = STR_ERROR + STR_COLON + str(errorCode) + STR_SPACE + errorMsg
+        controlTable(id - ID_MARKETSCANNER, Col_STATUS).value = STR_ERROR + errorTime + STR_ERROR + STR_COLON + str(errorCode) + STR_SPACE + errorMsg
     End If
         
 End Sub

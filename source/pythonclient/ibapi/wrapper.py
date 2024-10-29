@@ -64,6 +64,7 @@ class EWrapper:
     def error(
         self,
         reqId: TickerId,
+        errorTime: int,
         errorCode: int,
         errorString: str,
         advancedOrderRejectJson="",
@@ -74,14 +75,15 @@ class EWrapper:
         logAnswer(current_fn_name(), vars())
         if advancedOrderRejectJson:
             logger.error(
-                "ERROR %s %s %s %s",
+                "ERROR %s %s %s %s %s",
                 reqId,
+                errorTime,
                 errorCode,
                 errorString,
                 advancedOrderRejectJson,
             )
         else:
-            logger.error("ERROR %s %s %s", reqId, errorCode, errorString)
+            logger.error("ERROR %s %s %s %s", reqId, errorTime, errorCode, errorString)
 
     def winError(self, text: str, lastError: int):
         logAnswer(current_fn_name(), vars())

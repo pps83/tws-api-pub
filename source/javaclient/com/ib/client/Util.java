@@ -212,4 +212,8 @@ public class Util {
     public static Boolean IsPegBestOrder(OrderType orderType)  {
         return orderType == OrderType.PEG_BEST;
     }
+
+    public static long currentTimeMillis() {
+        return System.currentTimeMillis();
+    }
 }

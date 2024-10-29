@@ -168,21 +168,21 @@ Friend Class ApiEventSource
                          End Sub)
     End Sub
 
-    Private Sub EWrapper_Error(id As Integer, errorCode As Integer, errorMsg As String, advancedOrderRejectJson As String) Implements IBApi.EWrapper.error
+    Private Sub EWrapper_Error(id As Integer, errorTime As Long, errorCode As Integer, errorMsg As String, advancedOrderRejectJson As String) Implements IBApi.EWrapper.error
         InvokeIfRequired(Sub()
-                             RaiseEvent ErrMsg(Me, New ErrMsgEventArgs With {.id = id, .errorCode = errorCode, .errorMsg = errorMsg, .advancedOrderRejectJson = advancedOrderRejectJson})
+                             RaiseEvent ErrMsg(Me, New ErrMsgEventArgs With {.id = id, .errorTime = errorTime, .errorCode = errorCode, .errorMsg = errorMsg, .advancedOrderRejectJson = advancedOrderRejectJson})
                          End Sub)
     End Sub
 
     Private Sub EWrapper_Error(str As String) Implements IBApi.EWrapper.error
         InvokeIfRequired(Sub()
-                             RaiseEvent ErrMsg(Me, New ErrMsgEventArgs With {.id = -1, .errorCode = -1, .errorMsg = str})
+                             RaiseEvent ErrMsg(Me, New ErrMsgEventArgs With {.id = -1, .errorTime = Util.CurrentTimeMillis(), .errorCode = -1, .errorMsg = str})
                          End Sub)
     End Sub
 
     Private Sub EWrapper_Error(e As Exception) Implements IBApi.EWrapper.error
         InvokeIfRequired(Sub()
-                             RaiseEvent ErrMsg(Me, New ErrMsgEventArgs With {.id = -1, .errorCode = -1, .errorMsg = e.Message})
+                             RaiseEvent ErrMsg(Me, New ErrMsgEventArgs With {.id = -1, .errorTime = Util.CurrentTimeMillis(), .errorCode = -1, .errorMsg = e.Message})
                          End Sub)
     End Sub
 

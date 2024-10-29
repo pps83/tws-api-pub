@@ -60,15 +60,16 @@ namespace Samples
         }
         
         //! [error]
-        public virtual void error(int id, int errorCode, string errorMsg, string advancedOrderRejectJson)
+        public virtual void error(int id, long errorTime, int errorCode, string errorMsg, string advancedOrderRejectJson)
         {
+            string errorTimeStr = errorTime > 0 ? Util.UnixMilliSecondsToString(errorTime, "yyyyMMdd-HH:mm:ss") : "";
             if (!Util.StringIsEmpty(advancedOrderRejectJson)) 
             {
-                Console.WriteLine("Error. Id: " + id + ", Code: " + errorCode + ", Msg: " + errorMsg + ", AdvancedOrderRejectJson: " + advancedOrderRejectJson + "\n");
+                Console.WriteLine("Error. Id: " + id + ", Time: " + errorTimeStr + ", Code: " + errorCode + ", Msg: " + errorMsg + ", AdvancedOrderRejectJson: " + advancedOrderRejectJson + "\n");
             }
             else
             {
-                Console.WriteLine("Error. Id: " + id + ", Code: " + errorCode + ", Msg: " + errorMsg + "\n");
+                Console.WriteLine("Error. Id: " + id + ", Time: " + errorTimeStr + ", Code: " + errorCode + ", Msg: " + errorMsg + "\n");
             }
         }
         //! [error]

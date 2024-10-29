@@ -29,11 +29,12 @@ namespace IBApi
         /**
          * @brief Errors sent by the TWS are received here.
          * @param id the request identifier which generated the error. Note: -1 will indicate a notification and not true error condition.
+         * @param errorTime the time of error
          * @param errorCode the code identifying the error.
          * @param errorMsg error's description.
          * @param advancedOrderRejectJson advanced order reject description in json format.
          */
-        void error(int id, int errorCode, string errorMsg, string advancedOrderRejectJson);
+        void error(int id, long errorTime, int errorCode, string errorMsg, string advancedOrderRejectJson);
 
         /**
          * @brief TWS's current time. TWS is synchronized with the server (not local computer) using NTP and this function will receive the current time in TWS.

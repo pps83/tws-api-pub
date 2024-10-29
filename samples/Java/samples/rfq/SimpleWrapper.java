@@ -86,8 +86,9 @@ public class SimpleWrapper implements EWrapper {
 		m_output.println(str);
 	}
 
-	public void error(int id, int errorCode, String errorMsg, String advancedOrderRejectJson) {
-		String str = "Error id=" + id + " code=" + errorCode + " msg=" + errorMsg;
+	public void error(int id, long errorTime, int errorCode, String errorMsg, String advancedOrderRejectJson) {
+		String errorTimeStr = errorTime != 0 ? " time=" + Util.UnixMillisecondsToString(errorTime, "yyyyMMdd-HH:mm:ss") : ""; 
+		String str = "Error id=" + id + errorTimeStr + " code=" + errorCode + " msg=" + errorMsg;
 		if (advancedOrderRejectJson != null) {
 			str += (" advancedOrderRejectJson=" + advancedOrderRejectJson);
 		}

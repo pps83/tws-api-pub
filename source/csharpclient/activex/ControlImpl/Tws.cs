@@ -1311,27 +1311,27 @@ namespace TWSLib
         public delegate void permIdDelegate(int id, long permId);
         public event permIdDelegate permId;
 
-        public delegate void errMsgDelegate(int id, int errorCode, string errorMsg, string advacedOrderRejectJson);
+        public delegate void errMsgDelegate(int id, string errorTime, int errorCode, string errorMsg, string advacedOrderRejectJson);
         public event errMsgDelegate errMsg;
         void EWrapper.error(Exception e)
         {
             var t_errMsg = this.errMsg;
             if (t_errMsg != null)
-                sc.Post(state => t_errMsg(-1, -1, e.Message, ""), null);
+                sc.Post(state => t_errMsg(-1, "", -1, e.Message, ""), null);
         }
 
         void EWrapper.error(string str)
         {
             var t_errMsg = this.errMsg;
             if (t_errMsg != null)
-                sc.Post(state => t_errMsg(-1, -1, str, ""), null);
+                sc.Post(state => t_errMsg(-1, "", -1, str, ""), null);
         }
 
-        void EWrapper.error(int id, int errorCode, string errorMsg, string advancedOrderRejectJson)
+        void EWrapper.error(int id, long errorTime, int errorCode, string errorMsg, string advancedOrderRejectJson)
         {
             var t_errMsg = this.errMsg;
             if (t_errMsg != null)
-                sc.Post(state => t_errMsg(id, errorCode, errorMsg, advancedOrderRejectJson), null);
+                sc.Post(state => t_errMsg(id, Util.UnixMilliSecondsToString(errorTime, "yyyyMMdd-HH:mm:ss"), errorCode, errorMsg, advancedOrderRejectJson), null);
         }
 
 

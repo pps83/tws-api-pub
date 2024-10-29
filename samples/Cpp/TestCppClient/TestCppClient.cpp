@@ -1553,12 +1553,25 @@ void TestCppClient::currentTime( long time)
 }
 
 //! [error]
-void TestCppClient::error(int id, int errorCode, const std::string& errorString, const std::string& advancedOrderRejectJson)
+void TestCppClient::error(int id, time_t errorTime, int errorCode, const std::string& errorString, const std::string& advancedOrderRejectJson)
 {
+    char errorTimeStr[80];
+    if (errorTime > 0) {
+#if defined(IB_WIN32)
+        ctime_s(errorTimeStr, sizeof(errorTimeStr), &(errorTime /= 1000));
+#else
+        ctime_r(&(errorTime /= 1000), errorTimeStr);
+#endif
+        errorTimeStr[strlen(errorTimeStr) - 1] = '\0';
+    }
+    else {
+        errorTimeStr[0] = '\0';
+    }
+
     if (!advancedOrderRejectJson.empty()) {
-        printf("Error. Id: %d, Code: %d, Msg: %s, AdvancedOrderRejectJson: %s\n", id, errorCode, errorString.c_str(), advancedOrderRejectJson.c_str());
+        printf("Error. Id: %d, Time: %s, Code: %d, Msg: %s, AdvancedOrderRejectJson: %s\n", id, errorTimeStr, errorCode, errorString.c_str(), advancedOrderRejectJson.c_str());
     } else {
-        printf("Error. Id: %d, Code: %d, Msg: %s\n", id, errorCode, errorString.c_str());
+        printf("Error. Id: %d, Time: %s, Code: %d, Msg: %s\n", id, errorTimeStr, errorCode, errorString.c_str());
     }
 }
 //! [error]
@@ -1756,10 +1769,10 @@ void TestCppClient::printContractDetailsMsg(const ContractDetails& contractDetai
 }
 
 void TestCppClient::printContractDetailsSecIdList(const TagValueListSPtr &secIdList) {
-	const int secIdListCount = secIdList.get() ? secIdList->size() : 0;
+	const size_t secIdListCount = secIdList.get() ? secIdList->size() : 0;
 	if (secIdListCount > 0) {
 		printf("\tSecIdList: {");
-		for (int i = 0; i < secIdListCount; ++i) {
+		for (size_t i = 0; i < secIdListCount; ++i) {
 			const TagValue* tagValue = ((*secIdList)[i]).get();
 			printf("%s=%s;",tagValue->tag.c_str(), tagValue->value.c_str());
 		}
@@ -1768,10 +1781,10 @@ void TestCppClient::printContractDetailsSecIdList(const TagValueListSPtr &secIdL
 }
 
 void TestCppClient::printContractDetailsIneligibilityReasonList(const IneligibilityReasonListSPtr &ineligibilityReasonList) {
-	const int ineligibilityReasonListCount = ineligibilityReasonList.get() ? ineligibilityReasonList->size() : 0;
+	const size_t ineligibilityReasonListCount = ineligibilityReasonList.get() ? ineligibilityReasonList->size() : 0;
 	if (ineligibilityReasonListCount > 0) {
 		printf("\tIneligibilityReasonList: {");
-		for (int i = 0; i < ineligibilityReasonListCount; ++i) {
+		for (size_t i = 0; i < ineligibilityReasonListCount; ++i) {
 			const IneligibilityReason* ineligibilityReason = ((*ineligibilityReasonList)[i]).get();
 			printf("[id: %s, description: %s];", ineligibilityReason->id.c_str(), ineligibilityReason->description.c_str());
 		}
@@ -2037,7 +2050,7 @@ void TestCppClient::securityDefinitionOptionalParameterEnd(int reqId) {
 
 //! [softDollarTiers]
 void TestCppClient::softDollarTiers(int reqId, const std::vector<SoftDollarTier> &tiers) {
-	printf("Soft dollar tiers (%lu):", tiers.size());
+	printf("Soft dollar tiers (%zu):", tiers.size());
 
 	for (unsigned int i = 0; i < tiers.size(); i++) {
 		printf("%s\n", tiers[i].displayName().c_str());
@@ -2047,7 +2060,7 @@ void TestCppClient::softDollarTiers(int reqId, const std::vector<SoftDollarTier>
 
 //! [familyCodes]
 void TestCppClient::familyCodes(const std::vector<FamilyCode> &familyCodes) {
-	printf("Family codes (%lu):\n", familyCodes.size());
+	printf("Family codes (%zu):\n", familyCodes.size());
 
 	for (unsigned int i = 0; i < familyCodes.size(); i++) {
 		printf("Family code [%d] - accountID: %s familyCodeStr: %s\n", i, familyCodes[i].accountID.c_str(), familyCodes[i].familyCodeStr.c_str());
@@ -2057,13 +2070,13 @@ void TestCppClient::familyCodes(const std::vector<FamilyCode> &familyCodes) {
 
 //! [symbolSamples]
 void TestCppClient::symbolSamples(int reqId, const std::vector<ContractDescription> &contractDescriptions) {
-	printf("Symbol Samples (total=%lu) reqId: %d\n", contractDescriptions.size(), reqId);
+	printf("Symbol Samples (total=%zu) reqId: %d\n", contractDescriptions.size(), reqId);
 
 	for (unsigned int i = 0; i < contractDescriptions.size(); i++) {
 		Contract contract = contractDescriptions[i].contract;
 		std::vector<std::string> derivativeSecTypes = contractDescriptions[i].derivativeSecTypes;
 		printf("Contract (%u): conId: %ld, symbol: %s, secType: %s, primaryExchange: %s, currency: %s, ", i, contract.conId, contract.symbol.c_str(), contract.secType.c_str(), contract.primaryExchange.c_str(), contract.currency.c_str());
-		printf("Derivative Sec-types (%lu):", derivativeSecTypes.size());
+		printf("Derivative Sec-types (%zu):", derivativeSecTypes.size());
 		for (unsigned int j = 0; j < derivativeSecTypes.size(); j++) {
 			printf(" %s", derivativeSecTypes[j].c_str());
 		}
@@ -2075,7 +2088,7 @@ void TestCppClient::symbolSamples(int reqId, const std::vector<ContractDescripti
 
 //! [mktDepthExchanges]
 void TestCppClient::mktDepthExchanges(const std::vector<DepthMktDataDescription> &depthMktDataDescriptions) {
-	printf("Mkt Depth Exchanges (%lu):\n", depthMktDataDescriptions.size());
+	printf("Mkt Depth Exchanges (%zu):\n", depthMktDataDescriptions.size());
 
 	for (unsigned int i = 0; i < depthMktDataDescriptions.size(); i++) {
         printf("Depth Mkt Data Description [%d] - exchange: %s secType: %s listingExch: %s serviceDataType: %s aggGroup: %s\n", i,
@@ -2102,7 +2115,7 @@ void TestCppClient::tickNews(int tickerId, time_t timeStamp, const std::string& 
 
 //! [smartcomponents]]
 void TestCppClient::smartComponents(int reqId, const SmartComponentsMap& theMap) {
-	printf("Smart components: (%lu):\n", theMap.size());
+	printf("Smart components: (%zu):\n", theMap.size());
 
 	for (SmartComponentsMap::const_iterator i = theMap.begin(); i != theMap.end(); i++) {
 		printf(" bit number: %d exchange: %s exchange letter: %c\n", i->first, std::get<0>(i->second).c_str(), std::get<1>(i->second));
@@ -2120,7 +2133,7 @@ void TestCppClient::tickReqParams(int tickerId, double minTick, const std::strin
 
 //! [newsProviders]
 void TestCppClient::newsProviders(const std::vector<NewsProvider> &newsProviders) {
-	printf("News providers (%lu):\n", newsProviders.size());
+	printf("News providers (%zu):\n", newsProviders.size());
 
 	for (unsigned int i = 0; i < newsProviders.size(); i++) {
 		printf("News provider [%d] - providerCode: %s providerName: %s\n", i, newsProviders[i].providerCode.c_str(), newsProviders[i].providerName.c_str());
@@ -2176,7 +2189,7 @@ void TestCppClient::headTimestamp(int reqId, const std::string& headTimestamp) {
 
 //! [histogramData]
 void TestCppClient::histogramData(int reqId, const HistogramDataVector& data) {
-	printf("Histogram. ReqId: %d, data length: %lu\n", reqId, data.size());
+	printf("Histogram. ReqId: %d, data length: %zu\n", reqId, data.size());
 
     for (const HistogramEntry& entry : data) {
         printf("\t price: %s, size: %s\n", Utils::doubleMaxString(entry.price).c_str(), DecimalFunctions::decimalStringToDisplay(entry.size).c_str());

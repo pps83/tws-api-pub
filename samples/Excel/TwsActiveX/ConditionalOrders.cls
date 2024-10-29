@@ -146,8 +146,8 @@ Public Sub UpdateOrderStatus(id As Long, status As String, filled As Variant, re
 End Sub
 
 ' process error
-Public Sub ProcessError(ByVal id As Long, ByVal errorCode As Long, ByVal errorMsg As String)
-    OrderUtils.ProcessError orderStatusTable, id, errorCode, errorMsg
+Public Sub ProcessError(ByVal id As Long, ByVal errorTime As String, ByVal errorCode As Long, ByVal errorMsg As String)
+    OrderUtils.ProcessError orderStatusTable, id, errorime, errorCode, errorMsg
 End Sub
 
 Private Sub SmartComboRoutingParams_Click()

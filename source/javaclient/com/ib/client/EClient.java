@@ -318,9 +318,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_PERM_ID_AS_LONG = 191;
     protected static final int MIN_SERVER_VER_CME_TAGGING_FIELDS = 192;
     protected static final int MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER = 193;
+    protected static final int MIN_SERVER_VER_ERROR_TIME = 194;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_ERROR_TIME; // ditto
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler
@@ -372,7 +373,7 @@ public abstract class EClient {
     
     public void disableUseV100Plus() {
     	if( isConnected() ) {
-            m_eWrapper.error(EClientErrors.NO_VALID_ID, EClientErrors.ALREADY_CONNECTED.code(),
+            m_eWrapper.error(EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.ALREADY_CONNECTED.code(),
                     EClientErrors.ALREADY_CONNECTED.msg(), null);
     		return;
   		}
@@ -383,7 +384,7 @@ public abstract class EClient {
     
     public void setConnectOptions(String options) {
     	if( isConnected() ) {
-            m_eWrapper.error(EClientErrors.NO_VALID_ID, EClientErrors.ALREADY_CONNECTED.code(),
+            m_eWrapper.error(EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.ALREADY_CONNECTED.code(),
                     EClientErrors.ALREADY_CONNECTED.msg(), null);
     		return;
   		}
@@ -392,13 +393,13 @@ public abstract class EClient {
     }
 
     protected void connectionError() {
-        m_eWrapper.error( EClientErrors.NO_VALID_ID, EClientErrors.CONNECT_FAIL.code(),
+        m_eWrapper.error( EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.CONNECT_FAIL.code(),
                 EClientErrors.CONNECT_FAIL.msg(), null);
     }
 
     protected String checkConnected(String host) {
         if( isConnected()) {
-            m_eWrapper.error(EClientErrors.NO_VALID_ID, EClientErrors.ALREADY_CONNECTED.code(),
+            m_eWrapper.error(EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.ALREADY_CONNECTED.code(),
                     EClientErrors.ALREADY_CONNECTED.msg(), null);
             return null;
         }
@@ -4381,7 +4382,7 @@ public abstract class EClient {
     }
 
     protected synchronized void error( int id, int errorCode, String errorMsg) {
-        m_eWrapper.error( id, errorCode, errorMsg, null);
+        m_eWrapper.error( id, Util.currentTimeMillis(), errorCode, errorMsg, null);
     }
 
     protected void close() {

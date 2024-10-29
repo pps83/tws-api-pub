@@ -2096,7 +2096,7 @@ Public Sub UpdateTickersSheetWithTickGeneric(ByVal id As Long, ByVal tickType As
 End Sub
 
 ' process error
-Public Sub ProcessError(ByVal id As Long, ByVal errorCode As Long, ByVal errorMsg As String)
+Public Sub ProcessError(ByVal id As Long, ByVal errorTime As String, ByVal errorCode As Long, ByVal errorMsg As String)
     
     ' handle errors
     If errorCode = ERROR_DUPLICATE_TICKER_ID Then
@@ -2109,17 +2109,17 @@ Public Sub ProcessError(ByVal id As Long, ByVal errorCode As Long, ByVal errorMs
         If id >= ID_CALC_OPTION_PRICE Then
             id = id - ID_CALC_OPTION_PRICE
             If contractTable(id, Col_SECTYPE).value <> STR_EMPTY Then
-                tickerDataTable(id, Col_CALCOPTPRICESTATUS).value = STR_ERROR + STR_COLON + str(errorCode) + STR_SPACE + errorMsg
+                tickerDataTable(id, Col_CALCOPTPRICESTATUS).value = STR_ERROR + STR_COLON + errorTime + STR_COLON + str(errorCode) + STR_SPACE + errorMsg
             End If
         ElseIf id >= ID_CALC_IMPL_VOL And id < ID_CALC_OPTION_PRICE Then
             id = id - ID_CALC_IMPL_VOL
             If contractTable(id, Col_SECTYPE).value <> STR_EMPTY Then
-                tickerDataTable(id, Col_CALCIMPLVOLSTATUS).value = STR_ERROR + STR_COLON + str(errorCode) + STR_SPACE + errorMsg
+                tickerDataTable(id, Col_CALCIMPLVOLSTATUS).value = STR_ERROR + STR_COLON + errorTime + STR_COLON + str(errorCode) + STR_SPACE + errorMsg
             End If
         Else
             id = id - ID_TICKERS
             If contractTable(id, Col_SECTYPE).value <> STR_EMPTY Then
-                tickerDataTable(id, Col_TICKER_STATUS).value = STR_ERROR + STR_COLON + str(errorCode) + STR_SPACE + errorMsg
+                tickerDataTable(id, Col_TICKER_STATUS).value = STR_ERROR + STR_COLON + errorTime + STR_COLON + str(errorCode) + STR_SPACE + errorMsg
             End If
         End If
     End If

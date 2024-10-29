@@ -22,7 +22,7 @@ namespace IBApi
 
         public virtual void error(string str) { }
 
-        public virtual void error(int id, int errorCode, string errorMsg, string advancedOrderRejectJson) { }
+        public virtual void error(int id, long errorTime, int errorCode, string errorMsg, string advancedOrderRejectJson) { }
 
         public virtual void currentTime(long time) { }
 

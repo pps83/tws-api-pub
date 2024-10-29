@@ -364,7 +364,7 @@ Private Function processNodeValue(sheet As Worksheet, node As IXMLDOMNode, recur
     processNodeValue = True
 End Function
 
-Public Sub ProcessError(ByVal id As Long, ByVal errorCode As Long, ByVal errorMsg As String)
+Public Sub ProcessError(ByVal id As Long, ByVal errorTime As String, ByVal errorCode As Long, ByVal errorMsg As String)
 
     ' handle errors
     If errorCode = ERROR_DUPLICATE_TICKER_ID Then

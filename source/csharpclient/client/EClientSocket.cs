@@ -33,13 +33,13 @@ namespace IBApi
             {
                 if (!CheckServerVersion(MinServerVer.MIN_VERSION, ""))
                 {
-                    ReportUpdateTWS("");
+                    ReportUpdateTWS(Util.CurrentTimeMillis(), "");
                     return;
                 }
             }
             else if (serverVersion < Constants.MinVersion || serverVersion > Constants.MaxVersion)
             {
-                wrapper.error(clientId, EClientErrors.UNSUPPORTED_VERSION.Code, EClientErrors.UNSUPPORTED_VERSION.Message, "");
+                wrapper.error(clientId, Util.CurrentTimeMillis(), EClientErrors.UNSUPPORTED_VERSION.Code, EClientErrors.UNSUPPORTED_VERSION.Message, "");
                 return;
             }
 
@@ -94,13 +94,13 @@ namespace IBApi
             }
             catch (EClientException e)
             {
-                wrapper.error(IncomingMessage.NotValid, e.Err.Code, e.Err.Message + e.Text, "");
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
                 return;
             }
 
             if (isConnected)
             {
-                wrapper.error(IncomingMessage.NotValid, EClientErrors.AlreadyConnected.Code, EClientErrors.AlreadyConnected.Message, "");
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.AlreadyConnected.Code, EClientErrors.AlreadyConnected.Message, "");
                 return;
             }
             try
@@ -137,7 +137,7 @@ namespace IBApi
             {
                 var cmp = e.Err;
 
-                wrapper.error(-1, cmp.Code, cmp.Message, "");
+                wrapper.error(-1, Util.CurrentTimeMillis(), cmp.Code, cmp.Message, "");
             }
             catch (Exception e)
             {
@@ -181,7 +181,7 @@ namespace IBApi
         {
             if (!allowRedirect)
             {
-                wrapper.error(clientId, EClientErrors.CONNECT_FAIL.Code, EClientErrors.CONNECT_FAIL.Message, "");
+                wrapper.error(clientId, Util.CurrentTimeMillis(), EClientErrors.CONNECT_FAIL.Code, EClientErrors.CONNECT_FAIL.Message, "");
                 return;
             }
 
@@ -194,7 +194,7 @@ namespace IBApi
             if (redirectCount > Constants.REDIRECT_COUNT_MAX)
             {
                 eDisconnect();
-                wrapper.error(clientId, EClientErrors.CONNECT_FAIL.Code, "Redirect count exceeded", "");
+                wrapper.error(clientId, Util.CurrentTimeMillis(), EClientErrors.CONNECT_FAIL.Code, "Redirect count exceeded", "");
                 return;
             }
 

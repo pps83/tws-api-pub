@@ -64,8 +64,8 @@ Public Sub UpdateWhatIfInfo(orderId As Long, contract As TWSLib.IContract, order
 End Sub
 
 ' process error
-Public Sub ProcessError(ByVal id As Long, ByVal errorCode As Long, ByVal errorMsg As String)
-    OrderUtils.ProcessError orderStatusTable, id, errorCode, errorMsg
+Public Sub ProcessError(ByVal id As Long, ByVal errorTime As String, ByVal errorCode As Long, ByVal errorMsg As String)
+    OrderUtils.ProcessError orderStatusTable, id, errorTime, errorCode, errorMsg
 End Sub
 
 Private Sub SmartComboRoutingParams_Click()

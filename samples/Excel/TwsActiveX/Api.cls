@@ -54,63 +54,63 @@ Private Sub m_Tws_connectionClosed()
 End Sub
 
 ' error
-Private Sub m_Tws_errMsg(ByVal id As Long, ByVal errorCode As Long, ByVal errorMsg As String, ByVal advancedOrderRejectJson As String)
+Private Sub m_Tws_errMsg(ByVal id As Long, ByVal errorTime As String, ByVal errorCode As Long, ByVal errorMsg As String, ByVal advancedOrderRejectJson As String)
     On Error Resume Next
    
     ' log error message
-    Log.LogMessage id, errorCode, errorMsg, advancedOrderRejectJson
+    Log.LogMessage id, errorTime, errorCode, errorMsg, advancedOrderRejectJson
     
     If errorCode = 504 Then
         ' not connected
         General.SetDisconnected
     ElseIf id >= ORDER_ID_BASE Then
-        BasicOrders.ProcessError id, errorCode, errorMsg
-        ConditionalOrders.ProcessError id, errorCode, errorMsg
-        AdvancedOrders.ProcessError id, errorCode, errorMsg
-        Advisors.ProcessError id, errorCode, errorMsg
+        BasicOrders.ProcessError id, errorTime, errorCode, errorMsg
+        ConditionalOrders.ProcessError id, errorTime, errorCode, errorMsg
+        AdvancedOrders.ProcessError id, errorTime, errorCode, errorMsg
+        Advisors.ProcessError id, errorTime, errorCode, errorMsg
     End If
     
     Select Case id
         Case ID_TICKERS To ID_TICKERS + ID_GAP - 1
-            Tickers.ProcessError id, errorCode, errorMsg
+            Tickers.ProcessError id, errorTime, errorCode, errorMsg
             
         Case ID_PORTFOLIO To ID_PORTFOLIO + ID_GAP - 1
-            Portfolio.ProcessError id, errorCode, errorMsg
+            Portfolio.ProcessError id, errorTime, errorCode, errorMsg
         
         Case ID_MKTDEPTH To ID_MKTDEPTH + ID_GAP - 1
             If errorCode <> 2152 Then
-                MarketDepth.ProcessError id, errorCode, errorMsg
+                MarketDepth.ProcessError id, errorTime, errorCode, errorMsg
             End If
         Case ID_HISTDATA To ID_HISTDATA + ID_GAP - 1
-            HistoricalData.ProcessError id, errorCode, errorMsg
+            HistoricalData.ProcessError id, errorTime, errorCode, errorMsg
         
         Case ID_CONTRACTDETAILS To ID_CONTRACTDETAILS + ID_GAP - 1
-            ContractDetails.ProcessError id, errorCode, errorMsg
+            ContractDetails.ProcessError id, errorTime, errorCode, errorMsg
         
         Case ID_BONDCONTRACTDETAILS To ID_BONDCONTRACTDETAILS + ID_GAP - 1
-            BondContractDetails.ProcessError id, errorCode, errorMsg
+            BondContractDetails.ProcessError id, errorTime, errorCode, errorMsg
         
         Case ID_REALTIMEBARS To ID_REALTIMEBARS + ID_GAP - 1
-            RealTimeBars.ProcessError id, errorCode, errorMsg
+            RealTimeBars.ProcessError id, errorTime, errorCode, errorMsg
         
         Case ID_MARKETSCANNER To ID_MARKETSCANNER + ID_GAP - 1
-            MarketScanner.ProcessError id, errorCode, errorMsg
+            MarketScanner.ProcessError id, errorTime, errorCode, errorMsg
         
         Case ID_FUNDAMENTALS To ID_FUNDAMENTALRATIOS + ID_GAP - 1
-            Fundamentals.ProcessError id, errorCode, errorMsg
+            Fundamentals.ProcessError id, errorTime, errorCode, errorMsg
             
         Case ID_CALC_IMPL_VOL To ID_CALC_IMPL_VOL + ID_GAP - 1
-            Tickers.ProcessError id, errorCode, errorMsg
+            Tickers.ProcessError id, errorTime, errorCode, errorMsg
             
         Case ID_CALC_OPTION_PRICE To ID_CALC_OPTION_PRICE + ID_GAP - 1
-            Tickers.ProcessError id, errorCode, errorMsg
+            Tickers.ProcessError id, errorTime, errorCode, errorMsg
             
         Case ID_TICKBYTICKDATA To ID_TICKBYTICKDATA + ID_GAP - 1
-            TickByTick.ProcessError id, errorCode, errorMsg
+            TickByTick.ProcessError id, errorTime, errorCode, errorMsg
             
         Case Else
             If General.ShowErrorsMsgBoxChk.value Then
-                MsgBox "Error" & Chr(13) & "id: " & id & Chr(13) & "errorCode: " & errorCode & Chr(13) _
+                MsgBox "Error" & Chr(13) & "id: " & id & Chr(13) & "errorTime: " & errorTime & "errorCode: " & errorCode & Chr(13) _
                         & "errorMsg: " & errorMsg
             End If
     

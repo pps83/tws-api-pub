@@ -6,6 +6,8 @@ Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is su
 import sys
 import logging
 import inspect
+import time
+import datetime
 
 from decimal import Decimal
 
@@ -192,3 +194,9 @@ def log_(func, params, action):
             params = dict(params)
             del params["self"]
         logger.info(f"{action} {func} {params}")
+
+def currentTimeMillis() :
+    return round(time.time() * 1000)
+
+def getTimeStrFromMillis(time: int):
+    return datetime.datetime.fromtimestamp(time / 1000.0).strftime("%Y%m%d-%H:%M:%S") if time > 0 else ""

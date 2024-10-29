@@ -507,7 +507,7 @@ class EDecoder implements ObjectInput {
                 break;
                 
             default: {
-                m_EWrapper.error( EClientErrors.NO_VALID_ID, EClientErrors.UNKNOWN_ID.code(), EClientErrors.UNKNOWN_ID.msg(), null);
+                m_EWrapper.error( EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.UNKNOWN_ID.code(), EClientErrors.UNKNOWN_ID.msg(), null);
                 return 0;
             }
         }
@@ -1526,22 +1526,23 @@ class EDecoder implements ObjectInput {
         m_EWrapper.openOrder(order.orderId(), contract, order, orderState);
     }
 
-	private void processErrMsgMsg() throws IOException {
-		int version = readInt();
-		if(version < 2) {
-		    String msg = readStr();
-		    m_EWrapper.error( msg);
-		} else {
-		    int id = readInt();
-		    int errorCode   = readInt();
-		    String errorMsg = m_serverVersion >= EClient.MIN_SERVER_VER_ENCODE_MSG_ASCII7 ? decodeUnicodeEscapedString(readStr()) : readStr();
-		    String advancedOrderRejectJson = null;
-		    if (m_serverVersion >= EClient.MIN_SERVER_VER_ADVANCED_ORDER_REJECT) {
-		        advancedOrderRejectJson = decodeUnicodeEscapedString(readStr());
-		    }
-	        m_EWrapper.error(id, errorCode, errorMsg, advancedOrderRejectJson);
-		}
-	}
+    private void processErrMsgMsg() throws IOException {
+        if (m_serverVersion < EClient.MIN_SERVER_VER_ERROR_TIME) {
+            /*int version =*/ readInt();
+        }
+        int id = readInt();
+        int errorCode   = readInt();
+        String errorMsg = m_serverVersion >= EClient.MIN_SERVER_VER_ENCODE_MSG_ASCII7 ? decodeUnicodeEscapedString(readStr()) : readStr();
+        String advancedOrderRejectJson = null;
+        if (m_serverVersion >= EClient.MIN_SERVER_VER_ADVANCED_ORDER_REJECT) {
+            advancedOrderRejectJson = decodeUnicodeEscapedString(readStr());
+        }
+        long errorTime = 0;
+        if (m_serverVersion >= EClient.MIN_SERVER_VER_ERROR_TIME) {
+            errorTime = readLong();
+        }
+        m_EWrapper.error(id, errorTime, errorCode, errorMsg, advancedOrderRejectJson);
+    }
 
 	private void processAcctUpdateTimeMsg() throws IOException {
 		/*int version =*/ readInt();

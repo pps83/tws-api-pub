@@ -83,49 +83,49 @@ class ContractSamples:
 
     @staticmethod
     def BondWithCusip():
-            #! [bondwithcusip]
-            contract = Contract()
-            # enter CUSIP as symbol
-            contract.symbol= "449276AA2"
-            contract.secType = "BOND"
-            contract.exchange = "SMART"
-            contract.currency = "USD"
-            #! [bondwithcusip]
-            return contract
+        #! [bondwithcusip]
+        contract = Contract()
+        # enter CUSIP as symbol
+        contract.symbol= "449276AA2"
+        contract.secType = "BOND"
+        contract.exchange = "SMART"
+        contract.currency = "USD"
+        #! [bondwithcusip]
+        return contract
 
 
     @staticmethod
     def Bond():
-            #! [bond]
-            contract = Contract()
-            contract.conId = 456467716
-            contract.exchange = "SMART"
-            #! [bond]
-            return contract
+        #! [bond]
+        contract = Contract()
+        contract.conId = 456467716
+        contract.exchange = "SMART"
+        #! [bond]
+        return contract
 
 
     @staticmethod
     def MutualFund():
-            #! [fundcontract]
-            contract = Contract()
-            contract.symbol = "VINIX"
-            contract.secType = "FUND"
-            contract.exchange = "FUNDSERV"
-            contract.currency = "USD"
-            #! [fundcontract]
-            return contract
+        #! [fundcontract]
+        contract = Contract()
+        contract.symbol = "VINIX"
+        contract.secType = "FUND"
+        contract.exchange = "FUNDSERV"
+        contract.currency = "USD"
+        #! [fundcontract]
+        return contract
 
 
     @staticmethod
     def Commodity():
-            #! [commoditycontract]
-            contract = Contract()
-            contract.symbol = "XAUUSD"
-            contract.secType = "CMDTY"
-            contract.exchange = "SMART"
-            contract.currency = "USD"
-            #! [commoditycontract]
-            return contract
+        #! [commoditycontract]
+        contract = Contract()
+        contract.symbol = "XAUUSD"
+        contract.secType = "CMDTY"
+        contract.exchange = "SMART"
+        contract.currency = "USD"
+        #! [commoditycontract]
+        return contract
     
 
     @staticmethod

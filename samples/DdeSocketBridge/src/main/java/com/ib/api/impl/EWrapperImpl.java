@@ -33,6 +33,7 @@ import com.ib.client.TickAttrib;
 import com.ib.client.TickAttribBidAsk;
 import com.ib.client.TickAttribLast;
 import com.ib.client.TickType;
+import com.ib.client.Util;
 import com.ib.client.DeltaNeutralContract;
 import com.ib.client.DepthMktDataDescription;
 import com.ib.api.dde.TwsService;
@@ -73,15 +74,16 @@ public class EWrapperImpl implements EWrapper {
     }
 
     @Override
-    public void error(int id, int errorCode, String errorMsg, String advancedOrderRejectJson) {
+    public void error(int id, long errorTime, int errorCode, String errorMsg, String advancedOrderRejectJson) {
         errorMsg = errorMsg.replace("\n", " "); // replace new lines with spaces
-        System.out.println("Error: Id[" + id + "] ErrorCode [" + errorCode + "] ErrorMsg [" + errorMsg + "]");
+		String errorTimeStr = errorTime > 0 ? Util.UnixMillisecondsToString(errorTime, "yyyyMMdd-HH:mm:ss") : ""; 
+        System.out.println("Error: Id[" + id + "] Time: [" + errorTimeStr + "] ErrorCode [" + errorCode + "] ErrorMsg [" + errorMsg + "]");
         
         if (errorCode == 507) {
             m_twsService.disconnect();
         }
         // error event
-        m_twsService.addErrorMessage(new ErrorData(id, errorCode, errorMsg, advancedOrderRejectJson));
+        m_twsService.addErrorMessage(new ErrorData(id, errorTime, errorCode, errorMsg, advancedOrderRejectJson));
 
         String errorMsgStr = new String(errorCode + ":" + errorMsg);
         

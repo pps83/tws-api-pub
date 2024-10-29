@@ -190,8 +190,8 @@ Public Sub TickByTickMidPoint(ByVal reqId As Long, ByVal time As String, ByVal m
     tickByTickTable(reqId, Col_MIDPOINT).value = midPoint
 End Sub
 
-Public Sub ProcessError(ByVal id As Long, ByVal errorCode As Long, ByVal errorMsg As String)
-    querySpecificationTable(id - ID_TICKBYTICKDATA, Col_STATUS).value = STR_ERROR + STR_COLON + str(errorCode) + STR_SPACE + errorMsg
+Public Sub ProcessError(ByVal id As Long, ByVal errorTime As String, ByVal errorCode As Long, ByVal errorMsg As String)
+    querySpecificationTable(id - ID_TICKBYTICKDATA, Col_STATUS).value = STR_ERROR + STR_COLON + errorTime + STR_COLON + str(errorCode) + STR_SPACE + errorMsg
 End Sub
 
 

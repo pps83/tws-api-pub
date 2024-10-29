@@ -576,8 +576,9 @@ public class EWrapperMsgGenerator {
     public static String error( Exception ex) { return "Error - " + ex;}
     public static String error( String str) { return str;}
 
-	public static String error(int id, int errorCode, String errorMsg, String advancedOrderRejectJson) {
-		String ret = id + " | " + errorCode + " | " + errorMsg;
+	public static String error(int id, long errorTime, int errorCode, String errorMsg, String advancedOrderRejectJson) {
+		String errorTimeStr = errorTime != 0 ? Util.UnixMillisecondsToString(errorTime, "yyyyMMdd-HH:mm:ss") + "|" : ""; 
+		String ret = id + " | " + errorTimeStr + errorCode + " | " + errorMsg;
 		if (advancedOrderRejectJson != null) {
 			ret += (" | " + advancedOrderRejectJson);
 		}

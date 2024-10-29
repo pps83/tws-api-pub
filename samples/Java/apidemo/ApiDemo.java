@@ -14,6 +14,7 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
 import com.ib.controller.ApiConnection.ILogger;
+import com.ib.client.Util;
 import com.ib.controller.ApiController;
 import com.ib.controller.ApiController.IConnectionHandler;
 import com.ib.controller.Formats;
@@ -156,8 +157,9 @@ public class ApiDemo implements IConnectionHandler {
 		show( e.toString() );
 	}
 	
-	@Override public void message(int id, int errorCode, String errorMsg, String advancedOrderRejectJson) {
-		String error = id + " " + errorCode + " " + errorMsg;
+	@Override public void message(int id, long errorTime, int errorCode, String errorMsg, String advancedOrderRejectJson) {
+		String errorTimeStr = errorTime != 0 ? Util.UnixMillisecondsToString(errorTime, "yyyyMMdd-HH:mm:ss") + " " : ""; 
+		String error = id + " " + errorTimeStr + errorCode + " " + errorMsg;
 		if (advancedOrderRejectJson != null) {
 			error += (" " + advancedOrderRejectJson);
 		}

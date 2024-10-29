@@ -19,7 +19,7 @@ from ibapi import decoder, reader, comm
 from ibapi.comm import make_field, make_field_handle_empty
 from ibapi.common import *  # @UnusedWildImport
 from ibapi.connection import Connection
-from ibapi.const import NO_VALID_ID, MAX_MSG_LEN, UNSET_INTEGER, UNSET_DOUBLE
+from ibapi.const import NO_VALID_ID, MAX_MSG_LEN, UNSET_DOUBLE
 from ibapi.contract import Contract
 from ibapi.errors import (
     NOT_CONNECTED,
@@ -131,6 +131,7 @@ from ibapi.utils import (
     isPegBenchOrder,
     isPegMidOrder,
     isPegBestOrder,
+    currentTimeMillis,
 )
 from ibapi.errors import INVALID_SYMBOL
 from ibapi.utils import isAsciiPrintable
@@ -225,7 +226,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         try:
@@ -237,7 +238,7 @@ class EClient(object):
                 msg += make_field(self.optCapab if self.optCapab is not None else "")
 
         except ClientException as ex:
-            self.wrapper.error(NO_VALID_ID, ex.code, ex.msg + ex.text)
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -260,7 +261,7 @@ class EClient(object):
         try:
             self.validateInvalidSymbols(host)
         except ClientException as ex:
-            self.wrapper.error(NO_VALID_ID, ex.code, ex.msg + ex.text)
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         try:
@@ -329,7 +330,7 @@ class EClient(object):
             self.wrapper.connectAck()
         except socket.error:
             if self.wrapper:
-                self.wrapper.error(NO_VALID_ID, CONNECT_FAIL.code(), CONNECT_FAIL.msg())
+                self.wrapper.error(NO_VALID_ID, currentTimeMillis(), CONNECT_FAIL.code(), CONNECT_FAIL.msg())
             logger.info("could not connect")
             self.disconnect()
 
@@ -388,6 +389,7 @@ class EClient(object):
                         if len(text) > MAX_MSG_LEN:
                             self.wrapper.error(
                                 NO_VALID_ID,
+                                currentTimeMillis(),
                                 BAD_LENGTH.code(),
                                 f"{BAD_LENGTH.msg()}:{len(text)}:{text}",
                             )
@@ -419,7 +421,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         VERSION = 1
@@ -440,7 +442,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         VERSION = 1
@@ -491,13 +493,14 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(reqId, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_DELTA_NEUTRAL:
             if contract.deltaNeutralContract:
                 self.wrapper.error(
                     reqId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg() + "  It does not support delta-neutral orders.",
                 )
@@ -507,6 +510,7 @@ class EClient(object):
             if contract.conId > 0:
                 self.wrapper.error(
                     reqId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg() + "  It does not support conId parameter.",
                 )
@@ -516,6 +520,7 @@ class EClient(object):
             if contract.tradingClass:
                 self.wrapper.error(
                     reqId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support tradingClass parameter in reqMktData.",
@@ -607,7 +612,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -622,7 +627,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(reqId, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         VERSION = 2
@@ -653,12 +658,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_REQ_MARKET_DATA_TYPE:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support market data type requests.",
             )
@@ -681,12 +687,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_REQ_SMART_COMPONENTS:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support smart components request.",
             )
@@ -700,7 +707,7 @@ class EClient(object):
             )
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -709,12 +716,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_MARKET_RULES:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support market rule requests.",
             )
@@ -735,12 +743,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_TICK_BY_TICK:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support tick-by-tick data requests.",
             )
@@ -749,6 +758,7 @@ class EClient(object):
         if self.serverVersion() < MIN_SERVER_VER_TICK_BY_TICK_IGNORE_SIZE:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + " It does not support ignoreSize and numberOfTicks parameters "
@@ -779,7 +789,7 @@ class EClient(object):
                 msg += make_field(numberOfTicks) + make_field(ignoreSize)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -788,12 +798,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_TICK_BY_TICK:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support tick-by-tick data requests.",
             )
@@ -827,12 +838,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(reqId, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_REQ_CALC_IMPLIED_VOLAT:
             self.wrapper.error(
                 reqId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + "  It does not support calculateImpliedVolatility req.",
@@ -843,6 +855,7 @@ class EClient(object):
             if contract.tradingClass:
                 self.wrapper.error(
                     reqId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support tradingClass parameter in calculateImpliedVolatility.",
@@ -888,7 +901,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -902,12 +915,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(reqId, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_REQ_CALC_IMPLIED_VOLAT:
             self.wrapper.error(
                 reqId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + "  It does not support calculateImpliedVolatility req.",
@@ -943,12 +957,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(reqId, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_REQ_CALC_IMPLIED_VOLAT:
             self.wrapper.error(
                 reqId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + "  It does not support calculateImpliedVolatility req.",
@@ -959,6 +974,7 @@ class EClient(object):
             if contract.tradingClass:
                 self.wrapper.error(
                     reqId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support tradingClass parameter in calculateImpliedVolatility.",
@@ -1004,7 +1020,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -1018,12 +1034,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(reqId, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_REQ_CALC_IMPLIED_VOLAT:
             self.wrapper.error(
                 reqId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + "  It does not support calculateImpliedVolatility req.",
@@ -1073,13 +1090,14 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(reqId, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_TRADING_CLASS:
             if contract.tradingClass or contract.conId > 0:
                 self.wrapper.error(
                     reqId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support conId and tradingClass parameters in exerciseOptions.",
@@ -1089,6 +1107,7 @@ class EClient(object):
         if self.serverVersion() < MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS and manualOrderTime:
             self.wrapper.error(
                 reqId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + "  It does not support manual order time parameter in exerciseOptions.",
@@ -1101,6 +1120,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 reqId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support customer account parameter in exerciseOptions.",
             )
@@ -1112,6 +1132,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 reqId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support professional customer parameter in exerciseOptions.",
             )
@@ -1169,7 +1190,7 @@ class EClient(object):
             msg = "".join(fields)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -1193,13 +1214,14 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(orderId, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(orderId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_DELTA_NEUTRAL:
             if contract.deltaNeutralContract:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg() + "  It does not support delta-neutral orders.",
                 )
@@ -1209,6 +1231,7 @@ class EClient(object):
             if order.scaleSubsLevelSize != UNSET_INTEGER:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(), 
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support Subsequent Level Size for Scale orders.",
@@ -1219,6 +1242,7 @@ class EClient(object):
             if order.algoStrategy:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(), 
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg() + "  It does not support algo orders.",
                 )
@@ -1228,6 +1252,7 @@ class EClient(object):
             if order.notHeld:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(), 
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg() + "  It does not support notHeld parameter.",
                 )
@@ -1237,6 +1262,7 @@ class EClient(object):
             if contract.secIdType or contract.secId:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support secIdType and secId parameters.",
@@ -1247,6 +1273,7 @@ class EClient(object):
             if contract.conId and contract.conId > 0:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg() + "  It does not support conId parameter.",
                 )
@@ -1256,6 +1283,7 @@ class EClient(object):
             if order.exemptCode != -1:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg() + "  It does not support exemptCode parameter.",
                 )
@@ -1267,6 +1295,7 @@ class EClient(object):
                     if comboLeg.exemptCode != -1:
                         self.wrapper.error(
                             orderId,
+                            currentTimeMillis(),
                             UPDATE_TWS.code(),
                             UPDATE_TWS.msg()
                             + "  It does not support exemptCode parameter.",
@@ -1277,6 +1306,7 @@ class EClient(object):
             if order.hedgeType:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg() + "  It does not support hedge orders.",
                 )
@@ -1286,6 +1316,7 @@ class EClient(object):
             if order.optOutSmartRouting:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support optOutSmartRouting parameter.",
@@ -1301,6 +1332,7 @@ class EClient(object):
             ):
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support deltaNeutral parameters: "
@@ -1317,6 +1349,7 @@ class EClient(object):
             ):
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg() + "  It does not support deltaNeutral parameters: "
                     "OpenClose, ShortSale, ShortSaleSlot, DesignatedLocation.",
@@ -1339,6 +1372,7 @@ class EClient(object):
                 ):
                     self.wrapper.error(
                         orderId,
+                        currentTimeMillis(),
                         UPDATE_TWS.code(),
                         UPDATE_TWS.msg()
                         + "  It does not support Scale order parameters: PriceAdjustValue, PriceAdjustInterval, "
@@ -1355,6 +1389,7 @@ class EClient(object):
                     if orderComboLeg.price != UNSET_DOUBLE:
                         self.wrapper.error(
                             orderId,
+                            currentTimeMillis(),
                             UPDATE_TWS.code(),
                             UPDATE_TWS.msg()
                             + "  It does not support per-leg prices for order combo legs.",
@@ -1365,6 +1400,7 @@ class EClient(object):
             if order.trailingPercent != UNSET_DOUBLE:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support trailing percent parameter",
@@ -1375,6 +1411,7 @@ class EClient(object):
             if contract.tradingClass:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support tradingClass parameter in placeOrder.",
@@ -1385,6 +1422,7 @@ class EClient(object):
             if order.scaleTable or order.activeStartTime or order.activeStopTime:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support scaleTable, activeStartTime and activeStopTime parameters",
@@ -1395,6 +1433,7 @@ class EClient(object):
             if order.algoId:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg() + "  It does not support algoId parameter",
                 )
@@ -1404,6 +1443,7 @@ class EClient(object):
             if order.solicited:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support order solicited parameter.",
@@ -1414,6 +1454,7 @@ class EClient(object):
             if order.modelCode:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg() + "  It does not support model code parameter.",
                 )
@@ -1423,6 +1464,7 @@ class EClient(object):
             if order.extOperator:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg() + "  It does not support ext operator parameter",
                 )
@@ -1432,6 +1474,7 @@ class EClient(object):
             if order.softDollarTier.name or order.softDollarTier.val:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg() + " It does not support soft dollar tier",
                 )
@@ -1441,6 +1484,7 @@ class EClient(object):
             if order.cashQty:
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg() + " It does not support cash quantity parameter",
                 )
@@ -1451,6 +1495,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 orderId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + " It does not support MIFID II decision maker parameters",
@@ -1462,6 +1507,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 orderId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support MIFID II execution parameters",
             )
@@ -1473,6 +1519,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 orderId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + " It does not support dontUseAutoPriceForHedge parameter",
@@ -1485,6 +1532,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 orderId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support oms container parameter",
             )
@@ -1496,6 +1544,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 orderId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + " It does not support Use price management algo requests",
@@ -1508,6 +1557,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 orderId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support duration attribute",
             )
@@ -1519,6 +1569,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 orderId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support postToAts attribute",
             )
@@ -1530,6 +1581,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 orderId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support autoCancelParent attribute",
             )
@@ -1541,6 +1593,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 orderId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + "  It does not support advanced error override attribute",
@@ -1553,6 +1606,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 orderId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support manual order time attribute",
             )
@@ -1568,6 +1622,7 @@ class EClient(object):
             ):
                 self.wrapper.error(
                     orderId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support PEG BEST / PEG MID order parameters: minTradeQty, minCompeteSize, "
@@ -1581,6 +1636,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 orderId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support customer account parameter",
             )
@@ -1592,6 +1648,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 orderId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support professional customer parameter",
             )
@@ -1603,6 +1660,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 orderId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support include overnight parameter",
             )
@@ -1614,6 +1672,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support manual order indicator parameters",
             )
@@ -2063,7 +2122,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(orderId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(orderId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -2077,7 +2136,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if (
@@ -2086,6 +2145,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 orderId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + "  It does not support manual order cancel time attribute",
@@ -2097,6 +2157,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 orderId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support ext operator and manual order indicator parameters",
             )
@@ -2126,7 +2187,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(orderId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(orderId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -2144,7 +2205,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         VERSION = 1
@@ -2168,7 +2229,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         VERSION = 1
@@ -2192,7 +2253,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         VERSION = 1
@@ -2211,7 +2272,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_CME_TAGGING_FIELDS and (
@@ -2219,6 +2280,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support ext operator and manual order indicator parameters",
             )
@@ -2239,7 +2301,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(NO_VALID_ID, ex.code, ex.msg + ex.text)
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -2256,7 +2318,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         VERSION = 1
@@ -2283,7 +2345,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         try:
@@ -2300,7 +2362,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(NO_VALID_ID, ex.code, ex.msg + ex.text)
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -2363,7 +2425,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         try:
@@ -2378,7 +2440,7 @@ class EClient(object):
             )
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -2391,7 +2453,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         VERSION = 1
@@ -2410,12 +2472,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_POSITIONS:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support positions request.",
             )
@@ -2433,12 +2496,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_POSITIONS:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support positions request.",
             )
@@ -2458,12 +2522,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_MODELS_SUPPORT:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support positions multi request.",
             )
@@ -2481,7 +2546,7 @@ class EClient(object):
             )
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -2490,12 +2555,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_MODELS_SUPPORT:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + "  It does not support cancel positions multi request.",
@@ -2519,12 +2585,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_MODELS_SUPPORT:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + "  It does not support account updates multi request.",
@@ -2544,7 +2611,7 @@ class EClient(object):
             )
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -2553,12 +2620,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_MODELS_SUPPORT:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + "  It does not support cancel account updates multi request.",
@@ -2582,12 +2650,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_PNL:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support PnL request.",
             )
@@ -2602,7 +2671,7 @@ class EClient(object):
             )
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -2611,12 +2680,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_PNL:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support PnL request.",
             )
@@ -2630,12 +2700,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_PNL:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support PnL request.",
             )
@@ -2651,7 +2722,7 @@ class EClient(object):
             )
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -2660,12 +2731,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_PNL:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support PnL request.",
             )
@@ -2697,7 +2769,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         try:
@@ -2726,7 +2798,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -2748,13 +2820,14 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_SEC_ID_TYPE:
             if contract.secIdType or contract.secId:
                 self.wrapper.error(
                     reqId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support secIdType and secId parameters.",
@@ -2765,6 +2838,7 @@ class EClient(object):
             if contract.tradingClass:
                 self.wrapper.error(
                     reqId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support tradingClass parameter in reqContractDetails.",
@@ -2775,6 +2849,7 @@ class EClient(object):
             if contract.primaryExchange:
                 self.wrapper.error(
                     reqId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support primaryExchange parameter in reqContractDetails.",
@@ -2785,6 +2860,7 @@ class EClient(object):
             if contract.issuerId:
                 self.wrapper.error(
                     reqId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support issuerId parameter in reqContractDetails.",
@@ -2851,7 +2927,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -2864,12 +2940,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_REQ_MKT_DEPTH_EXCHANGES:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + "  It does not support market depth exchanges request.",
@@ -2910,13 +2987,14 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_TRADING_CLASS:
             if contract.tradingClass or contract.conId > 0:
                 self.wrapper.error(
                     reqId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support conId and tradingClass parameters in reqMktDepth.",
@@ -2926,6 +3004,7 @@ class EClient(object):
         if self.serverVersion() < MIN_SERVER_VER_SMART_DEPTH and isSmartDepth:
             self.wrapper.error(
                 reqId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support SMART depth request.",
             )
@@ -2937,6 +3016,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 reqId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + " It does not support primaryExchange parameter in reqMktDepth.",
@@ -3000,7 +3080,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -3016,12 +3096,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_SMART_DEPTH and isSmartDepth:
             self.wrapper.error(
                 reqId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support SMART depth cancel.",
             )
@@ -3059,7 +3140,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         VERSION = 1
@@ -3078,7 +3159,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         VERSION = 1
@@ -3100,7 +3181,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         VERSION = 1
@@ -3121,12 +3202,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() >= MIN_SERVER_VER_FA_PROFILE_DESUPPORT and faData == 2:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 FA_PROFILE_NOT_SUPPORTED.code(),
                 FA_PROFILE_NOT_SUPPORTED.msg(),
             )
@@ -3153,13 +3235,11 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(reqId, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() >= MIN_SERVER_VER_FA_PROFILE_DESUPPORT and faData == 2:
-            self.wrapper.error(
-                reqId, FA_PROFILE_NOT_SUPPORTED.code(), FA_PROFILE_NOT_SUPPORTED.msg()
-            )
+            self.wrapper.error(reqId, currentTimeMillis(), FA_PROFILE_NOT_SUPPORTED.code(), FA_PROFILE_NOT_SUPPORTED.msg())
             return
 
         try:
@@ -3176,7 +3256,7 @@ class EClient(object):
                 msg += make_field(reqId)
 
         except ClientException as ex:
-            self.wrapper.error(NO_VALID_ID, ex.code, ex.msg + ex.text)
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         return self.sendMsg(msg)
@@ -3256,13 +3336,14 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(reqId, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_TRADING_CLASS:
             if contract.tradingClass or contract.conId > 0:
                 self.wrapper.error(
                     reqId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support conId and tradingClass parameters in reqHistoricalData.",
@@ -3273,6 +3354,7 @@ class EClient(object):
             if whatToShow == "SCHEDULE":
                 self.wrapper.error(
                     reqId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support requesting of historical schedule.",
@@ -3359,7 +3441,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -3374,7 +3456,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         VERSION = 1
@@ -3401,12 +3483,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_REQ_HEAD_TIMESTAMP:
             self.wrapper.error(
                 reqId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support head time stamp requests.",
             )
@@ -3438,7 +3521,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -3447,12 +3530,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_CANCEL_HEADTIMESTAMP:
             self.wrapper.error(
                 reqId,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support head time stamp requests.",
             )
@@ -3470,12 +3554,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_REQ_HISTOGRAM:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support histogram requests..",
             )
@@ -3506,7 +3591,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(tickerId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(tickerId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -3515,12 +3600,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_REQ_HISTOGRAM:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support histogram requests..",
             )
@@ -3545,12 +3631,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_HISTORICAL_TICKS:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support historical ticks requests..",
             )
@@ -3593,7 +3680,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -3608,7 +3695,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         VERSION = 1
@@ -3633,7 +3720,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if (
@@ -3642,6 +3729,7 @@ class EClient(object):
         ):
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + " It does not support API scanner subscription generic filter options",
@@ -3705,7 +3793,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -3716,7 +3804,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         VERSION = 1
@@ -3771,13 +3859,14 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_TRADING_CLASS:
             if contract.tradingClass:
                 self.wrapper.error(
                     reqId,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support conId and tradingClass parameter in reqRealTimeBars.",
@@ -3830,7 +3919,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -3843,7 +3932,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(reqId, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         VERSION = 1
@@ -3894,7 +3983,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         try:
@@ -3903,6 +3992,7 @@ class EClient(object):
             if self.serverVersion() < MIN_SERVER_VER_FUNDAMENTAL_DATA:
                 self.wrapper.error(
                     NO_VALID_ID,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support fundamental data request.",
@@ -3912,6 +4002,7 @@ class EClient(object):
             if self.serverVersion() < MIN_SERVER_VER_TRADING_CLASS:
                 self.wrapper.error(
                     NO_VALID_ID,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + "  It does not support conId parameter in reqFundamentalData.",
@@ -3953,7 +4044,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -3966,12 +4057,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_FUNDAMENTAL_DATA:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support fundamental data request.",
             )
@@ -3995,12 +4087,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_REQ_NEWS_PROVIDERS:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support news providers request.",
             )
@@ -4020,12 +4113,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_REQ_NEWS_ARTICLE:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support news article request.",
             )
@@ -4054,7 +4148,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -4072,12 +4166,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_REQ_HISTORICAL_NEWS:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support historical news request.",
             )
@@ -4109,7 +4204,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -4130,12 +4225,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_LINKING:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support queryDisplayGroups request.",
             )
@@ -4159,12 +4255,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_LINKING:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + "  It does not support subscribeToGroupEvents request.",
@@ -4195,12 +4292,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_LINKING:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support updateDisplayGroup request.",
             )
@@ -4217,7 +4315,7 @@ class EClient(object):
             )
 
         except ClientException as ex:
-            self.wrapper.error(NO_VALID_ID, ex.code, ex.msg + ex.text)
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -4228,12 +4326,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_LINKING:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + "  It does not support unsubscribeFromGroupEvents request.",
@@ -4257,12 +4356,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_LINKING:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support verification request.",
             )
@@ -4271,6 +4371,7 @@ class EClient(object):
         if not self.extraAuth:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 BAD_MESSAGE.code(),
                 BAD_MESSAGE.msg()
                 + "  Intent to authenticate needs to be expressed during initial connect request.",
@@ -4288,7 +4389,7 @@ class EClient(object):
             )
 
         except ClientException as ex:
-            self.wrapper.error(NO_VALID_ID, ex.code, ex.msg + ex.text)
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -4300,12 +4401,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_LINKING:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support verification request.",
             )
@@ -4321,7 +4423,7 @@ class EClient(object):
             )
 
         except ClientException as ex:
-            self.wrapper.error(NO_VALID_ID, ex.code, ex.msg + ex.text)
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -4333,12 +4435,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_LINKING:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support verification request.",
             )
@@ -4347,6 +4450,7 @@ class EClient(object):
         if not self.extraAuth:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 BAD_MESSAGE.code(),
                 BAD_MESSAGE.msg()
                 + "  Intent to authenticate needs to be expressed during initial connect request.",
@@ -4365,7 +4469,7 @@ class EClient(object):
             )
 
         except ClientException as ex:
-            self.wrapper.error(NO_VALID_ID, ex.code, ex.msg + ex.text)
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -4377,12 +4481,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_LINKING:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support verification request.",
             )
@@ -4399,7 +4504,7 @@ class EClient(object):
             )
 
         except ClientException as ex:
-            self.wrapper.error(NO_VALID_ID, ex.code, ex.msg + ex.text)
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -4423,12 +4528,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_SEC_DEF_OPT_PARAMS_REQ:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg()
                 + "  It does not support security definition option request.",
@@ -4449,7 +4555,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -4462,7 +4568,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         msg = make_field(OUT.REQ_SOFT_DOLLAR_TIERS) + make_field(reqId)
@@ -4473,12 +4579,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_REQ_FAMILY_CODES:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support family codes request.",
             )
@@ -4492,12 +4599,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_REQ_MATCHING_SYMBOLS:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + "  It does not support matching symbols request.",
             )
@@ -4511,7 +4619,7 @@ class EClient(object):
             )
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -4525,7 +4633,7 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         msg = make_field(OUT.REQ_COMPLETED_ORDERS) + make_field(apiOnly)
@@ -4536,12 +4644,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_WSHE_CALENDAR:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(), 
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support WSHE Calendar API.",
             )
@@ -4551,7 +4660,7 @@ class EClient(object):
             msg = make_field(OUT.REQ_WSH_META_DATA) + make_field(reqId)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -4560,12 +4669,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_WSHE_CALENDAR:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support WSHE Calendar API.",
             )
@@ -4584,12 +4694,14 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_WSHE_CALENDAR:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support WSHE Calendar API.",
             )
@@ -4604,6 +4716,7 @@ class EClient(object):
             ):
                 self.wrapper.error(
                     NO_VALID_ID,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg() + " It does not support WSH event data filters.",
                 )
@@ -4617,6 +4730,7 @@ class EClient(object):
             ):
                 self.wrapper.error(
                     NO_VALID_ID,
+                    currentTimeMillis(),
                     UPDATE_TWS.code(),
                     UPDATE_TWS.msg()
                     + " It does not support WSH event data date filters.",
@@ -4644,7 +4758,7 @@ class EClient(object):
             msg = "".join(flds)
 
         except ClientException as ex:
-            self.wrapper.error(reqId, ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
         self.sendMsg(msg)
@@ -4653,12 +4767,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_WSHE_CALENDAR:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support WSHE Calendar API.",
             )
@@ -4672,12 +4787,13 @@ class EClient(object):
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
-            self.wrapper.error(NO_VALID_ID, NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
         if self.serverVersion() < MIN_SERVER_VER_USER_INFO:
             self.wrapper.error(
                 NO_VALID_ID,
+                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support user info requests.",
             )
