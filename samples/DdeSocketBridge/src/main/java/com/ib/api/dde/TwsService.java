@@ -171,7 +171,7 @@ public class TwsService {
 
             // place order
             case PLACE_ORDER:
-                return (T) m_ordersHandler.handlePlaceOrderRequest(requestStr, (byte[]) data, false);
+                return withData ? (T) m_ordersHandler.handlePlaceOrderRequest(requestStr, (byte[]) data, false) : (T) returnError(topic);
             case CANCEL_ORDER:
                 return (T) m_ordersHandler.handleCancelOrderRequest(requestStr);
             case CLEAR_ORDER:
@@ -179,13 +179,13 @@ public class TwsService {
             case ORDER_STATUS:
                 return (T) m_ordersHandler.handleOrderStatusRequest(requestStr);
             case WHAT_IF:
-                return (T) m_ordersHandler.handlePlaceOrderRequest(requestStr, (byte[]) data, true);
+                return withData ? (T) m_ordersHandler.handlePlaceOrderRequest(requestStr, (byte[]) data, true) : (T) returnError(topic);
             case WHAT_IF_REQUEST:
                 return (T) m_ordersHandler.handleWhatIfRequest(requestStr);
 
             // market data
             case REQUEST_MARKET_DATA:
-                return (T) m_marketDataHandler.handleMarketDataRequest(requestStr, (byte[]) data);
+                return withData ? (T) m_marketDataHandler.handleMarketDataRequest(requestStr, (byte[]) data) : (T) returnError(topic);
             case REQUEST_MARKET_DATA_LONG_VALUE:
                 return (T) m_marketDataHandler.handleTickLongValueRequest(requestStr);
             case CANCEL_MARKET_DATA:
@@ -244,8 +244,8 @@ public class TwsService {
             // account summary
             case REQ_ACCOUNT_SUMMARY:
                 return withData ? 
-                       (data == null ? (T) m_accountSummaryHandler.handleAccountSummaryArrayRequest(requestStr) : (T) m_accountSummaryHandler.handleAccountSummaryRequestWithData(requestStr, (byte[]) data))
-                        : (T) m_accountSummaryHandler.handleAccountSummaryRequest(requestStr);
+                        data == null ? (T) m_accountSummaryHandler.handleAccountSummaryArrayRequest(requestStr) : (T) m_accountSummaryHandler.handleAccountSummaryRequestWithData(requestStr, (byte[]) data)
+                        : returnNotNullOrError(requestType.topic(), (T) m_accountSummaryHandler.handleAccountSummaryRequest(requestStr));
             case REQ_ACCOUNT_SUMMARY_ERROR:
                 return (T) m_accountSummaryHandler.handleAccountUpdatesErrorRequest(requestStr, DdeRequestType.REQ_ACCOUNT_SUMMARY_ERROR);
             case CANCEL_ACCOUNT_SUMMARY:
@@ -263,7 +263,7 @@ public class TwsService {
 
             // market depth
             case REQUEST_MARKET_DEPTH:
-                return (T) m_marketDepthHandler.handleMarketDepthRequest(requestStr, (byte[]) data);
+                return withData ? (T) m_marketDepthHandler.handleMarketDepthRequest(requestStr, (byte[]) data) : (T) returnError(topic);
             case CANCEL_MARKET_DEPTH:
                 return (T) m_marketDepthHandler.handleMktDepthCancel(requestStr);
             case MARKET_DEPTH_TICK:
@@ -271,7 +271,7 @@ public class TwsService {
 
             // scanner
             case REQUEST_SCANNER_SUBSCRIPTION:
-                return data == null ? (T) m_scannerDataHandler.handleScannerDataArrayRequest(requestStr) : (T) m_scannerDataHandler.handleScannerSubscriptionRequest(requestStr, (byte[]) data);
+                return data == null ? returnNotNullOrError(requestType.topic(), (T) m_scannerDataHandler.handleScannerDataArrayRequest(requestStr)) : (T) m_scannerDataHandler.handleScannerSubscriptionRequest(requestStr, (byte[]) data) ;
             case CANCEL_SCANNER_SUBSCRIPTION:
                 return (T) m_scannerDataHandler.handleScannerSubscriptionCancel(requestStr);
             case REQUEST_SCANNER_PARAMETERS:
@@ -281,7 +281,7 @@ public class TwsService {
 
             // contract details
             case REQUEST_CONTRACT_DETAILS:
-                return data == null ? (T) m_contractDetailsHandler.handleContractDetailsArrayRequest(requestStr) : (T) m_contractDetailsHandler.handleContractDetailsRequest(requestStr, (byte[]) data);
+                return data == null ? returnNotNullOrError(requestType.topic(), (T) m_contractDetailsHandler.handleContractDetailsArrayRequest(requestStr)) : (T) m_contractDetailsHandler.handleContractDetailsRequest(requestStr, (byte[]) data);
             case CANCEL_CONTRACT_DETAILS:
                 return (T) m_contractDetailsHandler.handleContractDetailsCancel(requestStr);
             case CONTRACT_DETAILS_TICK:
@@ -289,7 +289,7 @@ public class TwsService {
 
             // historical data
             case REQUEST_HISTORICAL_DATA:
-                return data == null ? (T) m_historicalDataHandler.handleHistoricalDataArrayRequest(requestStr) : (T) m_historicalDataHandler.handleHistoricalDataRequest(requestStr, (byte[]) data);
+                return data == null ? returnNotNullOrError(requestType.topic(), (T) m_historicalDataHandler.handleHistoricalDataArrayRequest(requestStr)) : (T) m_historicalDataHandler.handleHistoricalDataRequest(requestStr, (byte[]) data);
             case CANCEL_HISTORICAL_DATA:
                 return (T) m_historicalDataHandler.handleHistoricalDataCancel(requestStr);
             case HISTORICAL_DATA_TICK:
@@ -297,7 +297,7 @@ public class TwsService {
 
             // real-time bars
             case REQUEST_REAL_TIME_BARS:
-                return data == null ? (T) m_realTimeBarsHandler.handleRealTimeBarsArrayRequest(requestStr) : (T) m_realTimeBarsHandler.handleRealTimeBarsRequest(requestStr, (byte[]) data);
+                return data == null ? returnNotNullOrError(requestType.topic(), (T) m_realTimeBarsHandler.handleRealTimeBarsArrayRequest(requestStr)) : (T) m_realTimeBarsHandler.handleRealTimeBarsRequest(requestStr, (byte[]) data);
             case CANCEL_REAL_TIME_BARS:
                 return (T) m_realTimeBarsHandler.handleRealTimeBarsCancel(requestStr);
             case REAL_TIME_BARS_TICK:
@@ -305,11 +305,11 @@ public class TwsService {
 
             // tick-by-tick
             case REQUEST_TICK_BY_TICK_DATA:
-                return (T) m_tickByTickDataHandler.handleTickByTickDataRequest(requestStr, (byte[]) data);
+                return withData ? (T) m_tickByTickDataHandler.handleTickByTickDataRequest(requestStr, (byte[]) data) : (T) returnError(topic);
             case CANCEL_TICK_BY_TICK_DATA:
                 return (T) m_tickByTickDataHandler.handleTickByTickDataCancel(requestStr);
             case REQUEST_TICK_BY_TICK_DATA_EXT:
-                return (T) m_tickByTickDataHandler.handleTickByTickDataRequestExt(requestStr, (byte[]) data);
+                return withData ? (T) m_tickByTickDataHandler.handleTickByTickDataRequestExt(requestStr, (byte[]) data) : (T) returnError(topic);
             case CANCEL_TICK_BY_TICK_DATA_EXT:
                 return (T) m_tickByTickDataHandler.handleTickByTickDataCancelExt(requestStr);
             case TICK_BY_TICK_DATA_TICK:
@@ -319,7 +319,7 @@ public class TwsService {
 
             // fundamentals
             case REQUEST_FUNDAMENTAL_DATA:
-                return data == null ? (T) m_fundamentalDataHandler.handleFundamentalDataArrayRequest(requestStr) : (T) m_fundamentalDataHandler.handleFundamentalDataRequest(requestStr, (byte[]) data);
+                return data == null ? returnNotNullOrError(requestType.topic(), (T) m_fundamentalDataHandler.handleFundamentalDataArrayRequest(requestStr)) : (T) m_fundamentalDataHandler.handleFundamentalDataRequest(requestStr, (byte[]) data);
             case CANCEL_FUNDAMENTAL_DATA:
                 return (T) m_fundamentalDataHandler.handleFundamentalDataCancel(requestStr);
             case FUNDAMENTAL_DATA_TICK:
@@ -327,7 +327,7 @@ public class TwsService {
 
             // historical ticks
             case REQUEST_HISTORICAL_TICKS:
-                return data == null ? (T) m_historicalTicksHandler.handleHistoricalTicksArrayRequest(requestStr) : (T) m_historicalTicksHandler.handleHistoricalTicksRequest(requestStr, (byte[]) data);
+              return data == null ? returnNotNullOrError(requestType.topic(), (T) m_historicalTicksHandler.handleHistoricalTicksArrayRequest(requestStr)) : (T) m_historicalTicksHandler.handleHistoricalTicksRequest(requestStr, (byte[]) data);
             case CANCEL_HISTORICAL_TICKS:
                 return (T) m_historicalTicksHandler.handleHistoricalTicksCancel(requestStr);
             case HISTORICAL_TICKS_TICK:
@@ -335,7 +335,7 @@ public class TwsService {
 
             // sec-def opt params
             case REQUEST_SEC_DEF_OPT_PARAMS:
-                return data == null ? (T) m_secDefOptParamsHandler.handleSecDefOptParamsArrayRequest(requestStr) : (T) m_secDefOptParamsHandler.handleSecDefOptParamsRequest(requestStr, (byte[]) data);
+                return data == null ? returnNotNullOrError(requestType.topic(), (T) m_secDefOptParamsHandler.handleSecDefOptParamsArrayRequest(requestStr)) : (T) m_secDefOptParamsHandler.handleSecDefOptParamsRequest(requestStr, (byte[]) data);
             case CANCEL_SEC_DEF_OPT_PARAMS:
                 return (T) m_secDefOptParamsHandler.handleSecDefOptParamsCancel(requestStr);
             case SEC_DEF_OPT_PARAMS_TICK:
@@ -351,7 +351,7 @@ public class TwsService {
 
             // head timestamp
             case REQUEST_HEAD_TIMESTAMP:
-                return (T) m_headTimestampHandler.handleHeadTimestampRequest(requestStr, (byte[]) data);
+                return withData ? (T) m_headTimestampHandler.handleHeadTimestampRequest(requestStr, (byte[]) data) : (T) returnError(topic);
             case CANCEL_HEAD_TIMESTAMP:
                 return (T) m_headTimestampHandler.handleHeadTimestampCancel(requestStr);
             case HEAD_TIMESTAMP_TICK:
@@ -371,7 +371,7 @@ public class TwsService {
 
             // news ticks
             case REQ_NEWS_TICKS:
-                return data == null ? (T) m_newsDataHandler.handleNewsTicksArrayRequest(requestStr) : (T) m_newsDataHandler.handleNewsTicksRequest(requestStr, (byte[]) data);
+                return data == null ? returnNotNullOrError(requestType.topic(), (T) m_newsDataHandler.handleNewsTicksArrayRequest(requestStr)) : (T) m_newsDataHandler.handleNewsTicksRequest(requestStr, (byte[]) data);
             case CANCEL_NEWS_TICKS:
                 return (T) m_newsDataHandler.handleNewsTicksCancel(requestStr);
             case NEWS_TICKS_TICK:
@@ -383,7 +383,7 @@ public class TwsService {
 
             // historical news
             case REQUEST_HISTORICAL_NEWS:
-                return data == null ? (T) m_newsDataHandler.handleHistoricalNewsArrayRequest(requestStr) : (T) m_newsDataHandler.handleHistoricalNewsRequest(requestStr, (byte[]) data);
+                return data == null ? returnNotNullOrError(requestType.topic(), (T) m_newsDataHandler.handleHistoricalNewsArrayRequest(requestStr)) : (T) m_newsDataHandler.handleHistoricalNewsRequest(requestStr, (byte[]) data);
             case CANCEL_HISTORICAL_NEWS:
                 return (T) m_newsDataHandler.handleHistoricalNewsCancel(requestStr);
             case HISTORICAL_NEWS_TICK:
@@ -391,7 +391,7 @@ public class TwsService {
 
             // news article
             case REQUEST_NEWS_ARTICLE:
-                return (T) m_newsDataHandler.handleNewsArticleRequest(requestStr, (byte[]) data);
+                return withData ? (T) m_newsDataHandler.handleNewsArticleRequest(requestStr, (byte[]) data) : (T) returnError(topic);
             case CANCEL_NEWS_ARTICLE:
                 return (T) m_newsDataHandler.handleNewsArticleCancel(requestStr);
             case REQUEST_NEWS_ARTICLE_LONG_VALUE:
@@ -405,7 +405,7 @@ public class TwsService {
 
             // PnL
             case REQUEST_PNL:
-                return (T) m_pnlHandler.handlePnLRequest(requestStr, (byte[]) data);
+                return withData ? (T) m_pnlHandler.handlePnLRequest(requestStr, (byte[]) data) : (T) returnError(topic);
             case CANCEL_PNL:
                 return (T) m_pnlHandler.handlePnLCancel(requestStr);
             case PNL_TICK:
@@ -413,7 +413,7 @@ public class TwsService {
 
             // calculate implied volatility
             case CALCULATE_IMPLIED_VOLATILITY:
-                return (T) m_calcImplVolOptPriceHandler.handleCalculateRequest(requestStr, (byte[]) data, DdeRequestType.CALCULATE_IMPLIED_VOLATILITY);
+            	return withData ? (T) m_calcImplVolOptPriceHandler.handleCalculateRequest(requestStr, (byte[]) data, DdeRequestType.CALCULATE_IMPLIED_VOLATILITY) : (T) returnError(topic);
             case CANCEL_CALCULATE_IMPLIED_VOLATILITY:
                 return (T) m_calcImplVolOptPriceHandler.handleCalculateCancel(requestStr, DdeRequestType.CANCEL_CALCULATE_IMPLIED_VOLATILITY);
             case CALCULATE_IMPLIED_VOLATILITY_TICK:
@@ -421,7 +421,7 @@ public class TwsService {
 
             // calculate option price
             case CALCULATE_OPTION_PRICE:
-                return (T) m_calcImplVolOptPriceHandler.handleCalculateRequest(requestStr, (byte[]) data, DdeRequestType.CALCULATE_OPTION_PRICE);
+                return withData ? (T) m_calcImplVolOptPriceHandler.handleCalculateRequest(requestStr, (byte[]) data, DdeRequestType.CALCULATE_OPTION_PRICE) : (T) returnError(topic);
             case CANCEL_CALCULATE_OPTION_PRICE:
                 return (T) m_calcImplVolOptPriceHandler.handleCalculateCancel(requestStr, DdeRequestType.CANCEL_CALCULATE_OPTION_PRICE);
             case CALCULATE_OPTION_PRICE_TICK:
@@ -429,13 +429,14 @@ public class TwsService {
 
             // exercise options
             case EXERCISE_OPTIONS:
-                return (T) m_exerciseOptionsHandler.handleExerciseOptionsRequest(requestStr, (byte[]) data);
+                return withData ? (T) m_exerciseOptionsHandler.handleExerciseOptionsRequest(requestStr, (byte[]) data) : (T) returnError(topic);
             case EXERCISE_OPTIONS_TICK:
                 return (T) m_exerciseOptionsHandler.handleExerciseOptionsTickRequest(requestStr);
 
             // current time
             case REQ_CURRENT_TIME:
-                return (T) m_miscHandler.handleCurrentTimeRequest();
+                String ret = m_miscHandler.handleCurrentTimeRequest();
+                return withData ? (T) new byte[0] : (T) ret;
 
             // market rule
             case REQUEST_MARKET_RULE:
@@ -455,7 +456,7 @@ public class TwsService {
 
             // histogram data
             case REQUEST_HISTOGRAM_DATA:
-                return data == null ? (T) m_histogramDataHandler.handleHistogramDataArrayRequest(requestStr) : (T) m_histogramDataHandler.handleHistogramDataRequest(requestStr, (byte[]) data);
+                return data == null ? returnNotNullOrError(requestType.topic(), (T) m_histogramDataHandler.handleHistogramDataArrayRequest(requestStr)) : (T) m_histogramDataHandler.handleHistogramDataRequest(requestStr, (byte[]) data);
             case CANCEL_HISTOGRAM_DATA:
                 return (T) m_histogramDataHandler.handleHistogramDataCancel(requestStr);
             case HISTOGRAM_DATA_TICK:
@@ -467,7 +468,7 @@ public class TwsService {
             case REQUEST_FA_ERROR:
                 return (T) m_accountUpdatesMultiHandler.handleFARequestError(requestStr);
             case REPLACE_FA:
-                return withData ? (T) m_accountUpdatesMultiHandler.handleFAReplace(requestStr, (byte[]) data) : (T) m_accountUpdatesMultiHandler.handleFAReplaceStatus(requestStr);
+                return withData ? (T) m_accountUpdatesMultiHandler.handleFAReplace(requestStr, (byte[]) data) : returnNotNullOrError(requestType.topic(), (T) m_accountUpdatesMultiHandler.handleFAReplaceStatus(requestStr));
             case REPLACE_FA_ERROR:
                 return (T) m_accountUpdatesMultiHandler.handleFAReplaceError(requestStr);
 
@@ -481,7 +482,7 @@ public class TwsService {
 
             // historical schedule
             case REQUEST_HISTORICAL_SCHEDULE:
-                return (T) m_historicalScheduleHandler.handleHistoricalScheduleRequest(requestStr, (byte[]) data);
+                return withData ? (T) m_historicalScheduleHandler.handleHistoricalScheduleRequest(requestStr, (byte[]) data) : (T) returnError(topic);
             case CANCEL_HISTORICAL_SCHEDULE:
                 return (T) m_historicalScheduleHandler.handleHistoricalScheduleCancel(requestStr);
             case HISTORICAL_SCHEDULE_TICK:
@@ -498,6 +499,20 @@ public class TwsService {
         return withData ? null : (T) DdeRequestStatus.UNKNOWN.name();
     }
 
+    @SuppressWarnings("unchecked")
+    private <T> T returnNotNullOrError(String topic, T value) {
+        if (value == null) {
+            return (T) returnError(topic);
+        }
+        return (T) value;
+    }
+    
+    private String returnError(String topic) {
+        String errorText = "Error: topic " + topic + " cannot be requested such way";
+        System.out.println(errorText);
+        return errorText;
+    }
+    
     /** Method stops DDE advise loop */
     public void stopAdviseDde(String topic, String requestStr) {
         DdeRequestType requestType = DdeRequestType.getRequestType(topic);
