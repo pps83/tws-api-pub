@@ -140,7 +140,7 @@ End Sub
 Public Sub UpdateRealTimeBars(ByVal rtbTickerId As Long, ByVal rtbTime As Long, ByVal rtbOpen As Double, ByVal rtbHigh As Double, ByVal rtbLow As Double, ByVal rtbClose As Double, ByVal rtbVolume As Variant, ByVal rtbWAP As Variant, ByVal rtbCount As Long)
     
     rtbTickerId = rtbTickerId - ID_REALTIMEBARS
-    realtimeBarsTable(rtbTickerId, Col_TIME).value = Util.ConvertLongToDateStr(rtbTime)
+    realtimeBarsTable(rtbTickerId, Col_TIME).value = Util.ConvertLongStrToDateStr(CStr(rtbTime))
     realtimeBarsTable(rtbTickerId, Col_OPEN).value = rtbOpen
     realtimeBarsTable(rtbTickerId, Col_HIGH).value = rtbHigh
     realtimeBarsTable(rtbTickerId, Col_LOW).value = rtbLow

@@ -41,7 +41,7 @@ namespace TWSLib
 
         int TWSLib.IOrder.clientId { get { return data.ClientId; } set { data.ClientId = value; } }
 
-        long TWSLib.IOrder.permId { get { return data.PermId; } set { data.PermId = value; } }
+        int TWSLib.IOrder.permId { get { return (int)data.PermId; } set { data.PermId = value; } }
 
         string TWSLib.IOrder.action { get { return data.Action; } set { data.Action = value; } }
 
@@ -357,7 +357,7 @@ namespace TWSLib
         string TWSLib.IOrder.shareholder { get { return data.Shareholder; } set { data.Shareholder = value; } }
         bool TWSLib.IOrder.imbalanceOnly { get { return data.ImbalanceOnly; } set { data.ImbalanceOnly = value; } }
         bool TWSLib.IOrder.routeMarketableToBbo { get { return data.RouteMarketableToBbo; } set { data.RouteMarketableToBbo = value; } }
-        long TWSLib.IOrder.parentPermId { get { return data.ParentPermId; } set { data.ParentPermId = value; } }
+        int TWSLib.IOrder.parentPermId { get { return (int)data.ParentPermId; } set { data.ParentPermId = value; } }
         bool TWSLib.IOrder.usePriceMgmtAlgo { get { return data.UsePriceMgmtAlgo ?? false; } set { data.UsePriceMgmtAlgo = value; } }
         int TWSLib.IOrder.duration { get { return (int)data.Duration; } set { data.Duration = value; } }
         int TWSLib.IOrder.postToAts { get { return (int)data.PostToAts; } set { data.PostToAts = value; } }
@@ -373,5 +373,7 @@ namespace TWSLib
         string TWSLib.IOrder.bondAccruedInterest { get { return data.BondAccruedInterest; } set { data.BondAccruedInterest = value; } }
         bool TWSLib.IOrder.includeOvernight { get { return data.IncludeOvernight; } set { data.IncludeOvernight = value; } }
         int TWSLib.IOrder.manualOrderIndicator { get { return data.ManualOrderIndicator; } set { data.ManualOrderIndicator = value; } }
+        string TWSLib.IOrder.permIdStr { get { return data.PermId.ToString("G"); } set { data.PermId = long.Parse(value); } }
+        string TWSLib.IOrder.parentPermIdStr { get { return data.ParentPermId.ToString("G"); } set { data.ParentPermId = long.Parse(value); } }
     }
 }

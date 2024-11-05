@@ -147,7 +147,7 @@ End Sub
 
 ' process error
 Public Sub ProcessError(ByVal id As Long, ByVal errorTime As String, ByVal errorCode As Long, ByVal errorMsg As String)
-    OrderUtils.ProcessError orderStatusTable, id, errorime, errorCode, errorMsg
+    OrderUtils.ProcessError orderStatusTable, id, errorTime, errorCode, errorMsg
 End Sub
 
 Private Sub SmartComboRoutingParams_Click()

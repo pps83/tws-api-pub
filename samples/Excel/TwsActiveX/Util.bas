@@ -313,14 +313,13 @@ Public Function SetNonEmptyValue(tableValue As Variant, defaultValue As Variant)
     End If
 End Function
 
-' convert long value to date
-Public Function ConvertLongToDateStr(ByVal lSec As Long) As String
+' convert string value as long to date
+Public Function ConvertLongStrToDateStr(ByVal longTimeStr As String) As String
     Dim tz As TIME_ZONE_INFORMATION
-    
-    If lSec > 0 Then
-        ConvertLongToDateStr = str(DateAdd("s", -(tz.Bias + tz.DaylightBias * IIf(GetTimeZoneInformation(tz) = 2, 1, 0)) * 60, DateAdd("s", lSec, DateSerial(1970, 1, 1))))
+    If longTimeStr <> STR_EMPTY Then
+        ConvertLongStrToDateStr = Format(DateAdd("s", -(tz.Bias + tz.DaylightBias * IIf(GetTimeZoneInformation(tz) = 2, 1, 0)) * 60, DateAdd("s", longTimeStr, DateSerial(1970, 1, 1))), "yyyy-mm-dd Hh:Nn:Ss")
     Else
-        ConvertLongToDateStr = STR_EMPTY
+        ConvertLongStrToDateStr = STR_EMPTY
     End If
 End Function
 

@@ -134,7 +134,7 @@ End Sub
 
 Public Sub TickByTickAllLast(ByVal reqId As Long, ByVal tickType As Long, ByVal time As String, ByVal price As Double, ByVal Size As Variant, ByVal tickAttribLast As TWSLib.ITickAttribLast, ByVal Exchange As String, ByVal specialConditions As String)
     reqId = reqId - ID_TICKBYTICKDATA
-    tickByTickTable(reqId, Col_TIME).value = Format(DateAdd("s", CLng(time), "01/01/1970"), "yyyy-mm-dd Hh:Nn:Ss")
+    tickByTickTable(reqId, Col_TIME).value = Util.ConvertLongStrToDateStr(time)
     tickByTickTable(reqId, Col_PRICE).value = price
     tickByTickTable(reqId, Col_SIZE).value = Util.DecimalToString(Size)
     tickByTickTable(reqId, Col_BIDPRICE).value = STR_EMPTY
@@ -156,7 +156,7 @@ End Sub
 
 Public Sub TickByTickBidAsk(ByVal reqId As Long, ByVal time As String, ByVal bidPrice As Double, ByVal askPrice As Double, ByVal bidSize As Variant, ByVal askSize As Variant, ByVal tickAttribBidAsk As TWSLib.ITickAttribBidAsk)
     reqId = reqId - ID_TICKBYTICKDATA
-    tickByTickTable(reqId, Col_TIME).value = Format(DateAdd("s", CLng(time), "01/01/1970"), "yyyy-mm-dd Hh:Nn:Ss")
+    tickByTickTable(reqId, Col_TIME).value = Util.ConvertLongStrToDateStr(time)
     tickByTickTable(reqId, Col_PRICE).value = STR_EMPTY
     tickByTickTable(reqId, Col_SIZE).value = STR_EMPTY
     tickByTickTable(reqId, Col_BIDPRICE).value = bidPrice
@@ -174,7 +174,7 @@ End Sub
 
 Public Sub TickByTickMidPoint(ByVal reqId As Long, ByVal time As String, ByVal midPoint As Double)
     reqId = reqId - ID_TICKBYTICKDATA
-    tickByTickTable(reqId, Col_TIME).value = Format(DateAdd("s", CLng(time), "01/01/1970"), "yyyy-mm-dd Hh:Nn:Ss")
+    tickByTickTable(reqId, Col_TIME).value = Util.ConvertLongStrToDateStr(time)
     tickByTickTable(reqId, Col_PRICE).value = STR_EMPTY
     tickByTickTable(reqId, Col_SIZE).value = STR_EMPTY
     tickByTickTable(reqId, Col_BIDPRICE).value = STR_EMPTY

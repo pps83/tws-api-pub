@@ -104,7 +104,7 @@ End Sub
 '=================
 ' current time
 Public Sub UpdateCurrentTime(ByVal time As Long)
-    Range(CELL_CURRENT_TIME).value = Util.ConvertLongToDateStr(time)
+    Range(CELL_CURRENT_TIME).value = Util.ConvertLongStrToDateStr(CStr(time))
 End Sub
 
 Public Sub SetDisconnected()

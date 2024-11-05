@@ -205,7 +205,7 @@ Sub UpdateOpenOrder(orderId As Long, contract As TWSLib.IContract, order As TWSL
         orderDescriptionTable(rowId, Col_ORDERTYPE).value = .orderType
         orderDescriptionTable(rowId, Col_LMTPRICE).value = Util.DblMaxStr(.lmtPrice)
         orderDescriptionTable(rowId, Col_AUXPRICE).value = Util.DblMaxStr(.auxPrice)
-        orderStatusTable(rowId, Col_PERMID).value = .permId
+        orderStatusTable(rowId, Col_PERMID).value = .permIdStr
 
 
         ' extended order attributes
@@ -338,7 +338,7 @@ Sub UpdateOpenOrder(orderId As Long, contract As TWSLib.IContract, order As TWSL
 End Sub
 
 ' update order status
-Public Sub UpdateOrderStatus(orderId As Long, status As String, filled As Variant, remaining As Variant, avgFillPrice As Double, parentId As Long, permId As LongPtr, lastFillPrice As Double)
+Public Sub UpdateOrderStatus(orderId As Long, status As String, filled As Variant, remaining As Variant, avgFillPrice As Double, parentId As Long, permId As String, lastFillPrice As Double)
     ' find row to update by using orderId
     Dim id As Long
     id = OrderUtils.FindOrderRowIndexByPermId(permId, orderStatusTable)

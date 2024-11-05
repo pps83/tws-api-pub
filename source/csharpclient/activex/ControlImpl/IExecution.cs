@@ -18,7 +18,7 @@ namespace TWSLib
         [DispId(3)]
         int clientId { get; }
         [DispId(4)]
-        long permId { get; }
+        int permId { get; }
         [DispId(5)]
         string time { get; }
         [DispId(6)]
@@ -49,5 +49,7 @@ namespace TWSLib
         string lastLiquidity { get; }
         [DispId(19)]
         bool pendingPriceRevision { get; }
+        [DispId(20)]
+        string permIdStr { get; }
     }
 }

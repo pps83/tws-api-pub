@@ -212,10 +212,10 @@ Public Function FindOrderRowIndex(orderId As Long, orderStatusTable As Range) As
     FindOrderRowIndex = 0
 End Function
 
-Public Function FindOrderRowIndexByPermId(permId As LongPtr, orderStatusTable As Range) As Long
+Public Function FindOrderRowIndexByPermId(permId As String, orderStatusTable As Range) As Long
     Dim i As Long
     For i = 1 To orderStatusTable.Rows.Count
-        If CLng(orderStatusTable(i, OrderStatusColumns.Col_PERMID)) = permId Then
+        If CLng(orderStatusTable(i, OrderStatusColumns.Col_PERMID)) = CLng(permId) Then
             FindOrderRowIndexByPermId = i
             Exit Function
         End If

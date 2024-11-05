@@ -17,7 +17,7 @@ namespace TWSLib
         [DispId(2)]
         int clientId { get; set; }
         [DispId(3)]
-        long permId { get; set; }
+        int permId { get; set; }
         [DispId(4)]
         string action { get; set; }
         [DispId(5)]
@@ -330,7 +330,7 @@ namespace TWSLib
         bool routeMarketableToBbo { get; set; }
 
         [DispId(183)]
-        long parentPermId { get; set; }
+        int parentPermId { get; set; }
 
         [DispId(184)]
         bool usePriceMgmtAlgo { get; set; }
@@ -376,5 +376,12 @@ namespace TWSLib
 
         [DispId(198)]
         int manualOrderIndicator { get; set; }
+
+        [DispId(199)]
+        string permIdStr { get; set; }
+
+        [DispId(200)]
+        string parentPermIdStr { get; set; }
+
     }
 }

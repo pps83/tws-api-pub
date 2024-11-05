@@ -1123,10 +1123,10 @@ namespace TWSLib
         public delegate void openOrder2Delegate(int id, string action, double quantity, string orderType, double lmtPrice, double auxPrice, string tif, string ocaGroup, string account, string openClose, int origin, string orderRef, int clientId);
         public event openOrder2Delegate openOrder2;
 
-        public delegate void openOrder3Delegate(int id, string symbol, string secType, string lastTradeDate, double strike, string right, string exchange, string currency, string localSymbol, string action, double quantity, string orderType, double lmtPrice, double auxPrice, string tif, string ocaGroup, string account, string openClose, int origin, string orderRef, int clientId, long permId, string sharesAllocation, string faGroup, string faMethod, string faPercentage, /* deprecated */ string faProfile, string goodAfterTime, string goodTillDate);
+        public delegate void openOrder3Delegate(int id, string symbol, string secType, string lastTradeDate, double strike, string right, string exchange, string currency, string localSymbol, string action, double quantity, string orderType, double lmtPrice, double auxPrice, string tif, string ocaGroup, string account, string openClose, int origin, string orderRef, int clientId, int permId, string sharesAllocation, string faGroup, string faMethod, string faPercentage, /* deprecated */ string faProfile, string goodAfterTime, string goodTillDate);
         public event openOrder3Delegate openOrder3;
 
-        public delegate void openOrder4Delegate(int id, string symbol, string secType, string lastTradeDate, double strike, string right, string exchange, string currency, string localSymbol, string action, double quantity, string orderType, double lmtPrice, double auxPrice, string tif, string ocaGroup, string account, string openClose, int origin, string orderRef, int clientId, long permId, string sharesAllocation, string faGroup, string faMethod, string faPercentage, /* deprecated */ string faProfile, string goodAfterTime, string goodTillDate, int ocaType, string rule80A, string settlingFirm, int allOrNone, int minQty, double percentOffset, int eTradeOnly, int firmQuoteOnly, double nbboPriceCap, int auctionStrategy, double startingPrice, double stockRefPrice, double delta, double stockRangeLower, double stockRangeUpper, int blockOrder, int sweepToFill, int ignoreRth, int hidden, double discretionaryAmt, int displaySize, int parentId, int triggerMethod, int shortSaleSlot, string designatedLocation, double volatility, int volatilityType, string deltaNeutralOrderType, double deltaNeutralAuxPrice, int continuousUpdate, int referencePriceType, double trailStopPrice, double basisPoints, int basisPointsType, string legsStr, int scaleInitLevelSize, int scaleSubsLevelSize, double scalePriceIncrement);
+        public delegate void openOrder4Delegate(int id, string symbol, string secType, string lastTradeDate, double strike, string right, string exchange, string currency, string localSymbol, string action, double quantity, string orderType, double lmtPrice, double auxPrice, string tif, string ocaGroup, string account, string openClose, int origin, string orderRef, int clientId, int permId, string sharesAllocation, string faGroup, string faMethod, string faPercentage, /* deprecated */ string faProfile, string goodAfterTime, string goodTillDate, int ocaType, string rule80A, string settlingFirm, int allOrNone, int minQty, double percentOffset, int eTradeOnly, int firmQuoteOnly, double nbboPriceCap, int auctionStrategy, double startingPrice, double stockRefPrice, double delta, double stockRangeLower, double stockRangeUpper, int blockOrder, int sweepToFill, int ignoreRth, int hidden, double discretionaryAmt, int displaySize, int parentId, int triggerMethod, int shortSaleSlot, string designatedLocation, double volatility, int volatilityType, string deltaNeutralOrderType, double deltaNeutralAuxPrice, int continuousUpdate, int referencePriceType, double trailStopPrice, double basisPoints, int basisPointsType, string legsStr, int scaleInitLevelSize, int scaleSubsLevelSize, double scalePriceIncrement);
         public event openOrder4Delegate openOrder4;
 
         public delegate void openOrderExDelegate(int orderId, IContract contract, IOrder order, IOrderState orderState);
@@ -1189,7 +1189,7 @@ namespace TWSLib
                                 order.Origin,
                                 order.OrderRef,
                                 order.ClientId,
-                                order.PermId,
+                                (int)order.PermId,
                                 "", // deprecated sharesAllocation
                                 order.FaGroup,
                                 order.FaMethod,
@@ -1223,7 +1223,7 @@ namespace TWSLib
                                 order.Origin,
                                 order.OrderRef,
                                 order.ClientId,
-                                order.PermId,
+                                (int)order.PermId,
                                 "", // deprecated sharesAllocation
                                 order.FaGroup,
                                 order.FaMethod,
@@ -1308,30 +1308,37 @@ namespace TWSLib
                 sc.Post(state => t_nextValidId(orderId), null);
         }
 
-        public delegate void permIdDelegate(int id, long permId);
+        public delegate void permIdDelegate(int id, int permId);
         public event permIdDelegate permId;
 
-        public delegate void errMsgDelegate(int id, string errorTime, int errorCode, string errorMsg, string advacedOrderRejectJson);
+        public delegate void errMsgDelegate(int id, int errorCode, string errorMsg, string advacedOrderRejectJson);
         public event errMsgDelegate errMsg;
+        public delegate void errMsg2Delegate(int id, string errorTime, int errorCode, string errorMsg, string advacedOrderRejectJson);
+        public event errMsg2Delegate errMsg2;
+
         void EWrapper.error(Exception e)
         {
             var t_errMsg = this.errMsg;
             if (t_errMsg != null)
-                sc.Post(state => t_errMsg(-1, "", -1, e.Message, ""), null);
+                sc.Post(state => t_errMsg(-1, -1, e.Message, ""), null);
         }
 
         void EWrapper.error(string str)
         {
             var t_errMsg = this.errMsg;
             if (t_errMsg != null)
-                sc.Post(state => t_errMsg(-1, "", -1, str, ""), null);
+                sc.Post(state => t_errMsg(-1, -1, str, ""), null);
         }
 
         void EWrapper.error(int id, long errorTime, int errorCode, string errorMsg, string advancedOrderRejectJson)
         {
             var t_errMsg = this.errMsg;
             if (t_errMsg != null)
-                sc.Post(state => t_errMsg(id, Util.UnixMilliSecondsToString(errorTime, "yyyyMMdd-HH:mm:ss"), errorCode, errorMsg, advancedOrderRejectJson), null);
+                sc.Post(state => t_errMsg(id, errorCode, errorMsg, advancedOrderRejectJson), null);
+
+            var t_errMsg2 = this.errMsg2;
+            if (t_errMsg2 != null)
+                sc.Post(state => t_errMsg2(id, errorTime.ToString("G"), errorCode, errorMsg, advancedOrderRejectJson), null);
         }
 
 
@@ -1366,13 +1373,19 @@ namespace TWSLib
                 sc.Post(state => t_updatePortfolioEx((ComContract)contract, position, marketPrice, marketValue, averageCost, unrealizedPNL, realizedPNL, accountName), null);
         }
 
-        public delegate void orderStatusDelegate(int id, string status, object filled, object remaining, double avgFillPrice, long permId, int parentId, double lastFillPrice, int clientId, string whyHeld, double mktCapPrice);
+        public delegate void orderStatusDelegate(int id, string status, object filled, object remaining, double avgFillPrice, int permId, int parentId, double lastFillPrice, int clientId, string whyHeld, double mktCapPrice);
         public event orderStatusDelegate orderStatus;
+        public delegate void orderStatus2Delegate(int id, string status, object filled, object remaining, double avgFillPrice, string permId, int parentId, double lastFillPrice, int clientId, string whyHeld, double mktCapPrice);
+        public event orderStatus2Delegate orderStatus2;
         void EWrapper.orderStatus(int orderId, string status, decimal filled, decimal remaining, double avgFillPrice, long permId, int parentId, double lastFillPrice, int clientId, string whyHeld, double mktCapPrice)
         {
             var t_orderStatus = this.orderStatus;
             if (t_orderStatus != null)
-                sc.Post(state => t_orderStatus(orderId, status, filled, remaining, avgFillPrice, permId, parentId, lastFillPrice, clientId, whyHeld, mktCapPrice), null);
+                sc.Post(state => t_orderStatus(orderId, status, filled, remaining, avgFillPrice, (int)permId, parentId, lastFillPrice, clientId, whyHeld, mktCapPrice), null);
+
+            var t_orderStatus2 = this.orderStatus2;
+            if (t_orderStatus2 != null)
+                sc.Post(state => t_orderStatus2(orderId, status, filled, remaining, avgFillPrice, permId.ToString("G"), parentId, lastFillPrice, clientId, whyHeld, mktCapPrice), null);
         }
 
         public delegate void contractDetailsDelegate(string symbol, string secType, string lastTradeDate, double strike, string right, string exchange, string currency, string localSymbol, string marketName, string tradingClass, int conId, double minTick, int priceMagnifier, string multiplier, string orderTypes, string validExchanges);
@@ -1407,7 +1420,7 @@ namespace TWSLib
                 sc.Post(state => t_contractDetailsEx(reqId, (ComContractDetails)contractDetails), null);
         }
 
-        public delegate void execDetailsDelegate(int id, string symbol, string secType, string lastTradeDate, double strike, string right, string cExchange, string currency, string localSymbol, string execId, string time, string acctNumber, string eExchange, string side, double shares, double price, long permId, int clientId, int isLiquidation, string lastLiquidity);
+        public delegate void execDetailsDelegate(int id, string symbol, string secType, string lastTradeDate, double strike, string right, string cExchange, string currency, string localSymbol, string execId, string time, string acctNumber, string eExchange, string side, double shares, double price, int permId, int clientId, int isLiquidation, string lastLiquidity);
         public event execDetailsDelegate execDetails;
 
         public delegate void execDetailsExDelegate(int reqId, IContract contract, IExecution execution);
@@ -1433,7 +1446,7 @@ namespace TWSLib
                                 execution.Side,
                                 Decimal.ToDouble(execution.Shares),
                                 execution.Price,
-                                execution.PermId,
+                                (int)execution.PermId,
                                 execution.ClientId,
                                 execution.Liquidation,
                                 execution.LastLiquidity.ToString()), null);
@@ -2156,14 +2169,14 @@ namespace TWSLib
                 sc.Post(state => tmp(reqId, time.ToString("G"), midPoint), null);
         }
 
-        public delegate void OrderBoundDelegate(long permId, int clientId, int orderId);
+        public delegate void OrderBoundDelegate(string permId, int clientId, int orderId);
         public event OrderBoundDelegate orderBound;
         void EWrapper.orderBound(long permId, int clientId, int orderId)
         {
             var tmp = this.orderBound;
 
             if (tmp != null)
-                sc.Post(state => tmp(permId, clientId, orderId), null);
+                sc.Post(state => tmp(permId.ToString("G"), clientId, orderId), null);
         }
 
         public delegate void completedOrderDelegate(IContract contract, IOrder order, IOrderState orderState);

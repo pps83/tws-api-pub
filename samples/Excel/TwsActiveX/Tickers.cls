@@ -445,8 +445,8 @@ Private Sub RepaintMktDataRow(ByVal i As Long)
     With arMktData(i)
         ' all
         
-        If tickerDataTable(i, Col_LASTTIMESTAMP).value <> Util.ConvertLongToDateStr(Val(.LastTimeStamp)) Then
-            tickerDataTable(i, Col_LASTTIMESTAMP).value = Util.ConvertLongToDateStr(Val(.LastTimeStamp))
+        If tickerDataTable(i, Col_LASTTIMESTAMP).value <> Util.ConvertLongStrToDateStr(.LastTimeStamp) Then
+            tickerDataTable(i, Col_LASTTIMESTAMP).value = Util.ConvertLongStrToDateStr(.LastTimeStamp)
         End If
         If tickerDataTable(i, Col_BIDPRICE).value <> .bidPrice Then
             tickerDataTable(i, Col_BIDPRICE).value = .bidPrice

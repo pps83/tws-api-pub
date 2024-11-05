@@ -103,9 +103,9 @@ namespace TWSLib
         /**
          * @brief The TWS order identifier.
          */
-        long PermId
+        int PermId
         {
-            get { return data != null ? data.PermId : default(long); }
+            get { return data != null ? (int)data.PermId : default(int); }
             set { if (data != null) data.PermId = value; }
         }
 
@@ -221,7 +221,7 @@ namespace TWSLib
             get { return ClientId; }
         }
 
-        long TWSLib.IExecution.permId
+        int TWSLib.IExecution.permId
         {
             get { return PermId; }
         }
@@ -310,5 +310,11 @@ namespace TWSLib
         {
             get { return PendingPriceRevision; }
         }
+
+        string TWSLib.IExecution.permIdStr
+        {
+            get { return PermId.ToString("G"); }
+        }
+
     }
 }

@@ -124,7 +124,7 @@ Public Sub UpdateExecution(ByVal orderId As Long, ByVal contract As TWSLib.ICont
             executionsTable(rowId, Col_CUMQTY).value = Util.DecimalToString(.cumQty)
             executionsTable(rowId, Col_PRICE).value = .price
             executionsTable(rowId, Col_AVGPRICE).value = .avgPrice
-            executionsTable(rowId, Col_PERMID).value = .permId
+            executionsTable(rowId, Col_PERMID).value = .permIdStr
             executionsTable(rowId, Col_LIQUIDATION).value = .liquidation
             executionsTable(rowId, Col_CLIENTID).value = .clientId
             executionsTable(rowId, Col_ORDERREF).value = .orderRef

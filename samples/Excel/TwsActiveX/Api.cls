@@ -54,9 +54,12 @@ Private Sub m_Tws_connectionClosed()
 End Sub
 
 ' error
-Private Sub m_Tws_errMsg(ByVal id As Long, ByVal errorTime As String, ByVal errorCode As Long, ByVal errorMsg As String, ByVal advancedOrderRejectJson As String)
+Private Sub m_Tws_errMsg2(ByVal id As Long, ByVal errorTimeIn As String, ByVal errorCode As Long, ByVal errorMsg As String, ByVal advancedOrderRejectJson As String)
     On Error Resume Next
    
+    Dim errorTime As String
+    errorTime = Util.ConvertLongStrToDateStr(Left(errorTimeIn, Len(errorTimeIn) - 3))
+    
     ' log error message
     Log.LogMessage id, errorTime, errorCode, errorMsg, advancedOrderRejectJson
     
@@ -171,7 +174,7 @@ End Sub
 '-----------------------------
 ' orders events
 '-----------------------------
-Private Sub m_Tws_orderStatus(ByVal id As Long, ByVal status As String, ByVal filled As Variant, ByVal remaining As Variant, ByVal avgFillPrice As Double, ByVal permId As LongPtr, ByVal parentId As Long, ByVal lastFillPrice As Double, ByVal clientId As Long, ByVal whyHeld As String, ByVal mktCapPrice As Double)
+Private Sub m_Tws_orderStatus2(ByVal id As Long, ByVal status As String, ByVal filled As Variant, ByVal remaining As Variant, ByVal avgFillPrice As Double, ByVal permId As String, ByVal parentId As Long, ByVal lastFillPrice As Double, ByVal clientId As Long, ByVal whyHeld As String, ByVal mktCapPrice As Double)
     On Error Resume Next
     ' update Orders sheet data
         
@@ -560,3 +563,4 @@ Private Sub m_Tws_userInfo(ByVal reqId As Long, ByVal whiteBrandingId As String)
     On Error Resume Next
     Account.UserInfo reqId, whiteBrandingId
 End Sub
+

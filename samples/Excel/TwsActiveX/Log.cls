@@ -36,9 +36,6 @@ Public Sub LogMessage(ByVal id As Long, ByVal errorTime As String, ByVal errorCo
     logTable(rowId, Col_MSGTEXT).value = errorMsg
     logTable(rowId, Col_MSGADVANCEDORDERREJECTJSON).value = advancedOrderRejectJson
     
-    ' current time
-    logTable(rowId, Col_MSGTIME).value = Now
-    
     rowId = rowId + 1
     
     If rowId = logTable.Rows.Count Then rowId = 1
