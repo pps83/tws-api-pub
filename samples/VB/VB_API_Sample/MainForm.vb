@@ -3767,6 +3767,35 @@ Friend Class MainForm
             appendValidDoubleValue(Utils.ListType.ServerResponses, "minCommission", orderState.MinCommission)
             appendValidDoubleValue(Utils.ListType.ServerResponses, "maxCommission", orderState.MaxCommission)
             appendNonEmptyString(Utils.ListType.ServerResponses, "commissionCurrency", orderState.CommissionCurrency)
+
+            appendNonEmptyString(Utils.ListType.ServerResponses, "marginCurrency", orderState.MarginCurrency)
+            appendValidDoubleValue(Utils.ListType.ServerResponses, "initMarginBeforeOutsideRTH", orderState.InitMarginBeforeOutsideRTH)
+            appendValidDoubleValue(Utils.ListType.ServerResponses, "maintMarginBeforeOutsideRTH", orderState.MaintMarginBeforeOutsideRTH)
+            appendValidDoubleValue(Utils.ListType.ServerResponses, "equityWithLoanBeforeOutsideRTH", orderState.EquityWithLoanBeforeOutsideRTH)
+            appendValidDoubleValue(Utils.ListType.ServerResponses, "initMarginChangeOutsideRTH", orderState.InitMarginChangeOutsideRTH)
+            appendValidDoubleValue(Utils.ListType.ServerResponses, "maintMarginChangeOutsideRTH", orderState.MaintMarginChangeOutsideRTH)
+            appendValidDoubleValue(Utils.ListType.ServerResponses, "equityWithLoanChangeOutsideRTH", orderState.EquityWithLoanChangeOutsideRTH)
+            appendValidDoubleValue(Utils.ListType.ServerResponses, "initMarginAfterOutsideRTH", orderState.InitMarginAfterOutsideRTH)
+            appendValidDoubleValue(Utils.ListType.ServerResponses, "maintMarginAfterOutsideRTH", orderState.MaintMarginAfterOutsideRTH)
+            appendValidDoubleValue(Utils.ListType.ServerResponses, "equityWithLoanAfterOutsideRTH", orderState.EquityWithLoanAfterOutsideRTH)
+            appendNonEmptyString(Utils.ListType.ServerResponses, "suggestedSize", Util.DecimalMaxString(orderState.SuggestedSize))
+            appendNonEmptyString(Utils.ListType.ServerResponses, "rejectReason", orderState.RejectReason)
+
+            Dim orderAllocations = orderState.OrderAllocations
+            If (Not orderAllocations Is Nothing And orderAllocations.Count > 0) Then
+                m_utils.addListItem(Utils.ListType.ServerResponses, "  orderAllocations={")
+                For Each orderAllocation In orderAllocations
+                    appendNonEmptyString(Utils.ListType.ServerResponses, "  account", orderAllocation.Account)
+                    appendNonEmptyString(Utils.ListType.ServerResponses, "  position", Util.DecimalMaxString(orderAllocation.Position))
+                    appendNonEmptyString(Utils.ListType.ServerResponses, "  positionDesired", Util.DecimalMaxString(orderAllocation.PositionDesired))
+                    appendNonEmptyString(Utils.ListType.ServerResponses, "  positionAfter", Util.DecimalMaxString(orderAllocation.PositionAfter))
+                    appendNonEmptyString(Utils.ListType.ServerResponses, "  desiredAllocQty", Util.DecimalMaxString(orderAllocation.DesiredAllocQty))
+                    appendNonEmptyString(Utils.ListType.ServerResponses, "  allowedAllocQty", Util.DecimalMaxString(orderAllocation.AllowedAllocQty))
+                    appendBooleanFlag(Utils.ListType.ServerResponses, "  isMonetary", orderAllocation.IsMonetary)
+                Next
+                m_utils.addListItem(Utils.ListType.ServerResponses, "  }")
+            End If
+
             appendNonEmptyString(Utils.ListType.ServerResponses, "warningText", orderState.WarningText)
         End If
 

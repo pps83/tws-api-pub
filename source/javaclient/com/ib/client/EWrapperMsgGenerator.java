@@ -1006,6 +1006,29 @@ public class EWrapperMsgGenerator {
             Util.appendValidDoubleValue(sb, "minCommission", orderState.minCommission());
             Util.appendValidDoubleValue(sb, "maxCommission", orderState.maxCommission());
             Util.appendNonEmptyString(sb, "commissionCurrency", orderState.commissionCurrency());
+            Util.appendNonEmptyString(sb, "marginCurrency", orderState.marginCurrency());
+            Util.appendValidDoubleValue(sb, "initMarginBeforeOutsideRTH", orderState.initMarginBeforeOutsideRTH());
+            Util.appendValidDoubleValue(sb, "maintMarginBeforeOutsideRTH", orderState.maintMarginBeforeOutsideRTH());
+            Util.appendValidDoubleValue(sb, "equityWithLoanBeforeOutsideRTH", orderState.equityWithLoanBeforeOutsideRTH());
+            Util.appendValidDoubleValue(sb, "initMarginChangeOutsideRTH", orderState.initMarginChangeOutsideRTH());
+            Util.appendValidDoubleValue(sb, "maintMarginChangeOutsideRTH", orderState.maintMarginChangeOutsideRTH());
+            Util.appendValidDoubleValue(sb, "equityWithLoanChangeOutsideRTH", orderState.equityWithLoanChangeOutsideRTH());
+            Util.appendValidDoubleValue(sb, "initMarginAfterOutsideRTH", orderState.initMarginAfterOutsideRTH());
+            Util.appendValidDoubleValue(sb, "maintMarginAfterOutsideRTH", orderState.maintMarginAfterOutsideRTH());
+            Util.appendValidDoubleValue(sb, "equityWithLoanAfterOutsideRTH", orderState.equityWithLoanAfterOutsideRTH());
+            Util.appendNonEmptyString(sb, "suggestedSize", orderState.suggestedSize().toString());
+            Util.appendNonEmptyString(sb, "rejectReason", orderState.rejectReason());
+
+            if (orderState.orderAllocations().size() > 0) {
+                sb.append(" orderAllocations={");
+                for (OrderAllocation orderAllocation : orderState.orderAllocations()) {
+                    sb.append(orderAllocation).append(";");
+                }
+                if (!orderState.orderAllocations().isEmpty()) {
+                    sb.setLength(sb.length() - 1);
+                }
+                sb.append('}');
+            }
             Util.appendNonEmptyString(sb, "warningText", orderState.warningText());
         }
         

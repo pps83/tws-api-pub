@@ -147,5 +147,6 @@ namespace IBApi
         public const int MIN_SERVER_VER_CME_TAGGING_FIELDS = 192;
         public const int MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER = 193;
         public const int MIN_SERVER_VER_ERROR_TIME = 194;
+        public const int MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS = 195;
     }
 }

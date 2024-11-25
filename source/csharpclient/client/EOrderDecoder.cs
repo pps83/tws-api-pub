@@ -634,6 +634,39 @@ namespace IBApi
                 orderState.MinCommission = eDecoder.ReadDoubleMax();
                 orderState.MaxCommission = eDecoder.ReadDoubleMax();
                 orderState.CommissionCurrency = eDecoder.ReadString();
+                if (serverVersion >= MinServerVer.MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS)
+                {
+                    orderState.MarginCurrency = eDecoder.ReadString();
+                    orderState.InitMarginBeforeOutsideRTH = eDecoder.ReadDoubleMax();
+                    orderState.MaintMarginBeforeOutsideRTH = eDecoder.ReadDoubleMax();
+                    orderState.EquityWithLoanBeforeOutsideRTH = eDecoder.ReadDoubleMax();
+                    orderState.InitMarginChangeOutsideRTH = eDecoder.ReadDoubleMax();
+                    orderState.MaintMarginChangeOutsideRTH = eDecoder.ReadDoubleMax();
+                    orderState.EquityWithLoanChangeOutsideRTH = eDecoder.ReadDoubleMax();
+                    orderState.InitMarginAfterOutsideRTH = eDecoder.ReadDoubleMax();
+                    orderState.MaintMarginAfterOutsideRTH = eDecoder.ReadDoubleMax();
+                    orderState.EquityWithLoanAfterOutsideRTH = eDecoder.ReadDoubleMax();
+                    orderState.SuggestedSize = eDecoder.ReadDecimal();
+                    orderState.RejectReason = eDecoder.ReadString();
+
+                    var orderAllocationsCount = eDecoder.ReadInt();
+                    if (orderAllocationsCount > 0)
+                    {
+                        orderState.OrderAllocations = new List<OrderAllocation>(orderAllocationsCount);
+                        for (var i = 0; i < orderAllocationsCount; ++i)
+                        {
+                            var orderAllocation = new OrderAllocation();
+                            orderAllocation.Account = eDecoder.ReadString();
+                            orderAllocation.Position = eDecoder.ReadDecimal();
+                            orderAllocation.PositionDesired = eDecoder.ReadDecimal();
+                            orderAllocation.PositionAfter = eDecoder.ReadDecimal();
+                            orderAllocation.DesiredAllocQty = eDecoder.ReadDecimal();
+                            orderAllocation.AllowedAllocQty = eDecoder.ReadDecimal();
+                            orderAllocation.IsMonetary = eDecoder.ReadBoolFromInt();
+                            orderState.OrderAllocations.Add(orderAllocation);
+                        }
+                    }
+                }
                 orderState.WarningText = eDecoder.ReadString();
             }
         }

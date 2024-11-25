@@ -225,8 +225,40 @@ namespace Samples
                 ", FAGroup: " + order.FaGroup + ", FAMethod: " + order.FaMethod + ", CustAcct: " + order.CustomerAccount + ", ProfCust: " + order.ProfessionalCustomer +
                 ", BondAccruedInterest: " + order.BondAccruedInterest + ", IncludeOvernight: " + order.IncludeOvernight + ", ExtOperator: " + order.ExtOperator + 
                 ", ManualOrderIndicator: " + Util.IntMaxString(order.ManualOrderIndicator));
+
+
+            if (order.WhatIf)
+            {
+                Console.WriteLine("WhatIf. InitMarginBefore: " + orderState.InitMarginBefore + ", MaintMarginBefore: " + orderState.MaintMarginBefore + ", EquityWithLoanBefore: " + orderState.EquityWithLoanBefore +
+                    ", InitMarginChange: " + orderState.InitMarginChange + ", MaintMarginChange: " + orderState.MaintMarginChange + ", EquityWithLoanChange: " + orderState.EquityWithLoanChange +
+                    ", InitMarginAfter: " + orderState.InitMarginAfter + ", MaintMarginAfter: " + orderState.MaintMarginAfter + ", EquityWithLoanAfter: " + orderState.EquityWithLoanAfter +
+                    ", Commission: " + Util.DoubleMaxString(orderState.Commission) + ", MinCommission: " + Util.DoubleMaxString(orderState.MinCommission) + ", MaxCommission: " + Util.DoubleMaxString(orderState.MaxCommission) +
+                    ", CommissionCurrency: " + orderState.CommissionCurrency + ", MarginCurrency: " + orderState.MarginCurrency +
+                    ", InitMarginBeforeOutsideRTH: " + Util.DoubleMaxString(orderState.InitMarginBeforeOutsideRTH) + ", MaintMarginBeforeOutsideRTH: " + Util.DoubleMaxString(orderState.MaintMarginBeforeOutsideRTH) + ", EquityWithLoanBeforeOutsideRTH: " + Util.DoubleMaxString(orderState.EquityWithLoanBeforeOutsideRTH) +
+                    ", InitMarginChangeOutsideRTH: " + Util.DoubleMaxString(orderState.InitMarginChangeOutsideRTH) + ", MaintMarginChangeOutsideRTH: " + Util.DoubleMaxString(orderState.MaintMarginChangeOutsideRTH) + ", EquityWithLoanChangeOutsideRTH: " + Util.DoubleMaxString(orderState.EquityWithLoanChangeOutsideRTH) +
+                    ", InitMarginAfterOutsideRTH: " + Util.DoubleMaxString(orderState.InitMarginAfterOutsideRTH) + ", MaintMarginAfterOutsideRTH: " + Util.DoubleMaxString(orderState.MaintMarginAfterOutsideRTH) + ", EquityWithLoanAfterOutsideRTH: " + Util.DoubleMaxString(orderState.EquityWithLoanAfterOutsideRTH) +
+                    ", SuggestedSize: " + Util.DecimalMaxString(orderState.SuggestedSize) + ", RejectReason: " + orderState.RejectReason + ", WarningText: " + orderState.WarningText);
+                printOrderAllocationsList(orderState.OrderAllocations);
+            }
+
         }
         //! [openorder]
+
+        public void printOrderAllocationsList(List<OrderAllocation> orderAllocationList)
+        {
+            if (orderAllocationList != null && orderAllocationList.Count > 0)
+            {
+                Console.Write("\tOrderAllocationList: {");
+                foreach (OrderAllocation orderAllocation in orderAllocationList)
+                {
+                    Console.Write("Account: " + orderAllocation.Account + ", Position: " + Util.DecimalMaxString(orderAllocation.Position) +
+                        ", PositionDesired: " + Util.DecimalMaxString(orderAllocation.PositionDesired) + ", PositionAfter: " + Util.DecimalMaxString(orderAllocation.PositionAfter) +
+                        ", DesiredAllocQty: " + Util.DecimalMaxString(orderAllocation.DesiredAllocQty) + ", AllowedAllocQty: " + Util.DecimalMaxString(orderAllocation.AllowedAllocQty) +
+                        ", IsMonetary: " + orderAllocation.IsMonetary + "; ");
+                }
+                Console.WriteLine("}");
+            }
+        }
 
         //! [openorderend]
         public virtual void openOrderEnd()

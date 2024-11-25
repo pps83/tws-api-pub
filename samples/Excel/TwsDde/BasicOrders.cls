@@ -31,11 +31,11 @@ Const orderBaseColumnsEnd = 21 ' index of last column in Order Description
 Const errorColumnIndex = 22 ' index of error column
 Const idColumnIndex = 23 ' index of id column
 Const idCommissionIndex = 34 ' index of commission column
-Const idManualOrderCancelTime = 160 ' index of manual order cancel time column
-Const idExtOperator = 145 ' index of ext operator column
-Const idManualOrderIndicator = 169 ' index of manual order indicator column
-Const orderExtColumnsStart = 46 ' index of first column in Extended Order Attributes
-Const orderExtColumnsEnd = 169 ' index of last column in Extended Order Attributes
+Const idManualOrderCancelTime = 173 ' index of manual order cancel time column
+Const idExtOperator = 158 ' index of ext operator column
+Const idManualOrderIndicator = 182 ' index of manual order indicator column
+Const orderExtColumnsStart = 59 ' index of first column in Extended Order Attributes
+Const orderExtColumnsEnd = 182 ' index of last column in Extended Order Attributes
 
 ' rows
 Const dataStartRowIndex = 10 ' starting row of data
@@ -91,7 +91,13 @@ Private Function getWhatIfColumns() As Variant()
     End If
     
     whatIfColumnsArray = Array("commission", "commissionCurrency", "currentEquityWithLoan", "currentInitMargin", "currentMaintMargin", _
-        "changeEquityWithLoan", "changeInitMargin", "changeMaintMargin", "postEquityWithLoan", "postInitMargin", "postMaintMargin", "bondAccruedInterest")
+        "changeEquityWithLoan", "changeInitMargin", "changeMaintMargin", "postEquityWithLoan", "postInitMargin", "postMaintMargin", _
+        "marginCurrency", _
+        "equityWithLoanBeforeOutsideRTH", "initMarginBeforeOutsideRTH", "maintMarginBeforeOutsideRTH", _
+        "equityWithLoanChangeOutsideRTH", "initMarginChangeOutsideRTH", "maintMarginChangeOutsideRTH", _
+        "equityWithLoanAfterOutsideRTH", "initMarginAfterOutsideRTH", "maintMarginAfterOutsideRTH", _
+        "suggestedSize", "rejectReason", "orderAllocations", _
+        "bondAccruedInterest")
 
 getWhatIfColumnsEnd:
     getWhatIfColumns = whatIfColumnsArray

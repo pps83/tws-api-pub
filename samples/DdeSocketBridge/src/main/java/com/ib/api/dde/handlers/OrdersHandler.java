@@ -313,6 +313,19 @@ public class OrdersHandler extends BaseHandler {
             notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_POST_INIT_MARGIN.topic());
             notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_POST_MAINT_MARGIN.topic());
             notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_BOND_ACCRUED_INTEREST.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_MARGIN_CURRENCY.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_INIT_MARGIN_BEFORE_OUTSIDE_RTH.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_MAINT_MARGIN_BEFORE_OUTSIDE_RTH.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_EQUITY_WITH_LOAN_BEFORE_OUTSIDE_RTH.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_INIT_MARGIN_CHANGE_OUTSIDE_RTH.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_MAINT_MARGIN_CHANGE_OUTSIDE_RTH.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_EQUITY_WITH_LOAN_CHANGE_OUTSIDE_RTH.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_INIT_MARGIN_AFTER_OUTSIDE_RTH.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_MAINT_MARGIN_AFTER_OUTSIDE_RTH.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_EQUITY_WITH_LOAN_AFTER_OUTSIDE_RTH.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_SUGGESTED_SIZE.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_REJECT_REASON.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_ORDER_ALLOCATIONS.topic());
         } else {
             if (m_openOrdersSubscriptionStatus == DdeRequestStatus.SUBSCRIBED) {
                 m_openOrdersSubscriptionStatus = DdeRequestStatus.RECEIVED;

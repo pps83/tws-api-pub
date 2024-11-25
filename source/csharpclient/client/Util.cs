@@ -98,7 +98,7 @@ namespace IBApi
 
             return tagValuesStr.ToString();
         }
-        public static decimal StringToDecimal(string str) => !string.IsNullOrEmpty(str) && !str.Equals("9223372036854775807") && !str.Equals("2147483647") && !str.Equals("1.7976931348623157E308") ? decimal.Parse(str, NumberFormatInfo.InvariantInfo) : decimal.MaxValue;
+        public static decimal StringToDecimal(string str) => !string.IsNullOrEmpty(str) && !str.Equals("9223372036854775807") && !str.Equals("2147483647") && !str.Equals("1.7976931348623157E308") && !str.Equals("-9223372036854775808")  ? decimal.Parse(str, NumberFormatInfo.InvariantInfo) : decimal.MaxValue;
 
         public static decimal GetDecimal(object value) => Convert.ToDecimal(((IEnumerable)value).Cast<object>().ToArray()[0]);
 

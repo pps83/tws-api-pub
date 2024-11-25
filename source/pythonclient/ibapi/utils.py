@@ -99,6 +99,7 @@ def decode(the_type, fields, show_unset=False, use_unicode=False):
             or s.decode() == "2147483647"
             or s.decode() == "9223372036854775807"
             or s.decode() == "1.7976931348623157E308"
+            or s.decode() == "-9223372036854775808"
         ):
             return UNSET_DECIMAL
         return the_type(s.decode())

@@ -2170,6 +2170,7 @@ class EDecoder implements ObjectInput {
         String str = readStr();
         return (str == null || str.isEmpty() || 
                 str.equals(String.valueOf(Long.MAX_VALUE)) ||
+                str.equals(String.valueOf(Long.MIN_VALUE)) ||
                 str.equals(String.valueOf(Integer.MAX_VALUE)) ||
                 str.equals(String.valueOf(Double.MAX_VALUE))) ? Decimal.INVALID : Decimal.parse(str);
     }

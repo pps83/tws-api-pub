@@ -319,9 +319,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_CME_TAGGING_FIELDS = 192;
     protected static final int MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER = 193;
     protected static final int MIN_SERVER_VER_ERROR_TIME = 194;
+    protected static final int MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS = 195;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_ERROR_TIME; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS; // ditto
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler

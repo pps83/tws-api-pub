@@ -11,6 +11,7 @@ import com.ib.api.dde.dde2socket.requests.orders.OrderStatusRequest;
 import com.ib.api.dde.socket2dde.data.OpenOrderData;
 import com.ib.api.dde.socket2dde.data.OrderData;
 import com.ib.api.dde.socket2dde.data.OrderStatusData;
+import com.ib.client.OrderAllocation;
 
 /** Class contains some utility methods related to order requests */
 public class OrderUtils {
@@ -456,6 +457,51 @@ public class OrderUtils {
                     break;
                 case WHAT_IF_BOND_ACCRUED_INTEREST:
                     ret = openOrderData.order().bondAccruedInterest();
+                    break;
+                case WHAT_IF_MARGIN_CURRENCY:
+                    ret = openOrderData.orderState().marginCurrency();
+                    break;
+                case WHAT_IF_INIT_MARGIN_BEFORE_OUTSIDE_RTH:
+                    ret = Utils.toString(openOrderData.orderState().initMarginBeforeOutsideRTH());
+                    break;
+                case WHAT_IF_MAINT_MARGIN_BEFORE_OUTSIDE_RTH:
+                    ret = Utils.toString(openOrderData.orderState().maintMarginBeforeOutsideRTH());
+                    break;
+                case WHAT_IF_EQUITY_WITH_LOAN_BEFORE_OUTSIDE_RTH:
+                    ret = Utils.toString(openOrderData.orderState().equityWithLoanBeforeOutsideRTH());
+                    break;
+                case WHAT_IF_INIT_MARGIN_CHANGE_OUTSIDE_RTH:
+                    ret = Utils.toString(openOrderData.orderState().initMarginChangeOutsideRTH());
+                    break;
+                case WHAT_IF_MAINT_MARGIN_CHANGE_OUTSIDE_RTH:
+                    ret = Utils.toString(openOrderData.orderState().maintMarginChangeOutsideRTH());
+                    break;
+                case WHAT_IF_EQUITY_WITH_LOAN_CHANGE_OUTSIDE_RTH:
+                    ret = Utils.toString(openOrderData.orderState().equityWithLoanChangeOutsideRTH());
+                    break;
+                case WHAT_IF_INIT_MARGIN_AFTER_OUTSIDE_RTH:
+                    ret = Utils.toString(openOrderData.orderState().initMarginAfterOutsideRTH());
+                    break;
+                case WHAT_IF_MAINT_MARGIN_AFTER_OUTSIDE_RTH:
+                    ret = Utils.toString(openOrderData.orderState().maintMarginAfterOutsideRTH());
+                    break;
+                case WHAT_IF_EQUITY_WITH_LOAN_AFTER_OUTSIDE_RTH:
+                    ret = Utils.toString(openOrderData.orderState().equityWithLoanAfterOutsideRTH());
+                    break;
+                case WHAT_IF_SUGGESTED_SIZE:
+                    ret = Utils.toString(openOrderData.orderState().suggestedSize());
+                    break;
+                case WHAT_IF_REJECT_REASON:
+                    ret = openOrderData.orderState().rejectReason();
+                    break;
+                case WHAT_IF_ORDER_ALLOCATIONS:
+                    StringBuilder sb = new StringBuilder();
+                    if (openOrderData.orderState().orderAllocations().size() > 0) {
+                        for (OrderAllocation orderAllocation : openOrderData.orderState().orderAllocations()) {
+                            sb.append("{").append(orderAllocation.toShortString()).append("}; ");
+                        }
+                    }
+                    ret = sb.toString();
                     break;
                 default:
                     break;

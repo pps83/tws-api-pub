@@ -9,6 +9,7 @@ from ibapi import order_condition
 from ibapi.const import UNSET_DOUBLE
 from ibapi.object_implem import Object
 from ibapi.order import OrderComboLeg
+from ibapi.order_state import OrderAllocation
 from ibapi.contract import ComboLeg
 from ibapi.server_versions import (
     MIN_SERVER_VER_FA_PROFILE_DESUPPORT,
@@ -30,7 +31,8 @@ from ibapi.server_versions import (
     MIN_SERVER_VER_PROFESSIONAL_CUSTOMER,
     MIN_SERVER_VER_BOND_ACCRUED_INTEREST,
     MIN_SERVER_VER_INCLUDE_OVERNIGHT,
-    MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER
+    MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER,
+    MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS
 )
 from ibapi.tag_value import TagValue
 from ibapi.utils import decode, SHOW_UNSET, isPegBenchOrder
@@ -362,6 +364,34 @@ class OrderDecoder(Object):
         self.orderState.minCommission = decode(float, fields, SHOW_UNSET)
         self.orderState.maxCommission = decode(float, fields, SHOW_UNSET)
         self.orderState.commissionCurrency = decode(str, fields)
+        
+        if self.serverVersion >= MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS:
+            self.orderState.marginCurrency = decode(str, fields)
+            self.orderState.initMarginBeforeOutsideRTH = decode(float, fields, SHOW_UNSET)
+            self.orderState.maintMarginBeforeOutsideRTH = decode(float, fields, SHOW_UNSET)
+            self.orderState.equityWithLoanBeforeOutsideRTH = decode(float, fields, SHOW_UNSET)
+            self.orderState.initMarginChangeOutsideRTH = decode(float, fields, SHOW_UNSET)
+            self.orderState.maintMarginChangeOutsideRTH = decode(float, fields, SHOW_UNSET)
+            self.orderState.equityWithLoanChangeOutsideRTH = decode(float, fields, SHOW_UNSET)
+            self.orderState.initMarginAfterOutsideRTH = decode(float, fields, SHOW_UNSET)
+            self.orderState.maintMarginAfterOutsideRTH = decode(float, fields, SHOW_UNSET)
+            self.orderState.equityWithLoanAfterOutsideRTH = decode(float, fields, SHOW_UNSET)
+            self.orderState.suggestedSize = decode(Decimal, fields)
+            self.orderState.rejectReason = decode(str, fields)
+        
+            accountsCount = decode(int, fields)
+            if accountsCount > 0:
+                self.orderState.orderAllocations = []
+                for _ in range(accountsCount):
+                    orderAllocation = OrderAllocation()
+                    orderAllocation.account = decode(str, fields)
+                    orderAllocation.position = decode(Decimal, fields)
+                    orderAllocation.positionDesired = decode(Decimal, fields)
+                    orderAllocation.positionAfter = decode(Decimal, fields)
+                    orderAllocation.desiredAllocQty = decode(Decimal, fields)
+                    orderAllocation.allowedAllocQty = decode(Decimal, fields)
+                    orderAllocation.isMonetary = decode(bool, fields)
+                    self.orderState.orderAllocations.append(orderAllocation)
         self.orderState.warningText = decode(str, fields)
 
     def decodeVolRandomizeFlags(self, fields):

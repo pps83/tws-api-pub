@@ -10,7 +10,6 @@
 
 #include "Contract.h"
 #include "Order.h"
-#include "OrderState.h"
 #include "Execution.h"
 #include "CommissionReport.h"
 #include "ContractSamples.h"
@@ -1640,8 +1639,50 @@ void TestCppClient::openOrder( OrderId orderId, const Contract& contract, const 
         Utils::doubleMaxString(order.midOffsetAtWhole).c_str(), Utils::doubleMaxString(order.midOffsetAtHalf).c_str(),
         order.faGroup.c_str(), order.faMethod.c_str(), order.customerAccount.c_str(), (order.professionalCustomer ? "true" : "false"), order.bondAccruedInterest.c_str(),
         (order.includeOvernight ? "true" : "false"), order.extOperator.c_str(), Utils::intMaxString(order.manualOrderIndicator).c_str());
+
+	if (order.whatIf) {
+		printf("WhatIf. InitMarginBefore: %s, MaintMarginBefore: %s, EquityWithLoanBefore: %s, "
+			"InitMarginChange: %s, MaintMarginChange: %s, EquityWithLoanChange: %s, "
+			"InitMarginAfter: %s, MaintMarginAfter: %s, EquityWithLoanAfter: %s, "
+			"Commission: %s, MinCommission: %s, MaxCommission: %s, "
+			"CommissionCurrency: %s, MarginCurrency: %s, "
+			"InitMarginBeforeOutsideRTH: %s, MaintMarginBeforeOutsideRTH: %s, EquityWithLoanBeforeOutsideRTH: %s, "
+			"InitMarginChangeOutsideRTH: %s, MaintMarginChangeOutsideRTH: %s, EquityWithLoanChangeOutsideRTH: %s, "
+			"InitMarginAfterOutsideRTH: %s, MaintMarginAfterOutsideRTH: %s, EquityWithLoanAfterOutsideRTH: %s, "
+			"SuggestedSize: %s, RejectReason: %s, WarningText: %s\n",
+			orderState.initMarginBefore.c_str(), orderState.maintMarginBefore.c_str(), orderState.equityWithLoanBefore.c_str(),
+			orderState.initMarginChange.c_str(), orderState.maintMarginChange.c_str(), orderState.equityWithLoanChange.c_str(),
+			orderState.initMarginAfter.c_str(), orderState.maintMarginAfter.c_str(), orderState.equityWithLoanAfter.c_str(),
+			Utils::doubleMaxString(orderState.commission).c_str(), Utils::doubleMaxString(orderState.minCommission).c_str(), Utils::doubleMaxString(orderState.maxCommission).c_str(),
+			orderState.commissionCurrency.c_str(), orderState.marginCurrency.c_str(),
+			Utils::doubleMaxString(orderState.initMarginBeforeOutsideRTH).c_str(), Utils::doubleMaxString(orderState.maintMarginBeforeOutsideRTH).c_str(), Utils::doubleMaxString(orderState.equityWithLoanBeforeOutsideRTH).c_str(),
+			Utils::doubleMaxString(orderState.initMarginChangeOutsideRTH).c_str(), Utils::doubleMaxString(orderState.maintMarginChangeOutsideRTH).c_str(), Utils::doubleMaxString(orderState.equityWithLoanChangeOutsideRTH).c_str(),
+			Utils::doubleMaxString(orderState.initMarginAfterOutsideRTH).c_str(), Utils::doubleMaxString(orderState.maintMarginAfterOutsideRTH).c_str(), Utils::doubleMaxString(orderState.equityWithLoanAfterOutsideRTH).c_str(),
+			DecimalFunctions::decimalStringToDisplay(orderState.suggestedSize).c_str(), orderState.rejectReason.c_str(), orderState.warningText.c_str());
+		printOrderAllocationsList(orderState.orderAllocations);
+	}
 }
 //! [openorder]
+
+void TestCppClient::printOrderAllocationsList(const OrderAllocationListSPtr& orderAllocationList) {
+	const size_t orderAllocationListCount = orderAllocationList.get() ? orderAllocationList->size() : 0;
+	if (orderAllocationListCount > 0) {
+		printf("OrderAllocationList: {\n");
+		for (size_t i = 0; i < orderAllocationListCount; ++i) {
+			const OrderAllocation* orderAllocation = ((*orderAllocationList)[i]).get();
+			printf("\tAccount: %s, Position: %s, "
+				"PositionDesired: %s, PositionAfter: %s, "
+				"DesiredAllocQty: %s, AllowedAllocQty: %s, "
+				"IsMonetary: %s\n",
+				orderAllocation->account.c_str(), DecimalFunctions::decimalStringToDisplay(orderAllocation->position).c_str(),
+				DecimalFunctions::decimalStringToDisplay(orderAllocation->positionDesired).c_str(), DecimalFunctions::decimalStringToDisplay(orderAllocation->positionAfter).c_str(),
+				DecimalFunctions::decimalStringToDisplay(orderAllocation->desiredAllocQty).c_str(), DecimalFunctions::decimalStringToDisplay(orderAllocation->allowedAllocQty).c_str(),
+				orderAllocation->isMonetary ? "true" : "false"
+			);
+		}
+		printf("}\n");
+	}
+}
 
 //! [openorderend]
 void TestCppClient::openOrderEnd() {

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -184,6 +184,9 @@
     <Compile Include="..\client\Order.cs">
       <Link>CSharpAPI\Order.cs</Link>
     </Compile>
+    <Compile Include="..\client\OrderAllocation.cs">
+      <Link>CSharpAPI\OrderAllocation.cs</Link>
+    </Compile>
     <Compile Include="..\client\OrderCancel.cs">
       <Link>CSharpAPI\OrderCancel.cs</Link>
     </Compile>
@@ -256,6 +259,7 @@
     <Compile Include="ComWrappers\ComNewsProvider.cs" />
     <Compile Include="ComWrappers\comOrderCancel.cs" />
     <Compile Include="ComWrappers\comOrder.cs" />
+    <Compile Include="ComWrappers\comOrderAllocation.cs" />
     <Compile Include="ComWrappers\comOrderComboLeg.cs" />
     <Compile Include="ComWrappers\comOrderState.cs" />
     <Compile Include="ComWrappers\comScannerSubscription.cs" />
@@ -278,6 +282,8 @@
     <Compile Include="ControlImpl\IHistoricalSession.cs" />
     <Compile Include="ControlImpl\IHistoricalSessionList.cs" />
     <Compile Include="ControlImpl\IOrderCancel.cs" />
+    <Compile Include="ControlImpl\IOrderAllocation.cs" />
+    <Compile Include="ControlImpl\IOrderAllocationList.cs" />
     <Compile Include="ControlImpl\ISoftDollarTier.cs" />
     <Compile Include="ComWrappers\ComSoftDollarTierList.cs" />
     <Compile Include="ControlImpl\IIneligibilityReason.cs" />

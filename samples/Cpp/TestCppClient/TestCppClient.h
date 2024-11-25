@@ -8,6 +8,7 @@
 #include "EWrapper.h"
 #include "EReaderOSSignal.h"
 #include "EReader.h"
+#include "OrderState.h"
 
 #include <memory>
 #include <vector>
@@ -187,6 +188,7 @@ private:
 	void printContractDetailsSecIdList(const TagValueListSPtr &secIdList);
 	void printBondContractDetailsMsg(const ContractDetails& contractDetails);
 	void printContractDetailsIneligibilityReasonList(const IneligibilityReasonListSPtr &ineligibilityReasonList);
+	void printOrderAllocationsList(const OrderAllocationListSPtr& orderAllocationList);
 
 private:
 	//! [socket_declare]

@@ -552,6 +552,39 @@ bool EOrderDecoder::decodeWhatIfInfoAndCommission(const char*& ptr, const char* 
     DECODE_FIELD_MAX( m_orderState->minCommission);
     DECODE_FIELD_MAX( m_orderState->maxCommission);
     DECODE_FIELD( m_orderState->commissionCurrency);
+    if (m_serverVersion >= MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS) {
+        DECODE_FIELD(m_orderState->marginCurrency);
+        DECODE_FIELD_MAX(m_orderState->initMarginBeforeOutsideRTH);
+        DECODE_FIELD_MAX(m_orderState->maintMarginBeforeOutsideRTH);
+        DECODE_FIELD_MAX(m_orderState->equityWithLoanBeforeOutsideRTH);
+        DECODE_FIELD_MAX(m_orderState->initMarginChangeOutsideRTH);
+        DECODE_FIELD_MAX(m_orderState->maintMarginChangeOutsideRTH);
+        DECODE_FIELD_MAX(m_orderState->equityWithLoanChangeOutsideRTH);
+        DECODE_FIELD_MAX(m_orderState->initMarginAfterOutsideRTH);
+        DECODE_FIELD_MAX(m_orderState->maintMarginAfterOutsideRTH);
+        DECODE_FIELD_MAX(m_orderState->equityWithLoanAfterOutsideRTH);
+        DECODE_FIELD(m_orderState->suggestedSize);
+        DECODE_FIELD(m_orderState->rejectReason);
+
+        int accountsCount = 0;
+        DECODE_FIELD(accountsCount);
+        if (accountsCount > 0) {
+            OrderAllocationListSPtr orderAllocations(new OrderAllocationList);
+            orderAllocations->reserve(accountsCount);
+            for (int i = 0; i < accountsCount; ++i) {
+                OrderAllocationSPtr orderAllocation(new OrderAllocation());
+                DECODE_FIELD(orderAllocation->account);
+                DECODE_FIELD(orderAllocation->position);
+                DECODE_FIELD(orderAllocation->positionDesired);
+                DECODE_FIELD(orderAllocation->positionAfter);
+                DECODE_FIELD(orderAllocation->desiredAllocQty);
+                DECODE_FIELD(orderAllocation->allowedAllocQty);
+                DECODE_FIELD(orderAllocation->isMonetary);
+                orderAllocations->push_back(orderAllocation);
+            }
+            m_orderState->orderAllocations = orderAllocations;
+        }
+    }
     DECODE_FIELD( m_orderState->warningText);
 
     return true;

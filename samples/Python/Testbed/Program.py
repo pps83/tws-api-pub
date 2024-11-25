@@ -355,6 +355,9 @@ class TestApp(TestWrapper, TestClient):
               "FAGroup:", order.faGroup, "FAMethod:", order.faMethod, "CustomerAccount:", order.customerAccount, "ProfessionalCustomer:", order.professionalCustomer, 
               "BondAccruedInterest:", order.bondAccruedInterest, "IncludeOvernight:", order.includeOvernight, "ExtOperator:", order.extOperator, 
               "ManualOrderIndicator:", intMaxString(order.manualOrderIndicator))
+        
+        if order.whatIf:
+            print(orderState)
 
         order.contract = contract
         self.permId2ord[order.permId] = order

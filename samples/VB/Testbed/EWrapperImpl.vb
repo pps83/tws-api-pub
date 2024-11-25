@@ -353,8 +353,34 @@ Namespace Samples
                               ", FAGroup: " & order.FaGroup & ", FAMethod: " & order.FaMethod & ", CustAcct: " & order.CustomerAccount & ", ProfCust: " & order.ProfessionalCustomer &
                               ", BondAccruedInterest: " & order.BondAccruedInterest & ", IncludeOvernight: " & order.IncludeOvernight & ", ExtOperator: " & order.ExtOperator &
                               ", ManualOrderIndicator: " & Util.IntMaxString(order.ManualOrderIndicator))
+
+            If order.WhatIf Then
+                Console.WriteLine("WhatIf. InitMarginBefore: " & orderState.InitMarginBefore & ", MaintMarginBefore: " & orderState.MaintMarginBefore & ", EquityWithLoanBefore: " & orderState.EquityWithLoanBefore &
+                    ", InitMarginChange: " & orderState.InitMarginChange & ", MaintMarginChange: " + orderState.MaintMarginChange & ", EquityWithLoanChange: " & orderState.EquityWithLoanChange &
+                    ", InitMarginAfter: " & orderState.InitMarginAfter & ", MaintMarginAfter: " & orderState.MaintMarginAfter & ", EquityWithLoanAfter: " & orderState.EquityWithLoanAfter &
+                    ", Commission: " & Util.DoubleMaxString(orderState.Commission) & ", MinCommission: " & Util.DoubleMaxString(orderState.MinCommission) & ", MaxCommission: " & Util.DoubleMaxString(orderState.MaxCommission) &
+                    ", CommissionCurrency: " & orderState.CommissionCurrency & ", MarginCurrency: " & orderState.MarginCurrency &
+                    ", InitMarginBeforeOutsideRTH: " & Util.DoubleMaxString(orderState.InitMarginBeforeOutsideRTH) & ", MaintMarginBeforeOutsideRTH: " & Util.DoubleMaxString(orderState.MaintMarginBeforeOutsideRTH) & ", EquityWithLoanBeforeOutsideRTH: " & Util.DoubleMaxString(orderState.EquityWithLoanBeforeOutsideRTH) &
+                    ", InitMarginChangeOutsideRTH: " & Util.DoubleMaxString(orderState.InitMarginChangeOutsideRTH) & ", MaintMarginChangeOutsideRTH: " & Util.DoubleMaxString(orderState.MaintMarginChangeOutsideRTH) & ", EquityWithLoanChangeOutsideRTH: " & Util.DoubleMaxString(orderState.EquityWithLoanChangeOutsideRTH) &
+                    ", InitMarginAfterOutsideRTH: " & Util.DoubleMaxString(orderState.InitMarginAfterOutsideRTH) & ", MaintMarginAfterOutsideRTH: " & Util.DoubleMaxString(orderState.MaintMarginAfterOutsideRTH) & ", EquityWithLoanAfterOutsideRTH: " & Util.DoubleMaxString(orderState.EquityWithLoanAfterOutsideRTH) &
+                    ", SuggestedSize: " & Util.DecimalMaxString(orderState.SuggestedSize) & ", RejectReason: " & orderState.RejectReason & ", WarningText: " & orderState.WarningText)
+                printOrderAllocationsList(orderState.OrderAllocations)
+            End If
         End Sub
         '! [openorder]
+
+        Public Sub printOrderAllocationsList(orderAllocationList As List(Of IBApi.OrderAllocation))
+            If Not orderAllocationList Is Nothing And orderAllocationList.Count > 0 Then
+                Console.Write(vbTab & "OrderAllocationList: {")
+                For Each orderAllocation In orderAllocationList
+                    Console.Write("Account: " & orderAllocation.Account & ", Position: " & Util.DecimalMaxString(orderAllocation.Position) &
+                        ", PositionDesired: " & Util.DecimalMaxString(orderAllocation.PositionDesired) & ", PositionAfter: " & Util.DecimalMaxString(orderAllocation.PositionAfter) &
+                        ", DesiredAllocQty: " & Util.DecimalMaxString(orderAllocation.DesiredAllocQty) & ", AllowedAllocQty: " & Util.DecimalMaxString(orderAllocation.AllowedAllocQty) &
+                        ", IsMonetary: " & orderAllocation.IsMonetary & "; ")
+                Next
+                Console.WriteLine("}")
+            End If
+        End Sub
 
         '! [openorderend]
         Public Sub openOrderEnd() Implements IBApi.EWrapper.openOrderEnd
