@@ -20,9 +20,10 @@ Notes for Mac/Unix download:
  
 
 ### Download latest source, or contribute
-[Learn how to access or contribute to API Beta here](http://interactivebrokers.github.io/api_software_contribute.html)  
+[Learn how to access or contribute to the beta API](http://interactivebrokers.github.io/api_software_contribute.html)  
  - [API Beta Release Notes](https://ibkrguides.com/releasenotes/tws-api-beta.htm)
 
 ### Learn
-[View our comprehensive documentation here](http://ibkrcampus.com/ibkr-api-page/) <br>
-[Watch recorded webinars here](https://ibkrcampus.com/webinar-categories/upcoming-webinars/)
+
+* View our [comprehensive documentation]([http://ibkrcampus.com/ibkr-api-page/](https://www.interactivebrokers.com/campus/ibkr-api-page/))
+* [Watch recorded webinars](https://www.interactivebrokers.com/campus/webinar-categories/webinars-aired/) or check out upcoming ones
