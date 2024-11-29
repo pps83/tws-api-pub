@@ -229,7 +229,7 @@ namespace TwsRtdServer
         public void contractDetailsEnd(int reqId) { }
         public void execDetails(int reqId, Contract contract, Execution execution) { }
         public void execDetailsEnd(int reqId) { }
-        public void commissionReport(CommissionReport commissionReport) { }
+        public void commissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport) { }
         public void fundamentalData(int reqId, string data) { }
         public void historicalData(int reqId, Bar bar) { }
         public void historicalDataUpdate(int reqId, Bar bar) { }

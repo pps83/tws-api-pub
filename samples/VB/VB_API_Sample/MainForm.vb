@@ -2797,16 +2797,16 @@ Friend Class MainForm
     End Sub
 
     '--------------------------------------------------------------------------------
-    ' Commission Report
+    ' Commission and Fees Report
     '--------------------------------------------------------------------------------
-    Private Sub Api_commissionReport(sender As Object, e As CommissionReportEventArgs) Handles m_apiEvents.CommissionReport
+    Private Sub Api_commissionAndFeesReport(sender As Object, e As CommissionAndFeesReportEventArgs) Handles m_apiEvents.CommissionAndFeesReport
         Dim offset = lstServerResponses.Items.Count
 
-        m_utils.addListItem(Utils.ListType.ServerResponses, " ---- Commission Report ----")
+        m_utils.addListItem(Utils.ListType.ServerResponses, " ---- Commission and Fees Report ----")
 
-        With e.commissionReport
+        With e.commissionAndFeesReport
             m_utils.addListItem(Utils.ListType.ServerResponses, "  execId=" & .ExecId)
-            m_utils.addListItem(Utils.ListType.ServerResponses, "  commission=" & Util.DoubleMaxString(.Commission))
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  commissionAndFees=" & Util.DoubleMaxString(.CommissionAndFees))
             m_utils.addListItem(Utils.ListType.ServerResponses, "  currency=" & .Currency)
             m_utils.addListItem(Utils.ListType.ServerResponses, "  realizedPNL=" & Util.DoubleMaxString(.RealizedPNL))
             m_utils.addListItem(Utils.ListType.ServerResponses, "  yield=" & Util.DoubleMaxString(.Yield))
@@ -2814,7 +2814,7 @@ Friend Class MainForm
 
         End With
 
-        m_utils.addListItem(Utils.ListType.ServerResponses, " ---- Commission Report End ----")
+        m_utils.addListItem(Utils.ListType.ServerResponses, " ---- Commission and Fees Report End ----")
 
         ' move into view
         lstServerResponses.TopIndex = offset
@@ -3763,10 +3763,10 @@ Friend Class MainForm
             appendValidDoubleValue(Utils.ListType.ServerResponses, "initMarginAfter", orderState.InitMarginAfter)
             appendValidDoubleValue(Utils.ListType.ServerResponses, "maintMarginAfter", orderState.MaintMarginAfter)
             appendValidDoubleValue(Utils.ListType.ServerResponses, "equityWithLoanAfter", orderState.EquityWithLoanAfter)
-            appendValidDoubleValue(Utils.ListType.ServerResponses, "commission", orderState.Commission)
-            appendValidDoubleValue(Utils.ListType.ServerResponses, "minCommission", orderState.MinCommission)
-            appendValidDoubleValue(Utils.ListType.ServerResponses, "maxCommission", orderState.MaxCommission)
-            appendNonEmptyString(Utils.ListType.ServerResponses, "commissionCurrency", orderState.CommissionCurrency)
+            appendValidDoubleValue(Utils.ListType.ServerResponses, "commissionAndFees", orderState.CommissionAndFees)
+            appendValidDoubleValue(Utils.ListType.ServerResponses, "minCommissionAndFees", orderState.MinCommissionAndFees)
+            appendValidDoubleValue(Utils.ListType.ServerResponses, "maxCommissionAndFees", orderState.MaxCommissionAndFees)
+            appendNonEmptyString(Utils.ListType.ServerResponses, "commissionAndFeesCurrency", orderState.CommissionAndFeesCurrency)
 
             appendNonEmptyString(Utils.ListType.ServerResponses, "marginCurrency", orderState.MarginCurrency)
             appendValidDoubleValue(Utils.ListType.ServerResponses, "initMarginBeforeOutsideRTH", orderState.InitMarginBeforeOutsideRTH)

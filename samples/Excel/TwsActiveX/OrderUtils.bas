@@ -27,10 +27,10 @@ Public Enum OrderStatusColumns
     Col_PERMID
 End Enum
 
-Public Enum CommissionMarginColumns
-' Pre-trade commissions and margin information (WhatIf)
-    Col_COMMISSION = 1
-    Col_COMMISSIONCURRENCY
+Public Enum CommissionAndFeesMarginColumns
+' Pre-trade commission and fees and margin information (WhatIf)
+    Col_COMMISSIONANDFEES = 1
+    Col_COMMISSIONANDFEESCURRENCY
     Col_EQUITYWITHLOANBEFORE
     Col_INITMARGINBEFORE
     Col_MAINTMARGINBEFORE
@@ -517,36 +517,36 @@ Public Sub UpdateOrderStatus(orderStatusTable As Range, orderId As Long, status 
     End If
 End Sub
 
-Public Sub UpdateWhatIfInfo(orderStatusTable As Range, commissionMarginTable As Range, orderId As Long, contract As TWSLib.IContract, order As TWSLib.IOrder, orderState As TWSLib.IOrderState)
+Public Sub UpdateWhatIfInfo(orderStatusTable As Range, commissionAndFeesMarginTable As Range, orderId As Long, contract As TWSLib.IContract, order As TWSLib.IOrder, orderState As TWSLib.IOrderState)
     ' find row to update by using orderId
     Dim i As Long
     i = FindOrderRowIndex(orderId, orderStatusTable)
     If i = 0 Then Exit Sub
     
-    commissionMarginTable(i, Col_COMMISSION).value = Util.DblMaxStr(orderState.commission)
-    commissionMarginTable(i, Col_COMMISSIONCURRENCY).value = orderState.commissionCurrency
-    commissionMarginTable(i, Col_EQUITYWITHLOANBEFORE).value = orderState.equityWithLoanBefore
-    commissionMarginTable(i, Col_INITMARGINBEFORE).value = orderState.initMarginBefore
-    commissionMarginTable(i, Col_MAINTMARGINBEFORE).value = orderState.maintMarginBefore
-    commissionMarginTable(i, Col_EQUITYWITHLOANCHANGE).value = orderState.equityWithLoanChange
-    commissionMarginTable(i, Col_INITMARGINCHANGE).value = orderState.initMarginChange
-    commissionMarginTable(i, Col_MAINTMARGINCHANGE).value = orderState.maintMarginChange
-    commissionMarginTable(i, Col_EQUITYWITHLOANAFTER).value = orderState.equityWithLoanAfter
-    commissionMarginTable(i, Col_INITMARGINAFTER).value = orderState.initMarginAfter
-    commissionMarginTable(i, Col_MAINTMARGINAFTER).value = orderState.maintMarginAfter
+    commissionAndFeesMarginTable(i, Col_COMMISSIONANDFEES).value = Util.DblMaxStr(orderState.commissionAndFees)
+    commissionAndFeesMarginTable(i, Col_COMMISSIONANDFEESCURRENCY).value = orderState.commissionAndFeesCurrency
+    commissionAndFeesMarginTable(i, Col_EQUITYWITHLOANBEFORE).value = orderState.equityWithLoanBefore
+    commissionAndFeesMarginTable(i, Col_INITMARGINBEFORE).value = orderState.initMarginBefore
+    commissionAndFeesMarginTable(i, Col_MAINTMARGINBEFORE).value = orderState.maintMarginBefore
+    commissionAndFeesMarginTable(i, Col_EQUITYWITHLOANCHANGE).value = orderState.equityWithLoanChange
+    commissionAndFeesMarginTable(i, Col_INITMARGINCHANGE).value = orderState.initMarginChange
+    commissionAndFeesMarginTable(i, Col_MAINTMARGINCHANGE).value = orderState.maintMarginChange
+    commissionAndFeesMarginTable(i, Col_EQUITYWITHLOANAFTER).value = orderState.equityWithLoanAfter
+    commissionAndFeesMarginTable(i, Col_INITMARGINAFTER).value = orderState.initMarginAfter
+    commissionAndFeesMarginTable(i, Col_MAINTMARGINAFTER).value = orderState.maintMarginAfter
     
-    commissionMarginTable(i, Col_MARGINCURRENCY).value = orderState.marginCurrency
-    commissionMarginTable(i, Col_EQUITYWITHLOANBEFOREOUTSIDERTH).value = Util.DblMaxStr(orderState.equityWithLoanBeforeOutsideRTH)
-    commissionMarginTable(i, Col_INITMARGINBEFOREOUTSIDERTH).value = Util.DblMaxStr(orderState.initMarginBeforeOutsideRTH)
-    commissionMarginTable(i, Col_MAINTMARGINBEFOREOUTSIDERTH).value = Util.DblMaxStr(orderState.maintMarginBeforeOutsideRTH)
-    commissionMarginTable(i, Col_EQUITYWITHLOANCHANGEOUTSIDERTH).value = Util.DblMaxStr(orderState.equityWithLoanChangeOutsideRTH)
-    commissionMarginTable(i, Col_INITMARGINCHANGEOUTSIDERTH).value = Util.DblMaxStr(orderState.initMarginChangeOutsideRTH)
-    commissionMarginTable(i, Col_MAINTMARGINCHANGEOUTSIDERTH).value = Util.DblMaxStr(orderState.maintMarginChangeOutsideRTH)
-    commissionMarginTable(i, Col_EQUITYWITHLOANAFTEROUTSIDERTH).value = Util.DblMaxStr(orderState.equityWithLoanAfterOutsideRTH)
-    commissionMarginTable(i, Col_INITMARGINAFTEROUTSIDERTH).value = Util.DblMaxStr(orderState.initMarginAfterOutsideRTH)
-    commissionMarginTable(i, Col_MAINTMARGINAFTEROUTSIDERTH).value = Util.DblMaxStr(orderState.maintMarginAfterOutsideRTH)
-    commissionMarginTable(i, Col_SUGGESTEDSIZE).value = Util.DecimalToString(orderState.suggestedSize)
-    commissionMarginTable(i, Col_REJECTREASON).value = orderState.rejectReason
+    commissionAndFeesMarginTable(i, Col_MARGINCURRENCY).value = orderState.marginCurrency
+    commissionAndFeesMarginTable(i, Col_EQUITYWITHLOANBEFOREOUTSIDERTH).value = Util.DblMaxStr(orderState.equityWithLoanBeforeOutsideRTH)
+    commissionAndFeesMarginTable(i, Col_INITMARGINBEFOREOUTSIDERTH).value = Util.DblMaxStr(orderState.initMarginBeforeOutsideRTH)
+    commissionAndFeesMarginTable(i, Col_MAINTMARGINBEFOREOUTSIDERTH).value = Util.DblMaxStr(orderState.maintMarginBeforeOutsideRTH)
+    commissionAndFeesMarginTable(i, Col_EQUITYWITHLOANCHANGEOUTSIDERTH).value = Util.DblMaxStr(orderState.equityWithLoanChangeOutsideRTH)
+    commissionAndFeesMarginTable(i, Col_INITMARGINCHANGEOUTSIDERTH).value = Util.DblMaxStr(orderState.initMarginChangeOutsideRTH)
+    commissionAndFeesMarginTable(i, Col_MAINTMARGINCHANGEOUTSIDERTH).value = Util.DblMaxStr(orderState.maintMarginChangeOutsideRTH)
+    commissionAndFeesMarginTable(i, Col_EQUITYWITHLOANAFTEROUTSIDERTH).value = Util.DblMaxStr(orderState.equityWithLoanAfterOutsideRTH)
+    commissionAndFeesMarginTable(i, Col_INITMARGINAFTEROUTSIDERTH).value = Util.DblMaxStr(orderState.initMarginAfterOutsideRTH)
+    commissionAndFeesMarginTable(i, Col_MAINTMARGINAFTEROUTSIDERTH).value = Util.DblMaxStr(orderState.maintMarginAfterOutsideRTH)
+    commissionAndFeesMarginTable(i, Col_SUGGESTEDSIZE).value = Util.DecimalToString(orderState.suggestedSize)
+    commissionAndFeesMarginTable(i, Col_REJECTREASON).value = orderState.rejectReason
     
     Dim tempStr As String
     If Not orderState.orderAllocations Is Nothing Then
@@ -564,8 +564,8 @@ Public Sub UpdateWhatIfInfo(orderStatusTable As Range, commissionMarginTable As 
             End With
         Next i
         tempStr = tempStr & "}"
-        commissionMarginTable(i, Col_ORDERALLOCATIONS).value = tempStr
+        commissionAndFeesMarginTable(i, Col_ORDERALLOCATIONS).value = tempStr
     End If
-    commissionMarginTable(i, Col_BONDACCRUEDINTEREST).value = order.bondAccruedInterest
+    commissionAndFeesMarginTable(i, Col_BONDACCRUEDINTEREST).value = order.bondAccruedInterest
 End Sub
 

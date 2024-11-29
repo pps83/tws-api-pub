@@ -30,7 +30,7 @@ Const orderBaseColumnsStart = 17 ' index of first column in Order Description
 Const orderBaseColumnsEnd = 21 ' index of last column in Order Description
 Const errorColumnIndex = 22 ' index of error column
 Const idColumnIndex = 23 ' index of id column
-Const idCommissionIndex = 34 ' index of commission column
+Const idCommissionAndFeesIndex = 34 ' index of commission and fees column
 Const idManualOrderCancelTime = 173 ' index of manual order cancel time column
 Const idExtOperator = 158 ' index of ext operator column
 Const idManualOrderIndicator = 182 ' index of manual order indicator column
@@ -90,7 +90,7 @@ Private Function getWhatIfColumns() As Variant()
         GoTo getWhatIfColumnsEnd
     End If
     
-    whatIfColumnsArray = Array("commission", "commissionCurrency", "currentEquityWithLoan", "currentInitMargin", "currentMaintMargin", _
+    whatIfColumnsArray = Array("commissionAndFees", "commissionAndFeesCurrency", "currentEquityWithLoan", "currentInitMargin", "currentMaintMargin", _
         "changeEquityWithLoan", "changeInitMargin", "changeMaintMargin", "postEquityWithLoan", "postInitMargin", "postMaintMargin", _
         "marginCurrency", _
         "equityWithLoanBeforeOutsideRTH", "initMarginBeforeOutsideRTH", "maintMarginBeforeOutsideRTH", _
@@ -165,7 +165,7 @@ Sub clearWhatIfColumns(cell As Range)
         ' what-if columns
         whatIfColumnsArray = getWhatIfColumns()
         For i = 0 To UBound(whatIfColumnsArray) - LBound(whatIfColumnsArray)
-            .Cells(cell.row, idCommissionIndex + i).ClearContents
+            .Cells(cell.row, idCommissionAndFeesIndex + i).ClearContents
         Next i
     End With
 End Sub
@@ -269,7 +269,7 @@ Sub sendPlaceOrder(server As String, cell As Range)
             placeOrderStr = STR_WHAT_IF
             requestStr = STR_WHAT_IF_REQUEST
             columnsArray = getWhatIfColumns()
-            columnIndex = idCommissionIndex
+            columnIndex = idCommissionAndFeesIndex
         Else
             placeOrderStr = STR_PLACEORDER
             requestStr = STR_ORDERSTATUS
@@ -295,3 +295,4 @@ Sub sendPlaceOrder(server As String, cell As Range)
     End With
 
 End Sub
+

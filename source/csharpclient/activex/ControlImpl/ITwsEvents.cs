@@ -108,7 +108,7 @@ namespace TWSLib
         [DispId(104)]
         void scannerDataEx(int reqId, int rank, IContractDetails contractDetails, string distance, string benchmark, string projection, string legsStr);
         [DispId(105)]
-        void commissionReport(ICommissionReport commissionReport);
+        void commissionAndFeesReport(ICommissionAndFeesReport commissionAndFeesReport);
         [DispId(106)]
         void position(string account, IContract contract, object position, double avgCost);
         [DispId(107)]

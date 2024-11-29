@@ -503,7 +503,7 @@ public class EOrderDecoder {
         }
     }
 
-    public void readWhatIfInfoAndCommission() throws IOException {
+    public void readWhatIfInfoAndCommissionAndFees() throws IOException {
         if (m_version >= 16) {
             m_order.whatIf(m_eDecoder.readBoolFromInt());
 
@@ -521,10 +521,10 @@ public class EOrderDecoder {
             m_orderState.initMarginAfter(m_eDecoder.readStr());
             m_orderState.maintMarginAfter(m_eDecoder.readStr());
             m_orderState.equityWithLoanAfter(m_eDecoder.readStr());
-            m_orderState.commission(m_eDecoder.readDoubleMax());
-            m_orderState.minCommission(m_eDecoder.readDoubleMax());
-            m_orderState.maxCommission(m_eDecoder.readDoubleMax());
-            m_orderState.commissionCurrency(m_eDecoder.readStr());
+            m_orderState.commissionAndFees(m_eDecoder.readDoubleMax());
+            m_orderState.minCommissionAndFees(m_eDecoder.readDoubleMax());
+            m_orderState.maxCommissionAndFees(m_eDecoder.readDoubleMax());
+            m_orderState.commissionAndFeesCurrency(m_eDecoder.readStr());
 
             if (m_serverVersion >= EClient.MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS) {
                 m_orderState.marginCurrency(m_eDecoder.readStr());

@@ -577,8 +577,8 @@ namespace IBApi
         public List<TagValue> AlgoParams { get; set; }
 
         /**
-         * @brief Allows to retrieve the commissions and margin information.\n
-         * When placing an order with this attribute set to true, the order will not be placed as such. Instead it will used to request the commissions and margin information that would result from this order.
+         * @brief Allows to retrieve the commission and fees and margin information.\n
+         * When placing an order with this attribute set to true, the order will not be placed as such. Instead it will used to request the commission and fees and margin information that would result from this order.
          */
         public bool WhatIf { get; set; }
 

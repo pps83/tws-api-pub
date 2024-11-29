@@ -65,25 +65,25 @@ namespace IBApi
         public string EquityWithLoanAfter { get; set; }
 
         /**
-          * @brief The order's generated commission.
+          * @brief The order's generated commission and fees.
           */
-        public double Commission { get; set; }
+        public double CommissionAndFees { get; set; }
 
         /**
-        * @brief The execution's minimum commission.
+        * @brief The execution's minimum commission and fees.
         */
-        public double MinCommission { get; set; }
+        public double MinCommissionAndFees { get; set; }
 
         /**
-        * @brief The executions maximum commission.
+        * @brief The executions maximum commission and fees.
         */
-        public double MaxCommission { get; set; }
+        public double MaxCommissionAndFees { get; set; }
 
         /**
-         * @brief The generated commission currency
-         * @sa CommissionReport
+         * @brief The generated commission and fees currency
+         * @sa CommissionAndFeesReport
          */
-        public string CommissionCurrency { get; set; }
+        public string CommissionAndFeesCurrency { get; set; }
 
         /**
          * @brief Margin currency
@@ -171,10 +171,10 @@ namespace IBApi
             InitMarginAfter = null;
             MaintMarginAfter = null;
             EquityWithLoanAfter = null;
-            Commission = 0.0;
-            MinCommission = 0.0;
-            MaxCommission = 0.0;
-            CommissionCurrency = null;
+            CommissionAndFees = 0.0;
+            MinCommissionAndFees = 0.0;
+            MaxCommissionAndFees = 0.0;
+            CommissionAndFeesCurrency = null;
             MarginCurrency = "";
             InitMarginBeforeOutsideRTH = double.MaxValue;
             MaintMarginBeforeOutsideRTH = double.MaxValue;
@@ -201,9 +201,9 @@ namespace IBApi
             if (!(other is OrderState state))
                 return false;
 
-            if (Commission != state.Commission ||
-                MinCommission != state.MinCommission ||
-                MaxCommission != state.MaxCommission ||
+            if (CommissionAndFees != state.CommissionAndFees ||
+                MinCommissionAndFees != state.MinCommissionAndFees ||
+                MaxCommissionAndFees != state.MaxCommissionAndFees ||
                 InitMarginBeforeOutsideRTH != state.InitMarginBeforeOutsideRTH ||
                 MaintMarginBeforeOutsideRTH != state.MaintMarginBeforeOutsideRTH ||
                 EquityWithLoanBeforeOutsideRTH != state.EquityWithLoanBeforeOutsideRTH ||
@@ -228,7 +228,7 @@ namespace IBApi
                 Util.StringCompare(InitMarginAfter, state.InitMarginAfter) != 0 ||
                 Util.StringCompare(MaintMarginAfter, state.MaintMarginAfter) != 0 ||
                 Util.StringCompare(EquityWithLoanAfter, state.EquityWithLoanAfter) != 0 ||
-                Util.StringCompare(CommissionCurrency, state.CommissionCurrency) != 0 ||
+                Util.StringCompare(CommissionAndFeesCurrency, state.CommissionAndFeesCurrency) != 0 ||
                 Util.StringCompare(MarginCurrency, state.MarginCurrency) != 0 ||
                 Util.StringCompare(RejectReason, state.RejectReason) != 0 ||
                 Util.StringCompare(CompletedTime, state.CompletedTime) != 0 ||
@@ -258,10 +258,10 @@ namespace IBApi
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(InitMarginAfter);
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(MaintMarginAfter);
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(EquityWithLoanAfter);
-            hashCode *= -1521134295 + Commission.GetHashCode();
-            hashCode *= -1521134295 + MinCommission.GetHashCode();
-            hashCode *= -1521134295 + MaxCommission.GetHashCode();
-            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(CommissionCurrency);
+            hashCode *= -1521134295 + CommissionAndFees.GetHashCode();
+            hashCode *= -1521134295 + MinCommissionAndFees.GetHashCode();
+            hashCode *= -1521134295 + MaxCommissionAndFees.GetHashCode();
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(CommissionAndFeesCurrency);
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(MarginCurrency);
             hashCode *= -1521134295 + InitMarginBeforeOutsideRTH.GetHashCode();
             hashCode *= -1521134295 + MaintMarginBeforeOutsideRTH.GetHashCode();

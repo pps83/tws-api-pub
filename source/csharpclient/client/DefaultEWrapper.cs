@@ -76,7 +76,7 @@ namespace IBApi
 
         public virtual void execDetailsEnd(int reqId) { }
 
-        public virtual void commissionReport(CommissionReport commissionReport) { }
+        public virtual void commissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport) { }
 
         public virtual void fundamentalData(int reqId, string data) { }
 

@@ -75,7 +75,7 @@
     <Compile Include="messages\AccountSummaryEndMessage.cs" />
     <Compile Include="messages\AccountSummaryMessage.cs" />
     <Compile Include="messages\AdvisorDataMessage.cs" />
-    <Compile Include="messages\CommissionMessage.cs" />
+    <Compile Include="messages\CommissionAndFeesMessage.cs" />
     <Compile Include="messages\ConnectionStatusMessage.cs" />
     <Compile Include="messages\ContractDetailsEndMessage.cs" />
     <Compile Include="messages\ContractDetailsMessage.cs" />

@@ -54,7 +54,7 @@ void DefaultEWrapper::fundamentalData(TickerId reqId, const std::string& data) {
 void DefaultEWrapper::deltaNeutralValidation(int reqId, const DeltaNeutralContract& deltaNeutralContract) { }
 void DefaultEWrapper::tickSnapshotEnd( int reqId) { }
 void DefaultEWrapper::marketDataType( TickerId reqId, int marketDataType) { }
-void DefaultEWrapper::commissionReport( const CommissionReport& commissionReport) { }
+void DefaultEWrapper::commissionAndFeesReport( const CommissionAndFeesReport& commissionAndFeesReport) { }
 void DefaultEWrapper::position( const std::string& account, const Contract& contract, Decimal position, double avgCost) { }
 void DefaultEWrapper::positionEnd() { }
 void DefaultEWrapper::accountSummary( int reqId, const std::string& account, const std::string& tag, const std::string& value, const std::string& currency) { }

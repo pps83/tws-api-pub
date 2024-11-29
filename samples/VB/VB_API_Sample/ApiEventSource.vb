@@ -102,10 +102,10 @@ Friend Class ApiEventSource
                          End Sub)
     End Sub
 
-    Private Sub EWrapper_CommissionReport(commissionReport As IBApi.CommissionReport) Implements IBApi.EWrapper.commissionReport
+    Private Sub EWrapper_CommissionAndFeesReport(commissionAndFeesReport As IBApi.CommissionAndFeesReport) Implements IBApi.EWrapper.commissionAndFeesReport
         InvokeIfRequired(Sub()
-                             RaiseEvent CommissionReport(Me, New CommissionReportEventArgs With {
-                                                                     .commissionReport = commissionReport
+                             RaiseEvent CommissionAndFeesReport(Me, New CommissionAndFeesReportEventArgs With {
+                                                                     .commissionAndFeesReport = commissionAndFeesReport
                                                                      })
                          End Sub)
     End Sub
@@ -914,7 +914,7 @@ Friend Class ApiEventSource
     Event AccountDownloadEnd(sender As Object, e As AccountDownloadEndEventArgs)
     Event AccountSummary(sender As Object, e As AccountSummaryEventArgs)
     Event AccountSummaryEnd(sender As Object, e As AccountSummaryEndEventArgs)
-    Event CommissionReport(sender As Object, e As CommissionReportEventArgs)
+    Event CommissionAndFeesReport(sender As Object, e As CommissionAndFeesReportEventArgs)
     Event ContractDetails(sender As Object, e As ContractDetailsEventArgs)
     Event ContractDetailsEnd(sender As Object, e As ContractDetailsEndEventArgs)
     Event CurrentTime(sender As Object, e As CurrentTimeEventArgs)

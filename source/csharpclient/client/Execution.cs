@@ -41,7 +41,7 @@ namespace IBApi
     /**
      * @class Execution
      * @brief Class describing an order's execution.
-     * @sa ExecutionFilter, CommissionReport
+     * @sa ExecutionFilter, CommissionAndFeesReport
      */
     public class Execution
     {
@@ -89,7 +89,7 @@ namespace IBApi
         public decimal Shares { get; set; }
 
         /**
-         * @brief The order's execution price excluding commissions.
+         * @brief The order's execution price excluding commission and fees.
          */
         public double Price { get; set; }
 
@@ -111,7 +111,7 @@ namespace IBApi
 
         /**
          * @brief Average price. 
-         * Used in regular trades, combo trades and legs of the combo. Does not include commissions.
+         * Used in regular trades, combo trades and legs of the combo. Does not include commission and fees.
          */
         public double AvgPrice { get; set; }
 

@@ -8,7 +8,7 @@
 #include "OrderState.h"
 #include "Execution.h"
 #include "FamilyCode.h"
-#include "CommissionReport.h"
+#include "CommissionAndFeesReport.h"
 #include "TwsSocketClientErrors.h"
 #include "EDecoder.h"
 #include "EClientMsgSink.h"
@@ -404,7 +404,7 @@ const char* EDecoder::processOpenOrderMsg(const char* ptr, const char* endPtr) {
           && eOrderDecoder.decodeDeltaNeutral(ptr, endPtr)
           && eOrderDecoder.decodeAlgoParams(ptr, endPtr)
           && eOrderDecoder.decodeSolicited(ptr, endPtr)
-          && eOrderDecoder.decodeWhatIfInfoAndCommission(ptr, endPtr)
+          && eOrderDecoder.decodeWhatIfInfoAndCommissionAndFees(ptr, endPtr)
           && eOrderDecoder.decodeVolRandomizeFlags(ptr, endPtr)
           && eOrderDecoder.decodePegBenchParams(ptr, endPtr)
           && eOrderDecoder.decodeConditions(ptr, endPtr)
@@ -1218,19 +1218,19 @@ const char* EDecoder::processMarketDataTypeMsg(const char* ptr, const char* endP
 	return ptr;
 }
 
-const char* EDecoder::processCommissionReportMsg(const char* ptr, const char* endPtr) {
+const char* EDecoder::processCommissionAndFeesReportMsg(const char* ptr, const char* endPtr) {
 	int version;
 	DECODE_FIELD( version);
 
-	CommissionReport commissionReport;
-	DECODE_FIELD( commissionReport.execId);
-	DECODE_FIELD( commissionReport.commission);
-	DECODE_FIELD( commissionReport.currency);
-	DECODE_FIELD( commissionReport.realizedPNL);
-	DECODE_FIELD( commissionReport.yield);
-	DECODE_FIELD( commissionReport.yieldRedemptionDate);
+	CommissionAndFeesReport commissionAndFeesReport;
+	DECODE_FIELD( commissionAndFeesReport.execId);
+	DECODE_FIELD( commissionAndFeesReport.commissionAndFees);
+	DECODE_FIELD( commissionAndFeesReport.currency);
+	DECODE_FIELD( commissionAndFeesReport.realizedPNL);
+	DECODE_FIELD( commissionAndFeesReport.yield);
+	DECODE_FIELD( commissionAndFeesReport.yieldRedemptionDate);
 
-	m_pEWrapper->commissionReport( commissionReport);
+	m_pEWrapper->commissionAndFeesReport( commissionAndFeesReport);
 
 	return ptr;
 }
@@ -2446,8 +2446,8 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 			ptr = processMarketDataTypeMsg(ptr, endPtr);
 			break;
 
-		case COMMISSION_REPORT:
-			ptr = processCommissionReportMsg(ptr, endPtr);
+		case COMMISSION_AND_FEES_REPORT:
+			ptr = processCommissionAndFeesReportMsg(ptr, endPtr);
 			break;
 
 		case POSITION_DATA:

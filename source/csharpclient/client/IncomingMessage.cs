@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 namespace IBApi
@@ -40,7 +40,7 @@ namespace IBApi
         public const int DeltaNeutralValidation = 56;
         public const int TickSnapshotEnd = 57;
         public const int MarketDataType = 58;
-        public const int CommissionsReport = 59;
+        public const int CommissionsAndFeesReport = 59;
         public const int Position = 61;
         public const int PositionEnd = 62;
         public const int AccountSummary = 63;

@@ -10,7 +10,7 @@ import java.util.Map.Entry;
 import java.util.Set;
 
 import com.ib.client.Bar;
-import com.ib.client.CommissionReport;
+import com.ib.client.CommissionAndFeesReport;
 import com.ib.client.Contract;
 import com.ib.client.ContractDescription;
 import com.ib.client.ContractDetails;
@@ -474,11 +474,11 @@ public class EWrapperImpl implements EWrapper {
     }
     
     @Override
-    public void commissionReport(CommissionReport commissionReport) {
-        System.out.println("commissionReport ExecId [" + commissionReport.execId() + "] Commission [" + commissionReport.commission() + 
-                "] Currency [" + commissionReport.currency() + "] RealizedPnL [" + commissionReport.realizedPNL() + 
-                "] Yield [" + commissionReport.yield() + "] YieldRedemptionDate [" + commissionReport.yieldRedemptionDate() + "]");
-        m_twsService.updateCommissionReport(commissionReport);
+    public void commissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport) {
+        System.out.println("commissionAndFeesReport ExecId [" + commissionAndFeesReport.execId() + "] CommissionAndFees [" + commissionAndFeesReport.commissionAndFees() + 
+                "] Currency [" + commissionAndFeesReport.currency() + "] RealizedPnL [" + commissionAndFeesReport.realizedPNL() + 
+                "] Yield [" + commissionAndFeesReport.yield() + "] YieldRedemptionDate [" + commissionAndFeesReport.yieldRedemptionDate() + "]");
+        m_twsService.updateCommissionAndFeesReport(commissionAndFeesReport);
     }
 
     @Override

@@ -174,7 +174,7 @@ namespace IBSampleApp
             ibClient.ContractDetailsEnd += reqId => UpdateUI(new ContractDetailsEndMessage());
             ibClient.ExecDetails += orderManager.HandleExecutionMessage;
             ibClient.ExecDetailsEnd += reqId => addTextToBox("ExecDetailsEnd. " + reqId + Environment.NewLine);
-            ibClient.CommissionReport += commissionReport => orderManager.HandleCommissionMessage(new CommissionMessage(commissionReport));
+            ibClient.CommissionAndFeesReport += commissionAndFeesReport => orderManager.HandleCommissionAndFeesMessage(new CommissionAndFeesMessage(commissionAndFeesReport));
             ibClient.FundamentalData += UpdateUI;
 
             ibClient.HistoricalData += historicalDataManager.UpdateUI;

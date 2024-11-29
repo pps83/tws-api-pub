@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.handlers;
@@ -19,7 +19,7 @@ import com.ib.api.dde.handlers.base.BaseHandler;
 import com.ib.api.dde.socket2dde.data.ExecutionData;
 import com.ib.api.dde.socket2dde.datamap.BaseListDataMap;
 import com.ib.api.dde.utils.Utils;
-import com.ib.client.CommissionReport;
+import com.ib.client.CommissionAndFeesReport;
 import com.ib.client.EClientSocket;
 import com.ib.client.ExecutionFilter;
 
@@ -136,11 +136,11 @@ public class ExecutionsHandler extends BaseHandler {
         updateRequestError(errorMsgStr, m_executionDataMap.get(requestId), DdeRequestType.REQ_EXECUTIONS.topic());
     }
 
-    /** Method updates commission report */
-    public void updateCommissionReport(CommissionReport commissionReport) {
-        ExecutionData executionDataMap = getExecutionDataMapByExecId(commissionReport.execId());
+    /** Method updates commission and fees report */
+    public void updateCommissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport) {
+        ExecutionData executionDataMap = getExecutionDataMapByExecId(commissionAndFeesReport.execId());
         if (executionDataMap != null) {
-            executionDataMap.commissionReport(commissionReport);
+            executionDataMap.commissionAndFeesReport(commissionAndFeesReport);
         }
     }
 

@@ -2972,7 +2972,7 @@ class EClient(object):
         Requests the contract's market depth (order book). Note this request must be
         direct-routed to an exchange and not smart-routed. The number of simultaneous
         market depth requests allowed in an account is calculated based on a formula
-        that looks at an accounts' equity, commissions, and quote booster packs.
+        that looks at an accounts' equity, commission and fees, and quote booster packs.
 
         reqId:TickerId - The ticker id. Must be a unique value. When the market
             depth data returns, it will be identified by this tag. This is

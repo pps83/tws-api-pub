@@ -306,7 +306,7 @@ namespace IBApi
          *      - PreviousDayEquityWithLoanValue — Marginable Equity with Loan value as of 16:00 ET the previous day in securities segment
          *      - PreviousDayEquityWithLoanValue-S — IMarginable Equity with Loan value as of 16:00 ET the previous day
          *      - RealCurrency — Open positions are grouped by currency
-         *      - RealizedPnL — Shows your profit on closed positions, which is the difference between your entry execution cost and exit execution costs, or (execution price + commissions to open the positions) - (execution price + commissions to close the position)
+         *      - RealizedPnL — Shows your profit on closed positions, which is the difference between your entry execution cost and exit execution costs, or (execution price + commission and fees to open the positions) - (execution price + commission and fees to close the position)
          *      - RegTEquity — Regulation T equity for universal account
          *      - RegTEquity-S — Regulation T equity for security segment
          *      - RegTMargin — Regulation T margin for universal account
@@ -420,22 +420,22 @@ namespace IBApi
          * @param reqId the request's identifier
          * @param contract the Contract of the Order
          * @param execution the Execution details.
-         * @sa execDetailsEnd, commissionReport, EClientSocket::reqExecutions, Execution
+         * @sa execDetailsEnd, commissionAndFeesReport, EClientSocket::reqExecutions, Execution
          */
         void execDetails(int reqId, Contract contract, Execution execution);
 
         /**
          * @brief indicates the end of the Execution reception.
          * @param reqId the request's identifier
-         * @sa execDetails, commissionReport, EClientSocket::reqExecutions
+         * @sa execDetails, commissionAndFeesReport, EClientSocket::reqExecutions
          */
         void execDetailsEnd(int reqId);
 
         /**
-         * @brief provides the CommissionReport of an Execution
-         * @sa execDetails, execDetailsEnd, EClientSocket::reqExecutions, CommissionReport
+         * @brief provides the CommissionAndFeesReport of an Execution
+         * @sa execDetails, execDetailsEnd, EClientSocket::reqExecutions, CommissionAndFeesReport
          */
-        void commissionReport(CommissionReport commissionReport);
+        void commissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport);
 
         /**
          * @brief returns fundamental data

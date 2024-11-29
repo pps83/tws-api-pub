@@ -1720,13 +1720,13 @@ namespace TWSLib
                 sc.Post(state => t_scannerDataEx(reqId, rank, (ComContractDetails)contractDetails, distance, benchmark, projection, legsStr), null);
         }
 
-        public delegate void commissionReportDelegate(ICommissionReport commissionReport);
-        public event commissionReportDelegate commissionReport;
-        void EWrapper.commissionReport(CommissionReport commissionReport)
+        public delegate void commissionAndFeesReportDelegate(ICommissionAndFeesReport commissionAndFeesReport);
+        public event commissionAndFeesReportDelegate commissionAndFeesReport;
+        void EWrapper.commissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport)
         {
-            var t_commissionReport = this.commissionReport;
-            if (t_commissionReport != null)
-                sc.Post(state => t_commissionReport((ComCommissionReport)commissionReport), null);
+            var t_commissionAndFeesReport = this.commissionAndFeesReport;
+            if (t_commissionAndFeesReport != null)
+                sc.Post(state => t_commissionAndFeesReport((ComCommissionAndFeesReport)commissionAndFeesReport), null);
         }
 
         public delegate void positionDelegate(string account, IContract contract, object position, double avgCost);

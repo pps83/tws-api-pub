@@ -77,11 +77,11 @@ Namespace Samples
         End Sub
         '! [bondcontractdetails]
 
-        '! [commissionreport]
-        Public Sub commissionReport(commissionReport As IBApi.CommissionReport) Implements IBApi.EWrapper.commissionReport
-            Console.WriteLine("CommissionReport - CommissionReport [" & Util.DoubleMaxString(commissionReport.Commission) & " " & commissionReport.Currency & "]")
+        '! [commissionandfeesreport]
+        Public Sub commissionAndFeesReport(commissionAndFeesReport As IBApi.CommissionAndFeesReport) Implements IBApi.EWrapper.commissionAndFeesReport
+            Console.WriteLine("CommissionAndFeesReport - CommissionAndFeesReport [" & Util.DoubleMaxString(commissionAndFeesReport.CommissionAndFees) & " " & commissionAndFeesReport.Currency & "]")
         End Sub
-        '! [commissionreport]
+        '! [commissionandfeesreport]
 
         '! [connectack]
         Public Sub connectAck() Implements IBApi.EWrapper.connectAck
@@ -358,8 +358,8 @@ Namespace Samples
                 Console.WriteLine("WhatIf. InitMarginBefore: " & orderState.InitMarginBefore & ", MaintMarginBefore: " & orderState.MaintMarginBefore & ", EquityWithLoanBefore: " & orderState.EquityWithLoanBefore &
                     ", InitMarginChange: " & orderState.InitMarginChange & ", MaintMarginChange: " + orderState.MaintMarginChange & ", EquityWithLoanChange: " & orderState.EquityWithLoanChange &
                     ", InitMarginAfter: " & orderState.InitMarginAfter & ", MaintMarginAfter: " & orderState.MaintMarginAfter & ", EquityWithLoanAfter: " & orderState.EquityWithLoanAfter &
-                    ", Commission: " & Util.DoubleMaxString(orderState.Commission) & ", MinCommission: " & Util.DoubleMaxString(orderState.MinCommission) & ", MaxCommission: " & Util.DoubleMaxString(orderState.MaxCommission) &
-                    ", CommissionCurrency: " & orderState.CommissionCurrency & ", MarginCurrency: " & orderState.MarginCurrency &
+                    ", CommissionAndFees: " & Util.DoubleMaxString(orderState.CommissionAndFees) & ", MinCommissionAndFees: " & Util.DoubleMaxString(orderState.MinCommissionAndFees) & ", MaxCommissionAndFees: " & Util.DoubleMaxString(orderState.MaxCommissionAndFees) &
+                    ", CommissionAndFeesCurrency: " & orderState.CommissionAndFeesCurrency & ", MarginCurrency: " & orderState.MarginCurrency &
                     ", InitMarginBeforeOutsideRTH: " & Util.DoubleMaxString(orderState.InitMarginBeforeOutsideRTH) & ", MaintMarginBeforeOutsideRTH: " & Util.DoubleMaxString(orderState.MaintMarginBeforeOutsideRTH) & ", EquityWithLoanBeforeOutsideRTH: " & Util.DoubleMaxString(orderState.EquityWithLoanBeforeOutsideRTH) &
                     ", InitMarginChangeOutsideRTH: " & Util.DoubleMaxString(orderState.InitMarginChangeOutsideRTH) & ", MaintMarginChangeOutsideRTH: " & Util.DoubleMaxString(orderState.MaintMarginChangeOutsideRTH) & ", EquityWithLoanChangeOutsideRTH: " & Util.DoubleMaxString(orderState.EquityWithLoanChangeOutsideRTH) &
                     ", InitMarginAfterOutsideRTH: " & Util.DoubleMaxString(orderState.InitMarginAfterOutsideRTH) & ", MaintMarginAfterOutsideRTH: " & Util.DoubleMaxString(orderState.MaintMarginAfterOutsideRTH) & ", EquityWithLoanAfterOutsideRTH: " & Util.DoubleMaxString(orderState.EquityWithLoanAfterOutsideRTH) &

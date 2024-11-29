@@ -55,7 +55,7 @@ public interface EWrapper {
     void deltaNeutralValidation(int reqId, DeltaNeutralContract deltaNeutralContract);
     void tickSnapshotEnd(int reqId);
     void marketDataType(int reqId, int marketDataType);
-    void commissionReport(CommissionReport commissionReport);
+    void commissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport);
     void position(String account, Contract contract, Decimal pos, double avgCost);
     void positionEnd();
     void accountSummary(int reqId, String account, String tag, String value, String currency);

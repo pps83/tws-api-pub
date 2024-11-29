@@ -408,14 +408,14 @@ public class EWrapperMsgGenerator {
     	return "id=" + reqId + " marketDataType = " + MarketDataType.getField(marketDataType);
     }
     
-    public static String commissionReport( CommissionReport commissionReport) {
-		return "commission report:" +
-        " execId=" + commissionReport.execId() +
-        " commission=" + Util.DoubleMaxString(commissionReport.commission()) +
-        " currency=" + commissionReport.currency() +
-        " realizedPNL=" + Util.DoubleMaxString(commissionReport.realizedPNL()) +
-        " yield=" + Util.DoubleMaxString(commissionReport.yield()) +
-        " yieldRedemptionDate=" + Util.IntMaxString(commissionReport.yieldRedemptionDate());
+    public static String commissionAndFeesReport( CommissionAndFeesReport commissionAndFeesReport) {
+		return "commissionAndFees report:" +
+        " execId=" + commissionAndFeesReport.execId() +
+        " commissionAndFees=" + Util.DoubleMaxString(commissionAndFeesReport.commissionAndFees()) +
+        " currency=" + commissionAndFeesReport.currency() +
+        " realizedPNL=" + Util.DoubleMaxString(commissionAndFeesReport.realizedPNL()) +
+        " yield=" + Util.DoubleMaxString(commissionAndFeesReport.yield()) +
+        " yieldRedemptionDate=" + Util.IntMaxString(commissionAndFeesReport.yieldRedemptionDate());
     }
     
     public static String position( String account, Contract contract, Decimal pos, double avgCost) {
@@ -1002,10 +1002,10 @@ public class EWrapperMsgGenerator {
             Util.appendValidDoubleValue(sb, "initMarginAfter", orderState.initMarginAfter());
             Util.appendValidDoubleValue(sb, "maintMarginAfter", orderState.maintMarginAfter());
             Util.appendValidDoubleValue(sb, "equityWithLoanAfter", orderState.equityWithLoanAfter());
-            Util.appendValidDoubleValue(sb, "commission", orderState.commission());
-            Util.appendValidDoubleValue(sb, "minCommission", orderState.minCommission());
-            Util.appendValidDoubleValue(sb, "maxCommission", orderState.maxCommission());
-            Util.appendNonEmptyString(sb, "commissionCurrency", orderState.commissionCurrency());
+            Util.appendValidDoubleValue(sb, "commissionAndFees", orderState.commissionAndFees());
+            Util.appendValidDoubleValue(sb, "minCommissionAndFees", orderState.minCommissionAndFees());
+            Util.appendValidDoubleValue(sb, "maxCommissionAndFees", orderState.maxCommissionAndFees());
+            Util.appendNonEmptyString(sb, "commissionAndFeesCurrency", orderState.commissionAndFeesCurrency());
             Util.appendNonEmptyString(sb, "marginCurrency", orderState.marginCurrency());
             Util.appendValidDoubleValue(sb, "initMarginBeforeOutsideRTH", orderState.initMarginBeforeOutsideRTH());
             Util.appendValidDoubleValue(sb, "maintMarginBeforeOutsideRTH", orderState.maintMarginBeforeOutsideRTH());

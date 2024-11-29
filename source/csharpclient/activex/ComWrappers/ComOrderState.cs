@@ -109,40 +109,40 @@ namespace TWSLib
         }
 
         /**
-          * @brief The order's generated commission.
+          * @brief The order's generated commission and fees.
           */
-        public double Commission
+        public double CommissionAndFees
         {
-            get { return data !=null ? data.Commission : default(double); }
-            set { if (data != null) data.Commission = value; }
+            get { return data !=null ? data.CommissionAndFees : default(double); }
+            set { if (data != null) data.CommissionAndFees = value; }
         }
 
         /**
-        * @brief The execution's minimum commission.
+        * @brief The execution's minimum commission and fees.
         */
-        public double MinCommission
+        public double MinCommissionAndFees
         {
-            get { return data !=null ? data.MinCommission : default(double); }
-            set { if (data != null) data.MinCommission = value; }
+            get { return data !=null ? data.MinCommissionAndFees : default(double); }
+            set { if (data != null) data.MinCommissionAndFees = value; }
         }
 
         /**
-        * @brief The executions maximum commission.
+        * @brief The executions maximum commission and fees.
         */
-        public double MaxCommission
+        public double MaxCommissionAndFees
         {
-            get { return data !=null ? data.MaxCommission : default(double); }
-            set { if (data != null) data.MaxCommission = value; }
+            get { return data !=null ? data.MaxCommissionAndFees : default(double); }
+            set { if (data != null) data.MaxCommissionAndFees = value; }
         }
 
         /**
-         * @brief The generated commission currency
-         * @sa CommissionReport
+         * @brief The generated commission and fees currency
+         * @sa CommissionAndFeesReport
          */
-        public string CommissionCurrency
+        public string CommissionAndFeesCurrency
         {
-            get { return data !=null ? data.CommissionCurrency : default(string); }
-            set { if (data != null) data.CommissionCurrency = value; }
+            get { return data !=null ? data.CommissionAndFeesCurrency : default(string); }
+            set { if (data != null) data.CommissionAndFeesCurrency = value; }
         }
 
         /**
@@ -304,9 +304,9 @@ namespace TWSLib
 
             OrderState state = (OrderState)other;
 
-            if (Commission != state.Commission ||
-                MinCommission != state.MinCommission ||
-                MaxCommission != state.MaxCommission)
+            if (CommissionAndFees != state.CommissionAndFees ||
+                MinCommissionAndFees != state.MinCommissionAndFees ||
+                MaxCommissionAndFees != state.MaxCommissionAndFees)
             {
                 return false;
             }
@@ -321,7 +321,7 @@ namespace TWSLib
                 Util.StringCompare(InitMarginAfter, state.InitMarginAfter) != 0 ||
                 Util.StringCompare(MaintMarginAfter, state.MaintMarginAfter) != 0 ||
                 Util.StringCompare(EquityWithLoanAfter, state.EquityWithLoanAfter) != 0 ||
-                Util.StringCompare(CommissionCurrency, state.CommissionCurrency) != 0 ||
+                Util.StringCompare(CommissionAndFeesCurrency, state.CommissionAndFeesCurrency) != 0 ||
                 Util.StringCompare(CompletedTime, state.CompletedTime) != 0 ||
                 Util.StringCompare(CompletedStatus, state.CompletedStatus) != 0)
             {
@@ -381,24 +381,24 @@ namespace TWSLib
             get { return EquityWithLoanAfter; }
         }
 
-        double TWSLib.IOrderState.commission
+        double TWSLib.IOrderState.commissionAndFees
         {
-            get { return Commission; }
+            get { return CommissionAndFees; }
         }
 
-        double TWSLib.IOrderState.minCommission
+        double TWSLib.IOrderState.minCommissionAndFees
         {
-            get { return MinCommission; }
+            get { return MinCommissionAndFees; }
         }
 
-        double TWSLib.IOrderState.maxCommission
+        double TWSLib.IOrderState.maxCommissionAndFees
         {
-            get { return MaxCommission; }
+            get { return MaxCommissionAndFees; }
         }
 
-        string TWSLib.IOrderState.commissionCurrency
+        string TWSLib.IOrderState.commissionAndFeesCurrency
         {
-            get { return CommissionCurrency; }
+            get { return CommissionAndFeesCurrency; }
         }
 
         string TWSLib.IOrderState.marginCurrency

@@ -303,7 +303,7 @@
     <ClInclude Include="PriceIncrement.h" />
     <ClInclude Include="SoftDollarTier.h" />
     <ClInclude Include="StdAfx.h" />
-    <ClInclude Include="CommissionReport.h" />
+    <ClInclude Include="CommissionAndFeesReport.h" />
     <ClInclude Include="CommonDefs.h" />
     <ClInclude Include="Contract.h" />
     <ClInclude Include="EClient.h" />

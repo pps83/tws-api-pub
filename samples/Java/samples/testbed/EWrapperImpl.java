@@ -274,12 +274,12 @@ public class EWrapperImpl implements EWrapper {
 	}
 	//! [marketdatatype]
 	
-	//! [commissionreport]
+	//! [commissionandfeesreport]
 	@Override
-	public void commissionReport(CommissionReport commissionReport) {
-		System.out.println(EWrapperMsgGenerator.commissionReport(commissionReport));
+	public void commissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport) {
+		System.out.println(EWrapperMsgGenerator.commissionAndFeesReport(commissionAndFeesReport));
 	}
-	//! [commissionreport]
+	//! [commissionandfeesreport]
 	
 	//! [position]
 	@Override

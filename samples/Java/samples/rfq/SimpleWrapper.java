@@ -249,8 +249,8 @@ public class SimpleWrapper implements EWrapper {
 		logIn("marketDataType");
 	}
 
-	public void commissionReport(CommissionReport commissionReport) {
-		logIn("commissionReport");
+	public void commissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport) {
+		logIn("commissionAndFeesReport");
 	}
 
 	

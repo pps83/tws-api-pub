@@ -11,7 +11,7 @@
 #include "Contract.h"
 #include "Order.h"
 #include "Execution.h"
-#include "CommissionReport.h"
+#include "CommissionAndFeesReport.h"
 #include "ContractSamples.h"
 #include "OrderSamples.h"
 #include "ScannerSubscription.h"
@@ -1644,8 +1644,8 @@ void TestCppClient::openOrder( OrderId orderId, const Contract& contract, const 
 		printf("WhatIf. InitMarginBefore: %s, MaintMarginBefore: %s, EquityWithLoanBefore: %s, "
 			"InitMarginChange: %s, MaintMarginChange: %s, EquityWithLoanChange: %s, "
 			"InitMarginAfter: %s, MaintMarginAfter: %s, EquityWithLoanAfter: %s, "
-			"Commission: %s, MinCommission: %s, MaxCommission: %s, "
-			"CommissionCurrency: %s, MarginCurrency: %s, "
+			"CommissionAndFees: %s, MinCommissionAndFees: %s, MaxCommissionAndFees: %s, "
+			"CommissionAndFeesCurrency: %s, MarginCurrency: %s, "
 			"InitMarginBeforeOutsideRTH: %s, MaintMarginBeforeOutsideRTH: %s, EquityWithLoanBeforeOutsideRTH: %s, "
 			"InitMarginChangeOutsideRTH: %s, MaintMarginChangeOutsideRTH: %s, EquityWithLoanChangeOutsideRTH: %s, "
 			"InitMarginAfterOutsideRTH: %s, MaintMarginAfterOutsideRTH: %s, EquityWithLoanAfterOutsideRTH: %s, "
@@ -1653,8 +1653,8 @@ void TestCppClient::openOrder( OrderId orderId, const Contract& contract, const 
 			orderState.initMarginBefore.c_str(), orderState.maintMarginBefore.c_str(), orderState.equityWithLoanBefore.c_str(),
 			orderState.initMarginChange.c_str(), orderState.maintMarginChange.c_str(), orderState.equityWithLoanChange.c_str(),
 			orderState.initMarginAfter.c_str(), orderState.maintMarginAfter.c_str(), orderState.equityWithLoanAfter.c_str(),
-			Utils::doubleMaxString(orderState.commission).c_str(), Utils::doubleMaxString(orderState.minCommission).c_str(), Utils::doubleMaxString(orderState.maxCommission).c_str(),
-			orderState.commissionCurrency.c_str(), orderState.marginCurrency.c_str(),
+			Utils::doubleMaxString(orderState.commissionAndFees).c_str(), Utils::doubleMaxString(orderState.minCommissionAndFees).c_str(), Utils::doubleMaxString(orderState.maxCommissionAndFees).c_str(),
+			orderState.commissionAndFeesCurrency.c_str(), orderState.marginCurrency.c_str(),
 			Utils::doubleMaxString(orderState.initMarginBeforeOutsideRTH).c_str(), Utils::doubleMaxString(orderState.maintMarginBeforeOutsideRTH).c_str(), Utils::doubleMaxString(orderState.equityWithLoanBeforeOutsideRTH).c_str(),
 			Utils::doubleMaxString(orderState.initMarginChangeOutsideRTH).c_str(), Utils::doubleMaxString(orderState.maintMarginChangeOutsideRTH).c_str(), Utils::doubleMaxString(orderState.equityWithLoanChangeOutsideRTH).c_str(),
 			Utils::doubleMaxString(orderState.initMarginAfterOutsideRTH).c_str(), Utils::doubleMaxString(orderState.maintMarginAfterOutsideRTH).c_str(), Utils::doubleMaxString(orderState.equityWithLoanAfterOutsideRTH).c_str(),
@@ -1992,11 +1992,11 @@ void TestCppClient::marketDataType(TickerId reqId, int marketDataType) {
 }
 //! [marketdatatype]
 
-//! [commissionreport]
-void TestCppClient::commissionReport( const CommissionReport& commissionReport) {
-    printf( "CommissionReport. %s - %s %s RPNL %s\n", commissionReport.execId.c_str(), Utils::doubleMaxString(commissionReport.commission).c_str(), commissionReport.currency.c_str(), Utils::doubleMaxString(commissionReport.realizedPNL).c_str());
+//! [commissionandfeesreport]
+void TestCppClient::commissionAndFeesReport( const CommissionAndFeesReport& commissionAndFeesReport) {
+    printf( "CommissionAndFeesReport. %s - %s %s RPNL %s\n", commissionAndFeesReport.execId.c_str(), Utils::doubleMaxString(commissionAndFeesReport.commissionAndFees).c_str(), commissionAndFeesReport.currency.c_str(), Utils::doubleMaxString(commissionAndFeesReport.realizedPNL).c_str());
 }
-//! [commissionreport]
+//! [commissionandfeesreport]
 
 //! [position]
 void TestCppClient::position( const std::string& account, const Contract& contract, Decimal position, double avgCost) {

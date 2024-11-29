@@ -1,4 +1,4 @@
-﻿/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+﻿/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System.Collections.Generic;
@@ -8,7 +8,7 @@ namespace IBApi
     /**
      * @class ExecutionFilter
      * @brief when requesting executions, a filter can be specified to receive only a subset of them
-     * @sa Contract, Execution, CommissionReport
+     * @sa Contract, Execution, CommissionAndFeesReport
      */
     public class ExecutionFilter
     {

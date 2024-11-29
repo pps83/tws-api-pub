@@ -232,8 +232,8 @@ namespace Samples
                 Console.WriteLine("WhatIf. InitMarginBefore: " + orderState.InitMarginBefore + ", MaintMarginBefore: " + orderState.MaintMarginBefore + ", EquityWithLoanBefore: " + orderState.EquityWithLoanBefore +
                     ", InitMarginChange: " + orderState.InitMarginChange + ", MaintMarginChange: " + orderState.MaintMarginChange + ", EquityWithLoanChange: " + orderState.EquityWithLoanChange +
                     ", InitMarginAfter: " + orderState.InitMarginAfter + ", MaintMarginAfter: " + orderState.MaintMarginAfter + ", EquityWithLoanAfter: " + orderState.EquityWithLoanAfter +
-                    ", Commission: " + Util.DoubleMaxString(orderState.Commission) + ", MinCommission: " + Util.DoubleMaxString(orderState.MinCommission) + ", MaxCommission: " + Util.DoubleMaxString(orderState.MaxCommission) +
-                    ", CommissionCurrency: " + orderState.CommissionCurrency + ", MarginCurrency: " + orderState.MarginCurrency +
+                    ", CommissionAndFees: " + Util.DoubleMaxString(orderState.CommissionAndFees) + ", MinCommissionAndFees: " + Util.DoubleMaxString(orderState.MinCommissionAndFees) + ", MaxCommissionAndFees: " + Util.DoubleMaxString(orderState.MaxCommissionAndFees) +
+                    ", CommissionAndFeesCurrency: " + orderState.CommissionAndFeesCurrency + ", MarginCurrency: " + orderState.MarginCurrency +
                     ", InitMarginBeforeOutsideRTH: " + Util.DoubleMaxString(orderState.InitMarginBeforeOutsideRTH) + ", MaintMarginBeforeOutsideRTH: " + Util.DoubleMaxString(orderState.MaintMarginBeforeOutsideRTH) + ", EquityWithLoanBeforeOutsideRTH: " + Util.DoubleMaxString(orderState.EquityWithLoanBeforeOutsideRTH) +
                     ", InitMarginChangeOutsideRTH: " + Util.DoubleMaxString(orderState.InitMarginChangeOutsideRTH) + ", MaintMarginChangeOutsideRTH: " + Util.DoubleMaxString(orderState.MaintMarginChangeOutsideRTH) + ", EquityWithLoanChangeOutsideRTH: " + Util.DoubleMaxString(orderState.EquityWithLoanChangeOutsideRTH) +
                     ", InitMarginAfterOutsideRTH: " + Util.DoubleMaxString(orderState.InitMarginAfterOutsideRTH) + ", MaintMarginAfterOutsideRTH: " + Util.DoubleMaxString(orderState.MaintMarginAfterOutsideRTH) + ", EquityWithLoanAfterOutsideRTH: " + Util.DoubleMaxString(orderState.EquityWithLoanAfterOutsideRTH) +
@@ -439,12 +439,12 @@ namespace Samples
         }
         //! [execdetailsend]
 
-        //! [commissionreport]
-        public virtual void commissionReport(CommissionReport commissionReport)
+        //! [commissionandfeesreport]
+        public virtual void commissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport)
         {
-            Console.WriteLine("CommissionReport. " + commissionReport.ExecId + " - " + Util.DoubleMaxString(commissionReport.Commission) + " " + commissionReport.Currency + " RPNL " + Util.DoubleMaxString(commissionReport.RealizedPNL));
+            Console.WriteLine("CommissionAndFeesReport. " + commissionAndFeesReport.ExecId + " - " + Util.DoubleMaxString(commissionAndFeesReport.CommissionAndFees) + " " + commissionAndFeesReport.Currency + " RPNL " + Util.DoubleMaxString(commissionAndFeesReport.RealizedPNL));
         }
-        //! [commissionreport]
+        //! [commissionandfeesreport]
 
         //! [fundamentaldata]
         public virtual void fundamentalData(int reqId, string data)

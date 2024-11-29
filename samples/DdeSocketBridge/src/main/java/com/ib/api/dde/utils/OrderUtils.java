@@ -422,11 +422,11 @@ public class OrderUtils {
         if (whatIfRequest != null && openOrderData != null && openOrderData.orderState() != null) {
             DdeRequestType requestType = DdeRequestType.getRequestType(whatIfRequest.field()); 
             switch(requestType) {
-                case WHAT_IF_COMMISSION:
-                    ret = Utils.toString(openOrderData.orderState().commission());
+                case WHAT_IF_COMMISSION_AND_FEES:
+                    ret = Utils.toString(openOrderData.orderState().commissionAndFees());
                     break;
-                case WHAT_IF_COMMISSION_CURRENCY:
-                    ret = openOrderData.orderState().commissionCurrency();
+                case WHAT_IF_COMMISSION_AND_FEES_CURRENCY:
+                    ret = openOrderData.orderState().commissionAndFeesCurrency();
                     break;
                 case WHAT_IF_CURRENT_EQUITY_WITH_LOAN:
                     ret = openOrderData.orderState().equityWithLoanBefore();

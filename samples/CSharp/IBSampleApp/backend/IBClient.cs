@@ -395,14 +395,14 @@ namespace IBSampleApp
                 sc.Post(t => tmp(reqId), null);
         }
 
-        public event Action<CommissionReport> CommissionReport;
+        public event Action<CommissionAndFeesReport> CommissionAndFeesReport;
 
-        void EWrapper.commissionReport(CommissionReport commissionReport)
+        void EWrapper.commissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport)
         {
-            var tmp = CommissionReport;
+            var tmp = CommissionAndFeesReport;
 
             if (tmp != null)
-                sc.Post(t => tmp(commissionReport), null);
+                sc.Post(t => tmp(commissionAndFeesReport), null);
         }
 
         public event Action<FundamentalsMessage> FundamentalData;

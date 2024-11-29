@@ -1410,10 +1410,10 @@ namespace IBApi
 
         /**
          * @brief Requests current day's (since midnight) executions matching the filter.
-         * Only the current day's executions can be retrieved. Along with the executions, the CommissionReport will also be returned. The execution details will arrive at EWrapper:execDetails
+         * Only the current day's executions can be retrieved. Along with the executions, the CommissionAndFeesReport will also be returned. The execution details will arrive at EWrapper:execDetails
          * @param reqId the request's unique identifier.
          * @param filter the filter criteria used to determine which execution reports are returned.
-         * @sa EWrapper::execDetails, EWrapper::commissionReport, ExecutionFilter
+         * @sa EWrapper::execDetails, EWrapper::commissionAndFeesReport, ExecutionFilter
          */
         public void reqExecutions(int reqId, ExecutionFilter filter)
         {
@@ -1816,7 +1816,7 @@ namespace IBApi
         }
 
         /**
-         * @brief Requests the contract's market depth (order book).\n This request must be direct-routed to an exchange and not smart-routed. The number of simultaneous market depth requests allowed in an account is calculated based on a formula that looks at an accounts equity, commissions, and quote booster packs.
+         * @brief Requests the contract's market depth (order book).\n This request must be direct-routed to an exchange and not smart-routed. The number of simultaneous market depth requests allowed in an account is calculated based on a formula that looks at an accounts equity, commission and fees, and quote booster packs.
          * @param tickerId the request's identifier
          * @param contract the Contract for which the depth is being requested
          * @param numRows the number of rows on each side of the order book

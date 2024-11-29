@@ -51,8 +51,8 @@ public enum DdeRequestType {
     PERM_ID("permId"),
 
     // what-if request
-    WHAT_IF_COMMISSION("commission"),
-    WHAT_IF_COMMISSION_CURRENCY("commissionCurrency"),
+    WHAT_IF_COMMISSION_AND_FEES("commissionAndFees"),
+    WHAT_IF_COMMISSION_AND_FEES_CURRENCY("commissionAndFeesCurrency"),
     WHAT_IF_CURRENT_EQUITY_WITH_LOAN("currentEquityWithLoan"),
     WHAT_IF_CURRENT_INIT_MARGIN("currentInitMargin"),
     WHAT_IF_CURRENT_MAINT_MARGIN("currentMaintMargin"),

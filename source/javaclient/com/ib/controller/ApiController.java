@@ -710,7 +710,7 @@ public class ApiController implements EWrapper {
 	public interface ITradeReportHandler {
 		void tradeReport(String tradeKey, Contract contract, Execution execution);
 		void tradeReportEnd();
-		void commissionReport(String tradeKey, CommissionReport commissionReport);
+		void commissionAndFeesReport(String tradeKey, CommissionAndFeesReport commissionAndFeesReport);
 	}
 
     public void reqExecutions( ExecutionFilter filter, ITradeReportHandler handler) {
@@ -738,11 +738,11 @@ public class ApiController implements EWrapper {
 		recEOM();
 	}
 
-	@Override public void commissionReport(CommissionReport commissionReport) {
+	@Override public void commissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport) {
 		if (m_tradeReportHandler != null) {
-			int i = commissionReport.execId().lastIndexOf( '.');
-			String tradeKey = commissionReport.execId().substring( 0, i);
-			m_tradeReportHandler.commissionReport( tradeKey, commissionReport);
+			int i = commissionAndFeesReport.execId().lastIndexOf( '.');
+			String tradeKey = commissionAndFeesReport.execId().substring( 0, i);
+			m_tradeReportHandler.commissionAndFeesReport( tradeKey, commissionAndFeesReport);
 		}
 		recEOM();
 	}

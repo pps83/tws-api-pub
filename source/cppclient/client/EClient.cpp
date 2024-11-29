@@ -14,7 +14,7 @@
 #include "OrderState.h"
 #include "Execution.h"
 #include "ScannerSubscription.h"
-#include "CommissionReport.h"
+#include "CommissionAndFeesReport.h"
 #include "EDecoder.h"
 #include "EMessage.h"
 #include "ETransport.h"

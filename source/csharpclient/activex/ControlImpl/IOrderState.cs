@@ -16,10 +16,10 @@ namespace TWSLib
 		[DispId(2)] string initMarginAfter{ get; }
 		[DispId(3)] string maintMarginAfter{ get; }
 		[DispId(4)] string equityWithLoanAfter{ get; }
-		[DispId(5)] double commission{ get; }
-		[DispId(6)] double minCommission{ get; }
-		[DispId(7)] double maxCommission{ get; }
-		[DispId(8)] string commissionCurrency{ get; }
+		[DispId(5)] double commissionAndFees { get; }
+		[DispId(6)] double minCommissionAndFees { get; }
+		[DispId(7)] double maxCommissionAndFees { get; }
+		[DispId(8)] string commissionAndFeesCurrency { get; }
 		[DispId(9)] string warningText{ get; }
 		[DispId(10)] string initMarginBefore { get; }
 		[DispId(11)] string maintMarginBefore { get; }

@@ -301,8 +301,8 @@ public class OrdersHandler extends BaseHandler {
             }
         }
         if (newOpenOrderData.order().whatIf()) {
-            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_COMMISSION.topic());
-            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_COMMISSION_CURRENCY.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_COMMISSION_AND_FEES.topic());
+            notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_COMMISSION_AND_FEES_CURRENCY.topic());
             notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_CURRENT_EQUITY_WITH_LOAN.topic());
             notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_CURRENT_INIT_MARGIN.topic());
             notifyDde(newOpenOrderData.orderId(), DdeRequestType.WHAT_IF_REQUEST.topic(), DdeRequestType.WHAT_IF_CURRENT_MAINT_MARGIN.topic());

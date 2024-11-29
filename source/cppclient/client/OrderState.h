@@ -42,9 +42,9 @@ struct OrderState {
 
 	explicit OrderState()
 		:
-		commission(UNSET_DOUBLE),
-		minCommission(UNSET_DOUBLE),
-		maxCommission(UNSET_DOUBLE),
+		commissionAndFees(UNSET_DOUBLE),
+		minCommissionAndFees(UNSET_DOUBLE),
+		maxCommissionAndFees(UNSET_DOUBLE),
 		initMarginBeforeOutsideRTH(UNSET_DOUBLE),
 		maintMarginBeforeOutsideRTH(UNSET_DOUBLE),
 		equityWithLoanBeforeOutsideRTH(UNSET_DOUBLE),
@@ -69,10 +69,10 @@ struct OrderState {
 	std::string maintMarginAfter;
 	std::string equityWithLoanAfter;
 
-	double  commission;
-	double  minCommission;
-	double  maxCommission;
-	std::string commissionCurrency;
+	double  commissionAndFees;
+	double  minCommissionAndFees;
+	double  maxCommissionAndFees;
+	std::string commissionAndFeesCurrency;
 	std::string marginCurrency;
 	double initMarginBeforeOutsideRTH;
 	double maintMarginBeforeOutsideRTH;

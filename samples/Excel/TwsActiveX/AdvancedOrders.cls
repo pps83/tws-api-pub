@@ -13,7 +13,7 @@ Private contractTable As Range
 Private orderTable As Range
 Private orderStatusTable As Range
 Private extendedAttributeTable As Range
-Private commissionMarginTable As Range
+Private commissionAndFeesMarginTable As Range
 
 '=================
 ' methods
@@ -62,7 +62,7 @@ Public Sub UpdateOrderStatus(id As Long, status As String, filled As Variant, re
 End Sub
 
 Public Sub UpdateWhatIfInfo(orderId As Long, contract As TWSLib.IContract, order As TWSLib.IOrder, orderState As TWSLib.IOrderState)
-    OrderUtils.UpdateWhatIfInfo orderStatusTable, commissionMarginTable, orderId, contract, order, orderState
+    OrderUtils.UpdateWhatIfInfo orderStatusTable, commissionAndFeesMarginTable, orderId, contract, order, orderState
 End Sub
 
 ' process error
@@ -82,7 +82,7 @@ Public Sub Initialise()
     Set contractTable = AdvancedOrders.Range("$A$7:$M$125")
     Set orderTable = AdvancedOrders.Range("$N$7:$S$125")
     Set orderStatusTable = AdvancedOrders.Range("$T$7:$Z$125")
-    Set commissionMarginTable = AdvancedOrders.Range("$AA$7:$AY$125")
+    Set commissionAndFeesMarginTable = AdvancedOrders.Range("$AA$7:$AY$125")
     Set extendedAttributeTable = AdvancedOrders.Range("$AZ$7:$FB$125")
 End Sub
 

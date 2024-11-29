@@ -62,8 +62,8 @@
     <Compile Include="..\client\ComboLeg.cs">
       <Link>CSharpApi\ComboLeg.cs</Link>
     </Compile>
-    <Compile Include="..\client\CommissionReport.cs">
-      <Link>CSharpApi\CommissionReport.cs</Link>
+    <Compile Include="..\client\CommissionAndFeesReport.cs">
+      <Link>CSharpApi\CommissionAndFeesReport.cs</Link>
     </Compile>
     <Compile Include="..\client\Constants.cs">
       <Link>CSharpApi\Constants.cs</Link>

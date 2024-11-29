@@ -612,7 +612,7 @@ namespace IBApi
             }
         }
 
-        public void readWhatIfInfoAndCommission()
+        public void readWhatIfInfoAndCommissionAndFees()
         {
             if (msgVersion >= 16)
             {
@@ -630,10 +630,10 @@ namespace IBApi
                 orderState.InitMarginAfter = eDecoder.ReadString();
                 orderState.MaintMarginAfter = eDecoder.ReadString();
                 orderState.EquityWithLoanAfter = eDecoder.ReadString();
-                orderState.Commission = eDecoder.ReadDoubleMax();
-                orderState.MinCommission = eDecoder.ReadDoubleMax();
-                orderState.MaxCommission = eDecoder.ReadDoubleMax();
-                orderState.CommissionCurrency = eDecoder.ReadString();
+                orderState.CommissionAndFees = eDecoder.ReadDoubleMax();
+                orderState.MinCommissionAndFees = eDecoder.ReadDoubleMax();
+                orderState.MaxCommissionAndFees = eDecoder.ReadDoubleMax();
+                orderState.CommissionAndFeesCurrency = eDecoder.ReadString();
                 if (serverVersion >= MinServerVer.MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS)
                 {
                     orderState.MarginCurrency = eDecoder.ReadString();

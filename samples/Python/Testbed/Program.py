@@ -25,7 +25,7 @@ from ibapi.order import * # @UnusedWildImport
 from ibapi.order_state import * # @UnusedWildImport
 from ibapi.execution import Execution
 from ibapi.execution import ExecutionFilter
-from ibapi.commission_report import CommissionReport
+from ibapi.commission_and_fees_report import CommissionAndFeesReport
 from ibapi.ticktype import * # @UnusedWildImport
 from ibapi.tag_value import TagValue
 
@@ -1982,11 +1982,11 @@ class TestApp(TestWrapper, TestClient):
     # ! [execdetailsend]
 
     @iswrapper
-    # ! [commissionreport]
-    def commissionReport(self, commissionReport: CommissionReport):
-        super().commissionReport(commissionReport)
-        print("CommissionReport.", commissionReport)
-    # ! [commissionreport]
+    # ! [commissionandfeesreport]
+    def commissionAndFeesReport(self, commissionAndFeesReport: CommissionAndFeesReport):
+        super().commissionAndFeesReport(commissionAndFeesReport)
+        print("CommissionAndFeesReport.", commissionAndFeesReport)
+    # ! [commissionandfeesreport]
 
     @iswrapper
     # ! [currenttime]

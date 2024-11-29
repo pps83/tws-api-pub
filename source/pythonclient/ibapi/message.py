@@ -1,5 +1,5 @@
 """
-Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
@@ -49,7 +49,7 @@ class IN:
     DELTA_NEUTRAL_VALIDATION = 56
     TICK_SNAPSHOT_END = 57
     MARKET_DATA_TYPE = 58
-    COMMISSION_REPORT = 59
+    COMMISSION_AND_FEES_REPORT = 59
     POSITION_DATA = 61
     POSITION_END = 62
     ACCOUNT_SUMMARY = 63

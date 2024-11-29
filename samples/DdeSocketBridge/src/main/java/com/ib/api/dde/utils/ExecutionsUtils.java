@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.utils;
@@ -69,12 +69,12 @@ public class ExecutionsUtils {
         }
             
         if (isNew) {
-            if (executionData.commissionReport() != null) {
-                item.add(Utils.toString(executionData.commissionReport().commission()));
-                item.add(Utils.toString(executionData.commissionReport().currency()));
-                item.add(Utils.toString(executionData.commissionReport().realizedPNL()));
-                item.add(Utils.toString(executionData.commissionReport().yield()));
-                item.add(Utils.toString(executionData.commissionReport().yieldRedemptionDate()));
+            if (executionData.commissionAndFeesReport() != null) {
+                item.add(Utils.toString(executionData.commissionAndFeesReport().commissionAndFees()));
+                item.add(Utils.toString(executionData.commissionAndFeesReport().currency()));
+                item.add(Utils.toString(executionData.commissionAndFeesReport().realizedPNL()));
+                item.add(Utils.toString(executionData.commissionAndFeesReport().yield()));
+                item.add(Utils.toString(executionData.commissionAndFeesReport().yieldRedemptionDate()));
             } else {
                 for (int j = 0; j < 5; j++) {
                     item.add(Utils.toString(""));

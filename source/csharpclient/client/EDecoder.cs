@@ -171,8 +171,8 @@ namespace IBApi
                     ExecutionDataEndEvent();
                     break;
 
-                case IncomingMessage.CommissionsReport:
-                    CommissionReportEvent();
+                case IncomingMessage.CommissionsAndFeesReport:
+                    CommissionAndFeesReportEvent();
                     break;
 
                 case IncomingMessage.FundamentalData:
@@ -1495,7 +1495,7 @@ namespace IBApi
             eOrderDecoder.readDeltaNeutral();
             eOrderDecoder.readAlgoParams();
             eOrderDecoder.readSolicited();
-            eOrderDecoder.readWhatIfInfoAndCommission();
+            eOrderDecoder.readWhatIfInfoAndCommissionAndFees();
             eOrderDecoder.readVolRandomizeFlags();
             eOrderDecoder.readPegToBenchParams();
             eOrderDecoder.readConditions();
@@ -1717,19 +1717,19 @@ namespace IBApi
             eWrapper.execDetailsEnd(requestId);
         }
 
-        private void CommissionReportEvent()
+        private void CommissionAndFeesReportEvent()
         {
             _ = ReadInt(); //msgVersion
-            var commissionReport = new CommissionReport
+            var commissionAndFeesReport = new CommissionAndFeesReport
             {
                 ExecId = ReadString(),
-                Commission = ReadDouble(),
+                CommissionAndFees = ReadDouble(),
                 Currency = ReadString(),
                 RealizedPNL = ReadDouble(),
                 Yield = ReadDouble(),
                 YieldRedemptionDate = ReadInt()
             };
-            eWrapper.commissionReport(commissionReport);
+            eWrapper.commissionAndFeesReport(commissionAndFeesReport);
         }
 
         private void FundamentalDataEvent()

@@ -169,14 +169,14 @@ namespace IBSampleApp.ui
             return null;
         }
 
-        public void HandleCommissionMessage(CommissionMessage message)
+        public void HandleCommissionAndFeesMessage(CommissionAndFeesMessage message)
         {
             for (int i = 0; i < tradeLogGrid.Rows.Count; i++)
             {
-                if (((string)tradeLogGrid[0, i].Value).Equals(message.CommissionReport.ExecId))
+                if (((string)tradeLogGrid[0, i].Value).Equals(message.CommissionAndFeesReport.ExecId))
                 {
-                    tradeLogGrid[8, i].Value = Util.DoubleMaxString(message.CommissionReport.Commission);
-                    tradeLogGrid[9, i].Value = Util.DoubleMaxString(message.CommissionReport.RealizedPNL);
+                    tradeLogGrid[8, i].Value = Util.DoubleMaxString(message.CommissionAndFeesReport.CommissionAndFees);
+                    tradeLogGrid[9, i].Value = Util.DoubleMaxString(message.CommissionAndFeesReport.RealizedPNL);
                 }
             }
         }

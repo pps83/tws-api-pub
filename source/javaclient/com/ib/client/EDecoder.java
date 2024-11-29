@@ -58,7 +58,7 @@ class EDecoder implements ObjectInput {
     private static final int DELTA_NEUTRAL_VALIDATION = 56;
     private static final int TICK_SNAPSHOT_END = 57;
     private static final int MARKET_DATA_TYPE = 58;
-    private static final int COMMISSION_REPORT = 59;
+    private static final int COMMISSION_AND_FEES_REPORT = 59;
     private static final int POSITION = 61;
     private static final int POSITION_END = 62;
     private static final int ACCOUNT_SUMMARY = 63;
@@ -330,8 +330,8 @@ class EDecoder implements ObjectInput {
                 processMarketDataTypeMsg();
                 break;
             
-            case COMMISSION_REPORT:
-                processCommissionReportMsg();
+            case COMMISSION_AND_FEES_REPORT:
+                processCommissionAndFeesReportMsg();
                 break;
             
             case VERIFY_MESSAGE_API:
@@ -912,18 +912,18 @@ class EDecoder implements ObjectInput {
 		m_EWrapper.verifyMessageAPI(apiData);
 	}
 
-	private void processCommissionReportMsg() throws IOException {
+	private void processCommissionAndFeesReportMsg() throws IOException {
 		/*int version =*/ readInt();
 
-		CommissionReport commissionReport = new CommissionReport();
-		commissionReport.execId(readStr());
-		commissionReport.commission(readDouble());
-		commissionReport.currency(readStr());
-		commissionReport.realizedPNL(readDouble());
-		commissionReport.yield(readDouble());
-		commissionReport.yieldRedemptionDate(readInt());
+		CommissionAndFeesReport commissionAndFeesReport = new CommissionAndFeesReport();
+		commissionAndFeesReport.execId(readStr());
+		commissionAndFeesReport.commissionAndFees(readDouble());
+		commissionAndFeesReport.currency(readStr());
+		commissionAndFeesReport.realizedPNL(readDouble());
+		commissionAndFeesReport.yield(readDouble());
+		commissionAndFeesReport.yieldRedemptionDate(readInt());
 
-		m_EWrapper.commissionReport( commissionReport);
+		m_EWrapper.commissionAndFeesReport( commissionAndFeesReport);
 	}
 
 	private void processMarketDataTypeMsg() throws IOException {
@@ -1502,7 +1502,7 @@ class EDecoder implements ObjectInput {
         eOrderDecoder.readDeltaNeutral();
         eOrderDecoder.readAlgoParams();
         eOrderDecoder.readSolicited();
-        eOrderDecoder.readWhatIfInfoAndCommission();
+        eOrderDecoder.readWhatIfInfoAndCommissionAndFees();
         eOrderDecoder.readVolRandomizeFlags();
         eOrderDecoder.readPegToBenchParams();
         eOrderDecoder.readConditions();

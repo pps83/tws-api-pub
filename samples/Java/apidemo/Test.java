@@ -217,8 +217,8 @@ public class Test implements EWrapper {
 		System.out.println(EWrapperMsgGenerator.marketDataType( reqId, marketDataType));
 	}
 
-	@Override public void commissionReport(CommissionReport commissionReport) {
-		System.out.println(EWrapperMsgGenerator.commissionReport( commissionReport));
+	@Override public void commissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport) {
+		System.out.println(EWrapperMsgGenerator.commissionAndFeesReport( commissionAndFeesReport));
 	}
 
 	@Override public void position(String account, Contract contract, Decimal pos, double avgCost) {

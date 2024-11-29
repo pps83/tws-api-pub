@@ -13,7 +13,7 @@ namespace TWSLib
     /**
      * @class Execution
      * @brief Class describing an order's execution.
-     * @sa ExecutionFilter, CommissionReport
+     * @sa ExecutionFilter, CommissionAndFeesReport
      */
     [ComVisible(true), ClassInterface(ClassInterfaceType.None)]
     public class ComExecution : ComWrapper<Execution>, IExecution
@@ -92,7 +92,7 @@ namespace TWSLib
         }
 
         /**
-         * @brief The order's execution price excluding commissions.
+         * @brief The order's execution price excluding commission and fees.
          */
         double Price
         {
@@ -130,7 +130,7 @@ namespace TWSLib
 
         /**
          * @brief Average price. 
-         * Used in regular trades, combo trades and legs of the combo. Includes commissions.
+         * Used in regular trades, combo trades and legs of the combo. Includes commission and fees.
          */
         double AvgPrice
         {

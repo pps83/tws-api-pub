@@ -46,7 +46,7 @@ from ibapi.order import Order
 from ibapi.order_state import OrderState
 from ibapi.execution import Execution
 
-from ibapi.commission_report import CommissionReport
+from ibapi.commission_and_fees_report import CommissionAndFeesReport
 from ibapi.ticktype import TickType
 from ibapi.utils import current_fn_name, log_
 
@@ -208,7 +208,7 @@ class EWrapper:
         contract: Contract - The Contract class attributes describe the contract.
         order: Order - The Order class gives the details of the open order.
         orderState: OrderState - The orderState class includes attributes Used
-            for both pre and post trade margin and commission data."""
+            for both pre and post trade margin and commission and fees data."""
 
         logAnswer(current_fn_name(), vars())
 
@@ -480,8 +480,8 @@ class EWrapper:
 
         logAnswer(current_fn_name(), vars())
 
-    def commissionReport(self, commissionReport: CommissionReport):
-        """The commissionReport() callback is triggered as follows:
+    def commissionAndFeesReport(self, commissionAndFeesReport: CommissionAndFeesReport):
+        """The commissionAndFeesReport() callback is triggered as follows:
         - immediately after a trade execution
         - by calling reqExecutions()."""
 

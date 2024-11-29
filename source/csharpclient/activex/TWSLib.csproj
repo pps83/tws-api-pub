@@ -58,8 +58,8 @@
     <Compile Include="..\client\ComboLeg.cs">
       <Link>CSharpAPI\ComboLeg.cs</Link>
     </Compile>
-    <Compile Include="..\client\CommissionReport.cs">
-      <Link>CSharpAPI\CommissionReport.cs</Link>
+    <Compile Include="..\client\CommissionAndFeesReport.cs">
+      <Link>CSharpAPI\CommissionAndFeesReport.cs</Link>
     </Compile>
     <Compile Include="..\client\Constants.cs">
       <Link>CSharpAPI\Constants.cs</Link>
@@ -245,7 +245,7 @@
       <Link>CSharpAPI\WshEventData.cs</Link>
     </Compile>
     <Compile Include="ComWrappers\comComboLeg.cs" />
-    <Compile Include="ComWrappers\comCommissionReport.cs" />
+    <Compile Include="ComWrappers\comCommissionAndFeesReport.cs" />
     <Compile Include="ComWrappers\comContract.cs" />
     <Compile Include="ComWrappers\ComContractDescription.cs" />
     <Compile Include="ComWrappers\comContractDetails.cs" />
@@ -303,7 +303,7 @@
     <Compile Include="ControlImpl\IDepthMktDataDescription.cs" />
     <Compile Include="ControlImpl\IComboLeg.cs" />
     <Compile Include="ControlImpl\IComboLegList.cs" />
-    <Compile Include="ControlImpl\ICommissionReport.cs" />
+    <Compile Include="ControlImpl\ICommissionAndFeesReport.cs" />
     <Compile Include="ControlImpl\IContract.cs" />
     <Compile Include="ControlImpl\IContractDescription.cs" />
     <Compile Include="ControlImpl\IContractDescriptionList.cs" />

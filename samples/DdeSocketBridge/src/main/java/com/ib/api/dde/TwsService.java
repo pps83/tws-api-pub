@@ -55,7 +55,7 @@ import com.ib.api.dde.socket2dde.notifications.DdeNotificationEvent;
 import com.ib.api.dde.utils.Utils;
 import com.ib.api.impl.EWrapperImpl;
 import com.ib.client.Bar;
-import com.ib.client.CommissionReport;
+import com.ib.client.CommissionAndFeesReport;
 import com.ib.client.ContractDescription;
 import com.ib.client.ContractDetails;
 import com.ib.client.DepthMktDataDescription;
@@ -825,9 +825,9 @@ public class TwsService {
         m_executionsHandler.updateExecutionError(requestId, errorMsgStr);
     }
 
-    /** Method updates commission report */
-    public void updateCommissionReport(CommissionReport commissionReport) {
-        m_executionsHandler.updateCommissionReport(commissionReport);
+    /** Method updates commission and fees report */
+    public void updateCommissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport) {
+        m_executionsHandler.updateCommissionAndFeesReport(commissionAndFeesReport);
     }
     
     /* *****************************************************************************************************

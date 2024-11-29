@@ -211,7 +211,7 @@ class Decoder(Object):
         OrderDecoder.decodeDeltaNeutral(self, fields)
         OrderDecoder.decodeAlgoParams(self, fields)
         OrderDecoder.decodeSolicited(self, fields)
-        OrderDecoder.decodeWhatIfInfoAndCommission(self, fields)
+        OrderDecoder.decodeWhatIfInfoAndCommissionAndFees(self, fields)
         OrderDecoder.decodeVolRandomizeFlags(self, fields)
         OrderDecoder.decodePegToBenchParams(self, fields)
         OrderDecoder.decodeConditions(self, fields)
@@ -745,19 +745,19 @@ class Decoder(Object):
 
         self.wrapper.marketDataType(reqId, marketDataType)
 
-    def processCommissionReportMsg(self, fields):
+    def processCommissionAndFeesReportMsg(self, fields):
         next(fields)
         decode(int, fields)
 
-        commissionReport = CommissionReport()
-        commissionReport.execId = decode(str, fields)
-        commissionReport.commission = decode(float, fields)
-        commissionReport.currency = decode(str, fields)
-        commissionReport.realizedPNL = decode(float, fields)
-        commissionReport.yield_ = decode(float, fields)
-        commissionReport.yieldRedemptionDate = decode(int, fields)
+        commissionAndFeesReport = CommissionAndFeesReport()
+        commissionAndFeesReport.execId = decode(str, fields)
+        commissionAndFeesReport.commissionAndFees = decode(float, fields)
+        commissionAndFeesReport.currency = decode(str, fields)
+        commissionAndFeesReport.realizedPNL = decode(float, fields)
+        commissionAndFeesReport.yield_ = decode(float, fields)
+        commissionAndFeesReport.yieldRedemptionDate = decode(int, fields)
 
-        self.wrapper.commissionReport(commissionReport)
+        self.wrapper.commissionAndFeesReport(commissionAndFeesReport)
 
     def processPositionDataMsg(self, fields):
         next(fields)
@@ -1559,7 +1559,7 @@ class Decoder(Object):
         IN.DELTA_NEUTRAL_VALIDATION: HandleInfo(proc=processDeltaNeutralValidationMsg),
         IN.TICK_SNAPSHOT_END: HandleInfo(wrap=EWrapper.tickSnapshotEnd),
         IN.MARKET_DATA_TYPE: HandleInfo(wrap=EWrapper.marketDataType),
-        IN.COMMISSION_REPORT: HandleInfo(proc=processCommissionReportMsg),
+        IN.COMMISSION_AND_FEES_REPORT: HandleInfo(proc=processCommissionAndFeesReportMsg),
         IN.POSITION_DATA: HandleInfo(proc=processPositionDataMsg),
         IN.POSITION_END: HandleInfo(wrap=EWrapper.positionEnd),
         IN.ACCOUNT_SUMMARY: HandleInfo(wrap=EWrapper.accountSummary),

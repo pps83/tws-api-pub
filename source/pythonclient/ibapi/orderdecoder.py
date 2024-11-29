@@ -345,7 +345,7 @@ class OrderDecoder(Object):
     def decodeOrderStatus(self, fields):
         self.orderState.status = decode(str, fields)
 
-    def decodeWhatIfInfoAndCommission(self, fields):
+    def decodeWhatIfInfoAndCommissionAndFees(self, fields):
         self.order.whatIf = decode(bool, fields)
         OrderDecoder.decodeOrderStatus(self, fields)
         if self.serverVersion >= MIN_SERVER_VER_WHAT_IF_EXT_FIELDS:
@@ -360,10 +360,10 @@ class OrderDecoder(Object):
         self.orderState.maintMarginAfter = decode(str, fields)
         self.orderState.equityWithLoanAfter = decode(str, fields)
 
-        self.orderState.commission = decode(float, fields, SHOW_UNSET)
-        self.orderState.minCommission = decode(float, fields, SHOW_UNSET)
-        self.orderState.maxCommission = decode(float, fields, SHOW_UNSET)
-        self.orderState.commissionCurrency = decode(str, fields)
+        self.orderState.commissionAndFees = decode(float, fields, SHOW_UNSET)
+        self.orderState.minCommissionAndFees = decode(float, fields, SHOW_UNSET)
+        self.orderState.maxCommissionAndFees = decode(float, fields, SHOW_UNSET)
+        self.orderState.commissionAndFeesCurrency = decode(str, fields)
         
         if self.serverVersion >= MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS:
             self.orderState.marginCurrency = decode(str, fields)

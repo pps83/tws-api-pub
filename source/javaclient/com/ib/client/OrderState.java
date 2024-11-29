@@ -17,10 +17,10 @@ public class OrderState {
     private String m_initMarginAfter;
     private String m_maintMarginAfter;
     private String m_equityWithLoanAfter;
-    private double m_commission;
-    private double m_minCommission;
-    private double m_maxCommission;
-    private String m_commissionCurrency;
+    private double m_commissionAndFees;
+    private double m_minCommissionAndFees;
+    private double m_maxCommissionAndFees;
+    private String m_commissionAndFeesCurrency;
     private String m_marginCurrency;
     private double m_initMarginBeforeOutsideRTH;
     private double m_maintMarginBeforeOutsideRTH;
@@ -39,12 +39,12 @@ public class OrderState {
     private String m_completedStatus;
 
     // Get
-    public double commission()           { return m_commission; }
-    public double maxCommission()        { return m_maxCommission; }
-    public double minCommission()        { return m_minCommission; }
+    public double commissionAndFees()    { return m_commissionAndFees; }
+    public double maxCommissionAndFees() { return m_maxCommissionAndFees; }
+    public double minCommissionAndFees() { return m_minCommissionAndFees; }
     public OrderStatus status()          { return OrderStatus.get(m_status); }
     public String getStatus()            { return m_status; }
-    public String commissionCurrency()   { return m_commissionCurrency; }
+    public String commissionAndFeesCurrency() { return m_commissionAndFeesCurrency; }
     public String initMarginBefore()     { return m_initMarginBefore; }
     public String maintMarginBefore()    { return m_maintMarginBefore; }
     public String equityWithLoanBefore() { return m_equityWithLoanBefore; }
@@ -72,8 +72,8 @@ public class OrderState {
     public String completedStatus()      { return m_completedStatus; }
 
     // Set
-    public void commission(double v)           { m_commission = v; }
-    public void commissionCurrency(String v)   { m_commissionCurrency = v; }
+    public void commissionAndFees(double v)    { m_commissionAndFees = v; }
+    public void commissionAndFeesCurrency(String v) { m_commissionAndFeesCurrency = v; }
     public void initMarginBefore(String v)     { m_initMarginBefore = v; }
     public void maintMarginBefore(String v)    { m_maintMarginBefore = v; }
     public void equityWithLoanBefore(String v) { m_equityWithLoanBefore = v; }
@@ -83,8 +83,8 @@ public class OrderState {
     public void initMarginAfter(String v)      { m_initMarginAfter = v; }
     public void maintMarginAfter(String v)     { m_maintMarginAfter = v; }
     public void equityWithLoanAfter(String v)  { m_equityWithLoanAfter = v; }
-    public void maxCommission(double v)        { m_maxCommission = v; }
-    public void minCommission(double v)        { m_minCommission = v; }
+    public void maxCommissionAndFees(double v) { m_maxCommissionAndFees = v; }
+    public void minCommissionAndFees(double v) { m_minCommissionAndFees = v; }
     public void status(OrderStatus v)          { m_status = ( v == null ) ? null : v.name(); }
     public void status(String v)               { m_status = v; }
     public void marginCurrency(String v)                  { m_marginCurrency = v; }
@@ -115,10 +115,10 @@ public class OrderState {
         m_initMarginAfter = "";
         m_maintMarginAfter = "";
         m_equityWithLoanAfter = "";
-        m_commission = Double.MAX_VALUE;
-        m_minCommission = Double.MAX_VALUE;
-        m_maxCommission = Double.MAX_VALUE;
-        m_commissionCurrency = "";
+        m_commissionAndFees = Double.MAX_VALUE;
+        m_minCommissionAndFees = Double.MAX_VALUE;
+        m_maxCommissionAndFees = Double.MAX_VALUE;
+        m_commissionAndFeesCurrency = "";
         m_marginCurrency = "";
         m_initMarginBeforeOutsideRTH = Double.MAX_VALUE;
         m_maintMarginBeforeOutsideRTH = Double.MAX_VALUE;
@@ -137,7 +137,7 @@ public class OrderState {
         m_completedStatus = "";
     }
 
-    @Override
+	@Override
     public boolean equals(Object other) {
         if (this == other) {
             return true;
@@ -147,9 +147,9 @@ public class OrderState {
         }
         OrderState state = (OrderState)other;
 
-        if (m_commission != state.m_commission ||
-            m_minCommission != state.m_minCommission ||
-            m_maxCommission != state.m_maxCommission ||
+        if (m_commissionAndFees != state.m_commissionAndFees ||
+            m_minCommissionAndFees != state.m_minCommissionAndFees ||
+            m_maxCommissionAndFees != state.m_maxCommissionAndFees ||
             m_initMarginBeforeOutsideRTH != state.m_initMarginBeforeOutsideRTH ||
             m_maintMarginBeforeOutsideRTH != state.m_maintMarginBeforeOutsideRTH ||
             m_equityWithLoanBeforeOutsideRTH != state.m_equityWithLoanBeforeOutsideRTH ||
@@ -173,7 +173,7 @@ public class OrderState {
             Util.StringCompare(m_initMarginAfter, state.m_initMarginAfter) != 0 ||
             Util.StringCompare(m_maintMarginAfter, state.m_maintMarginAfter) != 0 ||
             Util.StringCompare(m_equityWithLoanAfter, state.m_equityWithLoanAfter) != 0 ||
-            Util.StringCompare(m_commissionCurrency, state.m_commissionCurrency) != 0 ||
+            Util.StringCompare(m_commissionAndFeesCurrency, state.m_commissionAndFeesCurrency) != 0 ||
             Util.StringCompare(m_marginCurrency, state.m_marginCurrency) != 0 ||
             Util.StringCompare(m_rejectReason, state.m_rejectReason) != 0 ||
             Util.StringCompare(m_completedTime, state.m_completedTime) != 0) {
@@ -191,11 +191,11 @@ public class OrderState {
         // Use a few fields as a compromise between performance and hashCode quality.
         int result;
         long temp;
-        temp = Double.doubleToLongBits(m_commission);
+        temp = Double.doubleToLongBits(m_commissionAndFees);
         result = (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(m_minCommission);
+        temp = Double.doubleToLongBits(m_minCommissionAndFees);
         result = 31 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(m_maxCommission);
+        temp = Double.doubleToLongBits(m_maxCommissionAndFees);
         result = 31 * result + (int) (temp ^ (temp >>> 32));
         return result;
     }

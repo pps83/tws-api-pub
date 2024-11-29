@@ -489,7 +489,7 @@ namespace IBSampleApp
             this.quantityExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.descriptionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.priceExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.commissionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.commissionAndFeesExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.RealizedPnL = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.LastLiquidity = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.PendingPriceRevision = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -4992,7 +4992,7 @@ namespace IBSampleApp
             this.quantityExecColumn,
             this.descriptionExecColumn,
             this.priceExecColumn,
-            this.commissionExecColumn,
+            this.commissionAndFeesExecColumn,
             this.RealizedPnL,
             this.LastLiquidity,
             this.PendingPriceRevision,
@@ -5050,11 +5050,11 @@ namespace IBSampleApp
             this.priceExecColumn.Name = "priceExecColumn";
             this.priceExecColumn.ReadOnly = true;
             // 
-            // commissionExecColumn
+            // commissionAndFeesExecColumn
             // 
-            this.commissionExecColumn.HeaderText = "Commissions";
-            this.commissionExecColumn.Name = "commissionExecColumn";
-            this.commissionExecColumn.ReadOnly = true;
+            this.commissionAndFeesExecColumn.HeaderText = "CommissionAndFees";
+            this.commissionAndFeesExecColumn.Name = "commissionAndFeesExecColumn";
+            this.commissionAndFeesExecColumn.ReadOnly = true;
             // 
             // RealizedPnL
             // 
@@ -8809,7 +8809,7 @@ namespace IBSampleApp
         private System.Windows.Forms.DataGridViewTextBoxColumn quantityExecColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn descriptionExecColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn priceExecColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn commissionExecColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn commissionAndFeesExecColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn RealizedPnL;
         private System.Windows.Forms.DataGridViewTextBoxColumn LastLiquidity;
         private System.Windows.Forms.DataGridViewTextBoxColumn PendingPriceRevision;

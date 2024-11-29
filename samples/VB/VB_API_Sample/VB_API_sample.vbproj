@@ -205,7 +205,7 @@
     <Compile Include="EventArgs\AccountSummaryEventArgs.vb" />
     <Compile Include="EventArgs\AccountUpdateMultiEndEventArgs.vb" />
     <Compile Include="EventArgs\AccountUpdateMultiEventArgs.vb" />
-    <Compile Include="EventArgs\CommissionReportEventArgs.vb" />
+    <Compile Include="EventArgs\CommissionAndFeesReportEventArgs.vb" />
     <Compile Include="EventArgs\ContractDetailsEndEventArgs.vb" />
     <Compile Include="EventArgs\ContractDetailsEventArgs.vb" />
     <Compile Include="EventArgs\MarketRuleEventArgs.vb" />

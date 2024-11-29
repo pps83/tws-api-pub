@@ -45,10 +45,23 @@ class OrderState:
         self.maintMarginAfter = ""
         self.equityWithLoanAfter = ""
 
-        self.commission = UNSET_DOUBLE  # type: float
-        self.minCommission = UNSET_DOUBLE  # type: float
-        self.maxCommission = UNSET_DOUBLE  # type: float
-        self.commissionCurrency = ""
+        self.commissionAndFees = UNSET_DOUBLE  # type: float
+        self.minCommissionAndFees = UNSET_DOUBLE  # type: float
+        self.maxCommissionAndFees = UNSET_DOUBLE  # type: float
+        self.commissionAndFeesCurrency = ""
+        self.marginCurrency = ""
+        self.initMarginBeforeOutsideRTH = UNSET_DOUBLE  # type: float
+        self.maintMarginBeforeOutsideRTH = UNSET_DOUBLE  # type: float
+        self.equityWithLoanBeforeOutsideRTH = UNSET_DOUBLE  # type: float
+        self.initMarginChangeOutsideRTH = UNSET_DOUBLE  # type: float
+        self.maintMarginChangeOutsideRTH = UNSET_DOUBLE  # type: float
+        self.equityWithLoanChangeOutsideRTH = UNSET_DOUBLE  # type: float
+        self.initMarginAfterOutsideRTH = UNSET_DOUBLE  # type: float
+        self.maintMarginAfterOutsideRTH = UNSET_DOUBLE  # type: float
+        self.equityWithLoanAfterOutsideRTH = UNSET_DOUBLE  # type: float
+        self.suggestedSize = UNSET_DECIMAL
+        self.rejectReason = ""
+        self.orderAllocations = None
         self.marginCurrency = ""
         self.initMarginBeforeOutsideRTH = UNSET_DOUBLE  # type: float
         self.maintMarginBeforeOutsideRTH = UNSET_DOUBLE  # type: float
@@ -70,7 +83,7 @@ class OrderState:
         s = ("Status: %s, InitMarginBefore: %s, MaintMarginBefore: %s, EquityWithLoanBefore: %s, "
              "InitMarginChange: %s, MaintMarginChange: %s, EquityWithLoanChange: %s, "
              "InitMarginAfter: %s, MaintMarginAfter: %s, EquityWithLoanAfter: %s, "
-             "Commission: %s, MinCommission: %s, MaxCommission: %s, CommissionCurrency: %s, MarginCurrency: %s, "
+             "CommissionAndFees: %s, MinCommissionAndFees: %s, MaxCommissionAndFees: %s, CommissionAndFeesCurrency: %s, MarginCurrency: %s, "
              "InitMarginBeforeOutsideRTH: %s, MaintMarginBeforeOutsideRTH: %s, EquityWithLoanBeforeOutsideRTH: %s, "
              "InitMarginChangeOutsideRTH: %s, MaintMarginChangeOutsideRTH: %s, equityWithLoanChangeOutsideRTH: %s, "
              "InitMarginAfterOutsideRTH: %s, MaintMarginAfterOutsideRTH: %s, equityWithLoanAfterOutsideRTH: %s, "
@@ -85,10 +98,10 @@ class OrderState:
                 str(self.initMarginAfter),
                 str(self.maintMarginAfter),
                 str(self.equityWithLoanAfter),
-                floatMaxString(self.commission),
-                floatMaxString(self.minCommission),
-                floatMaxString(self.maxCommission),
-                str(self.commissionCurrency),
+                floatMaxString(self.commissionAndFees),
+                floatMaxString(self.minCommissionAndFees),
+                floatMaxString(self.maxCommissionAndFees),
+                str(self.commissionAndFeesCurrency),
                 str(self.marginCurrency),
                 floatMaxString(self.initMarginBeforeOutsideRTH),
                 floatMaxString(self.maintMarginBeforeOutsideRTH),

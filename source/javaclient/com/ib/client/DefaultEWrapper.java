@@ -233,7 +233,7 @@ public class DefaultEWrapper implements EWrapper {
 	}
 
 	@Override
-	public void commissionReport(CommissionReport commissionReport) {
+	public void commissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport) {
 		// TODO Auto-generated method stub
 		
 	}

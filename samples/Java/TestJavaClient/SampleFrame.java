@@ -1477,8 +1477,8 @@ class SampleFrame extends JFrame implements EWrapper {
         m_tickers.add(msg);
     }
 
-    public void commissionReport(CommissionReport commissionReport) {
-        String msg = EWrapperMsgGenerator.commissionReport(commissionReport);
+    public void commissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport) {
+        String msg = EWrapperMsgGenerator.commissionAndFeesReport(commissionAndFeesReport);
         m_TWS.add(msg);
     }
 

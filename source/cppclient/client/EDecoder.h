@@ -196,7 +196,7 @@ const int EXECUTION_DATA_END                        = 55;
 const int DELTA_NEUTRAL_VALIDATION                  = 56;
 const int TICK_SNAPSHOT_END                         = 57;
 const int MARKET_DATA_TYPE                          = 58;
-const int COMMISSION_REPORT                         = 59;
+const int COMMISSION_AND_FEES_REPORT                = 59;
 const int POSITION_DATA                             = 61;
 const int POSITION_END                              = 62;
 const int ACCOUNT_SUMMARY                           = 63;
@@ -320,7 +320,7 @@ class TWSAPIDLLEXP EDecoder
     const char* processDeltaNeutralValidationMsg(const char* ptr, const char* endPtr);
     const char* processTickSnapshotEndMsg(const char* ptr, const char* endPtr);
     const char* processMarketDataTypeMsg(const char* ptr, const char* endPtr);
-    const char* processCommissionReportMsg(const char* ptr, const char* endPtr);
+    const char* processCommissionAndFeesReportMsg(const char* ptr, const char* endPtr);
     const char* processPositionDataMsg(const char* ptr, const char* endPtr);
     const char* processPositionEndMsg(const char* ptr, const char* endPtr);
     const char* processAccountSummaryMsg(const char* ptr, const char* endPtr);

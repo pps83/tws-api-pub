@@ -532,7 +532,7 @@ bool EOrderDecoder::decodeSolicited(const char*& ptr, const char* endPtr) {
     return true;
 }
 
-bool EOrderDecoder::decodeWhatIfInfoAndCommission(const char*& ptr, const char* endPtr) {
+bool EOrderDecoder::decodeWhatIfInfoAndCommissionAndFees(const char*& ptr, const char* endPtr) {
     DECODE_FIELD( m_order->whatIf);
 
     decodeOrderStatus(ptr, endPtr);
@@ -548,10 +548,10 @@ bool EOrderDecoder::decodeWhatIfInfoAndCommission(const char*& ptr, const char* 
     DECODE_FIELD( m_orderState->initMarginAfter);
     DECODE_FIELD( m_orderState->maintMarginAfter);
     DECODE_FIELD( m_orderState->equityWithLoanAfter);
-    DECODE_FIELD_MAX( m_orderState->commission);
-    DECODE_FIELD_MAX( m_orderState->minCommission);
-    DECODE_FIELD_MAX( m_orderState->maxCommission);
-    DECODE_FIELD( m_orderState->commissionCurrency);
+    DECODE_FIELD_MAX( m_orderState->commissionAndFees);
+    DECODE_FIELD_MAX( m_orderState->minCommissionAndFees);
+    DECODE_FIELD_MAX( m_orderState->maxCommissionAndFees);
+    DECODE_FIELD( m_orderState->commissionAndFeesCurrency);
     if (m_serverVersion >= MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS) {
         DECODE_FIELD(m_orderState->marginCurrency);
         DECODE_FIELD_MAX(m_orderState->initMarginBeforeOutsideRTH);
