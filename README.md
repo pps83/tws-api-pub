@@ -25,5 +25,5 @@ Notes for Mac/Unix download:
 
 ### Learn
 
-* View our [comprehensive documentation]([http://ibkrcampus.com/ibkr-api-page/](https://www.interactivebrokers.com/campus/ibkr-api-page/))
+* View our [comprehensive documentation](https://www.interactivebrokers.com/campus/ibkr-api-page/)
 * [Watch recorded webinars](https://www.interactivebrokers.com/campus/webinar-categories/webinars-aired/) or check out upcoming ones
