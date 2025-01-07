@@ -1,5 +1,5 @@
 """
-Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 # from distutils.core import setup
@@ -18,6 +18,6 @@ setup(
     url="https://interactivebrokers.github.io/tws-api",
     license="IB API Non-Commercial License or the IB API Commercial License",
     author="IBG LLC",
-    author_email="dnastase@interactivebrokers.com",
+    author_email="api@interactivebrokers.com",
     description="Python IB API",
 )

@@ -399,6 +399,11 @@ namespace IBApi
                     ProcessUserInfoEvent();
                     break;
 
+                case IncomingMessage.HistoricalDataEnd:
+                    HistoricalDataEndEvent();
+                    break;
+
+
                 default:
                     eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
                     return false;
@@ -1750,7 +1755,7 @@ namespace IBApi
             var startDateStr = "";
             var endDateStr = "";
 
-            if (msgVersion >= 2)
+            if (msgVersion >= 2 && serverVersion < MinServerVer.MIN_SERVER_VER_HISTORICAL_DATA_END)
             {
                 startDateStr = ReadString();
                 endDateStr = ReadString();
@@ -1781,7 +1786,19 @@ namespace IBApi
                 eWrapper.historicalData(requestId, new Bar(date, open, high, low, close, volume, barCount, WAP));
             }
 
-            // send end of dataset marker.
+            if (serverVersion < MinServerVer.MIN_SERVER_VER_HISTORICAL_DATA_END) 
+            {
+                // send end of dataset marker.
+                eWrapper.historicalDataEnd(requestId, startDateStr, endDateStr);
+            }
+        }
+
+        private void HistoricalDataEndEvent()
+        {
+            var requestId = ReadInt();
+            var startDateStr = ReadString();
+            var endDateStr = ReadString();
+
             eWrapper.historicalDataEnd(requestId, startDateStr, endDateStr);
         }
 

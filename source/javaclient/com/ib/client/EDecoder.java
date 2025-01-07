@@ -106,6 +106,7 @@ class EDecoder implements ObjectInput {
     private static final int WSH_EVENT_DATA = 105;
     private static final int HISTORICAL_SCHEDULE = 106;
     private static final int USER_INFO = 107;
+    private static final int HISTORICAL_DATA_END = 108;
 
     static final int MAX_MSG_LENGTH = 0xffffff;
     private static final int REDIRECT_MSG_ID = -1;
@@ -505,7 +506,11 @@ class EDecoder implements ObjectInput {
             case USER_INFO:
                 processUserInfo();
                 break;
-                
+
+            case HISTORICAL_DATA_END:
+                processHistoricalDataEndMsg();
+                break;
+
             default: {
                 m_EWrapper.error( EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.UNKNOWN_ID.code(), EClientErrors.UNKNOWN_ID.msg(), null);
                 return 0;
@@ -1016,7 +1021,7 @@ class EDecoder implements ObjectInput {
 	    String startDateStr = "";
 	    String endDateStr = "";
 
-	    if (version >= 2) {
+	    if (version >= 2 && m_serverVersion < EClient.MIN_SERVER_VER_HISTORICAL_DATA_END) {
 	        startDateStr = readStr();
 	        endDateStr = readStr();
 	    }
@@ -1042,9 +1047,18 @@ class EDecoder implements ObjectInput {
 	        
 	        m_EWrapper.historicalData(reqId, new Bar(date, open, high, low, close, volume, barCount, WAP));
 	    }
-	    // send end of dataset marker
-	    m_EWrapper.historicalDataEnd(reqId, startDateStr, endDateStr);
+        if (m_serverVersion < EClient.MIN_SERVER_VER_HISTORICAL_DATA_END) {
+            // send end of dataset marker
+            m_EWrapper.historicalDataEnd(reqId, startDateStr, endDateStr);
+        }
 	}
+
+    private void processHistoricalDataEndMsg() throws IOException {
+        int reqId = readInt();
+        String startDateStr = readStr();
+        String endDateStr = readStr();
+        m_EWrapper.historicalDataEnd(reqId, startDateStr, endDateStr);
+    }
 
 	private void processReceiveFaMsg() throws IOException {
 	    /*int version =*/ readInt();

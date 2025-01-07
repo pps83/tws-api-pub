@@ -1164,8 +1164,7 @@ namespace Samples
             client.reqContractDetails(18001, ContractSamples.ContFut());
 
             //! [reqhistoricaldatacontfut]
-            String queryTime = DateTime.Now.ToUniversalTime().ToString("yyyyMMdd-HH:mm:ss");
-            client.reqHistoricalData(18002, ContractSamples.ContFut(), queryTime, "1 Y", "1 month", "TRADES", 0, 1, false, null);
+            client.reqHistoricalData(18002, ContractSamples.ContFut(), "", "1 Y", "1 month", "TRADES", 0, 1, false, null);
             Thread.Sleep(10000);
             client.cancelHistoricalData(18002);
             //! [reqhistoricaldatacontfut]

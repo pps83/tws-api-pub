@@ -97,6 +97,7 @@ class IN:
     WSH_EVENT_DATA = 105
     HISTORICAL_SCHEDULE = 106
     USER_INFO = 107
+    HISTORICAL_DATA_END = 108
 
 
 # outgoing msg id's

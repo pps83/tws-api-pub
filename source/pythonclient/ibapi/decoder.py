@@ -588,8 +588,10 @@ class Decoder(Object):
             decode(int, fields)
 
         reqId = decode(int, fields)
-        startDateStr = decode(str, fields)  # ver 2 field
-        endDateStr = decode(str, fields)  # ver 2 field
+        
+        if self.serverVersion < MIN_SERVER_VER_HISTORICAL_DATA_END:
+            startDateStr = decode(str, fields)  # ver 2 field
+            endDateStr = decode(str, fields)  # ver 2 field
 
         itemCount = decode(int, fields)
 
@@ -610,7 +612,18 @@ class Decoder(Object):
 
             self.wrapper.historicalData(reqId, bar)
 
-        # send end of dataset marker
+        if self.serverVersion < MIN_SERVER_VER_HISTORICAL_DATA_END:
+            # send end of dataset marker
+            self.wrapper.historicalDataEnd(reqId, startDateStr, endDateStr)
+
+
+    def processHistoricalDataEndMsg(self, fields):
+        next(fields)
+
+        reqId = decode(int, fields)
+        startDateStr = decode(str, fields)
+        endDateStr = decode(str, fields)
+        
         self.wrapper.historicalDataEnd(reqId, startDateStr, endDateStr)
 
     def processHistoricalDataUpdateMsg(self, fields):
@@ -1612,4 +1625,5 @@ class Decoder(Object):
         IN.WSH_EVENT_DATA: HandleInfo(proc=processWshEventDataMsg),
         IN.HISTORICAL_SCHEDULE: HandleInfo(proc=processHistoricalSchedule),
         IN.USER_INFO: HandleInfo(proc=processUserInfo),
+        IN.HISTORICAL_DATA_END: HandleInfo(proc=processHistoricalDataEndMsg),
     }
