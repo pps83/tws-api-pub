@@ -1361,19 +1361,7 @@ void TestCppClient::continuousFuturesOperations()
 	m_pClient->reqContractDetails(18001, ContractSamples::ContFut());
 
 	//! [reqhistoricaldatacontfut]
-	std::time_t rawtime;
-    std::tm timeinfo;
-    char queryTime[80];
-
-	std::time(&rawtime);
-#if defined(IB_WIN32)
-    gmtime_s(&timeinfo, &rawtime);
-#else
-    gmtime_r(&rawtime, &timeinfo);
-#endif
-    std::strftime(queryTime, sizeof queryTime, "%Y%m%d %H:%M:%S", &timeinfo);
-
-	m_pClient->reqHistoricalData(18002, ContractSamples::ContFut(), queryTime, "1 Y", "1 month", "TRADES", 0, 1, false, TagValueListSPtr());
+	m_pClient->reqHistoricalData(18002, ContractSamples::ContFut(), "", "1 Y", "1 month", "TRADES", 0, 1, false, TagValueListSPtr());
 
     std::this_thread::sleep_for(std::chrono::seconds(10));
 

@@ -498,8 +498,7 @@ class TestApp(TestWrapper, TestClient):
         # ! [reqcontractdetailscontfut]
 
         # ! [reqhistoricaldatacontfut]
-        timeStr = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d-%H:%M:%S')
-        self.reqHistoricalData(18002, ContractSamples.ContFut(), timeStr, "1 Y", "1 month", "TRADES", 0, 1, False, [])
+        self.reqHistoricalData(18002, ContractSamples.ContFut(), "", "1 Y", "1 month", "TRADES", 0, 1, False, [])
         # ! [reqhistoricaldatacontfut]
 
     def continuousFuturesOperations_cancel(self):

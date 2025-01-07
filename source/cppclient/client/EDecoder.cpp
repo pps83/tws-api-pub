@@ -937,8 +937,10 @@ const char* EDecoder::processHistoricalDataMsg(const char* ptr, const char* endP
     }
 
 	DECODE_FIELD( reqId);
-	DECODE_FIELD( startDateStr); // ver 2 field
-	DECODE_FIELD( endDateStr); // ver 2 field
+	if (m_serverVersion < MIN_SERVER_VER_HISTORICAL_DATA_END) {
+		DECODE_FIELD(startDateStr); // ver 2 field
+		DECODE_FIELD(endDateStr); // ver 2 field
+	}
 
 	int itemCount;
 	DECODE_FIELD( itemCount);
@@ -979,8 +981,24 @@ const char* EDecoder::processHistoricalDataMsg(const char* ptr, const char* endP
 		m_pEWrapper->historicalData( reqId, bar);
 	}
 
-	// send end of dataset marker
-	m_pEWrapper->historicalDataEnd( reqId, startDateStr, endDateStr);
+	if (m_serverVersion < MIN_SERVER_VER_HISTORICAL_DATA_END) {
+		// send end of dataset marker
+		m_pEWrapper->historicalDataEnd(reqId, startDateStr, endDateStr);
+	}
+
+	return ptr;
+}
+
+const char* EDecoder::processHistoricalDataEndMsg(const char* ptr, const char* endPtr) {
+	int reqId;
+	std::string startDateStr;
+	std::string endDateStr;
+
+	DECODE_FIELD(reqId);
+	DECODE_FIELD(startDateStr);
+	DECODE_FIELD(endDateStr);
+
+	m_pEWrapper->historicalDataEnd(reqId, startDateStr, endDateStr);
 
 	return ptr;
 }
@@ -2636,6 +2654,10 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 
         case USER_INFO:
             ptr = processUserInfo(ptr, endPtr);
+            break;
+
+        case HISTORICAL_DATA_END:
+            ptr = processHistoricalDataEndMsg(ptr, endPtr);
             break;
 
 		default:

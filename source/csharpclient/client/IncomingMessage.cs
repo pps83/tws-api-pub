@@ -88,5 +88,6 @@ namespace IBApi
         public const int WshEventData = 105;
         public const int HistoricalSchedule = 106;
         public const int UserInfo = 107;
+        public const int HistoricalDataEnd = 108;
     }
 }

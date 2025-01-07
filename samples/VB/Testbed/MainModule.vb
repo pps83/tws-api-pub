@@ -1144,8 +1144,7 @@ Module MainModule
         client.reqContractDetails(18001, ContractSamples.ContFut())
 
         '! [reqhistoricaldatacontfut]
-        Dim queryTime As String = DateTime.Now.ToUniversalTime.ToString("yyyyMMdd-HH:mm:ss")
-        client.reqHistoricalData(18002, ContractSamples.ContFut(), queryTime, "1 Y", "1 month", "TRADES", 0, 1, False, Nothing)
+        client.reqHistoricalData(18002, ContractSamples.ContFut(), "", "1 Y", "1 month", "TRADES", 0, 1, False, Nothing)
         Thread.Sleep(10000)
         client.cancelHistoricalData(18002)
         '! [reqhistoricaldatacontfut]

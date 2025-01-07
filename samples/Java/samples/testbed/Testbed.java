@@ -974,10 +974,7 @@ public class Testbed {
 
 		/*** Requesting historical data for continuous futures ***/
 		//! [reqhistoricaldatacontfut]
-		Calendar cal = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
-		SimpleDateFormat form = new SimpleDateFormat("yyyyMMdd-HH:mm:ss");
-		String formatted = form.format(cal.getTime());
-		client.reqHistoricalData(18002, ContractSamples.ContFut(), formatted, "1 Y", "1 month", "TRADES", 0, 1, false, null);
+		client.reqHistoricalData(18002, ContractSamples.ContFut(), "", "1 Y", "1 month", "TRADES", 0, 1, false, null);
 		Thread.sleep(10000);
 		/*** Canceling historical data request for continuous futures ***/
 		client.cancelHistoricalData(18002);
