@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
@@ -403,6 +403,9 @@ namespace IBApi
                     HistoricalDataEndEvent();
                     break;
 
+                case IncomingMessage.CurrentTimeInMillis:
+                    ProcessCurrentTimeInMillisEvent();
+                    break;
 
                 default:
                     eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
@@ -2041,6 +2044,12 @@ namespace IBApi
             var whiteBrandingId = ReadString();
 
             eWrapper.userInfo(reqId, whiteBrandingId);
+        }
+
+        private void ProcessCurrentTimeInMillisEvent()
+        {
+            var timeInMillis = ReadLong();
+            eWrapper.currentTimeInMillis(timeInMillis);
         }
 
         public double ReadDouble()

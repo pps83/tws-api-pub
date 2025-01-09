@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.client;
@@ -107,6 +107,7 @@ class EDecoder implements ObjectInput {
     private static final int HISTORICAL_SCHEDULE = 106;
     private static final int USER_INFO = 107;
     private static final int HISTORICAL_DATA_END = 108;
+    private static final int CURRENT_TIME_IN_MILLIS = 109;
 
     static final int MAX_MSG_LENGTH = 0xffffff;
     private static final int REDIRECT_MSG_ID = -1;
@@ -509,6 +510,10 @@ class EDecoder implements ObjectInput {
 
             case HISTORICAL_DATA_END:
                 processHistoricalDataEndMsg();
+                break;
+
+            case CURRENT_TIME_IN_MILLIS:
+                processCurrentTimeInMillisMsg();
                 break;
 
             default: {
@@ -2123,7 +2128,12 @@ class EDecoder implements ObjectInput {
 
         m_EWrapper.userInfo(reqId, whiteBrandingId);
     }
-    
+
+    private void processCurrentTimeInMillisMsg() throws IOException {
+        long timeInMillis = readLong();
+        m_EWrapper.currentTimeInMillis(timeInMillis);
+    }
+
     private void readLastTradeDate(ContractDetails contract, boolean isBond) throws IOException {
         String lastTradeDateOrContractMonth = readStr();
         if (lastTradeDateOrContractMonth != null) {

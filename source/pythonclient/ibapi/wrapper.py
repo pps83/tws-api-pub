@@ -1,5 +1,5 @@
 """
-Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 This is the interface that will need to be overloaded by the customer so
@@ -850,4 +850,9 @@ class EWrapper:
 
     def userInfo(self, reqId: int, whiteBrandingId: str):
         """returns user info"""
+        logAnswer(current_fn_name(), vars())
+
+    def currentTimeInMillis(self, timeInMillis: int):
+        """Server's current time in milliseconds. This method will receive IB server's system
+        time in milliseconds resulting after the invocation of reqCurrentTimeInMillis."""
         logAnswer(current_fn_name(), vars())

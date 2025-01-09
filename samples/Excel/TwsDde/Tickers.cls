@@ -36,11 +36,13 @@ Const STR_CANCELMKTDATA = "cancelMktData"
 Const STR_ID = "id"
 Const STR_REQMKTDATA_LONG_VALUE = "reqMktDataLongValue"
 Const STR_REQ_CURRENT_TIME = "reqCurrentTime"
+Const STR_REQ_CURRENT_TIME_IN_MILLIS = "reqCurrentTimeInMillis"
 
 
 ' cells
 Const CELL_SERVER_NAME = "B5" ' cell with server name
 Const CELL_CURRENT_TIME = "P5" ' cell with current time
+Const CELL_CURRENT_TIME_IN_MILLIS = "S5" ' cell with current time in millis
 
 ' columns
 Const startOfContractColumns = 1 ' contract first column index (symbol)
@@ -419,6 +421,27 @@ Sub requestCurrentTime()
         .Range(CELL_CURRENT_TIME).Formula = util.composeLink(server, STR_REQ_CURRENT_TIME, util.IDENTIFIER_ZERO, util.STR_EMPTY) ' subscription control
         If util.cleanOnError(.Range(CELL_CURRENT_TIME)) Then
             .Range(CELL_CURRENT_TIME).value = util.STR_EMPTY
+            Exit Sub
+        End If
+    End With
+
+End Sub
+
+' ========================================================
+' request current time in millis when button is pressed
+' ========================================================
+Sub requestCurrentTimeInMillis()
+    Dim server As String
+    
+    server = util.getServerVal(STR_SHEET_NAME, CELL_SERVER_NAME)
+    If server = STR_EMPTY Then Exit Sub
+    
+    With Worksheets(STR_SHEET_NAME)
+        util.sendRequest server, STR_REQ_CURRENT_TIME_IN_MILLIS, util.IDENTIFIER_ZERO
+
+        .Range(CELL_CURRENT_TIME_IN_MILLIS).Formula = util.composeLink(server, STR_REQ_CURRENT_TIME_IN_MILLIS, util.IDENTIFIER_ZERO, util.STR_EMPTY) ' subscription control
+        If util.cleanOnError(.Range(CELL_CURRENT_TIME_IN_MILLIS)) Then
+            .Range(CELL_CURRENT_TIME_IN_MILLIS).value = util.STR_EMPTY
             Exit Sub
         End If
     End With

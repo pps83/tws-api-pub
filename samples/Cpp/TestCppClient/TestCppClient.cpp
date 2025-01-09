@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 #include "StdAfx.h"
@@ -1186,6 +1186,12 @@ void TestCppClient::miscellaneous()
 {
 	/*** Request TWS' current time ***/
 	m_pClient->reqCurrentTime();
+
+	std::this_thread::sleep_for(std::chrono::seconds(3));
+
+	/*** Request TWS' current time in millis ***/
+	m_pClient->reqCurrentTimeInMillis();
+
 	/*** Setting TWS logging level  ***/
 	m_pClient->setServerLogLevel(5);
 
@@ -1488,7 +1494,7 @@ void TestCppClient::nextValidId( OrderId orderId)
 	//m_state = ST_FUNDAMENTALS;
 	//m_state = ST_BULLETINS;
 	//m_state = ST_ACCOUNTOPERATIONS;
-	m_state = ST_ORDEROPERATIONS;
+	//m_state = ST_ORDEROPERATIONS;
 	//m_state = ST_OCASAMPLES;
 	//m_state = ST_CONDITIONSAMPLES;
 	//m_state = ST_BRACKETSAMPLES;
@@ -1497,7 +1503,7 @@ void TestCppClient::nextValidId( OrderId orderId)
 	//m_state = ST_FAORDERSAMPLES;
 	//m_state = ST_FAOPERATIONS;
 	//m_state = ST_DISPLAYGROUPS;
-	//m_state = ST_MISCELANEOUS;
+	m_state = ST_MISCELANEOUS;
 	//m_state = ST_FAMILYCODES;
 	//m_state = ST_SYMBOLSAMPLES;
 	//m_state = ST_REQMKTDEPTHEXCHANGES;
@@ -1518,19 +1524,19 @@ void TestCppClient::nextValidId( OrderId orderId)
 
 void TestCppClient::currentTime( long time)
 {
-	if ( m_state == ST_PING_ACK) {
-		time_t t = ( time_t)time;
-        struct tm timeinfo;
-        char currentTime[80];
+	time_t t = (time_t)time;
+	struct tm timeinfo;
+	char currentTime[80];
 
 #if defined(IB_WIN32)
-        localtime_s(&timeinfo, &t);
-        asctime_s(currentTime, sizeof currentTime, &timeinfo);
+	localtime_s(&timeinfo, &t);
 #else
-        localtime_r(&t, &timeinfo);
-        asctime_r(&timeinfo, currentTime);
+	localtime_r(&t, &timeinfo);
 #endif
-        printf( "The current date/time is: %s", currentTime);
+	strftime(currentTime, sizeof(currentTime), "%b %d, %Y %H:%M:%S", &timeinfo);
+	printf("The current date/time is %llu : %s\n", static_cast<unsigned long long>(t), currentTime);
+
+	if ( m_state == ST_PING_ACK) {
 
 		time_t now = ::time(NULL);
 		m_sleepDeadline = now + SLEEP_BETWEEN_PINGS;
@@ -2415,3 +2421,19 @@ void TestCppClient::userInfo(int reqId, const std::string& whiteBrandingId) {
     printf("User Info. ReqId: %d, WhiteBrandingId: %s\n", reqId, whiteBrandingId.c_str());
 }
 //! [userInfo]
+
+//! [currenttimeinmillis]
+void TestCppClient::currentTimeInMillis(time_t timeInMillis) {
+	struct tm timeinfo;
+	char currentTimeInMillis[80];
+	time_t time = timeInMillis / 1000;
+	time_t millis = timeInMillis - (time * 1000);
+#if defined(IB_WIN32)
+	localtime_s(&timeinfo, &time);
+#else
+	localtime_r(&time, &timeinfo);
+#endif
+	strftime(currentTimeInMillis, sizeof(currentTimeInMillis), "%b %d, %Y %H:%M:%S", &timeinfo);
+	printf("The current date/time in millis is %llu : %s.%03llu\n", static_cast<unsigned long long>(timeInMillis), currentTimeInMillis, static_cast<unsigned long long>(millis));
+}
+//! [currenttimeinmillis]

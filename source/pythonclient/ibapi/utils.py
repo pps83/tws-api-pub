@@ -1,5 +1,5 @@
 """
-Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
@@ -200,4 +200,4 @@ def currentTimeMillis() :
     return round(time.time() * 1000)
 
 def getTimeStrFromMillis(time: int):
-    return datetime.datetime.fromtimestamp(time / 1000.0).strftime("%Y%m%d-%H:%M:%S") if time > 0 else ""
+    return datetime.datetime.fromtimestamp(time / 1000.0).strftime("%b %d, %Y %H:%M:%S.%f")[:-3] if time > 0 else ""

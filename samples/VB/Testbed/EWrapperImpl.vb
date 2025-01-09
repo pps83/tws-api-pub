@@ -1,4 +1,4 @@
-' Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+' Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 Imports IBApi
@@ -243,7 +243,7 @@ Namespace Samples
 
         '! [currenttime]
         Public Sub currentTime(time As Long) Implements IBApi.EWrapper.currentTime
-            Console.WriteLine("CurrentTime - Time [" & time & "]")
+            Console.WriteLine("CurrentTime - " & time & " : " & Util.UnixSecondsToString(time, "MMM dd, yyyy HH:mm:ss"))
         End Sub
         '! [currenttime]
 
@@ -852,6 +852,12 @@ Namespace Samples
             Console.WriteLine($"User Info. ReqId: {reqId}, WhiteBrandingId: {whiteBrandingId}")
         End Sub
         '! [userInfo]
+
+        '! [currenttimeinmillis]
+        Public Sub currentTimeInMillis(timeInMillis As Long) Implements IBApi.EWrapper.currentTimeInMillis
+            Console.WriteLine("CurrentTimeInMillis Time - " & timeInMillis & " : " & Util.UnixMilliSecondsToString(timeInMillis, "MMM dd, yyyy HH:mm:ss.FFF"))
+        End Sub
+        '! [currenttimeinmillis]
 
     End Class
 

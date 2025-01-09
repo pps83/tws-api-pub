@@ -81,7 +81,8 @@ namespace Samples
         
         public virtual void currentTime(long time) 
         {
-            Console.WriteLine("Current Time: "+time+"\n");
+            string timeStr = Util.UnixSecondsToString(time, "MMM dd, yyyy HH:mm:ss");
+            Console.WriteLine("Current Time " + time + " : " + timeStr + "\n");
         }
 
         //! [tickprice]
@@ -961,5 +962,13 @@ namespace Samples
             Console.WriteLine($"User Info. ReqId: {reqId}, WhiteBrandingId: {whiteBrandingId}");
         }
         //! [userInfo]
+
+        //! [currentTimeInMillis]
+        public virtual void currentTimeInMillis(long timeInMillis)
+        {
+            string timeInMillisStr = Util.UnixMilliSecondsToString(timeInMillis, "MMM dd, yyyy HH:mm:ss.FFF");
+            Console.WriteLine("Current Time In Millis " + timeInMillis + " : " + timeInMillisStr + "\n");
+        }
+        //! [currentTimeInMillis]
     }
 }

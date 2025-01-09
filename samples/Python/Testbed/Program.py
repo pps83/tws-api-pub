@@ -1,5 +1,5 @@
 """
-Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
@@ -272,10 +272,10 @@ class TestApp(TestWrapper, TestClient):
             #self.bulletinsOperations_req()
             #self.contractOperations()
             #self.newsOperations_req()
-            #self.miscelaneousOperations()
+            self.miscelaneousOperations()
             #self.linkingOperations()
             #self.financialAdvisorOperations()
-            self.orderOperations_req()
+            #self.orderOperations_req()
             #self.orderOperations_cancel()
             #self.rerouteCFDOperations()
             #self.marketRuleOperations()
@@ -1673,6 +1673,9 @@ class TestApp(TestWrapper, TestClient):
         self.reqCurrentTime()
         # Setting TWS logging level
         self.setServerLogLevel(1)
+        time.sleep(3)
+        # Request TWS' current time in millis
+        self.reqCurrentTimeInMillis()
 
     @printWhenExecuting
     def linkingOperations(self):
@@ -1991,7 +1994,7 @@ class TestApp(TestWrapper, TestClient):
     # ! [currenttime]
     def currentTime(self, time:int):
         super().currentTime(time)
-        print("CurrentTime:", getTimeStrFromMillis(time))
+        print("CurrentTime:", time, "-", getTimeStrFromMillis(time * 1000))
     # ! [currenttime]
 
     @iswrapper
@@ -2055,6 +2058,13 @@ class TestApp(TestWrapper, TestClient):
         super().userInfo(reqId, whiteBrandingId)
         print("UserInfo.", "ReqId:", reqId, "WhiteBrandingId:", whiteBrandingId)
     # ! [userinfo]
+
+    @iswrapper
+    # ! [currenttimeinmillis]
+    def currentTimeInMillis(self, timeInMillis: int):
+        super().currentTimeInMillis(timeInMillis)
+        print("CurrentTimeInMillis:", timeInMillis, "-", getTimeStrFromMillis(timeInMillis))
+    # ! [currenttimeinmillis]
 
 def main():
     SetupLogger()

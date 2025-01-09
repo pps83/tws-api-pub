@@ -1,5 +1,5 @@
 """
-Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 The main class to use from API user's point of view.
@@ -135,6 +135,7 @@ from ibapi.utils import (
 )
 from ibapi.errors import INVALID_SYMBOL
 from ibapi.utils import isAsciiPrintable
+from server_versions import MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS
 
 # TODO: use pylint
 
@@ -4802,3 +4803,27 @@ class EClient(object):
         msg = make_field(OUT.REQ_USER_INFO) + make_field(reqId)
 
         self.sendMsg(msg)
+        
+    def reqCurrentTimeInMillis(self):
+        """Asks the current system time in milliseconds on the server side."""
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        if self.serverVersion() < MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS:
+            self.wrapper.error(
+                NO_VALID_ID,
+                currentTimeMillis(),
+                UPDATE_TWS.code(),
+                UPDATE_TWS.msg() + " It does not support current time in millis requests.",
+            )
+            return
+        
+
+        msg = f"{make_field(OUT.REQ_CURRENT_TIME_IN_MILLIS)}"
+
+        self.sendMsg(msg)
+

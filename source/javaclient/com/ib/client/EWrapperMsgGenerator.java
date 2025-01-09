@@ -1,9 +1,10 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.client;
 
 import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -386,8 +387,7 @@ public class EWrapperMsgGenerator {
     }
     
     public static String currentTime(long time) {
-		return "current time = " + time +
-		" (" + DateFormat.getDateTimeInstance().format(new Date(time * 1000)) + ")";
+        return "current time = " + time + " (" + Util.UnixMillisecondsToString(time * 1000, "MMM dd, yyyy HH:mm:ss") + ")";
     }
 
     public static String fundamentalData(int reqId, String data) {
@@ -1043,6 +1043,8 @@ public class EWrapperMsgGenerator {
             sb.append('}');
         }
     }
-    
-    
+
+    public static String currentTimeInMillis(long timeInMillis) {
+        return "current time in millis = " + timeInMillis + " (" + Util.UnixMillisecondsToString(timeInMillis, "MMM dd, yyyy HH:mm:ss.SSS") + ")";
+    }
 }

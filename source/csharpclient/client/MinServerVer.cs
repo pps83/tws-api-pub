@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 namespace IBApi
@@ -149,5 +149,6 @@ namespace IBApi
         public const int MIN_SERVER_VER_ERROR_TIME = 194;
         public const int MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS = 195;
         public const int MIN_SERVER_VER_HISTORICAL_DATA_END = 196;
+        public const int MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS = 197;
     }
 }

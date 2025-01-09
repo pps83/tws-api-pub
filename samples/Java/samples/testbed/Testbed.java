@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package samples.testbed;
@@ -51,7 +51,7 @@ public class Testbed {
 		//tickDataOperations(wrapper.getClient());
 		//tickOptionComputations(wrapper.getClient());
 		//optionsOperations(wrapper.getClient());
-		orderOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
+		//orderOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
 		//contractOperations(wrapper.getClient());
 		//hedgeSample(wrapper.getClient(), wrapper.getCurrentOrderId());
 		//testAlgoSamples(wrapper.getClient(), wrapper.getCurrentOrderId());
@@ -76,6 +76,7 @@ public class Testbed {
 		//financialAdvisorOperations(wrapper.getClient());
 		//realTimeBars(wrapper.getClient());    
 		//wshCalendarOperations(wrapper.getClient());
+		miscellaneous(wrapper.getClient());
 
 		Thread.sleep(100000);
 		m_client.eDisconnect();
@@ -1034,4 +1035,17 @@ public class Testbed {
 		//! [ibkratssubmit]
 		
 	}
+	
+    private static void miscellaneous(EClientSocket client) throws InterruptedException {
+
+        //! [reqcurrenttime]
+        client.reqCurrentTime();
+        //! [reqcurrenttime]
+
+        Thread.sleep(1000);
+
+        //! [reqcurrenttimeinmillis]
+        client.reqCurrentTimeInMillis();
+        //! [reqcurrenttimeinmillis]
+    }
 }

@@ -1,4 +1,4 @@
-' Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+' Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 Imports IBApi
@@ -893,6 +893,13 @@ Friend Class ApiEventSource
                          End Sub)
     End Sub
 
+    Private Sub EWrapper_CurrentTimeInMillis(timeInMillis As Long) Implements IBApi.EWrapper.currentTimeInMillis
+        InvokeIfRequired(Sub()
+                             RaiseEvent CurrentTimeInMillis(Me, New CurrentTimeInMillisEventArgs With {
+                                                                     .timeInMillis = timeInMillis
+                                                                     })
+                         End Sub)
+    End Sub
 #End Region
 
 #Region "Event declarations"
@@ -982,6 +989,7 @@ Friend Class ApiEventSource
     Event WshEventData(sender As Object, e As WshEventDataEventArgs)
     Event HistoricalSchedule(sender As Object, e As HistoricalScheduleEventArgs)
     Event UserInfo(sender As Object, e As UserInfoEventArgs)
+    Event CurrentTimeInMillis(sender As Object, e As CurrentTimeInMillisEventArgs)
 
 
 

@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde;
@@ -435,9 +435,12 @@ public class TwsService {
 
             // current time
             case REQ_CURRENT_TIME:
-                String ret = m_miscHandler.handleCurrentTimeRequest();
-                return withData ? (T) new byte[0] : (T) ret;
+                return withData ? (T) new byte[0] : (T) m_miscHandler.handleCurrentTimeRequest();
 
+            // current time in millis
+            case REQ_CURRENT_TIME_IN_MILLIS:
+                return withData ? (T) new byte[0] : (T) m_miscHandler.handleCurrentTimeInMillisRequest();
+                
             // market rule
             case REQUEST_MARKET_RULE:
                 return withData ? (T) m_contractDetailsHandler.handleMarketRuleArrayRequest(requestStr) : (T) m_contractDetailsHandler.handleMarketRuleRequest(requestStr);
@@ -1195,6 +1198,14 @@ public class TwsService {
         m_miscHandler.updateCurrentTime(currentTime);
     }
 
+    /* *****************************************************************************************************
+     *                                      Current Time In Millis
+    /* *****************************************************************************************************/
+    /** Method updates current time in millis */
+    public void updateCurrentTimeInMillis(long timeInMillis) {
+        m_miscHandler.updateCurrentTimeInMillis(timeInMillis);
+    }
+    
     /* *****************************************************************************************************
      *                                          Next Valid Id
     /* *****************************************************************************************************/

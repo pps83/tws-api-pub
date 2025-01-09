@@ -411,6 +411,14 @@ Private Sub m_Tws_currentTime(ByVal time As Long)
 End Sub
 
 '-----------------------------
+' current time in millis events
+'-----------------------------
+Private Sub m_Tws_currentTimeInMillis(ByVal time As String)
+    On Error Resume Next
+    General.UpdateCurrentTimeInMillis time
+End Sub
+
+'-----------------------------
 ' market scanner events
 '-----------------------------
 Private Sub m_Tws_scannerParameters(ByVal xml As String)

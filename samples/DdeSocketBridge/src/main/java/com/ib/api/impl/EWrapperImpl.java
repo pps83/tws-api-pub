@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.impl;
@@ -961,4 +961,11 @@ public class EWrapperImpl implements EWrapper {
         System.out.println("userInfo WhiteBrandingId [" + whiteBrandingId + "]");
         m_twsService.updateUserInfo(whiteBrandingId);
     }
+    
+    @Override
+    public void currentTimeInMillis(long timeInMillis) {
+        System.out.println("currentTimeInMillis Time [" + timeInMillis + "]");
+        m_twsService.updateCurrentTimeInMillis(timeInMillis);
+    }
+    
 }

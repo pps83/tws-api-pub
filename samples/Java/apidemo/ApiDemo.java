@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package apidemo;
@@ -123,7 +123,7 @@ public class ApiDemo implements IConnectionHandler {
 		show( "connected");
 		m_connectionPanel.m_status.setText( "connected");
 		
-		controller().reqCurrentTime(time -> show( "Server date/time is " + Formats.fmtDate(time * 1000) ));
+        controller().reqCurrentTimeInMillis(timeInMillis -> show( "Server date/time is " + Util.UnixMillisecondsToString(timeInMillis, "MMM dd, yyyy HH:mm:ss.SSS") ));
 		
 		controller().reqBulletins( true, (msgId, newsType, message, exchange) -> {
             String str = String.format( "Received bulletin:  type=%s  exchange=%s", newsType, exchange);

@@ -1,5 +1,5 @@
 """
-Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
@@ -98,6 +98,7 @@ class IN:
     HISTORICAL_SCHEDULE = 106
     USER_INFO = 107
     HISTORICAL_DATA_END = 108
+    CURRENT_TIME_IN_MILLIS = 109
 
 
 # outgoing msg id's
@@ -182,3 +183,4 @@ class OUT:
     REQ_WSH_EVENT_DATA = 102
     CANCEL_WSH_EVENT_DATA = 103
     REQ_USER_INFO = 104
+    REQ_CURRENT_TIME_IN_MILLIS = 105

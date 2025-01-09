@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using IBApi;
@@ -1081,6 +1081,11 @@ namespace TWSLib
         void ITws.reqUserInfo(int reqId)
         {
             this.socket.reqUserInfo(reqId);
+        }
+
+        void ITws.reqCurrentTimeInMillis()
+        {
+            this.socket.reqCurrentTimeInMillis();
         }
 
         #endregion
@@ -2245,6 +2250,15 @@ namespace TWSLib
         }
 
         IWshEventData ITws.createWshEventData() { return new ComWshEventData(); }
+
+        public delegate void currentTimeInMillisDelegate(string timeInMillis);
+        public event currentTimeInMillisDelegate currentTimeInMillis;
+        void EWrapper.currentTimeInMillis(long timeInMillis)
+        {
+            var t_currentTimeInMillis = this.currentTimeInMillis;
+            if (t_currentTimeInMillis != null)
+                sc.Post(state => t_currentTimeInMillis(timeInMillis.ToString("G")), null);
+        }
 
         #endregion
 

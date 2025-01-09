@@ -1,4 +1,4 @@
-' Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+' Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 
@@ -122,6 +122,7 @@ Friend Class MainForm
     Public WithEvents Button3 As Button
     Friend WithEvents Button4 As Button
     Friend WithEvents cmdReqUserInfo As Button
+    Public WithEvents cmdReqCurrentTimeInMillis As Button
     Public WithEvents cmdScanner As System.Windows.Forms.Button
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
         Me.cmdReqHistoricalData = New System.Windows.Forms.Button()
@@ -202,6 +203,7 @@ Friend Class MainForm
         Me.Button3 = New System.Windows.Forms.Button()
         Me.Button4 = New System.Windows.Forms.Button()
         Me.cmdReqUserInfo = New System.Windows.Forms.Button()
+        Me.cmdReqCurrentTimeInMillis = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         '
         'cmdReqHistoricalData
@@ -1103,11 +1105,26 @@ Friend Class MainForm
         Me.cmdReqUserInfo.Text = "Req User Info"
         Me.cmdReqUserInfo.UseVisualStyleBackColor = True
         '
+        'cmdReqCurrentTimeInMillis
+        '
+        Me.cmdReqCurrentTimeInMillis.BackColor = System.Drawing.SystemColors.Control
+        Me.cmdReqCurrentTimeInMillis.Cursor = System.Windows.Forms.Cursors.Default
+        Me.cmdReqCurrentTimeInMillis.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cmdReqCurrentTimeInMillis.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.cmdReqCurrentTimeInMillis.Location = New System.Drawing.Point(543, 495)
+        Me.cmdReqCurrentTimeInMillis.Name = "cmdReqCurrentTimeInMillis"
+        Me.cmdReqCurrentTimeInMillis.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Me.cmdReqCurrentTimeInMillis.Size = New System.Drawing.Size(133, 22)
+        Me.cmdReqCurrentTimeInMillis.TabIndex = 78
+        Me.cmdReqCurrentTimeInMillis.Text = "Current Time In Millis"
+        Me.cmdReqCurrentTimeInMillis.UseVisualStyleBackColor = True
+        '
         'MainForm
         '
         Me.AutoScaleBaseSize = New System.Drawing.Size(5, 13)
         Me.BackColor = System.Drawing.Color.Gainsboro
         Me.ClientSize = New System.Drawing.Size(1154, 638)
+        Me.Controls.Add(Me.cmdReqCurrentTimeInMillis)
         Me.Controls.Add(Me.cmdReqUserInfo)
         Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.Button2)
@@ -2405,7 +2422,7 @@ Friend Class MainForm
     '--------------------------------------------------------------------------------
     Private Sub Api_currentTime(sender As Object, e As CurrentTimeEventArgs) Handles m_apiEvents.CurrentTime
         Dim offset = lstServerResponses.Items.Count
-        Dim displayString = "current time = " & e.time
+        Dim displayString = "current time = " & e.time & " : " & Util.UnixSecondsToString(e.time, "MMM dd, yyyy HH:mm:ss.FFF")
 
         m_utils.addListItem(Utils.ListType.ServerResponses, displayString)
 
@@ -3358,6 +3375,16 @@ Friend Class MainForm
         m_utils.addListItem(Utils.ListType.ServerResponses, $"User Info. Request Id: {e.reqId}, WhiteBrandingId: {e.whiteBrandingId}")
     End Sub
 
+    Private Sub Api_currentTimeInMillis(sender As Object, e As CurrentTimeInMillisEventArgs) Handles m_apiEvents.CurrentTimeInMillis
+        Dim offset = lstServerResponses.Items.Count
+        Dim displayString = "current time in millis = " & e.timeInMillis & " : " & Util.UnixMilliSecondsToString(e.timeInMillis, "MMM dd, yyyy HH:mm:ss.FFF")
+
+        m_utils.addListItem(Utils.ListType.ServerResponses, displayString)
+
+        ' move into view
+        lstServerResponses.TopIndex = offset
+    End Sub
+
 #End Region
 
 #Region "Helper methods"
@@ -3550,6 +3577,10 @@ Friend Class MainForm
 
     Private Sub cmdReqUserInfo_Click(sender As Object, e As EventArgs) Handles cmdReqUserInfo.Click
         m_api.reqUserInfo(0)
+    End Sub
+
+    Private Sub cmdReqCurrentTimeInMillis_Click(sender As Object, e As EventArgs) Handles cmdReqCurrentTimeInMillis.Click
+        m_api.reqCurrentTimeInMillis()
     End Sub
 
     Private Sub appendOrderFields(contract As Contract, order As Order, orderState As OrderState)

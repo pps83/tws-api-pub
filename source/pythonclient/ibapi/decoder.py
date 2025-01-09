@@ -1,5 +1,5 @@
 """
-Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 from ibapi.const import NO_VALID_ID
@@ -1392,6 +1392,12 @@ class Decoder(Object):
 
         self.wrapper.userInfo(reqId, whiteBrandingId)
 
+    def processCurrentTimeInMillis(self, fields):
+        next(fields)
+        timeInMillis = decode(int, fields)
+
+        self.wrapper.currentTimeInMillis(timeInMillis)
+
     def processErrorMsg(self, fields):
         next(fields)
         if self.serverVersion < MIN_SERVER_VER_ERROR_TIME:
@@ -1626,4 +1632,5 @@ class Decoder(Object):
         IN.HISTORICAL_SCHEDULE: HandleInfo(proc=processHistoricalSchedule),
         IN.USER_INFO: HandleInfo(proc=processUserInfo),
         IN.HISTORICAL_DATA_END: HandleInfo(proc=processHistoricalDataEndMsg),
+        IN.CURRENT_TIME_IN_MILLIS: HandleInfo(proc=processCurrentTimeInMillis),
     }

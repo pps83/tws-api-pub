@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package TestJavaClient;
@@ -156,6 +156,8 @@ class SampleFrame extends JFrame implements EWrapper {
         butCancelRealTimeBars.addActionListener(e -> onCancelRealTimeBars());
         JButton butCurrentTime = new JButton( "Req Current Time");
         butCurrentTime.addActionListener(e -> onReqCurrentTime());
+        JButton butCurrentTimeInMillis = new JButton( "Req Current Time In Millis");
+        butCurrentTimeInMillis.addActionListener(e -> onReqCurrentTimeInMillis());
         JButton butScanner = new JButton( "Market Scanner");
         butScanner.addActionListener(e -> onScanner());
         JButton butOpenOrders = new JButton( "Req Open Orders");
@@ -288,7 +290,8 @@ class SampleFrame extends JFrame implements EWrapper {
         pairSlot.add(butFundamentalData, butCancelFundamentalData);
         pairSlot.add(butRealTimeBars, butCancelRealTimeBars);
         pairSlot.add(butRealTimeBars, butCancelRealTimeBars);
-        pairSlot.add(butScanner, butCurrentTime);
+        pairSlot.add(butCurrentTime, butCurrentTimeInMillis);
+        pairSlot.add(butScanner, butGlobalCancel);
         pairSlot.add(butCalculateImpliedVolatility, butCancelCalculateImpliedVolatility);
         pairSlot.add(butCalculateOptionPrice, butCancelCalculateOptionPrice);
 
@@ -309,7 +312,6 @@ class SampleFrame extends JFrame implements EWrapper {
         buttonPanel.add( butServerLogging );
         buttonPanel.add( butManagedAccts );
         buttonPanel.add( butFinancialAdvisor ) ;
-        buttonPanel.add( butGlobalCancel ) ;
         buttonPanel.add( butReqMarketDataType ) ;
 
         pairSlot.add(butRequestPositions, butCancelPositions);
@@ -633,6 +635,10 @@ class SampleFrame extends JFrame implements EWrapper {
     private void onReqCurrentTime() {
     	m_client.reqCurrentTime();
 	}
+
+    private void onReqCurrentTimeInMillis() {
+        m_client.reqCurrentTimeInMillis();
+    }
 
     private void onHeadTimestamp() {
 
@@ -1428,6 +1434,12 @@ class SampleFrame extends JFrame implements EWrapper {
 		String msg = EWrapperMsgGenerator.currentTime(time);
     	m_TWS.add(msg);
 	}
+
+    public void currentTimeInMillis(long timeInMillis) {
+        String msg = EWrapperMsgGenerator.currentTimeInMillis(timeInMillis);
+        m_TWS.add(msg);
+    }
+
 	public void fundamentalData(int reqId, String data) {
 		String msg = EWrapperMsgGenerator.fundamentalData(reqId, data);
 		m_tickers.add(msg);

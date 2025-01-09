@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.controller;
@@ -38,6 +38,7 @@ public class ApiController implements EWrapper {
 	private IAdvisorHandler m_advisorHandler;
 	private IScannerHandler m_scannerHandler;
 	private ITimeHandler m_timeHandler;
+	private ITimeInMillisHandler m_timeInMillisHandlerIn;
 	private IBulletinHandler m_bulletinHandler;
 	private IUserInfoHandler m_userInfoHandler;
 	private final Map<Integer,IInternalHandler> m_contractDetailsMap = new HashMap<>();
@@ -1146,6 +1147,25 @@ public class ApiController implements EWrapper {
 		m_timeHandler.currentTime(time);
 		recEOM();
 	}
+
+	// ---------------------------------------- Time In Millis handling ------------------------------
+	public interface ITimeInMillisHandler {
+		void currentTimeInMillis(long timeInMillis);
+	}
+
+	public void reqCurrentTimeInMillis(ITimeInMillisHandler handler) {
+		if (!checkConnection())
+			return;
+
+		m_timeInMillisHandlerIn = handler;
+		m_client.reqCurrentTimeInMillis();
+		sendEOM();
+	}
+
+	@Override public void currentTimeInMillis(long timeInMillis) {
+		m_timeInMillisHandlerIn.currentTimeInMillis(timeInMillis);
+		recEOM();
+	}	
 
 	// ---------------------------------------- Bulletins handling ----------------------------------------
 	public interface IBulletinHandler {

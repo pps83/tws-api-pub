@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 #include "StdAfx.h"
@@ -2311,6 +2311,16 @@ const char* EDecoder::processUserInfo(const char* ptr, const char* endPtr) {
     return ptr;
 }
 
+const char* EDecoder::processCurrentTimeInMillisMsg(const char* ptr, const char* endPtr) {
+	time_t timeInMillis;
+
+	DECODE_FIELD(timeInMillis);
+
+	m_pEWrapper->currentTimeInMillis(timeInMillis);
+
+	return ptr;
+}
+
 int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 	// process a single message from the buffer;
 	// return number of bytes consumed
@@ -2658,6 +2668,10 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 
         case HISTORICAL_DATA_END:
             ptr = processHistoricalDataEndMsg(ptr, endPtr);
+            break;
+
+        case CURRENT_TIME_IN_MILLIS:
+            ptr = processCurrentTimeInMillisMsg(ptr, endPtr);
             break;
 
 		default:

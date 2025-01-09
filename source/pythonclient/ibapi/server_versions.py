@@ -1,5 +1,5 @@
 """
-Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
@@ -144,9 +144,10 @@ MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER = 193
 MIN_SERVER_VER_ERROR_TIME = 194
 MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS = 195
 MIN_SERVER_VER_HISTORICAL_DATA_END = 196
+MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS = 197
 
 # 100+ messaging */
 # 100 = enhanced handshake, msg length prefixes
 
 MIN_CLIENT_VER = 100
-MAX_CLIENT_VER = MIN_SERVER_VER_HISTORICAL_DATA_END
+MAX_CLIENT_VER = MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS

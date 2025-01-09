@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
@@ -145,7 +145,7 @@ namespace IBSampleApp
 
             ibClient.Error += ibClient_Error;
             ibClient.ConnectionClosed += ibClient_ConnectionClosed;
-            ibClient.CurrentTime += time => addTextToBox("Current Time: " + time + Environment.NewLine);
+            ibClient.CurrentTime += time => addTextToBox("Current Time: " + time + " - " + Util.UnixSecondsToString(time, "MMM dd, yyyy HH:mm:ss") + Environment.NewLine);
             ibClient.TickPrice += ibClient_Tick;
             ibClient.TickSize += ibClient_Tick;
             ibClient.TickString += (tickerId, tickType, value) => addTextToBox("Tick string. Ticker Id:" + tickerId + ", Type: " + TickType.getField(tickType) + ", Value: " + value + Environment.NewLine);
@@ -242,6 +242,7 @@ namespace IBSampleApp
             ibClient.HistoricalSchedule += UpdateUI;
             //ibClient.CompletedOrderEnd += (do nothing)
             ibClient.UserInfo += whiteBrandingId => ShowMessageOnPanel("User Info. White Branding Id: " + whiteBrandingId);
+            ibClient.CurrentTimeInMillis += timeInMillis => addTextToBox("Current Time In Millis: " + timeInMillis + " - " + Util.UnixMilliSecondsToString(timeInMillis, "MMM dd, yyyy HH:mm:ss.FFF") + Environment.NewLine);
         }
 
         private void UpdateUi(string xml)
@@ -563,6 +564,7 @@ namespace IBSampleApp
                 {
                     HandleErrorMessage(new ErrorMessage(-1, Util.CurrentTimeMillis(), - 1, "Please check your connection attributes.", ""));
                 }
+                ibClient.ClientSocket.reqCurrentTimeInMillis();
             }
             else
             {

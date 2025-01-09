@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using System;
 using System.Collections.Generic;
@@ -3048,6 +3048,22 @@ namespace IBApi
             }
 
             CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQ_USER_INFO);
+        }
+
+        /**
+         * @brief Requests TWS's current time in milliseconds.
+         * @sa EWrapper::currentTimeInMillis
+         */
+        public void reqCurrentTimeInMillis()
+        {
+            if (!CheckConnection()) return;
+            if (!CheckServerVersion(MinServerVer.MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS, " It does not support current time in millis requests.")) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            paramsList.AddParameter(OutgoingMessages.RequestCurrentTimeInMillis);
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCURRTIMEINMILLIS);
         }
 
         protected bool CheckServerVersion(int requiredVersion) => CheckServerVersion(requiredVersion, "");

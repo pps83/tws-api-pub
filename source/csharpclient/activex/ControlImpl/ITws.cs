@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
@@ -386,6 +386,8 @@ namespace TWSLib
            int exerciseQuantity, string account, int @override, string manualOrderTime, string customerAccount, bool professionalCustomer);
         [DispId(243)]
         IOrderCancel createOrderCancel();
+        [DispId(244)]
+        void reqCurrentTimeInMillis();
         #endregion
     }
 }

@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
@@ -219,5 +219,7 @@ namespace TWSLib
         void errMsg2(int id, String errorTime, int errorCode, string errorMsg, string advancedOrderRejectJson);
         [DispId(160)]
         void orderStatus2(int id, string status, object filled, object remaining, double avgFillPrice, string permId, int parentId, double lastFillPrice, int clientId, string whyHeld, double mktCapPrice);
+        [DispId(161)]
+        void currentTimeInMillis(string timeInMillis);
     }
 }

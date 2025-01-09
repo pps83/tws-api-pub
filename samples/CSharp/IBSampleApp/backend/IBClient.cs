@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using System;
 using System.Collections.Generic;
@@ -1010,6 +1010,14 @@ namespace IBSampleApp
             var tmp = UserInfo;
             if (tmp != null)
                 sc.Post(t => tmp(whiteBrandingId), null);
+        }
+
+        public event Action<long> CurrentTimeInMillis;
+        void EWrapper.currentTimeInMillis(long timeInMillis)
+        {
+            var tmp = CurrentTimeInMillis;
+            if (tmp != null)
+                sc.Post(t => tmp(timeInMillis), null);
         }
     }
 }

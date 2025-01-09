@@ -1,4 +1,4 @@
-' Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+' Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 Imports IBApi
@@ -131,7 +131,7 @@ Module MainModule
         '*********************
         '** Order handling ***
         '*********************
-        orderOperations(client, nextValidId)
+        'orderOperations(client, nextValidId)
 
         '***********************************
         '** Financial Advisor Exclusive Operations ***
@@ -141,7 +141,7 @@ Module MainModule
         '*******************
         '** Miscellaneous ***
         '*******************
-        'miscellaneous(client)
+        miscellaneous(client)
 
         '*******************
         '** Linking ***
@@ -1053,6 +1053,11 @@ Module MainModule
         client.reqCurrentTime()
         '** Setting TWS logging level  ***
         client.setServerLogLevel(1)
+
+        Thread.Sleep(3000)
+
+        '** Request TWS' current time in millis ***
+        client.reqCurrentTimeInMillis()
     End Sub
 
     Private Sub linkingOperations(client As EClientSocket)
