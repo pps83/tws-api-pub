@@ -2745,6 +2745,7 @@ Friend Class MainForm
             m_utils.addListItem(Utils.ListType.ServerResponses, "  evMultiplier = " & Util.DoubleMaxString(.EvMultiplier))
             m_utils.addListItem(Utils.ListType.ServerResponses, "  lastLiquidity = " & .LastLiquidity.ToString())
             m_utils.addListItem(Utils.ListType.ServerResponses, "  pendingPriceRevision = " & .PendingPriceRevision)
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  submitter = " & .Submitter)
 
         End With
 
@@ -3859,6 +3860,7 @@ Friend Class MainForm
         appendBooleanFlag(Utils.ListType.ServerResponses, "includeOvernight", order.IncludeOvernight)
         appendNonEmptyString(Utils.ListType.ServerResponses, "extOperator", order.ExtOperator)
         appendValidIntValue(Utils.ListType.ServerResponses, "manualOrderIndicator", order.ManualOrderIndicator)
+        appendNonEmptyString(Utils.ListType.ServerResponses, "submitter", order.Submitter)
 
         m_utils.addListItem(Utils.ListType.ServerResponses, "===============================")
     End Sub

@@ -423,7 +423,8 @@ const char* EDecoder::processOpenOrderMsg(const char* ptr, const char* endPtr) {
           && eOrderDecoder.decodeProfessionalCustomer(ptr, endPtr)
           && eOrderDecoder.decodeBondAccruedInterest(ptr, endPtr)
           && eOrderDecoder.decodeIncludeOvernight(ptr, endPtr)
-          && eOrderDecoder.decodeCMETaggingFields(ptr, endPtr);
+          && eOrderDecoder.decodeCMETaggingFields(ptr, endPtr)
+          && eOrderDecoder.decodeSubmitter(ptr, endPtr);
 
         if (!success) {
           return nullptr;
@@ -823,6 +824,10 @@ const char* EDecoder::processExecutionDetailsMsg(const char* ptr, const char* en
 
     if (m_serverVersion >= MIN_SERVER_VER_PENDING_PRICE_REVISION) {
         DECODE_FIELD(exec.pendingPriceRevision);
+    }
+
+    if (m_serverVersion >= MIN_SERVER_VER_SUBMITTER) {
+        DECODE_FIELD(exec.submitter);
     }
 
 	m_pEWrapper->execDetails( reqId, contract, exec);
@@ -2220,7 +2225,8 @@ const char* EDecoder::processCompletedOrderMsg(const char* ptr, const char* endP
           && eOrderDecoder.decodeCompletedStatus(ptr, endPtr)
           && eOrderDecoder.decodePegBestPegMidOrderAttributes(ptr, endPtr)
           && eOrderDecoder.decodeCustomerAccount(ptr, endPtr)
-          && eOrderDecoder.decodeProfessionalCustomer(ptr, endPtr);
+          && eOrderDecoder.decodeProfessionalCustomer(ptr, endPtr)
+          && eOrderDecoder.decodeSubmitter(ptr, endPtr);
 
         if (!success) {
           return nullptr;

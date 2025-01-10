@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System.Collections.Generic;
@@ -797,6 +797,11 @@ namespace IBApi
          */
         public int ManualOrderIndicator { get; set; }
 
+        /**
+         * @brief Submitter
+         */
+        public string Submitter { get; set; }
+
         public Order()
         {
             LmtPrice = double.MaxValue;
@@ -884,6 +889,7 @@ namespace IBApi
             BondAccruedInterest = EMPTY_STR;
             IncludeOvernight = false;
             ManualOrderIndicator = int.MaxValue;
+            Submitter = EMPTY_STR;
         }
 
         // Note: Two orders can be 'equivalent' even if all fields do not match. This function is not intended to be used with Order objects returned from TWS.
@@ -1021,6 +1027,7 @@ namespace IBApi
                 Util.StringCompare(AdvancedErrorOverride, l_theOther.AdvancedErrorOverride) != 0 ||
                 Util.StringCompare(ManualOrderTime, l_theOther.ManualOrderTime) != 0 ||
                 Util.StringCompare(CustomerAccount, l_theOther.CustomerAccount) != 0 ||
+                Util.StringCompare(Submitter, l_theOther.Submitter) != 0 ||
                 Util.StringCompare(BondAccruedInterest, l_theOther.BondAccruedInterest) != 0)
             {
                 return false;
@@ -1188,6 +1195,7 @@ namespace IBApi
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(BondAccruedInterest);
             hashCode *= -1521134295 + IncludeOvernight.GetHashCode();
             hashCode *= -1521134295 + ManualOrderIndicator.GetHashCode();
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(Submitter);
 
             return hashCode;
         }

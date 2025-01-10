@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.client;
@@ -229,6 +229,7 @@ public class Order {
     private String  m_bondAccruedInterest;
     private boolean m_includeOvernight;
     private int     m_manualOrderIndicator;
+    private String  m_submitter;
 
 	// getters
     public Action  action()                         { return Action.get(m_action); }
@@ -383,6 +384,7 @@ public class Order {
     public String bondAccruedInterest()             { return m_bondAccruedInterest; }
     public boolean includeOvernight()               { return m_includeOvernight; }
     public int manualOrderIndicator()               { return m_manualOrderIndicator; }
+    public String submitter()                       { return m_submitter; }
   
 	// setters
 	public void referenceContractId(int m_referenceContractId)          { this.m_referenceContractId = m_referenceContractId; }
@@ -538,6 +540,7 @@ public class Order {
     public void bondAccruedInterest(String v)                           { m_bondAccruedInterest = v; }
     public void includeOvernight(boolean v)                             { m_includeOvernight = v; }
     public void manualOrderIndicator(int v)                             { m_manualOrderIndicator = v; }
+    public void submitter(String v)                                     { m_submitter = v; }
 
 
     public Order() {
@@ -599,6 +602,7 @@ public class Order {
         m_bondAccruedInterest = EMPTY_STR;
         m_includeOvernight = false;
         m_manualOrderIndicator = Integer.MAX_VALUE;
+        m_submitter = EMPTY_STR;
     }
 
     public List<TagValue> algoParams() {
@@ -757,6 +761,7 @@ public class Order {
             || Util.StringCompare(m_manualOrderTime, l_theOther.m_manualOrderTime) != 0 
             || Util.StringCompare(m_customerAccount, l_theOther.m_customerAccount) != 0 
             || Util.StringCompare(m_bondAccruedInterest, l_theOther.m_bondAccruedInterest) != 0 
+            || Util.StringCompare(m_submitter, l_theOther.m_submitter) != 0 
             ) {
         	return false;
         }

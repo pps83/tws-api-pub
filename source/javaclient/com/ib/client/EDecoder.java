@@ -1199,6 +1199,9 @@ class EDecoder implements ObjectInput {
         	exec.pendingPriceRevision(readBoolFromInt());
         }
 
+        if (m_serverVersion >= EClient.MIN_SERVER_VER_SUBMITTER) {
+            exec.submitter(readStr());
+        }
 
 		m_EWrapper.execDetails( reqId, contract, exec);
 	}
@@ -1541,6 +1544,7 @@ class EDecoder implements ObjectInput {
         eOrderDecoder.readBondAccruedInterest();
         eOrderDecoder.readIncludeOvernight();
         eOrderDecoder.readCMETaggingFields();
+        eOrderDecoder.readSubmitter();
 
         m_EWrapper.openOrder(order.orderId(), contract, order, orderState);
     }
@@ -2075,6 +2079,7 @@ class EDecoder implements ObjectInput {
         eOrderDecoder.readPegBestPegMidOrderAttributes();
         eOrderDecoder.readCustomerAccount();
         eOrderDecoder.readProfessionalCustomer();
+        eOrderDecoder.readSubmitter();
 
         m_EWrapper.completedOrder(contract, order, orderState);
     }

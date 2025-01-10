@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.utils;
@@ -190,8 +190,9 @@ public class OrderUtils {
             item.add(Utils.toString(completedOrderData.order().midOffsetAtHalf()));
             item.add(Utils.toString(completedOrderData.order().customerAccount()));
             item.add(Utils.toString(completedOrderData.order().professionalCustomer()));
+            item.add(Utils.toString(completedOrderData.order().submitter()));
         } else {
-            for (int j = 0; j < 92; j++) {
+            for (int j = 0; j < 93; j++) {
                 item.add(Utils.toString(""));
             }
         }
@@ -363,8 +364,9 @@ public class OrderUtils {
             item.add(Utils.toString(openOrderData.order().includeOvernight()));
             item.add(Utils.toString(openOrderData.order().extOperator()));
             item.add(Utils.toStringMax(openOrderData.order().manualOrderIndicator()));
+            item.add(Utils.toString(openOrderData.order().submitter()));
         } else {
-            for (int j = 0; j < 109; j++) {
+            for (int j = 0; j < 110; j++) {
                 item.add(Utils.toString(""));
             }
         }

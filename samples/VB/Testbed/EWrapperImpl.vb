@@ -286,7 +286,7 @@ Namespace Samples
         '! [execdetails]
         Public Sub execDetails(reqId As Integer, contract As IBApi.Contract, execution As IBApi.Execution) Implements IBApi.EWrapper.execDetails
             Console.WriteLine("ExecDetails - ReqId [" & reqId & "] Contract [" & contract.Symbol & ", " & contract.SecType &
-                          "] Execution [PermId: " & Util.LongMaxString(execution.PermId) & ", ExecId: " & execution.ExecId & ", Price: " & Util.DoubleMaxString(execution.Price) & ", Exchange: " & execution.Exchange & ", Last Liquidity: " & execution.LastLiquidity.ToString() & ", Shares: " & Util.DecimalMaxString(execution.Shares) & ", Cum Qty: " & Util.DecimalMaxString(execution.CumQty) & ", Pending Price Revision: " & execution.PendingPriceRevision & "]")
+                          "] Execution [PermId: " & Util.LongMaxString(execution.PermId) & ", ExecId: " & execution.ExecId & ", Price: " & Util.DoubleMaxString(execution.Price) & ", Exchange: " & execution.Exchange & ", Last Liquidity: " & execution.LastLiquidity.ToString() & ", Shares: " & Util.DecimalMaxString(execution.Shares) & ", Cum Qty: " & Util.DecimalMaxString(execution.CumQty) & ", Pending Price Revision: " & execution.PendingPriceRevision & ", Submitter: " & execution.Submitter & "]")
         End Sub
         '! [execdetails]
         '! [execdetailsend]
@@ -352,7 +352,7 @@ Namespace Samples
                               ", MidOffsetAtWhole: " & Util.DoubleMaxString(order.MidOffsetAtWhole) & ", MidOffsetAtHalf: " & Util.DoubleMaxString(order.MidOffsetAtHalf) &
                               ", FAGroup: " & order.FaGroup & ", FAMethod: " & order.FaMethod & ", CustAcct: " & order.CustomerAccount & ", ProfCust: " & order.ProfessionalCustomer &
                               ", BondAccruedInterest: " & order.BondAccruedInterest & ", IncludeOvernight: " & order.IncludeOvernight & ", ExtOperator: " & order.ExtOperator &
-                              ", ManualOrderIndicator: " & Util.IntMaxString(order.ManualOrderIndicator))
+                              ", ManualOrderIndicator: " & Util.IntMaxString(order.ManualOrderIndicator) & ", Submitter: " & order.Submitter)
 
             If order.WhatIf Then
                 Console.WriteLine("WhatIf. InitMarginBefore: " & orderState.InitMarginBefore & ", MaintMarginBefore: " & orderState.MaintMarginBefore & ", EquityWithLoanBefore: " & orderState.EquityWithLoanBefore &
@@ -810,7 +810,7 @@ Namespace Samples
                               ", MinTradeQty: " & Util.IntMaxString(order.MinTradeQty) & ", MinCompeteSize: " & Util.IntMaxString(order.MinCompeteSize) &
                               ", CompeteAgainstBestOffset: " & If(order.CompeteAgainstBestOffset = Order.COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID, "UpToMid", Util.DoubleMaxString(order.CompeteAgainstBestOffset)) &
                               ", MidOffsetAtWhole: " & Util.DoubleMaxString(order.MidOffsetAtWhole) & ", MidOffsetAtHalf: " & Util.DoubleMaxString(order.MidOffsetAtHalf) & ", CustAcct: " & order.CustomerAccount &
-                              ", ProfCust: " & order.ProfessionalCustomer)
+                              ", ProfCust: " & order.ProfessionalCustomer & ", Submitter: " & order.Submitter)
         End Sub
         '! [completedorder]
 

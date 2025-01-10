@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System.Collections.Generic;
@@ -147,6 +147,11 @@ namespace IBApi
          */
         public bool PendingPriceRevision { get; set; }
 
+        /**
+         * @brief Submitter
+         */
+        public string Submitter { get; set; }
+
         public Execution()
         {
             OrderId = 0;
@@ -166,7 +171,7 @@ namespace IBApi
                           string acctNumber, string exchange, string side, decimal shares,
                           double price, long permId, int liquidation, decimal cumQty,
                           double avgPrice, string orderRef, string evRule, double evMultiplier,
-                          string modelCode, Liquidity lastLiquidity, bool pendingPriceRevision)
+                          string modelCode, Liquidity lastLiquidity, bool pendingPriceRevision, string submitter)
         {
             OrderId = orderId;
             ClientId = clientId;
@@ -187,6 +192,7 @@ namespace IBApi
             ModelCode = modelCode;
             LastLiquidity = lastLiquidity;
             PendingPriceRevision = pendingPriceRevision;
+            Submitter = submitter;
         }
 
         public override bool Equals(object p_other)
@@ -229,6 +235,7 @@ namespace IBApi
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(ModelCode);
             hashCode *= -1521134295 + EqualityComparer<Liquidity>.Default.GetHashCode(LastLiquidity);
             hashCode *= -1521134295 + PendingPriceRevision.GetHashCode();
+            hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(Submitter);
             return hashCode;
         }
     }

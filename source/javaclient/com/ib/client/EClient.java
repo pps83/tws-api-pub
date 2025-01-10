@@ -323,9 +323,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS = 195;
     protected static final int MIN_SERVER_VER_HISTORICAL_DATA_END = 196;
     protected static final int MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS = 197;
+    protected static final int MIN_SERVER_VER_SUBMITTER = 198;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_SUBMITTER; // ditto
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler

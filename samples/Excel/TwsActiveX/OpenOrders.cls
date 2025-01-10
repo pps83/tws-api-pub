@@ -118,6 +118,7 @@ Private Enum ExtendedOpenOrderAttributesColumns
     Col_BOND_ACCRUED_INTEREST
     Col_INCLUDE_OVERNIGHT
     Col_MANUAL_ORDER_INDICATOR
+    Col_SUBMITTER
 End Enum
 
 Private contractTable As Range
@@ -321,6 +322,7 @@ Sub UpdateOpenOrder(orderId As Long, contract As TWSLib.IContract, order As TWSL
         ExtendedAttributesTable(rowId, Col_BOND_ACCRUED_INTEREST).value = .bondAccruedInterest
         ExtendedAttributesTable(rowId, Col_INCLUDE_OVERNIGHT).value = .includeOvernight
         ExtendedAttributesTable(rowId, Col_MANUAL_ORDER_INDICATOR).value = Util.IntMaxStr(.manualOrderIndicator)
+        ExtendedAttributesTable(rowId, Col_SUBMITTER).value = .submitter
     End With
 
     If Not order.SmartComboRoutingParams Is Nothing Then
@@ -364,7 +366,7 @@ Public Sub Initialise()
     Set contractTable = Range("$A$7:$M$100")
     Set orderDescriptionTable = Range("$N$7:$S$100")
     Set orderStatusTable = Range("$T$7:$AA$100")
-    Set ExtendedAttributesTable = Range("$AB$7:$EB$100")
+    Set ExtendedAttributesTable = Range("$AB$7:$EC$100")
 End Sub
 
 Private Sub Worksheet_Activate()

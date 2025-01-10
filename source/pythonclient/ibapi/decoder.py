@@ -233,6 +233,7 @@ class Decoder(Object):
         OrderDecoder.decodeBondAccruedInterest(self, fields)
         OrderDecoder.decodeIncludeOvernight(self, fields)
         OrderDecoder.decodeCMETaggingFields(self, fields)
+        OrderDecoder.decodeSubmitter(self, fields)
 
         self.wrapper.openOrder(order.orderId, contract, order, orderState)
 
@@ -578,6 +579,8 @@ class Decoder(Object):
             execution.lastLiquidity = decode(int, fields)
         if self.serverVersion >= MIN_SERVER_VER_PENDING_PRICE_REVISION:
             execution.pendingPriceRevision = decode(bool, fields)
+        if self.serverVersion >= MIN_SERVER_VER_SUBMITTER:
+            execution.submitter = decode(str, fields)
 
         self.wrapper.execDetails(reqId, contract, execution)
 
@@ -1335,6 +1338,7 @@ class Decoder(Object):
         OrderDecoder.decodePegBestPegMidOrderAttributes(self, fields)
         OrderDecoder.decodeCustomerAccount(self, fields)
         OrderDecoder.decodeProfessionalCustomer(self, fields)
+        OrderDecoder.decodeSubmitter(self, fields)
 
         self.wrapper.completedOrder(contract, order, orderState)
 

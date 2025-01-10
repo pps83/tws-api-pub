@@ -1,5 +1,5 @@
 """
-Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 import logging
@@ -32,7 +32,8 @@ from ibapi.server_versions import (
     MIN_SERVER_VER_BOND_ACCRUED_INTEREST,
     MIN_SERVER_VER_INCLUDE_OVERNIGHT,
     MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER,
-    MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS
+    MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS,
+    MIN_SERVER_VER_SUBMITTER
 )
 from ibapi.tag_value import TagValue
 from ibapi.utils import decode, SHOW_UNSET, isPegBenchOrder
@@ -530,3 +531,8 @@ class OrderDecoder(Object):
         if self.serverVersion >= MIN_SERVER_VER_CME_TAGGING_FIELDS_IN_OPEN_ORDER:
             self.order.extOperator = decode(str, fields)
             self.order.manualOrderIndicator = decode(int, fields, SHOW_UNSET)
+
+    def decodeSubmitter(self, fields):
+        if self.serverVersion >= MIN_SERVER_VER_SUBMITTER:
+            self.order.submitter = decode(str, fields)
+

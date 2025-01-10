@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using IBApi;
@@ -186,6 +186,11 @@ namespace TWSLib
             get { return data != null ? data.PendingPriceRevision : default(bool); }
         }
 
+        public string Submitter
+        {
+            get { return data != null ? data.Submitter : default(string); }
+        }
+
         public override bool Equals(Object p_other)
         {
             bool l_bRetVal = false;
@@ -316,5 +321,9 @@ namespace TWSLib
             get { return PermId.ToString("G"); }
         }
 
+        string IExecution.submitter
+        {
+            get { return Submitter; }
+        }
     }
 }

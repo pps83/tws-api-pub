@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 #pragma once
@@ -155,12 +155,13 @@ const int MIN_SERVER_VER_ERROR_TIME                  = 194;
 const int MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS   = 195;
 const int MIN_SERVER_VER_HISTORICAL_DATA_END         = 196;
 const int MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS      = 197;
+const int MIN_SERVER_VER_SUBMITTER                   = 198;
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_SUBMITTER;
 
 
 // incoming msg id's

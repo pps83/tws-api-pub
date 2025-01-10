@@ -1,5 +1,5 @@
 """
-Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
@@ -33,12 +33,13 @@ class Execution(Object):
         self.modelCode = ""
         self.lastLiquidity = 0
         self.pendingPriceRevision = False
+        self.submitter = ""
 
     def __str__(self):
         return (
             "ExecId: %s, Time: %s, Account: %s, Exchange: %s, Side: %s, Shares: %s, Price: %s, PermId: %s, "
             "ClientId: %s, OrderId: %s, Liquidation: %s, CumQty: %s, AvgPrice: %s, OrderRef: %s, EvRule: %s, "
-            "EvMultiplier: %s, ModelCode: %s, LastLiquidity: %s, PendingPriceRevision: %s"
+            "EvMultiplier: %s, ModelCode: %s, LastLiquidity: %s, PendingPriceRevision: %s, Submitter: %s"
             % (
                 self.execId,
                 self.time,
@@ -59,6 +60,7 @@ class Execution(Object):
                 self.modelCode,
                 intMaxString(self.lastLiquidity),
                 self.pendingPriceRevision,
+                self.submitter,
             )
         )
 

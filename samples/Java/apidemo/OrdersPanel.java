@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package apidemo;
@@ -234,7 +234,7 @@ public class OrdersPanel extends JPanel {
 		}
 		
 		@Override public int getColumnCount() {
-			return 15;
+			return 16;
 		}
 		
 		@Override public String getColumnName(int col) {
@@ -254,6 +254,7 @@ public class OrdersPanel extends JPanel {
 				case 12: return "Status";
 				case 13: return "Ext Oper";
 				case 14: return "Manual Ind";
+				case 15: return "Submitter";
 				default: return null;
 			}
 		}
@@ -277,6 +278,7 @@ public class OrdersPanel extends JPanel {
 				case 12: return fullOrder.m_state.status();
 				case 13: return order.extOperator();
 				case 14: return Util.IntMaxString(order.manualOrderIndicator());
+				case 15: return order.submitter();
 				default: return null;
 			}
 		}

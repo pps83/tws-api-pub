@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
@@ -375,5 +375,6 @@ namespace TWSLib
         int TWSLib.IOrder.manualOrderIndicator { get { return data.ManualOrderIndicator; } set { data.ManualOrderIndicator = value; } }
         string TWSLib.IOrder.permIdStr { get { return data.PermId.ToString("G"); } set { data.PermId = long.Parse(value); } }
         string TWSLib.IOrder.parentPermIdStr { get { return data.ParentPermId.ToString("G"); } set { data.ParentPermId = long.Parse(value); } }
+        string TWSLib.IOrder.submitter { get { return data.Submitter; } set { data.Submitter = value; } }
     }
 }

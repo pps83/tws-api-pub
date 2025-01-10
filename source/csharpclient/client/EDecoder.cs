@@ -489,6 +489,7 @@ namespace IBApi
             eOrderDecoder.readPegBestPegMidOrderAttributes();
             eOrderDecoder.readCustomerAccount();
             eOrderDecoder.readProfessionalCustomer();
+            eOrderDecoder.readSubmitter();
 
             eWrapper.completedOrder(contract, order, orderState);
         }
@@ -1523,6 +1524,7 @@ namespace IBApi
             eOrderDecoder.readBondAccruedInterest();
             eOrderDecoder.readIncludeOvernight();
             eOrderDecoder.readCMETaggingFields();
+            eOrderDecoder.readSubmitter();
 
             eWrapper.openOrder(order.OrderId, contract, order, orderState);
         }
@@ -1714,6 +1716,8 @@ namespace IBApi
             if (serverVersion >= MinServerVer.LAST_LIQUIDITY) exec.LastLiquidity = new Liquidity(ReadInt());
 
             if (serverVersion >= MinServerVer.MIN_SERVER_VER_PENDING_PRICE_REVISION) exec.PendingPriceRevision = ReadBoolFromInt();
+
+            if (serverVersion >= MinServerVer.MIN_SERVER_VER_SUBMITTER) exec.Submitter = ReadString();
 
             eWrapper.execDetails(requestId, contract, exec);
         }

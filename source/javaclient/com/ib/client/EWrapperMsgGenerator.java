@@ -296,6 +296,7 @@ public class EWrapperMsgGenerator {
         + "modelCode = " + execution.modelCode() + "\n"
         + "lastLiquidity = " + execution.lastLiquidity() + "\n"
         + "pendingPriceRevision = " + execution.pendingPriceRevision() + "\n"
+        + "submitter = " + execution.submitter() + "\n"
         + " ---- Execution Details end ----\n";
     }
     
@@ -987,6 +988,7 @@ public class EWrapperMsgGenerator {
         Util.appendBooleanFlag(sb, "includeOvernight", order.includeOvernight());
         Util.appendNonEmptyString(sb, "extOperator", order.extOperator());
         Util.appendValidIntValue(sb, "manualOrderIndicator", order.manualOrderIndicator());
+        Util.appendNonEmptyString(sb, "submitter", order.submitter());
         
         Util.appendNonEmptyString(sb, "status", orderState.getStatus());
         Util.appendNonEmptyString(sb, "completedTime", orderState.completedTime());
