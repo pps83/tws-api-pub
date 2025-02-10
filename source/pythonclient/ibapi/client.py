@@ -121,7 +121,8 @@ from ibapi.server_versions import (
     MIN_SERVER_VER_RFQ_FIELDS,
     MIN_SERVER_VER_INCLUDE_OVERNIGHT,
     MIN_SERVER_VER_UNDO_RFQ_FIELDS,
-    MIN_SERVER_VER_CME_TAGGING_FIELDS
+    MIN_SERVER_VER_CME_TAGGING_FIELDS,
+    MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS
 )
 
 from ibapi.utils import ClientException, log_
@@ -135,7 +136,6 @@ from ibapi.utils import (
 )
 from ibapi.errors import INVALID_SYMBOL
 from ibapi.utils import isAsciiPrintable
-from server_versions import MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS
 
 # TODO: use pylint
 
