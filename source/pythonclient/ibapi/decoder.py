@@ -234,6 +234,9 @@ class Decoder(Object):
         OrderDecoder.decodeIncludeOvernight(self, fields)
         OrderDecoder.decodeCMETaggingFields(self, fields)
         OrderDecoder.decodeSubmitter(self, fields)
+        OrderDecoder.decodeImbalanceOnly(
+            self, fields, MIN_SERVER_VER_IMBALANCE_ONLY
+        )
 
         self.wrapper.openOrder(order.orderId, contract, order, orderState)
 

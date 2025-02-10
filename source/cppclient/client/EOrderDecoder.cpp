@@ -752,7 +752,13 @@ bool EOrderDecoder::decodeShareholder(const char*& ptr, const char* endPtr) {
 }
 
 bool EOrderDecoder::decodeImbalanceOnly(const char*& ptr, const char* endPtr) {
-    DECODE_FIELD( m_order->imbalanceOnly);
+    return decodeImbalanceOnly(ptr, endPtr, MIN_CLIENT_VER);
+}
+
+bool EOrderDecoder::decodeImbalanceOnly(const char*& ptr, const char* endPtr, int minVersionImbalanceOnly) {
+    if (m_version >= minVersionImbalanceOnly) {
+        DECODE_FIELD(m_order->imbalanceOnly);
+    }
 
     return true;
 }

@@ -1,4 +1,4 @@
-' Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+' Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 
@@ -213,6 +213,7 @@ Public Class dlgOrderAttribs
     Public WithEvents LabelExtOperator As Label
     Public WithEvents txtManualOrderIndicator As TextBox
     Public WithEvents LabelManualOrderIndicator As Label
+    Friend WithEvents checkImbalanceOnly As CheckBox
     Public WithEvents Label41 As System.Windows.Forms.Label
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
@@ -392,6 +393,7 @@ Public Class dlgOrderAttribs
         Me.LabelExtOperator = New System.Windows.Forms.Label()
         Me.txtManualOrderIndicator = New System.Windows.Forms.TextBox()
         Me.LabelManualOrderIndicator = New System.Windows.Forms.Label()
+        Me.checkImbalanceOnly = New System.Windows.Forms.CheckBox()
         Me.SuspendLayout()
         '
         'txtHedgeParam
@@ -2791,11 +2793,22 @@ Public Class dlgOrderAttribs
         Me.LabelManualOrderIndicator.TabIndex = 185
         Me.LabelManualOrderIndicator.Text = "Manual Order Indicator"
         '
+        'checkImbalanceOnly
+        '
+        Me.checkImbalanceOnly.AutoSize = True
+        Me.checkImbalanceOnly.Location = New System.Drawing.Point(550, 728)
+        Me.checkImbalanceOnly.Name = "checkImbalanceOnly"
+        Me.checkImbalanceOnly.Size = New System.Drawing.Size(99, 18)
+        Me.checkImbalanceOnly.TabIndex = 187
+        Me.checkImbalanceOnly.Text = "Imbalance Only"
+        Me.checkImbalanceOnly.UseVisualStyleBackColor = True
+        '
         'dlgOrderAttribs
         '
         Me.AutoScaleBaseSize = New System.Drawing.Size(5, 13)
         Me.BackColor = System.Drawing.Color.Gainsboro
         Me.ClientSize = New System.Drawing.Size(850, 818)
+        Me.Controls.Add(Me.checkImbalanceOnly)
         Me.Controls.Add(Me.txtManualOrderIndicator)
         Me.Controls.Add(Me.LabelManualOrderIndicator)
         Me.Controls.Add(Me.txtExtOperator)
@@ -3297,6 +3310,7 @@ Public Class dlgOrderAttribs
         m_orderInfo.IncludeOvernight = checkIncludeOvernight.Checked
         m_orderInfo.ExtOperator = txtExtOperator.Text
         m_orderInfo.ManualOrderIndicator = ival(txtManualOrderIndicator.Text)
+        m_orderInfo.ImbalanceOnly = checkImbalanceOnly.Checked
 
         m_orderCancel.ManualOrderCancelTime = txtManualOrderCancelTime.Text
         m_orderCancel.ExtOperator = txtExtOperator.Text

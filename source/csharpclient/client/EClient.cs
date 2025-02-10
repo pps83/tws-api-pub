@@ -1107,6 +1107,7 @@ namespace IBApi
 
                 if (serverVersion >= MinServerVer.MIN_SERVER_VER_INCLUDE_OVERNIGHT) paramsList.AddParameter(order.IncludeOvernight);
                 if (serverVersion >= MinServerVer.MIN_SERVER_VER_CME_TAGGING_FIELDS) paramsList.AddParameter(order.ManualOrderIndicator);
+                if (serverVersion >= MinServerVer.MIN_SERVER_VER_IMBALANCE_ONLY) paramsList.AddParameter(order.ImbalanceOnly);
             }
             catch (EClientException e)
             {
@@ -3443,6 +3444,12 @@ namespace IBApi
             if (serverVersion < MinServerVer.MIN_SERVER_VER_CME_TAGGING_FIELDS && order.ManualOrderIndicator != int.MaxValue)
             {
                 ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support manual order indicator parameter.");
+                return false;
+            }
+
+            if (serverVersion < MinServerVer.MIN_SERVER_VER_IMBALANCE_ONLY && order.ImbalanceOnly)
+            {
+                ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, " It does not support imbalance only parameter.");
                 return false;
             }
 

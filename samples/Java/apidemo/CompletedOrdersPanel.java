@@ -60,7 +60,7 @@ public class CompletedOrdersPanel extends JPanel implements ICompletedOrdersHand
         }
 
         @Override public int getColumnCount() {
-            return 16;
+            return 17;
         }
 
         @Override public String getColumnName(int col) {
@@ -78,9 +78,10 @@ public class CompletedOrdersPanel extends JPanel implements ICompletedOrdersHand
                 case 10: return "Cust Acct";
                 case 11: return "Prof Cust";
                 case 12: return "Submitter";
-                case 13: return "Status";
-                case 14: return "Completed Time";
-                case 15: return "Completed Status";
+                case 13: return "Imbalance Only";
+                case 14: return "Status";
+                case 15: return "Completed Time";
+                case 16: return "Completed Status";
 
                 default: return null;
             }
@@ -103,9 +104,10 @@ public class CompletedOrdersPanel extends JPanel implements ICompletedOrdersHand
                 case 10: return completedOrder.m_order.customerAccount();
                 case 11: return completedOrder.m_order.professionalCustomer();
                 case 12: return completedOrder.m_order.submitter();
-                case 13: return completedOrder.m_orderState.status();
-                case 14: return completedOrder.m_orderState.completedTime();
-                case 15: return completedOrder.m_orderState.completedStatus();
+                case 13: return completedOrder.m_order.imbalanceOnly();
+                case 14: return completedOrder.m_orderState.status();
+                case 15: return completedOrder.m_orderState.completedTime();
+                case 16: return completedOrder.m_orderState.completedStatus();
                 default: return null;
             }
         }

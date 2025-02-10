@@ -156,12 +156,13 @@ const int MIN_SERVER_VER_FULL_ORDER_PREVIEW_FIELDS   = 195;
 const int MIN_SERVER_VER_HISTORICAL_DATA_END         = 196;
 const int MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS      = 197;
 const int MIN_SERVER_VER_SUBMITTER                   = 198;
+const int MIN_SERVER_VER_IMBALANCE_ONLY              = 199;
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_SUBMITTER;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_IMBALANCE_ONLY;
 
 
 // incoming msg id's

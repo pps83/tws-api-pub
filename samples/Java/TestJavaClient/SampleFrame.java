@@ -1589,6 +1589,7 @@ class SampleFrame extends JFrame implements EWrapper {
         destOrder.extOperator(srcOrder.extOperator());
         destOrder.includeOvernight(srcOrder.includeOvernight());
         destOrder.manualOrderIndicator(srcOrder.manualOrderIndicator());
+        destOrder.imbalanceOnly(srcOrder.imbalanceOnly());
     }
 
     private static void copyExtendedOrderCancelDetails(OrderCancel destOrderCancel, OrderCancel srcOrderCancel) {

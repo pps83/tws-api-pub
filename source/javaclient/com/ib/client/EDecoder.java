@@ -1545,6 +1545,7 @@ class EDecoder implements ObjectInput {
         eOrderDecoder.readIncludeOvernight();
         eOrderDecoder.readCMETaggingFields();
         eOrderDecoder.readSubmitter();
+        eOrderDecoder.readImbalanceOnly(EClient.MIN_SERVER_VER_IMBALANCE_ONLY);
 
         m_EWrapper.openOrder(order.orderId(), contract, order, orderState);
     }

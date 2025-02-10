@@ -424,7 +424,8 @@ const char* EDecoder::processOpenOrderMsg(const char* ptr, const char* endPtr) {
           && eOrderDecoder.decodeBondAccruedInterest(ptr, endPtr)
           && eOrderDecoder.decodeIncludeOvernight(ptr, endPtr)
           && eOrderDecoder.decodeCMETaggingFields(ptr, endPtr)
-          && eOrderDecoder.decodeSubmitter(ptr, endPtr);
+          && eOrderDecoder.decodeSubmitter(ptr, endPtr)
+          && eOrderDecoder.decodeImbalanceOnly(ptr, endPtr, MIN_SERVER_VER_IMBALANCE_ONLY);
 
         if (!success) {
           return nullptr;

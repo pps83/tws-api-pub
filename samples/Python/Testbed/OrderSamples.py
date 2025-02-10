@@ -1,5 +1,5 @@
 """
-Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
@@ -1238,6 +1238,18 @@ class OrderSamples:
         orderCancel.manualOrderIndicator = manualOrderIndicator
         # ! [order_cancel_with_cme_tagging_fields]
         return orderCancel
+    
+    @staticmethod
+    def LimitOnCloseOrderWithImbalanceOnly(action:str, quantity:Decimal, limitPrice:float):
+        # ! [limit_on_close_order_with_imbalance_only]
+        order = Order()
+        order.action = action
+        order.orderType = "LOC"
+        order.totalQuantity = quantity
+        order.lmtPrice = limitPrice
+        order.imbalanceOnly = True
+        # ! [limit_on_close_order_with_imbalance_only]
+        return order
 
 def Test():
     os = OrderSamples() # @UnusedVariable

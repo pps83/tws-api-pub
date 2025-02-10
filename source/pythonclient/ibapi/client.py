@@ -122,7 +122,8 @@ from ibapi.server_versions import (
     MIN_SERVER_VER_INCLUDE_OVERNIGHT,
     MIN_SERVER_VER_UNDO_RFQ_FIELDS,
     MIN_SERVER_VER_CME_TAGGING_FIELDS,
-    MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS
+    MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS,
+    MIN_SERVER_VER_IMBALANCE_ONLY
 )
 
 from ibapi.utils import ClientException, log_
@@ -1679,6 +1680,18 @@ class EClient(object):
             )
             return
 
+        if (
+            self.serverVersion() < MIN_SERVER_VER_IMBALANCE_ONLY
+            and order.imbalanceOnly
+        ):
+            self.wrapper.error(
+                orderId,
+                currentTimeMillis(),
+                UPDATE_TWS.code(),
+                UPDATE_TWS.msg() + "  It does not support imbalance only parameter",
+            )
+            return
+
         try:
             VERSION = 27 if (self.serverVersion() < MIN_SERVER_VER_NOT_HELD) else 45
 
@@ -2119,6 +2132,9 @@ class EClient(object):
 
             if self.serverVersion() >= MIN_SERVER_VER_CME_TAGGING_FIELDS:
                 flds.append(make_field(order.manualOrderIndicator))
+
+            if self.serverVersion() >= MIN_SERVER_VER_IMBALANCE_ONLY:
+                flds.append(make_field(order.imbalanceOnly))
 
             msg = "".join(flds)
 

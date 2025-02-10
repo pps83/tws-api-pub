@@ -365,8 +365,9 @@ public class OrderUtils {
             item.add(Utils.toString(openOrderData.order().extOperator()));
             item.add(Utils.toStringMax(openOrderData.order().manualOrderIndicator()));
             item.add(Utils.toString(openOrderData.order().submitter()));
+            item.add(Utils.toString(openOrderData.order().imbalanceOnly()));
         } else {
-            for (int j = 0; j < 110; j++) {
+            for (int j = 0; j < 111; j++) {
                 item.add(Utils.toString(""));
             }
         }

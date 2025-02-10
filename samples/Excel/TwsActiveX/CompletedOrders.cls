@@ -117,7 +117,7 @@ Private Enum ExtendedCompletedOrderAttributesColumns
     Col_REF_FUTURES_CONID
     Col_AUTO_CANCEL_PARENT
     Col_SHAREHOLDER
-    Col_IMBALANCEE_ONLY
+    Col_IMBALANCE_ONLY
     Col_ROUTE_MARKETABLE_TO_BBO
     Col_MIN_TRADE_QTY
     Col_MIN_COMPETE_SIZE
@@ -286,7 +286,7 @@ Sub UpdateCompletedOrder(contract As TWSLib.IContract, order As TWSLib.IOrder, o
         ExtendedCompletedOrderAttributesTable(rowId, Col_REF_FUTURES_CONID).value = Util.IntMaxStr(.refFuturesConId)
         ExtendedCompletedOrderAttributesTable(rowId, Col_AUTO_CANCEL_PARENT).value = .autoCancelParent
         ExtendedCompletedOrderAttributesTable(rowId, Col_SHAREHOLDER).value = .shareholder
-        ExtendedCompletedOrderAttributesTable(rowId, Col_IMBALANCEE_ONLY).value = .imbalanceOnly
+        ExtendedCompletedOrderAttributesTable(rowId, Col_IMBALANCE_ONLY).value = .imbalanceOnly
         ExtendedCompletedOrderAttributesTable(rowId, Col_ROUTE_MARKETABLE_TO_BBO).value = .routeMarketableToBbo
         ExtendedCompletedOrderAttributesTable(rowId, Col_MIN_TRADE_QTY).value = Util.IntMaxStr(.minTradeQty)
         ExtendedCompletedOrderAttributesTable(rowId, Col_MIN_COMPETE_SIZE).value = Util.IntMaxStr(.minCompeteSize)

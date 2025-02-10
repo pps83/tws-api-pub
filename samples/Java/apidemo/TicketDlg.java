@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package apidemo;
@@ -351,6 +351,7 @@ class TicketDlg extends JDialog {
         final JCheckBox m_includeOvernight = new JCheckBox();
         final JTextField m_extOperator = new JTextField();
         final UpperField m_manualOrderIndicator = new UpperField();
+        final JCheckBox m_imbalanceOnly = new JCheckBox();
 
 		OrderPanel() {
 			m_orderType.removeItemAt( 0); // remove None
@@ -378,6 +379,7 @@ class TicketDlg extends JDialog {
 			m_includeOvernight.setSelected(m_order.includeOvernight());
 			m_extOperator.setText(m_order.extOperator());
 			m_manualOrderIndicator.setText(m_order.manualOrderIndicator());
+			m_imbalanceOnly.setSelected(m_order.imbalanceOnly());
 			
 			add("Account", m_account);
 			
@@ -412,6 +414,7 @@ class TicketDlg extends JDialog {
             add("Include Overnight", m_includeOvernight);
             add("Ext Operator", m_extOperator);
             add("Manual Order Indicator", m_manualOrderIndicator);
+            add("Imbalance Only", m_imbalanceOnly);
 		}
 		
 		private void onOK() {
@@ -439,6 +442,7 @@ class TicketDlg extends JDialog {
             m_order.includeOvernight(m_includeOvernight.isSelected());
             m_order.extOperator(m_extOperator.getText());
             m_order.manualOrderIndicator(m_manualOrderIndicator.getInt());
+            m_order.imbalanceOnly(m_imbalanceOnly.isSelected());
 			
 			if (m_contract.isCombo() ) {
 				TagValue tv = new TagValue( ComboParam.NonGuaranteed.toString(), m_nonGuaranteed.isSelected() ? "1" : "0");

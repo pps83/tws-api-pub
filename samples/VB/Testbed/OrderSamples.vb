@@ -1,4 +1,4 @@
-' Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+' Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 Imports IBApi
@@ -1212,6 +1212,19 @@ Namespace Samples
             '! [order_cancel_with_cme_tagging_fields]
             Return orderCancel
         End Function
+
+        Public Shared Function LimitOnCloseOrderWithImbalanceOnly(action As String, quantity As Decimal, limitPrice As Double) As Order
+            '! [limit_on_close_order_with_imbalance_only]
+            Dim order As Order = New Order
+            order.Action = action
+            order.OrderType = "LOC"
+            order.TotalQuantity = quantity
+            order.LmtPrice = limitPrice
+            order.ImbalanceOnly = True
+            '! [limit_on_close_order_with_imbalance_only]
+            Return order
+        End Function
+
     End Class
 
 End Namespace
