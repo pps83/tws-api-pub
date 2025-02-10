@@ -928,6 +928,10 @@ void TestCppClient::orderOperations()
 	m_pClient->reqGlobalCancel(OrderSamples::OrderCancelWithCmeTaggingFields("DEFG", 1));
 	//! [cme_tagging_fields]
 
+	//! [imbalance_only]
+	m_pClient->placeOrder(m_orderId++, ContractSamples::USStockAtSmart(), OrderSamples::LimitOnCloseOrderWithImbalanceOnly("BUY", DecimalFunctions::stringToDecimal("100"), 44.44));
+	//! [imbalance_only]
+
 	m_state = ST_ORDEROPERATIONS_ACK;
 }
 
@@ -1494,7 +1498,7 @@ void TestCppClient::nextValidId( OrderId orderId)
 	//m_state = ST_FUNDAMENTALS;
 	//m_state = ST_BULLETINS;
 	//m_state = ST_ACCOUNTOPERATIONS;
-	//m_state = ST_ORDEROPERATIONS;
+	m_state = ST_ORDEROPERATIONS;
 	//m_state = ST_OCASAMPLES;
 	//m_state = ST_CONDITIONSAMPLES;
 	//m_state = ST_BRACKETSAMPLES;
@@ -1503,7 +1507,7 @@ void TestCppClient::nextValidId( OrderId orderId)
 	//m_state = ST_FAORDERSAMPLES;
 	//m_state = ST_FAOPERATIONS;
 	//m_state = ST_DISPLAYGROUPS;
-	m_state = ST_MISCELANEOUS;
+	//m_state = ST_MISCELANEOUS;
 	//m_state = ST_FAMILYCODES;
 	//m_state = ST_SYMBOLSAMPLES;
 	//m_state = ST_REQMKTDEPTHEXCHANGES;
@@ -1625,7 +1629,7 @@ void TestCppClient::openOrder( OrderId orderId, const Contract& contract, const 
     printf( "OpenOrder. PermId: %s, ClientId: %s, OrderId: %s, Account: %s, Symbol: %s, SecType: %s, Exchange: %s:, Action: %s, OrderType:%s, TotalQty: %s, CashQty: %s, "
         "LmtPrice: %s, AuxPrice: %s, Status: %s, MinTradeQty: %s, MinCompeteSize: %s, CompeteAgainstBestOffset: %s, MidOffsetAtWhole: %s, MidOffsetAtHalf: %s, " 
         "FAGroup: %s, FAMethod: %s, CustomerAccount: %s, ProfessionalCustomer: %s, BondAccruedInterest: %s, IncludeOvernight: %s, ExtOperator:%s, ManualOrderIndicator: %s, "
-        "Submitter: %s\n",
+        "Submitter: %s, ImbalanceOnly: %s\n",
         Utils::llongMaxString(order.permId).c_str(), Utils::longMaxString(order.clientId).c_str(), Utils::longMaxString(orderId).c_str(), order.account.c_str(), contract.symbol.c_str(), 
         contract.secType.c_str(), contract.exchange.c_str(), order.action.c_str(), order.orderType.c_str(), DecimalFunctions::decimalStringToDisplay(order.totalQuantity).c_str(),
         Utils::doubleMaxString(order.cashQty).c_str(), Utils::doubleMaxString(order.lmtPrice).c_str(), Utils::doubleMaxString(order.auxPrice).c_str(), orderState.status.c_str(),
@@ -1634,7 +1638,7 @@ void TestCppClient::openOrder( OrderId orderId, const Contract& contract, const 
         Utils::doubleMaxString(order.midOffsetAtWhole).c_str(), Utils::doubleMaxString(order.midOffsetAtHalf).c_str(),
         order.faGroup.c_str(), order.faMethod.c_str(), order.customerAccount.c_str(), (order.professionalCustomer ? "true" : "false"), order.bondAccruedInterest.c_str(),
         (order.includeOvernight ? "true" : "false"), order.extOperator.c_str(), Utils::intMaxString(order.manualOrderIndicator).c_str(),
-        order.submitter.c_str());
+        order.submitter.c_str(), (order.imbalanceOnly ? "true" : "false"));
 
 	if (order.whatIf) {
 		printf("WhatIf. InitMarginBefore: %s, MaintMarginBefore: %s, EquityWithLoanBefore: %s, "
@@ -2374,14 +2378,14 @@ void TestCppClient::orderBound(long long permId, int clientId, int orderId) {
 void TestCppClient::completedOrder(const Contract& contract, const Order& order, const OrderState& orderState) {
     printf( "CompletedOrder. PermId: %s, ParentPermId: %s, Account: %s, Symbol: %s, SecType: %s, Exchange: %s:, Action: %s, OrderType: %s, TotalQty: %s, CashQty: %s, FilledQty: %s, "
         "LmtPrice: %s, AuxPrice: %s, Status: %s, CompletedTime: %s, CompletedStatus: %s, MinTradeQty: %s, MinCompeteSize: %s, CompeteAgainstBestOffset: %s, MidOffsetAtWhole: %s, MidOffsetAtHalf: %s, "
-        "CustomerAccount: %s, ProfessionalCustomer: %s, Submitter: %s\n",
+        "CustomerAccount: %s, ProfessionalCustomer: %s, Submitter: %s, ImbalanceOnly: %s\n",
         Utils::llongMaxString(order.permId).c_str(), Utils::llongMaxString(order.parentPermId).c_str(), order.account.c_str(), contract.symbol.c_str(), contract.secType.c_str(), contract.exchange.c_str(),
         order.action.c_str(), order.orderType.c_str(), DecimalFunctions::decimalStringToDisplay(order.totalQuantity).c_str(), Utils::doubleMaxString(order.cashQty).c_str(), DecimalFunctions::decimalStringToDisplay(order.filledQuantity).c_str(),
         Utils::doubleMaxString(order.lmtPrice).c_str(), Utils::doubleMaxString(order.auxPrice).c_str(), orderState.status.c_str(), orderState.completedTime.c_str(), orderState.completedStatus.c_str(),
         Utils::intMaxString(order.minTradeQty).c_str(), Utils::intMaxString(order.minCompeteSize).c_str(),
         order.competeAgainstBestOffset == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID ? "UpToMid" : Utils::doubleMaxString(order.competeAgainstBestOffset).c_str(),
         Utils::doubleMaxString(order.midOffsetAtWhole).c_str(), Utils::doubleMaxString(order.midOffsetAtHalf).c_str(),
-        order.customerAccount.c_str(), (order.professionalCustomer ? "true" : "false"), order.submitter.c_str());
+        order.customerAccount.c_str(), (order.professionalCustomer ? "true" : "false"), order.submitter.c_str(), (order.imbalanceOnly ? "true" : "false"));
 }
 //! [completedorder]
 

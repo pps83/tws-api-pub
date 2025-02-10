@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package samples.testbed.orders;
@@ -845,5 +845,18 @@ public class OrderSamples {
         orderCancel.manualOrderIndicator(manualOrderIndicator);
         // ! [order_cancel_with_cme_tagging_fields]
         return orderCancel;
+    }
+
+    public static Order LimitOnCloseOrderWithImbalance(String action, Decimal quantity, double limitPrice) {
+        // ! [limitoncloseorderwithimbalanceonly]
+        Order order = new Order();
+        order.action(action);
+        order.orderType("LOC");
+        order.totalQuantity(quantity);
+        order.lmtPrice(limitPrice);
+        order.tif(TimeInForce.DAY);
+        order.imbalanceOnly(true);
+        // ! [limitoncloseorderwithimbalanceonly]
+        return order;
     }
 }

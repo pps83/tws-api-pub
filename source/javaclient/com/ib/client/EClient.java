@@ -324,9 +324,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_HISTORICAL_DATA_END = 196;
     protected static final int MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS = 197;
     protected static final int MIN_SERVER_VER_SUBMITTER = 198;
+    protected static final int MIN_SERVER_VER_IMBALANCE_ONLY = 199;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_SUBMITTER; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_IMBALANCE_ONLY; // ditto
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler
@@ -1781,6 +1782,13 @@ public abstract class EClient {
             }
         }
 
+        if (m_serverVersion < MIN_SERVER_VER_IMBALANCE_ONLY) {
+            if (order.imbalanceOnly()) {
+                error(id, EClientErrors.UPDATE_TWS, "  It does not support imbalance only parameter");
+                return;
+            }
+        }
+
         int VERSION = (m_serverVersion < MIN_SERVER_VER_NOT_HELD) ? 27 : 45;
 
         // send place order msg
@@ -2266,6 +2274,10 @@ public abstract class EClient {
 
            if (m_serverVersion >= MIN_SERVER_VER_CME_TAGGING_FIELDS) {
                b.send(order.manualOrderIndicator());
+           }
+
+           if (m_serverVersion >= MIN_SERVER_VER_IMBALANCE_ONLY) {
+               b.send(order.imbalanceOnly());
            }
 
            closeAndSend(b);

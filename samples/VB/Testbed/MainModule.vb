@@ -131,7 +131,7 @@ Module MainModule
         '*********************
         '** Order handling ***
         '*********************
-        'orderOperations(client, nextValidId)
+        orderOperations(client, nextValidId)
 
         '***********************************
         '** Financial Advisor Exclusive Operations ***
@@ -141,7 +141,7 @@ Module MainModule
         '*******************
         '** Miscellaneous ***
         '*******************
-        miscellaneous(client)
+        'miscellaneous(client)
 
         '*******************
         '** Linking ***
@@ -826,6 +826,11 @@ Module MainModule
         Thread.Sleep(5000)
         client.reqGlobalCancel(OrderSamples.OrderCancelWithCmeTaggingFields("DEFG", 1))
         '! [cme_tagging_fields]
+
+        '! [order_submission_with_imbalance_only]
+        client.placeOrder(increment(nextOrderId), ContractSamples.USStockAtSmart(), OrderSamples.LimitOnCloseOrderWithImbalanceOnly("BUY", Util.StringToDecimal("100"), 44.44))
+        '! [order_submission_with_imbalance_only]
+
     End Sub
 
     Private Sub newsOperations(client As EClientSocket)

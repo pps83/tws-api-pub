@@ -123,7 +123,7 @@ namespace Samples
             /**********************/
             /*** Order handling ***/
             /**********************/
-            //orderOperations(client, nextValidId);
+            orderOperations(client, nextValidId);
 
             /************************************/
             /*** Financial Advisor Exclusive Operations ***/
@@ -133,7 +133,7 @@ namespace Samples
             /********************/
             /*** Miscellaneous ***/
             /********************/
-            miscellaneous(client);
+            //miscellaneous(client);
 
             /********************/
             /*** Linking ***/
@@ -899,6 +899,10 @@ namespace Samples
             Thread.Sleep(5000);
             client.reqGlobalCancel(OrderSamples.OrderCancelWithCmeTaggingFields("DEFG", 1));
             //! [cme_tagging_fields]
+
+            //! [order_submission_with_imbalance_only]
+            client.placeOrder(nextOrderId++, ContractSamples.USStockAtSmart(), OrderSamples.LimitOnCloseOrderWithImbalanceOnly("BUY", Util.StringToDecimal("100"), 44.44));
+            //! [order_submission_with_imbalance_only]
         }
 
         private static void newsOperations(EClientSocket client)

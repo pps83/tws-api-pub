@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using System;
 using System.Collections.Generic;
@@ -1184,6 +1184,19 @@ namespace Samples
             orderCancel.ManualOrderIndicator = manualOrderIndicator;
             // ! [order_cancel_with_cme_tagging_fields]
             return orderCancel;
+        }
+
+        public static Order LimitOnCloseOrderWithImbalanceOnly(string action, Decimal quantity, double limitPrice)
+        {
+            // ! [limit_on_close_order_with_imbalance_only]
+            Order order = new Order();
+            order.Action = action;
+            order.OrderType = "LOC";
+            order.TotalQuantity = quantity;
+            order.LmtPrice = limitPrice;
+            order.ImbalanceOnly = true;
+            // ! [limit_on_close_order_with_imbalance_only]
+            return order;
         }
     }
 }

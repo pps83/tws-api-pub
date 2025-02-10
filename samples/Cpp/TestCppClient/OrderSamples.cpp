@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 #include "StdAfx.h"
 
@@ -1118,4 +1118,16 @@ OrderCancel OrderSamples::OrderCancelWithCmeTaggingFields(std::string extOperato
 	orderCancel.manualOrderIndicator = manualOrderIndicator;
 	// ! [order_cancel_with_cme_tagging_fields]
 	return orderCancel;
+}
+
+Order OrderSamples::LimitOnCloseOrderWithImbalanceOnly(std::string action, Decimal quantity, double limitPrice) {
+	// ! [limit_on_close_order_with_imbalance_only]
+	Order order;
+	order.action = action;
+	order.orderType = "LOC";
+	order.totalQuantity = quantity;
+	order.lmtPrice = limitPrice;
+	order.imbalanceOnly = true;
+	// ! [limit_on_close_order_with_imbalance_only]
+	return order;
 }

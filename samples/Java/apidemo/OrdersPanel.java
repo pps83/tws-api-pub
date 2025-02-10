@@ -234,7 +234,7 @@ public class OrdersPanel extends JPanel {
 		}
 		
 		@Override public int getColumnCount() {
-			return 16;
+			return 17;
 		}
 		
 		@Override public String getColumnName(int col) {
@@ -255,6 +255,7 @@ public class OrdersPanel extends JPanel {
 				case 13: return "Ext Oper";
 				case 14: return "Manual Ind";
 				case 15: return "Submitter";
+				case 16: return "Imbalance Only";
 				default: return null;
 			}
 		}
@@ -279,6 +280,7 @@ public class OrdersPanel extends JPanel {
 				case 13: return order.extOperator();
 				case 14: return Util.IntMaxString(order.manualOrderIndicator());
 				case 15: return order.submitter();
+				case 16: return order.imbalanceOnly();
 				default: return null;
 			}
 		}

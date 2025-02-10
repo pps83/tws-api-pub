@@ -90,6 +90,7 @@ public:
 	bool decodeAutoCancelParent(const char*& ptr, const char* endPtr, int minVersionAutoCancelParent);
 	bool decodeShareholder(const char*& ptr, const char* endPtr);
 	bool decodeImbalanceOnly(const char*& ptr, const char* endPtr);
+	bool decodeImbalanceOnly(const char*& ptr, const char* endPtr, int minVersionImabalnceOnly);
 	bool decodeRouteMarketableToBbo(const char*& ptr, const char* endPtr);
 	bool decodeParentPermId(const char*& ptr, const char* endPtr);
 	bool decodeCompletedTime(const char*& ptr, const char* endPtr);

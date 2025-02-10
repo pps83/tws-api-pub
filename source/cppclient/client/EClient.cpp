@@ -1529,6 +1529,11 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
         }
     }
 
+    if (m_serverVersion < MIN_SERVER_VER_IMBALANCE_ONLY && order.imbalanceOnly) {
+        m_pEWrapper->error(id, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() + " It does not support imbalance only parameter", "");
+        return;
+    }
+
     std::stringstream msg;
     prepareBuffer( msg);
 
@@ -2006,7 +2011,10 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
         if (m_serverVersion >= MIN_SERVER_VER_CME_TAGGING_FIELDS) {
             ENCODE_FIELD(order.manualOrderIndicator);
         }
-        
+
+        if (m_serverVersion >= MIN_SERVER_VER_IMBALANCE_ONLY) {
+            ENCODE_FIELD(order.imbalanceOnly);
+        }
     }
     catch (EClientException& ex) {
         m_pEWrapper->error(id, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");

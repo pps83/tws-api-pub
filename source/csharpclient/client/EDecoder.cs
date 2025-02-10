@@ -1525,6 +1525,7 @@ namespace IBApi
             eOrderDecoder.readIncludeOvernight();
             eOrderDecoder.readCMETaggingFields();
             eOrderDecoder.readSubmitter();
+            eOrderDecoder.readImbalanceOnly(MinServerVer.MIN_SERVER_VER_IMBALANCE_ONLY);
 
             eWrapper.openOrder(order.OrderId, contract, order, orderState);
         }

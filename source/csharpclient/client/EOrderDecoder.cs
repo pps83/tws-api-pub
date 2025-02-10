@@ -798,7 +798,15 @@ namespace IBApi
 
         public void readShareholder() => order.Shareholder = eDecoder.ReadString();
 
-        public void readImbalanceOnly() => order.ImbalanceOnly = eDecoder.ReadBoolFromInt();
+        public void readImbalanceOnly() => readImbalanceOnly(Constants.MinVersion);
+
+        public void readImbalanceOnly(int minVersionImbalanceOnly)
+        {
+            if (serverVersion >= minVersionImbalanceOnly)
+            {
+                order.ImbalanceOnly = eDecoder.ReadBoolFromInt();
+            }
+        }
 
         public void readRouteMarketableToBbo() => order.RouteMarketableToBbo = eDecoder.ReadBoolFromInt();
 

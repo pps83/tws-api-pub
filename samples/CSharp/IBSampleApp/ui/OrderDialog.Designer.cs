@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using IBSampleApp.types;
 using IBSampleApp.ui;
@@ -80,6 +80,7 @@ namespace IBSampleApp
             this.contractCurrency = new System.Windows.Forms.TextBox();
             this.contractExchange = new System.Windows.Forms.TextBox();
             this.extendedOrderTab = new System.Windows.Forms.TabPage();
+            this.imbalanceOnly = new System.Windows.Forms.CheckBox();
             this.manualOrderIndicator = new System.Windows.Forms.TextBox();
             this.labelManualOrderIndicator = new System.Windows.Forms.Label();
             this.extOperator = new System.Windows.Forms.TextBox();
@@ -826,6 +827,7 @@ namespace IBSampleApp
             // extendedOrderTab
             // 
             this.extendedOrderTab.BackColor = System.Drawing.Color.LightGray;
+            this.extendedOrderTab.Controls.Add(this.imbalanceOnly);
             this.extendedOrderTab.Controls.Add(this.manualOrderIndicator);
             this.extendedOrderTab.Controls.Add(this.labelManualOrderIndicator);
             this.extendedOrderTab.Controls.Add(this.extOperator);
@@ -900,6 +902,18 @@ namespace IBSampleApp
             this.extendedOrderTab.Size = new System.Drawing.Size(815, 395);
             this.extendedOrderTab.TabIndex = 1;
             this.extendedOrderTab.Text = "Extended Attributes";
+            // 
+            // imbalanceOnly
+            // 
+            this.imbalanceOnly.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.imbalanceOnly.AutoSize = true;
+            this.imbalanceOnly.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.imbalanceOnly.Location = new System.Drawing.Point(597, 191);
+            this.imbalanceOnly.Name = "imbalanceOnly";
+            this.imbalanceOnly.Size = new System.Drawing.Size(99, 17);
+            this.imbalanceOnly.TabIndex = 74;
+            this.imbalanceOnly.Text = "Imbalance Only";
+            this.imbalanceOnly.UseVisualStyleBackColor = true;
             // 
             // manualOrderIndicator
             // 
@@ -3141,5 +3155,6 @@ namespace IBSampleApp
         private System.Windows.Forms.TextBox extOperator;
         private System.Windows.Forms.Label labelExtOperator;
         private System.Windows.Forms.Button globalCancelButton;
+        private System.Windows.Forms.CheckBox imbalanceOnly;
     }
 }

@@ -272,10 +272,10 @@ class TestApp(TestWrapper, TestClient):
             #self.bulletinsOperations_req()
             #self.contractOperations()
             #self.newsOperations_req()
-            self.miscelaneousOperations()
+            #self.miscelaneousOperations()
             #self.linkingOperations()
             #self.financialAdvisorOperations()
-            #self.orderOperations_req()
+            self.orderOperations_req()
             #self.orderOperations_cancel()
             #self.rerouteCFDOperations()
             #self.marketRuleOperations()
@@ -354,7 +354,7 @@ class TestApp(TestWrapper, TestClient):
               "MidOffsetAtWhole:", floatMaxString(order.midOffsetAtWhole),"MidOffsetAtHalf:" ,floatMaxString(order.midOffsetAtHalf),
               "FAGroup:", order.faGroup, "FAMethod:", order.faMethod, "CustomerAccount:", order.customerAccount, "ProfessionalCustomer:", order.professionalCustomer, 
               "BondAccruedInterest:", order.bondAccruedInterest, "IncludeOvernight:", order.includeOvernight, "ExtOperator:", order.extOperator, 
-              "ManualOrderIndicator:", intMaxString(order.manualOrderIndicator), "Submitter:", order.submitter)
+              "ManualOrderIndicator:", intMaxString(order.manualOrderIndicator), "Submitter:", order.submitter, "ImbalanceOnly:", order.imbalanceOnly)
         
         if order.whatIf:
             print(orderState)
@@ -1923,6 +1923,11 @@ class TestApp(TestWrapper, TestClient):
         time.sleep(5)
         self.reqGlobalCancel(OrderSamples.OrderCancelWithCmeTaggingFields("DEFG", 1))
         # ! [cme_tagging_fields]
+        #
+        # # Placing limit on close order with imbalance only
+        # # ! [place_order_with_imbalance_only]
+        self.placeOrder(self.nextOrderId(), ContractSamples.USStockAtSmart(), OrderSamples.LimitOnCloseOrderWithImbalanceOnly("BUY", Decimal("100"), 44.44))
+        # # ! [place_order_with_imbalance_only]
 
     def orderOperations_cancel(self):
         if self.simplePlaceOid is not None:
@@ -2011,7 +2016,7 @@ class TestApp(TestWrapper, TestClient):
               "MinTradeQty:", intMaxString(order.minTradeQty), "MinCompeteSize:", intMaxString(order.minCompeteSize),
               "competeAgainstBestOffset:", "UpToMid" if order.competeAgainstBestOffset == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID else floatMaxString(order.competeAgainstBestOffset),
               "MidOffsetAtWhole:", floatMaxString(order.midOffsetAtWhole),"MidOffsetAtHalf:" ,floatMaxString(order.midOffsetAtHalf), "CustomerAccount:", order.customerAccount,
-              "ProfessionalCustomer:", order.professionalCustomer, "Submitter:", order.submitter)
+              "ProfessionalCustomer:", order.professionalCustomer, "Submitter:", order.submitter, "ImbalanceOnly:", order.imbalanceOnly)
     # ! [completedorder]
 
     @iswrapper

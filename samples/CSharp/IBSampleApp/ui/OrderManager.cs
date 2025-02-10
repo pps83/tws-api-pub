@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System.Collections.Generic;
@@ -294,6 +294,7 @@ namespace IBSampleApp.ui
             liveOrdersGrid["extOperatorColumn", rowIndex].Value = orderMessage.Order.ExtOperator;
             liveOrdersGrid["manualOrderIndicatorColumn", rowIndex].Value = Util.IntMaxString(orderMessage.Order.ManualOrderIndicator);
             liveOrdersGrid["submitterColumn", rowIndex].Value = orderMessage.Order.Submitter;
+            liveOrdersGrid["imbalanceOnlyColumn", rowIndex].Value = orderMessage.Order.ImbalanceOnly;
         }
 
         private void PopulateCompletedOrderRow(int rowIndex, CompletedOrderMessage completedOrderMessage)
@@ -311,6 +312,7 @@ namespace IBSampleApp.ui
             completedOrdersGrid["completedOrdersCustomerAccount", rowIndex].Value = completedOrderMessage.Order.CustomerAccount;
             completedOrdersGrid["completedOrdersProfessionalCustomer", rowIndex].Value = completedOrderMessage.Order.ProfessionalCustomer;
             completedOrdersGrid["completedOrdersSubmitter", rowIndex].Value = completedOrderMessage.Order.Submitter;
+            completedOrdersGrid["completedOrdersImbalanceOnly", rowIndex].Value = completedOrderMessage.Order.ImbalanceOnly;
             completedOrdersGrid["completedOrdersStatus", rowIndex].Value = completedOrderMessage.OrderState.Status;
             completedOrdersGrid["completedOrdersCompTime", rowIndex].Value = completedOrderMessage.OrderState.CompletedTime;
             completedOrdersGrid["completedOrdersCompStatus", rowIndex].Value = completedOrderMessage.OrderState.CompletedStatus;

@@ -476,8 +476,9 @@ class OrderDecoder(Object):
     def decodeShareholder(self, fields):
         self.order.shareholder = decode(str, fields)
 
-    def decodeImbalanceOnly(self, fields):
-        self.order.imbalanceOnly = decode(bool, fields)
+    def decodeImbalanceOnly(self, fields, minVersionImbalanceOnly=MIN_CLIENT_VER):
+        if self.serverVersion >= minVersionImbalanceOnly:
+            self.order.imbalanceOnly = decode(bool, fields)
 
     def decodeRouteMarketableToBbo(self, fields):
         self.order.routeMarketableToBbo = decode(bool, fields)

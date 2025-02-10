@@ -151,5 +151,6 @@ namespace IBApi
         public const int MIN_SERVER_VER_HISTORICAL_DATA_END = 196;
         public const int MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS = 197;
         public const int MIN_SERVER_VER_SUBMITTER = 198;
+        public const int MIN_SERVER_VER_IMBALANCE_ONLY = 199;
     }
 }

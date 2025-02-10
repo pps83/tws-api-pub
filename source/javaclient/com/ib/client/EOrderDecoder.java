@@ -676,7 +676,13 @@ public class EOrderDecoder {
     }
 
     public void readImbalanceOnly() throws IOException {
-        m_order.imbalanceOnly(m_eDecoder.readBoolFromInt());
+        readImbalanceOnly(EClient.MIN_VERSION);
+    }
+
+    public void readImbalanceOnly(int minVersionImbalanceOnly) throws IOException {
+        if (m_serverVersion >= minVersionImbalanceOnly) {
+            m_order.imbalanceOnly(m_eDecoder.readBoolFromInt());
+        }
     }
 
     public void readRouteMarketableToBbo() throws IOException {
