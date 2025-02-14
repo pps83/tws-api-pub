@@ -76,7 +76,7 @@ namespace IBApi
             return tcpClient.GetStream();
         }
 
-        
+
 
         /**
          * @brief Establishes a connection to the designated Host.
@@ -220,6 +220,15 @@ namespace IBApi
          */
         private void SetKeepAlive(bool on, uint keepAliveTime, uint keepAliveInterval)
         {
+#if NETCOREAPP3_1
+            if (on)
+            {
+                tcpClient.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.KeepAlive, on);
+                tcpClient.Client.SetSocketOption(SocketOptionLevel.Tcp, SocketOptionName.TcpKeepAliveTime, Math.Max(keepAliveTime / 1000, 1));
+                tcpClient.Client.SetSocketOption(SocketOptionLevel.Tcp, SocketOptionName.TcpKeepAliveInterval, Math.Max(keepAliveInterval / 1000, 1));
+                tcpClient.Client.SetSocketOption(SocketOptionLevel.Tcp, SocketOptionName.TcpKeepAliveRetryCount, 5);
+            }
+#else
             int size = System.Runtime.InteropServices.Marshal.SizeOf(new uint());
             var inOptionValues = new byte[size * 3];
 
@@ -227,6 +236,7 @@ namespace IBApi
             BitConverter.GetBytes(keepAliveTime).CopyTo(inOptionValues, size);
             BitConverter.GetBytes(keepAliveInterval).CopyTo(inOptionValues, size * 2);
             tcpClient.Client.IOControl(IOControlCode.KeepAliveValues, inOptionValues, null);
+#endif
         }
 
         /**
