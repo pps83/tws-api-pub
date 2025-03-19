@@ -38,7 +38,9 @@ namespace IBApi
                 return nDecodedLen;
             }
 
-            return ProcessIncomingMessage(ReadInt()) ? nDecodedLen : -1;
+            int msgId = serverVersion >= MinServerVer.MIN_SERVER_VER_PROTOBUF ? ReadRawInt() : ReadInt();
+
+            return ProcessIncomingMessage(msgId, buf.Length) ? nDecodedLen : -1;
         }
 
         private void ProcessConnectAck()
@@ -65,9 +67,16 @@ namespace IBApi
             eWrapper.connectAck();
         }
 
-        private bool ProcessIncomingMessage(int incomingMessage)
+        private bool ProcessIncomingMessage(int incomingMessage, int len)
         {
             if (incomingMessage == IncomingMessage.NotValid) return false;
+
+            bool useProtoBuf = false;
+            if (incomingMessage > Constants.PROTOBUF_MSG_ID)
+            {
+                useProtoBuf = true;
+                incomingMessage -= Constants.PROTOBUF_MSG_ID;
+            }
 
             switch (incomingMessage)
             {
@@ -164,11 +173,25 @@ namespace IBApi
                     break;
 
                 case IncomingMessage.ExecutionData:
-                    ExecutionDataEvent();
+                    if (useProtoBuf) 
+                    {
+                        ExecutionDataEventProtoBuf(len);
+                    }
+                    else
+                    {
+                        ExecutionDataEvent();
+                    }
                     break;
 
                 case IncomingMessage.ExecutionDataEnd:
-                    ExecutionDataEndEvent();
+                    if (useProtoBuf)
+                    {
+                        ExecutionDataEndEventProtoBuf(len);
+                    }
+                    else
+                    {
+                        ExecutionDataEndEvent();
+                    }
                     break;
 
                 case IncomingMessage.CommissionsAndFeesReport:
@@ -1723,11 +1746,42 @@ namespace IBApi
             eWrapper.execDetails(requestId, contract, exec);
         }
 
+        private void ExecutionDataEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            IBApi.protobuf.ExecutionDetails executionDetailsProto = IBApi.protobuf.ExecutionDetails.Parser.ParseFrom(byteArray);
+            int reqId = executionDetailsProto.HasReqId ? executionDetailsProto.ReqId : 0;
+
+            // set contract fields
+            if (executionDetailsProto.Contract is null)
+            {
+                return;
+            }
+            Contract contract = EDecoderUtils.decodeContract(executionDetailsProto.Contract);
+
+            // set execution fields
+            if (executionDetailsProto.Execution is null)
+            {
+                return;
+            }
+            Execution execution = EDecoderUtils.decodeExecution(executionDetailsProto.Execution);
+
+            eWrapper.execDetails(reqId, contract, execution);
+        }
+
         private void ExecutionDataEndEvent()
         {
             _ = ReadInt(); //msgVersion
             var requestId = ReadInt();
             eWrapper.execDetailsEnd(requestId);
+        }
+
+        private void ExecutionDataEndEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            IBApi.protobuf.ExecutionDetailsEnd executionDetailsEndProto = IBApi.protobuf.ExecutionDetailsEnd.Parser.ParseFrom(byteArray);
+            int reqId = executionDetailsEndProto.HasReqId ? executionDetailsEndProto.ReqId : 0;
+            eWrapper.execDetailsEnd(reqId);
         }
 
         private void CommissionAndFeesReportEvent()
@@ -2131,6 +2185,21 @@ namespace IBApi
             nDecodedLen += strBuilder.Length;
 
             return strBuilder.ToString();
+        }
+
+        public byte[] ReadByteArray(int len)
+        {
+            byte[] byteArray = dataReader.ReadBytes(len);
+            nDecodedLen += len;
+            return byteArray;
+        }
+
+        public int ReadRawInt()
+        {
+            byte[] bytes = dataReader.ReadBytes(4);
+            Array.Reverse(bytes);
+            nDecodedLen += 4;
+            return BitConverter.ToInt32(bytes, 0);
         }
 
         private void readLastTradeDate(ContractDetails contract, bool isBond)

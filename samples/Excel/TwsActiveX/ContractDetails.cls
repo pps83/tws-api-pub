@@ -37,7 +37,7 @@ Public Sub RequestContractDetails_Click()
     Dim id As Integer
     
     ' create contract structure
-    Dim lContractInfo As TWSLib.IContract
+    Dim lContractInfo As TwsLib.IContract
     Set lContractInfo = Api.Tws.createContract()
     
     id = ActiveCell.row - contractTable.Rows(1).row + 1
@@ -73,7 +73,7 @@ Public Sub RequestContractDetails_Click()
 End Sub
 
 ' update contract details
-Public Sub UpdateContractDetails(ByVal reqId As Long, ByVal ContractDetails As TWSLib.IContractDetails)
+Public Sub UpdateContractDetails(ByVal reqId As Long, ByVal ContractDetails As TwsLib.IContractDetails)
         
     reqId = reqId - ID_CONTRACTDETAILS
     
@@ -90,10 +90,10 @@ Public Sub UpdateContractDetails(ByVal reqId As Long, ByVal ContractDetails As T
     Dim rowId As Long
     rowId = GetSheetRowId(sheet)
     
-    Dim contract As TWSLib.IContract
+    Dim contract As TwsLib.IContract
     Set contract = ContractDetails.contract
     Dim i As Integer
-    Dim ineligibilityReason As TWSLib.ComIneligibilityReason
+    Dim ineligibilityReason As TwsLib.ComIneligibilityReason
     Dim ineligibilityReasons As String
     
     With sheet.Rows(rowId)
@@ -252,7 +252,7 @@ Public Sub ProcessError(ByVal id As Long, ByVal errorTime As String, ByVal error
         
 End Sub
 
-Private Function GenerateSheetName(contractInfo As TWSLib.IContract)
+Private Function GenerateSheetName(contractInfo As TwsLib.IContract)
     Dim s As String
     s = "Details" & GenerateContractIdentifier(contractInfo)
     GenerateSheetName = Left(s, 31)

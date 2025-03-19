@@ -4,6 +4,7 @@ Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is su
 """
 from ibapi.const import NO_VALID_ID
 from ibapi.contract import getEnumTypeFromString
+from ibapi.common import PROTOBUF_MSG_ID
 
 """
 The Decoder knows how to transform a message's payload into higher level
@@ -27,6 +28,10 @@ from ibapi.orderdecoder import OrderDecoder
 from ibapi.contract import FundDistributionPolicyIndicator
 from ibapi.contract import FundAssetType
 from ibapi.ineligibility_reason import IneligibilityReason
+from ibapi.decoder_utils import *  # @UnusedWildImport
+
+from protobuf.ExecutionDetails_pb2 import ExecutionDetails as ExecutionDetailsProto
+from protobuf.ExecutionDetailsEnd_pb2 import ExecutionDetailsEnd as ExecutionDetailsEndProto
 
 logger = logging.getLogger(__name__)
 
@@ -51,7 +56,6 @@ class Decoder(Object):
         self.discoverParams()
 
     def processTickPriceMsg(self, fields):
-        next(fields)
         decode(int, fields)
 
         reqId = decode(int, fields)
@@ -91,7 +95,6 @@ class Decoder(Object):
             self.wrapper.tickSize(reqId, sizeTickType, size)
 
     def processTickSizeMsg(self, fields):
-        next(fields)
         decode(int, fields)
 
         reqId = decode(int, fields)
@@ -102,7 +105,6 @@ class Decoder(Object):
             self.wrapper.tickSize(reqId, sizeTickType, size)
 
     def processOrderStatusMsg(self, fields):
-        next(fields)
         if self.serverVersion < MIN_SERVER_VER_MARKET_CAP_PRICE:
             decode(int, fields)
         orderId = decode(int, fields)
@@ -137,8 +139,6 @@ class Decoder(Object):
         )
 
     def processOpenOrder(self, fields):
-        next(fields)
-
         order = Order()
         contract = Contract()
         orderState = OrderState()
@@ -241,7 +241,6 @@ class Decoder(Object):
         self.wrapper.openOrder(order.orderId, contract, order, orderState)
 
     def processPortfolioValueMsg(self, fields):
-        next(fields)
         version = decode(int, fields)
 
         # read contract fields
@@ -287,7 +286,6 @@ class Decoder(Object):
         )
 
     def processContractDataMsg(self, fields):
-        next(fields)
         version = 8
         if self.serverVersion < MIN_SERVER_VER_SIZE_RULES:
             version = decode(int, fields)
@@ -412,7 +410,6 @@ class Decoder(Object):
         self.wrapper.contractDetails(reqId, contract)
 
     def processBondContractDataMsg(self, fields):
-        next(fields)
         version = 6
         if self.serverVersion < MIN_SERVER_VER_SIZE_RULES:
             version = decode(int, fields)
@@ -485,7 +482,6 @@ class Decoder(Object):
         self.wrapper.bondContractDetails(reqId, contract)
 
     def processScannerDataMsg(self, fields):
-        next(fields)
         decode(int, fields)
         reqId = decode(int, fields)
 
@@ -524,7 +520,6 @@ class Decoder(Object):
         self.wrapper.scannerDataEnd(reqId)
 
     def processExecutionDataMsg(self, fields):
-        next(fields)
         version = self.serverVersion
 
         if self.serverVersion < MIN_SERVER_VER_LAST_LIQUIDITY:
@@ -587,9 +582,32 @@ class Decoder(Object):
 
         self.wrapper.execDetails(reqId, contract, execution)
 
-    def processHistoricalDataMsg(self, fields):
-        next(fields)
+    def processExecutionDataEndMsgProtoBuf(self, protobuf):
+        executionDetailsEndProto = ExecutionDetailsEndProto()
+        executionDetailsEndProto.ParseFromString(protobuf)
+        reqId = executionDetailsEndProto.reqId if executionDetailsEndProto.HasField('reqId') else 0
+        self.wrapper.execDetailsEnd(reqId)
 
+    def processExecutionDataMsgProtoBuf(self, protobuf):
+        executionDetailsProto = ExecutionDetailsProto()
+        executionDetailsProto.ParseFromString(protobuf)
+        reqId = executionDetailsProto.reqId if executionDetailsProto.HasField('reqId') else 0
+
+        # decode contract fields
+        contract = Contract()
+        if not executionDetailsProto.HasField('contract'):
+            return
+        contract = decodeContract(executionDetailsProto.contract)
+
+        # decode execution fields
+        execution = Execution()
+        if not executionDetailsProto.HasField('execution'):
+            return
+        execution = decodeExecution(executionDetailsProto.execution)
+
+        self.wrapper.execDetails(reqId, contract, execution)
+
+    def processHistoricalDataMsg(self, fields):
         if self.serverVersion < MIN_SERVER_VER_SYNT_REALTIME_BARS:
             decode(int, fields)
 
@@ -624,8 +642,6 @@ class Decoder(Object):
 
 
     def processHistoricalDataEndMsg(self, fields):
-        next(fields)
-
         reqId = decode(int, fields)
         startDateStr = decode(str, fields)
         endDateStr = decode(str, fields)
@@ -633,7 +649,6 @@ class Decoder(Object):
         self.wrapper.historicalDataEnd(reqId, startDateStr, endDateStr)
 
     def processHistoricalDataUpdateMsg(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         bar = BarData()
         bar.barCount = decode(int, fields)
@@ -647,7 +662,6 @@ class Decoder(Object):
         self.wrapper.historicalDataUpdate(reqId, bar)
 
     def processRealTimeBarMsg(self, fields):
-        next(fields)
         decode(int, fields)
         reqId = decode(int, fields)
 
@@ -683,7 +697,6 @@ class Decoder(Object):
         theta = None
         undPrice = None
 
-        next(fields)
         if self.serverVersion < MIN_SERVER_VER_PRICE_BASED_VOLATILITY:
             version = decode(int, fields)
 
@@ -744,7 +757,6 @@ class Decoder(Object):
         )
 
     def processDeltaNeutralValidationMsg(self, fields):
-        next(fields)
         decode(int, fields)
         reqId = decode(int, fields)
 
@@ -757,7 +769,6 @@ class Decoder(Object):
         self.wrapper.deltaNeutralValidation(reqId, deltaNeutralContract)
 
     def processMarketDataTypeMsg(self, fields):
-        next(fields)
         decode(int, fields)
         reqId = decode(int, fields)
         marketDataType = decode(int, fields)
@@ -765,7 +776,6 @@ class Decoder(Object):
         self.wrapper.marketDataType(reqId, marketDataType)
 
     def processCommissionAndFeesReportMsg(self, fields):
-        next(fields)
         decode(int, fields)
 
         commissionAndFeesReport = CommissionAndFeesReport()
@@ -779,7 +789,6 @@ class Decoder(Object):
         self.wrapper.commissionAndFeesReport(commissionAndFeesReport)
 
     def processPositionDataMsg(self, fields):
-        next(fields)
         version = decode(int, fields)
 
         account = decode(str, fields)
@@ -808,7 +817,6 @@ class Decoder(Object):
         self.wrapper.position(account, contract, position, avgCost)
 
     def processPositionMultiMsg(self, fields):
-        next(fields)
         decode(int, fields)
         reqId = decode(int, fields)
         account = decode(str, fields)
@@ -835,8 +843,6 @@ class Decoder(Object):
         )
 
     def processSecurityDefinitionOptionParameterMsg(self, fields):
-        next(fields)
-
         reqId = decode(int, fields)
         exchange = decode(str, fields)
         underlyingConId = decode(int, fields)
@@ -866,14 +872,10 @@ class Decoder(Object):
         )
 
     def processSecurityDefinitionOptionParameterEndMsg(self, fields):
-        next(fields)
-
         reqId = decode(int, fields)
         self.wrapper.securityDefinitionOptionParameterEnd(reqId)
 
     def processSoftDollarTiersMsg(self, fields):
-        next(fields)
-
         reqId = decode(int, fields)
         nTiers = decode(int, fields)
 
@@ -888,8 +890,6 @@ class Decoder(Object):
         self.wrapper.softDollarTiers(reqId, tiers)
 
     def processFamilyCodesMsg(self, fields):
-        next(fields)
-
         nFamilyCodes = decode(int, fields)
         familyCodes = []
         for _ in range(nFamilyCodes):
@@ -901,8 +901,6 @@ class Decoder(Object):
         self.wrapper.familyCodes(familyCodes)
 
     def processSymbolSamplesMsg(self, fields):
-        next(fields)
-
         reqId = decode(int, fields)
         nContractDescriptions = decode(int, fields)
         contractDescriptions = []
@@ -928,7 +926,6 @@ class Decoder(Object):
         self.wrapper.symbolSamples(reqId, contractDescriptions)
 
     def processSmartComponents(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         n = decode(int, fields)
 
@@ -943,7 +940,6 @@ class Decoder(Object):
         self.wrapper.smartComponents(reqId, smartComponentMap)
 
     def processTickReqParams(self, fields):
-        next(fields)
         tickerId = decode(int, fields)
         minTick = decode(float, fields)
         bboExchange = decode(str, fields)
@@ -951,7 +947,6 @@ class Decoder(Object):
         self.wrapper.tickReqParams(tickerId, minTick, bboExchange, snapshotPermissions)
 
     def processMktDepthExchanges(self, fields):
-        next(fields)
         depthMktDataDescriptions = []
         nDepthMktDataDescriptions = decode(int, fields)
 
@@ -971,13 +966,11 @@ class Decoder(Object):
         self.wrapper.mktDepthExchanges(depthMktDataDescriptions)
 
     def processHeadTimestamp(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         headTimestamp = decode(str, fields)
         self.wrapper.headTimestamp(reqId, headTimestamp)
 
     def processTickNews(self, fields):
-        next(fields)
         tickerId = decode(int, fields)
         timeStamp = decode(int, fields)
         providerCode = decode(str, fields)
@@ -989,7 +982,6 @@ class Decoder(Object):
         )
 
     def processNewsProviders(self, fields):
-        next(fields)
         newsProviders = []
         nNewsProviders = decode(int, fields)
         if nNewsProviders > 0:
@@ -1002,14 +994,12 @@ class Decoder(Object):
         self.wrapper.newsProviders(newsProviders)
 
     def processNewsArticle(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         articleType = decode(int, fields)
         articleText = decode(str, fields)
         self.wrapper.newsArticle(reqId, articleType, articleText)
 
     def processHistoricalNews(self, fields):
-        next(fields)
         requestId = decode(int, fields)
         time = decode(str, fields)
         providerCode = decode(str, fields)
@@ -1018,13 +1008,11 @@ class Decoder(Object):
         self.wrapper.historicalNews(requestId, time, providerCode, articleId, headline)
 
     def processHistoricalNewsEnd(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         hasMore = decode(bool, fields)
         self.wrapper.historicalNewsEnd(reqId, hasMore)
 
     def processHistogramData(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         numPoints = decode(int, fields)
 
@@ -1038,7 +1026,6 @@ class Decoder(Object):
         self.wrapper.histogramData(reqId, histogram)
 
     def processRerouteMktDataReq(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         conId = decode(int, fields)
         exchange = decode(str, fields)
@@ -1046,7 +1033,6 @@ class Decoder(Object):
         self.wrapper.rerouteMktDataReq(reqId, conId, exchange)
 
     def processRerouteMktDepthReq(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         conId = decode(int, fields)
         exchange = decode(str, fields)
@@ -1054,7 +1040,6 @@ class Decoder(Object):
         self.wrapper.rerouteMktDepthReq(reqId, conId, exchange)
 
     def processMarketRuleMsg(self, fields):
-        next(fields)
         marketRuleId = decode(int, fields)
 
         nPriceIncrements = decode(int, fields)
@@ -1070,7 +1055,6 @@ class Decoder(Object):
         self.wrapper.marketRule(marketRuleId, priceIncrements)
 
     def processPnLMsg(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         dailyPnL = decode(float, fields)
         unrealizedPnL = None
@@ -1085,7 +1069,6 @@ class Decoder(Object):
         self.wrapper.pnl(reqId, dailyPnL, unrealizedPnL, realizedPnL)
 
     def processPnLSingleMsg(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         pos = decode(Decimal, fields)
         dailyPnL = decode(float, fields)
@@ -1103,7 +1086,6 @@ class Decoder(Object):
         self.wrapper.pnlSingle(reqId, pos, dailyPnL, unrealizedPnL, realizedPnL, value)
 
     def processHistoricalTicks(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         tickCount = decode(int, fields)
 
@@ -1122,7 +1104,6 @@ class Decoder(Object):
         self.wrapper.historicalTicks(reqId, ticks, done)
 
     def processHistoricalTicksBidAsk(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         tickCount = decode(int, fields)
 
@@ -1147,7 +1128,6 @@ class Decoder(Object):
         self.wrapper.historicalTicksBidAsk(reqId, ticks, done)
 
     def processHistoricalTicksLast(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         tickCount = decode(int, fields)
 
@@ -1172,7 +1152,6 @@ class Decoder(Object):
         self.wrapper.historicalTicksLast(reqId, ticks, done)
 
     def processTickByTickMsg(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         tickType = decode(int, fields)
         time = decode(int, fields)
@@ -1223,7 +1202,6 @@ class Decoder(Object):
             self.wrapper.tickByTickMidPoint(reqId, time, midPoint)
 
     def processOrderBoundMsg(self, fields):
-        next(fields)
         permId = decode(int, fields)
         clientId = decode(int, fields)
         orderId = decode(int, fields)
@@ -1231,7 +1209,6 @@ class Decoder(Object):
         self.wrapper.orderBound(permId, clientId, orderId)
 
     def processMarketDepthMsg(self, fields):
-        next(fields)
         decode(int, fields)
         reqId = decode(int, fields)
 
@@ -1244,7 +1221,6 @@ class Decoder(Object):
         self.wrapper.updateMktDepth(reqId, position, operation, side, price, size)
 
     def processMarketDepthL2Msg(self, fields):
-        next(fields)
         decode(int, fields)
         reqId = decode(int, fields)
 
@@ -1264,8 +1240,6 @@ class Decoder(Object):
         )
 
     def processCompletedOrderMsg(self, fields):
-        next(fields)
-
         order = Order()
         contract = Contract()
         orderState = OrderState()
@@ -1346,33 +1320,27 @@ class Decoder(Object):
         self.wrapper.completedOrder(contract, order, orderState)
 
     def processCompletedOrdersEndMsg(self, fields):
-        next(fields)
-
         self.wrapper.completedOrdersEnd()
 
     def processReplaceFAEndMsg(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         text = decode(str, fields)
 
         self.wrapper.replaceFAEnd(reqId, text)
 
     def processWshMetaDataMsg(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         dataJson = decode(str, fields)
 
         self.wrapper.wshMetaData(reqId, dataJson)
 
     def processWshEventDataMsg(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         dataJson = decode(str, fields)
 
         self.wrapper.wshEventData(reqId, dataJson)
 
     def processHistoricalSchedule(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         startDateTime = decode(str, fields)
         endDateTime = decode(str, fields)
@@ -1393,20 +1361,17 @@ class Decoder(Object):
         )
 
     def processUserInfo(self, fields):
-        next(fields)
         reqId = decode(int, fields)
         whiteBrandingId = decode(str, fields)
 
         self.wrapper.userInfo(reqId, whiteBrandingId)
 
     def processCurrentTimeInMillis(self, fields):
-        next(fields)
         timeInMillis = decode(int, fields)
 
         self.wrapper.currentTimeInMillis(timeInMillis)
 
     def processErrorMsg(self, fields):
-        next(fields)
         if self.serverVersion < MIN_SERVER_VER_ERROR_TIME:
             decode(int, fields)
         reqId = decode(TickerId, fields)
@@ -1478,7 +1443,7 @@ class Decoder(Object):
             logger.debug("%s: no param info in %s", fields, handleInfo)
             return
 
-        nIgnoreFields = 2  # bypass msgId and versionId faster this way
+        nIgnoreFields = 1  # bypass msgId faster this way
         if len(fields) - nIgnoreFields != len(handleInfo.wrapperParams) - 1:
             logger.error(
                 "diff len fields and params %d %d for fields: %s and handleInfo: %s",
@@ -1520,18 +1485,15 @@ class Decoder(Object):
         logger.debug("calling %s with %s %s", method, self.wrapper, args)
         method(*args)
 
-    def interpret(self, fields):
-        if len(fields) == 0:
-            logger.debug("no fields")
+    def interpret(self, fields, msgId):
+        if msgId == 0:
+            logger.debug("Unset message id:%d", msgId)
             return
 
-        sMsgId = fields[0]
-        nMsgId = int(sMsgId)
-
-        handleInfo = self.msgId2handleInfo.get(nMsgId, None)
+        handleInfo = self.msgId2handleInfo.get(msgId, None)
 
         if handleInfo is None:
-            logger.debug("%s: no handleInfo", fields)
+            logger.debug("msgId:%d - %s: no handleInfo", fields)
             return
 
         try:
@@ -1542,6 +1504,27 @@ class Decoder(Object):
                 handleInfo.processMeth(self, iter(fields))
         except BadMessage:
             theBadMsg = ",".join(fields)
+            self.wrapper.error(
+                NO_VALID_ID, currentTimeMillis(), BAD_MESSAGE.code(), BAD_MESSAGE.msg() + theBadMsg
+            )
+            raise
+
+    def processProtoBuf(self, protoBuf, msgId):
+        if msgId == 0:
+            logger.debug("Unset message id:%d", msgId)
+            return
+
+        handleInfo = self.msgId2handleInfoProtoBuf.get(msgId, None)
+
+        if handleInfo is None:
+            logger.debug("msgId:%d - %s: no handleInfo for protobuf", msgId, protoBuf)
+            return
+
+        try:
+            if handleInfo.processMeth is not None:
+                handleInfo.processMeth(self, protoBuf)
+        except BadMessage:
+            theBadMsg = ",".join(protoBuf)
             self.wrapper.error(
                 NO_VALID_ID, currentTimeMillis(), BAD_MESSAGE.code(), BAD_MESSAGE.msg() + theBadMsg
             )
@@ -1640,4 +1623,9 @@ class Decoder(Object):
         IN.USER_INFO: HandleInfo(proc=processUserInfo),
         IN.HISTORICAL_DATA_END: HandleInfo(proc=processHistoricalDataEndMsg),
         IN.CURRENT_TIME_IN_MILLIS: HandleInfo(proc=processCurrentTimeInMillis),
+    }
+
+    msgId2handleInfoProtoBuf = {
+        IN.EXECUTION_DATA: HandleInfo(proc=processExecutionDataMsgProtoBuf),
+        IN.EXECUTION_DATA_END: HandleInfo(proc=processExecutionDataEndMsgProtoBuf),
     }

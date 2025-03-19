@@ -20,6 +20,8 @@ Const CELL_EXECFILTER_SYMBOL = "D6"
 Const CELL_EXECFILTER_SECTYPE = "E6"
 Const CELL_EXECFILTER_EXCH = "F6"
 Const CELL_EXECFILTER_SIDE = "G6"
+Const CELL_EXECFILTER_LASTNDAYS = "H6"
+Const CELL_EXECFILTER_SPECIFICDATES = "I6"
 
 ' contract id not in standard column
 Const Col_CONID = 11
@@ -64,9 +66,19 @@ Private Sub RequestExecutions_Click()
     Clear
     
     ' apply execution filter
-    Dim lExecFilter As TWSLib.IExecutionFilter
+    Dim lExecFilter As TwsLib.IExecutionFilter
     Set lExecFilter = Api.Tws.createExecutionFilter()
-
+    
+    Dim arrSpecificDatesStr() As String
+    arrSpecificDatesStr = Split(Range(CELL_EXECFILTER_SPECIFICDATES).value, ",")
+    
+    Dim arrSpecificDatesLong As TwsLib.IIntegerList
+    Set arrSpecificDatesLong = Api.Tws.createIntegerList()
+    Dim i As Integer
+    For i = LBound(arrSpecificDatesStr) To UBound(arrSpecificDatesStr)
+        arrSpecificDatesLong.Add (CLng(arrSpecificDatesStr(i)))
+    Next i
+    
     With lExecFilter
         .clientId = Range(CELL_EXECFILTER_CLIENTID).value
         .acctCode = Range(CELL_EXECFILTER_ACCTCODE).value
@@ -75,6 +87,10 @@ Private Sub RequestExecutions_Click()
         .SecType = Range(CELL_EXECFILTER_SECTYPE).value
         .Exchange = Range(CELL_EXECFILTER_EXCH).value
         .side = Range(CELL_EXECFILTER_SIDE).value
+        If Range(CELL_EXECFILTER_LASTNDAYS).value > 0 Then
+            .lastNDays = Range(CELL_EXECFILTER_LASTNDAYS).value
+        End If
+        Set .specificDates = arrSpecificDatesLong
     End With
 
     Api.Tws.reqExecutionsEx ActiveCell.row, lExecFilter
@@ -95,7 +111,7 @@ End Sub
 ' public methods
 '=================
 ' update execution table
-Public Sub UpdateExecution(ByVal orderId As Long, ByVal contract As TWSLib.IContract, ByVal execution As TWSLib.IExecution)
+Public Sub UpdateExecution(ByVal orderId As Long, ByVal contract As TwsLib.IContract, ByVal execution As TwsLib.IExecution)
     
     If rowId <= contractTable.Rows.Count Then
         ' contract details

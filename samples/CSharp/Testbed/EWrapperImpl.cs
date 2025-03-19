@@ -428,15 +428,25 @@ namespace Samples
         //! [execdetails]
         public virtual void execDetails(int reqId, Contract contract, Execution execution)
         {
-            Console.WriteLine("ExecDetails. " + reqId + " - " + contract.Symbol + ", " + contract.SecType+", " + contract.Currency+" - " + Util.LongMaxString(execution.PermId) + ", " + execution.ExecId + ", " + Util.IntMaxString(execution.OrderId) + 
-                ", " + Util.DecimalMaxString(execution.Shares) + ", " + Util.DecimalMaxString(execution.CumQty) + ", " + execution.LastLiquidity + ", " + execution.PendingPriceRevision + ", " + execution.Submitter);
+            Console.WriteLine("ExecDetails. ReqId:" + reqId + 
+                ", Contract - ConId: " + Util.IntMaxString(contract.ConId) + ", Symbol: " + contract.Symbol + 
+                ", LastTradeDateOrContractMonth: " + contract.LastTradeDateOrContractMonth + ", Strike: " + Util.DoubleMaxString(contract.Strike) + ", Right: " + contract.Right + 
+                ", Multiplier: " + contract.Multiplier + ", Exchange: " + contract.Exchange + ", Currency: " + contract.Currency + ", LocalSymbol: " + contract.LocalSymbol + 
+                ", TradingClass: " + contract.TradingClass + 
+                ", Execution - OrderId: " + Util.IntMaxString(execution.OrderId) + ", ExecId: " + execution.ExecId + ", Time: " + execution.Time + ", AcctNumber: " + execution.AcctNumber + 
+                ", Exchange: " + execution.Exchange + ", Side: " + execution.Side + ", Shares: " + Util.DecimalMaxString(execution.Shares) + 
+                ", Price: " + Util.DoubleMaxString(execution.Price) + ", PermId: " + Util.LongMaxString(execution.PermId) + ", ClientId: " + Util.IntMaxString(execution.ClientId) +
+                ", Liquidation: " + (execution.Liquidation == 1 ? "true" : "false") + ", CumQty: " + Util.DecimalMaxString(execution.CumQty) + ", AvgPrice: " + Util.DoubleMaxString(execution.AvgPrice) + 
+                ", OrderRef: " + execution.OrderRef + ", EvRule: " + execution.EvRule + ", EvMultiplier: " + Util.DoubleMaxString(execution.EvMultiplier) +
+                ", ModelCode: " + execution.ModelCode + ", LastLiquidity: " + execution.LastLiquidity + ", PendingPriceRevision: " + (execution.PendingPriceRevision ? "true" : "false") + 
+                ", Submitter: " + execution.Submitter);
         }
         //! [execdetails]
 
         //! [execdetailsend]
         public virtual void execDetailsEnd(int reqId)
         {
-            Console.WriteLine("ExecDetailsEnd. "+reqId+"\n");
+            Console.WriteLine("ExecDetailsEnd. ReqId:" + reqId);
         }
         //! [execdetailsend]
 

@@ -157,12 +157,14 @@ const int MIN_SERVER_VER_HISTORICAL_DATA_END         = 196;
 const int MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS      = 197;
 const int MIN_SERVER_VER_SUBMITTER                   = 198;
 const int MIN_SERVER_VER_IMBALANCE_ONLY              = 199;
+const int MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS = 200;
+const int MIN_SERVER_VER_PROTOBUF                        = 201;
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_IMBALANCE_ONLY;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_PROTOBUF;
 
 
 // incoming msg id's
@@ -253,6 +255,7 @@ const int CURRENT_TIME_IN_MILLIS                    = 109;
 
 
 const int HEADER_LEN = 4; // 4 bytes for msg length
+const int RAW_INT_LEN = 4; // 4 bytes for raw int
 const int MAX_MSG_LEN = 0xFFFFFF; // 16Mb - 1byte
 const char API_SIGN[4] = { 'A', 'P', 'I', '\0' }; // "API"
 
@@ -377,6 +380,9 @@ class TWSAPIDLLEXP EDecoder
     const char* processHistoricalDataEndMsg(const char* ptr, const char* endPtr);
     const char* processCurrentTimeInMillisMsg(const char* ptr, const char* endPtr);
 
+    // protobuf
+    const char* processExecutionDetailsMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processExecutionDetailsEndMsgProtoBuf(const char* ptr, const char* endPtr);
 
     int processConnectAck(const char*& beginPtr, const char* endPtr);
 
@@ -408,6 +414,7 @@ public:
     static bool DecodeFieldMax(int&, const char*& ptr, const char* endPtr);
     static bool DecodeFieldMax(long&, const char*& ptr, const char* endPtr);
     static bool DecodeFieldMax(double&, const char*& ptr, const char* endPtr);
+    static bool DecodeRawInt(int&, const char*& ptr, const char* endPtr);
 
     EDecoder(int serverVersion, EWrapper *callback, EClientMsgSink *clientMsgSink = 0);
 
@@ -417,4 +424,5 @@ public:
 #define DECODE_FIELD(x) if (!EDecoder::DecodeField(x, ptr, endPtr)) return 0;
 #define DECODE_FIELD_TIME(x) if (!EDecoder::DecodeFieldTime(x, ptr, endPtr)) return 0;
 #define DECODE_FIELD_MAX(x) if (!EDecoder::DecodeFieldMax(x, ptr, endPtr)) return 0;
+#define DECODE_RAW_INT(x) if (!EDecoder::DecodeRawInt(x, ptr, endPtr)) return 0;
 #endif

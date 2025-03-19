@@ -889,6 +889,8 @@ namespace TWSLib
 
         ITagValueList ITws.createTagValueList() { return new ComTagValueList(); }
 
+        IIntegerList ITws.createIntegerList() { return new ComIntegerList(); }
+
         IOrderComboLegList ITws.createOrderComboLegList() { return new ComOrderComboLegList(); }
 
         IOrderCancel ITws.createOrderCancel() { return new ComOrderCancel(); }

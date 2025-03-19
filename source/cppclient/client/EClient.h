@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 #include <ostream>
+#include <set>
 #include "platformspecific.h"
 #include "CommonDefs.h"
 #include "TagValue.h"
@@ -198,6 +199,9 @@ const int NEWS_MSG              = 1;    // standard IB news bulleting message
 const int EXCHANGE_AVAIL_MSG    = 2;    // control message specifying that an exchange is available for trading
 const int EXCHANGE_UNAVAIL_MSG  = 3;    // control message specifying that an exchange is unavailable for trading
 
+const int PROTOBUF_MSG_ID = 200;
+const std::set<int> PROTOBUF_MSG_IDS = { REQ_EXECUTIONS };
+
 } // namespace client_constants
 } // namespace ibapi
 
@@ -233,6 +237,7 @@ public:
 	void setConnectOptions(const std::string& connectOptions);
 	void disableUseV100Plus();
 	bool usingV100Plus();
+	bool useProtoBuf(int msgId);
 
 protected:
 
@@ -371,6 +376,10 @@ public:
 	void reqCurrentTimeInMillis();
 
 private:
+	void reqExecutionsProtoBuf(int reqId, const ExecutionFilter& filter);
+	void reqExecutionsNonProtoBuf(int reqId, const ExecutionFilter& filter);
+
+private:
 
 	virtual int receive(char* buf, size_t sz) = 0;
 	static bool isAsciiPrintable(const std::string& s);
@@ -393,10 +402,14 @@ public:
 
     void EncodeContract(std::ostream& os, const Contract &contract);
     void EncodeTagValueList(std::ostream& os, const TagValueListSPtr &tagValueList);
+	void EncodeMsgId(std::ostream& os, int msgId);
 
 	// "max" encoders
 	static void EncodeFieldMax(std::ostream& os, int);
 	static void EncodeFieldMax(std::ostream& os, double);
+
+	// "raw" encoders
+	static void EncodeRawInt(std::ostream& buf, int intValue);
 
 	// socket state
 private:
@@ -445,6 +458,8 @@ template<> void EClient::EncodeField<std::string> (std::ostream& os, std::string
 #define ENCODE_TAGVALUELIST(x) EClient::EncodeTagValueList(msg, x);
 #define ENCODE_FIELD(x) EClient::EncodeField(msg, x);
 #define ENCODE_FIELD_MAX(x) EClient::EncodeFieldMax(msg, x);
+#define ENCODE_MSG_ID(x) EClient::EncodeMsgId(msg, x);
+#define ENCODE_RAW_INT(x) EClient::EncodeRawInt(msg, x);
 
 
 #endif

@@ -1,7 +1,6 @@
 *.class
 *.d
 *.exe
-*.jar
 *.o
 *.suo
 *.user
@@ -33,6 +32,8 @@
 /tests/TWSLibTestProject/obj
 /bin/
 .idea
+.project
+.pydevproject
 __pycache__
 
 .vs*/

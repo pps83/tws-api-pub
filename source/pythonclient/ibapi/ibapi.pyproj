@@ -6,7 +6,7 @@
     <ProjectGuid>{aa7df1c2-6d30-4556-b6d5-a188f972bbdd}</ProjectGuid>
     <ProjectHome />
     <StartupFile>account_summary_tags.py</StartupFile>
-    <SearchPath />
+    <SearchPath>protobuf</SearchPath>
     <WorkingDirectory>.</WorkingDirectory>
     <OutputPath>.</OutputPath>
     <ProjectTypeGuids>{888888a0-9f3d-457c-b088-3a5042f75d52}</ProjectTypeGuids>
@@ -28,6 +28,7 @@
     <Compile Include="const.py" />
     <Compile Include="contract.py" />
     <Compile Include="decoder.py" />
+    <Compile Include="decoder_utils.py" />
     <Compile Include="enum_implem.py" />
     <Compile Include="errors.py" />
     <Compile Include="execution.py" />

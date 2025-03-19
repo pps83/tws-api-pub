@@ -20,6 +20,8 @@ import java.util.Set;
 import com.ib.client.Types.FundAssetType;
 import com.ib.client.Types.FundDistributionPolicyIndicator;
 import com.ib.client.Types.SecType;
+import com.ib.client.protobuf.ExecutionDetailsEndProto;
+import com.ib.client.protobuf.ExecutionDetailsProto;
 
 class EDecoder implements ObjectInput {
     // incoming msg id's
@@ -174,7 +176,12 @@ class EDecoder implements ObjectInput {
     		return m_messageReader.msgLength();
     	}
     	
-    	int msgId = readInt();
+        int msgId = m_serverVersion >= EClient.MIN_SERVER_VER_PROTOBUF ? readRawInt() : readInt();
+        boolean useProtoBuf = false;
+        if (msgId > EClient.PROTOBUF_MSG_ID) {
+            useProtoBuf = true;
+            msgId -= EClient.PROTOBUF_MSG_ID;
+        }
 
         switch( msgId) {
             case END_CONN:
@@ -261,7 +268,11 @@ class EDecoder implements ObjectInput {
                 break;
             
             case EXECUTION_DATA:
-                processExecutionDataMsg();
+                if (useProtoBuf) {
+                    processExecutionDataMsgProtoBuf();
+                } else {
+                    processExecutionDataMsg();
+                }
                 break;
             
             case MARKET_DEPTH:
@@ -317,7 +328,11 @@ class EDecoder implements ObjectInput {
                 break;
             
             case EXECUTION_DATA_END:
-                processExecutionDataEndMsg();
+                if (useProtoBuf) {
+                    processExecutionDataEndMsgProtoBuf();
+                } else {
+                    processExecutionDataEndMsg();
+                }
                 break;
             
             case DELTA_NEUTRAL_VALIDATION:
@@ -965,6 +980,13 @@ class EDecoder implements ObjectInput {
 		m_EWrapper.execDetailsEnd( reqId);
 	}
 
+    private void processExecutionDataEndMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        ExecutionDetailsEndProto.ExecutionDetailsEnd executionDetailsEndProto = ExecutionDetailsEndProto.ExecutionDetailsEnd.parseFrom(byteArray);
+        int reqId = executionDetailsEndProto.hasReqId() ? executionDetailsEndProto.getReqId() : 0;
+        m_EWrapper.execDetailsEnd(reqId);
+    }
+
 	private void processAcctDownloadEndMsg() throws IOException {
 		/*int version =*/ readInt();
 		String accountName = readStr();
@@ -1123,6 +1145,26 @@ class EDecoder implements ObjectInput {
 		m_EWrapper.updateMktDepth(id, position, operation,
 		                side, price, size);
 	}
+
+    private void processExecutionDataMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        ExecutionDetailsProto.ExecutionDetails executionDetailsProto = ExecutionDetailsProto.ExecutionDetails.parseFrom(byteArray);
+        int reqId = executionDetailsProto.hasReqId() ? executionDetailsProto.getReqId() : 0;
+
+        // set contract fields
+        if (!executionDetailsProto.hasContract()) {
+            return;
+        }
+        Contract contract = EDecoderUtils.decodeContract(executionDetailsProto.getContract());
+
+        // set execution fields
+        if (!executionDetailsProto.hasExecution()) {
+            return;
+        }
+        Execution execution = EDecoderUtils.decodeExecution(executionDetailsProto.getExecution());
+
+        m_EWrapper.execDetails( reqId, contract, execution);
+    }
 
 	private void processExecutionDataMsg() throws IOException {
 		int version = m_serverVersion;
@@ -2174,6 +2216,14 @@ class EDecoder implements ObjectInput {
         return str == null ? 0 : Integer.parseInt( str);
     }
 
+    public int readRawInt() throws IOException {
+        return m_messageReader.readInt();
+    }
+
+    public byte[] readByteArray() throws IOException {
+        return m_messageReader.readByteArray();
+    }
+    
     public int readIntMax() throws IOException {
         String str = readStr();
         return (str == null || str.length() == 0) ? Integer.MAX_VALUE
@@ -2198,17 +2248,15 @@ class EDecoder implements ObjectInput {
 
     public Decimal readDecimal() throws IOException {
         String str = readStr();
-        return (str == null || str.isEmpty() || 
-                str.equals(String.valueOf(Long.MAX_VALUE)) ||
-                str.equals(String.valueOf(Long.MIN_VALUE)) ||
-                str.equals(String.valueOf(Integer.MAX_VALUE)) ||
-                str.equals(String.valueOf(Double.MAX_VALUE))) ? Decimal.INVALID : Decimal.parse(str);
+        return Util.stringToDecimal(str);
     }
     
     /** Message reader interface */
     private interface IMessageReader extends Closeable {
     	String readStr() throws IOException;
     	int msgLength();
+        int readInt() throws IOException;
+        byte[] readByteArray() throws IOException;
     }
 
     private static class PreV100MessageReader implements IMessageReader {
@@ -2243,6 +2291,25 @@ class EDecoder implements ObjectInput {
  	        String str = sb.toString();
  	        return str.length() == 0 ? null : str;    
  	    }
+
+        @Override public int readInt() throws IOException {
+            byte[] byteArray = new byte[4];
+            byteArray[0] = (byte)m_din.read();
+            if (byteArray[0] == -1) {
+                throw new EOFException();
+            }
+            byteArray[1] = (byte)m_din.read();
+            byteArray[2] = (byte)m_din.read();
+            byteArray[3] = (byte)m_din.read();
+            m_msgLength += 4;
+            return Builder.bytesToInt(byteArray, 0);
+        }
+
+        @Override public byte[] readByteArray() throws IOException {
+            m_msgLength += m_din.available();
+            byte[] byteArray = m_din.readAllBytes();
+            return byteArray;
+        }
     	
     	@Override public void close() {
     	    /* noop in pre-v100 */

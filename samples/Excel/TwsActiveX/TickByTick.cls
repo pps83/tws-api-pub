@@ -96,7 +96,7 @@ Private Sub reqTickByTickData_Click()
         If contractTable(id, Col_SECTYPE).value <> STR_EMPTY Then
 
             ' create contract
-            Dim lContractInfo As TWSLib.IContract
+            Dim lContractInfo As TwsLib.IContract
             Set lContractInfo = Api.Tws.createContract()
     
             ' fill contract structure
@@ -132,7 +132,7 @@ Private Sub reqTickByTickData_Click()
     ActiveCell.Offset(1, 0).Activate
 End Sub
 
-Public Sub TickByTickAllLast(ByVal reqId As Long, ByVal tickType As Long, ByVal time As String, ByVal price As Double, ByVal Size As Variant, ByVal tickAttribLast As TWSLib.ITickAttribLast, ByVal Exchange As String, ByVal specialConditions As String)
+Public Sub TickByTickAllLast(ByVal reqId As Long, ByVal tickType As Long, ByVal time As String, ByVal price As Double, ByVal Size As Variant, ByVal tickAttribLast As TwsLib.ITickAttribLast, ByVal Exchange As String, ByVal specialConditions As String)
     reqId = reqId - ID_TICKBYTICKDATA
     tickByTickTable(reqId, Col_TIME).value = Util.ConvertLongStrToDateStr(time)
     tickByTickTable(reqId, Col_PRICE).value = price
@@ -154,7 +154,7 @@ Public Sub TickByTickAllLast(ByVal reqId As Long, ByVal tickType As Long, ByVal 
     tickByTickTable(reqId, Col_MIDPOINT).value = STR_EMPTY
 End Sub
 
-Public Sub TickByTickBidAsk(ByVal reqId As Long, ByVal time As String, ByVal bidPrice As Double, ByVal askPrice As Double, ByVal bidSize As Variant, ByVal askSize As Variant, ByVal tickAttribBidAsk As TWSLib.ITickAttribBidAsk)
+Public Sub TickByTickBidAsk(ByVal reqId As Long, ByVal time As String, ByVal bidPrice As Double, ByVal askPrice As Double, ByVal bidSize As Variant, ByVal askSize As Variant, ByVal tickAttribBidAsk As TwsLib.ITickAttribBidAsk)
     reqId = reqId - ID_TICKBYTICKDATA
     tickByTickTable(reqId, Col_TIME).value = Util.ConvertLongStrToDateStr(time)
     tickByTickTable(reqId, Col_PRICE).value = STR_EMPTY

@@ -725,6 +725,9 @@ public class ApiController implements EWrapper {
 
 	@Override public void execDetails(int reqId, Contract contract, Execution execution) {
 		if (m_tradeReportHandler != null) {
+			if (execution.execId() == null) {
+				return;
+			}
 			int i = execution.execId().lastIndexOf( '.');
 			String tradeKey = execution.execId().substring( 0, i);
 			m_tradeReportHandler.tradeReport( tradeKey, contract, execution);

@@ -173,7 +173,7 @@ namespace IBSampleApp.ui
         {
             for (int i = 0; i < tradeLogGrid.Rows.Count; i++)
             {
-                if (((string)tradeLogGrid["executionIdExecColumn", i].Value).Equals(message.CommissionAndFeesReport.ExecId))
+                if (tradeLogGrid["executionIdExecColumn", i].Value != null && ((string)tradeLogGrid["executionIdExecColumn", i].Value).Equals(message.CommissionAndFeesReport.ExecId))
                 {
                     tradeLogGrid["commissionAndFeesExecColumn", i].Value = Util.DoubleMaxString(message.CommissionAndFeesReport.CommissionAndFees);
                     tradeLogGrid["realizedPnLExecColumn", i].Value = Util.DoubleMaxString(message.CommissionAndFeesReport.RealizedPNL);
@@ -201,7 +201,7 @@ namespace IBSampleApp.ui
         {
             for (int i = 0; i < tradeLogGrid.Rows.Count; i++)
             {
-                if (((string)tradeLogGrid["executionIdExecColumn", i].Value).Equals(message.Execution.ExecId))
+                if (message.Execution.ExecId != null && ((string)tradeLogGrid["executionIdExecColumn", i].Value).Equals(message.Execution.ExecId))
                 {
                     PopulateTradeLog(i, message);
                 }

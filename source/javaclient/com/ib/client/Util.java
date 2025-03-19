@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.client;
@@ -26,7 +26,11 @@ public class Util {
 	public static boolean isValidValue(double value) {
 		return value != Double.MAX_VALUE && !Double.isNaN(value) && !Double.isInfinite(value);
 	}
-    
+
+    public static boolean isValidValue(int value) {
+        return value != Integer.MAX_VALUE;
+    }
+
 	public static boolean StringIsEmpty(String str) {
 		return str == null || str.length() == 0;
 	}
@@ -215,5 +219,13 @@ public class Util {
 
     public static long currentTimeMillis() {
         return System.currentTimeMillis();
+    }
+
+    public static Decimal stringToDecimal(String str) {
+        return (str == null || str.isEmpty() || 
+                str.equals(String.valueOf(Long.MAX_VALUE)) ||
+                str.equals(String.valueOf(Long.MIN_VALUE)) ||
+                str.equals(String.valueOf(Integer.MAX_VALUE)) ||
+                str.equals(String.valueOf(Double.MAX_VALUE))) ? Decimal.INVALID : Decimal.parse(str);
     }
 }

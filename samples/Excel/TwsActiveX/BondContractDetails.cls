@@ -42,7 +42,7 @@ Public Sub RequestBondContractDetails_Click()
     Dim id As Integer
     
     ' create contract structure
-    Dim lContractInfo As TWSLib.IContract
+    Dim lContractInfo As TwsLib.IContract
     Set lContractInfo = Api.Tws.createContract()
     
     id = ActiveCell.row - contractTable.Rows(1).row + 1
@@ -69,7 +69,7 @@ Public Sub RequestBondContractDetails_Click()
 End Sub
 
 ' update bond contract details
-Public Sub UpdateBondContractDetails(ByVal reqId As Long, ByVal ContractDetails As TWSLib.IContractDetails)
+Public Sub UpdateBondContractDetails(ByVal reqId As Long, ByVal ContractDetails As TwsLib.IContractDetails)
     
     reqId = reqId - ID_BONDCONTRACTDETAILS
     
@@ -86,7 +86,7 @@ Public Sub UpdateBondContractDetails(ByVal reqId As Long, ByVal ContractDetails 
     Dim rowId As Long
     rowId = GetSheetRowId(sheet)
 
-    Dim contract As TWSLib.IContract
+    Dim contract As TwsLib.IContract
     Set contract = ContractDetails.contract
     With sheet.Rows(rowId)
         .Cells(1).value = contract.Symbol
@@ -197,7 +197,7 @@ Public Sub ProcessError(ByVal id As Long, ByVal errorTime As String, ByVal error
         
 End Sub
 
-Private Function GenerateSheetName(contractInfo As TWSLib.IContract)
+Private Function GenerateSheetName(contractInfo As TwsLib.IContract)
     Dim s As String
     s = "Details"
     s = s & IIf(contractInfo.Symbol <> "", "_" & contractInfo.Symbol, "")

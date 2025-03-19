@@ -21,6 +21,8 @@
 #include "FamilyCode.h"
 #include "EClientException.h"
 #include "Utils.h"
+#include "ExecutionFilter.pb.h"
+#include "ExecutionRequest.pb.h"
 
 #include <sstream>
 #include <iomanip>
@@ -128,6 +130,16 @@ void EClient::EncodeTagValueList(std::ostream& os, const TagValueListSPtr &tagVa
     EncodeField(os, tagValueListStr);
 }
 
+void EClient::EncodeMsgId(std::ostream& msg, int msgId)
+{
+    if (m_serverVersion >= MIN_SERVER_VER_PROTOBUF) {
+        ENCODE_RAW_INT(msgId);
+    }
+    else {
+        ENCODE_FIELD(msgId);
+    }
+}
+
 ///////////////////////////////////////////////////////////
 // "max" encoders
 void EClient::EncodeFieldMax(std::ostream& os, int intValue)
@@ -148,6 +160,15 @@ void EClient::EncodeFieldMax(std::ostream& os, double doubleValue)
     EncodeField(os, doubleValue);
 }
 
+///////////////////////////////////////////////////////////
+// "raw" encoders
+void EClient::EncodeRawInt(std::ostream& buf, int intValue)
+{
+    char arrayOfBytes[RAW_INT_LEN] = { 0 };
+    memcpy(arrayOfBytes, &intValue, sizeof intValue);
+    std::reverse(arrayOfBytes, arrayOfBytes + sizeof intValue);
+    buf.write(arrayOfBytes, sizeof(arrayOfBytes));
+}
 
 ///////////////////////////////////////////////////////////
 // member funcs
@@ -164,6 +185,10 @@ EClient::EClient( EWrapper *ptr, ETransport *pTransport)
 
 EClient::~EClient()
 {
+}
+
+bool EClient::useProtoBuf(int msgId) {
+    return serverVersion() >= MIN_SERVER_VER_PROTOBUF && PROTOBUF_MSG_IDS.find(msgId) != PROTOBUF_MSG_IDS.end();
 }
 
 EClient::ConnState EClient::connState() const
@@ -285,7 +310,7 @@ void EClient::reqMktData(TickerId tickerId, const Contract& contract,
         const int VERSION = 11;
 
         // send req mkt data msg
-        ENCODE_FIELD( REQ_MKT_DATA);
+        ENCODE_MSG_ID( REQ_MKT_DATA);
         ENCODE_FIELD( VERSION);
         ENCODE_FIELD( tickerId);
 
@@ -375,7 +400,7 @@ void EClient::cancelMktData(TickerId tickerId)
     const int VERSION = 2;
 
     // send cancel mkt data msg
-    ENCODE_FIELD( CANCEL_MKT_DATA);
+    ENCODE_MSG_ID( CANCEL_MKT_DATA);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( tickerId);
 
@@ -417,7 +442,7 @@ void EClient::reqMktDepth( TickerId tickerId, const Contract& contract, int numR
         const int VERSION = 5;
 
         // send req mkt data msg
-        ENCODE_FIELD( REQ_MKT_DEPTH);
+        ENCODE_MSG_ID( REQ_MKT_DEPTH);
         ENCODE_FIELD( VERSION);
         ENCODE_FIELD( tickerId);
 
@@ -481,7 +506,7 @@ void EClient::cancelMktDepth( TickerId tickerId, bool isSmartDepth)
     const int VERSION = 1;
 
     // send cancel mkt data msg
-    ENCODE_FIELD( CANCEL_MKT_DEPTH);
+    ENCODE_MSG_ID( CANCEL_MKT_DEPTH);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( tickerId);
 
@@ -525,7 +550,7 @@ void EClient::reqHistoricalData(TickerId tickerId, const Contract& contract,
     try {
         const int VERSION = 6;
 
-        ENCODE_FIELD(REQ_HISTORICAL_DATA);
+        ENCODE_MSG_ID(REQ_HISTORICAL_DATA);
 
         if (m_serverVersion < MIN_SERVER_VER_SYNT_REALTIME_BARS) {
             ENCODE_FIELD(VERSION);
@@ -608,7 +633,7 @@ void EClient::cancelHistoricalData(TickerId tickerId)
 
     const int VERSION = 1;
 
-    ENCODE_FIELD( CANCEL_HISTORICAL_DATA);
+    ENCODE_MSG_ID( CANCEL_HISTORICAL_DATA);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( tickerId);
 
@@ -639,7 +664,7 @@ void EClient::reqRealTimeBars(TickerId tickerId, const Contract& contract,
     try {
         const int VERSION = 3;
 
-        ENCODE_FIELD( REQ_REAL_TIME_BARS);
+        ENCODE_MSG_ID( REQ_REAL_TIME_BARS);
         ENCODE_FIELD( VERSION);
         ENCODE_FIELD( tickerId);
 
@@ -691,7 +716,7 @@ void EClient::cancelRealTimeBars(TickerId tickerId)
 
     const int VERSION = 1;
 
-    ENCODE_FIELD( CANCEL_REAL_TIME_BARS);
+    ENCODE_MSG_ID( CANCEL_REAL_TIME_BARS);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( tickerId);
 
@@ -712,7 +737,7 @@ void EClient::reqScannerParameters()
 
     const int VERSION = 1;
 
-    ENCODE_FIELD( REQ_SCANNER_PARAMETERS);
+    ENCODE_MSG_ID( REQ_SCANNER_PARAMETERS);
     ENCODE_FIELD( VERSION);
 
     closeAndSend( msg.str());
@@ -734,7 +759,7 @@ void EClient::reqScannerSubscription(int tickerId,
     try {
         const int VERSION = 4;
 
-        ENCODE_FIELD( REQ_SCANNER_SUBSCRIPTION);
+        ENCODE_MSG_ID( REQ_SCANNER_SUBSCRIPTION);
 
         if (m_serverVersion < MIN_SERVER_VER_SCANNER_GENERIC_OPTS) {
             ENCODE_FIELD(VERSION);
@@ -793,7 +818,7 @@ void EClient::cancelScannerSubscription(int tickerId)
 
     const int VERSION = 1;
 
-    ENCODE_FIELD( CANCEL_SCANNER_SUBSCRIPTION);
+    ENCODE_MSG_ID( CANCEL_SCANNER_SUBSCRIPTION);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( tickerId);
 
@@ -831,7 +856,7 @@ void EClient::reqFundamentalData(TickerId reqId, const Contract& contract,
     try {
         const int VERSION = 2;
 
-        ENCODE_FIELD(REQ_FUNDAMENTAL_DATA);
+        ENCODE_MSG_ID(REQ_FUNDAMENTAL_DATA);
         ENCODE_FIELD(VERSION);
         ENCODE_FIELD(reqId);
 
@@ -880,7 +905,7 @@ void EClient::cancelFundamentalData( TickerId reqId)
 
     const int VERSION = 1;
 
-    ENCODE_FIELD( CANCEL_FUNDAMENTAL_DATA);
+    ENCODE_MSG_ID( CANCEL_FUNDAMENTAL_DATA);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( reqId);
 
@@ -918,7 +943,7 @@ void EClient::calculateImpliedVolatility(TickerId reqId, const Contract& contrac
     try {
         const int VERSION = 2;
 
-        ENCODE_FIELD(REQ_CALC_IMPLIED_VOLAT);
+        ENCODE_MSG_ID(REQ_CALC_IMPLIED_VOLAT);
         ENCODE_FIELD(VERSION);
         ENCODE_FIELD(reqId);
 
@@ -973,7 +998,7 @@ void EClient::cancelCalculateImpliedVolatility(TickerId reqId) {
 
     const int VERSION = 1;
 
-    ENCODE_FIELD( CANCEL_CALC_IMPLIED_VOLAT);
+    ENCODE_MSG_ID( CANCEL_CALC_IMPLIED_VOLAT);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( reqId);
 
@@ -1011,7 +1036,7 @@ void EClient::calculateOptionPrice(TickerId reqId, const Contract& contract, dou
     try {
         const int VERSION = 2;
 
-        ENCODE_FIELD( REQ_CALC_OPTION_PRICE);
+        ENCODE_MSG_ID( REQ_CALC_OPTION_PRICE);
         ENCODE_FIELD( VERSION);
         ENCODE_FIELD( reqId);
 
@@ -1066,7 +1091,7 @@ void EClient::cancelCalculateOptionPrice(TickerId reqId) {
 
     const int VERSION = 1;
 
-    ENCODE_FIELD( CANCEL_CALC_OPTION_PRICE);
+    ENCODE_MSG_ID( CANCEL_CALC_OPTION_PRICE);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( reqId);
 
@@ -1117,7 +1142,7 @@ void EClient::reqContractDetails( int reqId, const Contract& contract)
         const int VERSION = 8;
 
         // send req mkt data msg
-        ENCODE_FIELD(REQ_CONTRACT_DATA);
+        ENCODE_MSG_ID(REQ_CONTRACT_DATA);
         ENCODE_FIELD(VERSION);
 
         if (m_serverVersion >= MIN_SERVER_VER_CONTRACT_DATA_CHAIN) {
@@ -1188,7 +1213,7 @@ void EClient::reqCurrentTime()
     const int VERSION = 1;
 
     // send current time req
-    ENCODE_FIELD( REQ_CURRENT_TIME);
+    ENCODE_MSG_ID( REQ_CURRENT_TIME);
     ENCODE_FIELD( VERSION);
 
     closeAndSend( msg.str());
@@ -1541,7 +1566,7 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
         int VERSION = (m_serverVersion < MIN_SERVER_VER_NOT_HELD) ? 27 : 45;
 
         // send place order msg
-        ENCODE_FIELD( PLACE_ORDER);
+        ENCODE_MSG_ID( PLACE_ORDER);
 
         if (m_serverVersion < MIN_SERVER_VER_ORDER_CONTAINER) {
             ENCODE_FIELD( VERSION);
@@ -2052,7 +2077,7 @@ void EClient::cancelOrder(OrderId id, const OrderCancel& orderCancel)
     try {
         const int VERSION = 1;
 
-        ENCODE_FIELD( CANCEL_ORDER);
+        ENCODE_MSG_ID( CANCEL_ORDER);
         if (m_serverVersion < MIN_SERVER_VER_CME_TAGGING_FIELDS) {
             ENCODE_FIELD( VERSION);
         }
@@ -2096,7 +2121,7 @@ void EClient::reqAccountUpdates(bool subscribe, const std::string& acctCode)
         const int VERSION = 2;
 
         // send req acct msg
-        ENCODE_FIELD( REQ_ACCT_DATA);
+        ENCODE_MSG_ID( REQ_ACCT_DATA);
         ENCODE_FIELD( VERSION);
         ENCODE_FIELD( subscribe);  // TRUE = subscribe, FALSE = unsubscribe.
 
@@ -2125,7 +2150,7 @@ void EClient::reqOpenOrders()
     const int VERSION = 1;
 
     // send req open orders msg
-    ENCODE_FIELD( REQ_OPEN_ORDERS);
+    ENCODE_MSG_ID( REQ_OPEN_ORDERS);
     ENCODE_FIELD( VERSION);
 
     closeAndSend( msg.str());
@@ -2145,7 +2170,7 @@ void EClient::reqAutoOpenOrders(bool bAutoBind)
     const int VERSION = 1;
 
     // send req open orders msg
-    ENCODE_FIELD( REQ_AUTO_OPEN_ORDERS);
+    ENCODE_MSG_ID( REQ_AUTO_OPEN_ORDERS);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( bAutoBind);
 
@@ -2166,13 +2191,91 @@ void EClient::reqAllOpenOrders()
     const int VERSION = 1;
 
     // send req open orders msg
-    ENCODE_FIELD( REQ_ALL_OPEN_ORDERS);
+    ENCODE_MSG_ID( REQ_ALL_OPEN_ORDERS);
     ENCODE_FIELD( VERSION);
 
     closeAndSend( msg.str());
 }
 
 void EClient::reqExecutions(int reqId, const ExecutionFilter& filter)
+{
+    if (useProtoBuf(REQ_EXECUTIONS)) {
+        reqExecutionsProtoBuf(reqId, filter);
+    }
+    else {
+        reqExecutionsNonProtoBuf(reqId, filter);
+    }
+}
+
+void EClient::reqExecutionsProtoBuf(int reqId, const ExecutionFilter& filter)
+{
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+
+        GOOGLE_PROTOBUF_VERIFY_VERSION;
+    
+        // execution filter
+        protobuf::ExecutionFilter executionFilter;
+        if (filter.m_clientId != UNSET_LONG) {
+            executionFilter.set_clientid(filter.m_clientId);
+        }
+        if (!filter.m_acctCode.empty()) {
+            executionFilter.set_acctcode(filter.m_acctCode.c_str());
+        }
+        if (!filter.m_time.empty()) {
+            executionFilter.set_time(filter.m_time.c_str());
+        }
+        if (!filter.m_symbol.empty()) {
+            executionFilter.set_symbol(filter.m_symbol.c_str());
+        }
+        if (!filter.m_secType.empty()) {
+            executionFilter.set_sectype(filter.m_secType.c_str());
+        }
+        if (!filter.m_exchange.empty()) {
+            executionFilter.set_exchange(filter.m_exchange.c_str());
+        }
+        if (!filter.m_side.empty()) {
+            executionFilter.set_side(filter.m_side.c_str());
+        }
+        if (filter.m_lastNDays != UNSET_INTEGER) {
+            executionFilter.set_lastndays(filter.m_lastNDays);
+        }
+        
+        if (!filter.m_specificDates.empty()) {
+            for (long specificDate : filter.m_specificDates) {
+                executionFilter.add_specificdates(specificDate);
+            }
+        }
+
+        // execution request
+        protobuf::ExecutionRequest executionRequest;
+        executionRequest.set_reqid(reqId);
+        executionRequest.set_allocated_executionfilter(&executionFilter);
+
+        // send execution request
+        ENCODE_MSG_ID(REQ_EXECUTIONS + PROTOBUF_MSG_ID);
+        executionRequest.SerializeToOstream(&msg);
+
+        executionRequest.release_executionfilter();
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
+
+void EClient::reqExecutionsNonProtoBuf(int reqId, const ExecutionFilter& filter)
 {
     //NOTE: Time format must be 'yyyymmdd-hh:mm:ss' E.g. '20030702-14:55'
 
@@ -2182,6 +2285,14 @@ void EClient::reqExecutions(int reqId, const ExecutionFilter& filter)
         return;
     }
 
+    if (m_serverVersion < MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS) {
+        if (filter.m_lastNDays != UNSET_INTEGER || !filter.m_specificDates.empty()) {
+            m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+                "  It does not support last N days and specific dates parameters", "");
+            return;
+        }
+    }
+
     std::stringstream msg;
     prepareBuffer( msg);
 
@@ -2189,7 +2300,7 @@ void EClient::reqExecutions(int reqId, const ExecutionFilter& filter)
         const int VERSION = 3;
 
         // send req open orders msg
-        ENCODE_FIELD( REQ_EXECUTIONS);
+        ENCODE_MSG_ID( REQ_EXECUTIONS);
         ENCODE_FIELD( VERSION);
 
         if( m_serverVersion >= MIN_SERVER_VER_EXECUTION_DATA_CHAIN) {
@@ -2204,6 +2315,14 @@ void EClient::reqExecutions(int reqId, const ExecutionFilter& filter)
         ENCODE_FIELD( filter.m_secType);
         ENCODE_FIELD( filter.m_exchange);
         ENCODE_FIELD( filter.m_side);
+        if (m_serverVersion >= MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS) {
+            ENCODE_FIELD(filter.m_lastNDays);
+            const int specificDatesCount = filter.m_specificDates.size();
+            ENCODE_FIELD(specificDatesCount);
+            for (int specificDate : filter.m_specificDates) {
+                ENCODE_FIELD(specificDate);
+            }
+        }
     }
     catch (EClientException& ex) {
         m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
@@ -2227,7 +2346,7 @@ void EClient::reqIds( int numIds)
     const int VERSION = 1;
 
     // send req open orders msg
-    ENCODE_FIELD( REQ_IDS);
+    ENCODE_MSG_ID( REQ_IDS);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( numIds);
 
@@ -2248,7 +2367,7 @@ void EClient::reqNewsBulletins(bool allMsgs)
     const int VERSION = 1;
 
     // send req news bulletins msg
-    ENCODE_FIELD( REQ_NEWS_BULLETINS);
+    ENCODE_MSG_ID( REQ_NEWS_BULLETINS);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( allMsgs);
 
@@ -2269,7 +2388,7 @@ void EClient::cancelNewsBulletins()
     const int VERSION = 1;
 
     // send req news bulletins msg
-    ENCODE_FIELD( CANCEL_NEWS_BULLETINS);
+    ENCODE_MSG_ID( CANCEL_NEWS_BULLETINS);
     ENCODE_FIELD( VERSION);
 
     closeAndSend( msg.str());
@@ -2289,7 +2408,7 @@ void EClient::setServerLogLevel(int logLevel)
     const int VERSION = 1;
 
     // send the set server logging level message
-    ENCODE_FIELD( SET_SERVER_LOGLEVEL);
+    ENCODE_MSG_ID( SET_SERVER_LOGLEVEL);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( logLevel);
 
@@ -2310,7 +2429,7 @@ void EClient::reqManagedAccts()
     const int VERSION = 1;
 
     // send req FA managed accounts msg
-    ENCODE_FIELD( REQ_MANAGED_ACCTS);
+    ENCODE_MSG_ID( REQ_MANAGED_ACCTS);
     ENCODE_FIELD( VERSION);
 
     closeAndSend( msg.str());
@@ -2335,7 +2454,7 @@ void EClient::requestFA(faDataType pFaDataType)
 
     const int VERSION = 1;
 
-    ENCODE_FIELD( REQ_FA);
+    ENCODE_MSG_ID( REQ_FA);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( (int)pFaDataType);
 
@@ -2361,7 +2480,7 @@ void EClient::replaceFA(int reqId, faDataType pFaDataType, const std::string& cx
     try {
         const int VERSION = 1;
 
-        ENCODE_FIELD( REPLACE_FA);
+        ENCODE_MSG_ID( REPLACE_FA);
         ENCODE_FIELD( VERSION);
         ENCODE_FIELD( (int)pFaDataType);
         ENCODE_FIELD( cxml);
@@ -2421,7 +2540,7 @@ void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
     try {
         const int VERSION = 2;
 
-        ENCODE_FIELD( EXERCISE_OPTIONS);
+        ENCODE_MSG_ID( EXERCISE_OPTIONS);
         ENCODE_FIELD( VERSION);
         ENCODE_FIELD( tickerId);
 
@@ -2490,8 +2609,8 @@ void EClient::reqGlobalCancel(const OrderCancel& orderCancel)
 
     const int VERSION = 1;
 
-    // send current time req
-    ENCODE_FIELD( REQ_GLOBAL_CANCEL);
+    // req global cancel
+    ENCODE_MSG_ID( REQ_GLOBAL_CANCEL);
     if (m_serverVersion < MIN_SERVER_VER_CME_TAGGING_FIELDS) {
         ENCODE_FIELD(VERSION);
     }
@@ -2523,7 +2642,7 @@ void EClient::reqMarketDataType( int marketDataType)
 
     const int VERSION = 1;
 
-    ENCODE_FIELD( REQ_MARKET_DATA_TYPE);
+    ENCODE_MSG_ID( REQ_MARKET_DATA_TYPE);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( marketDataType);
 
@@ -2549,7 +2668,7 @@ void EClient::reqPositions()
 
     const int VERSION = 1;
 
-    ENCODE_FIELD( REQ_POSITIONS);
+    ENCODE_MSG_ID( REQ_POSITIONS);
     ENCODE_FIELD( VERSION);
 
     closeAndSend( msg.str());
@@ -2574,7 +2693,7 @@ void EClient::cancelPositions()
 
     const int VERSION = 1;
 
-    ENCODE_FIELD( CANCEL_POSITIONS);
+    ENCODE_MSG_ID( CANCEL_POSITIONS);
     ENCODE_FIELD( VERSION);
 
     closeAndSend( msg.str());
@@ -2600,7 +2719,7 @@ void EClient::reqAccountSummary( int reqId, const std::string& groupName, const 
     try {
         const int VERSION = 1;
 
-        ENCODE_FIELD( REQ_ACCOUNT_SUMMARY);
+        ENCODE_MSG_ID( REQ_ACCOUNT_SUMMARY);
         ENCODE_FIELD( VERSION);
         ENCODE_FIELD( reqId);
         ENCODE_FIELD( groupName);
@@ -2633,7 +2752,7 @@ void EClient::cancelAccountSummary( int reqId)
 
     const int VERSION = 1;
 
-    ENCODE_FIELD( CANCEL_ACCOUNT_SUMMARY);
+    ENCODE_MSG_ID( CANCEL_ACCOUNT_SUMMARY);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( reqId);
 
@@ -2666,7 +2785,7 @@ void EClient::verifyRequest(const std::string& apiName, const std::string& apiVe
     try {
         const int VERSION = 1;
 
-        ENCODE_FIELD( VERIFY_REQUEST);
+        ENCODE_MSG_ID( VERIFY_REQUEST);
         ENCODE_FIELD( VERSION);
         ENCODE_FIELD( apiName);
         ENCODE_FIELD( apiVersion);
@@ -2699,7 +2818,7 @@ void EClient::verifyMessage(const std::string& apiData)
     try {
         const int VERSION = 1;
 
-        ENCODE_FIELD( VERIFY_MESSAGE);
+        ENCODE_MSG_ID( VERIFY_MESSAGE);
         ENCODE_FIELD( VERSION);
         ENCODE_FIELD( apiData);
     }
@@ -2737,7 +2856,7 @@ void EClient::verifyAndAuthRequest(const std::string& apiName, const std::string
     try {
         const int VERSION = 1;
 
-        ENCODE_FIELD( VERIFY_AND_AUTH_REQUEST);
+        ENCODE_MSG_ID( VERIFY_AND_AUTH_REQUEST);
         ENCODE_FIELD( VERSION);
         ENCODE_FIELD( apiName);
         ENCODE_FIELD( apiVersion);
@@ -2771,7 +2890,7 @@ void EClient::verifyAndAuthMessage(const std::string& apiData, const std::string
     try {
         const int VERSION = 1;
 
-        ENCODE_FIELD( VERIFY_AND_AUTH_MESSAGE);
+        ENCODE_MSG_ID( VERIFY_AND_AUTH_MESSAGE);
         ENCODE_FIELD( VERSION);
         ENCODE_FIELD( apiData);
         ENCODE_FIELD( xyzResponse);
@@ -2803,7 +2922,7 @@ void EClient::queryDisplayGroups( int reqId)
 
     const int VERSION = 1;
 
-    ENCODE_FIELD( QUERY_DISPLAY_GROUPS);
+    ENCODE_MSG_ID( QUERY_DISPLAY_GROUPS);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( reqId);
 
@@ -2829,7 +2948,7 @@ void EClient::subscribeToGroupEvents( int reqId, int groupId)
 
     const int VERSION = 1;
 
-    ENCODE_FIELD( SUBSCRIBE_TO_GROUP_EVENTS);
+    ENCODE_MSG_ID( SUBSCRIBE_TO_GROUP_EVENTS);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( reqId);
     ENCODE_FIELD( groupId);
@@ -2857,7 +2976,7 @@ void EClient::updateDisplayGroup( int reqId, const std::string& contractInfo)
     try {
         const int VERSION = 1;
 
-        ENCODE_FIELD( UPDATE_DISPLAY_GROUP);
+        ENCODE_MSG_ID( UPDATE_DISPLAY_GROUP);
         ENCODE_FIELD( VERSION);
         ENCODE_FIELD( reqId);
         ENCODE_FIELD( contractInfo);
@@ -2892,7 +3011,7 @@ void EClient::startApi()
             try {
                 const int VERSION = 2;
 
-                ENCODE_FIELD( START_API);
+                ENCODE_MSG_ID(START_API);
                 ENCODE_FIELD( VERSION);
                 ENCODE_FIELD( m_clientId);
 
@@ -2928,7 +3047,7 @@ void EClient::unsubscribeFromGroupEvents( int reqId)
 
     const int VERSION = 1;
 
-    ENCODE_FIELD( UNSUBSCRIBE_FROM_GROUP_EVENTS);
+    ENCODE_MSG_ID( UNSUBSCRIBE_FROM_GROUP_EVENTS);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( reqId);
 
@@ -2955,7 +3074,7 @@ void EClient::reqPositionsMulti( int reqId, const std::string& account, const st
     try {
         const int VERSION = 1;
 
-        ENCODE_FIELD( REQ_POSITIONS_MULTI);
+        ENCODE_MSG_ID( REQ_POSITIONS_MULTI);
         ENCODE_FIELD( VERSION);
         ENCODE_FIELD( reqId);
         ENCODE_FIELD( account);
@@ -2988,7 +3107,7 @@ void EClient::cancelPositionsMulti( int reqId)
 
     const int VERSION = 1;
 
-    ENCODE_FIELD( CANCEL_POSITIONS_MULTI);
+    ENCODE_MSG_ID( CANCEL_POSITIONS_MULTI);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( reqId);
 
@@ -3015,7 +3134,7 @@ void EClient::reqAccountUpdatesMulti( int reqId, const std::string& account, con
     try {
         const int VERSION = 1;
 
-        ENCODE_FIELD( REQ_ACCOUNT_UPDATES_MULTI);
+        ENCODE_MSG_ID( REQ_ACCOUNT_UPDATES_MULTI);
         ENCODE_FIELD( VERSION);
         ENCODE_FIELD( reqId);
         ENCODE_FIELD( account);
@@ -3049,7 +3168,7 @@ void EClient::cancelAccountUpdatesMulti( int reqId)
 
     const int VERSION = 1;
 
-    ENCODE_FIELD( CANCEL_ACCOUNT_UPDATES_MULTI);
+    ENCODE_MSG_ID( CANCEL_ACCOUNT_UPDATES_MULTI);
     ENCODE_FIELD( VERSION);
     ENCODE_FIELD( reqId);
 
@@ -3074,7 +3193,7 @@ void EClient::reqSecDefOptParams(int reqId, const std::string& underlyingSymbol,
     prepareBuffer(msg);
 
     try {
-        ENCODE_FIELD(REQ_SEC_DEF_OPT_PARAMS);
+        ENCODE_MSG_ID(REQ_SEC_DEF_OPT_PARAMS);
         ENCODE_FIELD(reqId);
         ENCODE_FIELD(underlyingSymbol); 
         ENCODE_FIELD(futFopExchange);
@@ -3100,7 +3219,7 @@ void EClient::reqSoftDollarTiers(int reqId)
     prepareBuffer(msg);
 
 
-    ENCODE_FIELD(REQ_SOFT_DOLLAR_TIERS);
+    ENCODE_MSG_ID(REQ_SOFT_DOLLAR_TIERS);
     ENCODE_FIELD(reqId);
 
     closeAndSend(msg.str());
@@ -3122,7 +3241,7 @@ void EClient::reqFamilyCodes()
     std::stringstream msg;
     prepareBuffer(msg);
 
-    ENCODE_FIELD(REQ_FAMILY_CODES);
+    ENCODE_MSG_ID(REQ_FAMILY_CODES);
 
     closeAndSend(msg.str());
 }
@@ -3144,7 +3263,7 @@ void EClient::reqMatchingSymbols(int reqId, const std::string& pattern)
     prepareBuffer(msg);
 
     try {
-        ENCODE_FIELD(REQ_MATCHING_SYMBOLS);
+        ENCODE_MSG_ID(REQ_MATCHING_SYMBOLS);
         ENCODE_FIELD(reqId);
         ENCODE_FIELD(pattern);
     }
@@ -3173,7 +3292,7 @@ void EClient::reqMktDepthExchanges()
     std::stringstream msg;
     prepareBuffer(msg);
 
-    ENCODE_FIELD(REQ_MKT_DEPTH_EXCHANGES);
+    ENCODE_MSG_ID(REQ_MKT_DEPTH_EXCHANGES);
 
     closeAndSend(msg.str());
 }
@@ -3195,7 +3314,7 @@ void EClient::reqSmartComponents(int reqId, std::string bboExchange)
     prepareBuffer(msg);
 
     try {
-        ENCODE_FIELD(REQ_SMART_COMPONENTS);
+        ENCODE_MSG_ID(REQ_SMART_COMPONENTS);
         ENCODE_FIELD(reqId);
         ENCODE_FIELD(bboExchange);
     }
@@ -3223,7 +3342,7 @@ void EClient::reqNewsProviders()
     std::stringstream msg;
     prepareBuffer(msg);
 
-    ENCODE_FIELD(REQ_NEWS_PROVIDERS);
+    ENCODE_MSG_ID(REQ_NEWS_PROVIDERS);
 
     closeAndSend(msg.str());
 }
@@ -3245,7 +3364,7 @@ void EClient::reqNewsArticle(int requestId, const std::string& providerCode, con
     prepareBuffer(msg);
 
     try {
-        ENCODE_FIELD(REQ_NEWS_ARTICLE);
+        ENCODE_MSG_ID(REQ_NEWS_ARTICLE);
         ENCODE_FIELD(requestId);
         ENCODE_FIELD(providerCode);
         ENCODE_FIELD(articleId);
@@ -3281,7 +3400,7 @@ void EClient::reqHistoricalNews(int requestId, int conId, const std::string& pro
     prepareBuffer(msg);
 
     try {
-        ENCODE_FIELD(REQ_HISTORICAL_NEWS);
+        ENCODE_MSG_ID(REQ_HISTORICAL_NEWS);
         ENCODE_FIELD(requestId);
         ENCODE_FIELD(conId);
         ENCODE_FIELD(providerCodes);
@@ -3319,7 +3438,7 @@ void EClient::reqHeadTimestamp(int tickerId, const Contract &contract, const std
     prepareBuffer(msg);
 
     try {
-        ENCODE_FIELD(REQ_HEAD_TIMESTAMP);
+        ENCODE_MSG_ID(REQ_HEAD_TIMESTAMP);
         ENCODE_FIELD(tickerId);
         ENCODE_FIELD(contract.conId);
         ENCODE_FIELD(contract.symbol);
@@ -3361,7 +3480,7 @@ void EClient::cancelHeadTimestamp(int tickerId) {
     std::stringstream msg;
     prepareBuffer(msg);
 
-    ENCODE_FIELD(CANCEL_HEAD_TIMESTAMP);
+    ENCODE_MSG_ID(CANCEL_HEAD_TIMESTAMP);
     ENCODE_FIELD(tickerId);
 
     closeAndSend(msg.str());
@@ -3383,7 +3502,7 @@ void EClient::reqHistogramData(int reqId, const Contract &contract, bool useRTH,
     prepareBuffer(msg);
 
     try {
-        ENCODE_FIELD(REQ_HISTOGRAM_DATA);
+        ENCODE_MSG_ID(REQ_HISTOGRAM_DATA);
         ENCODE_FIELD(reqId);
         ENCODE_CONTRACT(contract);
         ENCODE_FIELD(useRTH);
@@ -3412,7 +3531,7 @@ void EClient::cancelHistogramData(int reqId) {
     std::stringstream msg;
     prepareBuffer(msg);
 
-    ENCODE_FIELD(CANCEL_HISTOGRAM_DATA);
+    ENCODE_MSG_ID(CANCEL_HISTOGRAM_DATA);
     ENCODE_FIELD(reqId);      
 
     closeAndSend(msg.str());
@@ -3433,7 +3552,7 @@ void EClient::reqMarketRule(int marketRuleId) {
     std::stringstream msg;
     prepareBuffer(msg);
 
-    ENCODE_FIELD(REQ_MARKET_RULE);
+    ENCODE_MSG_ID(REQ_MARKET_RULE);
     ENCODE_FIELD(marketRuleId);
 
     closeAndSend(msg.str());
@@ -3455,7 +3574,7 @@ void EClient::reqPnL(int reqId, const std::string& account, const std::string& m
     prepareBuffer(msg);
 
     try {
-        ENCODE_FIELD(REQ_PNL);
+        ENCODE_MSG_ID(REQ_PNL);
         ENCODE_FIELD(reqId);
         ENCODE_FIELD(account);
         ENCODE_FIELD(modelCode);
@@ -3483,7 +3602,7 @@ void EClient::cancelPnL(int reqId) {
     std::stringstream msg;
     prepareBuffer(msg);
 
-    ENCODE_FIELD(CANCEL_PNL);
+    ENCODE_MSG_ID(CANCEL_PNL);
     ENCODE_FIELD(reqId);
 
     closeAndSend(msg.str());
@@ -3505,7 +3624,7 @@ void EClient::reqPnLSingle(int reqId, const std::string& account, const std::str
     prepareBuffer(msg);
 
     try {
-        ENCODE_FIELD(REQ_PNL_SINGLE);
+        ENCODE_MSG_ID(REQ_PNL_SINGLE);
         ENCODE_FIELD(reqId);
         ENCODE_FIELD(account);
         ENCODE_FIELD(modelCode);
@@ -3534,7 +3653,7 @@ void EClient::cancelPnLSingle(int reqId) {
     std::stringstream msg;
     prepareBuffer(msg);
 
-    ENCODE_FIELD(CANCEL_PNL_SINGLE);
+    ENCODE_MSG_ID(CANCEL_PNL_SINGLE);
     ENCODE_FIELD(reqId);
 
     closeAndSend(msg.str());
@@ -3558,7 +3677,7 @@ void EClient::reqHistoricalTicks(int reqId, const Contract &contract, const std:
     prepareBuffer(msg);
 
     try {
-        ENCODE_FIELD(REQ_HISTORICAL_TICKS);
+        ENCODE_MSG_ID(REQ_HISTORICAL_TICKS);
         ENCODE_FIELD(reqId);
         ENCODE_CONTRACT(contract);
         ENCODE_FIELD(startDateTime);
@@ -3601,7 +3720,7 @@ void EClient::reqTickByTickData(int reqId, const Contract &contract, const std::
     prepareBuffer(msg);
 
     try {
-        ENCODE_FIELD(REQ_TICK_BY_TICK_DATA);
+        ENCODE_MSG_ID(REQ_TICK_BY_TICK_DATA);
         ENCODE_FIELD(reqId);
         ENCODE_FIELD( contract.conId);
         ENCODE_FIELD( contract.symbol);
@@ -3644,7 +3763,7 @@ void EClient::cancelTickByTickData(int reqId) {
     std::stringstream msg;
     prepareBuffer(msg);
 
-    ENCODE_FIELD(CANCEL_TICK_BY_TICK_DATA);
+    ENCODE_MSG_ID(CANCEL_TICK_BY_TICK_DATA);
     ENCODE_FIELD(reqId);
 
     closeAndSend(msg.str());    
@@ -3665,7 +3784,7 @@ void EClient::reqCompletedOrders(bool apiOnly) {
     std::stringstream msg;
     prepareBuffer(msg);
 
-    ENCODE_FIELD(REQ_COMPLETED_ORDERS);
+    ENCODE_MSG_ID(REQ_COMPLETED_ORDERS);
     ENCODE_FIELD(apiOnly);
 
     closeAndSend(msg.str());    
@@ -3686,7 +3805,7 @@ void EClient::reqWshMetaData(int reqId) {
     std::stringstream msg;
     prepareBuffer(msg);
 
-    ENCODE_FIELD(REQ_WSH_META_DATA)
+    ENCODE_MSG_ID(REQ_WSH_META_DATA)
     ENCODE_FIELD(reqId)
 
     closeAndSend(msg.str());
@@ -3722,7 +3841,7 @@ void EClient::reqWshEventData(int reqId, const WshEventData &wshEventData) {
     prepareBuffer(msg);
 
     try {
-        ENCODE_FIELD(REQ_WSH_EVENT_DATA)
+        ENCODE_MSG_ID(REQ_WSH_EVENT_DATA)
         ENCODE_FIELD(reqId)
         ENCODE_FIELD(wshEventData.conId)
 
@@ -3762,7 +3881,7 @@ void EClient::cancelWshMetaData(int reqId) {
     std::stringstream msg;
     prepareBuffer(msg);
 
-    ENCODE_FIELD(CANCEL_WSH_META_DATA)
+    ENCODE_MSG_ID(CANCEL_WSH_META_DATA)
     ENCODE_FIELD(reqId)
 
     closeAndSend(msg.str());
@@ -3783,7 +3902,7 @@ void EClient::cancelWshEventData(int reqId) {
     std::stringstream msg;
     prepareBuffer(msg);
 
-    ENCODE_FIELD(CANCEL_WSH_EVENT_DATA)
+    ENCODE_MSG_ID(CANCEL_WSH_EVENT_DATA)
     ENCODE_FIELD(reqId)
 
     closeAndSend(msg.str());
@@ -3803,7 +3922,7 @@ void EClient::reqUserInfo(int reqId) {
     std::stringstream msg;
     prepareBuffer(msg);
 
-    ENCODE_FIELD(REQ_USER_INFO)
+    ENCODE_MSG_ID(REQ_USER_INFO)
         ENCODE_FIELD(reqId)
 
         closeAndSend(msg.str());
@@ -3826,7 +3945,7 @@ void EClient::reqCurrentTimeInMillis()
     prepareBuffer(msg);
 
     // send current time in millis req
-    ENCODE_FIELD(REQ_CURRENT_TIME_IN_MILLIS);
+    ENCODE_MSG_ID(REQ_CURRENT_TIME_IN_MILLIS);
 
     closeAndSend(msg.str());
 }

@@ -62,9 +62,9 @@ End Sub
 ' public methods
 '=================
 ' symbol samples
-Public Sub SymbolSamples(ByVal reqId As Long, ByVal contractDescriptions As TWSLib.IContractDescriptionList)
+Public Sub SymbolSamples(ByVal reqId As Long, ByVal contractDescriptions As TwsLib.IContractDescriptionList)
     If activeReqId = reqId Then
-        Dim cd As TWSLib.ComContractDescription
+        Dim cd As TwsLib.ComContractDescription
         Dim derivativeSecTypesStr As String
         
         Dim i As Long

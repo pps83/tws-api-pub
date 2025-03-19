@@ -1,5 +1,5 @@
 """
-Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
@@ -8,6 +8,7 @@ from ibapi.const import UNSET_INTEGER, UNSET_DECIMAL
 from ibapi.enum_implem import Enum
 from ibapi.object_implem import Object
 from ibapi.utils import floatMaxString, decimalMaxString, intMaxString
+from ibapi.message import OUT
 
 TickerId = int
 OrderId = int
@@ -37,6 +38,8 @@ ListOfHistoricalTickBidAsk = list
 ListOfHistoricalTickLast = list
 ListOfHistoricalSessions = list
 
+PROTOBUF_MSG_ID = 200
+PROTOBUF_MSG_IDS = [ OUT.REQ_EXECUTIONS ]
 
 class BarData(Object):
     def __init__(self):

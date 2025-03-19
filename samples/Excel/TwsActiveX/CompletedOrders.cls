@@ -159,7 +159,7 @@ End Sub
 ' public methods
 '=================
 ' update completed orders table with new values
-Sub UpdateCompletedOrder(contract As TWSLib.IContract, order As TWSLib.IOrder, orderState As TWSLib.IOrderState)
+Sub UpdateCompletedOrder(contract As TwsLib.IContract, order As TwsLib.IOrder, orderState As TwsLib.IOrderState)
 
     ' find row by orderId
     Dim rowId As Long

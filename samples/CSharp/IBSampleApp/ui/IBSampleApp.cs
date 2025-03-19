@@ -134,6 +134,7 @@ namespace IBSampleApp
 
             DateTime execFilterDefault = DateTime.Now.ToUniversalTime().AddHours(-1);
             execFilterTime.Text = execFilterDefault.ToString("yyyyMMdd-HH:mm:ss");
+            execFilterLastNDays.Text = "7";
 
             DateTime endDateTime = DateTime.Now.AddDays(-3);
             textBoxHistoricalNewsEndDateTime.Text = endDateTime.ToString("yyyy-MM-dd HH:mm:ss.0");
@@ -745,6 +746,10 @@ namespace IBSampleApp
             execFilter.SecType = execFilterSecType.Text;
             execFilter.Exchange = execFilterExchange.Text;
             execFilter.Side = execFilterSide.Text;
+            if (!execFilterLastNDays.Text.Equals(string.Empty))
+                execFilter.LastNDays = int.Parse(execFilterLastNDays.Text);
+            if (!execFilterSpecificDates.Text.Equals(string.Empty))
+                execFilter.SpecificDates = new List<int>(execFilterSpecificDates.Text.Split(',').Select(Int32.Parse).ToList());
 
             ibClient.ClientSocket.reqExecutions(1, execFilter);
         }

@@ -92,7 +92,7 @@ Attribute RequestRealTimeBars_Click.VB_ProcData.VB_Invoke_Func = "T\n14"
         If contractTable(id, Col_SECTYPE).value <> STR_EMPTY Then
 
             ' create contract
-            Dim lContractInfo As TWSLib.IContract
+            Dim lContractInfo As TwsLib.IContract
             Set lContractInfo = Api.Tws.createContract()
     
             ' fill contract structure
@@ -122,7 +122,7 @@ Attribute RequestRealTimeBars_Click.VB_ProcData.VB_Invoke_Func = "T\n14"
             useRTH = querySpecificationTable(id, Col_RTHONLY).value
     
             ' real time bars options
-            Dim realTimeBarsOptions As TWSLib.ITagValueList
+            Dim realTimeBarsOptions As TwsLib.ITagValueList
             Set realTimeBarsOptions = Api.Tws.createTagValueList()
     
             ' update subscription status column

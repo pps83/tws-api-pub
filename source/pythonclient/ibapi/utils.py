@@ -156,6 +156,8 @@ def ExerciseStaticMethods(klass):
 
 
 def floatMaxString(val: float):
+    if val is None:
+        return ""
     return (
         f"{val:.8f}".rstrip("0").rstrip(".").rstrip(",") if val != UNSET_DOUBLE else ""
     )

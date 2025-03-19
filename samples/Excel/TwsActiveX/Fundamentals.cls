@@ -88,7 +88,7 @@ Private Sub FundamentalRatios_Click()
     id = ActiveCell.row - contractTable.Rows(1).row + 1
 
     ' create contract
-    Dim lContractInfo As TWSLib.IContract
+    Dim lContractInfo As TwsLib.IContract
     Set lContractInfo = Api.Tws.createContract()
 
     ' fill contract structure
@@ -130,7 +130,7 @@ Private Sub FundamentalRatios_Click()
     genericTickList = requestTable(id, Col_GENERICTICKTYPE).value
 
     ' market data options
-    Dim mktDataOptions As TWSLib.ITagValueList
+    Dim mktDataOptions As TwsLib.ITagValueList
     Set mktDataOptions = Api.Tws.createTagValueList()
 
     Api.Tws.reqMktDataEx id + ID_FUNDAMENTALRATIOS, lContractInfo, genericTickList, False, False, mktDataOptions
@@ -156,7 +156,7 @@ Private Sub RequestFundamentals_Click()
     id = ActiveCell.row - contractTable.Rows(1).row + 1
 
     ' create contract
-    Dim lContractInfo As TWSLib.IContract
+    Dim lContractInfo As TwsLib.IContract
     Set lContractInfo = Api.Tws.createContract()
 
     ' fill contract structure
@@ -390,7 +390,7 @@ Private Sub InitialiseSheet(sheet As Worksheet)
     sheet.Cells(3, 4).value = "Value"
 End Sub
 
-Private Function GenerateSheetName(contractInfo As TWSLib.IContract, ByVal prefix As String)
+Private Function GenerateSheetName(contractInfo As TwsLib.IContract, ByVal prefix As String)
     Dim s As String
     s = "Fund" & GenerateContractIdentifier(contractInfo)
     GenerateSheetName = Left(s, 31)

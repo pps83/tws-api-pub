@@ -189,7 +189,12 @@ public class Testbed {
         //client.placeOrder(nextOrderId++, ContractSamples.USStock(), OrderSamples.Discretionary("SELL", 1, 45, 0.5));
 		
         //! [reqexecutions]
-        client.reqExecutions(10001, new ExecutionFilter());
+        ExecutionFilter executionFilter1 = new ExecutionFilter();
+        executionFilter1.lastNDays(7);
+        client.reqExecutions(10001, executionFilter1);
+        ExecutionFilter executionFilter2 = new ExecutionFilter();
+        executionFilter2.specificDates(Arrays.asList(20250221, 20250220));
+        client.reqExecutions(10002, executionFilter2);
         //! [reqexecutions]
 
 		int cancelID = nextOrderId -1;

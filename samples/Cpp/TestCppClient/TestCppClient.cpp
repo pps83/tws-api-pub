@@ -72,7 +72,7 @@ bool TestCppClient::connect(const char *host, int port, int clientId)
 	//! [connect]
 	
 	if (bRes) {
-		printf( "Connected to %s:%d clientId:%d\n", m_pClient->host().c_str(), m_pClient->port(), clientId);
+		printf( "Connected to %s:%d clientId:%d serverVersion: %d\n", m_pClient->host().c_str(), m_pClient->port(), clientId, m_pClient->EClient::serverVersion());
 		//! [ereader]
 		m_pReader = std::unique_ptr<EReader>( new EReader(m_pClient, &m_osSignal) );
 		m_pReader->start();
@@ -879,7 +879,12 @@ void TestCppClient::orderOperations()
 
 	/*** Request the day's executions ***/
 	//! [reqexecutions]
-	m_pClient->reqExecutions(10001, ExecutionFilter());
+	ExecutionFilter executionFilter1;
+	executionFilter1.m_lastNDays = 7;
+	m_pClient->reqExecutions(10001, executionFilter1);
+	ExecutionFilter executionFilter2;
+	/executionFilter2.m_specificDates = {20250303, 20250302};
+	m_pClient->reqExecutions(10002, executionFilter2);
 	//! [reqexecutions]
 
 	//! [reqcompletedorders]
@@ -1883,13 +1888,23 @@ void TestCppClient::contractDetailsEnd( int reqId) {
 
 //! [execdetails]
 void TestCppClient::execDetails( int reqId, const Contract& contract, const Execution& execution) {
-	printf( "ExecDetails. ReqId: %d - %s, %s, %s - %s, %s, %s, %s, %s, %s, %s, %s\n", reqId, contract.symbol.c_str(), contract.secType.c_str(), contract.currency.c_str(), Utils::llongMaxString(execution.permId).c_str(), execution.execId.c_str(), Utils::longMaxString(execution.orderId).c_str(), DecimalFunctions::decimalStringToDisplay(execution.shares).c_str(), DecimalFunctions::decimalStringToDisplay(execution.cumQty).c_str(), Utils::intMaxString(execution.lastLiquidity).c_str(), (execution.pendingPriceRevision ? "yes" : "no"), execution.submitter.c_str());
+	printf("ExecDetails. ReqId: %d, Contract - ConId: %ld, Symbol: %s, SecType: %s, LastTradeDateOrContractMonth: %s, Strike: %s, Right: %s, Multiplier: %s, Exchange: %s, "
+		"Currency: %s, LocalSymbol: %s, TradingClass: %s, "
+		"Execution - OrderId: %s, ExecId: %s, Time: %s, AcctNumber: %s, Exchange: %s, Side: %s, Shares: %s, Price: %s, PermId: %s, ClientId: %s, "
+		"Liquidation: %s, CumQty: %s, AvgPrice: %s, OrderRef: %s, EvRule: %s, EvMultiplier: %s, ModelCode: %s, LastLiquidity: %s, PendingPriceRevision: %s, Submitter: %s\n",
+		reqId, contract.conId, contract.symbol.c_str(), contract.secType.c_str(), contract.lastTradeDateOrContractMonth.c_str(), Utils::doubleMaxString(contract.strike).c_str(),
+		contract.right.c_str(), contract.multiplier.c_str(), contract.exchange.c_str(),	contract.currency.c_str(), contract.localSymbol.c_str(), contract.tradingClass.c_str(),
+		Utils::longMaxString(execution.orderId).c_str(), execution.execId.c_str(), execution.time.c_str(), execution.acctNumber.c_str(), execution.exchange.c_str(),
+		execution.side.c_str(), DecimalFunctions::decimalStringToDisplay(execution.shares).c_str(), Utils::doubleMaxString(execution.price).c_str(), Utils::llongMaxString(execution.permId).c_str(),
+		Utils::longMaxString(execution.clientId).c_str(), execution.liquidation == 1 ? "true" : "false", DecimalFunctions::decimalStringToDisplay(execution.cumQty).c_str(),
+		Utils::doubleMaxString(execution.avgPrice).c_str(), execution.orderRef.c_str(), execution.evRule.c_str(), Utils::doubleMaxString(execution.evMultiplier).c_str(),
+		execution.modelCode.c_str(), Utils::intMaxString(execution.lastLiquidity).c_str(), (execution.pendingPriceRevision ? "yes" : "no"), execution.submitter.c_str());
 }
 //! [execdetails]
 
 //! [execdetailsend]
 void TestCppClient::execDetailsEnd( int reqId) {
-	printf( "ExecDetailsEnd. %d\n", reqId);
+	printf( "ExecDetailsEnd. ReqId: %d\n", reqId);
 }
 //! [execdetailsend]
 

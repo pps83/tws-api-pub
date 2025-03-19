@@ -778,7 +778,13 @@ Module MainModule
         '! [reqglobalcancel]
         '** Request the day's executions ***
         '! [reqexecutions]
-        client.reqExecutions(10001, New ExecutionFilter())
+        Dim executionFilter1 As IBApi.ExecutionFilter = New IBApi.ExecutionFilter()
+        executionFilter1.LastNDays = 7
+        client.reqExecutions(10001, executionFilter1)
+        Dim executionFilter2 As IBApi.ExecutionFilter = New IBApi.ExecutionFilter()
+        Dim specificDates As List(Of Integer) = New List(Of Integer) From {20250307, 20250312}
+        executionFilter2.SpecificDates = specificDates
+        client.reqExecutions(10002, executionFilter2)
         '! [reqexecutions]
 
         '! [reqcompletedorders]

@@ -285,13 +285,23 @@ Namespace Samples
 
         '! [execdetails]
         Public Sub execDetails(reqId As Integer, contract As IBApi.Contract, execution As IBApi.Execution) Implements IBApi.EWrapper.execDetails
-            Console.WriteLine("ExecDetails - ReqId [" & reqId & "] Contract [" & contract.Symbol & ", " & contract.SecType &
-                          "] Execution [PermId: " & Util.LongMaxString(execution.PermId) & ", ExecId: " & execution.ExecId & ", Price: " & Util.DoubleMaxString(execution.Price) & ", Exchange: " & execution.Exchange & ", Last Liquidity: " & execution.LastLiquidity.ToString() & ", Shares: " & Util.DecimalMaxString(execution.Shares) & ", Cum Qty: " & Util.DecimalMaxString(execution.CumQty) & ", Pending Price Revision: " & execution.PendingPriceRevision & ", Submitter: " & execution.Submitter & "]")
+            Console.WriteLine("ExecDetails. ReqId:" & reqId &
+                ", Contract - ConId: " & Util.IntMaxString(contract.ConId) & ", Symbol: " & contract.Symbol &
+                ", LastTradeDateOrContractMonth: " & contract.LastTradeDateOrContractMonth & ", Strike: " & Util.DoubleMaxString(contract.Strike) & ", Right: " & contract.Right &
+                ", Multiplier: " & contract.Multiplier & ", Exchange: " & contract.Exchange & ", Currency: " & contract.Currency & ", LocalSymbol: " & contract.LocalSymbol &
+                ", TradingClass: " & contract.TradingClass &
+                ", Execution - OrderId: " & Util.IntMaxString(execution.OrderId) & ", ExecId: " & execution.ExecId & ", Time: " & execution.Time & ", AcctNumber: " & execution.AcctNumber &
+                ", Exchange: " & execution.Exchange & ", Side: " & execution.Side & ", Shares: " & Util.DecimalMaxString(execution.Shares) &
+                ", Price: " & Util.DoubleMaxString(execution.Price) & ", PermId: " & Util.LongMaxString(execution.PermId) & ", ClientId: " & Util.IntMaxString(execution.ClientId) &
+                ", Liquidation: " & IIf(execution.Liquidation = 1, "true", "false") & ", CumQty: " & Util.DecimalMaxString(execution.CumQty) & ", AvgPrice: " & Util.DoubleMaxString(execution.AvgPrice) &
+                ", OrderRef: " & execution.OrderRef & ", EvRule: " & execution.EvRule & ", EvMultiplier: " & Util.DoubleMaxString(execution.EvMultiplier) &
+                ", ModelCode: " & execution.ModelCode & ", LastLiquidity: " & execution.LastLiquidity.ToString() & ", PendingPriceRevision: " & IIf(execution.PendingPriceRevision, "true", "false") &
+                ", Submitter: " & execution.Submitter)
         End Sub
         '! [execdetails]
         '! [execdetailsend]
         Public Sub execDetailsEnd(reqId As Integer) Implements IBApi.EWrapper.execDetailsEnd
-            Console.WriteLine("ExecDetailsEnd - ReqId [" & reqId & "]")
+            Console.WriteLine("ExecDetailsEnd. ReqId: " & reqId)
         End Sub
         '! [execdetailsend]
         '! [fundamentaldata]

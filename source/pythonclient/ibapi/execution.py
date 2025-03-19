@@ -6,6 +6,7 @@ Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is su
 
 from ibapi.object_implem import Object
 from ibapi.const import UNSET_DECIMAL
+from ibapi.const import UNSET_INTEGER
 from ibapi.utils import decimalMaxString
 from ibapi.utils import intMaxString
 from ibapi.utils import floatMaxString
@@ -75,3 +76,5 @@ class ExecutionFilter(Object):
         self.secType = ""
         self.exchange = ""
         self.side = ""
+        self.lastNDays = UNSET_INTEGER
+        self.specificDates = None

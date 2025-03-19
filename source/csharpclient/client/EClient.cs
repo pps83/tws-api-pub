@@ -7,6 +7,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
+using Google.Protobuf;
 
 namespace IBApi
 {
@@ -153,6 +154,12 @@ namespace IBApi
                 throw new EClientException(EClientErrors.INVALID_SYMBOL, optionalCapabilities);
             }
         }
+
+        public static bool useProtoBuf(int serverVersion, OutgoingMessages outgoingMessage)
+        {
+            return serverVersion >= MinServerVer.MIN_SERVER_VER_PROTOBUF && Constants.PROTOBUF_MSG_IDS.Contains(outgoingMessage);
+        }
+
         /**
          * @brief Initiates the message exchange between the client application and the TWS/IB Gateway
          */
@@ -166,7 +173,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.StartApi);
+                paramsList.AddParameter(OutgoingMessages.StartApi, serverVersion);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(clientId);
 
@@ -224,7 +231,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.ReqCompletedOrders);
+            paramsList.AddParameter(OutgoingMessages.ReqCompletedOrders, serverVersion);
             paramsList.AddParameter(apiOnly);
 
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCOMPLETEDORDERS);
@@ -242,7 +249,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.CancelTickByTickData);
+            paramsList.AddParameter(OutgoingMessages.CancelTickByTickData, serverVersion);
             paramsList.AddParameter(requestId);
 
             CloseAndSend(requestId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELTICKBYTICKDATA);
@@ -268,7 +275,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.ReqTickByTickData);
+                paramsList.AddParameter(OutgoingMessages.ReqTickByTickData, serverVersion);
                 paramsList.AddParameter(requestId);
                 paramsList.AddParameter(contract.ConId);
                 paramsList.AddParameter(contract.Symbol);
@@ -310,7 +317,7 @@ namespace IBApi
             if (!CheckServerVersion(24, " It does not support historical data cancellations.")) return;
             const int VERSION = 1;
             //No server version validation takes place here since minimum is already higher
-            SendCancelRequest(OutgoingMessages.CancelHistoricalData, VERSION, reqId, EClientErrors.FAIL_SEND_CANHISTDATA);
+            SendCancelRequest(OutgoingMessages.CancelHistoricalData, VERSION, reqId, EClientErrors.FAIL_SEND_CANHISTDATA, serverVersion);
         }
 
         /**
@@ -336,7 +343,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.ReqCalcImpliedVolat);
+                paramsList.AddParameter(OutgoingMessages.ReqCalcImpliedVolat, serverVersion);
                 paramsList.AddParameter(version);
                 paramsList.AddParameter(reqId);
                 paramsList.AddParameter(contract.ConId);
@@ -387,7 +394,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.ReqCalcOptionPrice);
+                paramsList.AddParameter(OutgoingMessages.ReqCalcOptionPrice, serverVersion);
                 paramsList.AddParameter(version);
                 paramsList.AddParameter(reqId);
                 paramsList.AddParameter(contract.ConId);
@@ -425,7 +432,7 @@ namespace IBApi
         {
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.ACCT_SUMMARY, " It does not support account summary cancellation.")) return;
-            SendCancelRequest(OutgoingMessages.CancelAccountSummary, 1, reqId, EClientErrors.FAIL_SEND_CANACCOUNTDATA);
+            SendCancelRequest(OutgoingMessages.CancelAccountSummary, 1, reqId, EClientErrors.FAIL_SEND_CANACCOUNTDATA, serverVersion);
         }
 
         /**
@@ -437,7 +444,7 @@ namespace IBApi
         {
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.CANCEL_CALC_IMPLIED_VOLAT, " It does not support calculate implied volatility cancellation.")) return;
-            SendCancelRequest(OutgoingMessages.CancelImpliedVolatility, 1, reqId, EClientErrors.FAIL_SEND_CANCALCIMPLIEDVOLAT);
+            SendCancelRequest(OutgoingMessages.CancelImpliedVolatility, 1, reqId, EClientErrors.FAIL_SEND_CANCALCIMPLIEDVOLAT, serverVersion);
         }
 
         /**
@@ -449,7 +456,7 @@ namespace IBApi
         {
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.CANCEL_CALC_OPTION_PRICE, " It does not support calculate option price cancellation.")) return;
-            SendCancelRequest(OutgoingMessages.CancelOptionPrice, 1, reqId, EClientErrors.FAIL_SEND_CANCALCOPTIONPRICE);
+            SendCancelRequest(OutgoingMessages.CancelOptionPrice, 1, reqId, EClientErrors.FAIL_SEND_CANCALCOPTIONPRICE, serverVersion);
         }
 
         /**
@@ -461,7 +468,7 @@ namespace IBApi
         {
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.FUNDAMENTAL_DATA, " It does not support fundamental data requests.")) return;
-            SendCancelRequest(OutgoingMessages.CancelFundamentalData, 1, reqId, EClientErrors.FAIL_SEND_CANFUNDDATA);
+            SendCancelRequest(OutgoingMessages.CancelFundamentalData, 1, reqId, EClientErrors.FAIL_SEND_CANFUNDDATA, serverVersion);
         }
 
         /**
@@ -473,7 +480,7 @@ namespace IBApi
         {
             if (!CheckConnection()) return;
 
-            SendCancelRequest(OutgoingMessages.CancelMarketData, 1, tickerId, EClientErrors.FAIL_SEND_CANMKT);
+            SendCancelRequest(OutgoingMessages.CancelMarketData, 1, tickerId, EClientErrors.FAIL_SEND_CANMKT, serverVersion);
         }
 
         /**
@@ -491,7 +498,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.CancelMarketDepth);
+            paramsList.AddParameter(OutgoingMessages.CancelMarketDepth, serverVersion);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(tickerId);
             if (serverVersion >= MinServerVer.SMART_DEPTH) paramsList.AddParameter(isSmartDepth);
@@ -506,7 +513,7 @@ namespace IBApi
         public void cancelNewsBulletin()
         {
             if (!CheckConnection()) return;
-            SendCancelRequest(OutgoingMessages.CancelNewsBulletin, 1, EClientErrors.FAIL_SEND_CORDER);
+            SendCancelRequest(OutgoingMessages.CancelNewsBulletin, 1, EClientErrors.FAIL_SEND_CORDER, serverVersion);
         }
 
         /**
@@ -530,7 +537,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.CancelOrder);
+                paramsList.AddParameter(OutgoingMessages.CancelOrder, serverVersion);
                 if (serverVersion < MinServerVer.MIN_SERVER_VER_CME_TAGGING_FIELDS)
                 {
                     paramsList.AddParameter(VERSION);
@@ -568,7 +575,7 @@ namespace IBApi
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.ACCT_SUMMARY, " It does not support position cancellation.")) return;
 
-            SendCancelRequest(OutgoingMessages.CancelPositions, 1, EClientErrors.FAIL_SEND_CANPOSITIONS);
+            SendCancelRequest(OutgoingMessages.CancelPositions, 1, EClientErrors.FAIL_SEND_CANPOSITIONS, serverVersion);
         }
 
         /**
@@ -580,7 +587,7 @@ namespace IBApi
         {
             if (!CheckConnection()) return;
 
-            SendCancelRequest(OutgoingMessages.CancelRealTimeBars, 1, tickerId, EClientErrors.FAIL_SEND_CANRTBARS);
+            SendCancelRequest(OutgoingMessages.CancelRealTimeBars, 1, tickerId, EClientErrors.FAIL_SEND_CANRTBARS, serverVersion);
         }
 
         /**
@@ -592,7 +599,7 @@ namespace IBApi
         {
             if (!CheckConnection()) return;
 
-            SendCancelRequest(OutgoingMessages.CancelScannerSubscription, 1, tickerId, EClientErrors.FAIL_SEND_CANSCANNER);
+            SendCancelRequest(OutgoingMessages.CancelScannerSubscription, 1, tickerId, EClientErrors.FAIL_SEND_CANSCANNER, serverVersion);
         }
 
         /**
@@ -644,7 +651,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.ExerciseOptions);
+                paramsList.AddParameter(OutgoingMessages.ExerciseOptions, serverVersion);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(tickerId);
                 if (serverVersion >= MinServerVer.TRADING_CLASS) paramsList.AddParameter(contract.ConId);
@@ -694,7 +701,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.PlaceOrder);
+                paramsList.AddParameter(OutgoingMessages.PlaceOrder, serverVersion);
                 if (serverVersion < MinServerVer.ORDER_CONTAINER) paramsList.AddParameter(MsgVersion);
                 paramsList.AddParameter(id);
                 if (serverVersion >= MinServerVer.PLACE_ORDER_CONID) paramsList.AddParameter(contract.ConId);
@@ -1142,7 +1149,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.ReplaceFA);
+                paramsList.AddParameter(OutgoingMessages.ReplaceFA, serverVersion);
                 paramsList.AddParameter(1);
                 paramsList.AddParameter(faDataType);
                 paramsList.AddParameter(xml);
@@ -1182,7 +1189,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestFA);
+            paramsList.AddParameter(OutgoingMessages.RequestFA, serverVersion);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(faDataType);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_FA_REQUEST);
@@ -1240,7 +1247,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestAccountSummary);
+                paramsList.AddParameter(OutgoingMessages.RequestAccountSummary, serverVersion);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(reqId);
                 paramsList.AddParameter(group);
@@ -1272,7 +1279,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestAccountData);
+                paramsList.AddParameter(OutgoingMessages.RequestAccountData, serverVersion);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(subscribe);
                 if (serverVersion >= 9) paramsList.AddParameter(acctCode);
@@ -1298,7 +1305,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestAllOpenOrders);
+            paramsList.AddParameter(OutgoingMessages.RequestAllOpenOrders, serverVersion);
             paramsList.AddParameter(VERSION);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_OORDER);
         }
@@ -1315,7 +1322,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestAutoOpenOrders);
+            paramsList.AddParameter(OutgoingMessages.RequestAutoOpenOrders, serverVersion);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(autoBind);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_OORDER);
@@ -1344,7 +1351,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestContractData);
+                paramsList.AddParameter(OutgoingMessages.RequestContractData, serverVersion);
                 paramsList.AddParameter(VERSION); //version
                 if (serverVersion >= MinServerVer.CONTRACT_DATA_CHAIN) paramsList.AddParameter(reqId);
                 if (serverVersion >= MinServerVer.CONTRACT_CONID) paramsList.AddParameter(contract.ConId);
@@ -1404,7 +1411,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestCurrentTime);
+            paramsList.AddParameter(OutgoingMessages.RequestCurrentTime, serverVersion);
             paramsList.AddParameter(VERSION); //version
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCURRTIME);
         }
@@ -1418,7 +1425,22 @@ namespace IBApi
          */
         public void reqExecutions(int reqId, ExecutionFilter filter)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestExecutions))
+            {
+                reqExecutionsProtoBuf(reqId, filter);
+            }
+            else
+            {
+                reqExecutionsNonProtoBuf(reqId, filter);
+            }
+        }
+
+        public void reqExecutionsNonProtoBuf(int reqId, ExecutionFilter filter)
+        {
             if (!CheckConnection()) return;
+            if ((filter.SpecificDates != null && filter.SpecificDates.Any() || filter.LastNDays != int.MaxValue) && 
+                    !CheckServerVersion(reqId, MinServerVer.MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS, " It does not support last N days and specific dates parameters")) 
+                return;
 
             var VERSION = 3;
 
@@ -1427,7 +1449,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestExecutions);
+                paramsList.AddParameter(OutgoingMessages.RequestExecutions, serverVersion);
                 paramsList.AddParameter(VERSION); //version
                 if (serverVersion >= MinServerVer.EXECUTION_DATA_CHAIN) paramsList.AddParameter(reqId);
 
@@ -1443,7 +1465,85 @@ namespace IBApi
                     paramsList.AddParameter(filter.SecType);
                     paramsList.AddParameter(filter.Exchange);
                     paramsList.AddParameter(filter.Side);
+
+                    if (serverVersion >= MinServerVer.MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS)
+                    {
+                        paramsList.AddParameter(filter.LastNDays);
+                        paramsList.AddParameter(filter.SpecificDates.Count);
+                        foreach (int specificDate in filter.SpecificDates)
+                        {
+                            paramsList.AddParameter(specificDate);
+                        }
+                    }
                 }
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_EXEC);
+        }
+
+        public void reqExecutionsProtoBuf(int reqId, ExecutionFilter filter)
+        {
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            try 
+            { 
+                // execution filter
+                IBApi.protobuf.ExecutionFilter executionFilterProto = new IBApi.protobuf.ExecutionFilter();
+                if (filter.ClientId != int.MaxValue)
+                {
+                    executionFilterProto.ClientId = filter.ClientId;
+                }
+                if (!Util.StringIsEmpty(filter.AcctCode))
+                {
+                    executionFilterProto.AcctCode = filter.AcctCode;
+                }
+                if (!Util.StringIsEmpty(filter.Time))
+                {
+                    executionFilterProto.Time = filter.Time;
+                }
+                if (!Util.StringIsEmpty(filter.Symbol))
+                {
+                    executionFilterProto.Symbol = filter.Symbol;
+                }
+                if (!Util.StringIsEmpty(filter.SecType))
+                {
+                    executionFilterProto.SecType = filter.SecType;
+                }
+                if (!Util.StringIsEmpty(filter.Exchange))
+                {
+                    executionFilterProto.Exchange = filter.Exchange;
+                }
+                if (!Util.StringIsEmpty(filter.Side))
+                {
+                    executionFilterProto.Side = filter.Side;
+                }
+                if (filter.LastNDays != int.MaxValue)
+                {
+                    executionFilterProto.LastNDays = filter.LastNDays;
+                }
+                if (filter.SpecificDates != null && filter.SpecificDates.Any())
+                {
+                    executionFilterProto.SpecificDates.AddRange(filter.SpecificDates);
+                }
+
+                // execution request
+                IBApi.protobuf.ExecutionRequest executionRequestProto = new IBApi.protobuf.ExecutionRequest();
+                if (reqId != int.MaxValue) 
+                {
+                    executionRequestProto.ReqId = reqId;
+                }
+                executionRequestProto.ExecutionFilter = executionFilterProto;
+
+                paramsList.AddParameter(OutgoingMessages.RequestExecutions, serverVersion);
+                paramsList.AddParameter(executionRequestProto.ToByteArray());
             }
             catch (EClientException e)
             {
@@ -1481,7 +1581,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestFundamentalData);
+                paramsList.AddParameter(OutgoingMessages.RequestFundamentalData, serverVersion);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(reqId);
 
@@ -1527,7 +1627,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestGlobalCancel);
+            paramsList.AddParameter(OutgoingMessages.RequestGlobalCancel, serverVersion);
             if (serverVersion < MinServerVer.MIN_SERVER_VER_CME_TAGGING_FIELDS)
             {
                 paramsList.AddParameter(VERSION);
@@ -1597,7 +1697,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestHistoricalData);
+                paramsList.AddParameter(OutgoingMessages.RequestHistoricalData, serverVersion);
                 if (serverVersion < MinServerVer.SYNT_REALTIME_BARS) paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(tickerId);
                 if (serverVersion >= MinServerVer.TRADING_CLASS) paramsList.AddParameter(contract.ConId);
@@ -1667,7 +1767,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestIds);
+            paramsList.AddParameter(OutgoingMessages.RequestIds, serverVersion);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(numIds);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_GENERIC);
@@ -1684,7 +1784,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestManagedAccounts);
+            paramsList.AddParameter(OutgoingMessages.RequestManagedAccounts, serverVersion);
             paramsList.AddParameter(VERSION);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_GENERIC);
         }
@@ -1728,7 +1828,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestMarketData);
+                paramsList.AddParameter(OutgoingMessages.RequestMarketData, serverVersion);
                 paramsList.AddParameter(version);
                 paramsList.AddParameter(tickerId);
                 if (serverVersion >= MinServerVer.CONTRACT_CONID) paramsList.AddParameter(contract.ConId);
@@ -1810,7 +1910,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestMarketDataType);
+            paramsList.AddParameter(OutgoingMessages.RequestMarketDataType, serverVersion);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(marketDataType);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQMARKETDATATYPE);
@@ -1837,7 +1937,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestMarketDepth);
+                paramsList.AddParameter(OutgoingMessages.RequestMarketDepth, serverVersion);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(tickerId);
                 // paramsList.AddParameter contract fields
@@ -1879,7 +1979,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestNewsBulletins);
+            paramsList.AddParameter(OutgoingMessages.RequestNewsBulletins, serverVersion);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(allMessages);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_GENERIC);
@@ -1896,7 +1996,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestOpenOrders);
+            paramsList.AddParameter(OutgoingMessages.RequestOpenOrders, serverVersion);
             paramsList.AddParameter(VERSION);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_OORDER);
         }
@@ -1914,7 +2014,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestPositions);
+            paramsList.AddParameter(OutgoingMessages.RequestPositions, serverVersion);
             paramsList.AddParameter(VERSION);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQPOSITIONS);
         }
@@ -1945,7 +2045,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestRealTimeBars);
+                paramsList.AddParameter(OutgoingMessages.RequestRealTimeBars, serverVersion);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(tickerId);
                 // paramsList.AddParameter contract fields
@@ -1988,7 +2088,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestScannerParameters);
+            paramsList.AddParameter(OutgoingMessages.RequestScannerParameters, serverVersion);
             paramsList.AddParameter(VERSION);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQSCANNERPARAMETERS);
         }
@@ -2012,7 +2112,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestScannerSubscription);
+                paramsList.AddParameter(OutgoingMessages.RequestScannerSubscription, serverVersion);
                 if (serverVersion < MinServerVer.SCANNER_GENERIC_OPTS) paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(reqId);
                 paramsList.AddParameterMax(subscription.NumberOfRows);
@@ -2074,7 +2174,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.ChangeServerLog);
+            paramsList.AddParameter(OutgoingMessages.ChangeServerLog, serverVersion);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(logLevel);
 
@@ -2100,7 +2200,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.VerifyRequest);
+                paramsList.AddParameter(OutgoingMessages.VerifyRequest, serverVersion);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(apiName);
                 paramsList.AddParameter(apiVersion);
@@ -2128,7 +2228,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.VerifyMessage);
+                paramsList.AddParameter(OutgoingMessages.VerifyMessage, serverVersion);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(apiData);
             }
@@ -2160,7 +2260,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.VerifyAndAuthRequest);
+                paramsList.AddParameter(OutgoingMessages.VerifyAndAuthRequest, serverVersion);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(apiName);
                 paramsList.AddParameter(apiVersion);
@@ -2189,7 +2289,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.VerifyAndAuthMessage);
+                paramsList.AddParameter(OutgoingMessages.VerifyAndAuthMessage, serverVersion);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(apiData);
                 paramsList.AddParameter(xyzResponse);
@@ -2216,7 +2316,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.QueryDisplayGroups);
+            paramsList.AddParameter(OutgoingMessages.QueryDisplayGroups, serverVersion);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(requestId);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_QUERYDISPLAYGROUPS);
@@ -2236,7 +2336,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.SubscribeToGroupEvents);
+            paramsList.AddParameter(OutgoingMessages.SubscribeToGroupEvents, serverVersion);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(requestId);
             paramsList.AddParameter(groupId);
@@ -2263,7 +2363,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.UpdateDisplayGroup);
+                paramsList.AddParameter(OutgoingMessages.UpdateDisplayGroup, serverVersion);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(requestId);
                 paramsList.AddParameter(contractInfo);
@@ -2289,7 +2389,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.UnsubscribeFromGroupEvents);
+            paramsList.AddParameter(OutgoingMessages.UnsubscribeFromGroupEvents, serverVersion);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(requestId);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_UNSUBSCRIBEFROMGROUPEVENTS);
@@ -2314,7 +2414,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestPositionsMulti);
+                paramsList.AddParameter(OutgoingMessages.RequestPositionsMulti, serverVersion);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(requestId);
                 paramsList.AddParameter(account);
@@ -2343,7 +2443,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.CancelPositionsMulti);
+            paramsList.AddParameter(OutgoingMessages.CancelPositionsMulti, serverVersion);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(requestId);
             CloseAndSend(requestId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANPOSITIONSMULTI);
@@ -2368,7 +2468,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestAccountUpdatesMulti);
+                paramsList.AddParameter(OutgoingMessages.RequestAccountUpdatesMulti, serverVersion);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(requestId);
                 paramsList.AddParameter(account);
@@ -2398,7 +2498,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.CancelAccountUpdatesMulti);
+            paramsList.AddParameter(OutgoingMessages.CancelAccountUpdatesMulti, serverVersion);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(requestId);
             CloseAndSend(requestId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANACCOUNTUPDATESMULTI);
@@ -2423,7 +2523,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestSecurityDefinitionOptionalParameters);
+                paramsList.AddParameter(OutgoingMessages.RequestSecurityDefinitionOptionalParameters, serverVersion);
                 paramsList.AddParameter(reqId);
                 paramsList.AddParameter(underlyingSymbol);
                 paramsList.AddParameter(futFopExchange);
@@ -2451,7 +2551,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestSoftDollarTiers);
+            paramsList.AddParameter(OutgoingMessages.RequestSoftDollarTiers, serverVersion);
             paramsList.AddParameter(reqId);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQSOFTDOLLARTIERS);
         }
@@ -2468,7 +2568,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestFamilyCodes);
+            paramsList.AddParameter(OutgoingMessages.RequestFamilyCodes, serverVersion);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQFAMILYCODES);
         }
 
@@ -2488,7 +2588,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestMatchingSymbols);
+                paramsList.AddParameter(OutgoingMessages.RequestMatchingSymbols, serverVersion);
                 paramsList.AddParameter(reqId);
                 paramsList.AddParameter(pattern);
             }
@@ -2513,7 +2613,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestMktDepthExchanges);
+            paramsList.AddParameter(OutgoingMessages.RequestMktDepthExchanges, serverVersion);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQMKTDEPTHEXCHANGES);
         }
 
@@ -2533,7 +2633,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestSmartComponents);
+                paramsList.AddParameter(OutgoingMessages.RequestSmartComponents, serverVersion);
                 paramsList.AddParameter(reqId);
                 paramsList.AddParameter(bboExchange);
             }
@@ -2558,7 +2658,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestNewsProviders);
+            paramsList.AddParameter(OutgoingMessages.RequestNewsProviders, serverVersion);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQNEWSPROVIDERS);
         }
 
@@ -2580,7 +2680,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestNewsArticle);
+                paramsList.AddParameter(OutgoingMessages.RequestNewsArticle, serverVersion);
                 paramsList.AddParameter(requestId);
                 paramsList.AddParameter(providerCode);
                 paramsList.AddParameter(articleId);
@@ -2616,7 +2716,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestHistoricalNews);
+                paramsList.AddParameter(OutgoingMessages.RequestHistoricalNews, serverVersion);
                 paramsList.AddParameter(requestId);
                 paramsList.AddParameter(conId);
                 paramsList.AddParameter(providerCodes);
@@ -2653,7 +2753,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestHeadTimestamp);
+                paramsList.AddParameter(OutgoingMessages.RequestHeadTimestamp, serverVersion);
                 paramsList.AddParameter(tickerId);
                 paramsList.AddParameter(contract);
                 paramsList.AddParameter(useRTH);
@@ -2681,7 +2781,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.CancelHeadTimestamp);
+            paramsList.AddParameter(OutgoingMessages.CancelHeadTimestamp, serverVersion);
             paramsList.AddParameter(tickerId);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELHEADTIMESTAMP);
         }
@@ -2705,7 +2805,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.RequestHistogramData);
+                paramsList.AddParameter(OutgoingMessages.RequestHistogramData, serverVersion);
                 paramsList.AddParameter(tickerId);
                 paramsList.AddParameter(contract);
                 paramsList.AddParameter(useRTH);
@@ -2733,7 +2833,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.CancelHistogramData);
+            paramsList.AddParameter(OutgoingMessages.CancelHistogramData, serverVersion);
             paramsList.AddParameter(tickerId);
 
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELHISTOGRAMDATA);
@@ -2754,7 +2854,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestMarketRule);
+            paramsList.AddParameter(OutgoingMessages.RequestMarketRule, serverVersion);
             paramsList.AddParameter(marketRuleId);
 
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQMARKETRULE);
@@ -2775,7 +2875,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.ReqPnL);
+                paramsList.AddParameter(OutgoingMessages.ReqPnL, serverVersion);
                 paramsList.AddParameter(reqId);
                 paramsList.AddParameter(account);
                 paramsList.AddParameter(modelCode);
@@ -2801,7 +2901,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.CancelPnL);
+            paramsList.AddParameter(OutgoingMessages.CancelPnL, serverVersion);
             paramsList.AddParameter(reqId);
 
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELPNL);
@@ -2825,7 +2925,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.ReqPnLSingle);
+                paramsList.AddParameter(OutgoingMessages.ReqPnLSingle, serverVersion);
                 paramsList.AddParameter(reqId);
                 paramsList.AddParameter(account);
                 paramsList.AddParameter(modelCode);
@@ -2852,7 +2952,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.CancelPnLSingle);
+            paramsList.AddParameter(OutgoingMessages.CancelPnLSingle, serverVersion);
             paramsList.AddParameter(reqId);
 
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQPNLSINGLE);
@@ -2882,7 +2982,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.ReqHistoricalTicks);
+                paramsList.AddParameter(OutgoingMessages.ReqHistoricalTicks, serverVersion);
                 paramsList.AddParameter(reqId);
                 paramsList.AddParameter(contract);
                 paramsList.AddParameter(startDateTime);
@@ -2916,7 +3016,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.ReqWshMetaData);
+                paramsList.AddParameter(OutgoingMessages.ReqWshMetaData, serverVersion);
                 paramsList.AddParameter(reqId);
             }
             catch (EClientException e)
@@ -2940,7 +3040,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.CancelWshMetaData);
+            paramsList.AddParameter(OutgoingMessages.CancelWshMetaData, serverVersion);
             paramsList.AddParameter(reqId);
 
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CAN_WSH_META_DATA);
@@ -2979,7 +3079,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.ReqWshEventData);
+                paramsList.AddParameter(OutgoingMessages.ReqWshEventData, serverVersion);
                 paramsList.AddParameter(reqId);
                 paramsList.AddParameter(wshEventData.ConId);
 
@@ -3019,7 +3119,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.CancelWshEventData);
+            paramsList.AddParameter(OutgoingMessages.CancelWshEventData, serverVersion);
             paramsList.AddParameter(reqId);
 
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CAN_WSH_EVENT_DATA);
@@ -3039,7 +3139,7 @@ namespace IBApi
 
             try
             {
-                paramsList.AddParameter(OutgoingMessages.ReqUserInfo);
+                paramsList.AddParameter(OutgoingMessages.ReqUserInfo, serverVersion);
                 paramsList.AddParameter(reqId);
             }
             catch (EClientException e)
@@ -3063,7 +3163,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            paramsList.AddParameter(OutgoingMessages.RequestCurrentTimeInMillis);
+            paramsList.AddParameter(OutgoingMessages.RequestCurrentTimeInMillis, serverVersion);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCURRTIMEINMILLIS);
         }
 
@@ -3112,14 +3212,14 @@ namespace IBApi
 
         protected void ReportError(int reqId, long errorTime, int code, string message) => wrapper.error(reqId, errorTime, code, message, "");
 
-        protected void SendCancelRequest(OutgoingMessages msgType, int version, int reqId, CodeMsgPair errorMessage)
+        protected void SendCancelRequest(OutgoingMessages msgType, int version, int reqId, CodeMsgPair errorMessage, int serverVersion)
         {
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
             try
             {
-                paramsList.AddParameter(msgType);
+                paramsList.AddParameter(msgType, serverVersion);
                 paramsList.AddParameter(version);
                 paramsList.AddParameter(reqId);
             }
@@ -3140,14 +3240,14 @@ namespace IBApi
             }
         }
 
-        protected void SendCancelRequest(OutgoingMessages msgType, int version, CodeMsgPair errorMessage)
+        protected void SendCancelRequest(OutgoingMessages msgType, int version, CodeMsgPair errorMessage, int serverVersion)
         {
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
             try
             {
-                paramsList.AddParameter(msgType);
+                paramsList.AddParameter(msgType, serverVersion);
                 paramsList.AddParameter(version);
             }
             catch (EClientException e)

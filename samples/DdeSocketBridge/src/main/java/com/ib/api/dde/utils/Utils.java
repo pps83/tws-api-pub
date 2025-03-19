@@ -426,7 +426,8 @@ public class Utils {
                 for (int i = 0; i < maxIndexX; i++) {
                     int itemLength = 0;
                     if (i < table.get(j).size()) {
-                        itemLength = table.get(j).get(i).length();
+                        byte[] item = table.get(j).get(i).getBytes();
+                        itemLength = (byte)(item.length);
                     }
                     totalLength ++; // length of item (1 byte)
                     totalLength += itemLength; // item
@@ -439,8 +440,8 @@ public class Utils {
                     byte itemLength = (byte)"".length();
                     byte[] item = "".getBytes();
                     if (i < table.get(j).size()) {
-                        itemLength = (byte)(table.get(j).get(i).length());
                         item = table.get(j).get(i).getBytes();
+                        itemLength = (byte)(item.length);
                     }
                     if (itemLength == 0) {
                         out.write((byte)0); // empty item

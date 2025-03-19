@@ -1029,7 +1029,7 @@ Private Sub CalculateImpliedVolatility_Click()
             And tickerDataTable(index, Col_CALCIMPLVOLSTATUS).value <> STR_CALCULATED Then
             
             ' create contract
-            Dim lContractInfo As TWSLib.IContract
+            Dim lContractInfo As TwsLib.IContract
             Set lContractInfo = Api.Tws.createContract()
 
             ' fill contract structure
@@ -1080,7 +1080,7 @@ Private Sub CalculateOptionPrice_Click()
             And tickerDataTable(id, Col_CALCOPTPRICESTATUS).value <> STR_CALCULATED Then
 
             ' create contract
-            Dim lContractInfo As TWSLib.IContract
+            Dim lContractInfo As TwsLib.IContract
             Set lContractInfo = Api.Tws.createContract()
 
             ' fill contract structure
@@ -1356,7 +1356,7 @@ Sub RequestMarketData_Click()
         If contractTable(id, Col_SECTYPE).value <> STR_EMPTY Or contractTable(id, Col_CONID).value <> STR_EMPTY Then
 
             ' create contract
-            Dim lContractInfo As TWSLib.IContract
+            Dim lContractInfo As TwsLib.IContract
             Set lContractInfo = Api.Tws.createContract()
 
             ' fill contract structure
@@ -1419,7 +1419,7 @@ Sub RequestMarketData_Click()
             End With
             
             ' mkt data options
-            Dim mktDataOptions As TWSLib.ITagValueList
+            Dim mktDataOptions As TwsLib.ITagValueList
             Set mktDataOptions = Api.Tws.createTagValueList()
             
             Api.Tws.reqMktDataEx id + ID_TICKERS, lContractInfo, genericTickList, Snapshot.value, False, mktDataOptions

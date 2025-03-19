@@ -276,7 +276,6 @@ class TestApp(TestWrapper, TestClient):
             #self.linkingOperations()
             #self.financialAdvisorOperations()
             self.orderOperations_req()
-            #self.orderOperations_cancel()
             #self.rerouteCFDOperations()
             #self.marketRuleOperations()
             #self.pnlOperations_req()
@@ -325,7 +324,6 @@ class TestApp(TestWrapper, TestClient):
     @iswrapper
     # ! [error]
     def error(self, reqId: TickerId, errorTime: int, errorCode: int, errorString: str, advancedOrderRejectJson = ""):
-        super().error(reqId, errorTime, errorCode, errorString, advancedOrderRejectJson)
         errorTimeStr = getTimeStrFromMillis(errorTime)
         if advancedOrderRejectJson:
             print("Error. Id:", reqId, "Time:", errorTimeStr, "Code:", errorCode, "Msg:", errorString, "AdvancedOrderRejectJson:", advancedOrderRejectJson)
@@ -1866,7 +1864,12 @@ class TestApp(TestWrapper, TestClient):
 
         # Request the day's executions
         # ! [reqexecutions]
-        self.reqExecutions(10001, ExecutionFilter())
+        executionFilter1 = ExecutionFilter()
+        executionFilter1.lastNDays = 7
+        self.reqExecutions(10001, executionFilter1)
+        executionFilter2 = ExecutionFilter()
+        executionFilter2.specificDates = {20250312, 20250306};
+        self.reqExecutions(10002, executionFilter2)
         # ! [reqexecutions]
         
         # Requesting completed orders
@@ -1978,7 +1981,7 @@ class TestApp(TestWrapper, TestClient):
     # ! [execdetails]
     def execDetails(self, reqId: int, contract: Contract, execution: Execution):
         super().execDetails(reqId, contract, execution)
-        print("ExecDetails. ReqId:", reqId, "Symbol:", contract.symbol, "SecType:", contract.secType, "Currency:", contract.currency, execution)
+        print("ExecDetails. ReqId:", reqId, "Contract - ", contract, "Execution - ", execution)
     # ! [execdetails]
 
     @iswrapper

@@ -5,6 +5,7 @@
 #ifndef TWS_API_CLIENT_EXECUTION_H
 #define TWS_API_CLIENT_EXECUTION_H
 
+#include <list>  
 #include <string>
 #include "Decimal.h"
 
@@ -61,6 +62,8 @@ struct ExecutionFilter
 	std::string	m_secType;
 	std::string	m_exchange;
 	std::string	m_side;
+	int         m_lastNDays = UNSET_INTEGER;
+	std::list<long> m_specificDates;
 };
 
 #endif // execution_def

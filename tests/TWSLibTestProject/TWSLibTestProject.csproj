@@ -62,6 +62,10 @@
       <Project>{44541143-0ca2-43a9-92a6-acc174ce7061}</Project>
       <Name>TWSLib</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\source\csharpclient\client\CSharpAPI.csproj">
+      <Project>{4b0985f5-eb08-4c7a-9bb1-fec7abe9550c}</Project>
+      <Name>CSharpAPI</Name>
+    </ProjectReference>
   </ItemGroup>
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">

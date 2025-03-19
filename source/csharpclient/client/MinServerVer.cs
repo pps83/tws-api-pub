@@ -152,5 +152,7 @@ namespace IBApi
         public const int MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS = 197;
         public const int MIN_SERVER_VER_SUBMITTER = 198;
         public const int MIN_SERVER_VER_IMBALANCE_ONLY = 199;
+        public const int MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS = 200;
+        public const int MIN_SERVER_VER_PROTOBUF = 201;
     }
 }

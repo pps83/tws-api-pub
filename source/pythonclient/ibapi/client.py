@@ -114,6 +114,7 @@ from ibapi.server_versions import (
     MIN_SERVER_VER_REQ_MATCHING_SYMBOLS,
     MIN_SERVER_VER_WSHE_CALENDAR,
     MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS,
+    MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS_DATE,
     MIN_SERVER_VER_USER_INFO,
     MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS,
     MIN_SERVER_VER_CUSTOMER_ACCOUNT,
@@ -123,7 +124,9 @@ from ibapi.server_versions import (
     MIN_SERVER_VER_UNDO_RFQ_FIELDS,
     MIN_SERVER_VER_CME_TAGGING_FIELDS,
     MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS,
-    MIN_SERVER_VER_IMBALANCE_ONLY
+    MIN_SERVER_VER_IMBALANCE_ONLY,
+    MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS,
+    MIN_SERVER_VER_PROTOBUF
 )
 
 from ibapi.utils import ClientException, log_
@@ -137,6 +140,11 @@ from ibapi.utils import (
 )
 from ibapi.errors import INVALID_SYMBOL
 from ibapi.utils import isAsciiPrintable
+from ibapi.common import PROTOBUF_MSG_ID
+
+from protobuf.ComboLeg_pb2 import ComboLeg as ComboLegProto
+from protobuf.ExecutionFilter_pb2 import ExecutionFilter as ExecutionFilterProto
+from protobuf.ExecutionRequest_pb2 import ExecutionRequest as ExecutionRequestProto
 
 # TODO: use pylint
 
@@ -191,8 +199,14 @@ class EClient(object):
         self.connState = connState
         logger.debug(f"{id(self)} connState: {_connState} -> {self.connState}")
 
-    def sendMsg(self, msg):
-        full_msg = comm.make_msg(msg)
+    def sendMsgProtoBuf(self, msgId: int, msg: bytes):
+        full_msg = comm.make_msg_proto(msgId, msg)
+        logger.info("%s %s %s", "SENDING", current_fn_name(1), full_msg)
+        self.conn.sendMsg(full_msg)
+
+    def sendMsg(self, msgId:int, msg: str):
+        useRawIntMsgId = self.serverVersion() >= MIN_SERVER_VER_PROTOBUF
+        full_msg = comm.make_msg(msgId, useRawIntMsgId, msg)
         logger.info("%s %s %s", "SENDING", current_fn_name(1), full_msg)
         self.conn.sendMsg(full_msg)
 
@@ -221,6 +235,9 @@ class EClient(object):
                 self.optCapab.encode(sys.stdout.encoding, errors="ignore").decode(sys.stdout.encoding),
             )
 
+    def useProtoBuf(self, msgId: int) -> bool:
+        return self.serverVersion() >= MIN_SERVER_VER_PROTOBUF and msgId in PROTOBUF_MSG_IDS
+
     def startApi(self):
         """Initiates the message exchange between the client application and
         the TWS/IB Gateway."""
@@ -234,7 +251,7 @@ class EClient(object):
         try:
             VERSION = 2
 
-            msg = f"{make_field(OUT.START_API)}{make_field(VERSION)}{make_field(self.clientId)}"
+            msg = f"{make_field(VERSION)}{make_field(self.clientId)}"
 
             if self.serverVersion() >= MIN_SERVER_VER_OPTIONAL_CAPABILITIES:
                 msg += make_field(self.optCapab if self.optCapab is not None else "")
@@ -243,7 +260,7 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.START_API, msg)
 
     def connect(self, host, port, clientId):
         """This function must be called before any other. There is no
@@ -288,7 +305,7 @@ class EClient(object):
                 v100version = v100version + " " + self.connectOptions
 
             # v100version = "v%d..%d" % (MIN_CLIENT_VER, 101)
-            msg = comm.make_msg(v100version)
+            msg = comm.make_initial_msg(v100version)
             logger.debug("msg %s", msg)
             msg2 = str.encode(v100prefix, "ascii") + msg
             logger.debug("REQUEST %s", msg2)
@@ -299,7 +316,7 @@ class EClient(object):
 
             # sometimes I get news before the server version, thus the loop
             while len(fields) != 2:
-                self.decoder.interpret(fields)
+                self.decoder.interpret(fields, 0)
                 buf = self.conn.recvMsg()
                 if not self.conn.isConnected():
                     # recvMsg() triggers disconnect() where there's a socket.error or 0 length buffer
@@ -400,9 +417,25 @@ class EClient(object):
                         logger.debug("queue.get: empty")
                         self.msgLoopTmo()
                     else:
-                        fields = comm.read_fields(text)
-                        logger.debug("fields %s", fields)
-                        self.decoder.interpret(fields)
+
+                        if self.serverVersion() >= MIN_SERVER_VER_PROTOBUF:
+                            sMsgId = text[:4]
+                            msgId = int.from_bytes(sMsgId)  
+                            text = text[4:]
+                        else:
+                            sMsgId = text[:text.index(b"\0")]
+                            text = text[text.index(b"\0") + len(b"\0"):]
+                            msgId = int(sMsgId)
+
+                        if msgId > PROTOBUF_MSG_ID:
+                            msgId -= PROTOBUF_MSG_ID
+                            logger.debug("msgId: %d, protobuf: %s", msgId, text)
+                            self.decoder.processProtoBuf(text, msgId)
+                        else:
+                            fields = comm.read_fields(text)
+                            logger.debug("msgId: %d, fields: %s", msgId, fields)
+                            self.decoder.interpret(fields, msgId)
+
                         self.msgLoopRec()
                 except (KeyboardInterrupt, SystemExit):
                     logger.info("detected KeyboardInterrupt, SystemExit")
@@ -428,9 +461,9 @@ class EClient(object):
 
         VERSION = 1
 
-        msg = f"{make_field(OUT.REQ_CURRENT_TIME)}{make_field(VERSION)}"
+        msg = f"{make_field(VERSION)}"
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_CURRENT_TIME, msg)
 
     def serverVersion(self):
         """Returns the version of the TWS instance to which the API application is connected."""
@@ -449,9 +482,9 @@ class EClient(object):
 
         VERSION = 1
 
-        msg = f"{make_field(OUT.SET_SERVER_LOGLEVEL)}{make_field(VERSION)}{make_field(logLevel)}"
+        msg = f"{make_field(VERSION)}{make_field(logLevel)}"
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.SET_SERVER_LOGLEVEL, msg)
 
     def twsConnectionTime(self):
         """Returns the time the API application made a connection to TWS."""
@@ -535,7 +568,6 @@ class EClient(object):
             # send req mkt data msg
             flds = []
             flds += [
-                make_field(OUT.REQ_MKT_DATA),
                 make_field(VERSION),
                 make_field(reqId),
             ]
@@ -617,7 +649,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_MKT_DATA, msg)
 
     def cancelMktData(self, reqId: TickerId):
         """After calling this function, market data for the specified id
@@ -637,13 +669,12 @@ class EClient(object):
         # send req mkt data msg
         flds = []
         flds += [
-            make_field(OUT.CANCEL_MKT_DATA),
             make_field(VERSION),
             make_field(reqId),
         ]
 
         msg = "".join(flds)
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_MKT_DATA, msg)
 
     def reqMarketDataType(self, marketDataType: int):
         """The API can receive frozen market data from Trader
@@ -677,13 +708,12 @@ class EClient(object):
         # send req mkt data msg
         flds = []
         flds += [
-            make_field(OUT.REQ_MARKET_DATA_TYPE),
             make_field(VERSION),
             make_field(marketDataType),
         ]
 
         msg = "".join(flds)
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_MARKET_DATA_TYPE, msg)
 
     def reqSmartComponents(self, reqId: int, bboExchange: str):
         self.logRequest(current_fn_name(), vars())
@@ -703,8 +733,7 @@ class EClient(object):
 
         try:
             msg = (
-                make_field(OUT.REQ_SMART_COMPONENTS)
-                + make_field(reqId)
+                make_field(reqId)
                 + make_field(bboExchange)
             )
 
@@ -712,7 +741,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_SMART_COMPONENTS, msg)
 
     def reqMarketRule(self, marketRuleId: int):
         self.logRequest(current_fn_name(), vars())
@@ -730,9 +759,9 @@ class EClient(object):
             )
             return
 
-        msg = make_field(OUT.REQ_MARKET_RULE) + make_field(marketRuleId)
+        msg = make_field(marketRuleId)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_MARKET_RULE, msg)
 
     def reqTickByTickData(
         self,
@@ -770,8 +799,7 @@ class EClient(object):
 
         try:
             msg = (
-                make_field(OUT.REQ_TICK_BY_TICK_DATA)
-                + make_field(reqId)
+                make_field(reqId)
                 + make_field(contract.conId)
                 + make_field(contract.symbol)
                 + make_field(contract.secType)
@@ -794,7 +822,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_TICK_BY_TICK_DATA, msg)
 
     def cancelTickByTickData(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -812,9 +840,9 @@ class EClient(object):
             )
             return
 
-        msg = make_field(OUT.CANCEL_TICK_BY_TICK_DATA) + make_field(reqId)
+        msg = make_field(reqId)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_TICK_BY_TICK_DATA, msg)
 
     ##########################################################################
     # Options
@@ -870,7 +898,6 @@ class EClient(object):
             # send req mkt data msg
             flds = []
             flds += [
-                make_field(OUT.REQ_CALC_IMPLIED_VOLAT),
                 make_field(VERSION),
                 make_field(reqId),
                 # send contract fields
@@ -906,7 +933,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_CALC_IMPLIED_VOLAT, msg)
 
     def cancelCalculateImpliedVolatility(self, reqId: TickerId):
         """Call this function to cancel a request to calculate
@@ -933,12 +960,11 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-            make_field(OUT.CANCEL_CALC_IMPLIED_VOLAT)
-            + make_field(VERSION)
+            make_field(VERSION)
             + make_field(reqId)
         )
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_CALC_IMPLIED_VOLAT, msg)
 
     def calculateOptionPrice(
         self,
@@ -989,7 +1015,6 @@ class EClient(object):
             # send req mkt data msg
             flds = []
             flds += [
-                make_field(OUT.REQ_CALC_OPTION_PRICE),
                 make_field(VERSION),
                 make_field(reqId),
                 # send contract fields
@@ -1025,7 +1050,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_CALC_OPTION_PRICE, msg)
 
     def cancelCalculateOptionPrice(self, reqId: TickerId):
         """Call this function to cancel a request to calculate the option
@@ -1052,12 +1077,11 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-            make_field(OUT.CANCEL_CALC_OPTION_PRICE)
-            + make_field(VERSION)
+            make_field(VERSION)
             + make_field(reqId)
         )
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_CALC_OPTION_PRICE, msg)
 
     def exerciseOptions(
         self,
@@ -1146,7 +1170,6 @@ class EClient(object):
             # send req mkt data msg
             fields = []
             fields += [
-                make_field(OUT.EXERCISE_OPTIONS),
                 make_field(VERSION),
                 make_field(reqId),
             ]
@@ -1195,7 +1218,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.EXERCISE_OPTIONS, msg)
 
     #########################################################################
     # Orders
@@ -1697,7 +1720,6 @@ class EClient(object):
 
             # send place order msg
             flds = []
-            flds += [make_field(OUT.PLACE_ORDER)]
 
             if self.serverVersion() < MIN_SERVER_VER_ORDER_CONTAINER:
                 flds += [make_field(VERSION)]
@@ -2142,7 +2164,7 @@ class EClient(object):
             self.wrapper.error(orderId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.PLACE_ORDER, msg)
 
     def cancelOrder(self, orderId: OrderId, orderCancel: OrderCancel):
         """Call this function to cancel an order.
@@ -2184,7 +2206,6 @@ class EClient(object):
             VERSION = 1
 
             flds = []
-            flds += [make_field(OUT.CANCEL_ORDER)]
             if self.serverVersion() < MIN_SERVER_VER_CME_TAGGING_FIELDS:
                 flds += [make_field(VERSION)]
             flds += [make_field(orderId)]
@@ -2207,7 +2228,7 @@ class EClient(object):
             self.wrapper.error(orderId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_ORDER, msg)
 
     def reqOpenOrders(self):
         """Call this function to request the open orders that were
@@ -2227,9 +2248,9 @@ class EClient(object):
 
         VERSION = 1
 
-        msg = make_field(OUT.REQ_OPEN_ORDERS) + make_field(VERSION)
+        msg = make_field(VERSION)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_OPEN_ORDERS, msg)
 
     def reqAutoOpenOrders(self, bAutoBind: bool):
         """Call this function to request that newly created TWS orders
@@ -2252,12 +2273,11 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-            make_field(OUT.REQ_AUTO_OPEN_ORDERS)
-            + make_field(VERSION)
+            make_field(VERSION)
             + make_field(bAutoBind)
         )
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_AUTO_OPEN_ORDERS, msg)
 
     def reqAllOpenOrders(self):
         """Call this function to request the open orders placed from all
@@ -2275,9 +2295,9 @@ class EClient(object):
 
         VERSION = 1
 
-        msg = make_field(OUT.REQ_ALL_OPEN_ORDERS) + make_field(VERSION)
+        msg = make_field(VERSION)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_ALL_OPEN_ORDERS, msg)
 
     def reqGlobalCancel(self, orderCancel: OrderCancel):
         """Use this function to cancel all open orders globally. It
@@ -2307,7 +2327,6 @@ class EClient(object):
             VERSION = 1
 
             flds = []
-            flds += [make_field(OUT.REQ_GLOBAL_CANCEL)]
             if self.serverVersion() < MIN_SERVER_VER_CME_TAGGING_FIELDS:
                 flds += [make_field(VERSION)]
 
@@ -2321,7 +2340,7 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_GLOBAL_CANCEL, msg)
 
     def reqIds(self, numIds: int):
         """Call this function to request from TWS the next valid ID that
@@ -2340,9 +2359,9 @@ class EClient(object):
 
         VERSION = 1
 
-        msg = make_field(OUT.REQ_IDS) + make_field(VERSION) + make_field(numIds)
+        msg = make_field(VERSION) + make_field(numIds)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_IDS, msg)
 
     #########################################################################
     # Account and Portfolio
@@ -2370,7 +2389,6 @@ class EClient(object):
 
             flds = []
             flds += [
-                make_field(OUT.REQ_ACCT_DATA),
                 make_field(VERSION),
                 make_field(subscribe),  # TRUE = subscribe, FALSE = unsubscribe.
                 make_field(acctCode),
@@ -2382,7 +2400,7 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_ACCT_DATA, msg)
 
     def reqAccountSummary(self, reqId: int, groupName: str, tags: str):
         """Call this method to request and keep up to date the data that appears
@@ -2449,8 +2467,7 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                make_field(OUT.REQ_ACCOUNT_SUMMARY)
-                + make_field(VERSION)
+                make_field(VERSION)
                 + make_field(reqId)
                 + make_field(groupName)
                 + make_field(tags)
@@ -2460,7 +2477,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_ACCOUNT_SUMMARY, msg)
 
     def cancelAccountSummary(self, reqId: int):
         """Cancels the request for Account Window Summary tab data.
@@ -2476,12 +2493,11 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-            make_field(OUT.CANCEL_ACCOUNT_SUMMARY)
-            + make_field(VERSION)
+            make_field(VERSION)
             + make_field(reqId)
         )
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_ACCOUNT_SUMMARY, msg)
 
     def reqPositions(self):
         """Requests real-time position data for all accounts."""
@@ -2503,9 +2519,9 @@ class EClient(object):
 
         VERSION = 1
 
-        msg = make_field(OUT.REQ_POSITIONS) + make_field(VERSION)
+        msg = make_field(VERSION)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_POSITIONS, msg)
 
     def cancelPositions(self):
         """Cancels real-time position updates."""
@@ -2527,9 +2543,9 @@ class EClient(object):
 
         VERSION = 1
 
-        msg = make_field(OUT.CANCEL_POSITIONS) + make_field(VERSION)
+        msg = make_field(VERSION)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_POSITIONS, msg)
 
     def reqPositionsMulti(self, reqId: int, account: str, modelCode: str):
         """Requests positions for account and/or model.
@@ -2555,8 +2571,7 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                make_field(OUT.REQ_POSITIONS_MULTI)
-                + make_field(VERSION)
+                make_field(VERSION)
                 + make_field(reqId)
                 + make_field(account)
                 + make_field(modelCode)
@@ -2566,7 +2581,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_POSITIONS_MULTI, msg)
 
     def cancelPositionsMulti(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -2588,11 +2603,10 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-            make_field(OUT.CANCEL_POSITIONS_MULTI)
-            + make_field(VERSION)
+            make_field(VERSION)
             + make_field(reqId)
         )
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_POSITIONS_MULTI, msg)
 
     def reqAccountUpdatesMulti(
         self, reqId: int, account: str, modelCode: str, ledgerAndNLV: bool
@@ -2619,8 +2633,7 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                make_field(OUT.REQ_ACCOUNT_UPDATES_MULTI)
-                + make_field(VERSION)
+                make_field(VERSION)
                 + make_field(reqId)
                 + make_field(account)
                 + make_field(modelCode)
@@ -2631,7 +2644,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_ACCOUNT_UPDATES_MULTI, msg)
 
     def cancelAccountUpdatesMulti(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -2653,11 +2666,10 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-            make_field(OUT.CANCEL_ACCOUNT_UPDATES_MULTI)
-            + make_field(VERSION)
+            make_field(VERSION)
             + make_field(reqId)
         )
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_ACCOUNT_UPDATES_MULTI, msg)
 
     #########################################################################
     # Daily PnL
@@ -2681,8 +2693,7 @@ class EClient(object):
 
         try:
             msg = (
-                make_field(OUT.REQ_PNL)
-                + make_field(reqId)
+                make_field(reqId)
                 + make_field(account)
                 + make_field(modelCode)
             )
@@ -2691,7 +2702,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_PNL, msg)
 
     def cancelPnL(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -2709,9 +2720,9 @@ class EClient(object):
             )
             return
 
-        msg = make_field(OUT.CANCEL_PNL) + make_field(reqId)
+        msg = make_field(reqId)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_PNL, msg)
 
     def reqPnLSingle(self, reqId: int, account: str, modelCode: str, conid: int):
         self.logRequest(current_fn_name(), vars())
@@ -2731,8 +2742,7 @@ class EClient(object):
 
         try:
             msg = (
-                make_field(OUT.REQ_PNL_SINGLE)
-                + make_field(reqId)
+                make_field(reqId)
                 + make_field(account)
                 + make_field(modelCode)
                 + make_field(conid)
@@ -2742,7 +2752,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_PNL_SINGLE, msg)
 
     def cancelPnLSingle(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -2760,9 +2770,9 @@ class EClient(object):
             )
             return
 
-        msg = make_field(OUT.CANCEL_PNL_SINGLE) + make_field(reqId)
+        msg = make_field(reqId)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_PNL_SINGLE, msg)
 
     #########################################################################
     # Executions
@@ -2782,19 +2792,40 @@ class EClient(object):
             reports are returned.
 
         NOTE: Time format must be 'yyyymmdd-hh:mm:ss' Eg: '20030702-14:55'"""
+        if (self.useProtoBuf(OUT.REQ_EXECUTIONS)):
+            self.reqExecutionsProtoBuf(reqId, execFilter);
+        else:
+            self.reqExecutionsNonProtoBuf(reqId, execFilter);
+
+    def reqExecutionsNonProtoBuf(self, reqId: int, execFilter: ExecutionFilter):
 
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
+        
+        
+        if self.serverVersion() < MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS:
+            if (
+                execFilter.lastNDays != UNSET_INTEGER
+                or execFilter.specificDates is not None 
+            ):
+                self.wrapper.error(
+                    reqId,
+                    currentTimeMillis(),
+                    UPDATE_TWS.code(),
+                    UPDATE_TWS.msg()
+                    + "  It does not support last N days and specific dates parameters",
+                )
+                return
 
         try:
             VERSION = 3
 
             # send req open orders msg
             flds = []
-            flds += [make_field(OUT.REQ_EXECUTIONS), make_field(VERSION)]
+            flds += [make_field(VERSION)]
 
             if self.serverVersion() >= MIN_SERVER_VER_EXECUTION_DATA_CHAIN:
                 flds += [
@@ -2811,6 +2842,23 @@ class EClient(object):
                 make_field(execFilter.exchange),
                 make_field(execFilter.side),
             ]
+            
+            if self.serverVersion() >= MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS:
+                flds += [
+                    make_field(execFilter.lastNDays),
+                ]
+                if execFilter.specificDates is not None :
+                    flds += [
+                        make_field(len(execFilter.specificDates)),
+                    ]
+                    for specificDate in execFilter.specificDates:
+                        flds += [
+                            make_field(specificDate),
+                        ]
+                else:
+                    flds += [
+                        make_field(0),
+                    ]
 
             msg = "".join(flds)
 
@@ -2818,7 +2866,38 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_EXECUTIONS, msg)
+
+    def reqExecutionsProtoBuf(self, reqId: int, execFilter: ExecutionFilter):
+        # execution filter
+        executionFilterProto = ExecutionFilterProto()
+        if execFilter.clientId != UNSET_INTEGER:
+            executionFilterProto.clientId = execFilter.clientId
+        if execFilter.acctCode:
+            executionFilterProto.acctCode = execFilter.acctCode
+        if execFilter.time:
+            executionFilterProto.time = execFilter.time
+        if execFilter.symbol:
+            executionFilterProto.symbol = execFilter.symbol
+        if execFilter.secType:
+            executionFilterProto.secType = execFilter.secType
+        if execFilter.exchange:
+            executionFilterProto.exchange = execFilter.exchange
+        if execFilter.side:
+            executionFilterProto.side = execFilter.side
+        if execFilter.lastNDays != UNSET_INTEGER:
+            executionFilterProto.lastNDays = execFilter.lastNDays
+        if execFilter.specificDates is not None:
+            executionFilterProto.specificDates.extend(execFilter.specificDates)
+
+        # execution request
+        executionRequestProto = ExecutionRequestProto()
+        if reqId != UNSET_INTEGER:
+            executionRequestProto.reqId = reqId
+        executionRequestProto.executionFilter.CopyFrom(executionFilterProto)
+        serializedString = executionRequestProto.SerializeToString()
+
+        self.sendMsgProtoBuf(OUT.REQ_EXECUTIONS + PROTOBUF_MSG_ID, serializedString)
 
     #########################################################################
     # Contract Details
@@ -2889,7 +2968,7 @@ class EClient(object):
 
             # send req mkt data msg
             flds = []
-            flds += [make_field(OUT.REQ_CONTRACT_DATA), make_field(VERSION)]
+            flds += [make_field(VERSION)]
 
             if self.serverVersion() >= MIN_SERVER_VER_CONTRACT_DATA_CHAIN:
                 flds += [
@@ -2947,7 +3026,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_CONTRACT_DATA, msg)
 
     #########################################################################
     # Market Depth
@@ -2970,9 +3049,7 @@ class EClient(object):
             )
             return
 
-        msg = make_field(OUT.REQ_MKT_DEPTH_EXCHANGES)
-
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_MKT_DEPTH_EXCHANGES, "")
 
     def reqMktDepth(
         self,
@@ -3046,7 +3123,6 @@ class EClient(object):
             # send req mkt depth msg
             flds = []
             flds += [
-                make_field(OUT.REQ_MKT_DEPTH),
                 make_field(VERSION),
                 make_field(reqId),
             ]
@@ -3100,7 +3176,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_MKT_DEPTH, msg)
 
     def cancelMktDepth(self, reqId: TickerId, isSmartDepth: bool):
         """After calling this function, market depth data for the specified id
@@ -3130,7 +3206,6 @@ class EClient(object):
         # send cancel mkt depth msg
         flds = []
         flds += [
-            make_field(OUT.CANCEL_MKT_DEPTH),
             make_field(VERSION),
             make_field(reqId),
         ]
@@ -3140,7 +3215,7 @@ class EClient(object):
 
         msg = "".join(flds)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_MKT_DEPTH, msg)
 
     #########################################################################
     # News Bulletins
@@ -3163,12 +3238,11 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-            make_field(OUT.REQ_NEWS_BULLETINS)
-            + make_field(VERSION)
+            make_field(VERSION)
             + make_field(allMsgs)
         )
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_NEWS_BULLETINS, msg)
 
     def cancelNewsBulletins(self):
         """Call this function to stop receiving news bulletins."""
@@ -3181,9 +3255,9 @@ class EClient(object):
 
         VERSION = 1
 
-        msg = make_field(OUT.CANCEL_NEWS_BULLETINS) + make_field(VERSION)
+        msg = make_field(VERSION)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_NEWS_BULLETINS, msg)
 
     #########################################################################
     # Financial Advisors
@@ -3203,9 +3277,9 @@ class EClient(object):
 
         VERSION = 1
 
-        msg = make_field(OUT.REQ_MANAGED_ACCTS) + make_field(VERSION)
+        msg = make_field(VERSION)
 
-        return self.sendMsg(msg)
+        return self.sendMsg(OUT.REQ_MANAGED_ACCTS, msg)
 
     def requestFA(self, faData: FaDataType):
         """Call this function to request FA configuration information from TWS.
@@ -3233,9 +3307,9 @@ class EClient(object):
 
         VERSION = 1
 
-        msg = make_field(OUT.REQ_FA) + make_field(VERSION) + make_field(int(faData))
+        msg = make_field(VERSION) + make_field(int(faData))
 
-        return self.sendMsg(msg)
+        return self.sendMsg(OUT.REQ_FA, msg)
 
     def replaceFA(self, reqId: TickerId, faData: FaDataType, cxml: str):
         """Call this function to modify FA configuration information from the
@@ -3263,8 +3337,7 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                make_field(OUT.REPLACE_FA)
-                + make_field(VERSION)
+                make_field(VERSION)
                 + make_field(int(faData))
                 + make_field(cxml)
             )
@@ -3276,7 +3349,7 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        return self.sendMsg(msg)
+        return self.sendMsg(OUT.REPLACE_FA, msg)
 
     #########################################################################
     # Historical Data
@@ -3383,9 +3456,6 @@ class EClient(object):
 
             # send req mkt data msg
             flds = []
-            flds += [
-                make_field(OUT.REQ_HISTORICAL_DATA),
-            ]
 
             if self.serverVersion() < MIN_SERVER_VER_SYNT_REALTIME_BARS:
                 flds += [
@@ -3461,7 +3531,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_HISTORICAL_DATA, msg)
 
     def cancelHistoricalData(self, reqId: TickerId):
         """Used if an internet disconnect has occurred or the results of a query
@@ -3479,12 +3549,11 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-            make_field(OUT.CANCEL_HISTORICAL_DATA)
-            + make_field(VERSION)
+            make_field(VERSION)
             + make_field(reqId)
         )
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_HISTORICAL_DATA, msg)
 
     # Note that formatData parameter affects intraday bars only
     # 1-day bars always return with date in YYYYMMDD format
@@ -3515,7 +3584,6 @@ class EClient(object):
         try:
             flds = []
             flds += [
-                make_field(OUT.REQ_HEAD_TIMESTAMP),
                 make_field(reqId),
                 make_field(contract.conId),
                 make_field(contract.symbol),
@@ -3541,7 +3609,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_HEAD_TIMESTAMP, msg)
 
     def cancelHeadTimeStamp(self, reqId: TickerId):
         self.logRequest(current_fn_name(), vars())
@@ -3560,10 +3628,10 @@ class EClient(object):
             return
 
         flds = []
-        flds += [make_field(OUT.CANCEL_HEAD_TIMESTAMP), make_field(reqId)]
+        flds += [make_field(reqId)]
 
         msg = "".join(flds)
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_HEAD_TIMESTAMP, msg)
 
     def reqHistogramData(
         self, tickerId: int, contract: Contract, useRTH: bool, timePeriod: str
@@ -3586,7 +3654,6 @@ class EClient(object):
         try:
             flds = []
             flds += [
-                make_field(OUT.REQ_HISTOGRAM_DATA),
                 make_field(tickerId),
                 make_field(contract.conId),
                 make_field(contract.symbol),
@@ -3611,7 +3678,7 @@ class EClient(object):
             self.wrapper.error(tickerId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_HISTOGRAM_DATA, msg)
 
     def cancelHistogramData(self, tickerId: int):
         self.logRequest(current_fn_name(), vars())
@@ -3629,9 +3696,9 @@ class EClient(object):
             )
             return
 
-        msg = make_field(OUT.CANCEL_HISTOGRAM_DATA) + make_field(tickerId)
+        msg = make_field(tickerId)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_HISTOGRAM_DATA, msg)
 
     def reqHistoricalTicks(
         self,
@@ -3663,7 +3730,6 @@ class EClient(object):
         try:
             flds = []
             flds += [
-                make_field(OUT.REQ_HISTORICAL_TICKS),
                 make_field(reqId),
                 make_field(contract.conId),
                 make_field(contract.symbol),
@@ -3700,7 +3766,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_HISTORICAL_TICKS, msg)
 
     #########################################################################
     # Market Scanners
@@ -3717,9 +3783,9 @@ class EClient(object):
 
         VERSION = 1
 
-        msg = make_field(OUT.REQ_SCANNER_PARAMETERS) + make_field(VERSION)
+        msg = make_field(VERSION)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_SCANNER_PARAMETERS, msg)
 
     def reqScannerSubscription(
         self,
@@ -3757,7 +3823,6 @@ class EClient(object):
             VERSION = 4
 
             flds = []
-            flds += [make_field(OUT.REQ_SCANNER_SUBSCRIPTION)]
 
             if self.serverVersion() < MIN_SERVER_VER_SCANNER_GENERIC_OPTS:
                 flds += [make_field(VERSION)]
@@ -3813,7 +3878,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_SCANNER_SUBSCRIPTION, msg)
 
     def cancelScannerSubscription(self, reqId: int):
         """reqId:int - The ticker ID. Must be a unique value."""
@@ -3827,12 +3892,11 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-            make_field(OUT.CANCEL_SCANNER_SUBSCRIPTION)
-            + make_field(VERSION)
+            make_field(VERSION)
             + make_field(reqId)
         )
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_SCANNER_SUBSCRIPTION, msg)
 
     #########################################################################
     # Real Time Bars
@@ -3895,7 +3959,6 @@ class EClient(object):
 
             flds = []
             flds += [
-                make_field(OUT.REQ_REAL_TIME_BARS),
                 make_field(VERSION),
                 make_field(reqId),
             ]
@@ -3939,7 +4002,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_REAL_TIME_BARS, msg)
 
     def cancelRealTimeBars(self, reqId: TickerId):
         """Call the cancelRealTimeBars() function to stop receiving real time bar results.
@@ -3957,13 +4020,12 @@ class EClient(object):
         # send req mkt data msg
         flds = []
         flds += [
-            make_field(OUT.CANCEL_REAL_TIME_BARS),
             make_field(VERSION),
             make_field(reqId),
         ]
 
         msg = "".join(flds)
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_REAL_TIME_BARS, msg)
 
     #########################################################################
     # Fundamental Data
@@ -4028,7 +4090,6 @@ class EClient(object):
 
             flds = []
             flds += [
-                make_field(OUT.REQ_FUNDAMENTAL_DATA),
                 make_field(VERSION),
                 make_field(reqId),
             ]
@@ -4064,7 +4125,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_FUNDAMENTAL_DATA, msg)
 
     def cancelFundamentalData(self, reqId: TickerId):
         """Call this function to stop receiving fundamental data.
@@ -4089,12 +4150,11 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-            make_field(OUT.CANCEL_FUNDAMENTAL_DATA)
-            + make_field(VERSION)
+            make_field(VERSION)
             + make_field(reqId)
         )
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_FUNDAMENTAL_DATA, msg)
 
     ########################################################################
     # News
@@ -4116,9 +4176,7 @@ class EClient(object):
             )
             return
 
-        msg = make_field(OUT.REQ_NEWS_PROVIDERS)
-
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_NEWS_PROVIDERS, "")
 
     def reqNewsArticle(
         self,
@@ -4146,7 +4204,6 @@ class EClient(object):
             flds = []
 
             flds += [
-                make_field(OUT.REQ_NEWS_ARTICLE),
                 make_field(reqId),
                 make_field(providerCode),
                 make_field(articleId),
@@ -4168,7 +4225,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_NEWS_ARTICLE, msg)
 
     def reqHistoricalNews(
         self,
@@ -4199,7 +4256,6 @@ class EClient(object):
             flds = []
 
             flds += [
-                make_field(OUT.REQ_HISTORICAL_NEWS),
                 make_field(reqId),
                 make_field(conId),
                 make_field(providerCodes),
@@ -4224,7 +4280,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_HISTORICAL_NEWS, msg)
 
     #########################################################################
     # Display Groups
@@ -4257,12 +4313,11 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-            make_field(OUT.QUERY_DISPLAY_GROUPS)
-            + make_field(VERSION)
+            make_field(VERSION)
             + make_field(reqId)
         )
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.QUERY_DISPLAY_GROUPS, msg)
 
     def subscribeToGroupEvents(self, reqId: int, groupId: int):
         """reqId:int - The unique number associated with the notification.
@@ -4288,13 +4343,12 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-            make_field(OUT.SUBSCRIBE_TO_GROUP_EVENTS)
-            + make_field(VERSION)
+            make_field(VERSION)
             + make_field(reqId)
             + make_field(groupId)
         )
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.SUBSCRIBE_TO_GROUP_EVENTS, msg)
 
     def updateDisplayGroup(self, reqId: int, contractInfo: str):
         """reqId:int - The requestId specified in subscribeToGroupEvents().
@@ -4325,8 +4379,7 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                make_field(OUT.UPDATE_DISPLAY_GROUP)
-                + make_field(VERSION)
+                make_field(VERSION)
                 + make_field(reqId)
                 + make_field(contractInfo)
             )
@@ -4335,7 +4388,7 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.UPDATE_DISPLAY_GROUP, msg)
 
     def unsubscribeFromGroupEvents(self, reqId: int):
         """reqId:int - The requestId specified in subscribeToGroupEvents()."""
@@ -4359,12 +4412,11 @@ class EClient(object):
         VERSION = 1
 
         msg = (
-            make_field(OUT.UNSUBSCRIBE_FROM_GROUP_EVENTS)
-            + make_field(VERSION)
+            make_field(VERSION)
             + make_field(reqId)
         )
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.UNSUBSCRIBE_FROM_GROUP_EVENTS, msg)
 
     def verifyRequest(self, apiName: str, apiVersion: str):
         """For IB's internal purpose. Allows to provide means of verification
@@ -4399,8 +4451,7 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                make_field(OUT.VERIFY_REQUEST)
-                + make_field(VERSION)
+                make_field(VERSION)
                 + make_field(apiName)
                 + make_field(apiVersion)
             )
@@ -4409,7 +4460,7 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.VERIFY_REQUEST, msg)
 
     def verifyMessage(self, apiData: str):
         """For IB's internal purpose. Allows to provide means of verification
@@ -4434,8 +4485,7 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                make_field(OUT.VERIFY_MESSAGE)
-                + make_field(VERSION)
+                make_field(VERSION)
                 + make_field(apiData)
             )
 
@@ -4443,7 +4493,7 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.VERIFY_MESSAGE, msg)
 
     def verifyAndAuthRequest(self, apiName: str, apiVersion: str, opaqueIsvKey: str):
         """For IB's internal purpose. Allows to provide means of verification
@@ -4478,8 +4528,7 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                make_field(OUT.VERIFY_AND_AUTH_REQUEST)
-                + make_field(VERSION)
+                make_field(VERSION)
                 + make_field(apiName)
                 + make_field(apiVersion)
                 + make_field(opaqueIsvKey)
@@ -4489,7 +4538,7 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.VERIFY_AND_AUTH_REQUEST, msg)
 
     def verifyAndAuthMessage(self, apiData: str, xyzResponse: str):
         """For IB's internal purpose. Allows to provide means of verification
@@ -4514,8 +4563,7 @@ class EClient(object):
             VERSION = 1
 
             msg = (
-                make_field(OUT.VERIFY_AND_AUTH_MESSAGE)
-                + make_field(VERSION)
+                make_field(VERSION)
                 + make_field(apiData)
                 + make_field(xyzResponse)
             )
@@ -4524,7 +4572,7 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.VERIFY_AND_AUTH_MESSAGE, msg)
 
     def reqSecDefOptParams(
         self,
@@ -4561,7 +4609,6 @@ class EClient(object):
         try:
             flds = []
             flds += [
-                make_field(OUT.REQ_SEC_DEF_OPT_PARAMS),
                 make_field(reqId),
                 make_field(underlyingSymbol),
                 make_field(futFopExchange),
@@ -4575,7 +4622,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_SEC_DEF_OPT_PARAMS, msg)
 
     def reqSoftDollarTiers(self, reqId: int):
         """Requests pre-defined Soft Dollar Tiers. This is only supported for
@@ -4588,9 +4635,9 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        msg = make_field(OUT.REQ_SOFT_DOLLAR_TIERS) + make_field(reqId)
+        msg = make_field(reqId)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_SOFT_DOLLAR_TIERS, msg)
 
     def reqFamilyCodes(self):
         self.logRequest(current_fn_name(), vars())
@@ -4608,9 +4655,7 @@ class EClient(object):
             )
             return
 
-        msg = make_field(OUT.REQ_FAMILY_CODES)
-
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_FAMILY_CODES, "")
 
     def reqMatchingSymbols(self, reqId: int, pattern: str):
         self.logRequest(current_fn_name(), vars())
@@ -4630,8 +4675,7 @@ class EClient(object):
 
         try:
             msg = (
-                make_field(OUT.REQ_MATCHING_SYMBOLS)
-                + make_field(reqId)
+                make_field(reqId)
                 + make_field(pattern)
             )
 
@@ -4639,7 +4683,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_MATCHING_SYMBOLS, msg)
 
     def reqCompletedOrders(self, apiOnly: bool):
         """Call this function to request the completed orders. If apiOnly parameter
@@ -4653,9 +4697,9 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        msg = make_field(OUT.REQ_COMPLETED_ORDERS) + make_field(apiOnly)
+        msg = make_field(apiOnly)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_COMPLETED_ORDERS, msg)
 
     def reqWshMetaData(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -4674,13 +4718,13 @@ class EClient(object):
             return
 
         try:
-            msg = make_field(OUT.REQ_WSH_META_DATA) + make_field(reqId)
+            msg = make_field(reqId)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_WSH_META_DATA, msg)
 
     def cancelWshMetaData(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -4698,15 +4742,14 @@ class EClient(object):
             )
             return
 
-        msg = make_field(OUT.CANCEL_WSH_META_DATA) + make_field(reqId)
+        msg = make_field(reqId)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_WSH_META_DATA, msg)
 
     def reqWshEventData(
         self,
         reqId: int,
-        wshEventData: WshEventData,
-        MIN_SERVER_VER_WSH_EVENT_DATA_FILTERS_DATE=None,
+        wshEventData: WshEventData
     ):
         self.logRequest(current_fn_name(), vars())
 
@@ -4756,7 +4799,6 @@ class EClient(object):
 
         try:
             flds = [
-                make_field(OUT.REQ_WSH_EVENT_DATA),
                 make_field(reqId),
                 make_field(wshEventData.conId),
             ]
@@ -4778,7 +4820,7 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_WSH_EVENT_DATA, msg)
 
     def cancelWshEventData(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -4796,9 +4838,9 @@ class EClient(object):
             )
             return
 
-        msg = make_field(OUT.CANCEL_WSH_EVENT_DATA) + make_field(reqId)
+        msg = make_field(reqId)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.CANCEL_WSH_EVENT_DATA, msg)
 
     def reqUserInfo(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -4816,9 +4858,9 @@ class EClient(object):
             )
             return
 
-        msg = make_field(OUT.REQ_USER_INFO) + make_field(reqId)
+        msg = make_field(reqId)
 
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_USER_INFO, msg)
         
     def reqCurrentTimeInMillis(self):
         """Asks the current system time in milliseconds on the server side."""
@@ -4838,8 +4880,5 @@ class EClient(object):
             )
             return
         
-
-        msg = f"{make_field(OUT.REQ_CURRENT_TIME_IN_MILLIS)}"
-
-        self.sendMsg(msg)
+        self.sendMsg(OUT.REQ_CURRENT_TIME_IN_MILLIS, "")
 

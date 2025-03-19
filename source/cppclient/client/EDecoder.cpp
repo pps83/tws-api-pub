@@ -11,11 +11,15 @@
 #include "CommissionAndFeesReport.h"
 #include "TwsSocketClientErrors.h"
 #include "EDecoder.h"
+#include "EDecoderUtils.h"
 #include "EClientMsgSink.h"
 #include "PriceIncrement.h"
 #include "EOrderDecoder.h"
 #include "Utils.h"
 #include "IneligibilityReason.h"
+#include "EClient.h"
+#include "ExecutionDetails.pb.h"
+#include "ExecutionDetailsEnd.pb.h"
 
 #include <string.h>
 #include <cstdlib>
@@ -25,6 +29,7 @@
 #include <bitset>
 #include <cmath>
 
+using namespace ibapi::client_constants;
 
 EDecoder::EDecoder(int serverVersion, EWrapper *callback, EClientMsgSink *clientMsgSink) {
 	m_pEWrapper = callback;
@@ -836,6 +841,34 @@ const char* EDecoder::processExecutionDetailsMsg(const char* ptr, const char* en
 	return ptr;
 }
 
+const char* EDecoder::processExecutionDetailsMsgProtoBuf(const char* ptr, const char* endPtr) {
+
+	if (!CheckOffset(ptr, endPtr))
+		return 0;
+
+	protobuf::ExecutionDetails executionDetailsProto;
+	executionDetailsProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+	int reqId = executionDetailsProto.has_reqid() ? executionDetailsProto.reqid() : 0;
+
+	// extract contract fields
+	Contract contract;
+	if (executionDetailsProto.has_contract()) {
+		contract = EDecoderUtils::decodeContract(executionDetailsProto.contract());
+	}
+
+	// extract execution fields
+	Execution execution;
+	if (executionDetailsProto.has_execution()) {
+		execution = EDecoderUtils::decodeExecution(executionDetailsProto.execution());
+	}
+
+	m_pEWrapper->execDetails(reqId, contract, execution);
+
+	return ptr;
+}
+
 const char* EDecoder::processMarketDepthMsg(const char* ptr, const char* endPtr) {
 	int version;
 	int id;
@@ -1194,6 +1227,21 @@ const char* EDecoder::processExecutionDetailsEndMsg(const char* ptr, const char*
 	DECODE_FIELD( reqId);
 
 	m_pEWrapper->execDetailsEnd( reqId);
+
+	return ptr;
+}
+
+const char* EDecoder::processExecutionDetailsEndMsgProtoBuf(const char* ptr, const char* endPtr) {
+
+	if (!CheckOffset(ptr, endPtr))
+		return 0;
+
+	protobuf::ExecutionDetailsEnd executionDetailsEndProto;
+	executionDetailsEndProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+	int reqId = executionDetailsEndProto.has_reqid() ? executionDetailsEndProto.reqid() : 0;
+	m_pEWrapper->execDetailsEnd(reqId);
 
 	return ptr;
 }
@@ -2342,7 +2390,18 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 		const char* ptr = beginPtr;
 
 		int msgId;
-		DECODE_FIELD( msgId);
+
+		if (m_serverVersion >= MIN_SERVER_VER_PROTOBUF) {
+			DECODE_RAW_INT(msgId);
+		} else {
+			DECODE_FIELD(msgId);
+		}
+
+		bool useProtoBuf = false;
+		if (msgId > PROTOBUF_MSG_ID) {
+			useProtoBuf = true;
+			msgId -= PROTOBUF_MSG_ID;
+		}
 
 		switch( msgId) {
 		case TICK_PRICE:
@@ -2406,7 +2465,11 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 			break;
 
 		case EXECUTION_DATA:
-			ptr = processExecutionDetailsMsg(ptr, endPtr);
+			if (useProtoBuf) {
+				ptr = processExecutionDetailsMsgProtoBuf(ptr, endPtr);
+			} else {
+				ptr = processExecutionDetailsMsg(ptr, endPtr);
+			}
 			break;
 
 		case MARKET_DEPTH:
@@ -2466,7 +2529,12 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 			break;
 
 		case EXECUTION_DATA_END:
-			ptr = processExecutionDetailsEndMsg(ptr, endPtr);
+			if (useProtoBuf) {
+				ptr = processExecutionDetailsEndMsgProtoBuf(ptr, endPtr);
+			}
+			else {
+				ptr = processExecutionDetailsEndMsg(ptr, endPtr);
+			}
 			break;
 
 		case DELTA_NEUTRAL_VALIDATION:
@@ -2720,6 +2788,19 @@ bool EDecoder::DecodeField(bool& boolValue, const char*& ptr, const char* endPtr
 	if( !DecodeField(intValue, ptr, endPtr))
 		return false;
 	boolValue = (intValue > 0);
+	return true;
+}
+
+bool EDecoder::DecodeRawInt(int& intValue, const char*& ptr, const char* endPtr)
+{
+	if (!CheckOffset(ptr, endPtr))
+		return false;
+
+	char arrayOfBytes[RAW_INT_LEN] = { 0 };
+	memcpy(arrayOfBytes, ptr, RAW_INT_LEN);
+	std::reverse(arrayOfBytes, arrayOfBytes + RAW_INT_LEN);
+	memcpy(&intValue, arrayOfBytes, RAW_INT_LEN);
+	ptr += RAW_INT_LEN;
 	return true;
 }
 

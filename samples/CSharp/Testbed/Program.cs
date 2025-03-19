@@ -848,7 +848,12 @@ namespace Samples
             //! [reqglobalcancel]
             /*** Request the day's executions ***/
             //! [reqexecutions]
-            client.reqExecutions(10001, new ExecutionFilter());
+            ExecutionFilter executionFilter1 = new ExecutionFilter();
+            executionFilter1.LastNDays = 7;
+            client.reqExecutions(10001, executionFilter1);
+            ExecutionFilter executionFilter2 = new ExecutionFilter();
+            executionFilter2.SpecificDates = new List<int>() { 20250306, 20250312 };
+            client.reqExecutions(10002, executionFilter2);
             //! [reqexecutions]
 
             /*** Requesting completed orders ***/

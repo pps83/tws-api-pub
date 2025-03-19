@@ -388,6 +388,8 @@ namespace TWSLib
         IOrderCancel createOrderCancel();
         [DispId(244)]
         void reqCurrentTimeInMillis();
+        [DispId(245)]
+        IIntegerList createIntegerList();
         #endregion
     }
 }

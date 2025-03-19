@@ -1,6 +1,8 @@
 /* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
+using System.Collections.Generic;
+
 namespace IBApi
 {
     public static class Constants
@@ -14,7 +16,10 @@ namespace IBApi
         public const int FaGroups = 1;
         public const int FaAliases = 3;
         public const int MinVersion = 100;
-        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_IMBALANCE_ONLY;
+        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF;
         public const int MaxMsgSize = 0x00FFFFFF;
+
+        public const int PROTOBUF_MSG_ID = 200;
+        public static readonly List<OutgoingMessages> PROTOBUF_MSG_IDS = new List<OutgoingMessages> { OutgoingMessages.RequestExecutions };
     }
 }

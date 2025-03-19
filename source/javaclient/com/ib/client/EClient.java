@@ -5,10 +5,13 @@ package com.ib.client;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.List;
 
 import com.ib.client.Types.SecType;
 import com.ib.client.Types.WhatToShow;
+import com.ib.client.protobuf.ExecutionFilterProto;
+import com.ib.client.protobuf.ExecutionRequestProto;
 
 public abstract class EClient {
 
@@ -325,9 +328,14 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS = 197;
     protected static final int MIN_SERVER_VER_SUBMITTER = 198;
     protected static final int MIN_SERVER_VER_IMBALANCE_ONLY = 199;
+    protected static final int MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS = 200;
+    protected static final int MIN_SERVER_VER_PROTOBUF = 201;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_IMBALANCE_ONLY; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF; // ditto
+    
+    public static final int PROTOBUF_MSG_ID = 200;
+    public static final List<Integer> PROTOBUF_MSG_IDS = Arrays.asList( REQ_EXECUTIONS );
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler
@@ -344,6 +352,10 @@ public abstract class EClient {
 	public boolean isUseV100Plus() {
 		return m_useV100Plus;
 	}
+	
+    private boolean useProtoBuf(int msgId) {
+        return serverVersion() >= MIN_SERVER_VER_PROTOBUF && PROTOBUF_MSG_IDS.contains(msgId);
+    }
 
     public int serverVersion()          { return m_serverVersion;   }
     public String getTwsConnectionTime()   { return m_TwsTime; }
@@ -429,7 +441,7 @@ public abstract class EClient {
         try {
         	Builder b = prepareBuffer(); 
         	
-            b.send(START_API);
+            sendMsgId(b, START_API);
             b.send(VERSION);
             b.send(m_clientId);
             
@@ -466,7 +478,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( CANCEL_SCANNER_SUBSCRIPTION);
+            sendMsgId(b, CANCEL_SCANNER_SUBSCRIPTION);
             b.send( VERSION);
             b.send( tickerId);
             
@@ -496,7 +508,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send(REQ_SCANNER_PARAMETERS);
+            sendMsgId(b, REQ_SCANNER_PARAMETERS);
             b.send(VERSION);
 
             closeAndSend(b);
@@ -537,7 +549,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer();
 
-            b.send(REQ_SCANNER_SUBSCRIPTION);
+            sendMsgId(b, REQ_SCANNER_SUBSCRIPTION);
             
             if (m_serverVersion < MIN_SERVER_VER_SCANNER_GENERIC_OPTS) {
                 b.send(VERSION);
@@ -636,7 +648,7 @@ public abstract class EClient {
             // send req mkt data msg
             Builder b = prepareBuffer(); 
 
-            b.send(REQ_MKT_DATA);
+            sendMsgId(b, REQ_MKT_DATA);
             b.send(VERSION);
             b.send(tickerId);
 
@@ -759,7 +771,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( CANCEL_HISTORICAL_DATA);
+            sendMsgId(b, CANCEL_HISTORICAL_DATA);
             b.send( VERSION);
             b.send( tickerId);
 
@@ -790,7 +802,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( CANCEL_REAL_TIME_BARS);
+            sendMsgId(b, CANCEL_REAL_TIME_BARS);
             b.send( VERSION);
             b.send( tickerId);
 
@@ -840,7 +852,7 @@ public abstract class EClient {
 
           Builder b = prepareBuffer(); 
 
-          b.send(REQ_HISTORICAL_DATA);
+          sendMsgId(b, REQ_HISTORICAL_DATA);
           
           if (m_serverVersion < MIN_SERVER_VER_SYNT_REALTIME_BARS) {
               b.send(VERSION);
@@ -943,7 +955,7 @@ public abstract class EClient {
 
     		Builder b = prepareBuffer(); 
 
-    		b.send(REQ_HEAD_TIMESTAMP);
+            sendMsgId(b, REQ_HEAD_TIMESTAMP);
     		b.send(tickerId);
     		b.send(contract);
     		b.send(useRTH);
@@ -977,7 +989,7 @@ public abstract class EClient {
 
     		Builder b = prepareBuffer(); 
 
-    		b.send(CANCEL_HEAD_TIMESTAMP);
+            sendMsgId(b, CANCEL_HEAD_TIMESTAMP);
     		b.send(tickerId);
     		closeAndSend(b);
     	}
@@ -1015,7 +1027,7 @@ public abstract class EClient {
             // send req mkt data msg
             Builder b = prepareBuffer(); 
 
-            b.send(REQ_REAL_TIME_BARS);
+            sendMsgId(b, REQ_REAL_TIME_BARS);
             b.send(VERSION);
             b.send(tickerId);
 
@@ -1110,7 +1122,7 @@ public abstract class EClient {
             // send req mkt data msg
             Builder b = prepareBuffer(); 
 
-            b.send( REQ_CONTRACT_DATA);
+            sendMsgId(b, REQ_CONTRACT_DATA);
             b.send( VERSION);
 
             if (m_serverVersion >= MIN_SERVER_VER_CONTRACT_DATA_CHAIN) {
@@ -1210,7 +1222,7 @@ public abstract class EClient {
             // send req mkt data msg
             Builder b = prepareBuffer(); 
 
-            b.send(REQ_MKT_DEPTH);
+            sendMsgId(b, REQ_MKT_DEPTH);
             b.send(VERSION);
             b.send(tickerId);
 
@@ -1278,7 +1290,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( CANCEL_MKT_DATA);
+            sendMsgId(b, CANCEL_MKT_DATA);
             b.send( VERSION);
             b.send( tickerId);
 
@@ -1317,7 +1329,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( CANCEL_MKT_DEPTH);
+            sendMsgId(b, CANCEL_MKT_DEPTH);
             b.send( VERSION);
             b.send( tickerId);
             
@@ -1382,7 +1394,7 @@ public abstract class EClient {
             
             Builder b = prepareBuffer(); 
 
-            b.send(EXERCISE_OPTIONS);
+            sendMsgId(b, EXERCISE_OPTIONS);
             b.send(VERSION);
             b.send(tickerId);
 
@@ -1795,7 +1807,7 @@ public abstract class EClient {
         try {
             final Builder b = prepareBuffer(); 
 
-            b.send( PLACE_ORDER);
+            sendMsgId(b, PLACE_ORDER);
             
             if (m_serverVersion < MIN_SERVER_VER_ORDER_CONTAINER) {
                 b.send( VERSION);
@@ -2304,7 +2316,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( REQ_ACCOUNT_DATA );
+            sendMsgId(b, REQ_ACCOUNT_DATA);
             b.send( VERSION);
             b.send( subscribe);
 
@@ -2324,10 +2336,89 @@ public abstract class EClient {
     }
 
     public synchronized void reqExecutions(int reqId, ExecutionFilter filter) {
+        if (useProtoBuf(REQ_EXECUTIONS)) {
+            reqExecutionsProtoBuf(reqId, filter);
+        } else {
+            reqExecutionsNonProtoBuf(reqId, filter);
+        }
+    }
+
+    private synchronized void reqExecutionsProtoBuf(int reqId, ExecutionFilter filter) {
         // not connected?
         if( !isConnected()) {
             notConnected();
             return;
+        }
+
+        // send req executions msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_EXECUTIONS + PROTOBUF_MSG_ID);
+
+            // execution filter
+            ExecutionFilterProto.ExecutionFilter.Builder executionFilterBuilder = ExecutionFilterProto.ExecutionFilter.newBuilder();
+            if (Util.isValidValue(filter.clientId())) {
+                executionFilterBuilder.setClientId(filter.clientId());
+            }
+            if (!Util.StringIsEmpty(filter.acctCode())) {
+                executionFilterBuilder.setAcctCode(filter.acctCode());
+            }
+            if (!Util.StringIsEmpty(filter.time())) {
+                executionFilterBuilder.setTime(filter.time());
+            }
+            if (!Util.StringIsEmpty(filter.symbol())) {
+                executionFilterBuilder.setSymbol(filter.symbol());
+            }
+            if (!Util.StringIsEmpty(filter.secType())) {
+                executionFilterBuilder.setSecType(filter.secType());
+            }
+            if (!Util.StringIsEmpty(filter.exchange())) {
+                executionFilterBuilder.setExchange(filter.exchange());
+            }
+            if (!Util.StringIsEmpty(filter.side())) {
+                executionFilterBuilder.setSide(filter.side());
+            }
+            if (Util.isValidValue(filter.lastNDays())) {
+                executionFilterBuilder.setLastNDays(filter.lastNDays());
+            }
+            if (filter.specificDates() != null) {
+                filter.specificDates().stream().forEach(specificDate -> executionFilterBuilder.addSpecificDates(specificDate));
+            }
+
+            // execution request
+            ExecutionRequestProto.ExecutionRequest.Builder executionRequestBuilder = ExecutionRequestProto.ExecutionRequest.newBuilder();
+            if (Util.isValidValue(reqId)) {
+                executionRequestBuilder.setReqId(reqId);
+            }
+            executionRequestBuilder.setExecutionFilter(executionFilterBuilder.build());
+            ExecutionRequestProto.ExecutionRequest executionRequest = executionRequestBuilder.build();
+
+            // send execution request
+            byte[] byteArray = executionRequest.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_EXEC, e.toString());
+            close();
+        }
+    }
+
+    private synchronized void reqExecutionsNonProtoBuf(int reqId, ExecutionFilter filter) {
+        // not connected?
+        if( !isConnected()) {
+            notConnected();
+            return;
+        }
+
+        if (m_serverVersion < MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS) {
+            if (filter.lastNDays() != Integer.MAX_VALUE || (filter.specificDates() != null && !filter.specificDates().isEmpty())) {
+                error(reqId, EClientErrors.UPDATE_TWS, "  It does not support last N days and specific dates parameters");
+                return;
+            }
         }
 
         final int VERSION = 3;
@@ -2336,7 +2427,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( REQ_EXECUTIONS);
+            sendMsgId(b, REQ_EXECUTIONS);
             b.send( VERSION);
 
             if (m_serverVersion >= MIN_SERVER_VER_EXECUTION_DATA_CHAIN) {
@@ -2354,6 +2445,18 @@ public abstract class EClient {
                 b.send( filter.secType());
                 b.send( filter.exchange());
                 b.send( filter.side());
+
+                if (m_serverVersion >= MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS) {
+                    b.send( filter.lastNDays());
+                    if (filter.specificDates() != null && !filter.specificDates().isEmpty()) {
+	                    b.send( filter.specificDates().size());
+	                    for (Integer specificDate : filter.specificDates()) {
+	                        b.send( specificDate);
+	                    }
+                    } else {
+                        b.send( 0);
+                    }
+                }
             }
             closeAndSend(b);
         }
@@ -2393,7 +2496,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( CANCEL_ORDER);
+            sendMsgId(b, CANCEL_ORDER);
             if (m_serverVersion < MIN_SERVER_VER_CME_TAGGING_FIELDS) {
                 b.send( VERSION);
             }
@@ -2438,7 +2541,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( REQ_OPEN_ORDERS);
+            sendMsgId(b, REQ_OPEN_ORDERS);
             b.send( VERSION);
 
             closeAndSend(b);
@@ -2461,7 +2564,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( REQ_IDS);
+            sendMsgId(b, REQ_IDS);
             b.send( VERSION);
             b.send( numIds);
 
@@ -2485,7 +2588,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( REQ_NEWS_BULLETINS);
+            sendMsgId(b, REQ_NEWS_BULLETINS);
             b.send( VERSION);
             b.send( allMsgs);
 
@@ -2510,7 +2613,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( CANCEL_NEWS_BULLETINS);
+            sendMsgId(b, CANCEL_NEWS_BULLETINS);
             b.send( VERSION);
 
             closeAndSend(b);
@@ -2534,7 +2637,7 @@ public abstract class EClient {
                 try {
                     Builder b = prepareBuffer(); 
 
-                    b.send( SET_SERVER_LOGLEVEL);
+                    sendMsgId(b, SET_SERVER_LOGLEVEL);
                     b.send( VERSION);
                     b.send( logLevel);
 
@@ -2559,7 +2662,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( REQ_AUTO_OPEN_ORDERS);
+            sendMsgId(b, REQ_AUTO_OPEN_ORDERS);
             b.send( VERSION);
             b.send( bAutoBind);
 
@@ -2584,7 +2687,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( REQ_ALL_OPEN_ORDERS);
+            sendMsgId(b, REQ_ALL_OPEN_ORDERS);
             b.send( VERSION);
 
             closeAndSend(b);
@@ -2608,7 +2711,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( REQ_MANAGED_ACCTS);
+            sendMsgId(b, REQ_MANAGED_ACCTS);
             b.send( VERSION);
 
             closeAndSend(b);
@@ -2641,7 +2744,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( REQ_FA );
+            sendMsgId(b, REQ_FA);
             b.send( VERSION);
             b.send( faDataType);
 
@@ -2675,7 +2778,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( REPLACE_FA );
+            sendMsgId(b, REPLACE_FA);
             b.send( VERSION);
             b.send( faDataType);
             b.send( xml);
@@ -2713,7 +2816,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( REQ_CURRENT_TIME );
+            sendMsgId(b, REQ_CURRENT_TIME);
             b.send( VERSION);
 
             closeAndSend(b);
@@ -2753,7 +2856,7 @@ public abstract class EClient {
             // send req fund data msg
             Builder b = prepareBuffer(); 
 
-            b.send(REQ_FUNDAMENTAL_DATA);
+            sendMsgId(b, REQ_FUNDAMENTAL_DATA);
             b.send(VERSION);
             b.send(reqId);
 
@@ -2805,7 +2908,7 @@ public abstract class EClient {
             // send cancel fundamental data msg
             Builder b = prepareBuffer(); 
 
-            b.send( CANCEL_FUNDAMENTAL_DATA);
+            sendMsgId(b, CANCEL_FUNDAMENTAL_DATA);
             b.send( VERSION);
             b.send( reqId);
 
@@ -2848,7 +2951,7 @@ public abstract class EClient {
             // send calculate implied volatility msg
             Builder b = prepareBuffer(); 
 
-            b.send(REQ_CALC_IMPLIED_VOLAT);
+            sendMsgId(b, REQ_CALC_IMPLIED_VOLAT);
             b.send(VERSION);
             b.send(reqId);
 
@@ -2907,7 +3010,7 @@ public abstract class EClient {
             // send cancel calculate implied volatility msg
             Builder b = prepareBuffer(); 
 
-            b.send( CANCEL_CALC_IMPLIED_VOLAT);
+            sendMsgId(b, CANCEL_CALC_IMPLIED_VOLAT);
             b.send( VERSION);
             b.send( reqId);
 
@@ -2950,7 +3053,7 @@ public abstract class EClient {
             // send calculate option price msg
             Builder b = prepareBuffer(); 
 
-            b.send(REQ_CALC_OPTION_PRICE);
+            sendMsgId(b, REQ_CALC_OPTION_PRICE);
             b.send(VERSION);
             b.send(reqId);
 
@@ -3009,7 +3112,7 @@ public abstract class EClient {
             // send cancel calculate option price msg
             Builder b = prepareBuffer(); 
 
-            b.send( CANCEL_CALC_OPTION_PRICE);
+            sendMsgId(b, CANCEL_CALC_OPTION_PRICE);
             b.send( VERSION);
             b.send( reqId);
 
@@ -3047,7 +3150,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( REQ_GLOBAL_CANCEL);
+            sendMsgId(b, REQ_GLOBAL_CANCEL);
             if (m_serverVersion < MIN_SERVER_VER_CME_TAGGING_FIELDS) {
                 b.send( VERSION);
             }
@@ -3084,7 +3187,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send( REQ_MARKET_DATA_TYPE);
+            sendMsgId(b, REQ_MARKET_DATA_TYPE);
             b.send( VERSION);
             b.send( marketDataType);
 
@@ -3114,7 +3217,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( REQ_POSITIONS);
+            sendMsgId(b, REQ_POSITIONS);
             b.send( VERSION);
             closeAndSend(b);
         }
@@ -3140,7 +3243,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send(REQ_SEC_DEF_OPT_PARAMS);
+            sendMsgId(b, REQ_SEC_DEF_OPT_PARAMS);
             b.send(reqId);
             b.send(underlyingSymbol); 
             b.send(futFopExchange);
@@ -3172,7 +3275,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
         
         try {
-            b.send(REQ_SOFT_DOLLAR_TIERS);
+            sendMsgId(b, REQ_SOFT_DOLLAR_TIERS);
             b.send(reqId);
             closeAndSend(b);
         }
@@ -3199,7 +3302,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( CANCEL_POSITIONS);
+            sendMsgId(b, CANCEL_POSITIONS);
             b.send( VERSION);
             closeAndSend(b);
         }
@@ -3226,7 +3329,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( REQ_POSITIONS_MULTI);
+            sendMsgId(b, REQ_POSITIONS_MULTI);
             b.send( VERSION);
             b.send( reqId);
             b.send( account);
@@ -3260,7 +3363,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( CANCEL_POSITIONS_MULTI);
+            sendMsgId(b, CANCEL_POSITIONS_MULTI);
             b.send( VERSION);
             b.send( reqId);
             closeAndSend(b);
@@ -3288,7 +3391,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( CANCEL_ACCOUNT_UPDATES_MULTI);
+            sendMsgId(b, CANCEL_ACCOUNT_UPDATES_MULTI);
             b.send( VERSION);
             b.send( reqId);
             closeAndSend(b);
@@ -3316,7 +3419,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( REQ_ACCOUNT_UPDATES_MULTI);
+            sendMsgId(b, REQ_ACCOUNT_UPDATES_MULTI);
             b.send( VERSION);
             b.send( reqId);
             b.send( account);
@@ -3351,7 +3454,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( REQ_ACCOUNT_SUMMARY);
+            sendMsgId(b, REQ_ACCOUNT_SUMMARY);
             b.send( VERSION);
             b.send( reqId);
             b.send( group);
@@ -3385,7 +3488,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( CANCEL_ACCOUNT_SUMMARY);
+            sendMsgId(b, CANCEL_ACCOUNT_SUMMARY);
             b.send( VERSION);
             b.send( reqId);
             closeAndSend(b);
@@ -3417,7 +3520,7 @@ public abstract class EClient {
 
         try {
             Builder b = prepareBuffer();
-            b.send( VERIFY_REQUEST);
+            sendMsgId(b, VERIFY_REQUEST);
             b.send( VERSION);
             b.send( apiName);
             b.send( apiVersion);
@@ -3450,7 +3553,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( VERIFY_MESSAGE);
+            sendMsgId(b, VERIFY_MESSAGE);
             b.send( VERSION);
             b.send( apiData);
             closeAndSend(b);
@@ -3488,7 +3591,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( VERIFY_AND_AUTH_REQUEST);
+            sendMsgId(b, VERIFY_AND_AUTH_REQUEST);
             b.send( VERSION);
             b.send( apiName);
             b.send( apiVersion);
@@ -3522,7 +3625,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( VERIFY_AND_AUTH_MESSAGE);
+            sendMsgId(b, VERIFY_AND_AUTH_MESSAGE);
             b.send( VERSION);
             b.send( apiData);
             b.send( xyzResponse);
@@ -3555,7 +3658,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( QUERY_DISPLAY_GROUPS);
+            sendMsgId(b, QUERY_DISPLAY_GROUPS);
             b.send( VERSION);
             b.send( reqId);
             closeAndSend(b);
@@ -3583,7 +3686,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( SUBSCRIBE_TO_GROUP_EVENTS);
+            sendMsgId(b, SUBSCRIBE_TO_GROUP_EVENTS);
             b.send( VERSION);
             b.send( reqId);
             b.send( groupId);
@@ -3612,7 +3715,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( UPDATE_DISPLAY_GROUP);
+            sendMsgId(b, UPDATE_DISPLAY_GROUP);
             b.send( VERSION);
             b.send( reqId);
             b.send( contractInfo);
@@ -3645,7 +3748,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( UNSUBSCRIBE_FROM_GROUP_EVENTS);
+            sendMsgId(b, UNSUBSCRIBE_FROM_GROUP_EVENTS);
             b.send( VERSION);
             b.send( reqId);
             closeAndSend(b);
@@ -3671,7 +3774,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( REQ_MATCHING_SYMBOLS);
+            sendMsgId(b, REQ_MATCHING_SYMBOLS);
             b.send( reqId);
             b.send( pattern);
             closeAndSend(b);
@@ -3701,7 +3804,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( REQ_FAMILY_CODES);
+            sendMsgId(b, REQ_FAMILY_CODES);
             closeAndSend(b);
         }
         catch (IOException e) {
@@ -3725,7 +3828,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( REQ_MKT_DEPTH_EXCHANGES);
+            sendMsgId(b, REQ_MKT_DEPTH_EXCHANGES);
             closeAndSend(b);
         }
         catch (IOException e) {
@@ -3749,7 +3852,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
         
         try {
-            b.send(REQ_SMART_COMPONENTS);
+            sendMsgId(b, REQ_SMART_COMPONENTS);
             b.send(reqId);
             b.send(bboExchange);
             closeAndSend(b);
@@ -3779,7 +3882,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send( REQ_NEWS_PROVIDERS);
+            sendMsgId(b, REQ_NEWS_PROVIDERS);
             closeAndSend(b);
         }
         catch (IOException e) {
@@ -3803,7 +3906,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send(REQ_NEWS_ARTICLE);
+            sendMsgId(b, REQ_NEWS_ARTICLE);
             b.send(requestId);
             b.send(providerCode);
             b.send(articleId);
@@ -3842,7 +3945,7 @@ public abstract class EClient {
         Builder b = prepareBuffer();
 
         try {
-            b.send(REQ_HISTORICAL_NEWS);
+            sendMsgId(b, REQ_HISTORICAL_NEWS);
             b.send(requestId);
             b.send(conId);
             b.send(providerCodes);
@@ -3883,7 +3986,7 @@ public abstract class EClient {
 
     		Builder b = prepareBuffer(); 
 
-    		b.send(REQ_HISTOGRAM_DATA);
+            sendMsgId(b, REQ_HISTOGRAM_DATA);
     		b.send(tickerId);
     		b.send(contract);
     		b.send(useRTH ? 1 : 0);
@@ -3917,7 +4020,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send(CANCEL_HISTOGRAM_DATA);
+            sendMsgId(b, CANCEL_HISTOGRAM_DATA);
             b.send(tickerId);
 
             closeAndSend(b);
@@ -3945,7 +4048,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send(REQ_MARKET_RULE);
+            sendMsgId(b, REQ_MARKET_RULE);
             b.send(marketRuleId);
 
             closeAndSend(b);
@@ -3971,7 +4074,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send(REQ_PNL);
+            sendMsgId(b, REQ_PNL);
             b.send(reqId);
             b.send(account);
             b.send(modelCode);
@@ -4002,7 +4105,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send(CANCEL_PNL);
+            sendMsgId(b, CANCEL_PNL);
             b.send(reqId);
 
             closeAndSend(b);
@@ -4028,7 +4131,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send(REQ_PNL_SINGLE);
+            sendMsgId(b, REQ_PNL_SINGLE);
             b.send(reqId);
             b.send(account);
             b.send(modelCode);
@@ -4060,7 +4163,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send(CANCEL_PNL_SINGLE);
+            sendMsgId(b, CANCEL_PNL_SINGLE);
             b.send(reqId);
 
             closeAndSend(b);
@@ -4087,7 +4190,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send(REQ_HISTORICAL_TICKS);
+            sendMsgId(b, REQ_HISTORICAL_TICKS);
             b.send(reqId);
             b.send(contract);
             b.send(startDateTime);
@@ -4133,7 +4236,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send(REQ_TICK_BY_TICK_DATA);
+            sendMsgId(b, REQ_TICK_BY_TICK_DATA);
             b.send(reqId);
             b.send(contract.conid());
             b.send(contract.symbol());
@@ -4180,7 +4283,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send(CANCEL_TICK_BY_TICK_DATA);
+            sendMsgId(b, CANCEL_TICK_BY_TICK_DATA);
             b.send(reqId);
 
             closeAndSend(b);
@@ -4208,7 +4311,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send(REQ_COMPLETED_ORDERS);
+            sendMsgId(b, REQ_COMPLETED_ORDERS);
             b.send(apiOnly);
 
             closeAndSend(b);
@@ -4236,7 +4339,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send(REQ_WSH_META_DATA);
+            sendMsgId(b, REQ_WSH_META_DATA);
             b.send(reqId);
 
             closeAndSend(b);
@@ -4264,7 +4367,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send(CANCEL_WSH_META_DATA);
+            sendMsgId(b, CANCEL_WSH_META_DATA);
             b.send(reqId);
 
             closeAndSend(b);
@@ -4306,7 +4409,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send(REQ_WSH_EVENT_DATA);
+            sendMsgId(b, REQ_WSH_EVENT_DATA);
             b.send(reqId);
             b.send(wshEventData.conId());
 
@@ -4351,7 +4454,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send(CANCEL_WSH_EVENT_DATA);
+            sendMsgId(b, CANCEL_WSH_EVENT_DATA);
             b.send(reqId);
 
             closeAndSend(b);
@@ -4379,7 +4482,7 @@ public abstract class EClient {
         try {
             Builder b = prepareBuffer(); 
 
-            b.send(REQ_USER_INFO);
+            sendMsgId(b, REQ_USER_INFO);
             b.send(reqId);
 
             closeAndSend(b);
@@ -4404,7 +4507,7 @@ public abstract class EClient {
 
         try {
             Builder b = prepareBuffer(); 
-            b.send(REQ_CURRENT_TIME_IN_MILLIS);
+            sendMsgId(b, REQ_CURRENT_TIME_IN_MILLIS);
             closeAndSend(b);
         }
         catch( Exception e) {
@@ -4499,4 +4602,13 @@ public abstract class EClient {
             sendMsg(new EMessage(builder));
         }
 	}
+
+    private void sendMsgId(Builder b, int msgId) throws IOException {
+        if (m_serverVersion >= MIN_SERVER_VER_PROTOBUF) {
+            b.sendRawInt(msgId);
+        } else {
+            b.send(msgId);
+        }
+    }
+
 }

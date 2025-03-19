@@ -88,7 +88,7 @@ Attribute RequestScannerSubscription_Click.VB_ProcData.VB_Invoke_Func = "S\n14"
     ' todo
     Dim id As Long
     id = ActiveCell.row - controlTable.Rows(1).row + 1
-    Dim lSubscription As TWSLib.IScannerSubscription
+    Dim lSubscription As TwsLib.IScannerSubscription
     Set lSubscription = Api.Tws.createScannerSubscription()
     
     With lSubscription
@@ -142,7 +142,7 @@ Public Sub UpdateScannerParameters(xml As String)
 End Sub
 
 ' update market scanner data
-Public Sub UpdateScannerData(ByVal reqId As Long, ByVal rank As Long, ByVal ContractDetails As TWSLib.IContractDetails, ByVal distance As String, ByVal benchmark As String, ByVal projection As String, ByVal legsStr As String)
+Public Sub UpdateScannerData(ByVal reqId As Long, ByVal rank As Long, ByVal ContractDetails As TwsLib.IContractDetails, ByVal distance As String, ByVal benchmark As String, ByVal projection As String, ByVal legsStr As String)
     
     reqId = reqId - ID_MARKETSCANNER
     
@@ -162,7 +162,7 @@ Public Sub UpdateScannerData(ByVal reqId As Long, ByVal rank As Long, ByVal Cont
     ' data
     sheet.Cells(rowId, 1).value = rank + 1
     
-    Dim contract As TWSLib.IContract
+    Dim contract As TwsLib.IContract
     Set contract = ContractDetails.contract
     With sheet.Rows(rowId)
         .Cells(2).value = contract.Symbol
@@ -230,7 +230,7 @@ Private Sub InitialiseSheet(sheet As Worksheet)
 
 End Sub
 
-Private Function GenerateSheetName(subscriptionInfo As TWSLib.IScannerSubscription)
+Private Function GenerateSheetName(subscriptionInfo As TwsLib.IScannerSubscription)
     Dim s As String
     s = subscriptionInfo.scanCode
     s = s & IIf(subscriptionInfo.instrument <> "", "_" & subscriptionInfo.instrument, "")

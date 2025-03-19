@@ -441,6 +441,23 @@ namespace IBSampleApp
             this.completedOrdersButton = new System.Windows.Forms.Button();
             this.completedOrdersGroup = new System.Windows.Forms.GroupBox();
             this.completedOrdersGrid = new System.Windows.Forms.DataGridView();
+            this.completedOrdersPermId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.completedOrdersParentPermId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.completedOrdersAccount = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.completedOrdersAction = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.completedOrdersQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.completedOrdersCashQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.completedOrdersFilledQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.completedOrdersLmtPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.completedOrdersAuxPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.completedOrdersContract = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.completedOrdersCustomerAccount = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.completedOrdersProfessionalCustomer = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.completedOrdersSubmitter = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.completedOrdersImbalanceOnly = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.completedOrdersStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.completedOrdersCompTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.completedOrdersCompStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.buttonAttachOrder = new System.Windows.Forms.Button();
             this.execFilterGroup = new System.Windows.Forms.GroupBox();
             this.execFilterExchange = new System.Windows.Forms.TextBox();
@@ -482,6 +499,23 @@ namespace IBSampleApp
             this.submitterExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.liveOrdersGroup = new System.Windows.Forms.GroupBox();
             this.liveOrdersGrid = new System.Windows.Forms.DataGridView();
+            this.permIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.clientIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.orderIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.accountColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.modelCodeColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.actionColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.quantityColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.customerAccountColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.professionalCustomerColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.includeOvernightColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.statusColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cashQtyColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.extOperatorColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.manualOrderIndicatorColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.submitterColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.imbalanceOnlyColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.marketDataTab = new System.Windows.Forms.TabPage();
             this.marketData_MDT = new System.Windows.Forms.TabControl();
             this.topMarketDataTab_MDT = new System.Windows.Forms.TabPage();
@@ -737,40 +771,10 @@ namespace IBSampleApp
             this.button6 = new System.Windows.Forms.Button();
             this.dataGridViewWsh = new System.Windows.Forms.DataGridView();
             this.connectOptions_label_CT = new System.Windows.Forms.Label();
-            this.permIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.clientIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.orderIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.accountColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.modelCodeColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.actionColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.quantityColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.customerAccountColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.professionalCustomerColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.includeOvernightColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.statusColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cashQtyColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.extOperatorColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.manualOrderIndicatorColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.submitterColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.imbalanceOnlyColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.completedOrdersPermId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.completedOrdersParentPermId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.completedOrdersAccount = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.completedOrdersAction = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.completedOrdersQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.completedOrdersCashQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.completedOrdersFilledQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.completedOrdersLmtPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.completedOrdersAuxPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.completedOrdersContract = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.completedOrdersCustomerAccount = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.completedOrdersProfessionalCustomer = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.completedOrdersSubmitter = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.completedOrdersImbalanceOnly = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.completedOrdersStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.completedOrdersCompTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.completedOrdersCompStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.execFilterLastNDaysLabel = new System.Windows.Forms.Label();
+            this.execFilterLastNDays = new System.Windows.Forms.TextBox();
+            this.execFilterSpecificDatesLabel = new System.Windows.Forms.Label();
+            this.execFilterSpecificDates = new System.Windows.Forms.TextBox();
             this.comboTab.SuspendLayout();
             this.comboDeltaNeutralBox.SuspendLayout();
             this.comboLegsBox.SuspendLayout();
@@ -4667,6 +4671,109 @@ namespace IBSampleApp
             this.completedOrdersGrid.Size = new System.Drawing.Size(946, 118);
             this.completedOrdersGrid.TabIndex = 1;
             // 
+            // completedOrdersPermId
+            // 
+            this.completedOrdersPermId.HeaderText = "Perm ID";
+            this.completedOrdersPermId.Name = "completedOrdersPermId";
+            this.completedOrdersPermId.ReadOnly = true;
+            // 
+            // completedOrdersParentPermId
+            // 
+            this.completedOrdersParentPermId.HeaderText = "Parent Perm ID";
+            this.completedOrdersParentPermId.Name = "completedOrdersParentPermId";
+            this.completedOrdersParentPermId.ReadOnly = true;
+            // 
+            // completedOrdersAccount
+            // 
+            this.completedOrdersAccount.HeaderText = "Account";
+            this.completedOrdersAccount.Name = "completedOrdersAccount";
+            this.completedOrdersAccount.ReadOnly = true;
+            // 
+            // completedOrdersAction
+            // 
+            this.completedOrdersAction.HeaderText = "Action";
+            this.completedOrdersAction.Name = "completedOrdersAction";
+            this.completedOrdersAction.ReadOnly = true;
+            // 
+            // completedOrdersQuantity
+            // 
+            this.completedOrdersQuantity.HeaderText = "Qty";
+            this.completedOrdersQuantity.Name = "completedOrdersQuantity";
+            this.completedOrdersQuantity.ReadOnly = true;
+            // 
+            // completedOrdersCashQuantity
+            // 
+            this.completedOrdersCashQuantity.HeaderText = "Cash Qty";
+            this.completedOrdersCashQuantity.Name = "completedOrdersCashQuantity";
+            this.completedOrdersCashQuantity.ReadOnly = true;
+            // 
+            // completedOrdersFilledQuantity
+            // 
+            this.completedOrdersFilledQuantity.HeaderText = "Filled Qty";
+            this.completedOrdersFilledQuantity.Name = "completedOrdersFilledQuantity";
+            this.completedOrdersFilledQuantity.ReadOnly = true;
+            // 
+            // completedOrdersLmtPrice
+            // 
+            this.completedOrdersLmtPrice.HeaderText = "Lmt Price";
+            this.completedOrdersLmtPrice.Name = "completedOrdersLmtPrice";
+            this.completedOrdersLmtPrice.ReadOnly = true;
+            // 
+            // completedOrdersAuxPrice
+            // 
+            this.completedOrdersAuxPrice.HeaderText = "Aux Price";
+            this.completedOrdersAuxPrice.Name = "completedOrdersAuxPrice";
+            this.completedOrdersAuxPrice.ReadOnly = true;
+            this.completedOrdersAuxPrice.Width = 120;
+            // 
+            // completedOrdersContract
+            // 
+            this.completedOrdersContract.HeaderText = "Contract";
+            this.completedOrdersContract.Name = "completedOrdersContract";
+            this.completedOrdersContract.ReadOnly = true;
+            // 
+            // completedOrdersCustomerAccount
+            // 
+            this.completedOrdersCustomerAccount.HeaderText = "Cust Acct";
+            this.completedOrdersCustomerAccount.Name = "completedOrdersCustomerAccount";
+            this.completedOrdersCustomerAccount.ReadOnly = true;
+            // 
+            // completedOrdersProfessionalCustomer
+            // 
+            this.completedOrdersProfessionalCustomer.HeaderText = "Prof Cust";
+            this.completedOrdersProfessionalCustomer.Name = "completedOrdersProfessionalCustomer";
+            this.completedOrdersProfessionalCustomer.ReadOnly = true;
+            // 
+            // completedOrdersSubmitter
+            // 
+            this.completedOrdersSubmitter.HeaderText = "Submitter";
+            this.completedOrdersSubmitter.Name = "completedOrdersSubmitter";
+            this.completedOrdersSubmitter.ReadOnly = true;
+            // 
+            // completedOrdersImbalanceOnly
+            // 
+            this.completedOrdersImbalanceOnly.HeaderText = "Imb Only";
+            this.completedOrdersImbalanceOnly.Name = "completedOrdersImbalanceOnly";
+            this.completedOrdersImbalanceOnly.ReadOnly = true;
+            // 
+            // completedOrdersStatus
+            // 
+            this.completedOrdersStatus.HeaderText = "Status";
+            this.completedOrdersStatus.Name = "completedOrdersStatus";
+            this.completedOrdersStatus.ReadOnly = true;
+            // 
+            // completedOrdersCompTime
+            // 
+            this.completedOrdersCompTime.HeaderText = "Comp Time";
+            this.completedOrdersCompTime.Name = "completedOrdersCompTime";
+            this.completedOrdersCompTime.ReadOnly = true;
+            // 
+            // completedOrdersCompStatus
+            // 
+            this.completedOrdersCompStatus.HeaderText = "Comp Status";
+            this.completedOrdersCompStatus.Name = "completedOrdersCompStatus";
+            this.completedOrdersCompStatus.ReadOnly = true;
+            // 
             // buttonAttachOrder
             // 
             this.buttonAttachOrder.Location = new System.Drawing.Point(1088, 25);
@@ -4679,6 +4786,10 @@ namespace IBSampleApp
             // 
             // execFilterGroup
             // 
+            this.execFilterGroup.Controls.Add(this.execFilterSpecificDates);
+            this.execFilterGroup.Controls.Add(this.execFilterSpecificDatesLabel);
+            this.execFilterGroup.Controls.Add(this.execFilterLastNDays);
+            this.execFilterGroup.Controls.Add(this.execFilterLastNDaysLabel);
             this.execFilterGroup.Controls.Add(this.execFilterExchange);
             this.execFilterGroup.Controls.Add(this.execFilterSide);
             this.execFilterGroup.Controls.Add(this.execFilterSideLabel);
@@ -4694,23 +4805,23 @@ namespace IBSampleApp
             this.execFilterGroup.Controls.Add(this.execFilterAccount);
             this.execFilterGroup.Controls.Add(this.execFilterClientId);
             this.execFilterGroup.Controls.Add(this.refreshExecutionsButton);
-            this.execFilterGroup.Location = new System.Drawing.Point(975, 247);
+            this.execFilterGroup.Location = new System.Drawing.Point(975, 195);
             this.execFilterGroup.Name = "execFilterGroup";
-            this.execFilterGroup.Size = new System.Drawing.Size(230, 195);
+            this.execFilterGroup.Size = new System.Drawing.Size(267, 247);
             this.execFilterGroup.TabIndex = 10;
             this.execFilterGroup.TabStop = false;
             this.execFilterGroup.Text = "Execution Filter";
             // 
             // execFilterExchange
             // 
-            this.execFilterExchange.Location = new System.Drawing.Point(65, 68);
+            this.execFilterExchange.Location = new System.Drawing.Point(101, 68);
             this.execFilterExchange.Name = "execFilterExchange";
             this.execFilterExchange.Size = new System.Drawing.Size(77, 20);
             this.execFilterExchange.TabIndex = 15;
             // 
             // execFilterSide
             // 
-            this.execFilterSide.Location = new System.Drawing.Point(65, 94);
+            this.execFilterSide.Location = new System.Drawing.Point(101, 94);
             this.execFilterSide.Name = "execFilterSide";
             this.execFilterSide.Size = new System.Drawing.Size(77, 20);
             this.execFilterSide.TabIndex = 14;
@@ -4781,42 +4892,42 @@ namespace IBSampleApp
             // 
             // execFilterSecType
             // 
-            this.execFilterSecType.Location = new System.Drawing.Point(65, 144);
+            this.execFilterSecType.Location = new System.Drawing.Point(101, 144);
             this.execFilterSecType.Name = "execFilterSecType";
             this.execFilterSecType.Size = new System.Drawing.Size(77, 20);
             this.execFilterSecType.TabIndex = 6;
             // 
             // execFilterSymbol
             // 
-            this.execFilterSymbol.Location = new System.Drawing.Point(65, 119);
+            this.execFilterSymbol.Location = new System.Drawing.Point(101, 119);
             this.execFilterSymbol.Name = "execFilterSymbol";
             this.execFilterSymbol.Size = new System.Drawing.Size(77, 20);
             this.execFilterSymbol.TabIndex = 5;
             // 
             // execFilterTime
             // 
-            this.execFilterTime.Location = new System.Drawing.Point(65, 169);
+            this.execFilterTime.Location = new System.Drawing.Point(101, 169);
             this.execFilterTime.Name = "execFilterTime";
             this.execFilterTime.Size = new System.Drawing.Size(101, 20);
             this.execFilterTime.TabIndex = 4;
             // 
             // execFilterAccount
             // 
-            this.execFilterAccount.Location = new System.Drawing.Point(65, 43);
+            this.execFilterAccount.Location = new System.Drawing.Point(101, 43);
             this.execFilterAccount.Name = "execFilterAccount";
             this.execFilterAccount.Size = new System.Drawing.Size(77, 20);
             this.execFilterAccount.TabIndex = 3;
             // 
             // execFilterClientId
             // 
-            this.execFilterClientId.Location = new System.Drawing.Point(65, 17);
+            this.execFilterClientId.Location = new System.Drawing.Point(101, 17);
             this.execFilterClientId.Name = "execFilterClientId";
             this.execFilterClientId.Size = new System.Drawing.Size(77, 20);
             this.execFilterClientId.TabIndex = 2;
             // 
             // refreshExecutionsButton
             // 
-            this.refreshExecutionsButton.Location = new System.Drawing.Point(149, 17);
+            this.refreshExecutionsButton.Location = new System.Drawing.Point(186, 15);
             this.refreshExecutionsButton.Name = "refreshExecutionsButton";
             this.refreshExecutionsButton.Size = new System.Drawing.Size(75, 23);
             this.refreshExecutionsButton.TabIndex = 1;
@@ -5039,6 +5150,109 @@ namespace IBSampleApp
             this.liveOrdersGrid.Size = new System.Drawing.Size(946, 118);
             this.liveOrdersGrid.TabIndex = 0;
             this.liveOrdersGrid.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.liveOrdersGrid_CellCoubleClick);
+            // 
+            // permIdColumn
+            // 
+            this.permIdColumn.HeaderText = "Perm ID";
+            this.permIdColumn.Name = "permIdColumn";
+            this.permIdColumn.ReadOnly = true;
+            // 
+            // clientIdColumn
+            // 
+            this.clientIdColumn.HeaderText = "Client ID";
+            this.clientIdColumn.Name = "clientIdColumn";
+            this.clientIdColumn.ReadOnly = true;
+            // 
+            // orderIdColumn
+            // 
+            this.orderIdColumn.HeaderText = "Order ID";
+            this.orderIdColumn.Name = "orderIdColumn";
+            this.orderIdColumn.ReadOnly = true;
+            // 
+            // accountColumn
+            // 
+            this.accountColumn.HeaderText = "Account";
+            this.accountColumn.Name = "accountColumn";
+            this.accountColumn.ReadOnly = true;
+            // 
+            // modelCodeColumn
+            // 
+            this.modelCodeColumn.HeaderText = "Model Code";
+            this.modelCodeColumn.Name = "modelCodeColumn";
+            this.modelCodeColumn.ReadOnly = true;
+            // 
+            // actionColumn
+            // 
+            this.actionColumn.HeaderText = "Action";
+            this.actionColumn.Name = "actionColumn";
+            this.actionColumn.ReadOnly = true;
+            // 
+            // quantityColumn
+            // 
+            this.quantityColumn.HeaderText = "Quantity";
+            this.quantityColumn.Name = "quantityColumn";
+            this.quantityColumn.ReadOnly = true;
+            // 
+            // contractColumn
+            // 
+            this.contractColumn.HeaderText = "Contract";
+            this.contractColumn.Name = "contractColumn";
+            this.contractColumn.ReadOnly = true;
+            this.contractColumn.Width = 120;
+            // 
+            // customerAccountColumn
+            // 
+            this.customerAccountColumn.HeaderText = "Cust Acct";
+            this.customerAccountColumn.Name = "customerAccountColumn";
+            this.customerAccountColumn.ReadOnly = true;
+            // 
+            // professionalCustomerColumn
+            // 
+            this.professionalCustomerColumn.HeaderText = "Prof Cust";
+            this.professionalCustomerColumn.Name = "professionalCustomerColumn";
+            this.professionalCustomerColumn.ReadOnly = true;
+            // 
+            // includeOvernightColumn
+            // 
+            this.includeOvernightColumn.HeaderText = "Incl Overnight";
+            this.includeOvernightColumn.Name = "includeOvernightColumn";
+            this.includeOvernightColumn.ReadOnly = true;
+            // 
+            // statusColumn
+            // 
+            this.statusColumn.HeaderText = "Status";
+            this.statusColumn.Name = "statusColumn";
+            this.statusColumn.ReadOnly = true;
+            // 
+            // cashQtyColumn
+            // 
+            this.cashQtyColumn.HeaderText = "Cash Qty";
+            this.cashQtyColumn.Name = "cashQtyColumn";
+            this.cashQtyColumn.ReadOnly = true;
+            // 
+            // extOperatorColumn
+            // 
+            this.extOperatorColumn.HeaderText = "Ext Oper";
+            this.extOperatorColumn.Name = "extOperatorColumn";
+            this.extOperatorColumn.ReadOnly = true;
+            // 
+            // manualOrderIndicatorColumn
+            // 
+            this.manualOrderIndicatorColumn.HeaderText = "Manual Ind";
+            this.manualOrderIndicatorColumn.Name = "manualOrderIndicatorColumn";
+            this.manualOrderIndicatorColumn.ReadOnly = true;
+            // 
+            // submitterColumn
+            // 
+            this.submitterColumn.HeaderText = "Submitter";
+            this.submitterColumn.Name = "submitterColumn";
+            this.submitterColumn.ReadOnly = true;
+            // 
+            // imbalanceOnlyColumn
+            // 
+            this.imbalanceOnlyColumn.HeaderText = "Imb Only";
+            this.imbalanceOnlyColumn.Name = "imbalanceOnlyColumn";
+            this.imbalanceOnlyColumn.ReadOnly = true;
             // 
             // marketDataTab
             // 
@@ -7705,211 +7919,37 @@ namespace IBSampleApp
             this.connectOptions_label_CT.TabIndex = 12;
             this.connectOptions_label_CT.Text = "Connect options";
             // 
-            // permIdColumn
-            // 
-            this.permIdColumn.HeaderText = "Perm ID";
-            this.permIdColumn.Name = "permIdColumn";
-            this.permIdColumn.ReadOnly = true;
-            // 
-            // clientIdColumn
-            // 
-            this.clientIdColumn.HeaderText = "Client ID";
-            this.clientIdColumn.Name = "clientIdColumn";
-            this.clientIdColumn.ReadOnly = true;
-            // 
-            // orderIdColumn
-            // 
-            this.orderIdColumn.HeaderText = "Order ID";
-            this.orderIdColumn.Name = "orderIdColumn";
-            this.orderIdColumn.ReadOnly = true;
-            // 
-            // accountColumn
-            // 
-            this.accountColumn.HeaderText = "Account";
-            this.accountColumn.Name = "accountColumn";
-            this.accountColumn.ReadOnly = true;
-            // 
-            // modelCodeColumn
-            // 
-            this.modelCodeColumn.HeaderText = "Model Code";
-            this.modelCodeColumn.Name = "modelCodeColumn";
-            this.modelCodeColumn.ReadOnly = true;
-            // 
-            // actionColumn
-            // 
-            this.actionColumn.HeaderText = "Action";
-            this.actionColumn.Name = "actionColumn";
-            this.actionColumn.ReadOnly = true;
-            // 
-            // quantityColumn
-            // 
-            this.quantityColumn.HeaderText = "Quantity";
-            this.quantityColumn.Name = "quantityColumn";
-            this.quantityColumn.ReadOnly = true;
-            // 
-            // contractColumn
-            // 
-            this.contractColumn.HeaderText = "Contract";
-            this.contractColumn.Name = "contractColumn";
-            this.contractColumn.ReadOnly = true;
-            this.contractColumn.Width = 120;
-            // 
-            // customerAccountColumn
-            // 
-            this.customerAccountColumn.HeaderText = "Cust Acct";
-            this.customerAccountColumn.Name = "customerAccountColumn";
-            this.customerAccountColumn.ReadOnly = true;
-            // 
-            // professionalCustomerColumn
-            // 
-            this.professionalCustomerColumn.HeaderText = "Prof Cust";
-            this.professionalCustomerColumn.Name = "professionalCustomerColumn";
-            this.professionalCustomerColumn.ReadOnly = true;
-            // 
-            // includeOvernightColumn
-            // 
-            this.includeOvernightColumn.HeaderText = "Incl Overnight";
-            this.includeOvernightColumn.Name = "includeOvernightColumn";
-            this.includeOvernightColumn.ReadOnly = true;
-            // 
-            // statusColumn
-            // 
-            this.statusColumn.HeaderText = "Status";
-            this.statusColumn.Name = "statusColumn";
-            this.statusColumn.ReadOnly = true;
-            // 
-            // cashQtyColumn
-            // 
-            this.cashQtyColumn.HeaderText = "Cash Qty";
-            this.cashQtyColumn.Name = "cashQtyColumn";
-            this.cashQtyColumn.ReadOnly = true;
-            // 
-            // extOperatorColumn
-            // 
-            this.extOperatorColumn.HeaderText = "Ext Oper";
-            this.extOperatorColumn.Name = "extOperatorColumn";
-            this.extOperatorColumn.ReadOnly = true;
-            // 
-            // manualOrderIndicatorColumn
-            // 
-            this.manualOrderIndicatorColumn.HeaderText = "Manual Ind";
-            this.manualOrderIndicatorColumn.Name = "manualOrderIndicatorColumn";
-            this.manualOrderIndicatorColumn.ReadOnly = true;
-            // 
-            // submitterColumn
-            // 
-            this.submitterColumn.HeaderText = "Submitter";
-            this.submitterColumn.Name = "submitterColumn";
-            this.submitterColumn.ReadOnly = true;
-            // 
-            // imbalanceOnlyColumn
-            // 
-            this.imbalanceOnlyColumn.HeaderText = "Imb Only";
-            this.imbalanceOnlyColumn.Name = "imbalanceOnlyColumn";
-            this.imbalanceOnlyColumn.ReadOnly = true;
-            // 
-            // completedOrdersPermId
-            // 
-            this.completedOrdersPermId.HeaderText = "Perm ID";
-            this.completedOrdersPermId.Name = "completedOrdersPermId";
-            this.completedOrdersPermId.ReadOnly = true;
-            // 
-            // completedOrdersParentPermId
-            // 
-            this.completedOrdersParentPermId.HeaderText = "Parent Perm ID";
-            this.completedOrdersParentPermId.Name = "completedOrdersParentPermId";
-            this.completedOrdersParentPermId.ReadOnly = true;
-            // 
-            // completedOrdersAccount
-            // 
-            this.completedOrdersAccount.HeaderText = "Account";
-            this.completedOrdersAccount.Name = "completedOrdersAccount";
-            this.completedOrdersAccount.ReadOnly = true;
-            // 
-            // completedOrdersAction
-            // 
-            this.completedOrdersAction.HeaderText = "Action";
-            this.completedOrdersAction.Name = "completedOrdersAction";
-            this.completedOrdersAction.ReadOnly = true;
-            // 
-            // completedOrdersQuantity
-            // 
-            this.completedOrdersQuantity.HeaderText = "Qty";
-            this.completedOrdersQuantity.Name = "completedOrdersQuantity";
-            this.completedOrdersQuantity.ReadOnly = true;
-            // 
-            // completedOrdersCashQuantity
-            // 
-            this.completedOrdersCashQuantity.HeaderText = "Cash Qty";
-            this.completedOrdersCashQuantity.Name = "completedOrdersCashQuantity";
-            this.completedOrdersCashQuantity.ReadOnly = true;
-            // 
-            // completedOrdersFilledQuantity
-            // 
-            this.completedOrdersFilledQuantity.HeaderText = "Filled Qty";
-            this.completedOrdersFilledQuantity.Name = "completedOrdersFilledQuantity";
-            this.completedOrdersFilledQuantity.ReadOnly = true;
-            // 
-            // completedOrdersLmtPrice
-            // 
-            this.completedOrdersLmtPrice.HeaderText = "Lmt Price";
-            this.completedOrdersLmtPrice.Name = "completedOrdersLmtPrice";
-            this.completedOrdersLmtPrice.ReadOnly = true;
-            // 
-            // completedOrdersAuxPrice
-            // 
-            this.completedOrdersAuxPrice.HeaderText = "Aux Price";
-            this.completedOrdersAuxPrice.Name = "completedOrdersAuxPrice";
-            this.completedOrdersAuxPrice.ReadOnly = true;
-            this.completedOrdersAuxPrice.Width = 120;
-            // 
-            // completedOrdersContract
-            // 
-            this.completedOrdersContract.HeaderText = "Contract";
-            this.completedOrdersContract.Name = "completedOrdersContract";
-            this.completedOrdersContract.ReadOnly = true;
-            // 
-            // completedOrdersCustomerAccount
-            // 
-            this.completedOrdersCustomerAccount.HeaderText = "Cust Acct";
-            this.completedOrdersCustomerAccount.Name = "completedOrdersCustomerAccount";
-            this.completedOrdersCustomerAccount.ReadOnly = true;
-            // 
-            // completedOrdersProfessionalCustomer
-            // 
-            this.completedOrdersProfessionalCustomer.HeaderText = "Prof Cust";
-            this.completedOrdersProfessionalCustomer.Name = "completedOrdersProfessionalCustomer";
-            this.completedOrdersProfessionalCustomer.ReadOnly = true;
-            // 
-            // completedOrdersSubmitter
-            // 
-            this.completedOrdersSubmitter.HeaderText = "Submitter";
-            this.completedOrdersSubmitter.Name = "completedOrdersSubmitter";
-            this.completedOrdersSubmitter.ReadOnly = true;
-            // 
-            // completedOrdersImbalanceOnly
-            // 
-            this.completedOrdersImbalanceOnly.HeaderText = "Imb Only";
-            this.completedOrdersImbalanceOnly.Name = "completedOrdersImbalanceOnly";
-            this.completedOrdersImbalanceOnly.ReadOnly = true;
-            // 
-            // completedOrdersStatus
-            // 
-            this.completedOrdersStatus.HeaderText = "Status";
-            this.completedOrdersStatus.Name = "completedOrdersStatus";
-            this.completedOrdersStatus.ReadOnly = true;
-            // 
-            // completedOrdersCompTime
-            // 
-            this.completedOrdersCompTime.HeaderText = "Comp Time";
-            this.completedOrdersCompTime.Name = "completedOrdersCompTime";
-            this.completedOrdersCompTime.ReadOnly = true;
-            // 
-            // completedOrdersCompStatus
-            // 
-            this.completedOrdersCompStatus.HeaderText = "Comp Status";
-            this.completedOrdersCompStatus.Name = "completedOrdersCompStatus";
-            this.completedOrdersCompStatus.ReadOnly = true;
+            // execFilterLastNDaysLabel
+            // 
+            this.execFilterLastNDaysLabel.AutoSize = true;
+            this.execFilterLastNDaysLabel.Location = new System.Drawing.Point(6, 200);
+            this.execFilterLastNDaysLabel.Name = "execFilterLastNDaysLabel";
+            this.execFilterLastNDaysLabel.Size = new System.Drawing.Size(65, 13);
+            this.execFilterLastNDaysLabel.TabIndex = 16;
+            this.execFilterLastNDaysLabel.Text = "Last N Days";
+            // 
+            // execFilterLastNDays
+            // 
+            this.execFilterLastNDays.Location = new System.Drawing.Point(101, 193);
+            this.execFilterLastNDays.Name = "execFilterLastNDays";
+            this.execFilterLastNDays.Size = new System.Drawing.Size(101, 20);
+            this.execFilterLastNDays.TabIndex = 17;
+            // 
+            // execFilterSpecificDatesLabel
+            // 
+            this.execFilterSpecificDatesLabel.AutoSize = true;
+            this.execFilterSpecificDatesLabel.Location = new System.Drawing.Point(6, 226);
+            this.execFilterSpecificDatesLabel.Name = "execFilterSpecificDatesLabel";
+            this.execFilterSpecificDatesLabel.Size = new System.Drawing.Size(76, 13);
+            this.execFilterSpecificDatesLabel.TabIndex = 18;
+            this.execFilterSpecificDatesLabel.Text = "Specific Dates";
+            // 
+            // execFilterSpecificDates
+            // 
+            this.execFilterSpecificDates.Location = new System.Drawing.Point(101, 219);
+            this.execFilterSpecificDates.Name = "execFilterSpecificDates";
+            this.execFilterSpecificDates.Size = new System.Drawing.Size(101, 20);
+            this.execFilterSpecificDates.TabIndex = 19;
             // 
             // IBSampleAppDialog
             // 
@@ -8873,6 +8913,10 @@ namespace IBSampleApp
         private System.Windows.Forms.DataGridViewTextBoxColumn manualOrderIndicatorColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn submitterColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn imbalanceOnlyColumn;
+        private System.Windows.Forms.TextBox execFilterSpecificDates;
+        private System.Windows.Forms.Label execFilterSpecificDatesLabel;
+        private System.Windows.Forms.TextBox execFilterLastNDays;
+        private System.Windows.Forms.Label execFilterLastNDaysLabel;
     }
 }
 

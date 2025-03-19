@@ -54,7 +54,9 @@ public class TradesPanel extends JPanel implements ITradeReportHandler {
 	}
 	
 	private void onRefresh() {
-		ApiDemo.INSTANCE.controller().reqExecutions( new ExecutionFilter(), this);
+		ExecutionFilter executionFilter = new ExecutionFilter();
+		executionFilter.lastNDays(7);
+		ApiDemo.INSTANCE.controller().reqExecutions(executionFilter, this);
 	}
 
 	@Override public void tradeReport(String tradeKey, Contract contract, Execution trade) {

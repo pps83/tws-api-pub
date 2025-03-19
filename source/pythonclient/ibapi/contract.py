@@ -1,5 +1,5 @@
 """
-Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
@@ -88,13 +88,15 @@ class Contract(Object):
         self.deltaNeutralContract = None
 
     def __str__(self):
-        s = ",".join(
-            (
-                str(self.conId),
+        s = (
+            "ConId: %s, Symbol: %s, SecType: %s, LastTradeDateOrContractMonth: %s, Strike: %s, Right: %s, Multiplier: %s, Exchange: %s, PrimaryExchange: %s, "
+            "Currency: %s, LocalSymbol: %s, TradingClass: %s, IncludeExpired: %s, SecIdType: %s, SecId: %s, Description: %s, "
+            "IssuerId: %s"
+            % (
+                intMaxString(self.conId),
                 str(self.symbol),
                 str(self.secType),
                 str(self.lastTradeDateOrContractMonth),
-                str(self.lastTradeDate),
                 floatMaxString(self.strike),
                 str(self.right),
                 str(self.multiplier),
@@ -110,7 +112,7 @@ class Contract(Object):
                 str(self.issuerId),
             )
         )
-        s += "combo:" + self.comboLegsDescrip
+        s += "Combo:" + self.comboLegsDescrip
 
         if self.comboLegs:
             for leg in self.comboLegs:

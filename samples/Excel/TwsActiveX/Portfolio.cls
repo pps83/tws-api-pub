@@ -52,7 +52,7 @@ Private Sub ExerciseOptions_Click()
         ' sectype is OPT or FOP
         
         ' create contract structure
-        Dim lContractInfo As TWSLib.IContract
+        Dim lContractInfo As TwsLib.IContract
         Set lContractInfo = Api.Tws.createContract()
         
         With lContractInfo
@@ -119,7 +119,7 @@ End Function
 '=================
 
 ' update portfolio
-Public Sub UpdatePortfolio(contract As TWSLib.IContract, position As Variant, marketPrice As Double, marketValue As Double, averageCost As Double, unrealizedPNL As Double, realizedPNL As Double, accountName As String)
+Public Sub UpdatePortfolio(contract As TwsLib.IContract, position As Variant, marketPrice As Double, marketValue As Double, averageCost As Double, unrealizedPNL As Double, realizedPNL As Double, accountName As String)
     Dim id As Long
     id = FindRowByConId(contract.conId)
     
