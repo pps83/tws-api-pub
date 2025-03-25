@@ -14,7 +14,8 @@ if sys.version_info < (3, 1):
 setup(
     name="ibapi",
     version=get_version_string(),
-    packages=["ibapi"],
+    packages=["ibapi","ibapi/protobuf"],
+    install_requires=["protobuf"],
     url="https://interactivebrokers.github.io/tws-api",
     license="IB API Non-Commercial License or the IB API Commercial License",
     author="IBG LLC",
