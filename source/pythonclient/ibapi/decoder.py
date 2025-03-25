@@ -30,8 +30,8 @@ from ibapi.contract import FundAssetType
 from ibapi.ineligibility_reason import IneligibilityReason
 from ibapi.decoder_utils import *  # @UnusedWildImport
 
-from protobuf.ExecutionDetails_pb2 import ExecutionDetails as ExecutionDetailsProto
-from protobuf.ExecutionDetailsEnd_pb2 import ExecutionDetailsEnd as ExecutionDetailsEndProto
+from ibapi.protobuf.ExecutionDetails_pb2 import ExecutionDetails as ExecutionDetailsProto
+from ibapi.protobuf.ExecutionDetailsEnd_pb2 import ExecutionDetailsEnd as ExecutionDetailsEndProto
 
 logger = logging.getLogger(__name__)
 
