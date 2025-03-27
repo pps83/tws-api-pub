@@ -110,7 +110,7 @@ Public Function getServerVal(ByVal sheetName As String, ByVal descRangeName As S
     Dim server As String
     server = Worksheets(sheetName).Range(descRangeName).value
     If server = "" Or IsEmpty(server) Then
-        MsgBox ("You must enter a valid user name.")
+        MsgBox ("You must enter a valid service name.")
     End If
     getServerVal = SERVER_NAME_CHAR & server
 End Function
