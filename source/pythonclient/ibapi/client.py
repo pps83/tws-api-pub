@@ -142,9 +142,9 @@ from ibapi.errors import INVALID_SYMBOL
 from ibapi.utils import isAsciiPrintable
 from ibapi.common import PROTOBUF_MSG_ID
 
-from protobuf.ComboLeg_pb2 import ComboLeg as ComboLegProto
-from protobuf.ExecutionFilter_pb2 import ExecutionFilter as ExecutionFilterProto
-from protobuf.ExecutionRequest_pb2 import ExecutionRequest as ExecutionRequestProto
+from ibapi.protobuf.ComboLeg_pb2 import ComboLeg as ComboLegProto
+from ibapi.protobuf.ExecutionFilter_pb2 import ExecutionFilter as ExecutionFilterProto
+from ibapi.protobuf.ExecutionRequest_pb2 import ExecutionRequest as ExecutionRequestProto
 
 # TODO: use pylint
 
