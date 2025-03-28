@@ -169,9 +169,15 @@ namespace IBApi
             request.Seek(0, SeekOrigin.Begin);
 
             var buf = new MemoryStream();
-
-            request.BaseStream.CopyTo(buf);
-            socketTransport.Send(new EMessage(buf.ToArray()));
+            try
+            {
+                request.BaseStream.CopyTo(buf);
+                socketTransport.Send(new EMessage(buf.ToArray()));
+            }
+            finally
+            {
+                buf.Dispose();
+            }
         }
 
         /**
