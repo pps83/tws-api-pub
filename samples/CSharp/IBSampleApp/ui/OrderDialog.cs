@@ -169,8 +169,7 @@ namespace IBSampleApp
             contract.Currency = contractCurrency.Text;
             contract.Exchange = contractExchange.Text;
             contract.LastTradeDateOrContractMonth = contractLastTradeDateOrContractMonth.Text;
-            if (!contractStrike.Text.Equals(""))
-                contract.Strike = double.Parse(contractStrike.Text);
+            contract.Strike = Util.StringToDoubleMax(contractStrike.Text);
             if (!contractRight.Text.Equals("") || !contractRight.Text.Equals("None"))
                 contract.Right = (string)((IBType)contractRight.SelectedItem).Value;
             contract.LocalSymbol = contractLocalSymbol.Text;
@@ -185,7 +184,7 @@ namespace IBSampleApp
             contractCurrency.Text = contract.Currency;
             contractExchange.Text = contract.Exchange;
             contractLastTradeDateOrContractMonth.Text = contract.LastTradeDateOrContractMonth;
-            contractStrike.Text = contract.Strike.ToString();
+            contractStrike.Text = contract.Strike != double.MaxValue ? contract.Strike.ToString() : "";
             contractRight.Text = contract.Right;
             contractLocalSymbol.Text = contract.LocalSymbol;
         }

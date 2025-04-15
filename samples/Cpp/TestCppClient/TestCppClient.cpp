@@ -654,6 +654,8 @@ void TestCppClient::contractOperations()
 	m_pClient->reqContractDetails(219, ContractSamples::Fund());
 	m_pClient->reqContractDetails(220, ContractSamples::USStock());
 	m_pClient->reqContractDetails(221, ContractSamples::USStockAtSmart());
+	m_pClient->reqContractDetails(222, ContractSamples::OptForecastx());
+	m_pClient->reqContractDetails(223, ContractSamples::OptForecastxZeroStrike());
 	//! [reqcontractdetails]
 
 	//! [reqcontractdetailsnews]
@@ -936,6 +938,10 @@ void TestCppClient::orderOperations()
 	//! [imbalance_only]
 	m_pClient->placeOrder(m_orderId++, ContractSamples::USStockAtSmart(), OrderSamples::LimitOnCloseOrderWithImbalanceOnly("BUY", DecimalFunctions::stringToDecimal("100"), 44.44));
 	//! [imbalance_only]
+
+	//! [zero_strike_opt_order]
+	m_pClient->placeOrder(m_orderId++, ContractSamples::OptForecastxZeroStrike(), OrderSamples::LimitOrder("BUY", DecimalFunctions::stringToDecimal("1"), 0.05));
+	//! [zero_strike_opt_order]
 
 	m_state = ST_ORDEROPERATIONS_ACK;
 }
@@ -1631,12 +1637,12 @@ void TestCppClient::orderStatus(OrderId orderId, const std::string& status, Deci
 
 //! [openorder]
 void TestCppClient::openOrder( OrderId orderId, const Contract& contract, const Order& order, const OrderState& orderState) {
-    printf( "OpenOrder. PermId: %s, ClientId: %s, OrderId: %s, Account: %s, Symbol: %s, SecType: %s, Exchange: %s:, Action: %s, OrderType:%s, TotalQty: %s, CashQty: %s, "
+    printf( "OpenOrder. PermId: %s, ClientId: %s, OrderId: %s, Account: %s, Symbol: %s, SecType: %s, Exchange: %s:, Strike: %s, Action: %s, OrderType:%s, TotalQty: %s, CashQty: %s, "
         "LmtPrice: %s, AuxPrice: %s, Status: %s, MinTradeQty: %s, MinCompeteSize: %s, CompeteAgainstBestOffset: %s, MidOffsetAtWhole: %s, MidOffsetAtHalf: %s, " 
         "FAGroup: %s, FAMethod: %s, CustomerAccount: %s, ProfessionalCustomer: %s, BondAccruedInterest: %s, IncludeOvernight: %s, ExtOperator:%s, ManualOrderIndicator: %s, "
         "Submitter: %s, ImbalanceOnly: %s\n",
         Utils::llongMaxString(order.permId).c_str(), Utils::longMaxString(order.clientId).c_str(), Utils::longMaxString(orderId).c_str(), order.account.c_str(), contract.symbol.c_str(), 
-        contract.secType.c_str(), contract.exchange.c_str(), order.action.c_str(), order.orderType.c_str(), DecimalFunctions::decimalStringToDisplay(order.totalQuantity).c_str(),
+        contract.secType.c_str(), contract.exchange.c_str(), Utils::doubleMaxString(contract.strike).c_str(), order.action.c_str(), order.orderType.c_str(), DecimalFunctions::decimalStringToDisplay(order.totalQuantity).c_str(),
         Utils::doubleMaxString(order.cashQty).c_str(), Utils::doubleMaxString(order.lmtPrice).c_str(), Utils::doubleMaxString(order.auxPrice).c_str(), orderState.status.c_str(),
         Utils::intMaxString(order.minTradeQty).c_str(), Utils::intMaxString(order.minCompeteSize).c_str(), 
         order.competeAgainstBestOffset == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID ? "UpToMid" : Utils::doubleMaxString(order.competeAgainstBestOffset).c_str(),

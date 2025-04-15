@@ -4,7 +4,8 @@ Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is su
 """
 
 from ibapi.object_implem import Object
-from ibapi.const import UNSET_DECIMAL
+from ibapi.const import UNSET_DECIMAL, UNSET_DOUBLE
+
 from ibapi.utils import intMaxString
 from ibapi.utils import floatMaxString
 from ibapi.utils import decimalMaxString
@@ -65,7 +66,7 @@ class Contract(Object):
         self.secType = ""
         self.lastTradeDateOrContractMonth = ""
         self.lastTradeDate = ""
-        self.strike = 0.0  # float !!
+        self.strike = UNSET_DOUBLE  # float !!
         self.right = ""
         self.multiplier = ""
         self.exchange = ""

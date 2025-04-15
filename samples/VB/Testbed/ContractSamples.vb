@@ -719,6 +719,31 @@ Namespace Samples
             Return contract
         End Function
 
+        Public Shared Function OptForecastx() As Contract
+            '! [optforecastxcontract]
+            Dim contract As Contract = New Contract()
+            contract.Symbol = "CPIY"
+            contract.SecType = "OPT"
+            contract.LastTradeDateOrContractMonth = "202612"
+            contract.Currency = "USD"
+            contract.Exchange = "FORECASTX"
+            '! [optforecastxcontract]
+            Return contract
+        End Function
+
+        Public Shared Function OptForecastxZeroStrike() As Contract
+            '! [optforecastxcontract]
+            Dim contract As Contract = New Contract()
+            contract.Symbol = "CPIY"
+            contract.SecType = "OPT"
+            contract.LastTradeDateOrContractMonth = "202612"
+            contract.Currency = "USD"
+            contract.Strike = 0
+            contract.Right = "C"
+            contract.Exchange = "FORECASTX"
+            '! [optforecastxcontract]
+            Return contract
+        End Function
     End Class
 
 End Namespace

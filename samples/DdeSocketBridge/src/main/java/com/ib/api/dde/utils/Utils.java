@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.utils;
@@ -634,11 +634,16 @@ public class Utils {
         return b ? "1" : "0";
     }
     
+    /** Method converts double to non-null string */
+    public static String toStringMax(Double d) {
+        return (d == Double.MAX_VALUE) ? "" : String.valueOf(d);
+    }
+
     /** Method converts integer to non-null string */
     public static String toStringMax(Integer i) {
         return (i == Integer.MAX_VALUE) ? "" : String.valueOf(i);
     }
-    
+
     /** Method converts SoftDollarTier to non-null string */
     public static String toString(SoftDollarTier softDollarTier) {
         StringBuilder sb = new StringBuilder();

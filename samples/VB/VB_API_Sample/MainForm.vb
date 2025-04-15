@@ -3594,7 +3594,7 @@ Friend Class MainForm
         appendNonEmptyString(Utils.ListType.ServerResponses, "symbol", contract.Symbol)
         appendNonEmptyString(Utils.ListType.ServerResponses, "secType", contract.SecType)
         appendNonEmptyString(Utils.ListType.ServerResponses, "lastTradeDate", contract.LastTradeDateOrContractMonth)
-        appendPositiveDoubleValue(Utils.ListType.ServerResponses, "strike", contract.Strike)
+        appendValidDoubleValue(Utils.ListType.ServerResponses, "strike", contract.Strike)
         appendNonEmptyString(Utils.ListType.ServerResponses, "right", contract.Right, "?")
         appendNonEmptyString(Utils.ListType.ServerResponses, "multiplier", contract.Multiplier)
         appendNonEmptyString(Utils.ListType.ServerResponses, "exchange", contract.Exchange)

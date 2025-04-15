@@ -330,9 +330,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_IMBALANCE_ONLY = 199;
     protected static final int MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS = 200;
     protected static final int MIN_SERVER_VER_PROTOBUF = 201;
+    protected static final int MIN_SERVER_VER_ZERO_STRIKE = 202;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_ZERO_STRIKE; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final List<Integer> PROTOBUF_MSG_IDS = Arrays.asList( REQ_EXECUTIONS );
@@ -660,7 +661,7 @@ public abstract class EClient {
             b.send(contract.symbol());
             b.send(contract.getSecType());
             b.send(contract.lastTradeDateOrContractMonth());
-            b.send(contract.strike());
+            b.sendMax(contract.strike());
             b.send(contract.getRight());
             
             if (m_serverVersion >= 15) {
@@ -868,7 +869,7 @@ public abstract class EClient {
           b.send(contract.symbol());
           b.send(contract.getSecType());
           b.send(contract.lastTradeDateOrContractMonth());
-          b.send(contract.strike());
+          b.sendMax(contract.strike());
           b.send(contract.getRight());
           b.send(contract.multiplier());
           b.send(contract.exchange());
@@ -1039,7 +1040,7 @@ public abstract class EClient {
             b.send(contract.symbol());
             b.send(contract.getSecType());
             b.send(contract.lastTradeDateOrContractMonth());
-            b.send(contract.strike());
+            b.sendMax(contract.strike());
             b.send(contract.getRight());
             b.send(contract.multiplier());
             b.send(contract.exchange());
@@ -1136,7 +1137,7 @@ public abstract class EClient {
             b.send( contract.symbol());
             b.send( contract.getSecType());
             b.send( contract.lastTradeDateOrContractMonth());
-            b.send( contract.strike());
+            b.sendMax( contract.strike());
             b.send( contract.getRight());
             if (m_serverVersion >= 15) {
                 b.send(contract.multiplier());
@@ -1234,7 +1235,7 @@ public abstract class EClient {
             b.send(contract.symbol());
             b.send(contract.getSecType());
             b.send(contract.lastTradeDateOrContractMonth());
-            b.send(contract.strike());
+            b.sendMax(contract.strike());
             b.send(contract.getRight());
             
             if (m_serverVersion >= 15) {
@@ -1405,7 +1406,7 @@ public abstract class EClient {
             b.send(contract.symbol());
             b.send(contract.getSecType());
             b.send(contract.lastTradeDateOrContractMonth());
-            b.send(contract.strike());
+            b.sendMax(contract.strike());
             b.send(contract.getRight());
             b.send(contract.multiplier());
             b.send(contract.exchange());
@@ -1822,7 +1823,7 @@ public abstract class EClient {
             b.send( contract.symbol());
             b.send( contract.getSecType());
             b.send( contract.lastTradeDateOrContractMonth());
-            b.send( contract.strike());
+            b.sendMax( contract.strike());
             b.send( contract.getRight());
             if (m_serverVersion >= 15) {
                 b.send(contract.multiplier());
@@ -2960,7 +2961,7 @@ public abstract class EClient {
             b.send(contract.symbol());
             b.send(contract.getSecType());
             b.send(contract.lastTradeDateOrContractMonth());
-            b.send(contract.strike());
+            b.sendMax(contract.strike());
             b.send(contract.getRight());
             b.send(contract.multiplier());
             b.send(contract.exchange());
@@ -3062,7 +3063,7 @@ public abstract class EClient {
             b.send(contract.symbol());
             b.send(contract.getSecType());
             b.send(contract.lastTradeDateOrContractMonth());
-            b.send(contract.strike());
+            b.sendMax(contract.strike());
             b.send(contract.getRight());
             b.send(contract.multiplier());
             b.send(contract.exchange());
@@ -4242,7 +4243,7 @@ public abstract class EClient {
             b.send(contract.symbol());
             b.send(contract.getSecType());
             b.send(contract.lastTradeDateOrContractMonth());
-            b.send(contract.strike());
+            b.sendMax(contract.strike());
             b.send(contract.getRight());
             b.send(contract.multiplier());
             b.send(contract.exchange());

@@ -1,4 +1,4 @@
-' Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+' Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 
@@ -903,7 +903,6 @@ Friend Class dlgOrder
         Me.txtStrike.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.txtStrike.Size = New System.Drawing.Size(88, 13)
         Me.txtStrike.TabIndex = 9
-        Me.txtStrike.Text = "0"
         '
         'txtLastTradeDateOrContractMonth
         '
@@ -2142,7 +2141,7 @@ Friend Class dlgOrder
         m_contractInfo.Symbol = txtSymbol.Text
         m_contractInfo.SecType = txtSecType.Text
         m_contractInfo.LastTradeDateOrContractMonth = txtLastTradeDateOrContractMonth.Text
-        m_contractInfo.Strike = CDbl(txtStrike.Text)
+        m_contractInfo.Strike = If(txtStrike.Text = "", Double.MaxValue, CDbl(txtStrike.Text))
         m_contractInfo.Right = txtRight.Text
         m_contractInfo.Multiplier = TextMultiplier.Text
         m_contractInfo.Exchange = txtExchange.Text

@@ -159,12 +159,13 @@ const int MIN_SERVER_VER_SUBMITTER                   = 198;
 const int MIN_SERVER_VER_IMBALANCE_ONLY              = 199;
 const int MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS = 200;
 const int MIN_SERVER_VER_PROTOBUF                        = 201;
+const int MIN_SERVER_VER_ZERO_STRIKE                     = 202;
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_PROTOBUF;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_ZERO_STRIKE;
 
 
 // incoming msg id's

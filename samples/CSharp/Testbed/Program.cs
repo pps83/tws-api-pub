@@ -573,6 +573,8 @@ namespace Samples
             client.reqContractDetails(217, ContractSamples.Fund());
             client.reqContractDetails(218, ContractSamples.USStock());
             client.reqContractDetails(219, ContractSamples.USStockAtSmart());
+            client.reqContractDetails(220, ContractSamples.OptForecastx());
+            client.reqContractDetails(221, ContractSamples.OptForecastxZeroStrike());
             //! [reqcontractdetails]
 
             Thread.Sleep(2000);
@@ -908,6 +910,11 @@ namespace Samples
             //! [order_submission_with_imbalance_only]
             client.placeOrder(nextOrderId++, ContractSamples.USStockAtSmart(), OrderSamples.LimitOnCloseOrderWithImbalanceOnly("BUY", Util.StringToDecimal("100"), 44.44));
             //! [order_submission_with_imbalance_only]
+
+            //! [zero_strike_opt_order]
+            client.placeOrder(nextOrderId++, ContractSamples.OptForecastxZeroStrike(), OrderSamples.LimitOrder("BUY", Util.StringToDecimal("1"), 0.05));
+            //! [zero_strike_opt_order]
+
         }
 
         private static void newsOperations(EClientSocket client)

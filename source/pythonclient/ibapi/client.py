@@ -582,7 +582,7 @@ class EClient(object):
                 make_field(contract.symbol),
                 make_field(contract.secType),
                 make_field(contract.lastTradeDateOrContractMonth),
-                make_field(contract.strike),
+                make_field_handle_empty(contract.strike),
                 make_field(contract.right),
                 make_field(contract.multiplier),  # srv v15 and above
                 make_field(contract.exchange),
@@ -804,7 +804,7 @@ class EClient(object):
                 + make_field(contract.symbol)
                 + make_field(contract.secType)
                 + make_field(contract.lastTradeDateOrContractMonth)
-                + make_field(contract.strike)
+                + make_field_handle_empty(contract.strike)
                 + make_field(contract.right)
                 + make_field(contract.multiplier)
                 + make_field(contract.exchange)
@@ -905,7 +905,7 @@ class EClient(object):
                 make_field(contract.symbol),
                 make_field(contract.secType),
                 make_field(contract.lastTradeDateOrContractMonth),
-                make_field(contract.strike),
+                make_field_handle_empty(contract.strike),
                 make_field(contract.right),
                 make_field(contract.multiplier),
                 make_field(contract.exchange),
@@ -1022,7 +1022,7 @@ class EClient(object):
                 make_field(contract.symbol),
                 make_field(contract.secType),
                 make_field(contract.lastTradeDateOrContractMonth),
-                make_field(contract.strike),
+                make_field_handle_empty(contract.strike),
                 make_field(contract.right),
                 make_field(contract.multiplier),
                 make_field(contract.exchange),
@@ -1182,7 +1182,7 @@ class EClient(object):
                 make_field(contract.symbol),
                 make_field(contract.secType),
                 make_field(contract.lastTradeDateOrContractMonth),
-                make_field(contract.strike),
+                make_field_handle_empty(contract.strike),
                 make_field(contract.right),
                 make_field(contract.multiplier),
                 make_field(contract.exchange),
@@ -1733,7 +1733,7 @@ class EClient(object):
                 make_field(contract.symbol),
                 make_field(contract.secType),
                 make_field(contract.lastTradeDateOrContractMonth),
-                make_field(contract.strike),
+                make_field_handle_empty(contract.strike),
                 make_field(contract.right),
                 make_field(contract.multiplier),  # srv v15 and above
                 make_field(contract.exchange),
@@ -2981,7 +2981,7 @@ class EClient(object):
                 make_field(contract.symbol),
                 make_field(contract.secType),
                 make_field(contract.lastTradeDateOrContractMonth),
-                make_field(contract.strike),
+                make_field_handle_empty(contract.strike),
                 make_field(contract.right),
                 make_field(contract.multiplier),
             ]  # srv v15 and above
@@ -3136,7 +3136,7 @@ class EClient(object):
                 make_field(contract.symbol),
                 make_field(contract.secType),
                 make_field(contract.lastTradeDateOrContractMonth),
-                make_field(contract.strike),
+                make_field_handle_empty(contract.strike),
                 make_field(contract.right),
                 make_field(contract.multiplier),  # srv v15 and above
                 make_field(contract.exchange),
@@ -3475,7 +3475,7 @@ class EClient(object):
                 make_field(contract.symbol),
                 make_field(contract.secType),
                 make_field(contract.lastTradeDateOrContractMonth),
-                make_field(contract.strike),
+                make_field_handle_empty(contract.strike),
                 make_field(contract.right),
                 make_field(contract.multiplier),
                 make_field(contract.exchange),
@@ -3589,7 +3589,7 @@ class EClient(object):
                 make_field(contract.symbol),
                 make_field(contract.secType),
                 make_field(contract.lastTradeDateOrContractMonth),
-                make_field(contract.strike),
+                make_field_handle_empty(contract.strike),
                 make_field(contract.right),
                 make_field(contract.multiplier),
                 make_field(contract.exchange),
@@ -3659,7 +3659,7 @@ class EClient(object):
                 make_field(contract.symbol),
                 make_field(contract.secType),
                 make_field(contract.lastTradeDateOrContractMonth),
-                make_field(contract.strike),
+                make_field_handle_empty(contract.strike),
                 make_field(contract.right),
                 make_field(contract.multiplier),
                 make_field(contract.exchange),
@@ -3735,7 +3735,7 @@ class EClient(object):
                 make_field(contract.symbol),
                 make_field(contract.secType),
                 make_field(contract.lastTradeDateOrContractMonth),
-                make_field(contract.strike),
+                make_field_handle_empty(contract.strike),
                 make_field(contract.right),
                 make_field(contract.multiplier),
                 make_field(contract.exchange),
@@ -3972,7 +3972,7 @@ class EClient(object):
                 make_field(contract.symbol),
                 make_field(contract.secType),
                 make_field(contract.lastTradeDateOrContractMonth),
-                make_field(contract.strike),
+                make_field_handle_empty(contract.strike),
                 make_field(contract.right),
                 make_field(contract.multiplier),
                 make_field(contract.exchange),

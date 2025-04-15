@@ -1037,7 +1037,7 @@ Private Sub CalculateImpliedVolatility_Click()
                 .Symbol = UCase(contractTable(index, Col_SYMBOL).value)
                 .SecType = UCase(contractTable(index, Col_SECTYPE).value)
                 .lastTradeDateOrContractMonth = contractTable(index, Col_LASTTRADEDATE).value
-                .Strike = contractTable(index, Col_STRIKE).value
+                .Strike = Util.SetNonEmptyValue(contractTable(id, Col_STRIKE).value, .Strike)
                 .Right = UCase(contractTable(index, Col_RIGHT).value)
                 .multiplier = UCase(contractTable(index, Col_MULTIPLIER).value)
                 .Exchange = UCase(contractTable(index, Col_EXCH).value)
@@ -1088,7 +1088,7 @@ Private Sub CalculateOptionPrice_Click()
                 .Symbol = UCase(contractTable(id, Col_SYMBOL).value)
                 .SecType = UCase(contractTable(id, Col_SECTYPE).value)
                 .lastTradeDateOrContractMonth = contractTable(id, Col_LASTTRADEDATE).value
-                .Strike = contractTable(id, Col_STRIKE).value
+                .Strike = Util.SetNonEmptyValue(contractTable(id, Col_STRIKE).value, .Strike)
                 .Right = UCase(contractTable(id, Col_RIGHT).value)
                 .multiplier = UCase(contractTable(id, Col_MULTIPLIER).value)
                 .Exchange = UCase(contractTable(id, Col_EXCH).value)
@@ -1364,7 +1364,7 @@ Sub RequestMarketData_Click()
                 .Symbol = UCase(contractTable(id, Col_SYMBOL).value)
                 .SecType = UCase(contractTable(id, Col_SECTYPE).value)
                 .lastTradeDateOrContractMonth = contractTable(id, Col_LASTTRADEDATE).value
-                .Strike = contractTable(id, Col_STRIKE).value
+                .Strike = Util.SetNonEmptyValue(contractTable(id, Col_STRIKE).value, .Strike)
                 .Right = UCase(contractTable(id, Col_RIGHT).value)
                 .multiplier = UCase(contractTable(id, Col_MULTIPLIER).value)
                 .Exchange = UCase(contractTable(id, Col_EXCH).value)

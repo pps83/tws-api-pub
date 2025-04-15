@@ -258,7 +258,11 @@ public class Testbed {
         //! [imbalance_only]
         client.placeOrder(nextOrderId++, ContractSamples.USStockAtSmart(), OrderSamples.LimitOnCloseOrderWithImbalance("BUY", Decimal.get(100), 44.44));
         //! [imbalance_only]
-        
+
+        //! [zero_strike_opt_order]
+        client.placeOrder(nextOrderId++, ContractSamples.OptForecastxZeroStrike(), OrderSamples.LimitOrder("BUY", Decimal.get(1), 0.05));
+        //! [zero_strike_opt_order]
+
         Thread.sleep(10000);
         
     }
@@ -607,6 +611,8 @@ public class Testbed {
 		client.reqContractDetails(217, ContractSamples.ByIssuerId());
 		client.reqContractDetails(218, ContractSamples.Fund());
 		client.reqContractDetails(219, ContractSamples.USStock());
+		client.reqContractDetails(220, ContractSamples.OptForecastx());
+		client.reqContractDetails(221, ContractSamples.OptForecastxZeroStrike());
 		//! [reqcontractdetails]
 
 		//! [reqmatchingsymbols]

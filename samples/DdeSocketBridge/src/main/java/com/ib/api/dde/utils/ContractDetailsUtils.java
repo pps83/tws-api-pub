@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.api.dde.utils;
@@ -35,7 +35,7 @@ public class ContractDetailsUtils {
         item.add(Utils.toString(contractDetails.contract().getSecType()));
         item.add(Utils.toString(contractDetails.contract().lastTradeDateOrContractMonth()));
         item.add(Utils.toString(contractDetails.contract().lastTradeDate()));
-        item.add(Utils.toString(contractDetails.contract().strike()));
+        item.add(Utils.toStringMax(contractDetails.contract().strike()));
         item.add(Utils.toString(contractDetails.contract().getRight()));
         item.add(Utils.toString(contractDetails.contract().exchange()));
         item.add(Utils.toString(contractDetails.contract().currency()));

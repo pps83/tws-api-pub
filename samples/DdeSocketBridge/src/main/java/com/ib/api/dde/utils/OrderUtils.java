@@ -56,7 +56,7 @@ public class OrderUtils {
             item.add(Utils.toString(completedOrderData.contract().symbol()));
             item.add(Utils.toString(completedOrderData.contract().getSecType()));
             item.add(Utils.toString(completedOrderData.contract().lastTradeDateOrContractMonth()));
-            item.add(Utils.toString(completedOrderData.contract().strike()));
+            item.add(Utils.toStringMax(completedOrderData.contract().strike()));
             item.add(Utils.toString(completedOrderData.contract().getRight()));
             item.add(Utils.toString(completedOrderData.contract().multiplier()));
             item.add(Utils.toString(completedOrderData.contract().tradingClass()));
@@ -207,7 +207,7 @@ public class OrderUtils {
             item.add(Utils.toString(openOrderData.contract().symbol()));
             item.add(Utils.toString(openOrderData.contract().getSecType()));
             item.add(Utils.toString(openOrderData.contract().lastTradeDateOrContractMonth()));
-            item.add(Utils.toString(openOrderData.contract().strike()));
+            item.add(Utils.toStringMax(openOrderData.contract().strike()));
             item.add(Utils.toString(openOrderData.contract().getRight()));
             item.add(Utils.toString(openOrderData.contract().multiplier()));
             item.add(Utils.toString(openOrderData.contract().tradingClass()));

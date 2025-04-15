@@ -96,7 +96,7 @@ Private Sub FundamentalRatios_Click()
         .Symbol = UCase(contractTable(id, Col_SYMBOL).value)
         .SecType = UCase(contractTable(id, Col_SECTYPE).value)
         .lastTradeDateOrContractMonth = contractTable(id, Col_LASTTRADEDATE).value
-        .Strike = contractTable(id, Col_STRIKE).value
+        .Strike = Util.SetNonEmptyValue(contractTable(id, Col_STRIKE).value, .Strike)
         .Right = UCase(contractTable(id, Col_RIGHT).value)
         .multiplier = UCase(contractTable(id, Col_MULTIPLIER).value)
         .Exchange = UCase(contractTable(id, Col_EXCH).value)
@@ -164,7 +164,7 @@ Private Sub RequestFundamentals_Click()
         .Symbol = UCase(contractTable(id, Col_SYMBOL).value)
         .SecType = UCase(contractTable(id, Col_SECTYPE).value)
         .lastTradeDateOrContractMonth = contractTable(id, Col_LASTTRADEDATE).value
-        .Strike = contractTable(id, Col_STRIKE).value
+        .Strike = Util.SetNonEmptyValue(contractTable(id, Col_STRIKE).value, .Strike)
         .Right = UCase(contractTable(id, Col_RIGHT).value)
         .multiplier = UCase(contractTable(id, Col_MULTIPLIER).value)
         .Exchange = UCase(contractTable(id, Col_EXCH).value)

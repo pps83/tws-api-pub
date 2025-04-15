@@ -725,6 +725,32 @@ class ContractSamples:
         # ! [fundcontract]
         return contract
 
+    @staticmethod
+    def OptForecastx():
+        # ! [optforecastxcontract]
+        contract = Contract()
+        contract.symbol = "CPIY"
+        contract.secType = "OPT"
+        contract.lastTradeDateOrContractMonth = "202612"
+        contract.exchange = "FORECASTX"
+        contract.currency = "USD"
+        # ! [optforecastxcontract]
+        return contract
+
+    @staticmethod
+    def OptForecastxZeroStrike():
+        # ! [optforecastxcontract]
+        contract = Contract()
+        contract.symbol = "CPIY"
+        contract.secType = "OPT"
+        contract.lastTradeDateOrContractMonth = "202612"
+        contract.strike = 0
+        contract.right = "C"
+        contract.exchange = "FORECASTX"
+        contract.currency = "USD"
+        # ! [optforecastxcontract]
+        return contract
+
 def Test():
     from ibapi.utils import ExerciseStaticMethods
     ExerciseStaticMethods(ContractSamples)

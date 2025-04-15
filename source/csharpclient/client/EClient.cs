@@ -281,7 +281,7 @@ namespace IBApi
                 paramsList.AddParameter(contract.Symbol);
                 paramsList.AddParameter(contract.SecType);
                 paramsList.AddParameter(contract.LastTradeDateOrContractMonth);
-                paramsList.AddParameter(contract.Strike);
+                paramsList.AddParameterMax(contract.Strike);
                 paramsList.AddParameter(contract.Right);
                 paramsList.AddParameter(contract.Multiplier);
                 paramsList.AddParameter(contract.Exchange);
@@ -350,7 +350,7 @@ namespace IBApi
                 paramsList.AddParameter(contract.Symbol);
                 paramsList.AddParameter(contract.SecType);
                 paramsList.AddParameter(contract.LastTradeDateOrContractMonth);
-                paramsList.AddParameter(contract.Strike);
+                paramsList.AddParameterMax(contract.Strike);
                 paramsList.AddParameter(contract.Right);
                 paramsList.AddParameter(contract.Multiplier);
                 paramsList.AddParameter(contract.Exchange);
@@ -401,7 +401,7 @@ namespace IBApi
                 paramsList.AddParameter(contract.Symbol);
                 paramsList.AddParameter(contract.SecType);
                 paramsList.AddParameter(contract.LastTradeDateOrContractMonth);
-                paramsList.AddParameter(contract.Strike);
+                paramsList.AddParameterMax(contract.Strike);
                 paramsList.AddParameter(contract.Right);
                 paramsList.AddParameter(contract.Multiplier);
                 paramsList.AddParameter(contract.Exchange);
@@ -658,7 +658,7 @@ namespace IBApi
                 paramsList.AddParameter(contract.Symbol);
                 paramsList.AddParameter(contract.SecType);
                 paramsList.AddParameter(contract.LastTradeDateOrContractMonth);
-                paramsList.AddParameter(contract.Strike);
+                paramsList.AddParameterMax(contract.Strike);
                 paramsList.AddParameter(contract.Right);
                 paramsList.AddParameter(contract.Multiplier);
                 paramsList.AddParameter(contract.Exchange);
@@ -708,7 +708,7 @@ namespace IBApi
                 paramsList.AddParameter(contract.Symbol);
                 paramsList.AddParameter(contract.SecType);
                 paramsList.AddParameter(contract.LastTradeDateOrContractMonth);
-                paramsList.AddParameter(contract.Strike);
+                paramsList.AddParameterMax(contract.Strike);
                 paramsList.AddParameter(contract.Right);
                 if (serverVersion >= 15) paramsList.AddParameter(contract.Multiplier);
                 paramsList.AddParameter(contract.Exchange);
@@ -1358,7 +1358,7 @@ namespace IBApi
                 paramsList.AddParameter(contract.Symbol);
                 paramsList.AddParameter(contract.SecType);
                 paramsList.AddParameter(contract.LastTradeDateOrContractMonth);
-                paramsList.AddParameter(contract.Strike);
+                paramsList.AddParameterMax(contract.Strike);
                 paramsList.AddParameter(contract.Right);
                 if (serverVersion >= 15) paramsList.AddParameter(contract.Multiplier);
                 if (serverVersion >= MinServerVer.PRIMARYEXCH)
@@ -1704,7 +1704,7 @@ namespace IBApi
                 paramsList.AddParameter(contract.Symbol);
                 paramsList.AddParameter(contract.SecType);
                 paramsList.AddParameter(contract.LastTradeDateOrContractMonth);
-                paramsList.AddParameter(contract.Strike);
+                paramsList.AddParameterMax(contract.Strike);
                 paramsList.AddParameter(contract.Right);
                 paramsList.AddParameter(contract.Multiplier);
                 paramsList.AddParameter(contract.Exchange);
@@ -1835,7 +1835,7 @@ namespace IBApi
                 paramsList.AddParameter(contract.Symbol);
                 paramsList.AddParameter(contract.SecType);
                 paramsList.AddParameter(contract.LastTradeDateOrContractMonth);
-                paramsList.AddParameter(contract.Strike);
+                paramsList.AddParameterMax(contract.Strike);
                 paramsList.AddParameter(contract.Right);
                 if (serverVersion >= 15) paramsList.AddParameter(contract.Multiplier);
                 paramsList.AddParameter(contract.Exchange);
@@ -1945,7 +1945,7 @@ namespace IBApi
                 paramsList.AddParameter(contract.Symbol);
                 paramsList.AddParameter(contract.SecType);
                 paramsList.AddParameter(contract.LastTradeDateOrContractMonth);
-                paramsList.AddParameter(contract.Strike);
+                paramsList.AddParameterMax(contract.Strike);
                 paramsList.AddParameter(contract.Right);
                 if (serverVersion >= 15) paramsList.AddParameter(contract.Multiplier);
                 paramsList.AddParameter(contract.Exchange);
@@ -2053,7 +2053,7 @@ namespace IBApi
                 paramsList.AddParameter(contract.Symbol);
                 paramsList.AddParameter(contract.SecType);
                 paramsList.AddParameter(contract.LastTradeDateOrContractMonth);
-                paramsList.AddParameter(contract.Strike);
+                paramsList.AddParameterMax(contract.Strike);
                 paramsList.AddParameter(contract.Right);
                 paramsList.AddParameter(contract.Multiplier);
                 paramsList.AddParameter(contract.Exchange);

@@ -783,7 +783,7 @@ public class EWrapperMsgGenerator {
         Util.appendNonEmptyString(sb, "symbol", contract.symbol());
         Util.appendNonEmptyString(sb, "secType", contract.getSecType());
         Util.appendNonEmptyString(sb, "lastTradeDateOrContractMonth", contract.lastTradeDateOrContractMonth());
-        Util.appendPositiveDoubleValue(sb, "strike", contract.strike());
+        Util.appendValidDoubleValue(sb, "strike", contract.strike());
         Util.appendNonEmptyString(sb, "right", contract.getRight(), "?");
         Util.appendNonEmptyString(sb, "multiplier", contract.multiplier());
         Util.appendNonEmptyString(sb, "exchange", contract.exchange());

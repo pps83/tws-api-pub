@@ -100,7 +100,7 @@ void EClient::EncodeContract(std::ostream& os, const Contract &contract)
     EncodeField(os, contract.symbol);
     EncodeField(os, contract.secType);
     EncodeField(os, contract.lastTradeDateOrContractMonth);
-    EncodeField(os, contract.strike);
+    EncodeFieldMax(os, contract.strike);
     EncodeField(os, contract.right);
     EncodeField(os, contract.multiplier);
     EncodeField(os, contract.exchange);
@@ -321,7 +321,7 @@ void EClient::reqMktData(TickerId tickerId, const Contract& contract,
         ENCODE_FIELD( contract.symbol);
         ENCODE_FIELD( contract.secType);
         ENCODE_FIELD( contract.lastTradeDateOrContractMonth);
-        ENCODE_FIELD( contract.strike);
+        ENCODE_FIELD_MAX( contract.strike);
         ENCODE_FIELD( contract.right);
         ENCODE_FIELD( contract.multiplier); // srv v15 and above
 
@@ -453,7 +453,7 @@ void EClient::reqMktDepth( TickerId tickerId, const Contract& contract, int numR
         ENCODE_FIELD( contract.symbol);
         ENCODE_FIELD( contract.secType);
         ENCODE_FIELD( contract.lastTradeDateOrContractMonth);
-        ENCODE_FIELD( contract.strike);
+        ENCODE_FIELD_MAX( contract.strike);
         ENCODE_FIELD( contract.right);
         ENCODE_FIELD( contract.multiplier); // srv v15 and above
         ENCODE_FIELD( contract.exchange);
@@ -565,7 +565,7 @@ void EClient::reqHistoricalData(TickerId tickerId, const Contract& contract,
         ENCODE_FIELD(contract.symbol);
         ENCODE_FIELD(contract.secType);
         ENCODE_FIELD(contract.lastTradeDateOrContractMonth);
-        ENCODE_FIELD(contract.strike);
+        ENCODE_FIELD_MAX(contract.strike);
         ENCODE_FIELD(contract.right);
         ENCODE_FIELD(contract.multiplier);
         ENCODE_FIELD(contract.exchange);
@@ -675,7 +675,7 @@ void EClient::reqRealTimeBars(TickerId tickerId, const Contract& contract,
         ENCODE_FIELD( contract.symbol);
         ENCODE_FIELD( contract.secType);
         ENCODE_FIELD( contract.lastTradeDateOrContractMonth);
-        ENCODE_FIELD( contract.strike);
+        ENCODE_FIELD_MAX( contract.strike);
         ENCODE_FIELD( contract.right);
         ENCODE_FIELD( contract.multiplier);
         ENCODE_FIELD( contract.exchange);
@@ -952,7 +952,7 @@ void EClient::calculateImpliedVolatility(TickerId reqId, const Contract& contrac
         ENCODE_FIELD(contract.symbol);
         ENCODE_FIELD(contract.secType);
         ENCODE_FIELD(contract.lastTradeDateOrContractMonth);
-        ENCODE_FIELD(contract.strike);
+        ENCODE_FIELD_MAX(contract.strike);
         ENCODE_FIELD(contract.right);
         ENCODE_FIELD(contract.multiplier);
         ENCODE_FIELD(contract.exchange);
@@ -1045,7 +1045,7 @@ void EClient::calculateOptionPrice(TickerId reqId, const Contract& contract, dou
         ENCODE_FIELD( contract.symbol);
         ENCODE_FIELD( contract.secType);
         ENCODE_FIELD( contract.lastTradeDateOrContractMonth);
-        ENCODE_FIELD( contract.strike);
+        ENCODE_FIELD_MAX( contract.strike);
         ENCODE_FIELD( contract.right);
         ENCODE_FIELD( contract.multiplier);
         ENCODE_FIELD( contract.exchange);
@@ -1154,7 +1154,7 @@ void EClient::reqContractDetails( int reqId, const Contract& contract)
         ENCODE_FIELD(contract.symbol);
         ENCODE_FIELD(contract.secType);
         ENCODE_FIELD(contract.lastTradeDateOrContractMonth);
-        ENCODE_FIELD(contract.strike);
+        ENCODE_FIELD_MAX(contract.strike);
         ENCODE_FIELD(contract.right);
         ENCODE_FIELD(contract.multiplier); // srv v15 and above
 
@@ -1581,7 +1581,7 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
         ENCODE_FIELD( contract.symbol);
         ENCODE_FIELD( contract.secType);
         ENCODE_FIELD( contract.lastTradeDateOrContractMonth);
-        ENCODE_FIELD( contract.strike);
+        ENCODE_FIELD_MAX( contract.strike);
         ENCODE_FIELD( contract.right);
         ENCODE_FIELD( contract.multiplier); // srv v15 and above
         ENCODE_FIELD( contract.exchange);
@@ -2551,7 +2551,7 @@ void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
         ENCODE_FIELD( contract.symbol);
         ENCODE_FIELD( contract.secType);
         ENCODE_FIELD( contract.lastTradeDateOrContractMonth);
-        ENCODE_FIELD( contract.strike);
+        ENCODE_FIELD_MAX( contract.strike);
         ENCODE_FIELD( contract.right);
         ENCODE_FIELD( contract.multiplier);
         ENCODE_FIELD( contract.exchange);
@@ -3444,7 +3444,7 @@ void EClient::reqHeadTimestamp(int tickerId, const Contract &contract, const std
         ENCODE_FIELD(contract.symbol);
         ENCODE_FIELD(contract.secType);
         ENCODE_FIELD(contract.lastTradeDateOrContractMonth);
-        ENCODE_FIELD(contract.strike);
+        ENCODE_FIELD_MAX(contract.strike);
         ENCODE_FIELD(contract.right);
         ENCODE_FIELD(contract.multiplier);
         ENCODE_FIELD(contract.exchange);
@@ -3726,7 +3726,7 @@ void EClient::reqTickByTickData(int reqId, const Contract &contract, const std::
         ENCODE_FIELD( contract.symbol);
         ENCODE_FIELD( contract.secType);
         ENCODE_FIELD( contract.lastTradeDateOrContractMonth);
-        ENCODE_FIELD( contract.strike);
+        ENCODE_FIELD_MAX( contract.strike);
         ENCODE_FIELD( contract.right);
         ENCODE_FIELD( contract.multiplier);
         ENCODE_FIELD( contract.exchange);

@@ -88,7 +88,7 @@ class Builder implements ObjectOutput {
         send(contract.symbol());
         send(contract.getSecType());
         send(contract.lastTradeDateOrContractMonth());
-        send(contract.strike());
+        sendMax(contract.strike());
         send(contract.getRight());
         send(contract.multiplier());
         send(contract.exchange());

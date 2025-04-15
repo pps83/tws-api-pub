@@ -343,7 +343,7 @@ class TestApp(TestWrapper, TestClient):
                   orderState: OrderState):
         super().openOrder(orderId, contract, order, orderState)
         print("OpenOrder. PermId:", longMaxString(order.permId), "ClientId:", intMaxString(order.clientId), " OrderId:", intMaxString(orderId), 
-              "Account:", order.account, "Symbol:", contract.symbol, "SecType:", contract.secType,
+              "Account:", order.account, "Symbol:", contract.symbol, "SecType:", contract.secType, "Strike:", contract.strike,
               "Exchange:", contract.exchange, "Action:", order.action, "OrderType:", order.orderType,
               "TotalQty:", decimalMaxString(order.totalQuantity), "CashQty:", floatMaxString(order.cashQty), 
               "LmtPrice:", floatMaxString(order.lmtPrice), "AuxPrice:", floatMaxString(order.auxPrice), "Status:", orderState.status,
@@ -1173,6 +1173,8 @@ class TestApp(TestWrapper, TestClient):
         self.reqContractDetails(219, ContractSamples.FundContract())
         self.reqContractDetails(220, ContractSamples.USStock())
         self.reqContractDetails(221, ContractSamples.USStockAtSmart())
+        self.reqContractDetails(220, ContractSamples.OptForecastx())
+        self.reqContractDetails(221, ContractSamples.OptForecastxZeroStrike());
         # ! [reqcontractdetails]
 
         # ! [reqmatchingsymbols]
@@ -1931,6 +1933,10 @@ class TestApp(TestWrapper, TestClient):
         # # ! [place_order_with_imbalance_only]
         self.placeOrder(self.nextOrderId(), ContractSamples.USStockAtSmart(), OrderSamples.LimitOnCloseOrderWithImbalanceOnly("BUY", Decimal("100"), 44.44))
         # # ! [place_order_with_imbalance_only]
+
+        # ! [zero_strike_opt_order]
+        self.placeOrder(self.nextOrderId(), ContractSamples.OptForecastxZeroStrike(), OrderSamples.LimitOrder("BUY", Decimal("1"), 0.05));
+        # ! [zero_strike_opt_order]
 
     def orderOperations_cancel(self):
         if self.simplePlaceOid is not None:

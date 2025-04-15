@@ -492,6 +492,8 @@ Module MainModule
         client.reqContractDetails(219, ContractSamples.FundContract())
         client.reqContractDetails(220, ContractSamples.USStock())
         client.reqContractDetails(221, ContractSamples.USStockAtSmart())
+        client.reqContractDetails(222, ContractSamples.OptForecastx())
+        client.reqContractDetails(223, ContractSamples.OptForecastxZeroStrike())
         '! [reqcontractdetails]
 
         '! [reqcontractdetailsnews]
@@ -836,6 +838,10 @@ Module MainModule
         '! [order_submission_with_imbalance_only]
         client.placeOrder(increment(nextOrderId), ContractSamples.USStockAtSmart(), OrderSamples.LimitOnCloseOrderWithImbalanceOnly("BUY", Util.StringToDecimal("100"), 44.44))
         '! [order_submission_with_imbalance_only]
+
+        '! [zero_strike_opt_order]
+        client.placeOrder(increment(nextOrderId), ContractSamples.OptForecastxZeroStrike(), OrderSamples.LimitOrder("BUY", Util.StringToDecimal("1"), 0.05))
+        '! [zero_strike_opt_order]
 
     End Sub
 

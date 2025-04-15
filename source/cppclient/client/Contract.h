@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 #pragma once
@@ -11,6 +11,7 @@
 #include "IneligibilityReason.h"
 
 #define UNSET_INTEGER INT_MAX
+#define UNSET_DOUBLE DBL_MAX
 
 /*
 	SAME_POS    = open/close leg value is same as combo
@@ -75,7 +76,7 @@ struct Contract
 {
 	Contract()
 		: conId(0)
-		, strike(0)
+		, strike(UNSET_DOUBLE)
 		, includeExpired(false)
 		, comboLegs(NULL)
 		, deltaNeutralContract(NULL)

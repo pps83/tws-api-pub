@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 #include "StdAfx.h"
 
@@ -742,4 +742,31 @@ Contract ContractSamples::Fund() {
 	//! [fundcontract]
 	return contract;
 }
+
+Contract ContractSamples::OptForecastx() {
+	//! [optforecastxcontract]
+	Contract contract;
+	contract.symbol = "CPIY";
+	contract.secType = "OPT";
+	contract.lastTradeDateOrContractMonth = "202612";
+	contract.currency = "USD";
+	contract.exchange = "FORECASTX";
+	//! [optforecastxcontract]
+	return contract;
+}
+
+Contract ContractSamples::OptForecastxZeroStrike() {
+	//! [optforecastxcontract]
+	Contract contract;
+	contract.symbol = "CPIY";
+	contract.secType = "OPT";
+	contract.lastTradeDateOrContractMonth = "202612";
+	contract.currency = "USD";
+	contract.strike = 0;
+	contract.right = "C";
+	contract.exchange = "FORECASTX";
+	//! [optforecastxcontract]
+	return contract;
+}
+
    

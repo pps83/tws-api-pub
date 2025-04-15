@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package samples.testbed.contracts;
@@ -164,6 +164,32 @@ public class ContractSamples {
 		contract.currency("USD");
 		contract.exchange("ARCA");
 		//! [stkcontract]
+		return contract;
+	}
+
+	public static Contract OptForecastx() {
+		//! [optforecastxcontract]
+		Contract contract = new Contract();
+		contract.symbol("CPIY");
+		contract.secType("OPT");
+		contract.lastTradeDateOrContractMonth("202612");
+		contract.currency("USD");
+		contract.exchange("FORECASTX");
+		//! [optforecastxcontract]
+		return contract;
+	}
+
+	public static Contract OptForecastxZeroStrike() {
+		//! [optforecastxcontract]
+		Contract contract = new Contract();
+		contract.symbol("CPIY");
+		contract.secType("OPT");
+		contract.lastTradeDateOrContractMonth("202612");
+		contract.currency("USD");
+		contract.strike(0);
+		contract.right("C");
+		contract.exchange("FORECASTX");
+		//! [optforecastxcontract]
 		return contract;
 	}
 	

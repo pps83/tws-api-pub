@@ -296,7 +296,7 @@ Private Sub PlaceModifyOrder( _
         .Symbol = UCase(contractDescriptionTable(orderIndex, Col_SYMBOL).value)
         .SecType = UCase(contractDescriptionTable(orderIndex, Col_SECTYPE).value)
         .lastTradeDateOrContractMonth = contractDescriptionTable(orderIndex, Col_LASTTRADEDATE).value
-        .Strike = contractDescriptionTable(orderIndex, Col_STRIKE).value
+        .Strike = Util.SetNonEmptyValue(contractDescriptionTable(orderIndex, Col_STRIKE).value, .Strike)
         .Right = UCase(contractDescriptionTable(orderIndex, Col_RIGHT).value)
         .multiplier = UCase(contractDescriptionTable(orderIndex, Col_MULTIPLIER).value)
         .Exchange = UCase(contractDescriptionTable(orderIndex, Col_EXCH).value)

@@ -677,14 +677,6 @@ namespace IBSampleApp
             marketData_MDT.TabPages.Remove(scannerTab);
         }
 
-        private double stringToDouble(string number)
-        {
-            if (number != null && !number.Equals(""))
-                return double.Parse(number);
-            else
-                return 0;
-        }
-
         private Contract GetMDContract()
         {
             Contract contract = new Contract();
@@ -699,7 +691,7 @@ namespace IBSampleApp
             if (!mdContractRight.Text.Equals("") && !mdContractRight.Text.Equals("None"))
                 contract.Right = (string)((IBType)mdContractRight.SelectedItem).Value;
 
-            contract.Strike = stringToDouble(strike_TMD_MDT.Text);
+            contract.Strike = Util.StringToDoubleMax(strike_TMD_MDT.Text);
             contract.Multiplier = multiplier_TMD_MDT.Text;
             contract.LocalSymbol = localSymbol_TMD_MDT.Text;
 
@@ -830,7 +822,7 @@ namespace IBSampleApp
             contract.Exchange = conDetExchange.Text;
             contract.Currency = conDetCurrency.Text;
             contract.LastTradeDateOrContractMonth = conDetLastTradeDateOrContractMonth.Text;
-            contract.Strike = stringToDouble(conDetStrike.Text);
+            contract.Strike = Util.StringToDoubleMax(conDetStrike.Text);
             contract.Multiplier = conDetMultiplier.Text;
             contract.LocalSymbol = conDetLocalSymbol.Text;
             contract.IssuerId = conDetIssuerId.Text;
@@ -880,7 +872,7 @@ namespace IBSampleApp
             contract.Exchange = comboExchange.Text;
             contract.Currency = comboCurrency.Text;
             contract.LastTradeDateOrContractMonth = comboLastTradeDate.Text;
-            contract.Strike = stringToDouble(comboStrike.Text);
+            contract.Strike = Util.StringToDoubleMax(comboStrike.Text);
             contract.Multiplier = comboMultiplier.Text;
             contract.LocalSymbol = comboLocalSymbol.Text;
 

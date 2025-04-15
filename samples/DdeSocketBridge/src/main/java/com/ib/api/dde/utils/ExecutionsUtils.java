@@ -19,7 +19,7 @@ public class ExecutionsUtils {
             item.add(Utils.toString(executionData.contract().symbol()));
             item.add(Utils.toString(executionData.contract().getSecType()));
             item.add(Utils.toString(executionData.contract().lastTradeDateOrContractMonth()));
-            item.add(Utils.toString(executionData.contract().strike()));
+            item.add(Utils.toStringMax(executionData.contract().strike()));
             item.add(Utils.toString(executionData.contract().getRight()));
             if (isNew) {
                 item.add(Utils.toString(executionData.contract().multiplier()));

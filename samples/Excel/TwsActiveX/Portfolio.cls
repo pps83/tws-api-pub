@@ -59,7 +59,7 @@ Private Sub ExerciseOptions_Click()
             .Symbol = UCase(contractTable(id, Col_SYMBOL).value)
             .SecType = UCase(contractTable(id, Col_SECTYPE).value)
             .lastTradeDateOrContractMonth = contractTable(id, Col_LASTTRADEDATE).value
-            .Strike = contractTable(id, Col_STRIKE).value
+            .Strike = Util.SetNonEmptyValue(contractTable(id, Col_STRIKE).value, .Strike)
             .Right = UCase(contractTable(id, Col_RIGHT).value)
             .Exchange = UCase(contractTable(id, Col_EXCH).value)
             .primaryExchange = UCase(contractTable(id, Col_PRIMEXCH).value)

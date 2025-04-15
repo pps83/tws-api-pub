@@ -751,5 +751,33 @@ namespace Samples
             //! [fundcontract]
             return contract;
         }
+
+        public static Contract OptForecastx()
+        {
+            //! [optforecastxcontract]
+            Contract contract = new Contract();
+            contract.Symbol = "CPIY";
+            contract.SecType = "OPT";
+            contract.LastTradeDateOrContractMonth = "202612";
+            contract.Currency = "USD";
+            contract.Exchange = "FORECASTX";
+            //! [optforecastxcontract]
+            return contract;
+        }
+
+        public static Contract OptForecastxZeroStrike()
+        {
+            //! [optforecastxcontract]
+            Contract contract = new Contract();
+            contract.Symbol = "CPIY";
+            contract.SecType = "OPT";
+            contract.LastTradeDateOrContractMonth = "202612";
+            contract.Currency = "USD";
+            contract.Strike = 0;
+            contract.Right = "C";
+            contract.Exchange = "FORECASTX";
+            //! [optforecastxcontract]
+            return contract;
+        }
     }
 }
