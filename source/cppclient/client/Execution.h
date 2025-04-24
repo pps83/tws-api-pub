@@ -23,6 +23,7 @@ struct Execution
 		evMultiplier = 0;
         lastLiquidity = 0;
         pendingPriceRevision = false;
+		optExerciseOrLapseType = OptionExerciseType::None;
 	}
 
 	std::string	execId;
@@ -45,6 +46,7 @@ struct Execution
     int         lastLiquidity;
     bool        pendingPriceRevision;
 	std::string submitter;
+	OptionExerciseType optExerciseOrLapseType;
 };
 
 struct ExecutionFilter

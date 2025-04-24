@@ -108,6 +108,9 @@ public class EDecoderUtils {
         if (executionProto.hasSubmitter()) {
             execution.submitter(executionProto.getSubmitter());
         }
+        if (executionProto.hasOptExerciseOrLapseType()) {
+            execution.optExerciseOrLapseType(OptionExerciseType.fromInt(executionProto.getOptExerciseOrLapseType()));
+        }
         return execution;
     }
 }

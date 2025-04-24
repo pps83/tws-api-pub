@@ -64,6 +64,7 @@ public class ExecutionsUtils {
             item.add(Utils.toString(executionData.execution().lastLiquidityStr()));
             item.add(Utils.toString(executionData.execution().pendingPriceRevision()));
             item.add(Utils.toString(executionData.execution().submitter()));
+            item.add(executionData.execution().optExerciseOrLapseType().name());
         }
         if (!isNew) {
             item.add("");

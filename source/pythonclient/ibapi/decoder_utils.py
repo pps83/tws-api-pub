@@ -5,8 +5,8 @@ Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is su
 from decimal import Decimal
 
 from ibapi.contract import Contract
-from ibapi.execution import Execution
-from ibapi.utils import floatMaxString
+from ibapi.execution import Execution, OptionExerciseType
+from ibapi.utils import floatMaxString, getEnumTypeFromString
 
 def decodeContract(contractProto):
     contract = Contract()
@@ -76,5 +76,7 @@ def decodeExecution(executionProto):
         execution.pendingPriceRevision = executionProto.isPriceRevisionPending
     if (executionProto.HasField('submitter')):
         execution.submitter = executionProto.submitter
+    if (executionProto.HasField('optExerciseOrLapseType')):
+        execution.optExerciseOrLapseType = getEnumTypeFromString(OptionExerciseType, executionProto.optExerciseOrLapseType)
     return execution
 

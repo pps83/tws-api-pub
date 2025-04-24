@@ -139,6 +139,10 @@ namespace IBApi
             {
                 execution.Submitter = executionProto.Submitter;
             }
+            if (executionProto.HasOptExerciseOrLapseType)
+            {
+                execution.OptExerciseOrLapseType = COptionExerciseType.getOptionExerciseType(executionProto.OptExerciseOrLapseType);
+            }
             return execution;
         }
 

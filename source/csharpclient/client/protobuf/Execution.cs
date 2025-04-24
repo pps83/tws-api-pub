@@ -24,7 +24,7 @@ namespace IBApi.protobuf {
     static ExecutionReflection() {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
-            "Cg9FeGVjdXRpb24ucHJvdG8SCHByb3RvYnVmIu8FCglFeGVjdXRpb24SFAoH",
+            "Cg9FeGVjdXRpb24ucHJvdG8SCHByb3RvYnVmIq8GCglFeGVjdXRpb24SFAoH",
             "b3JkZXJJZBgBIAEoBUgAiAEBEhMKBmV4ZWNJZBgCIAEoCUgBiAEBEhEKBHRp",
             "bWUYAyABKAlIAogBARIXCgphY2N0TnVtYmVyGAQgASgJSAOIAQESFQoIZXhj",
             "aGFuZ2UYBSABKAlIBIgBARIRCgRzaWRlGAYgASgJSAWIAQESEwoGc2hhcmVz",
@@ -35,18 +35,20 @@ namespace IBApi.protobuf {
             "GA8gASgJSA6IAQESGQoMZXZNdWx0aXBsaWVyGBAgASgBSA+IAQESFgoJbW9k",
             "ZWxDb2RlGBEgASgJSBCIAQESGgoNbGFzdExpcXVpZGl0eRgSIAEoBUgRiAEB",
             "EiMKFmlzUHJpY2VSZXZpc2lvblBlbmRpbmcYEyABKAhIEogBARIWCglzdWJt",
-            "aXR0ZXIYFCABKAlIE4gBAUIKCghfb3JkZXJJZEIJCgdfZXhlY0lkQgcKBV90",
-            "aW1lQg0KC19hY2N0TnVtYmVyQgsKCV9leGNoYW5nZUIHCgVfc2lkZUIJCgdf",
-            "c2hhcmVzQggKBl9wcmljZUIJCgdfcGVybUlkQgsKCV9jbGllbnRJZEIQCg5f",
-            "aXNMaXF1aWRhdGlvbkIJCgdfY3VtUXR5QgsKCV9hdmdQcmljZUILCglfb3Jk",
-            "ZXJSZWZCCQoHX2V2UnVsZUIPCg1fZXZNdWx0aXBsaWVyQgwKCl9tb2RlbENv",
-            "ZGVCEAoOX2xhc3RMaXF1aWRpdHlCGQoXX2lzUHJpY2VSZXZpc2lvblBlbmRp",
-            "bmdCDAoKX3N1Ym1pdHRlckI5ChZjb20uaWIuY2xpZW50LnByb3RvYnVmQg5F",
-            "eGVjdXRpb25Qcm90b6oCDklCQXBpLnByb3RvYnVmYgZwcm90bzM="));
+            "aXR0ZXIYFCABKAlIE4gBARIjChZvcHRFeGVyY2lzZU9yTGFwc2VUeXBlGBUg",
+            "ASgFSBSIAQFCCgoIX29yZGVySWRCCQoHX2V4ZWNJZEIHCgVfdGltZUINCgtf",
+            "YWNjdE51bWJlckILCglfZXhjaGFuZ2VCBwoFX3NpZGVCCQoHX3NoYXJlc0II",
+            "CgZfcHJpY2VCCQoHX3Blcm1JZEILCglfY2xpZW50SWRCEAoOX2lzTGlxdWlk",
+            "YXRpb25CCQoHX2N1bVF0eUILCglfYXZnUHJpY2VCCwoJX29yZGVyUmVmQgkK",
+            "B19ldlJ1bGVCDwoNX2V2TXVsdGlwbGllckIMCgpfbW9kZWxDb2RlQhAKDl9s",
+            "YXN0TGlxdWlkaXR5QhkKF19pc1ByaWNlUmV2aXNpb25QZW5kaW5nQgwKCl9z",
+            "dWJtaXR0ZXJCGQoXX29wdEV4ZXJjaXNlT3JMYXBzZVR5cGVCOQoWY29tLmli",
+            "LmNsaWVudC5wcm90b2J1ZkIORXhlY3V0aW9uUHJvdG+qAg5JQkFwaS5wcm90",
+            "b2J1ZmIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::IBApi.protobuf.Execution), global::IBApi.protobuf.Execution.Parser, new[]{ "OrderId", "ExecId", "Time", "AcctNumber", "Exchange", "Side", "Shares", "Price", "PermId", "ClientId", "IsLiquidation", "CumQty", "AvgPrice", "OrderRef", "EvRule", "EvMultiplier", "ModelCode", "LastLiquidity", "IsPriceRevisionPending", "Submitter" }, new[]{ "OrderId", "ExecId", "Time", "AcctNumber", "Exchange", "Side", "Shares", "Price", "PermId", "ClientId", "IsLiquidation", "CumQty", "AvgPrice", "OrderRef", "EvRule", "EvMultiplier", "ModelCode", "LastLiquidity", "IsPriceRevisionPending", "Submitter" }, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::IBApi.protobuf.Execution), global::IBApi.protobuf.Execution.Parser, new[]{ "OrderId", "ExecId", "Time", "AcctNumber", "Exchange", "Side", "Shares", "Price", "PermId", "ClientId", "IsLiquidation", "CumQty", "AvgPrice", "OrderRef", "EvRule", "EvMultiplier", "ModelCode", "LastLiquidity", "IsPriceRevisionPending", "Submitter", "OptExerciseOrLapseType" }, new[]{ "OrderId", "ExecId", "Time", "AcctNumber", "Exchange", "Side", "Shares", "Price", "PermId", "ClientId", "IsLiquidation", "CumQty", "AvgPrice", "OrderRef", "EvRule", "EvMultiplier", "ModelCode", "LastLiquidity", "IsPriceRevisionPending", "Submitter", "OptExerciseOrLapseType" }, null, null, null)
           }));
     }
     #endregion
@@ -110,6 +112,7 @@ namespace IBApi.protobuf {
       lastLiquidity_ = other.lastLiquidity_;
       isPriceRevisionPending_ = other.isPriceRevisionPending_;
       submitter_ = other.submitter_;
+      optExerciseOrLapseType_ = other.optExerciseOrLapseType_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -648,6 +651,33 @@ namespace IBApi.protobuf {
       submitter_ = null;
     }
 
+    /// <summary>Field number for the "optExerciseOrLapseType" field.</summary>
+    public const int OptExerciseOrLapseTypeFieldNumber = 21;
+    private readonly static int OptExerciseOrLapseTypeDefaultValue = 0;
+
+    private int optExerciseOrLapseType_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int OptExerciseOrLapseType {
+      get { if ((_hasBits0 & 512) != 0) { return optExerciseOrLapseType_; } else { return OptExerciseOrLapseTypeDefaultValue; } }
+      set {
+        _hasBits0 |= 512;
+        optExerciseOrLapseType_ = value;
+      }
+    }
+    /// <summary>Gets whether the "optExerciseOrLapseType" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasOptExerciseOrLapseType {
+      get { return (_hasBits0 & 512) != 0; }
+    }
+    /// <summary>Clears the value of the "optExerciseOrLapseType" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearOptExerciseOrLapseType() {
+      _hasBits0 &= ~512;
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -683,6 +713,7 @@ namespace IBApi.protobuf {
       if (LastLiquidity != other.LastLiquidity) return false;
       if (IsPriceRevisionPending != other.IsPriceRevisionPending) return false;
       if (Submitter != other.Submitter) return false;
+      if (OptExerciseOrLapseType != other.OptExerciseOrLapseType) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -710,6 +741,7 @@ namespace IBApi.protobuf {
       if (HasLastLiquidity) hash ^= LastLiquidity.GetHashCode();
       if (HasIsPriceRevisionPending) hash ^= IsPriceRevisionPending.GetHashCode();
       if (HasSubmitter) hash ^= Submitter.GetHashCode();
+      if (HasOptExerciseOrLapseType) hash ^= OptExerciseOrLapseType.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -808,6 +840,10 @@ namespace IBApi.protobuf {
         output.WriteRawTag(162, 1);
         output.WriteString(Submitter);
       }
+      if (HasOptExerciseOrLapseType) {
+        output.WriteRawTag(168, 1);
+        output.WriteInt32(OptExerciseOrLapseType);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -898,6 +934,10 @@ namespace IBApi.protobuf {
         output.WriteRawTag(162, 1);
         output.WriteString(Submitter);
       }
+      if (HasOptExerciseOrLapseType) {
+        output.WriteRawTag(168, 1);
+        output.WriteInt32(OptExerciseOrLapseType);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -967,6 +1007,9 @@ namespace IBApi.protobuf {
       }
       if (HasSubmitter) {
         size += 2 + pb::CodedOutputStream.ComputeStringSize(Submitter);
+      }
+      if (HasOptExerciseOrLapseType) {
+        size += 2 + pb::CodedOutputStream.ComputeInt32Size(OptExerciseOrLapseType);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1039,6 +1082,9 @@ namespace IBApi.protobuf {
       }
       if (other.HasSubmitter) {
         Submitter = other.Submitter;
+      }
+      if (other.HasOptExerciseOrLapseType) {
+        OptExerciseOrLapseType = other.OptExerciseOrLapseType;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1139,6 +1185,10 @@ namespace IBApi.protobuf {
             Submitter = input.ReadString();
             break;
           }
+          case 168: {
+            OptExerciseOrLapseType = input.ReadInt32();
+            break;
+          }
         }
       }
     #endif
@@ -1236,6 +1286,10 @@ namespace IBApi.protobuf {
           }
           case 162: {
             Submitter = input.ReadString();
+            break;
+          }
+          case 168: {
+            OptExerciseOrLapseType = input.ReadInt32();
             break;
           }
         }

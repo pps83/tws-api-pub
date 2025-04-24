@@ -191,6 +191,11 @@ namespace TWSLib
             get { return data != null ? data.Submitter : default(string); }
         }
 
+        public String OptExerciseOrLapseType
+        {
+            get { return data != null ? COptionExerciseType.getOptionExerciseTypeName(data.OptExerciseOrLapseType) : default(string); }
+        }
+
         public override bool Equals(Object p_other)
         {
             bool l_bRetVal = false;
@@ -319,6 +324,11 @@ namespace TWSLib
         string TWSLib.IExecution.permIdStr
         {
             get { return PermId.ToString("G"); }
+        }
+
+        string IExecution.optExerciseOrLapseType
+        {
+            get { return OptExerciseOrLapseType; }
         }
 
         string IExecution.submitter

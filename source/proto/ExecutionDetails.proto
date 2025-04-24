@@ -10,6 +10,7 @@ import "Execution.proto";
 
 option java_outer_classname = "ExecutionDetailsProto";
 option java_package = "com.ib.client.protobuf";
+option csharp_namespace = "IBApi.protobuf";
 
 message ExecutionDetails {
     optional int32 reqId = 1;

@@ -439,7 +439,7 @@ namespace Samples
                 ", Liquidation: " + (execution.Liquidation == 1 ? "true" : "false") + ", CumQty: " + Util.DecimalMaxString(execution.CumQty) + ", AvgPrice: " + Util.DoubleMaxString(execution.AvgPrice) + 
                 ", OrderRef: " + execution.OrderRef + ", EvRule: " + execution.EvRule + ", EvMultiplier: " + Util.DoubleMaxString(execution.EvMultiplier) +
                 ", ModelCode: " + execution.ModelCode + ", LastLiquidity: " + execution.LastLiquidity + ", PendingPriceRevision: " + (execution.PendingPriceRevision ? "true" : "false") + 
-                ", Submitter: " + execution.Submitter);
+                ", Submitter: " + execution.Submitter + ", OptExerciseOrLapseType: " + COptionExerciseType.getOptionExerciseTypeName(execution.OptExerciseOrLapseType));
         }
         //! [execdetails]
 

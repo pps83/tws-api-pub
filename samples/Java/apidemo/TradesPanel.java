@@ -90,7 +90,7 @@ public class TradesPanel extends JPanel implements ITradeReportHandler {
 		}
 
 		@Override public int getColumnCount() {
-			return 12;
+			return 13;
 		}
 		
 		@Override public String getColumnName(int col) {
@@ -107,6 +107,7 @@ public class TradesPanel extends JPanel implements ITradeReportHandler {
 				case 9: return "Pending Price Revision";
 				case 10: return "PermId";
 				case 11: return "Submitter";
+				case 12: return "OptExerciseOrLapseType";
 				default: return null;
 			}
 		}
@@ -127,6 +128,7 @@ public class TradesPanel extends JPanel implements ITradeReportHandler {
 				case 9: return full.m_trade.pendingPriceRevision();
 				case 10: return Util.LongMaxString(full.m_trade.permId());
 				case 11: return full.m_trade.submitter();
+				case 12: return full.m_trade.optExerciseOrLapseType();
 				default: return null;
 			}
 		}

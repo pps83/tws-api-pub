@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 #include "StdAfx.h"
@@ -56,4 +56,35 @@ FundDistributionPolicyIndicator Utils::getFundDistributionPolicyIndicator(std::s
 
 time_t Utils::currentTimeMillis() {
     return time(NULL) * 1000;
+}
+
+OptionExerciseType Utils::getOptionExerciseType(int val) {
+    if (val == -1) {
+        return OptionExerciseType::None;
+    }
+    else if (val == 1) {
+        return OptionExerciseType::Exercise;
+    }
+    else if (val == 2) {
+        return OptionExerciseType::Lapse;
+    }
+    else if (val == 3) {
+        return OptionExerciseType::DoNothing;
+    }
+    else if (val == 100) {
+        return OptionExerciseType::Assigned;
+    }
+    else if (val == 101) {
+        return OptionExerciseType::AutoexerciseClearing;
+    }
+    else if (val == 102) {
+        return OptionExerciseType::Expired;
+    }
+    else if (val == 103) {
+        return OptionExerciseType::Netting;
+    }
+    else if (val == 200) {
+        return OptionExerciseType::AutoexerciseTrading;
+    }
+    return OptionExerciseType::None;
 }

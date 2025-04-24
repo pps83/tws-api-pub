@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 #pragma once
 #ifndef TWS_API_CLIENT_UTILS_H
@@ -18,6 +18,7 @@ public:
     static FundDistributionPolicyIndicator getFundDistributionPolicyIndicator(std::string value);
     static FundAssetType getFundAssetType(std::string value);
     static time_t currentTimeMillis();
+    static OptionExerciseType getOptionExerciseType(int val);
 };
 
 #endif

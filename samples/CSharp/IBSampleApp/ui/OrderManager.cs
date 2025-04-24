@@ -224,6 +224,7 @@ namespace IBSampleApp.ui
             tradeLogGrid["pendingPriceRevisionExecColumn", index].Value = message.Execution.PendingPriceRevision;
             tradeLogGrid["permIdExecColumn", index].Value = message.Execution.PermId;
             tradeLogGrid["submitterExecColumn", index].Value = message.Execution.Submitter;
+            tradeLogGrid["optExerciseOrLapseTypeExecColumn", index].Value = message.Execution.OptExerciseOrLapseType;
         }
 
         public void HandleOrderStatus(OrderStatusMessage statusMessage)

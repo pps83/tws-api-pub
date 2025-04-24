@@ -47,6 +47,7 @@ Private Enum ExecutionDetailsColumns
     Col_LASTLIQUIDITY
     Col_PENDINGPRICEREVISION
     Col_SUBMITTER
+    Col_OPTEXERCISEORLAPSETYPE
 End Enum
 
 ' local variables
@@ -151,6 +152,7 @@ Public Sub UpdateExecution(ByVal orderId As Long, ByVal contract As TwsLib.ICont
             executionsTable(rowId, Col_LASTLIQUIDITY).value = .lastLiquidity
             executionsTable(rowId, Col_PENDINGPRICEREVISION).value = .pendingPriceRevision
             executionsTable(rowId, Col_SUBMITTER).value = .submitter
+            executionsTable(rowId, Col_OPTEXERCISEORLAPSETYPE).value = .optExerciseOrLapseType
         End With
     
         rowId = rowId + 1
@@ -160,7 +162,7 @@ End Sub
 
 Public Sub Initialise()
     Set contractTable = Me.Range("$A$11:$K$1000")
-    Set executionsTable = Me.Range("$L$11:$AE$1000")
+    Set executionsTable = Me.Range("$L$11:$AF$1000")
     Clear
 End Sub
 

@@ -7,6 +7,7 @@ package protobuf;
 
 option java_outer_classname = "ExecutionDetailsEndProto";
 option java_package = "com.ib.client.protobuf";
+option csharp_namespace = "IBApi.protobuf";
 
 message ExecutionDetailsEnd {
     optional int32 reqId = 1;

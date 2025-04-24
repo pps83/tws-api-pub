@@ -24,6 +24,7 @@ public class Execution {
     private Liquidities     m_lastLiquidity;
     private boolean m_pendingPriceRevision;
     private String  m_submitter;
+    private OptionExerciseType m_optExerciseOrLapseType;
 
     // Get
     public int orderId()         { return m_orderId; }
@@ -47,6 +48,7 @@ public class Execution {
     public String lastLiquidityStr()     { return m_lastLiquidity.toString(); }
     public boolean pendingPriceRevision() { return m_pendingPriceRevision; }
     public String submitter()    { return m_submitter; }
+    public OptionExerciseType optExerciseOrLapseType() { return m_optExerciseOrLapseType; }
     
     // Set 
     public void orderId(int orderId)              { m_orderId = orderId; }
@@ -69,6 +71,7 @@ public class Execution {
     public void lastLiquidity(int v)              { m_lastLiquidity = Liquidities.fromInt(v); }
     public void pendingPriceRevision(boolean pendingPriceRevision) { m_pendingPriceRevision = pendingPriceRevision; }
     public void submitter(String submitter)       { m_submitter = submitter; }
+    public void optExerciseOrLapseType(OptionExerciseType optExerciseOrLapseType) { m_optExerciseOrLapseType = optExerciseOrLapseType; }
     
     public Execution() {
         m_orderId = 0;
@@ -82,13 +85,15 @@ public class Execution {
         m_evMultiplier = 0;
         m_lastLiquidity = Liquidities.None;
         m_pendingPriceRevision = false;
+        m_optExerciseOrLapseType = OptionExerciseType.None;
     }
 
     public Execution( int p_orderId, int p_clientId, String p_execId, String p_time,
                       String p_acctNumber, String p_exchange, String p_side, Decimal p_shares,
                       double p_price, long p_permId, int p_liquidation, Decimal p_cumQty,
                       double p_avgPrice, String p_orderRef, String p_evRule, double p_evMultiplier,
-                      String p_modelCode, Liquidities lastLiquidity, boolean pendingPriceRevision, String p_submitter) {
+                      String p_modelCode, Liquidities lastLiquidity, boolean pendingPriceRevision, String p_submitter,
+                      OptionExerciseType p_optExerciseOrLapseType) {
         m_orderId = p_orderId;
         m_clientId = p_clientId;
         m_execId = p_execId;
@@ -109,6 +114,7 @@ public class Execution {
         m_lastLiquidity = lastLiquidity;
         m_pendingPriceRevision = pendingPriceRevision;
         m_submitter = p_submitter;
+        m_optExerciseOrLapseType = p_optExerciseOrLapseType;
     }
 
     @Override

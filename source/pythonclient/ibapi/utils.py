@@ -203,3 +203,19 @@ def currentTimeMillis() :
 
 def getTimeStrFromMillis(time: int):
     return datetime.datetime.fromtimestamp(time / 1000.0).strftime("%b %d, %Y %H:%M:%S.%f")[:-3] if time > 0 else ""
+
+def listOfValues(cls):
+    return list(map(lambda c: c, cls))
+
+def getEnumTypeFromString(cls, stringIn):
+    for item in cls:
+        if item.value[0] == stringIn:
+            return item
+    return listOfValues(cls)[0]
+
+def getEnumTypeName(cls, valueIn):
+    for item in cls:
+        if item == valueIn:
+            return item.value[1]
+    return listOfValues(cls)[0].value[1]
+

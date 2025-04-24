@@ -314,6 +314,17 @@ public final class ExecutionProto {
      */
     com.google.protobuf.ByteString
         getSubmitterBytes();
+
+    /**
+     * <code>optional int32 optExerciseOrLapseType = 21;</code>
+     * @return Whether the optExerciseOrLapseType field is set.
+     */
+    boolean hasOptExerciseOrLapseType();
+    /**
+     * <code>optional int32 optExerciseOrLapseType = 21;</code>
+     * @return The optExerciseOrLapseType.
+     */
+    int getOptExerciseOrLapseType();
   }
   /**
    * Protobuf type {@code protobuf.Execution}
@@ -1052,6 +1063,25 @@ public final class ExecutionProto {
       }
     }
 
+    public static final int OPTEXERCISEORLAPSETYPE_FIELD_NUMBER = 21;
+    private int optExerciseOrLapseType_ = 0;
+    /**
+     * <code>optional int32 optExerciseOrLapseType = 21;</code>
+     * @return Whether the optExerciseOrLapseType field is set.
+     */
+    @java.lang.Override
+    public boolean hasOptExerciseOrLapseType() {
+      return ((bitField0_ & 0x00100000) != 0);
+    }
+    /**
+     * <code>optional int32 optExerciseOrLapseType = 21;</code>
+     * @return The optExerciseOrLapseType.
+     */
+    @java.lang.Override
+    public int getOptExerciseOrLapseType() {
+      return optExerciseOrLapseType_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -1125,6 +1155,9 @@ public final class ExecutionProto {
       }
       if (((bitField0_ & 0x00080000) != 0)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 20, submitter_);
+      }
+      if (((bitField0_ & 0x00100000) != 0)) {
+        output.writeInt32(21, optExerciseOrLapseType_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -1203,6 +1236,10 @@ public final class ExecutionProto {
       }
       if (((bitField0_ & 0x00080000) != 0)) {
         size += com.google.protobuf.GeneratedMessage.computeStringSize(20, submitter_);
+      }
+      if (((bitField0_ & 0x00100000) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(21, optExerciseOrLapseType_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -1322,6 +1359,11 @@ public final class ExecutionProto {
         if (!getSubmitter()
             .equals(other.getSubmitter())) return false;
       }
+      if (hasOptExerciseOrLapseType() != other.hasOptExerciseOrLapseType()) return false;
+      if (hasOptExerciseOrLapseType()) {
+        if (getOptExerciseOrLapseType()
+            != other.getOptExerciseOrLapseType()) return false;
+      }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -1418,6 +1460,10 @@ public final class ExecutionProto {
       if (hasSubmitter()) {
         hash = (37 * hash) + SUBMITTER_FIELD_NUMBER;
         hash = (53 * hash) + getSubmitter().hashCode();
+      }
+      if (hasOptExerciseOrLapseType()) {
+        hash = (37 * hash) + OPTEXERCISEORLAPSETYPE_FIELD_NUMBER;
+        hash = (53 * hash) + getOptExerciseOrLapseType();
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -1570,6 +1616,7 @@ public final class ExecutionProto {
         lastLiquidity_ = 0;
         isPriceRevisionPending_ = false;
         submitter_ = "";
+        optExerciseOrLapseType_ = 0;
         return this;
       }
 
@@ -1684,6 +1731,10 @@ public final class ExecutionProto {
           result.submitter_ = submitter_;
           to_bitField0_ |= 0x00080000;
         }
+        if (((from_bitField0_ & 0x00100000) != 0)) {
+          result.optExerciseOrLapseType_ = optExerciseOrLapseType_;
+          to_bitField0_ |= 0x00100000;
+        }
         result.bitField0_ |= to_bitField0_;
       }
 
@@ -1780,6 +1831,9 @@ public final class ExecutionProto {
           submitter_ = other.submitter_;
           bitField0_ |= 0x00080000;
           onChanged();
+        }
+        if (other.hasOptExerciseOrLapseType()) {
+          setOptExerciseOrLapseType(other.getOptExerciseOrLapseType());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -1907,6 +1961,11 @@ public final class ExecutionProto {
                 bitField0_ |= 0x00080000;
                 break;
               } // case 162
+              case 168: {
+                optExerciseOrLapseType_ = input.readInt32();
+                bitField0_ |= 0x00100000;
+                break;
+              } // case 168
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -3153,6 +3212,46 @@ public final class ExecutionProto {
         return this;
       }
 
+      private int optExerciseOrLapseType_ ;
+      /**
+       * <code>optional int32 optExerciseOrLapseType = 21;</code>
+       * @return Whether the optExerciseOrLapseType field is set.
+       */
+      @java.lang.Override
+      public boolean hasOptExerciseOrLapseType() {
+        return ((bitField0_ & 0x00100000) != 0);
+      }
+      /**
+       * <code>optional int32 optExerciseOrLapseType = 21;</code>
+       * @return The optExerciseOrLapseType.
+       */
+      @java.lang.Override
+      public int getOptExerciseOrLapseType() {
+        return optExerciseOrLapseType_;
+      }
+      /**
+       * <code>optional int32 optExerciseOrLapseType = 21;</code>
+       * @param value The optExerciseOrLapseType to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOptExerciseOrLapseType(int value) {
+
+        optExerciseOrLapseType_ = value;
+        bitField0_ |= 0x00100000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 optExerciseOrLapseType = 21;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearOptExerciseOrLapseType() {
+        bitField0_ = (bitField0_ & ~0x00100000);
+        optExerciseOrLapseType_ = 0;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:protobuf.Execution)
     }
 
@@ -3218,7 +3317,7 @@ public final class ExecutionProto {
       descriptor;
   static {
     java.lang.String[] descriptorData = {
-      "\n\017Execution.proto\022\010protobuf\"\357\005\n\tExecutio" +
+      "\n\017Execution.proto\022\010protobuf\"\257\006\n\tExecutio" +
       "n\022\024\n\007orderId\030\001 \001(\005H\000\210\001\001\022\023\n\006execId\030\002 \001(\tH" +
       "\001\210\001\001\022\021\n\004time\030\003 \001(\tH\002\210\001\001\022\027\n\nacctNumber\030\004 " +
       "\001(\tH\003\210\001\001\022\025\n\010exchange\030\005 \001(\tH\004\210\001\001\022\021\n\004side\030" +
@@ -3230,16 +3329,17 @@ public final class ExecutionProto {
       "\030\017 \001(\tH\016\210\001\001\022\031\n\014evMultiplier\030\020 \001(\001H\017\210\001\001\022\026" +
       "\n\tmodelCode\030\021 \001(\tH\020\210\001\001\022\032\n\rlastLiquidity\030" +
       "\022 \001(\005H\021\210\001\001\022#\n\026isPriceRevisionPending\030\023 \001" +
-      "(\010H\022\210\001\001\022\026\n\tsubmitter\030\024 \001(\tH\023\210\001\001B\n\n\010_orde" +
-      "rIdB\t\n\007_execIdB\007\n\005_timeB\r\n\013_acctNumberB\013" +
-      "\n\t_exchangeB\007\n\005_sideB\t\n\007_sharesB\010\n\006_pric" +
-      "eB\t\n\007_permIdB\013\n\t_clientIdB\020\n\016_isLiquidat" +
-      "ionB\t\n\007_cumQtyB\013\n\t_avgPriceB\013\n\t_orderRef" +
-      "B\t\n\007_evRuleB\017\n\r_evMultiplierB\014\n\n_modelCo" +
-      "deB\020\n\016_lastLiquidityB\031\n\027_isPriceRevision" +
-      "PendingB\014\n\n_submitterB9\n\026com.ib.client.p" +
-      "rotobufB\016ExecutionProto\252\002\016IBApi.protobuf" +
-      "b\006proto3"
+      "(\010H\022\210\001\001\022\026\n\tsubmitter\030\024 \001(\tH\023\210\001\001\022#\n\026optEx" +
+      "erciseOrLapseType\030\025 \001(\005H\024\210\001\001B\n\n\010_orderId" +
+      "B\t\n\007_execIdB\007\n\005_timeB\r\n\013_acctNumberB\013\n\t_" +
+      "exchangeB\007\n\005_sideB\t\n\007_sharesB\010\n\006_priceB\t" +
+      "\n\007_permIdB\013\n\t_clientIdB\020\n\016_isLiquidation" +
+      "B\t\n\007_cumQtyB\013\n\t_avgPriceB\013\n\t_orderRefB\t\n" +
+      "\007_evRuleB\017\n\r_evMultiplierB\014\n\n_modelCodeB" +
+      "\020\n\016_lastLiquidityB\031\n\027_isPriceRevisionPen" +
+      "dingB\014\n\n_submitterB\031\n\027_optExerciseOrLaps" +
+      "eTypeB9\n\026com.ib.client.protobufB\016Executi" +
+      "onProto\252\002\016IBApi.protobufb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -3250,7 +3350,7 @@ public final class ExecutionProto {
     internal_static_protobuf_Execution_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_protobuf_Execution_descriptor,
-        new java.lang.String[] { "OrderId", "ExecId", "Time", "AcctNumber", "Exchange", "Side", "Shares", "Price", "PermId", "ClientId", "IsLiquidation", "CumQty", "AvgPrice", "OrderRef", "EvRule", "EvMultiplier", "ModelCode", "LastLiquidity", "IsPriceRevisionPending", "Submitter", });
+        new java.lang.String[] { "OrderId", "ExecId", "Time", "AcctNumber", "Exchange", "Side", "Shares", "Price", "PermId", "ClientId", "IsLiquidation", "CumQty", "AvgPrice", "OrderRef", "EvRule", "EvMultiplier", "ModelCode", "LastLiquidity", "IsPriceRevisionPending", "Submitter", "OptExerciseOrLapseType", });
     descriptor.resolveAllFeaturesImmutable();
   }
 

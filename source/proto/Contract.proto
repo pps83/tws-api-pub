@@ -10,6 +10,7 @@ import "DeltaNeutralContract.proto";
 
 option java_outer_classname = "ContractProto";
 option java_package = "com.ib.client.protobuf";
+option csharp_namespace = "IBApi.protobuf";
 
 message Contract {
     optional int32 conId = 1;

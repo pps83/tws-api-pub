@@ -3,7 +3,7 @@ Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is su
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 from ibapi.const import NO_VALID_ID
-from ibapi.contract import getEnumTypeFromString
+from ibapi.utils import getEnumTypeFromString
 from ibapi.common import PROTOBUF_MSG_ID
 
 """

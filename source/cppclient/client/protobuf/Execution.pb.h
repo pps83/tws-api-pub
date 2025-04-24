@@ -234,6 +234,7 @@ class Execution final : public ::google::protobuf::Message
     kIsLiquidationFieldNumber = 11,
     kIsPriceRevisionPendingFieldNumber = 19,
     kLastLiquidityFieldNumber = 18,
+    kOptExerciseOrLapseTypeFieldNumber = 21,
   };
   // optional string execId = 2;
   bool has_execid() const;
@@ -521,12 +522,23 @@ class Execution final : public ::google::protobuf::Message
   void _internal_set_lastliquidity(::int32_t value);
 
   public:
+  // optional int32 optExerciseOrLapseType = 21;
+  bool has_optexerciseorlapsetype() const;
+  void clear_optexerciseorlapsetype() ;
+  ::int32_t optexerciseorlapsetype() const;
+  void set_optexerciseorlapsetype(::int32_t value);
+
+  private:
+  ::int32_t _internal_optexerciseorlapsetype() const;
+  void _internal_set_optexerciseorlapsetype(::int32_t value);
+
+  public:
   // @@protoc_insertion_point(class_scope:protobuf.Execution)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      5, 20, 0,
+      5, 21, 0,
       119, 2>
       _table_;
 
@@ -566,6 +578,7 @@ class Execution final : public ::google::protobuf::Message
     bool isliquidation_;
     bool ispricerevisionpending_;
     ::int32_t lastliquidity_;
+    ::int32_t optexerciseorlapsetype_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -1597,6 +1610,34 @@ inline void Execution::set_allocated_submitter(std::string* value) {
     _impl_.submitter_.Set("", GetArena());
   }
   // @@protoc_insertion_point(field_set_allocated:protobuf.Execution.submitter)
+}
+
+// optional int32 optExerciseOrLapseType = 21;
+inline bool Execution::has_optexerciseorlapsetype() const {
+  bool value = (_impl_._has_bits_[0] & 0x00100000u) != 0;
+  return value;
+}
+inline void Execution::clear_optexerciseorlapsetype() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.optexerciseorlapsetype_ = 0;
+  _impl_._has_bits_[0] &= ~0x00100000u;
+}
+inline ::int32_t Execution::optexerciseorlapsetype() const {
+  // @@protoc_insertion_point(field_get:protobuf.Execution.optExerciseOrLapseType)
+  return _internal_optexerciseorlapsetype();
+}
+inline void Execution::set_optexerciseorlapsetype(::int32_t value) {
+  _internal_set_optexerciseorlapsetype(value);
+  _impl_._has_bits_[0] |= 0x00100000u;
+  // @@protoc_insertion_point(field_set:protobuf.Execution.optExerciseOrLapseType)
+}
+inline ::int32_t Execution::_internal_optexerciseorlapsetype() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.optexerciseorlapsetype_;
+}
+inline void Execution::_internal_set_optexerciseorlapsetype(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.optexerciseorlapsetype_ = value;
 }
 
 #ifdef __GNUC__

@@ -199,6 +199,7 @@ class Execution PROTOBUF_FINAL :
     kIsLiquidationFieldNumber = 11,
     kIsPriceRevisionPendingFieldNumber = 19,
     kLastLiquidityFieldNumber = 18,
+    kOptExerciseOrLapseTypeFieldNumber = 21,
   };
   // string execId = 2;
   bool has_execid() const;
@@ -636,6 +637,19 @@ class Execution PROTOBUF_FINAL :
   void _internal_set_lastliquidity(::PROTOBUF_NAMESPACE_ID::int32 value);
   public:
 
+  // int32 optExerciseOrLapseType = 21;
+  bool has_optexerciseorlapsetype() const;
+  private:
+  bool _internal_has_optexerciseorlapsetype() const;
+  public:
+  void clear_optexerciseorlapsetype();
+  ::PROTOBUF_NAMESPACE_ID::int32 optexerciseorlapsetype() const;
+  void set_optexerciseorlapsetype(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_optexerciseorlapsetype() const;
+  void _internal_set_optexerciseorlapsetype(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
   // @@protoc_insertion_point(class_scope:protobuf.Execution)
  private:
   class _Internal;
@@ -665,6 +679,7 @@ class Execution PROTOBUF_FINAL :
   bool isliquidation_;
   bool ispricerevisionpending_;
   ::PROTOBUF_NAMESPACE_ID::int32 lastliquidity_;
+  ::PROTOBUF_NAMESPACE_ID::int32 optexerciseorlapsetype_;
   friend struct ::TableStruct_Execution_2eproto;
 };
 // ===================================================================
@@ -1951,6 +1966,34 @@ inline void Execution::unsafe_arena_set_allocated_submitter(
   submitter_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
       submitter, GetArena());
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:protobuf.Execution.submitter)
+}
+
+// int32 optExerciseOrLapseType = 21;
+inline bool Execution::_internal_has_optexerciseorlapsetype() const {
+  bool value = (_has_bits_[0] & 0x00100000u) != 0;
+  return value;
+}
+inline bool Execution::has_optexerciseorlapsetype() const {
+  return _internal_has_optexerciseorlapsetype();
+}
+inline void Execution::clear_optexerciseorlapsetype() {
+  optexerciseorlapsetype_ = 0;
+  _has_bits_[0] &= ~0x00100000u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 Execution::_internal_optexerciseorlapsetype() const {
+  return optexerciseorlapsetype_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 Execution::optexerciseorlapsetype() const {
+  // @@protoc_insertion_point(field_get:protobuf.Execution.optExerciseOrLapseType)
+  return _internal_optexerciseorlapsetype();
+}
+inline void Execution::_internal_set_optexerciseorlapsetype(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _has_bits_[0] |= 0x00100000u;
+  optexerciseorlapsetype_ = value;
+}
+inline void Execution::set_optexerciseorlapsetype(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_optexerciseorlapsetype(value);
+  // @@protoc_insertion_point(field_set:protobuf.Execution.optExerciseOrLapseType)
 }
 
 #ifdef __GNUC__

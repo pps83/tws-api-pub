@@ -297,6 +297,7 @@ public class EWrapperMsgGenerator {
         + "lastLiquidity = " + execution.lastLiquidity() + "\n"
         + "pendingPriceRevision = " + execution.pendingPriceRevision() + "\n"
         + "submitter = " + execution.submitter() + "\n"
+        + "optExerciseOrLapseType = " + execution.optExerciseOrLapseType() + "\n"
         + " ---- Execution Details end ----\n";
     }
     

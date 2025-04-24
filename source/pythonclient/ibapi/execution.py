@@ -11,7 +11,8 @@ from ibapi.utils import decimalMaxString
 from ibapi.utils import intMaxString
 from ibapi.utils import floatMaxString
 from ibapi.utils import longMaxString
-
+from ibapi.utils import getEnumTypeName
+from enum import Enum
 
 class Execution(Object):
     def __init__(self):
@@ -35,12 +36,13 @@ class Execution(Object):
         self.lastLiquidity = 0
         self.pendingPriceRevision = False
         self.submitter = ""
+        self.optExerciseOrLapseType = OptionExerciseType.NoneItem
 
     def __str__(self):
         return (
             "ExecId: %s, Time: %s, Account: %s, Exchange: %s, Side: %s, Shares: %s, Price: %s, PermId: %s, "
             "ClientId: %s, OrderId: %s, Liquidation: %s, CumQty: %s, AvgPrice: %s, OrderRef: %s, EvRule: %s, "
-            "EvMultiplier: %s, ModelCode: %s, LastLiquidity: %s, PendingPriceRevision: %s, Submitter: %s"
+            "EvMultiplier: %s, ModelCode: %s, LastLiquidity: %s, PendingPriceRevision: %s, Submitter: %s, OptExerciseOrLapseType: %s"
             % (
                 self.execId,
                 self.time,
@@ -62,6 +64,7 @@ class Execution(Object):
                 intMaxString(self.lastLiquidity),
                 self.pendingPriceRevision,
                 self.submitter,
+                getEnumTypeName(OptionExerciseType, self.optExerciseOrLapseType),
             )
         )
 
@@ -78,3 +81,15 @@ class ExecutionFilter(Object):
         self.side = ""
         self.lastNDays = UNSET_INTEGER
         self.specificDates = None
+
+class OptionExerciseType(Enum):
+    NoneItem = (-1, "None")
+    Exercise = (1, "Exercise")
+    Lapse = (2, "Lapse")
+    DoNothing = (3, "DoNothing")
+    Assigned = (100, "Assigned ")
+    AutoexerciseClearing = (101, "AutoexerciseClearing")
+    Expired = (102, "Expired")
+    Netting = (103, "Netting")
+    AutoexerciseTrading = (200, "AutoexerciseTrading")
+

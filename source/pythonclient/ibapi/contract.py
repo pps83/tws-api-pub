@@ -263,19 +263,3 @@ class FundDistributionPolicyIndicator(Enum):
     NoneItem = ("None", "None")
     AccumulationFund = ("N", "Accumulation Fund")
     IncomeFund = ("Y", "Income Fund")
-
-def listOfValues(cls):
-    return list(map(lambda c: c, cls))
-
-def getEnumTypeFromString(cls, stringIn):
-    for item in cls:
-        if item.value[0] == stringIn:
-            return item
-    return listOfValues(cls)[0]
-
-def getEnumTypeName(cls, valueIn):
-    for item in cls:
-        if item == valueIn:
-            return item.value[1]
-    return listOfValues(cls)[0].value[1]
-

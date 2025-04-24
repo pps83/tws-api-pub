@@ -105,6 +105,9 @@ Execution EDecoderUtils::decodeExecution(protobuf::Execution executionProto) {
     if (executionProto.has_submitter()) {
         execution.submitter = executionProto.submitter();
     }
+    if (executionProto.has_optexerciseorlapsetype()) {
+        execution.optExerciseOrLapseType = Utils::getOptionExerciseType(executionProto.optexerciseorlapsetype());
+    }
     return execution;
 }
 

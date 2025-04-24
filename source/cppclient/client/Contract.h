@@ -9,6 +9,7 @@
 #include "Decimal.h"
 #include "CommonDefs.h"
 #include "IneligibilityReason.h"
+#include <cfloat>
 
 #define UNSET_INTEGER INT_MAX
 #define UNSET_DOUBLE DBL_MAX

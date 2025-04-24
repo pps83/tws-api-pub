@@ -460,6 +460,10 @@ namespace IBSampleApp
             this.completedOrdersCompStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.buttonAttachOrder = new System.Windows.Forms.Button();
             this.execFilterGroup = new System.Windows.Forms.GroupBox();
+            this.execFilterSpecificDates = new System.Windows.Forms.TextBox();
+            this.execFilterSpecificDatesLabel = new System.Windows.Forms.Label();
+            this.execFilterLastNDays = new System.Windows.Forms.TextBox();
+            this.execFilterLastNDaysLabel = new System.Windows.Forms.Label();
             this.execFilterExchange = new System.Windows.Forms.TextBox();
             this.execFilterSide = new System.Windows.Forms.TextBox();
             this.execFilterSideLabel = new System.Windows.Forms.Label();
@@ -483,20 +487,6 @@ namespace IBSampleApp
             this.newOrderLink = new System.Windows.Forms.LinkLabel();
             this.executionsGroup = new System.Windows.Forms.GroupBox();
             this.tradeLogGrid = new System.Windows.Forms.DataGridView();
-            this.executionIdExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dateTimeExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.accountExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.modelCodeExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.actionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.quantityExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.descriptionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.priceExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.commissionAndFeesExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.realizedPnLExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.lastLiquidityExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.pendingPriceRevisionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.permIdExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.submitterExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.liveOrdersGroup = new System.Windows.Forms.GroupBox();
             this.liveOrdersGrid = new System.Windows.Forms.DataGridView();
             this.permIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -771,10 +761,21 @@ namespace IBSampleApp
             this.button6 = new System.Windows.Forms.Button();
             this.dataGridViewWsh = new System.Windows.Forms.DataGridView();
             this.connectOptions_label_CT = new System.Windows.Forms.Label();
-            this.execFilterLastNDaysLabel = new System.Windows.Forms.Label();
-            this.execFilterLastNDays = new System.Windows.Forms.TextBox();
-            this.execFilterSpecificDatesLabel = new System.Windows.Forms.Label();
-            this.execFilterSpecificDates = new System.Windows.Forms.TextBox();
+            this.executionIdExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dateTimeExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.accountExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.modelCodeExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.actionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.quantityExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.descriptionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.priceExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.commissionAndFeesExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.realizedPnLExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lastLiquidityExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.pendingPriceRevisionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.permIdExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.submitterExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.optExerciseOrLapseTypeExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.comboTab.SuspendLayout();
             this.comboDeltaNeutralBox.SuspendLayout();
             this.comboLegsBox.SuspendLayout();
@@ -4812,6 +4813,38 @@ namespace IBSampleApp
             this.execFilterGroup.TabStop = false;
             this.execFilterGroup.Text = "Execution Filter";
             // 
+            // execFilterSpecificDates
+            // 
+            this.execFilterSpecificDates.Location = new System.Drawing.Point(101, 219);
+            this.execFilterSpecificDates.Name = "execFilterSpecificDates";
+            this.execFilterSpecificDates.Size = new System.Drawing.Size(101, 20);
+            this.execFilterSpecificDates.TabIndex = 19;
+            // 
+            // execFilterSpecificDatesLabel
+            // 
+            this.execFilterSpecificDatesLabel.AutoSize = true;
+            this.execFilterSpecificDatesLabel.Location = new System.Drawing.Point(6, 226);
+            this.execFilterSpecificDatesLabel.Name = "execFilterSpecificDatesLabel";
+            this.execFilterSpecificDatesLabel.Size = new System.Drawing.Size(76, 13);
+            this.execFilterSpecificDatesLabel.TabIndex = 18;
+            this.execFilterSpecificDatesLabel.Text = "Specific Dates";
+            // 
+            // execFilterLastNDays
+            // 
+            this.execFilterLastNDays.Location = new System.Drawing.Point(101, 193);
+            this.execFilterLastNDays.Name = "execFilterLastNDays";
+            this.execFilterLastNDays.Size = new System.Drawing.Size(101, 20);
+            this.execFilterLastNDays.TabIndex = 17;
+            // 
+            // execFilterLastNDaysLabel
+            // 
+            this.execFilterLastNDaysLabel.AutoSize = true;
+            this.execFilterLastNDaysLabel.Location = new System.Drawing.Point(6, 200);
+            this.execFilterLastNDaysLabel.Name = "execFilterLastNDaysLabel";
+            this.execFilterLastNDaysLabel.Size = new System.Drawing.Size(65, 13);
+            this.execFilterLastNDaysLabel.TabIndex = 16;
+            this.execFilterLastNDaysLabel.Text = "Last N Days";
+            // 
             // execFilterExchange
             // 
             this.execFilterExchange.Location = new System.Drawing.Point(101, 68);
@@ -5024,92 +5057,13 @@ namespace IBSampleApp
             this.lastLiquidityExecColumn,
             this.pendingPriceRevisionExecColumn,
             this.permIdExecColumn,
-            this.submitterExecColumn});
+            this.submitterExecColumn,
+            this.optExerciseOrLapseTypeExecColumn});
             this.tradeLogGrid.Location = new System.Drawing.Point(6, 19);
             this.tradeLogGrid.Name = "tradeLogGrid";
             this.tradeLogGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.tradeLogGrid.Size = new System.Drawing.Size(946, 118);
             this.tradeLogGrid.TabIndex = 0;
-            // 
-            // executionIdExecColumn
-            // 
-            this.executionIdExecColumn.HeaderText = "Execution ID";
-            this.executionIdExecColumn.Name = "executionIdExecColumn";
-            this.executionIdExecColumn.ReadOnly = true;
-            // 
-            // dateTimeExecColumn
-            // 
-            this.dateTimeExecColumn.HeaderText = "Date/Time";
-            this.dateTimeExecColumn.Name = "dateTimeExecColumn";
-            this.dateTimeExecColumn.ReadOnly = true;
-            // 
-            // accountExecColumn
-            // 
-            this.accountExecColumn.HeaderText = "Account";
-            this.accountExecColumn.Name = "accountExecColumn";
-            this.accountExecColumn.ReadOnly = true;
-            // 
-            // modelCodeExecColumn
-            // 
-            this.modelCodeExecColumn.HeaderText = "Model Code";
-            this.modelCodeExecColumn.Name = "modelCodeExecColumn";
-            // 
-            // actionExecColumn
-            // 
-            this.actionExecColumn.HeaderText = "Action";
-            this.actionExecColumn.Name = "actionExecColumn";
-            this.actionExecColumn.ReadOnly = true;
-            // 
-            // quantityExecColumn
-            // 
-            this.quantityExecColumn.HeaderText = "Quantity";
-            this.quantityExecColumn.Name = "quantityExecColumn";
-            this.quantityExecColumn.ReadOnly = true;
-            // 
-            // descriptionExecColumn
-            // 
-            this.descriptionExecColumn.HeaderText = "Description";
-            this.descriptionExecColumn.Name = "descriptionExecColumn";
-            this.descriptionExecColumn.ReadOnly = true;
-            // 
-            // priceExecColumn
-            // 
-            this.priceExecColumn.HeaderText = "Price";
-            this.priceExecColumn.Name = "priceExecColumn";
-            this.priceExecColumn.ReadOnly = true;
-            // 
-            // commissionAndFeesExecColumn
-            // 
-            this.commissionAndFeesExecColumn.HeaderText = "CommissionAndFees";
-            this.commissionAndFeesExecColumn.Name = "commissionAndFeesExecColumn";
-            this.commissionAndFeesExecColumn.ReadOnly = true;
-            // 
-            // realizedPnLExecColumn
-            // 
-            this.realizedPnLExecColumn.HeaderText = "RealizedPnL";
-            this.realizedPnLExecColumn.Name = "realizedPnLExecColumn";
-            this.realizedPnLExecColumn.ReadOnly = true;
-            // 
-            // lastLiquidityExecColumn
-            // 
-            this.lastLiquidityExecColumn.HeaderText = "Last Liquidity";
-            this.lastLiquidityExecColumn.Name = "lastLiquidityExecColumn";
-            this.lastLiquidityExecColumn.ReadOnly = true;
-            // 
-            // pendingPriceRevisionExecColumn
-            // 
-            this.pendingPriceRevisionExecColumn.HeaderText = "Pending Price Revision";
-            this.pendingPriceRevisionExecColumn.Name = "pendingPriceRevisionExecColumn";
-            // 
-            // permIdExecColumn
-            // 
-            this.permIdExecColumn.HeaderText = "Perm ID";
-            this.permIdExecColumn.Name = "permIdExecColumn";
-            // 
-            // submitterExecColumn
-            // 
-            this.submitterExecColumn.HeaderText = "Submitter";
-            this.submitterExecColumn.Name = "submitterExecColumn";
             // 
             // liveOrdersGroup
             // 
@@ -7919,37 +7873,90 @@ namespace IBSampleApp
             this.connectOptions_label_CT.TabIndex = 12;
             this.connectOptions_label_CT.Text = "Connect options";
             // 
-            // execFilterLastNDaysLabel
+            // executionIdExecColumn
             // 
-            this.execFilterLastNDaysLabel.AutoSize = true;
-            this.execFilterLastNDaysLabel.Location = new System.Drawing.Point(6, 200);
-            this.execFilterLastNDaysLabel.Name = "execFilterLastNDaysLabel";
-            this.execFilterLastNDaysLabel.Size = new System.Drawing.Size(65, 13);
-            this.execFilterLastNDaysLabel.TabIndex = 16;
-            this.execFilterLastNDaysLabel.Text = "Last N Days";
+            this.executionIdExecColumn.HeaderText = "Execution ID";
+            this.executionIdExecColumn.Name = "executionIdExecColumn";
+            this.executionIdExecColumn.ReadOnly = true;
             // 
-            // execFilterLastNDays
+            // dateTimeExecColumn
             // 
-            this.execFilterLastNDays.Location = new System.Drawing.Point(101, 193);
-            this.execFilterLastNDays.Name = "execFilterLastNDays";
-            this.execFilterLastNDays.Size = new System.Drawing.Size(101, 20);
-            this.execFilterLastNDays.TabIndex = 17;
+            this.dateTimeExecColumn.HeaderText = "Date/Time";
+            this.dateTimeExecColumn.Name = "dateTimeExecColumn";
+            this.dateTimeExecColumn.ReadOnly = true;
             // 
-            // execFilterSpecificDatesLabel
+            // accountExecColumn
             // 
-            this.execFilterSpecificDatesLabel.AutoSize = true;
-            this.execFilterSpecificDatesLabel.Location = new System.Drawing.Point(6, 226);
-            this.execFilterSpecificDatesLabel.Name = "execFilterSpecificDatesLabel";
-            this.execFilterSpecificDatesLabel.Size = new System.Drawing.Size(76, 13);
-            this.execFilterSpecificDatesLabel.TabIndex = 18;
-            this.execFilterSpecificDatesLabel.Text = "Specific Dates";
+            this.accountExecColumn.HeaderText = "Account";
+            this.accountExecColumn.Name = "accountExecColumn";
+            this.accountExecColumn.ReadOnly = true;
             // 
-            // execFilterSpecificDates
+            // modelCodeExecColumn
             // 
-            this.execFilterSpecificDates.Location = new System.Drawing.Point(101, 219);
-            this.execFilterSpecificDates.Name = "execFilterSpecificDates";
-            this.execFilterSpecificDates.Size = new System.Drawing.Size(101, 20);
-            this.execFilterSpecificDates.TabIndex = 19;
+            this.modelCodeExecColumn.HeaderText = "Model Code";
+            this.modelCodeExecColumn.Name = "modelCodeExecColumn";
+            // 
+            // actionExecColumn
+            // 
+            this.actionExecColumn.HeaderText = "Action";
+            this.actionExecColumn.Name = "actionExecColumn";
+            this.actionExecColumn.ReadOnly = true;
+            // 
+            // quantityExecColumn
+            // 
+            this.quantityExecColumn.HeaderText = "Quantity";
+            this.quantityExecColumn.Name = "quantityExecColumn";
+            this.quantityExecColumn.ReadOnly = true;
+            // 
+            // descriptionExecColumn
+            // 
+            this.descriptionExecColumn.HeaderText = "Description";
+            this.descriptionExecColumn.Name = "descriptionExecColumn";
+            this.descriptionExecColumn.ReadOnly = true;
+            // 
+            // priceExecColumn
+            // 
+            this.priceExecColumn.HeaderText = "Price";
+            this.priceExecColumn.Name = "priceExecColumn";
+            this.priceExecColumn.ReadOnly = true;
+            // 
+            // commissionAndFeesExecColumn
+            // 
+            this.commissionAndFeesExecColumn.HeaderText = "CommissionAndFees";
+            this.commissionAndFeesExecColumn.Name = "commissionAndFeesExecColumn";
+            this.commissionAndFeesExecColumn.ReadOnly = true;
+            // 
+            // realizedPnLExecColumn
+            // 
+            this.realizedPnLExecColumn.HeaderText = "RealizedPnL";
+            this.realizedPnLExecColumn.Name = "realizedPnLExecColumn";
+            this.realizedPnLExecColumn.ReadOnly = true;
+            // 
+            // lastLiquidityExecColumn
+            // 
+            this.lastLiquidityExecColumn.HeaderText = "Last Liquidity";
+            this.lastLiquidityExecColumn.Name = "lastLiquidityExecColumn";
+            this.lastLiquidityExecColumn.ReadOnly = true;
+            // 
+            // pendingPriceRevisionExecColumn
+            // 
+            this.pendingPriceRevisionExecColumn.HeaderText = "Pending Price Revision";
+            this.pendingPriceRevisionExecColumn.Name = "pendingPriceRevisionExecColumn";
+            // 
+            // permIdExecColumn
+            // 
+            this.permIdExecColumn.HeaderText = "Perm ID";
+            this.permIdExecColumn.Name = "permIdExecColumn";
+            // 
+            // submitterExecColumn
+            // 
+            this.submitterExecColumn.HeaderText = "Submitter";
+            this.submitterExecColumn.Name = "submitterExecColumn";
+            // 
+            // optExerciseOrLapseTypeExecColumn
+            // 
+            this.optExerciseOrLapseTypeExecColumn.HeaderText = "OptExerciseOrLapseType";
+            this.optExerciseOrLapseTypeExecColumn.Name = "optExerciseOrLapseTypeExecColumn";
             // 
             // IBSampleAppDialog
             // 
@@ -8865,20 +8872,6 @@ namespace IBSampleApp
         private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsMinSize;
         private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsSizeIncrement;
         private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsSuggestedSizeIncrement;
-        private System.Windows.Forms.DataGridViewTextBoxColumn executionIdExecColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dateTimeExecColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn accountExecColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn modelCodeExecColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn actionExecColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn quantityExecColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn descriptionExecColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn priceExecColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn commissionAndFeesExecColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn realizedPnLExecColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn lastLiquidityExecColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn pendingPriceRevisionExecColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn permIdExecColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn submitterExecColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn completedOrdersPermId;
         private System.Windows.Forms.DataGridViewTextBoxColumn completedOrdersParentPermId;
         private System.Windows.Forms.DataGridViewTextBoxColumn completedOrdersAccount;
@@ -8917,6 +8910,21 @@ namespace IBSampleApp
         private System.Windows.Forms.Label execFilterSpecificDatesLabel;
         private System.Windows.Forms.TextBox execFilterLastNDays;
         private System.Windows.Forms.Label execFilterLastNDaysLabel;
+        private System.Windows.Forms.DataGridViewTextBoxColumn executionIdExecColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dateTimeExecColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn accountExecColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn modelCodeExecColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn actionExecColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn quantityExecColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn descriptionExecColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn priceExecColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn commissionAndFeesExecColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn realizedPnLExecColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn lastLiquidityExecColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn pendingPriceRevisionExecColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn permIdExecColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn submitterExecColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn optExerciseOrLapseTypeExecColumn;
     }
 }
 

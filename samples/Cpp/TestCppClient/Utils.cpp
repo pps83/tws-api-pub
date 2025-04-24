@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 #include "StdAfx.h"
 
@@ -126,4 +126,28 @@ std::string Utils::getFundAssetTypeName(FundAssetType fundAssetType) {
         return "Alternative";
     }
     return "None";
+}
+
+std::string Utils::getOptionExerciseTypeName(OptionExerciseType optionExerciseType) {
+    switch (optionExerciseType) {
+    case OptionExerciseType::None:
+        return "None";
+    case OptionExerciseType::Exercise:
+        return "Exercise";
+    case OptionExerciseType::Lapse:
+        return "Lapse";
+    case OptionExerciseType::DoNothing:
+        return "DoNothing";
+    case OptionExerciseType::Assigned:
+        return "Assigned";
+    case OptionExerciseType::AutoexerciseClearing:
+        return "AutoexerciseClearing";
+    case OptionExerciseType::Expired:
+        return "Expired";
+    case OptionExerciseType::Netting:
+        return "Netting";
+    case OptionExerciseType::AutoexerciseTrading:
+        return "AutoexerciseTrading";
+    }
+    return "";
 }

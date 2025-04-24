@@ -70,7 +70,8 @@ inline constexpr Execution::Impl_::Impl_(
         evmultiplier_{0},
         isliquidation_{false},
         ispricerevisionpending_{false},
-        lastliquidity_{0} {}
+        lastliquidity_{0},
+        optexerciseorlapsetype_{0} {}
 
 template <typename>
 PROTOBUF_CONSTEXPR Execution::Execution(::_pbi::ConstantInitialized)
@@ -127,6 +128,7 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::protobuf::Execution, _impl_.lastliquidity_),
         PROTOBUF_FIELD_OFFSET(::protobuf::Execution, _impl_.ispricerevisionpending_),
         PROTOBUF_FIELD_OFFSET(::protobuf::Execution, _impl_.submitter_),
+        PROTOBUF_FIELD_OFFSET(::protobuf::Execution, _impl_.optexerciseorlapsetype_),
         11,
         0,
         1,
@@ -147,18 +149,19 @@ const ::uint32_t
         19,
         18,
         10,
+        20,
 };
 
 static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
-        {0, 28, -1, sizeof(::protobuf::Execution)},
+        {0, 29, -1, sizeof(::protobuf::Execution)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::protobuf::_Execution_default_instance_._instance,
 };
 const char descriptor_table_protodef_Execution_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
-    "\n\017Execution.proto\022\010protobuf\"\357\005\n\tExecutio"
+    "\n\017Execution.proto\022\010protobuf\"\257\006\n\tExecutio"
     "n\022\024\n\007orderId\030\001 \001(\005H\000\210\001\001\022\023\n\006execId\030\002 \001(\tH"
     "\001\210\001\001\022\021\n\004time\030\003 \001(\tH\002\210\001\001\022\027\n\nacctNumber\030\004 "
     "\001(\tH\003\210\001\001\022\025\n\010exchange\030\005 \001(\tH\004\210\001\001\022\021\n\004side\030"
@@ -170,22 +173,23 @@ const char descriptor_table_protodef_Execution_2eproto[] ABSL_ATTRIBUTE_SECTION_
     "\030\017 \001(\tH\016\210\001\001\022\031\n\014evMultiplier\030\020 \001(\001H\017\210\001\001\022\026"
     "\n\tmodelCode\030\021 \001(\tH\020\210\001\001\022\032\n\rlastLiquidity\030"
     "\022 \001(\005H\021\210\001\001\022#\n\026isPriceRevisionPending\030\023 \001"
-    "(\010H\022\210\001\001\022\026\n\tsubmitter\030\024 \001(\tH\023\210\001\001B\n\n\010_orde"
-    "rIdB\t\n\007_execIdB\007\n\005_timeB\r\n\013_acctNumberB\013"
-    "\n\t_exchangeB\007\n\005_sideB\t\n\007_sharesB\010\n\006_pric"
-    "eB\t\n\007_permIdB\013\n\t_clientIdB\020\n\016_isLiquidat"
-    "ionB\t\n\007_cumQtyB\013\n\t_avgPriceB\013\n\t_orderRef"
-    "B\t\n\007_evRuleB\017\n\r_evMultiplierB\014\n\n_modelCo"
-    "deB\020\n\016_lastLiquidityB\031\n\027_isPriceRevision"
-    "PendingB\014\n\n_submitterB9\n\026com.ib.client.p"
-    "rotobufB\016ExecutionProto\252\002\016IBApi.protobuf"
-    "b\006proto3"
+    "(\010H\022\210\001\001\022\026\n\tsubmitter\030\024 \001(\tH\023\210\001\001\022#\n\026optEx"
+    "erciseOrLapseType\030\025 \001(\005H\024\210\001\001B\n\n\010_orderId"
+    "B\t\n\007_execIdB\007\n\005_timeB\r\n\013_acctNumberB\013\n\t_"
+    "exchangeB\007\n\005_sideB\t\n\007_sharesB\010\n\006_priceB\t"
+    "\n\007_permIdB\013\n\t_clientIdB\020\n\016_isLiquidation"
+    "B\t\n\007_cumQtyB\013\n\t_avgPriceB\013\n\t_orderRefB\t\n"
+    "\007_evRuleB\017\n\r_evMultiplierB\014\n\n_modelCodeB"
+    "\020\n\016_lastLiquidityB\031\n\027_isPriceRevisionPen"
+    "dingB\014\n\n_submitterB\031\n\027_optExerciseOrLaps"
+    "eTypeB9\n\026com.ib.client.protobufB\016Executi"
+    "onProto\252\002\016IBApi.protobufb\006proto3"
 };
 static ::absl::once_flag descriptor_table_Execution_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_Execution_2eproto = {
     false,
     false,
-    848,
+    912,
     descriptor_table_protodef_Execution_2eproto,
     "Execution.proto",
     &descriptor_table_Execution_2eproto_once,
@@ -252,9 +256,9 @@ Execution::Execution(
                offsetof(Impl_, orderid_),
            reinterpret_cast<const char *>(&from._impl_) +
                offsetof(Impl_, orderid_),
-           offsetof(Impl_, lastliquidity_) -
+           offsetof(Impl_, optexerciseorlapsetype_) -
                offsetof(Impl_, orderid_) +
-               sizeof(Impl_::lastliquidity_));
+               sizeof(Impl_::optexerciseorlapsetype_));
 
   // @@protoc_insertion_point(copy_constructor:protobuf.Execution)
 }
@@ -279,9 +283,9 @@ inline void Execution::SharedCtor(::_pb::Arena* arena) {
   ::memset(reinterpret_cast<char *>(&_impl_) +
                offsetof(Impl_, orderid_),
            0,
-           offsetof(Impl_, lastliquidity_) -
+           offsetof(Impl_, optexerciseorlapsetype_) -
                offsetof(Impl_, orderid_) +
-               sizeof(Impl_::lastliquidity_));
+               sizeof(Impl_::optexerciseorlapsetype_));
 }
 Execution::~Execution() {
   // @@protoc_insertion_point(destructor:protobuf.Execution)
@@ -341,15 +345,15 @@ const ::google::protobuf::internal::ClassData* Execution::GetClassData() const {
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<5, 20, 0, 119, 2> Execution::_table_ = {
+const ::_pbi::TcParseTable<5, 21, 0, 119, 2> Execution::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(Execution, _impl_._has_bits_),
     0, // no _extensions_
-    20, 248,  // max_field_number, fast_idx_mask
+    21, 248,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4293918720,  // skipmap
+    4292870144,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    20,  // num_field_entries
+    21,  // num_field_entries
     0,  // num_aux_entries
     offsetof(decltype(_table_), field_names),  // no aux_entries
     _class_data_.base(),
@@ -420,7 +424,9 @@ const ::_pbi::TcParseTable<5, 20, 0, 119, 2> Execution::_table_ = {
     // optional string submitter = 20;
     {::_pbi::TcParser::FastUS2,
      {418, 10, 0, PROTOBUF_FIELD_OFFSET(Execution, _impl_.submitter_)}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // optional int32 optExerciseOrLapseType = 21;
+    {::_pbi::TcParser::FastV32S2,
+     {424, 20, 0, PROTOBUF_FIELD_OFFSET(Execution, _impl_.optexerciseorlapsetype_)}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
@@ -494,6 +500,9 @@ const ::_pbi::TcParseTable<5, 20, 0, 119, 2> Execution::_table_ = {
     // optional string submitter = 20;
     {PROTOBUF_FIELD_OFFSET(Execution, _impl_.submitter_), _Internal::kHasBitsOffset + 10, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // optional int32 optExerciseOrLapseType = 21;
+    {PROTOBUF_FIELD_OFFSET(Execution, _impl_.optexerciseorlapsetype_), _Internal::kHasBitsOffset + 20, 0,
+    (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
   {{
@@ -563,10 +572,10 @@ PROTOBUF_NOINLINE void Execution::Clear() {
         reinterpret_cast<char*>(&_impl_.avgprice_) -
         reinterpret_cast<char*>(&_impl_.orderid_)) + sizeof(_impl_.avgprice_));
   }
-  if (cached_has_bits & 0x000f0000u) {
+  if (cached_has_bits & 0x001f0000u) {
     ::memset(&_impl_.evmultiplier_, 0, static_cast<::size_t>(
-        reinterpret_cast<char*>(&_impl_.lastliquidity_) -
-        reinterpret_cast<char*>(&_impl_.evmultiplier_)) + sizeof(_impl_.lastliquidity_));
+        reinterpret_cast<char*>(&_impl_.optexerciseorlapsetype_) -
+        reinterpret_cast<char*>(&_impl_.evmultiplier_)) + sizeof(_impl_.optexerciseorlapsetype_));
   }
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
@@ -739,6 +748,13 @@ PROTOBUF_NOINLINE void Execution::Clear() {
             target = stream->WriteStringMaybeAliased(20, _s, target);
           }
 
+          // optional int32 optExerciseOrLapseType = 21;
+          if (cached_has_bits & 0x00100000u) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteInt32ToArray(
+                21, this_._internal_optexerciseorlapsetype(), target);
+          }
+
           if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
             target =
                 ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
@@ -846,7 +862,7 @@ PROTOBUF_NOINLINE void Execution::Clear() {
               total_size += 9;
             }
           }
-          if (cached_has_bits & 0x000f0000u) {
+          if (cached_has_bits & 0x001f0000u) {
             // optional double evMultiplier = 16;
             if (cached_has_bits & 0x00010000u) {
               total_size += 10;
@@ -863,6 +879,11 @@ PROTOBUF_NOINLINE void Execution::Clear() {
             if (cached_has_bits & 0x00080000u) {
               total_size += 2 + ::_pbi::WireFormatLite::Int32Size(
                                               this_._internal_lastliquidity());
+            }
+            // optional int32 optExerciseOrLapseType = 21;
+            if (cached_has_bits & 0x00100000u) {
+              total_size += 2 + ::_pbi::WireFormatLite::Int32Size(
+                                              this_._internal_optexerciseorlapsetype());
             }
           }
           return this_.MaybeComputeUnknownFieldsSize(total_size,
@@ -930,7 +951,7 @@ void Execution::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::googl
       _this->_impl_.avgprice_ = from._impl_.avgprice_;
     }
   }
-  if (cached_has_bits & 0x000f0000u) {
+  if (cached_has_bits & 0x001f0000u) {
     if (cached_has_bits & 0x00010000u) {
       _this->_impl_.evmultiplier_ = from._impl_.evmultiplier_;
     }
@@ -942,6 +963,9 @@ void Execution::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::googl
     }
     if (cached_has_bits & 0x00080000u) {
       _this->_impl_.lastliquidity_ = from._impl_.lastliquidity_;
+    }
+    if (cached_has_bits & 0x00100000u) {
+      _this->_impl_.optexerciseorlapsetype_ = from._impl_.optexerciseorlapsetype_;
     }
   }
   _this->_impl_._has_bits_[0] |= cached_has_bits;
@@ -974,8 +998,8 @@ void Execution::InternalSwap(Execution* PROTOBUF_RESTRICT other) {
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.modelcode_, &other->_impl_.modelcode_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.submitter_, &other->_impl_.submitter_, arena);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(Execution, _impl_.lastliquidity_)
-      + sizeof(Execution::_impl_.lastliquidity_)
+      PROTOBUF_FIELD_OFFSET(Execution, _impl_.optexerciseorlapsetype_)
+      + sizeof(Execution::_impl_.optexerciseorlapsetype_)
       - PROTOBUF_FIELD_OFFSET(Execution, _impl_.orderid_)>(
           reinterpret_cast<char*>(&_impl_.orderid_),
           reinterpret_cast<char*>(&other->_impl_.orderid_));

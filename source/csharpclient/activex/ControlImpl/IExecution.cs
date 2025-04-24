@@ -53,5 +53,7 @@ namespace TWSLib
         string permIdStr { get; }
         [DispId(21)]
         string submitter { get; }
+        [DispId(22)]
+        string optExerciseOrLapseType { get; }
     }
 }

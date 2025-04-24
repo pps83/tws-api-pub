@@ -2746,6 +2746,7 @@ Friend Class MainForm
             m_utils.addListItem(Utils.ListType.ServerResponses, "  lastLiquidity = " & .LastLiquidity.ToString())
             m_utils.addListItem(Utils.ListType.ServerResponses, "  pendingPriceRevision = " & .PendingPriceRevision)
             m_utils.addListItem(Utils.ListType.ServerResponses, "  submitter = " & .Submitter)
+            m_utils.addListItem(Utils.ListType.ServerResponses, "  optExerciseOrLapseType = " & COptionExerciseType.getOptionExerciseTypeName(.OptExerciseOrLapseType))
 
         End With
 
