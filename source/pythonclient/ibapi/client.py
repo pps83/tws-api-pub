@@ -420,7 +420,7 @@ class EClient(object):
 
                         if self.serverVersion() >= MIN_SERVER_VER_PROTOBUF:
                             sMsgId = text[:4]
-                            msgId = int.from_bytes(sMsgId)  
+                            msgId = int.from_bytes(sMsgId, 'big')  
                             text = text[4:]
                         else:
                             sMsgId = text[:text.index(b"\0")]
