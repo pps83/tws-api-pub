@@ -16,6 +16,11 @@
 #include "Contract.h"
 #include "WshEventData.h"
 #include "OrderCancel.h"
+#include "EDecoder.h"
+#include "ExecutionRequest.pb.h"
+#include "PlaceOrderRequest.pb.h"
+#include "CancelOrderRequest.pb.h"
+#include "GlobalCancelRequest.pb.h"
 
 namespace ibapi {
 namespace client_constants {
@@ -200,7 +205,12 @@ const int EXCHANGE_AVAIL_MSG    = 2;    // control message specifying that an ex
 const int EXCHANGE_UNAVAIL_MSG  = 3;    // control message specifying that an exchange is unavailable for trading
 
 const int PROTOBUF_MSG_ID = 200;
-const std::set<int> PROTOBUF_MSG_IDS = { REQ_EXECUTIONS };
+const std::map<int, int> PROTOBUF_MSG_IDS = { 
+	{REQ_EXECUTIONS, MIN_SERVER_VER_PROTOBUF},
+	{PLACE_ORDER, MIN_SERVER_VER_PROTOBUF_PLACE_ORDER},
+	{CANCEL_ORDER, MIN_SERVER_VER_PROTOBUF_PLACE_ORDER},
+	{REQ_GLOBAL_CANCEL, MIN_SERVER_VER_PROTOBUF_PLACE_ORDER},
+};
 
 } // namespace client_constants
 } // namespace ibapi
@@ -375,9 +385,11 @@ public:
     void reqUserInfo(int reqId);
 	void reqCurrentTimeInMillis();
 
-private:
-	void reqExecutionsProtoBuf(int reqId, const ExecutionFilter& filter);
-	void reqExecutionsNonProtoBuf(int reqId, const ExecutionFilter& filter);
+public:
+	void reqExecutionsProtoBuf(const protobuf::ExecutionRequest& executionRequestProto);
+	void placeOrderProtoBuf(const protobuf::PlaceOrderRequest& placeOrderRequestProto);
+	void cancelOrderProtoBuf(const protobuf::CancelOrderRequest& cancelOrderRequestProto);
+	void reqGlobalCancelProtoBuf(const protobuf::GlobalCancelRequest & globalCancelRequestProto);
 
 private:
 

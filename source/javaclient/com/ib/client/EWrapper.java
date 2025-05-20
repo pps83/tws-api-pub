@@ -6,6 +6,14 @@ package com.ib.client;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+
+import com.ib.client.protobuf.ErrorMessageProto;
+import com.ib.client.protobuf.ExecutionDetailsEndProto;
+import com.ib.client.protobuf.ExecutionDetailsProto;
+import com.ib.client.protobuf.OpenOrderProto;
+import com.ib.client.protobuf.OpenOrdersEndProto;
+import com.ib.client.protobuf.OrderStatusProto;
+
 import java.util.Set;
 
 public interface EWrapper {
@@ -112,5 +120,13 @@ public interface EWrapper {
     void historicalSchedule(int reqId, String startDateTime, String endDateTime, String timeZone, List<HistoricalSession> sessions);
     void userInfo(int reqId, String whiteBrandingId);
     void currentTimeInMillis(long timeInMillis);
+    
+    // protobuf
+    void orderStatusProtoBuf(OrderStatusProto.OrderStatus orderStatusProto);
+    void openOrderProtoBuf(OpenOrderProto.OpenOrder openOrderProto);
+    void openOrdersEndProtoBuf(OpenOrdersEndProto.OpenOrdersEnd openOrdersEnd);
+    void errorProtoBuf(ErrorMessageProto.ErrorMessage errorMessageProto);
+    void execDetailsProtoBuf(ExecutionDetailsProto.ExecutionDetails executionDetailsProto);
+    void execDetailsEndProtoBuf(ExecutionDetailsEndProto.ExecutionDetailsEnd executionDetailsEndProto);
 }
 

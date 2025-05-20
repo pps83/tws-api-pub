@@ -50,6 +50,14 @@ from ibapi.commission_and_fees_report import CommissionAndFeesReport
 from ibapi.ticktype import TickType
 from ibapi.utils import current_fn_name, log_
 
+from ibapi.protobuf.OrderStatus_pb2 import OrderStatus as OrderStatusProto
+from ibapi.protobuf.OpenOrder_pb2 import OpenOrder as OpenOrderProto
+from ibapi.protobuf.OpenOrdersEnd_pb2 import OpenOrdersEnd as OpenOrdersEndProto
+from ibapi.protobuf.ErrorMessage_pb2 import ErrorMessage as ErrorMessageProto
+from ibapi.protobuf.ExecutionDetails_pb2 import ExecutionDetails as ExecutionDetailsProto
+from ibapi.protobuf.ExecutionDetailsEnd_pb2 import ExecutionDetailsEnd as ExecutionDetailsEndProto
+
+
 logger = logging.getLogger(__name__)
 
 
@@ -855,4 +863,23 @@ class EWrapper:
     def currentTimeInMillis(self, timeInMillis: int):
         """Server's current time in milliseconds. This method will receive IB server's system
         time in milliseconds resulting after the invocation of reqCurrentTimeInMillis."""
+        logAnswer(current_fn_name(), vars())
+
+    # Protobuf
+    def orderStatusProtoBuf(self, orderStatusProto: OrderStatusProto):
+        logAnswer(current_fn_name(), vars())
+
+    def openOrderProtoBuf(self, openOrderProto: OpenOrderProto):
+        logAnswer(current_fn_name(), vars())
+
+    def openOrdersEndProtoBuf(self, openOrdersEndProto: OpenOrdersEndProto):
+        logAnswer(current_fn_name(), vars())
+
+    def errorProtoBuf(self, errorMessageProto: ErrorMessageProto):
+        logAnswer(current_fn_name(), vars())
+
+    def executionDetailsProtoBuf(self, executionDetailsProto: ExecutionDetailsProto):
+        logAnswer(current_fn_name(), vars())
+
+    def executionDetailsEndProtoBuf(self, executionDetailsProto: ExecutionDetailsProto):
         logAnswer(current_fn_name(), vars())

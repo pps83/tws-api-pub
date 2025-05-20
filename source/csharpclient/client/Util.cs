@@ -12,6 +12,14 @@ namespace IBApi
 {
     public static class Util
     {
+        public static bool IsValidValue(double value) => value != double.MaxValue && !Double.IsNaN(value) && !Double.IsInfinity(value);
+
+        public static bool IsValidValue(int value) => value != int.MaxValue;
+
+        public static bool IsValidValue(long value) => value != long.MaxValue;
+
+        public static bool IsValidValue(Decimal value) => value != decimal.MaxValue;
+
         public static bool StringIsEmpty(string str) => string.IsNullOrEmpty(str);
 
         public static string NormalizeString(string str) => str ?? string.Empty;

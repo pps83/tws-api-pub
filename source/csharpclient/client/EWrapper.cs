@@ -972,5 +972,14 @@ namespace IBApi
          */
         void currentTimeInMillis(long timeInMillis);
 
+        /**
+         * Protobuf
+         */
+        void orderStatusProtoBuf(protobuf.OrderStatus orderStatusProto);
+        void openOrderProtoBuf(protobuf.OpenOrder openOrderProto);
+        void openOrdersEndProtoBuf(protobuf.OpenOrdersEnd openOrdersEndProto);
+        void errorProtoBuf(protobuf.ErrorMessage errorMessageProto);
+        void execDetailsProtoBuf(protobuf.ExecutionDetails executionDetailsProto);
+        void execDetailsEndProtoBuf(protobuf.ExecutionDetailsEnd executionDetailsEndProto);
     }
 }

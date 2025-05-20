@@ -900,6 +900,57 @@ Friend Class ApiEventSource
                                                                      })
                          End Sub)
     End Sub
+
+    '! [protobuf]
+    Public Sub EWrapper_OrderStatusProtoBuf(orderStatusProto As IBApi.protobuf.OrderStatus) Implements IBApi.EWrapper.orderStatusProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent OrderStatusProtoBuf(Me, New OrderStatusProtoBufEventArgs With {
+                                                                     .orderStatusProto = orderStatusProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_OpenOrderProtoBuf(openOrderProto As IBApi.protobuf.OpenOrder) Implements IBApi.EWrapper.openOrderProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent OpenOrderProtoBuf(Me, New OpenOrderProtoBufEventArgs With {
+                                                                     .openOrderProto = openOrderProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_OpenOrdersEndProtoBuf(openOrdersEndProto As IBApi.protobuf.OpenOrdersEnd) Implements IBApi.EWrapper.openOrdersEndProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent OpenOrdersEndProtoBuf(Me, New OpenOrdersEndProtoBufEventArgs With {
+                                                                     .openOrdersEndProto = openOrdersEndProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_ErrorMessageProtoBuf(errorMessageProto As IBApi.protobuf.ErrorMessage) Implements IBApi.EWrapper.errorProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent ErrorMessageProtoBuf(Me, New ErrorMessageProtoBufEventArgs With {
+                                                                     .errorMessageProto = errorMessageProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_ExecutionDetailsProtoBuf(executionDetailsProto As IBApi.protobuf.ExecutionDetails) Implements IBApi.EWrapper.execDetailsProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent ExecutionDetailsProtoBuf(Me, New ExecutionDetailsProtoBufEventArgs With {
+                                                                     .executionDetailsProto = executionDetailsProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_ExecutionDetailsEndProtoBuf(executionDetailsEndProto As IBApi.protobuf.ExecutionDetailsEnd) Implements IBApi.EWrapper.execDetailsEndProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent ExecutionDetailsEndProtoBuf(Me, New ExecutionDetailsEndProtoBufEventArgs With {
+                                                                     .executionDetailsEndProto = executionDetailsEndProto
+                                                                     })
+                         End Sub)
+    End Sub
+    '! [protobuf]
+
 #End Region
 
 #Region "Event declarations"
@@ -990,6 +1041,12 @@ Friend Class ApiEventSource
     Event HistoricalSchedule(sender As Object, e As HistoricalScheduleEventArgs)
     Event UserInfo(sender As Object, e As UserInfoEventArgs)
     Event CurrentTimeInMillis(sender As Object, e As CurrentTimeInMillisEventArgs)
+    Event OrderStatusProtoBuf(sender As Object, e As OrderStatusProtoBufEventArgs)
+    Event OpenOrderProtoBuf(sender As Object, e As OpenOrderProtoBufEventArgs)
+    Event OpenOrdersEndProtoBuf(sender As Object, e As OpenOrdersEndProtoBufEventArgs)
+    Event ErrorMessageProtoBuf(sender As Object, e As ErrorMessageProtoBufEventArgs)
+    Event ExecutionDetailsProtoBuf(sender As Object, e As ExecutionDetailsProtoBufEventArgs)
+    Event ExecutionDetailsEndProtoBuf(sender As Object, e As ExecutionDetailsEndProtoBufEventArgs)
 
 
 

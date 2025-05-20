@@ -301,6 +301,35 @@ const char* EDecoder::processOrderStatusMsg(const char* ptr, const char* endPtr)
 	return ptr;
 }
 
+const char* EDecoder::processOrderStatusMsgProtoBuf(const char* ptr, const char* endPtr) {
+	if (!CheckOffset(ptr, endPtr))
+		return 0;
+
+	protobuf::OrderStatus orderStatusProto;
+	orderStatusProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->orderStatusProtoBuf(orderStatusProto);
+#endif
+
+	int orderId = orderStatusProto.has_orderid() ? orderStatusProto.orderid() : UNSET_INTEGER;
+	std::string status = orderStatusProto.has_status() ? orderStatusProto.status() : "";
+	Decimal filled = orderStatusProto.has_filled() ? DecimalFunctions::stringToDecimal(orderStatusProto.filled()) : UNSET_DECIMAL;
+	Decimal remaining = orderStatusProto.has_remaining() ? DecimalFunctions::stringToDecimal(orderStatusProto.remaining()) : UNSET_DECIMAL;
+	double avgFillPrice = orderStatusProto.has_avgfillprice() ? orderStatusProto.avgfillprice() : UNSET_DOUBLE;
+	long long permId = orderStatusProto.has_permid() ? orderStatusProto.permid() : UNSET_LLONG;
+	int parentId = orderStatusProto.has_parentid() ? orderStatusProto.parentid() : UNSET_INTEGER;
+	double lastFillPrice = orderStatusProto.has_lastfillprice() ? orderStatusProto.lastfillprice() : UNSET_DOUBLE;
+	int clientId = orderStatusProto.has_clientid() ? orderStatusProto.clientid() : UNSET_INTEGER;
+	std::string whyHeld = orderStatusProto.has_whyheld() ? orderStatusProto.whyheld() : "";
+	double mktCapPrice = orderStatusProto.has_mktcapprice() ? orderStatusProto.mktcapprice() : UNSET_DOUBLE;
+
+	m_pEWrapper->orderStatus(orderId, status, filled, remaining, avgFillPrice, permId, parentId, lastFillPrice, clientId, whyHeld, mktCapPrice);
+
+	return ptr;
+}
+
 const char* EDecoder::processErrMsgMsg(const char* ptr, const char* endPtr) {
 	int version;
 	int id;
@@ -327,6 +356,30 @@ const char* EDecoder::processErrMsgMsg(const char* ptr, const char* endPtr) {
 	}
 
 	m_pEWrapper->error( id, errorTime, errorCode, errorMsg, advancedOrderRejectJson);
+
+	return ptr;
+}
+
+const char* EDecoder::processErrorMsgProtoBuf(const char* ptr, const char* endPtr) {
+
+	if (!CheckOffset(ptr, endPtr))
+		return 0;
+
+	protobuf::ErrorMessage errorMessageProto;
+	errorMessageProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->errorProtoBuf(errorMessageProto);
+#endif
+
+	int id = errorMessageProto.has_id() ? errorMessageProto.id() : 0;
+	int errorCode = errorMessageProto.has_errorcode() ? errorMessageProto.errorcode() : 0;
+	std::string errorMsg = errorMessageProto.has_errormsg() ? errorMessageProto.errormsg() : "";
+	std::string advancedOrderRejectJson = errorMessageProto.has_advancedorderrejectjson() ? errorMessageProto.advancedorderrejectjson() : "";
+	long errorTime = errorMessageProto.has_errortime() ? errorMessageProto.errortime() : 0;
+
+	m_pEWrapper->error(id, errorTime, errorCode, errorMsg, advancedOrderRejectJson);
 
 	return ptr;
 }
@@ -440,6 +493,32 @@ const char* EDecoder::processOpenOrderMsg(const char* ptr, const char* endPtr) {
 
 	return ptr;
 } 
+
+
+const char* EDecoder::processOpenOrderMsgProtoBuf(const char* ptr, const char* endPtr) {
+	if (!CheckOffset(ptr, endPtr))
+		return 0;
+
+	protobuf::OpenOrder openOrderProto;
+	openOrderProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->openOrderProtoBuf(openOrderProto);
+#endif
+
+	int orderId = openOrderProto.has_orderid() ? openOrderProto.orderid() : 0;
+	Contract contract;
+	if (openOrderProto.has_contract()) contract = EDecoderUtils::decodeContract(openOrderProto.contract());
+	Order order;
+	if (openOrderProto.has_order()) order = EDecoderUtils::decodeOrder(openOrderProto.contract(), openOrderProto.order());
+	OrderState orderState;
+	if (openOrderProto.has_orderstate()) orderState = EDecoderUtils::decodeOrderState(openOrderProto.orderstate());
+
+	m_pEWrapper->openOrder((OrderId)orderId, contract, order, orderState);
+
+	return ptr;
+}
 
 const char* EDecoder::processAcctValueMsg(const char* ptr, const char* endPtr) {
 	int version;
@@ -850,19 +929,15 @@ const char* EDecoder::processExecutionDetailsMsgProtoBuf(const char* ptr, const 
 	executionDetailsProto.ParseFromArray(ptr, endPtr - ptr);
 	ptr = endPtr;
 
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->execDetailsProtoBuf(executionDetailsProto);
+#endif
+
 	int reqId = executionDetailsProto.has_reqid() ? executionDetailsProto.reqid() : 0;
-
-	// extract contract fields
 	Contract contract;
-	if (executionDetailsProto.has_contract()) {
-		contract = EDecoderUtils::decodeContract(executionDetailsProto.contract());
-	}
-
-	// extract execution fields
+	if (executionDetailsProto.has_contract()) contract = EDecoderUtils::decodeContract(executionDetailsProto.contract());
 	Execution execution;
-	if (executionDetailsProto.has_execution()) {
-		execution = EDecoderUtils::decodeExecution(executionDetailsProto.execution());
-	}
+	if (executionDetailsProto.has_execution()) execution = EDecoderUtils::decodeExecution(executionDetailsProto.execution());
 
 	m_pEWrapper->execDetails(reqId, contract, execution);
 
@@ -1207,6 +1282,24 @@ const char* EDecoder::processOpenOrderEndMsg(const char* ptr, const char* endPtr
 	return ptr;
 }
 
+const char* EDecoder::processOpenOrderEndMsgProtoBuf(const char* ptr, const char* endPtr) {
+
+	if (!CheckOffset(ptr, endPtr))
+		return 0;
+
+	protobuf::OpenOrdersEnd openOrdersEndProto;
+	openOrdersEndProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->openOrdersEndProtoBuf(openOrdersEndProto);
+#endif
+
+	m_pEWrapper->openOrderEnd();
+
+	return ptr;
+}
+
 const char* EDecoder::processAcctDownloadEndMsg(const char* ptr, const char* endPtr) {
 	int version;
 	std::string account;
@@ -1240,7 +1333,12 @@ const char* EDecoder::processExecutionDetailsEndMsgProtoBuf(const char* ptr, con
 	executionDetailsEndProto.ParseFromArray(ptr, endPtr - ptr);
 	ptr = endPtr;
 
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->execDetailsEndProtoBuf(executionDetailsEndProto);
+#endif
+
 	int reqId = executionDetailsEndProto.has_reqid() ? executionDetailsEndProto.reqid() : 0;
+
 	m_pEWrapper->execDetailsEnd(reqId);
 
 	return ptr;
@@ -2403,357 +2501,384 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 			msgId -= PROTOBUF_MSG_ID;
 		}
 
-		switch( msgId) {
-		case TICK_PRICE:
-			ptr = processTickPriceMsg(ptr, endPtr);
-			break;
+		if (useProtoBuf) {
+			switch (msgId) {
+			case ORDER_STATUS:
+				ptr = processOrderStatusMsgProtoBuf(ptr, endPtr);
+				break;
 
-		case TICK_SIZE:
-			ptr = processTickSizeMsg(ptr, endPtr);
-			break;
+			case ERR_MSG:
+				ptr = processErrorMsgProtoBuf(ptr, endPtr);
+				break;
 
-		case TICK_OPTION_COMPUTATION:
-			ptr = processTickOptionComputationMsg(ptr, endPtr);
-			break;
+			case OPEN_ORDER:
+				ptr = processOpenOrderMsgProtoBuf(ptr, endPtr);
+				break;
 
-		case TICK_GENERIC:
-			ptr = processTickGenericMsg(ptr, endPtr);
-			break;
-
-		case TICK_STRING:
-			ptr = processTickStringMsg(ptr, endPtr);
-			break;
-
-		case TICK_EFP:
-			ptr = processTickEfpMsg(ptr, endPtr);
-			break;
-
-		case ORDER_STATUS:
-			ptr = processOrderStatusMsg(ptr, endPtr);
-			break;
-
-		case ERR_MSG:
-			ptr = processErrMsgMsg(ptr, endPtr);
-			break;
-
-		case OPEN_ORDER:
-			ptr = processOpenOrderMsg(ptr, endPtr);
-			break;
-
-		case ACCT_VALUE:
-			ptr = processAcctValueMsg(ptr, endPtr);
-			break;
-
-		case PORTFOLIO_VALUE:
-			ptr = processPortfolioValueMsg(ptr, endPtr);
-			break;
-
-		case ACCT_UPDATE_TIME:
-			ptr = processAcctUpdateTimeMsg(ptr, endPtr);
-			break;
-
-		case NEXT_VALID_ID:
-			ptr = processNextValidIdMsg(ptr, endPtr);
-			break;
-
-		case CONTRACT_DATA:
-			ptr = processContractDataMsg(ptr, endPtr);
-			break;
-
-		case BOND_CONTRACT_DATA:
-			ptr = processBondContractDataMsg(ptr, endPtr);
-			break;
-
-		case EXECUTION_DATA:
-			if (useProtoBuf) {
+			case EXECUTION_DATA:
 				ptr = processExecutionDetailsMsgProtoBuf(ptr, endPtr);
-			} else {
-				ptr = processExecutionDetailsMsg(ptr, endPtr);
-			}
-			break;
+				break;
 
-		case MARKET_DEPTH:
-			ptr = processMarketDepthMsg(ptr, endPtr);
-			break;
+			case OPEN_ORDER_END:
+				ptr = processOpenOrderEndMsgProtoBuf(ptr, endPtr);
 
-		case MARKET_DEPTH_L2:
-			ptr = processMarketDepthL2Msg(ptr, endPtr);
-			break;
-
-		case NEWS_BULLETINS:
-			ptr = processNewsBulletinsMsg(ptr, endPtr);
-			break;
-
-		case MANAGED_ACCTS:
-			ptr = processManagedAcctsMsg(ptr, endPtr);
-			break;
-
-		case RECEIVE_FA:
-			ptr = processReceiveFaMsg(ptr, endPtr);
-			break;
-
-		case HISTORICAL_DATA:
-			ptr = processHistoricalDataMsg(ptr, endPtr);
-			break;
-
-		case SCANNER_DATA:
-			ptr = processScannerDataMsg(ptr, endPtr);
-			break;
-
-		case SCANNER_PARAMETERS:
-			ptr = processScannerParametersMsg(ptr, endPtr);
-			break;
-
-		case CURRENT_TIME:
-			ptr = processCurrentTimeMsg(ptr, endPtr);
-			break;
-
-		case REAL_TIME_BARS:
-			ptr = processRealTimeBarsMsg(ptr, endPtr);
-			break;
-
-		case FUNDAMENTAL_DATA:
-			ptr = processFundamentalDataMsg(ptr, endPtr);
-			break;
-
-		case CONTRACT_DATA_END:
-			ptr = processContractDataEndMsg(ptr, endPtr);
-			break;
-
-		case OPEN_ORDER_END:
-			ptr = processOpenOrderEndMsg(ptr, endPtr);
-			break;
-
-		case ACCT_DOWNLOAD_END:
-			ptr = processAcctDownloadEndMsg(ptr, endPtr);
-			break;
-
-		case EXECUTION_DATA_END:
-			if (useProtoBuf) {
+				break;
+			case EXECUTION_DATA_END:
 				ptr = processExecutionDetailsEndMsgProtoBuf(ptr, endPtr);
-			}
-			else {
-				ptr = processExecutionDetailsEndMsg(ptr, endPtr);
-			}
-			break;
+				break;
 
-		case DELTA_NEUTRAL_VALIDATION:
-			ptr = processDeltaNeutralValidationMsg(ptr, endPtr);
-			break;
-
-		case TICK_SNAPSHOT_END:
-			ptr = processTickSnapshotEndMsg(ptr, endPtr);
-			break;
-
-		case MARKET_DATA_TYPE:
-			ptr = processMarketDataTypeMsg(ptr, endPtr);
-			break;
-
-		case COMMISSION_AND_FEES_REPORT:
-			ptr = processCommissionAndFeesReportMsg(ptr, endPtr);
-			break;
-
-		case POSITION_DATA:
-			ptr = processPositionDataMsg(ptr, endPtr);
-			break;
-
-		case POSITION_END:
-			ptr = processPositionEndMsg(ptr, endPtr);
-			break;
-
-		case ACCOUNT_SUMMARY:
-			ptr = processAccountSummaryMsg(ptr, endPtr);
-			break;
-
-		case ACCOUNT_SUMMARY_END:
-			ptr = processAccountSummaryEndMsg(ptr, endPtr);
-			break;
-
-		case VERIFY_MESSAGE_API:
-			ptr = processVerifyMessageApiMsg(ptr, endPtr);
-			break;
-
-		case VERIFY_COMPLETED:
-			ptr = processVerifyCompletedMsg(ptr, endPtr);
-			break;
-
-		case DISPLAY_GROUP_LIST:
-			ptr = processDisplayGroupListMsg(ptr, endPtr);
-			break;
-
-		case DISPLAY_GROUP_UPDATED:
-			ptr = processDisplayGroupUpdatedMsg(ptr, endPtr);
-			break;
-
-		case VERIFY_AND_AUTH_MESSAGE_API:
-			ptr = processVerifyAndAuthMessageApiMsg(ptr, endPtr);
-			break;
-
-		case VERIFY_AND_AUTH_COMPLETED:
-			ptr = processVerifyAndAuthCompletedMsg(ptr, endPtr);
-			break;
-
-		case POSITION_MULTI:
-			ptr = processPositionMultiMsg(ptr, endPtr);
-			break;
-
-		case POSITION_MULTI_END:
-			ptr = processPositionMultiEndMsg(ptr, endPtr);
-			break;
-
-		case ACCOUNT_UPDATE_MULTI:
-			ptr = processAccountUpdateMultiMsg(ptr, endPtr);
-			break;
-
-		case ACCOUNT_UPDATE_MULTI_END:
-			ptr = processAccountUpdateMultiEndMsg(ptr, endPtr);
-			break;
-
-		case SECURITY_DEFINITION_OPTION_PARAMETER:
-			ptr = processSecurityDefinitionOptionalParameterMsg(ptr, endPtr);
-			break;
-
-		case SECURITY_DEFINITION_OPTION_PARAMETER_END:
-			ptr = processSecurityDefinitionOptionalParameterEndMsg(ptr, endPtr);
-			break;
-
-		case SOFT_DOLLAR_TIERS:
-			ptr = processSoftDollarTiersMsg(ptr, endPtr);
-			break;
-
-		case FAMILY_CODES:
-			ptr = processFamilyCodesMsg(ptr, endPtr);
-			break;
-
-		case SMART_COMPONENTS:
-			ptr = processSmartComponentsMsg(ptr, endPtr);
-			break;
-
-		case TICK_REQ_PARAMS:
-			ptr = processTickReqParamsMsg(ptr, endPtr);
-			break;
-
-		case SYMBOL_SAMPLES:
-			ptr = processSymbolSamplesMsg(ptr, endPtr);
-			break;
-
-		case MKT_DEPTH_EXCHANGES:
-			ptr = processMktDepthExchangesMsg(ptr, endPtr);
-			break;			
-
-		case TICK_NEWS:
-			ptr = processTickNewsMsg(ptr, endPtr);
-			break;
-
-		case NEWS_PROVIDERS:
-			ptr = processNewsProvidersMsg(ptr, endPtr);
-			break;
-
-		case NEWS_ARTICLE:
-			ptr = processNewsArticleMsg(ptr, endPtr);
-			break;
-
-		case HISTORICAL_NEWS:
-			ptr = processHistoricalNewsMsg(ptr, endPtr);
-			break;
-
-		case HISTORICAL_NEWS_END:
-			ptr = processHistoricalNewsEndMsg(ptr, endPtr);
-			break;
-
-		case HEAD_TIMESTAMP:
-			ptr = processHeadTimestampMsg(ptr, endPtr);
-			break;
-
-		case HISTOGRAM_DATA:
-			ptr = processHistogramDataMsg(ptr, endPtr);
-			break;
-
-		case HISTORICAL_DATA_UPDATE:
-			ptr = processHistoricalDataUpdateMsg(ptr, endPtr);
-			break;
-
-		case REROUTE_MKT_DATA_REQ:
-			ptr = processRerouteMktDataReqMsg(ptr, endPtr);
-			break;
-
-		case REROUTE_MKT_DEPTH_REQ:
-			ptr = processRerouteMktDepthReqMsg(ptr, endPtr);
-			break;
-
-		case MARKET_RULE:
-			ptr = processMarketRuleMsg(ptr, endPtr);
-			break;
-
-        case PNL:
-            ptr = processPnLMsg(ptr, endPtr);
-            break;
-
-        case PNL_SINGLE:
-            ptr = processPnLSingleMsg(ptr, endPtr);
-            break;
-
-		case HISTORICAL_TICKS:
-			ptr = processHistoricalTicks(ptr, endPtr);
-			break;
-
-        case HISTORICAL_TICKS_BID_ASK:
-            ptr = processHistoricalTicksBidAsk(ptr, endPtr);
-            break;
-
-        case HISTORICAL_TICKS_LAST:
-            ptr = processHistoricalTicksLast(ptr, endPtr);
-            break;
-
-        case TICK_BY_TICK:
-            ptr = processTickByTickDataMsg(ptr, endPtr);
-            break;
-
-        case ORDER_BOUND:
-            ptr = processOrderBoundMsg(ptr, endPtr);
-            break;
-
-        case COMPLETED_ORDER:
-            ptr = processCompletedOrderMsg(ptr, endPtr);
-            break;
-
-        case COMPLETED_ORDERS_END:
-            ptr = processCompletedOrdersEndMsg(ptr, endPtr);
-            break;
-
-		case REPLACE_FA_END:
-			ptr = processReplaceFAEndMsg(ptr, endPtr);
-			break;
-
-		case WSH_META_DATA:
-			ptr = processWshMetaData(ptr, endPtr);
-			break;
-
-		case WSH_EVENT_DATA:
-			ptr = processWshEventData(ptr, endPtr);
-			break;
-
-		case HISTORICAL_SCHEDULE:
-			ptr = processHistoricalSchedule(ptr, endPtr);
-			break;
-
-        case USER_INFO:
-            ptr = processUserInfo(ptr, endPtr);
-            break;
-
-        case HISTORICAL_DATA_END:
-            ptr = processHistoricalDataEndMsg(ptr, endPtr);
-            break;
-
-        case CURRENT_TIME_IN_MILLIS:
-            ptr = processCurrentTimeInMillisMsg(ptr, endPtr);
-            break;
-
-		default:
+			default:
 			{
-				m_pEWrapper->error( msgId, Utils::currentTimeMillis(), UNKNOWN_ID.code(), UNKNOWN_ID.msg(), "");
+				m_pEWrapper->error(msgId, Utils::currentTimeMillis(), UNKNOWN_ID.code(), UNKNOWN_ID.msg(), "");
 				m_pEWrapper->connectionClosed();
 				break;
+			}
+			}
+		}
+		else {
+			switch (msgId) {
+			case TICK_PRICE:
+				ptr = processTickPriceMsg(ptr, endPtr);
+				break;
+
+			case TICK_SIZE:
+				ptr = processTickSizeMsg(ptr, endPtr);
+				break;
+
+			case TICK_OPTION_COMPUTATION:
+				ptr = processTickOptionComputationMsg(ptr, endPtr);
+				break;
+
+			case TICK_GENERIC:
+				ptr = processTickGenericMsg(ptr, endPtr);
+				break;
+
+			case TICK_STRING:
+				ptr = processTickStringMsg(ptr, endPtr);
+				break;
+
+			case TICK_EFP:
+				ptr = processTickEfpMsg(ptr, endPtr);
+				break;
+
+			case ORDER_STATUS:
+				ptr = processOrderStatusMsg(ptr, endPtr);
+				break;
+
+			case ERR_MSG:
+				ptr = processErrMsgMsg(ptr, endPtr);
+				break;
+
+			case OPEN_ORDER:
+				ptr = processOpenOrderMsg(ptr, endPtr);
+				break;
+
+			case ACCT_VALUE:
+				ptr = processAcctValueMsg(ptr, endPtr);
+				break;
+
+			case PORTFOLIO_VALUE:
+				ptr = processPortfolioValueMsg(ptr, endPtr);
+				break;
+
+			case ACCT_UPDATE_TIME:
+				ptr = processAcctUpdateTimeMsg(ptr, endPtr);
+				break;
+
+			case NEXT_VALID_ID:
+				ptr = processNextValidIdMsg(ptr, endPtr);
+				break;
+
+			case CONTRACT_DATA:
+				ptr = processContractDataMsg(ptr, endPtr);
+				break;
+
+			case BOND_CONTRACT_DATA:
+				ptr = processBondContractDataMsg(ptr, endPtr);
+				break;
+
+			case EXECUTION_DATA:
+				ptr = processExecutionDetailsMsg(ptr, endPtr);
+				break;
+
+			case MARKET_DEPTH:
+				ptr = processMarketDepthMsg(ptr, endPtr);
+				break;
+
+			case MARKET_DEPTH_L2:
+				ptr = processMarketDepthL2Msg(ptr, endPtr);
+				break;
+
+			case NEWS_BULLETINS:
+				ptr = processNewsBulletinsMsg(ptr, endPtr);
+				break;
+
+			case MANAGED_ACCTS:
+				ptr = processManagedAcctsMsg(ptr, endPtr);
+				break;
+
+			case RECEIVE_FA:
+				ptr = processReceiveFaMsg(ptr, endPtr);
+				break;
+
+			case HISTORICAL_DATA:
+				ptr = processHistoricalDataMsg(ptr, endPtr);
+				break;
+
+			case SCANNER_DATA:
+				ptr = processScannerDataMsg(ptr, endPtr);
+				break;
+
+			case SCANNER_PARAMETERS:
+				ptr = processScannerParametersMsg(ptr, endPtr);
+				break;
+
+			case CURRENT_TIME:
+				ptr = processCurrentTimeMsg(ptr, endPtr);
+				break;
+
+			case REAL_TIME_BARS:
+				ptr = processRealTimeBarsMsg(ptr, endPtr);
+				break;
+
+			case FUNDAMENTAL_DATA:
+				ptr = processFundamentalDataMsg(ptr, endPtr);
+				break;
+
+			case CONTRACT_DATA_END:
+				ptr = processContractDataEndMsg(ptr, endPtr);
+				break;
+
+			case OPEN_ORDER_END:
+				ptr = processOpenOrderEndMsg(ptr, endPtr);
+				break;
+
+			case ACCT_DOWNLOAD_END:
+				ptr = processAcctDownloadEndMsg(ptr, endPtr);
+				break;
+
+			case EXECUTION_DATA_END:
+				ptr = processExecutionDetailsEndMsg(ptr, endPtr);
+				break;
+
+			case DELTA_NEUTRAL_VALIDATION:
+				ptr = processDeltaNeutralValidationMsg(ptr, endPtr);
+				break;
+
+			case TICK_SNAPSHOT_END:
+				ptr = processTickSnapshotEndMsg(ptr, endPtr);
+				break;
+
+			case MARKET_DATA_TYPE:
+				ptr = processMarketDataTypeMsg(ptr, endPtr);
+				break;
+
+			case COMMISSION_AND_FEES_REPORT:
+				ptr = processCommissionAndFeesReportMsg(ptr, endPtr);
+				break;
+
+			case POSITION_DATA:
+				ptr = processPositionDataMsg(ptr, endPtr);
+				break;
+
+			case POSITION_END:
+				ptr = processPositionEndMsg(ptr, endPtr);
+				break;
+
+			case ACCOUNT_SUMMARY:
+				ptr = processAccountSummaryMsg(ptr, endPtr);
+				break;
+
+			case ACCOUNT_SUMMARY_END:
+				ptr = processAccountSummaryEndMsg(ptr, endPtr);
+				break;
+
+			case VERIFY_MESSAGE_API:
+				ptr = processVerifyMessageApiMsg(ptr, endPtr);
+				break;
+
+			case VERIFY_COMPLETED:
+				ptr = processVerifyCompletedMsg(ptr, endPtr);
+				break;
+
+			case DISPLAY_GROUP_LIST:
+				ptr = processDisplayGroupListMsg(ptr, endPtr);
+				break;
+
+			case DISPLAY_GROUP_UPDATED:
+				ptr = processDisplayGroupUpdatedMsg(ptr, endPtr);
+				break;
+
+			case VERIFY_AND_AUTH_MESSAGE_API:
+				ptr = processVerifyAndAuthMessageApiMsg(ptr, endPtr);
+				break;
+
+			case VERIFY_AND_AUTH_COMPLETED:
+				ptr = processVerifyAndAuthCompletedMsg(ptr, endPtr);
+				break;
+
+			case POSITION_MULTI:
+				ptr = processPositionMultiMsg(ptr, endPtr);
+				break;
+
+			case POSITION_MULTI_END:
+				ptr = processPositionMultiEndMsg(ptr, endPtr);
+				break;
+
+			case ACCOUNT_UPDATE_MULTI:
+				ptr = processAccountUpdateMultiMsg(ptr, endPtr);
+				break;
+
+			case ACCOUNT_UPDATE_MULTI_END:
+				ptr = processAccountUpdateMultiEndMsg(ptr, endPtr);
+				break;
+
+			case SECURITY_DEFINITION_OPTION_PARAMETER:
+				ptr = processSecurityDefinitionOptionalParameterMsg(ptr, endPtr);
+				break;
+
+			case SECURITY_DEFINITION_OPTION_PARAMETER_END:
+				ptr = processSecurityDefinitionOptionalParameterEndMsg(ptr, endPtr);
+				break;
+
+			case SOFT_DOLLAR_TIERS:
+				ptr = processSoftDollarTiersMsg(ptr, endPtr);
+				break;
+
+			case FAMILY_CODES:
+				ptr = processFamilyCodesMsg(ptr, endPtr);
+				break;
+
+			case SMART_COMPONENTS:
+				ptr = processSmartComponentsMsg(ptr, endPtr);
+				break;
+
+			case TICK_REQ_PARAMS:
+				ptr = processTickReqParamsMsg(ptr, endPtr);
+				break;
+
+			case SYMBOL_SAMPLES:
+				ptr = processSymbolSamplesMsg(ptr, endPtr);
+				break;
+
+			case MKT_DEPTH_EXCHANGES:
+				ptr = processMktDepthExchangesMsg(ptr, endPtr);
+				break;
+
+			case TICK_NEWS:
+				ptr = processTickNewsMsg(ptr, endPtr);
+				break;
+
+			case NEWS_PROVIDERS:
+				ptr = processNewsProvidersMsg(ptr, endPtr);
+				break;
+
+			case NEWS_ARTICLE:
+				ptr = processNewsArticleMsg(ptr, endPtr);
+				break;
+
+			case HISTORICAL_NEWS:
+				ptr = processHistoricalNewsMsg(ptr, endPtr);
+				break;
+
+			case HISTORICAL_NEWS_END:
+				ptr = processHistoricalNewsEndMsg(ptr, endPtr);
+				break;
+
+			case HEAD_TIMESTAMP:
+				ptr = processHeadTimestampMsg(ptr, endPtr);
+				break;
+
+			case HISTOGRAM_DATA:
+				ptr = processHistogramDataMsg(ptr, endPtr);
+				break;
+
+			case HISTORICAL_DATA_UPDATE:
+				ptr = processHistoricalDataUpdateMsg(ptr, endPtr);
+				break;
+
+			case REROUTE_MKT_DATA_REQ:
+				ptr = processRerouteMktDataReqMsg(ptr, endPtr);
+				break;
+
+			case REROUTE_MKT_DEPTH_REQ:
+				ptr = processRerouteMktDepthReqMsg(ptr, endPtr);
+				break;
+
+			case MARKET_RULE:
+				ptr = processMarketRuleMsg(ptr, endPtr);
+				break;
+
+			case PNL:
+				ptr = processPnLMsg(ptr, endPtr);
+				break;
+
+			case PNL_SINGLE:
+				ptr = processPnLSingleMsg(ptr, endPtr);
+				break;
+
+			case HISTORICAL_TICKS:
+				ptr = processHistoricalTicks(ptr, endPtr);
+				break;
+
+			case HISTORICAL_TICKS_BID_ASK:
+				ptr = processHistoricalTicksBidAsk(ptr, endPtr);
+				break;
+
+			case HISTORICAL_TICKS_LAST:
+				ptr = processHistoricalTicksLast(ptr, endPtr);
+				break;
+
+			case TICK_BY_TICK:
+				ptr = processTickByTickDataMsg(ptr, endPtr);
+				break;
+
+			case ORDER_BOUND:
+				ptr = processOrderBoundMsg(ptr, endPtr);
+				break;
+
+			case COMPLETED_ORDER:
+				ptr = processCompletedOrderMsg(ptr, endPtr);
+				break;
+
+			case COMPLETED_ORDERS_END:
+				ptr = processCompletedOrdersEndMsg(ptr, endPtr);
+				break;
+
+			case REPLACE_FA_END:
+				ptr = processReplaceFAEndMsg(ptr, endPtr);
+				break;
+
+			case WSH_META_DATA:
+				ptr = processWshMetaData(ptr, endPtr);
+				break;
+
+			case WSH_EVENT_DATA:
+				ptr = processWshEventData(ptr, endPtr);
+				break;
+
+			case HISTORICAL_SCHEDULE:
+				ptr = processHistoricalSchedule(ptr, endPtr);
+				break;
+
+			case USER_INFO:
+				ptr = processUserInfo(ptr, endPtr);
+				break;
+
+			case HISTORICAL_DATA_END:
+				ptr = processHistoricalDataEndMsg(ptr, endPtr);
+				break;
+
+			case CURRENT_TIME_IN_MILLIS:
+				ptr = processCurrentTimeInMillisMsg(ptr, endPtr);
+				break;
+
+			default:
+			{
+				m_pEWrapper->error(msgId, Utils::currentTimeMillis(), UNKNOWN_ID.code(), UNKNOWN_ID.msg(), "");
+				m_pEWrapper->connectionClosed();
+				break;
+			}
 			}
 		}
 

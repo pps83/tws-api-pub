@@ -1,11 +1,13 @@
 /* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
+using System.Reflection;
 using System.Text;
 using Google.Protobuf;
 
@@ -157,7 +159,7 @@ namespace IBApi
 
         public static bool useProtoBuf(int serverVersion, OutgoingMessages outgoingMessage)
         {
-            return serverVersion >= MinServerVer.MIN_SERVER_VER_PROTOBUF && Constants.PROTOBUF_MSG_IDS.Contains(outgoingMessage);
+            return Constants.PROTOBUF_MSG_IDS.TryGetValue(outgoingMessage, out int unifiedVersion) && unifiedVersion <= serverVersion;
         }
 
         /**
@@ -524,6 +526,12 @@ namespace IBApi
          */
         public void cancelOrder(int orderId, OrderCancel orderCancel)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelOrder))
+            {
+                cancelOrderProtoBuf(EClientUtils.createCancelOrderRequestProto(orderId, orderCancel));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!IsEmpty(orderCancel.ManualOrderCancelTime) && 
                 !CheckServerVersion(orderId, MinServerVer.MANUAL_ORDER_TIME, " It does not support manual order cancel time attribute")) return;
@@ -563,7 +571,35 @@ namespace IBApi
                 return;
             }
 
-            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELPNL);
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CORDER);
+        }
+
+        public void cancelOrderProtoBuf(protobuf.CancelOrderRequest cancelOrderRequestProto)
+        {
+            if (cancelOrderRequestProto == null)
+            {
+                return;
+            }
+
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int orderId = cancelOrderRequestProto.HasOrderId ? cancelOrderRequestProto.OrderId : int.MaxValue;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelOrder, serverVersion);
+                paramsList.AddParameter(cancelOrderRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(orderId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(orderId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CORDER);
         }
 
         /**
@@ -691,6 +727,12 @@ namespace IBApi
          */
         public void placeOrder(int id, Contract contract, Order order)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.PlaceOrder))
+            {
+                placeOrderProtoBuf(EClientUtils.createPlaceOrderRequestProto(id, contract, order));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!VerifyOrder(order, id, StringsAreEqual(Constants.BagSecType, contract.SecType))) return;
             if (!VerifyOrderContract(contract, id)) return;
@@ -1125,6 +1167,30 @@ namespace IBApi
             CloseAndSend(id, paramsList, lengthPos, EClientErrors.FAIL_SEND_ORDER);
         }
 
+        public void placeOrderProtoBuf(protobuf.PlaceOrderRequest placeOrderRequestProto)
+        {
+            if (placeOrderRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int orderId = placeOrderRequestProto.HasOrderId ? placeOrderRequestProto.OrderId : int.MaxValue;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.PlaceOrder, serverVersion);
+                paramsList.AddParameter(placeOrderRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(orderId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(orderId, paramsList, lengthPos, EClientErrors.FAIL_SEND_ORDER);
+        }
+
         /**
          * @brief Replaces Financial Advisor's settings
          * A Financial Advisor can define three different configurations:
@@ -1427,16 +1493,10 @@ namespace IBApi
         {
             if (useProtoBuf(serverVersion, OutgoingMessages.RequestExecutions))
             {
-                reqExecutionsProtoBuf(reqId, filter);
+                reqExecutionsProtoBuf(EClientUtils.createExecutionRequestProto(reqId, filter));
+                return;
             }
-            else
-            {
-                reqExecutionsNonProtoBuf(reqId, filter);
-            }
-        }
 
-        public void reqExecutionsNonProtoBuf(int reqId, ExecutionFilter filter)
-        {
             if (!CheckConnection()) return;
             if ((filter.SpecificDates != null && filter.SpecificDates.Any() || filter.LastNDays != int.MaxValue) && 
                     !CheckServerVersion(reqId, MinServerVer.MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS, " It does not support last N days and specific dates parameters")) 
@@ -1486,62 +1546,18 @@ namespace IBApi
             CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_EXEC);
         }
 
-        public void reqExecutionsProtoBuf(int reqId, ExecutionFilter filter)
+        public void reqExecutionsProtoBuf(protobuf.ExecutionRequest executionRequestProto)
         {
+            if (executionRequestProto == null) return;
             if (!CheckConnection()) return;
 
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            try 
+            int reqId = executionRequestProto.HasReqId ? executionRequestProto.ReqId : int.MaxValue;
+
+            try
             { 
-                // execution filter
-                IBApi.protobuf.ExecutionFilter executionFilterProto = new IBApi.protobuf.ExecutionFilter();
-                if (filter.ClientId != int.MaxValue)
-                {
-                    executionFilterProto.ClientId = filter.ClientId;
-                }
-                if (!Util.StringIsEmpty(filter.AcctCode))
-                {
-                    executionFilterProto.AcctCode = filter.AcctCode;
-                }
-                if (!Util.StringIsEmpty(filter.Time))
-                {
-                    executionFilterProto.Time = filter.Time;
-                }
-                if (!Util.StringIsEmpty(filter.Symbol))
-                {
-                    executionFilterProto.Symbol = filter.Symbol;
-                }
-                if (!Util.StringIsEmpty(filter.SecType))
-                {
-                    executionFilterProto.SecType = filter.SecType;
-                }
-                if (!Util.StringIsEmpty(filter.Exchange))
-                {
-                    executionFilterProto.Exchange = filter.Exchange;
-                }
-                if (!Util.StringIsEmpty(filter.Side))
-                {
-                    executionFilterProto.Side = filter.Side;
-                }
-                if (filter.LastNDays != int.MaxValue)
-                {
-                    executionFilterProto.LastNDays = filter.LastNDays;
-                }
-                if (filter.SpecificDates != null && filter.SpecificDates.Any())
-                {
-                    executionFilterProto.SpecificDates.AddRange(filter.SpecificDates);
-                }
-
-                // execution request
-                IBApi.protobuf.ExecutionRequest executionRequestProto = new IBApi.protobuf.ExecutionRequest();
-                if (reqId != int.MaxValue) 
-                {
-                    executionRequestProto.ReqId = reqId;
-                }
-                executionRequestProto.ExecutionFilter = executionFilterProto;
-
                 paramsList.AddParameter(OutgoingMessages.RequestExecutions, serverVersion);
                 paramsList.AddParameter(executionRequestProto.ToByteArray());
             }
@@ -1616,6 +1632,12 @@ namespace IBApi
          */
         public void reqGlobalCancel(OrderCancel orderCancel)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestGlobalCancel))
+            {
+                reqGlobalCancelProtoBuf(EClientUtils.createGlobalCancelRequestProto(orderCancel));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.REQ_GLOBAL_CANCEL, "It does not support global cancel requests.")) return;
 
@@ -1637,6 +1659,32 @@ namespace IBApi
                 paramsList.AddParameter(orderCancel.ExtOperator);
                 paramsList.AddParameter(orderCancel.ManualOrderIndicator);
             }
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQGLOBALCANCEL);
+        }
+
+        public void reqGlobalCancelProtoBuf(protobuf.GlobalCancelRequest globalCancelRequestProto)
+        {
+            if (globalCancelRequestProto == null)
+            {
+                return;
+            }
+
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestGlobalCancel, serverVersion);
+                paramsList.AddParameter(globalCancelRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQGLOBALCANCEL);
         }
 

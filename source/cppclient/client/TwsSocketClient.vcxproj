@@ -229,13 +229,14 @@
       <BrowseInformation>true</BrowseInformation>
       <StringPooling>true</StringPooling>
       <FunctionLevelLinking>true</FunctionLevelLinking>
-      <PreprocessorDefinitions>_WINDLL;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;TWSAPIDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>USE_WIN_DLL;_WINDLL;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;TWSAPIDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="ContractCondition.cpp" />
     <ClCompile Include="Decimal.cpp" />
     <ClCompile Include="DefaultEWrapper.cpp" />
+    <ClCompile Include="EClientUtils.cpp" />
     <ClCompile Include="EDecoderUtils.cpp" />
     <ClCompile Include="EMutex.cpp" />
     <ClCompile Include="EDecoder.cpp" />
@@ -251,6 +252,9 @@
     <ClCompile Include="OrderCondition.cpp" />
     <ClCompile Include="PercentChangeCondition.cpp" />
     <ClCompile Include="PriceCondition.cpp" />
+    <ClCompile Include="protobuf\CancelOrderRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="protobuf\ComboLeg.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -261,6 +265,9 @@
     </ClCompile>
     <ClCompile Include="protobuf\DeltaNeutralContract.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\ErrorMessage.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\Execution.pb.cc">
@@ -283,6 +290,39 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\GlobalCancelRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\OpenOrder.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\OpenOrdersEnd.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\Order.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\OrderAllocation.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\OrderCancel.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\OrderCondition.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\OrderState.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\OrderStatus.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\PlaceOrderRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\SoftDollarTier.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SoftDollarTier.cpp" />
     <ClCompile Include="StdAfx.cpp" />
     <ClCompile Include="TimeCondition.cpp" />
@@ -302,6 +342,7 @@
     <ClInclude Include="Decimal.h" />
     <ClInclude Include="DepthMktDataDescription.h" />
     <ClInclude Include="EClientMsgSink.h" />
+    <ClInclude Include="EClientUtils.h" />
     <ClInclude Include="EDecoderUtils.h" />
     <ClInclude Include="EMutex.h" />
     <ClInclude Include="DefaultEWrapper.h" />
@@ -335,14 +376,27 @@
     <ClInclude Include="platformspecific.h" />
     <ClInclude Include="PriceCondition.h" />
     <ClInclude Include="PriceIncrement.h" />
+    <ClInclude Include="protobuf\CancelOrderRequest.pb.h" />
     <ClInclude Include="protobuf\ComboLeg.pb.h" />
     <ClInclude Include="protobuf\Contract.pb.h" />
     <ClInclude Include="protobuf\DeltaNeutralContract.pb.h" />
+    <ClInclude Include="protobuf\ErrorMessage.pb.h" />
     <ClInclude Include="protobuf\Execution.pb.h" />
     <ClInclude Include="protobuf\ExecutionDetails.pb.h" />
     <ClInclude Include="protobuf\ExecutionDetailsEnd.pb.h" />
     <ClInclude Include="protobuf\ExecutionFilter.pb.h" />
     <ClInclude Include="protobuf\ExecutionRequest.pb.h" />
+    <ClInclude Include="protobuf\GlobalCancelRequest.pb.h" />
+    <ClInclude Include="protobuf\OpenOrder.pb.h" />
+    <ClInclude Include="protobuf\OpenOrdersEnd.pb.h" />
+    <ClInclude Include="protobuf\Order.pb.h" />
+    <ClInclude Include="protobuf\OrderAllocation.pb.h" />
+    <ClInclude Include="protobuf\OrderCancel.pb.h" />
+    <ClInclude Include="protobuf\OrderCondition.pb.h" />
+    <ClInclude Include="protobuf\OrderState.pb.h" />
+    <ClInclude Include="protobuf\OrderStatus.pb.h" />
+    <ClInclude Include="protobuf\PlaceOrderRequest.pb.h" />
+    <ClInclude Include="protobuf\SoftDollarTier.pb.h" />
     <ClInclude Include="SoftDollarTier.h" />
     <ClInclude Include="StdAfx.h" />
     <ClInclude Include="CommissionAndFeesReport.h" />

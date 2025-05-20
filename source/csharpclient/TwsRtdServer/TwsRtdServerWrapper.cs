@@ -302,5 +302,15 @@ namespace TwsRtdServer
         public void historicalSchedule(int reqId, string startDateTime, string endDateTime, string timeZone, HistoricalSession[] sessions) { }
         public void userInfo(int reqId, string whiteBrandingId) { }
         public void currentTimeInMillis(long timeInMillis) { }
+
+        /**
+         * Protobuf
+         */
+        public void orderStatusProtoBuf(IBApi.protobuf.OrderStatus orderStatusProto) { }
+        public void openOrderProtoBuf(IBApi.protobuf.OpenOrder openOrderProto) { }
+        public void openOrdersEndProtoBuf(IBApi.protobuf.OpenOrdersEnd openOrdersEnd) { }
+        public void errorProtoBuf(IBApi.protobuf.ErrorMessage errorMessageProto) { }
+        public void execDetailsProtoBuf(IBApi.protobuf.ExecutionDetails executionDetailsProto) { }
+        public void execDetailsEndProtoBuf(IBApi.protobuf.ExecutionDetailsEnd executionDetailsEndProto) { }
     }
 }

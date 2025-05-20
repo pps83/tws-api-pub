@@ -7,11 +7,17 @@
 #include <string>
 #include <ctime>
 #include "CommonDefs.h"
+#include "Decimal.h"
 
 class Utils {
 
 public:
-    
+    static bool stringIsEmpty(std::string str);
+    static bool isValidValue(int value);
+    static bool isValidValue(long value);
+    static bool isValidValue(long long value);
+    static bool isValidValue(double value);
+    static bool isValidValue(Decimal value);
     static bool isPegBenchOrder(std::string orderType);
     static bool isPegMidOrder(std::string orderType);
     static bool isPegBestOrder(std::string orderType);

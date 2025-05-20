@@ -6,12 +6,17 @@ package com.ib.client;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import com.ib.client.Types.SecType;
 import com.ib.client.Types.WhatToShow;
-import com.ib.client.protobuf.ExecutionFilterProto;
+import com.ib.client.protobuf.CancelOrderRequestProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
+import com.ib.client.protobuf.GlobalCancelRequestProto;
+import com.ib.client.protobuf.PlaceOrderRequestProto;
 
 public abstract class EClient {
 
@@ -331,12 +336,19 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS = 200;
     protected static final int MIN_SERVER_VER_PROTOBUF = 201;
     protected static final int MIN_SERVER_VER_ZERO_STRIKE = 202;
+    protected static final int MIN_SERVER_VER_PROTOBUF_PLACE_ORDER = 203;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_ZERO_STRIKE; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_PLACE_ORDER; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
-    public static final List<Integer> PROTOBUF_MSG_IDS = Arrays.asList( REQ_EXECUTIONS );
+    public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();
+    static {
+        PROTOBUF_MSG_IDS.put(REQ_EXECUTIONS, MIN_SERVER_VER_PROTOBUF);
+        PROTOBUF_MSG_IDS.put(PLACE_ORDER, MIN_SERVER_VER_PROTOBUF_PLACE_ORDER);
+        PROTOBUF_MSG_IDS.put(CANCEL_ORDER, MIN_SERVER_VER_PROTOBUF_PLACE_ORDER);
+        PROTOBUF_MSG_IDS.put(REQ_GLOBAL_CANCEL, MIN_SERVER_VER_PROTOBUF_PLACE_ORDER);
+    }
 
     protected EReaderSignal m_signal;
     protected EWrapper m_eWrapper;    // msg handler
@@ -355,7 +367,8 @@ public abstract class EClient {
 	}
 	
     private boolean useProtoBuf(int msgId) {
-        return serverVersion() >= MIN_SERVER_VER_PROTOBUF && PROTOBUF_MSG_IDS.contains(msgId);
+        Integer unifiedVersion = PROTOBUF_MSG_IDS.get(msgId);
+        return unifiedVersion != null && unifiedVersion.intValue() <= serverVersion();
     }
 
     public int serverVersion()          { return m_serverVersion;   }
@@ -1440,372 +1453,407 @@ public abstract class EClient {
         }
     }
 
-    public synchronized void placeOrder( int id, Contract contract, Order order) {
+    public synchronized void placeOrderProtoBuf(PlaceOrderRequestProto.PlaceOrderRequest placeOrderRequestProto) {
+        if (placeOrderRequestProto == null) {
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
             return;
         }
 
-        if (m_serverVersion < MIN_SERVER_VER_SCALE_ORDERS) {
-        	if (order.scaleInitLevelSize() != Integer.MAX_VALUE ||
-        		order.scalePriceIncrement() != Double.MAX_VALUE) {
-        		error(id, EClientErrors.UPDATE_TWS,
-            		"  It does not support Scale orders.");
-        		return;
-        	}
-        }
+        int orderId = placeOrderRequestProto.hasOrderId() ? placeOrderRequestProto.getOrderId() : Integer.MAX_VALUE;
 
-        if (m_serverVersion < MIN_SERVER_VER_SSHORT_COMBO_LEGS) {
-        	if (!contract.comboLegs().isEmpty()) {
-                for( ComboLeg comboLeg : contract.comboLegs() ) {
-                    if (comboLeg.shortSaleSlot() != 0 ||
-                    	!IsEmpty(comboLeg.designatedLocation())) {
-                		error(id, EClientErrors.UPDATE_TWS,
-                			"  It does not support SSHORT flag for combo legs.");
-                		return;
-                    }
-                }
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_WHAT_IF_ORDERS) {
-        	if (order.whatIf()) {
-        		error(id, EClientErrors.UPDATE_TWS,
-        			"  It does not support what-if orders.");
-        		return;
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_DELTA_NEUTRAL) {
-        	if (contract.deltaNeutralContract() != null) {
-        		error(id, EClientErrors.UPDATE_TWS,
-        			"  It does not support delta-neutral orders.");
-        		return;
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_SCALE_ORDERS2) {
-        	if (order.scaleSubsLevelSize() != Integer.MAX_VALUE) {
-        		error(id, EClientErrors.UPDATE_TWS,
-            		"  It does not support Subsequent Level Size for Scale orders.");
-        		return;
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_ALGO_ORDERS) {
-        	if (!IsEmpty(order.getAlgoStrategy())) {
-        		error(id, EClientErrors.UPDATE_TWS,
-        			"  It does not support algo orders.");
-        		return;
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_NOT_HELD) {
-        	if (order.notHeld()) {
-        		error(id, EClientErrors.UPDATE_TWS,
-        			"  It does not support notHeld parameter.");
-        		return;
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_SEC_ID_TYPE) {
-        	if (!IsEmpty(contract.getSecIdType()) || !IsEmpty(contract.secId())) {
-        		error(id, EClientErrors.UPDATE_TWS,
-        			"  It does not support secIdType and secId parameters.");
-        		return;
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_PLACE_ORDER_CONID) {
-        	if (contract.conid() > 0) {
-        		error(id, EClientErrors.UPDATE_TWS,
-        			"  It does not support conId parameter.");
-        		return;
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_SSHORTX) {
-        	if (order.exemptCode() != -1) {
-        		error(id, EClientErrors.UPDATE_TWS,
-        			"  It does not support exemptCode parameter.");
-        		return;
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_SSHORTX) {
-        	if (!contract.comboLegs().isEmpty()) {
-                for( ComboLeg comboLeg : contract.comboLegs() ) {
-                    if (comboLeg.exemptCode() != -1) {
-                		error(id, EClientErrors.UPDATE_TWS,
-                			"  It does not support exemptCode parameter.");
-                		return;
-                    }
-                }
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_HEDGE_ORDERS) {
-        	if (!IsEmpty(order.getHedgeType())) {
-        		error(id, EClientErrors.UPDATE_TWS,
-        			"  It does not support hedge orders.");
-        		return;
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_OPT_OUT_SMART_ROUTING) {
-        	if (order.optOutSmartRouting()) {
-        		error(id, EClientErrors.UPDATE_TWS,
-        			"  It does not support optOutSmartRouting parameter.");
-        		return;
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_DELTA_NEUTRAL_CONID) {
-        	if (order.deltaNeutralConId() > 0
-        			|| !IsEmpty(order.deltaNeutralSettlingFirm())
-        			|| !IsEmpty(order.deltaNeutralClearingAccount())
-        			|| !IsEmpty(order.deltaNeutralClearingIntent())
-        			) {
-        		error(id, EClientErrors.UPDATE_TWS,
-        			"  It does not support deltaNeutral parameters: ConId, SettlingFirm, ClearingAccount, ClearingIntent");
-        		return;
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_DELTA_NEUTRAL_OPEN_CLOSE) {
-        	if (!IsEmpty(order.deltaNeutralOpenClose())
-        			|| order.deltaNeutralShortSale()
-        			|| order.deltaNeutralShortSaleSlot() > 0
-        			|| !IsEmpty(order.deltaNeutralDesignatedLocation())
-        			) {
-        		error(id, EClientErrors.UPDATE_TWS,
-        			"  It does not support deltaNeutral parameters: OpenClose, ShortSale, ShortSaleSlot, DesignatedLocation");
-        		return;
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_SCALE_ORDERS3) {
-        	if (order.scalePriceIncrement() > 0 && order.scalePriceIncrement() != Double.MAX_VALUE) {
-        		if (order.scalePriceAdjustValue() != Double.MAX_VALUE ||
-        			order.scalePriceAdjustInterval() != Integer.MAX_VALUE ||
-        			order.scaleProfitOffset() != Double.MAX_VALUE ||
-        			order.scaleAutoReset() ||
-        			order.scaleInitPosition() != Integer.MAX_VALUE ||
-        			order.scaleInitFillQty() != Integer.MAX_VALUE ||
-        			order.scaleRandomPercent()) {
-        			error(id, EClientErrors.UPDATE_TWS,
-        				"  It does not support Scale order parameters: PriceAdjustValue, PriceAdjustInterval, " +
-        				"ProfitOffset, AutoReset, InitPosition, InitFillQty and RandomPercent");
-        			return;
-        		}
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_ORDER_COMBO_LEGS_PRICE && SecType.BAG.name().equalsIgnoreCase(contract.getSecType())) {
-        	if (!order.orderComboLegs().isEmpty()) {
-                for( OrderComboLeg orderComboLeg : order.orderComboLegs() ) {
-        			if (orderComboLeg.price() != Double.MAX_VALUE) {
-        			error(id, EClientErrors.UPDATE_TWS,
-        				"  It does not support per-leg prices for order combo legs.");
-        			return;
-        			}
-        		}
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_TRAILING_PERCENT) {
-        	if (order.trailingPercent() != Double.MAX_VALUE) {
-        		error(id, EClientErrors.UPDATE_TWS,
-        			"  It does not support trailing percent parameter");
-        		return;
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_TRADING_CLASS) {
-            if (!IsEmpty(contract.tradingClass())) {
-                  error(id, EClientErrors.UPDATE_TWS,
-                      "  It does not support tradingClass parameters in placeOrder.");
-                  return;
-            }
-        }
-        
-        if (m_serverVersion < MIN_SERVER_VER_ALGO_ID && !IsEmpty(order.algoId()) ) {
-            error(id, EClientErrors.UPDATE_TWS, " It does not support algoId parameter");
-            return;
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_SCALE_TABLE) {
-            if (!IsEmpty(order.scaleTable()) || !IsEmpty(order.activeStartTime()) || !IsEmpty(order.activeStopTime())) {
-                  error(id, EClientErrors.UPDATE_TWS,
-                      "  It does not support scaleTable, activeStartTime and activeStopTime parameters.");
-                  return;
-            }
-        }
-        
-        if (m_serverVersion < MIN_SERVER_VER_ORDER_SOLICITED) {
-        	if (order.solicited()) {
-        		error(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support order solicited parameter.");
-                return;
-        	}
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_MODELS_SUPPORT) {
-            if (!IsEmpty(order.modelCode())) {
-                error(id, EClientErrors.UPDATE_TWS,
-                        "  It does not support model code parameter.");
-                return;
-            }
-        }
-        
-        if (m_serverVersion < MIN_SERVER_VER_EXT_OPERATOR && !IsEmpty(order.extOperator()) ) {
-            error(id, EClientErrors.UPDATE_TWS, " It does not support ext operator");
-            return;
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_SOFT_DOLLAR_TIER && 
-                (!IsEmpty(order.softDollarTier().name()) || !IsEmpty(order.softDollarTier().value()))) {
-            error(id, EClientErrors.UPDATE_TWS, " It does not support soft dollar tier");
-            return;
-        }
-        
-
-        if (m_serverVersion < MIN_SERVER_VER_CASH_QTY) {
-            if (order.cashQty() != Double.MAX_VALUE) {
-                error(id, EClientErrors.UPDATE_TWS,
-                    " It does not support cash quantity parameter");
-                return;
-            }
-        }
-        
-        if (m_serverVersion < MIN_SERVER_VER_DECISION_MAKER
-            && (!IsEmpty(order.mifid2DecisionMaker())
-                || !IsEmpty(order.mifid2DecisionAlgo()))) {
-            error(id, EClientErrors.UPDATE_TWS,
-                    " It does not support MIFID II decision maker parameters");
-            return;
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_MIFID_EXECUTION
-                && (!IsEmpty(order.mifid2ExecutionTrader())
-                        || !IsEmpty(order.mifid2ExecutionAlgo()))) {
-            error(id, EClientErrors.UPDATE_TWS,
-                    " It does not support MIFID II execution parameters");
-            return;
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_AUTO_PRICE_FOR_HEDGE
-                && order.dontUseAutoPriceForHedge()) {
-            error(id, EClientErrors.UPDATE_TWS,
-                "  It does not support don't use auto price for hedge parameter.");
-            return;
-        }
-        
-        if (m_serverVersion < MIN_SERVER_VER_ORDER_CONTAINER
-                && order.isOmsContainer()) {
-            error(id, EClientErrors.UPDATE_TWS,
-                    "  It does not support oms container parameter.");
-            return;           
-        }
-        
-        if (m_serverVersion < MIN_SERVER_VER_D_PEG_ORDERS
-                && order.discretionaryUpToLimitPrice()) {
-            error(id, EClientErrors.UPDATE_TWS,
-                    "  It does not support D-Peg orders.");
-            return;           
-        }
-        
-        if (m_serverVersion < MIN_SERVER_VER_PRICE_MGMT_ALGO 
-                && order.usePriceMgmtAlgo() != null) {
-            error(id, EClientErrors.UPDATE_TWS, "  It does not support price management algo parameter");
-            return;
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_DURATION 
-                && order.duration() != Integer.MAX_VALUE) {
-            error(id, EClientErrors.UPDATE_TWS, "  It does not support duration attribute");
-            return;
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_POST_TO_ATS 
-                && order.postToAts() != Integer.MAX_VALUE) {
-            error(id, EClientErrors.UPDATE_TWS, "  It does not support postToAts attribute");
-            return;
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_AUTO_CANCEL_PARENT 
-                && order.autoCancelParent()) {
-            error(id, EClientErrors.UPDATE_TWS, "  It does not support autoCancelParent attribute");
-            return;
-        }
-        
-        if (m_serverVersion < MIN_SERVER_VER_ADVANCED_ORDER_REJECT) {
-            if (!IsEmpty(order.advancedErrorOverride())) {
-                error(id, EClientErrors.UPDATE_TWS, "  It does not support advanced error override attribute");
-                return;
-            }
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_MANUAL_ORDER_TIME) {
-            if (!IsEmpty(order.manualOrderTime())) {
-                error(id, EClientErrors.UPDATE_TWS, "  It does not support manual order time attribute");
-                return;
-            }
-        }
-        
-        if (m_serverVersion < MIN_SERVER_VER_PEGBEST_PEGMID_OFFSETS) {
-            if (order.minTradeQty() != Integer.MAX_VALUE ||
-                order.minCompeteSize() != Integer.MAX_VALUE ||
-                order.competeAgainstBestOffset() != Double.MAX_VALUE ||
-                order.midOffsetAtWhole() != Double.MAX_VALUE ||
-                order.midOffsetAtHalf() != Double.MAX_VALUE) {
-                error(id, EClientErrors.UPDATE_TWS,
-                    "  It does not support PEG BEST / PEG MID order parameters: minTradeQty, minCompeteSize, " +
-                    "competeAgainstBestOffset, midOffsetAtWhole and midOffsetAtHalf");
-                return;
-            }
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_CUSTOMER_ACCOUNT) {
-            if (!IsEmpty(order.customerAccount())) {
-                error(id, EClientErrors.UPDATE_TWS, "  It does not support customer account parameter");
-                return;
-            }
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_PROFESSIONAL_CUSTOMER) {
-            if (order.professionalCustomer()) {
-                error(id, EClientErrors.UPDATE_TWS, "  It does not support professional customer parameter");
-                return;
-            }
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_INCLUDE_OVERNIGHT) {
-            if (order.includeOvernight()) {
-                error(id, EClientErrors.UPDATE_TWS, "  It does not support include overnight parameter");
-                return;
-            }
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_CME_TAGGING_FIELDS) {
-            if (order.manualOrderIndicator() != Integer.MAX_VALUE) {
-                error(id, EClientErrors.UPDATE_TWS, "  It does not support manual order indicator parameter");
-                return;
-            }
-        }
-
-        if (m_serverVersion < MIN_SERVER_VER_IMBALANCE_ONLY) {
-            if (order.imbalanceOnly()) {
-                error(id, EClientErrors.UPDATE_TWS, "  It does not support imbalance only parameter");
-                return;
-            }
-        }
-
-        int VERSION = (m_serverVersion < MIN_SERVER_VER_NOT_HELD) ? 27 : 45;
-
-        // send place order msg
         try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, PLACE_ORDER + PROTOBUF_MSG_ID);
+
+            byte[] byteArray = placeOrderRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(orderId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(orderId, EClientErrors.FAIL_SEND_ORDER, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void placeOrder(int id, Contract contract, Order order) {
+        try {
+	        if (useProtoBuf(PLACE_ORDER)) {
+	            placeOrderProtoBuf(EClientUtils.createPlaceOrderRequestProto(id, contract, order));
+	            return;
+	        }
+	
+	        // not connected?
+	        if( !isConnected()) {
+	            notConnected();
+	            return;
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_SCALE_ORDERS) {
+	        	if (order.scaleInitLevelSize() != Integer.MAX_VALUE ||
+	        		order.scalePriceIncrement() != Double.MAX_VALUE) {
+	        		error(id, EClientErrors.UPDATE_TWS,
+	            		"  It does not support Scale orders.");
+	        		return;
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_SSHORT_COMBO_LEGS) {
+	        	if (!contract.comboLegs().isEmpty()) {
+	                for( ComboLeg comboLeg : contract.comboLegs() ) {
+	                    if (comboLeg.shortSaleSlot() != 0 ||
+	                    	!IsEmpty(comboLeg.designatedLocation())) {
+	                		error(id, EClientErrors.UPDATE_TWS,
+	                			"  It does not support SSHORT flag for combo legs.");
+	                		return;
+	                    }
+	                }
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_WHAT_IF_ORDERS) {
+	        	if (order.whatIf()) {
+	        		error(id, EClientErrors.UPDATE_TWS,
+	        			"  It does not support what-if orders.");
+	        		return;
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_DELTA_NEUTRAL) {
+	        	if (contract.deltaNeutralContract() != null) {
+	        		error(id, EClientErrors.UPDATE_TWS,
+	        			"  It does not support delta-neutral orders.");
+	        		return;
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_SCALE_ORDERS2) {
+	        	if (order.scaleSubsLevelSize() != Integer.MAX_VALUE) {
+	        		error(id, EClientErrors.UPDATE_TWS,
+	            		"  It does not support Subsequent Level Size for Scale orders.");
+	        		return;
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_ALGO_ORDERS) {
+	        	if (!IsEmpty(order.getAlgoStrategy())) {
+	        		error(id, EClientErrors.UPDATE_TWS,
+	        			"  It does not support algo orders.");
+	        		return;
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_NOT_HELD) {
+	        	if (order.notHeld()) {
+	        		error(id, EClientErrors.UPDATE_TWS,
+	        			"  It does not support notHeld parameter.");
+	        		return;
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_SEC_ID_TYPE) {
+	        	if (!IsEmpty(contract.getSecIdType()) || !IsEmpty(contract.secId())) {
+	        		error(id, EClientErrors.UPDATE_TWS,
+	        			"  It does not support secIdType and secId parameters.");
+	        		return;
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_PLACE_ORDER_CONID) {
+	        	if (contract.conid() > 0) {
+	        		error(id, EClientErrors.UPDATE_TWS,
+	        			"  It does not support conId parameter.");
+	        		return;
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_SSHORTX) {
+	        	if (order.exemptCode() != -1) {
+	        		error(id, EClientErrors.UPDATE_TWS,
+	        			"  It does not support exemptCode parameter.");
+	        		return;
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_SSHORTX) {
+	        	if (!contract.comboLegs().isEmpty()) {
+	                for( ComboLeg comboLeg : contract.comboLegs() ) {
+	                    if (comboLeg.exemptCode() != -1) {
+	                		error(id, EClientErrors.UPDATE_TWS,
+	                			"  It does not support exemptCode parameter.");
+	                		return;
+	                    }
+	                }
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_HEDGE_ORDERS) {
+	        	if (!IsEmpty(order.getHedgeType())) {
+	        		error(id, EClientErrors.UPDATE_TWS,
+	        			"  It does not support hedge orders.");
+	        		return;
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_OPT_OUT_SMART_ROUTING) {
+	        	if (order.optOutSmartRouting()) {
+	        		error(id, EClientErrors.UPDATE_TWS,
+	        			"  It does not support optOutSmartRouting parameter.");
+	        		return;
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_DELTA_NEUTRAL_CONID) {
+	        	if (order.deltaNeutralConId() > 0
+	        			|| !IsEmpty(order.deltaNeutralSettlingFirm())
+	        			|| !IsEmpty(order.deltaNeutralClearingAccount())
+	        			|| !IsEmpty(order.deltaNeutralClearingIntent())
+	        			) {
+	        		error(id, EClientErrors.UPDATE_TWS,
+	        			"  It does not support deltaNeutral parameters: ConId, SettlingFirm, ClearingAccount, ClearingIntent");
+	        		return;
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_DELTA_NEUTRAL_OPEN_CLOSE) {
+	        	if (!IsEmpty(order.deltaNeutralOpenClose())
+	        			|| order.deltaNeutralShortSale()
+	        			|| order.deltaNeutralShortSaleSlot() > 0
+	        			|| !IsEmpty(order.deltaNeutralDesignatedLocation())
+	        			) {
+	        		error(id, EClientErrors.UPDATE_TWS,
+	        			"  It does not support deltaNeutral parameters: OpenClose, ShortSale, ShortSaleSlot, DesignatedLocation");
+	        		return;
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_SCALE_ORDERS3) {
+	        	if (order.scalePriceIncrement() > 0 && order.scalePriceIncrement() != Double.MAX_VALUE) {
+	        		if (order.scalePriceAdjustValue() != Double.MAX_VALUE ||
+	        			order.scalePriceAdjustInterval() != Integer.MAX_VALUE ||
+	        			order.scaleProfitOffset() != Double.MAX_VALUE ||
+	        			order.scaleAutoReset() ||
+	        			order.scaleInitPosition() != Integer.MAX_VALUE ||
+	        			order.scaleInitFillQty() != Integer.MAX_VALUE ||
+	        			order.scaleRandomPercent()) {
+	        			error(id, EClientErrors.UPDATE_TWS,
+	        				"  It does not support Scale order parameters: PriceAdjustValue, PriceAdjustInterval, " +
+	        				"ProfitOffset, AutoReset, InitPosition, InitFillQty and RandomPercent");
+	        			return;
+	        		}
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_ORDER_COMBO_LEGS_PRICE && SecType.BAG.name().equalsIgnoreCase(contract.getSecType())) {
+	        	if (!order.orderComboLegs().isEmpty()) {
+	                for( OrderComboLeg orderComboLeg : order.orderComboLegs() ) {
+	        			if (orderComboLeg.price() != Double.MAX_VALUE) {
+	        			error(id, EClientErrors.UPDATE_TWS,
+	        				"  It does not support per-leg prices for order combo legs.");
+	        			return;
+	        			}
+	        		}
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_TRAILING_PERCENT) {
+	        	if (order.trailingPercent() != Double.MAX_VALUE) {
+	        		error(id, EClientErrors.UPDATE_TWS,
+	        			"  It does not support trailing percent parameter");
+	        		return;
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_TRADING_CLASS) {
+	            if (!IsEmpty(contract.tradingClass())) {
+	                  error(id, EClientErrors.UPDATE_TWS,
+	                      "  It does not support tradingClass parameters in placeOrder.");
+	                  return;
+	            }
+	        }
+	        
+	        if (m_serverVersion < MIN_SERVER_VER_ALGO_ID && !IsEmpty(order.algoId()) ) {
+	            error(id, EClientErrors.UPDATE_TWS, " It does not support algoId parameter");
+	            return;
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_SCALE_TABLE) {
+	            if (!IsEmpty(order.scaleTable()) || !IsEmpty(order.activeStartTime()) || !IsEmpty(order.activeStopTime())) {
+	                  error(id, EClientErrors.UPDATE_TWS,
+	                      "  It does not support scaleTable, activeStartTime and activeStopTime parameters.");
+	                  return;
+	            }
+	        }
+	        
+	        if (m_serverVersion < MIN_SERVER_VER_ORDER_SOLICITED) {
+	        	if (order.solicited()) {
+	        		error(id, EClientErrors.UPDATE_TWS,
+	                        "  It does not support order solicited parameter.");
+	                return;
+	        	}
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_MODELS_SUPPORT) {
+	            if (!IsEmpty(order.modelCode())) {
+	                error(id, EClientErrors.UPDATE_TWS,
+	                        "  It does not support model code parameter.");
+	                return;
+	            }
+	        }
+	        
+	        if (m_serverVersion < MIN_SERVER_VER_EXT_OPERATOR && !IsEmpty(order.extOperator()) ) {
+	            error(id, EClientErrors.UPDATE_TWS, " It does not support ext operator");
+	            return;
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_SOFT_DOLLAR_TIER && 
+	                (!IsEmpty(order.softDollarTier().name()) || !IsEmpty(order.softDollarTier().value()))) {
+	            error(id, EClientErrors.UPDATE_TWS, " It does not support soft dollar tier");
+	            return;
+	        }
+	        
+	
+	        if (m_serverVersion < MIN_SERVER_VER_CASH_QTY) {
+	            if (order.cashQty() != Double.MAX_VALUE) {
+	                error(id, EClientErrors.UPDATE_TWS,
+	                    " It does not support cash quantity parameter");
+	                return;
+	            }
+	        }
+	        
+	        if (m_serverVersion < MIN_SERVER_VER_DECISION_MAKER
+	            && (!IsEmpty(order.mifid2DecisionMaker())
+	                || !IsEmpty(order.mifid2DecisionAlgo()))) {
+	            error(id, EClientErrors.UPDATE_TWS,
+	                    " It does not support MIFID II decision maker parameters");
+	            return;
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_MIFID_EXECUTION
+	                && (!IsEmpty(order.mifid2ExecutionTrader())
+	                        || !IsEmpty(order.mifid2ExecutionAlgo()))) {
+	            error(id, EClientErrors.UPDATE_TWS,
+	                    " It does not support MIFID II execution parameters");
+	            return;
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_AUTO_PRICE_FOR_HEDGE
+	                && order.dontUseAutoPriceForHedge()) {
+	            error(id, EClientErrors.UPDATE_TWS,
+	                "  It does not support don't use auto price for hedge parameter.");
+	            return;
+	        }
+	        
+	        if (m_serverVersion < MIN_SERVER_VER_ORDER_CONTAINER
+	                && order.isOmsContainer()) {
+	            error(id, EClientErrors.UPDATE_TWS,
+	                    "  It does not support oms container parameter.");
+	            return;           
+	        }
+	        
+	        if (m_serverVersion < MIN_SERVER_VER_D_PEG_ORDERS
+	                && order.discretionaryUpToLimitPrice()) {
+	            error(id, EClientErrors.UPDATE_TWS,
+	                    "  It does not support D-Peg orders.");
+	            return;           
+	        }
+	        
+	        if (m_serverVersion < MIN_SERVER_VER_PRICE_MGMT_ALGO 
+	                && order.usePriceMgmtAlgo() != null) {
+	            error(id, EClientErrors.UPDATE_TWS, "  It does not support price management algo parameter");
+	            return;
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_DURATION 
+	                && order.duration() != Integer.MAX_VALUE) {
+	            error(id, EClientErrors.UPDATE_TWS, "  It does not support duration attribute");
+	            return;
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_POST_TO_ATS 
+	                && order.postToAts() != Integer.MAX_VALUE) {
+	            error(id, EClientErrors.UPDATE_TWS, "  It does not support postToAts attribute");
+	            return;
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_AUTO_CANCEL_PARENT 
+	                && order.autoCancelParent()) {
+	            error(id, EClientErrors.UPDATE_TWS, "  It does not support autoCancelParent attribute");
+	            return;
+	        }
+	        
+	        if (m_serverVersion < MIN_SERVER_VER_ADVANCED_ORDER_REJECT) {
+	            if (!IsEmpty(order.advancedErrorOverride())) {
+	                error(id, EClientErrors.UPDATE_TWS, "  It does not support advanced error override attribute");
+	                return;
+	            }
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_MANUAL_ORDER_TIME) {
+	            if (!IsEmpty(order.manualOrderTime())) {
+	                error(id, EClientErrors.UPDATE_TWS, "  It does not support manual order time attribute");
+	                return;
+	            }
+	        }
+	        
+	        if (m_serverVersion < MIN_SERVER_VER_PEGBEST_PEGMID_OFFSETS) {
+	            if (order.minTradeQty() != Integer.MAX_VALUE ||
+	                order.minCompeteSize() != Integer.MAX_VALUE ||
+	                order.competeAgainstBestOffset() != Double.MAX_VALUE ||
+	                order.midOffsetAtWhole() != Double.MAX_VALUE ||
+	                order.midOffsetAtHalf() != Double.MAX_VALUE) {
+	                error(id, EClientErrors.UPDATE_TWS,
+	                    "  It does not support PEG BEST / PEG MID order parameters: minTradeQty, minCompeteSize, " +
+	                    "competeAgainstBestOffset, midOffsetAtWhole and midOffsetAtHalf");
+	                return;
+	            }
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_CUSTOMER_ACCOUNT) {
+	            if (!IsEmpty(order.customerAccount())) {
+	                error(id, EClientErrors.UPDATE_TWS, "  It does not support customer account parameter");
+	                return;
+	            }
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_PROFESSIONAL_CUSTOMER) {
+	            if (order.professionalCustomer()) {
+	                error(id, EClientErrors.UPDATE_TWS, "  It does not support professional customer parameter");
+	                return;
+	            }
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_INCLUDE_OVERNIGHT) {
+	            if (order.includeOvernight()) {
+	                error(id, EClientErrors.UPDATE_TWS, "  It does not support include overnight parameter");
+	                return;
+	            }
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_CME_TAGGING_FIELDS) {
+	            if (order.manualOrderIndicator() != Integer.MAX_VALUE) {
+	                error(id, EClientErrors.UPDATE_TWS, "  It does not support manual order indicator parameter");
+	                return;
+	            }
+	        }
+	
+	        if (m_serverVersion < MIN_SERVER_VER_IMBALANCE_ONLY) {
+	            if (order.imbalanceOnly()) {
+	                error(id, EClientErrors.UPDATE_TWS, "  It does not support imbalance only parameter");
+	                return;
+	            }
+	        }
+	
+	        int VERSION = (m_serverVersion < MIN_SERVER_VER_NOT_HELD) ? 27 : 45;
+
+	        // send place order msg
             final Builder b = prepareBuffer(); 
 
             sendMsgId(b, PLACE_ORDER);
@@ -2336,66 +2384,26 @@ public abstract class EClient {
         }
     }
 
-    public synchronized void reqExecutions(int reqId, ExecutionFilter filter) {
-        if (useProtoBuf(REQ_EXECUTIONS)) {
-            reqExecutionsProtoBuf(reqId, filter);
-        } else {
-            reqExecutionsNonProtoBuf(reqId, filter);
+    public synchronized void reqExecutionsProtoBuf(ExecutionRequestProto.ExecutionRequest executionRequestProto) {
+        if (executionRequestProto == null) {
+            return;
         }
-    }
 
-    private synchronized void reqExecutionsProtoBuf(int reqId, ExecutionFilter filter) {
         // not connected?
         if( !isConnected()) {
             notConnected();
             return;
         }
 
+        int reqId = executionRequestProto.hasReqId() ? executionRequestProto.getReqId() : Integer.MAX_VALUE;
+
         // send req executions msg
         try {
             Builder b = prepareBuffer(); 
             sendMsgId(b, REQ_EXECUTIONS + PROTOBUF_MSG_ID);
 
-            // execution filter
-            ExecutionFilterProto.ExecutionFilter.Builder executionFilterBuilder = ExecutionFilterProto.ExecutionFilter.newBuilder();
-            if (Util.isValidValue(filter.clientId())) {
-                executionFilterBuilder.setClientId(filter.clientId());
-            }
-            if (!Util.StringIsEmpty(filter.acctCode())) {
-                executionFilterBuilder.setAcctCode(filter.acctCode());
-            }
-            if (!Util.StringIsEmpty(filter.time())) {
-                executionFilterBuilder.setTime(filter.time());
-            }
-            if (!Util.StringIsEmpty(filter.symbol())) {
-                executionFilterBuilder.setSymbol(filter.symbol());
-            }
-            if (!Util.StringIsEmpty(filter.secType())) {
-                executionFilterBuilder.setSecType(filter.secType());
-            }
-            if (!Util.StringIsEmpty(filter.exchange())) {
-                executionFilterBuilder.setExchange(filter.exchange());
-            }
-            if (!Util.StringIsEmpty(filter.side())) {
-                executionFilterBuilder.setSide(filter.side());
-            }
-            if (Util.isValidValue(filter.lastNDays())) {
-                executionFilterBuilder.setLastNDays(filter.lastNDays());
-            }
-            if (filter.specificDates() != null) {
-                filter.specificDates().stream().forEach(specificDate -> executionFilterBuilder.addSpecificDates(specificDate));
-            }
-
-            // execution request
-            ExecutionRequestProto.ExecutionRequest.Builder executionRequestBuilder = ExecutionRequestProto.ExecutionRequest.newBuilder();
-            if (Util.isValidValue(reqId)) {
-                executionRequestBuilder.setReqId(reqId);
-            }
-            executionRequestBuilder.setExecutionFilter(executionFilterBuilder.build());
-            ExecutionRequestProto.ExecutionRequest executionRequest = executionRequestBuilder.build();
-
             // send execution request
-            byte[] byteArray = executionRequest.toByteArray();
+            byte[] byteArray = executionRequestProto.toByteArray();
             b.sendByteArray(byteArray);
             closeAndSend(b);
         }
@@ -2408,7 +2416,13 @@ public abstract class EClient {
         }
     }
 
-    private synchronized void reqExecutionsNonProtoBuf(int reqId, ExecutionFilter filter) {
+    
+    public synchronized void reqExecutions(int reqId, ExecutionFilter filter) {
+        if (useProtoBuf(REQ_EXECUTIONS)) {
+            reqExecutionsProtoBuf(EClientUtils.createExecutionRequestProto(reqId, filter));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -2470,7 +2484,42 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void cancelOrderProtoBuf(CancelOrderRequestProto.CancelOrderRequest cancelOrderRequestProto) {
+        if (cancelOrderRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if( !isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int orderId = cancelOrderRequestProto.hasOrderId() ? cancelOrderRequestProto.getOrderId() : Integer.MAX_VALUE;
+
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_ORDER + PROTOBUF_MSG_ID);
+
+            byte[] byteArray = cancelOrderRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(orderId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(orderId, EClientErrors.FAIL_SEND_CORDER, e.toString());
+            close();
+        }
+    }
+
     public synchronized void cancelOrder( int id, OrderCancel orderCancel) {
+        if (useProtoBuf(CANCEL_ORDER)) {
+            cancelOrderProtoBuf(EClientUtils.createCancelOrderRequestProto(id, orderCancel));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3125,7 +3174,37 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void reqGlobalCancelProtoBuf(GlobalCancelRequestProto.GlobalCancelRequest globalCancelRequestProto) {
+        if (globalCancelRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if( !isConnected()) {
+            notConnected();
+            return;
+        }
+
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_GLOBAL_CANCEL + PROTOBUF_MSG_ID);
+
+            byte[] byteArray = globalCancelRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQGLOBALCANCEL, e.toString());
+            close();
+        }
+    }
+
     public synchronized void reqGlobalCancel(OrderCancel orderCancel) {
+        if (useProtoBuf(REQ_GLOBAL_CANCEL)) {
+            reqGlobalCancelProtoBuf(EClientUtils.createGlobalCancelRequestProto(orderCancel));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();

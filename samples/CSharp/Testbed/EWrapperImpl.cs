@@ -225,7 +225,16 @@ namespace Samples
                 ", MidOffsetAtWhole: " + Util.DoubleMaxString(order.MidOffsetAtWhole) + ", MidOffsetAtHalf: " + Util.DoubleMaxString(order.MidOffsetAtHalf) +
                 ", FAGroup: " + order.FaGroup + ", FAMethod: " + order.FaMethod + ", CustAcct: " + order.CustomerAccount + ", ProfCust: " + order.ProfessionalCustomer +
                 ", BondAccruedInterest: " + order.BondAccruedInterest + ", IncludeOvernight: " + order.IncludeOvernight + ", ExtOperator: " + order.ExtOperator + 
-                ", ManualOrderIndicator: " + Util.IntMaxString(order.ManualOrderIndicator) + ", Submitter: " + order.Submitter + ", ImbalanceOnly: " + order.ImbalanceOnly);
+                ", ManualOrderIndicator: " + Util.IntMaxString(order.ManualOrderIndicator) + ", Submitter: " + order.Submitter + ", ImbalanceOnly: " + order.ImbalanceOnly +
+                ", AlgoStrategy: " + order.AlgoStrategy);
+
+            printTagValueList(order.AlgoParams, "AlgoParams");
+            printComboLegs(contract.ComboLegs);
+            printOrderComboLegs(order.OrderComboLegs);
+            printDeltaNeutralContract(contract.DeltaNeutralContract);
+            printTagValueList(order.SmartComboRoutingParams, "SmatComboRoutingParams");
+            printConditions(order.Conditions);
+            printSoftDollarTier(order.Tier);
 
 
             if (order.WhatIf)
@@ -244,6 +253,71 @@ namespace Samples
 
         }
         //! [openorder]
+
+        public void printTagValueList(List<TagValue> tagValueList, string listName) 
+        {
+            if (tagValueList != null && tagValueList.Count > 0) {
+                Console.Write("\t");
+                Console.Write(listName);
+                Console.Write(":{");
+                foreach (TagValue tagValue in tagValueList) 
+                {
+                    Console.Write(tagValue.Tag + "=" + tagValue.Value + ", ");
+                 }
+                Console.WriteLine("}");
+            }
+        }
+
+        public void printConditions(List<OrderCondition> conditions) 
+        {
+            if (conditions != null && conditions.Count > 0)
+            {
+                Console.Write("\tConditions:{");
+                foreach (OrderCondition orderCondition in conditions)
+                {
+                    Console.Write(orderCondition.ToString() + "; ");
+                }
+                Console.WriteLine("}");
+            }
+        }
+
+        public void printSoftDollarTier(SoftDollarTier softDollarTier) 
+        {
+            Console.WriteLine("\tSoftDollarTier:{name=" + softDollarTier.Name + ", val=" + softDollarTier.Value + ", displayName=" + softDollarTier.DisplayName + "}");
+        }
+
+        public void printDeltaNeutralContract(DeltaNeutralContract deltaNeutralContract) 
+        {
+            Console.WriteLine("\tDeltaNeutralContract: {conid=" + Util.IntMaxString(deltaNeutralContract.ConId) + ", delta=" + Util.DoubleMaxString(deltaNeutralContract.Delta) + 
+                ", price=" + Util.DoubleMaxString(deltaNeutralContract.Price) + "}");
+        }
+
+        public void printComboLegs(List<ComboLeg> comboLegList)
+        {
+            if (comboLegList != null && comboLegList.Count > 0)
+            {
+                Console.Write("\tComboLegs:{");
+                foreach (ComboLeg comboLeg in comboLegList)
+                {
+                Console.Write("conId: " + Util.IntMaxString(comboLeg.ConId) + ", action: " + comboLeg.Action + ", ratio: " + Util.IntMaxString(comboLeg.Ratio) + 
+                    ", exchange: " + comboLeg.Exchange + "; ");
+                }
+                Console.WriteLine("}");
+            }
+        }
+
+        public void printOrderComboLegs(List<OrderComboLeg> orderComboLegList) 
+        {
+            if (orderComboLegList != null && orderComboLegList.Count > 0)
+            {
+                Console.Write("\tOrderComboLegs:{");
+                foreach (OrderComboLeg orderComboLeg in orderComboLegList)
+                {
+                    Console.Write("price: " + Util.DoubleMaxString(orderComboLeg.Price) + "; ");
+                }
+                Console.WriteLine("}");
+            }
+        }
 
         public void printOrderAllocationsList(List<OrderAllocation> orderAllocationList)
         {
@@ -980,5 +1054,15 @@ namespace Samples
             Console.WriteLine("Current Time In Millis " + timeInMillis + " : " + timeInMillisStr + "\n");
         }
         //! [currentTimeInMillis]
+
+        /**
+         * Protobuf
+         */
+        public virtual void orderStatusProtoBuf(IBApi.protobuf.OrderStatus orderStatusProto) { }
+        public virtual void openOrderProtoBuf(IBApi.protobuf.OpenOrder openOrderProto) { }
+        public virtual void openOrdersEndProtoBuf(IBApi.protobuf.OpenOrdersEnd openOrdersEndProto) { }
+        public virtual void errorProtoBuf(IBApi.protobuf.ErrorMessage errorMessageProto) { }
+        public virtual void execDetailsProtoBuf(IBApi.protobuf.ExecutionDetails executionDetailsProto) { }
+        public virtual void execDetailsEndProtoBuf(IBApi.protobuf.ExecutionDetailsEnd executionDetailsEndProto) { }
     }
 }

@@ -960,7 +960,15 @@ public class EWrapperMsgGenerator {
             }
         }
 
-        
+        if (order.softDollarTier() != null) {
+            SoftDollarTier softDollarTier = order.softDollarTier();
+            sb.append(" softDollarTier={");
+            Util.appendNonEmptyString(sb, "name", softDollarTier.name());
+            Util.appendNonEmptyString(sb, "value", softDollarTier.value());
+            Util.appendNonEmptyString(sb, "displayName", softDollarTier.displayName());
+            sb.append("}");
+        }
+
         Util.appendNonEmptyString(sb, "autoCancelDate", order.autoCancelDate());
         Util.appendNonEmptyString(sb, "filledQuantity", order.filledQuantity().toString());
         Util.appendPositiveIntValue(sb, "refFuturesConId", order.refFuturesConId());

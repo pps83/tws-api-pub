@@ -16,10 +16,16 @@ namespace IBApi
         public const int FaGroups = 1;
         public const int FaAliases = 3;
         public const int MinVersion = 100;
-        public const int MaxVersion = MinServerVer.MIN_SERVER_ZERO_STRIKE;
+        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_PLACE_ORDER;
         public const int MaxMsgSize = 0x00FFFFFF;
 
         public const int PROTOBUF_MSG_ID = 200;
-        public static readonly List<OutgoingMessages> PROTOBUF_MSG_IDS = new List<OutgoingMessages> { OutgoingMessages.RequestExecutions };
+        public static readonly Dictionary<OutgoingMessages, int> PROTOBUF_MSG_IDS = new Dictionary<OutgoingMessages, int>()
+        {
+            { OutgoingMessages.RequestExecutions, MinServerVer.MIN_SERVER_VER_PROTOBUF },
+            { OutgoingMessages.PlaceOrder, MinServerVer.MIN_SERVER_VER_PROTOBUF_PLACE_ORDER },
+            { OutgoingMessages.CancelOrder, MinServerVer.MIN_SERVER_VER_PROTOBUF_PLACE_ORDER },
+            { OutgoingMessages.RequestGlobalCancel, MinServerVer.MIN_SERVER_VER_PROTOBUF_PLACE_ORDER }
+        };
     }
 }

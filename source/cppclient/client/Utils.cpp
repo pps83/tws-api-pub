@@ -4,6 +4,30 @@
 #include "StdAfx.h"
 #include "Utils.h"
 
+bool Utils::stringIsEmpty(std::string str) {
+    return str.empty();
+}
+
+bool Utils::isValidValue(int value) {
+    return value != UNSET_INTEGER;
+}
+
+bool Utils::isValidValue(long value) {
+    return value != UNSET_LONG;
+}
+
+bool Utils::isValidValue(long long value) {
+    return value != UNSET_LLONG;
+}
+
+bool Utils::isValidValue(double value) {
+    return value != UNSET_DOUBLE;
+}
+
+bool Utils::isValidValue(Decimal value) {
+    return value != UNSET_DECIMAL;
+}
+
 bool Utils::isPegBenchOrder(std::string orderType) {
     return orderType == "PEG BENCH" || orderType == "PEGBENCH";
 }

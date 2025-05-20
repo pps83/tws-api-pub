@@ -5,6 +5,13 @@
 #ifndef TWS_API_CLIENT_COMMONDEFS_H
 #define TWS_API_CLIENT_COMMONDEFS_H
 
+#include <cfloat>
+
+#define UNSET_INTEGER INT_MAX
+#define UNSET_DOUBLE DBL_MAX
+#define UNSET_LONG LONG_MAX
+#define UNSET_LLONG LLONG_MAX
+
 typedef long TickerId;
 typedef long OrderId;
 

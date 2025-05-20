@@ -28,8 +28,12 @@ from ibapi.orderdecoder import OrderDecoder
 from ibapi.contract import FundDistributionPolicyIndicator
 from ibapi.contract import FundAssetType
 from ibapi.ineligibility_reason import IneligibilityReason
-from ibapi.decoder_utils import *  # @UnusedWildImport
+from ibapi.decoder_utils import decodeContract, decodeOrder, decodeExecution, decodeOrderState
 
+from ibapi.protobuf.OrderStatus_pb2 import OrderStatus as OrderStatusProto
+from ibapi.protobuf.OpenOrder_pb2 import OpenOrder as OpenOrderProto
+from ibapi.protobuf.OpenOrdersEnd_pb2 import OpenOrdersEnd as OpenOrdersEndProto
+from ibapi.protobuf.ErrorMessage_pb2 import ErrorMessage as ErrorMessageProto
 from ibapi.protobuf.ExecutionDetails_pb2 import ExecutionDetails as ExecutionDetailsProto
 from ibapi.protobuf.ExecutionDetailsEnd_pb2 import ExecutionDetailsEnd as ExecutionDetailsEndProto
 
@@ -138,6 +142,26 @@ class Decoder(Object):
             mktCapPrice,
         )
 
+    def processOrderStatusMsgProtoBuf(self, protobuf):
+        orderStatusProto = OrderStatusProto()
+        orderStatusProto.ParseFromString(protobuf)
+
+        self.wrapper.orderStatusProtoBuf(orderStatusProto)
+
+        orderId = orderStatusProto.orderId if orderStatusProto.HasField('orderId') else UNSET_INTEGER
+        status = orderStatusProto.status if orderStatusProto.HasField('status') else ""
+        filled = orderStatusProto.filled if orderStatusProto.HasField('filled') else UNSET_DECIMAL
+        remaining = orderStatusProto.remaining if orderStatusProto.HasField('remaining') else UNSET_DECIMAL
+        avgFillPrice = orderStatusProto.avgFillPrice if orderStatusProto.HasField('avgFillPrice') else UNSET_DOUBLE
+        permId = orderStatusProto.permId if orderStatusProto.HasField('permId') else UNSET_LONG
+        parentId = orderStatusProto.parentId if orderStatusProto.HasField('parentId') else UNSET_INTEGER
+        lastFillPrice = orderStatusProto.lastFillPrice if orderStatusProto.HasField('lastFillPrice') else UNSET_DOUBLE
+        clientId = orderStatusProto.clientId if orderStatusProto.HasField('clientId') else UNSET_INTEGER
+        whyHeld = orderStatusProto.whyHeld if orderStatusProto.HasField('whyHeld') else ""
+        mktCapPrice = orderStatusProto.mktCapPrice if orderStatusProto.HasField('mktCapPrice') else UNSET_DOUBLE
+
+        self.wrapper.orderStatus(orderId, status, filled, remaining, avgFillPrice, permId, parentId, lastFillPrice, clientId, whyHeld, mktCapPrice)
+
     def processOpenOrder(self, fields):
         order = Order()
         contract = Contract()
@@ -239,6 +263,39 @@ class Decoder(Object):
         )
 
         self.wrapper.openOrder(order.orderId, contract, order, orderState)
+
+    def processOpenOrderMsgProtoBuf(self, protobuf):
+        openOrderProto = OpenOrderProto()
+        openOrderProto.ParseFromString(protobuf)
+
+        self.wrapper.openOrderProtoBuf(openOrderProto)
+
+        orderId = openOrderProto.orderId if openOrderProto.HasField('orderId') else 0
+
+        # decode contract fields
+        if not openOrderProto.HasField('contract'):
+            return
+        contract = decodeContract(openOrderProto.contract)
+
+        # decode order fields
+        if not openOrderProto.HasField('order'):
+            return
+        order = decodeOrder(openOrderProto.contract, openOrderProto.order)
+        
+        # decode order state fields
+        if not openOrderProto.HasField('orderState'):
+            return
+        orderState = decodeOrderState(openOrderProto.orderState)
+
+        self.wrapper.openOrder(orderId, contract, order, orderState);
+
+    def processOpenOrdersEndMsgProtoBuf(self, protobuf):
+        openOrdersEndProto = OpenOrdersEndProto()
+        openOrdersEndProto.ParseFromString(protobuf)
+
+        self.wrapper.openOrdersEndProtoBuf(openOrdersEndProto)
+
+        self.wrapper.openOrderEnd()
 
     def processPortfolioValueMsg(self, fields):
         version = decode(int, fields)
@@ -585,22 +642,27 @@ class Decoder(Object):
     def processExecutionDataEndMsgProtoBuf(self, protobuf):
         executionDetailsEndProto = ExecutionDetailsEndProto()
         executionDetailsEndProto.ParseFromString(protobuf)
+
+        self.wrapper.executionDetailsEndProtoBuf(executionDetailsEndProto)
+
         reqId = executionDetailsEndProto.reqId if executionDetailsEndProto.HasField('reqId') else 0
+
         self.wrapper.execDetailsEnd(reqId)
 
     def processExecutionDataMsgProtoBuf(self, protobuf):
         executionDetailsProto = ExecutionDetailsProto()
         executionDetailsProto.ParseFromString(protobuf)
+
+        self.wrapper.executionDetailsProtoBuf(executionDetailsProto)
+
         reqId = executionDetailsProto.reqId if executionDetailsProto.HasField('reqId') else 0
 
         # decode contract fields
-        contract = Contract()
         if not executionDetailsProto.HasField('contract'):
             return
         contract = decodeContract(executionDetailsProto.contract)
 
         # decode execution fields
-        execution = Execution()
         if not executionDetailsProto.HasField('execution'):
             return
         execution = decodeExecution(executionDetailsProto.execution)
@@ -1388,6 +1450,20 @@ class Decoder(Object):
 
         self.wrapper.error(reqId, errorTime, errorCode, errorString, advancedOrderRejectJson)
 
+    def processErrorMsgProtoBuf(self, protobuf):
+        errorMessageProto = ErrorMessageProto()
+        errorMessageProto.ParseFromString(protobuf)
+
+        self.wrapper.errorProtoBuf(errorMessageProto)
+
+        reqId = errorMessageProto.id if errorMessageProto.HasField('id') else 0
+        errorCode = errorMessageProto.errorCode if errorMessageProto.HasField('errorCode') else 0
+        errorMsg = errorMessageProto.errorMsg if errorMessageProto.HasField('errorMsg') else ""
+        advancedOrderRejectJson = errorMessageProto.advancedOrderRejectJson if errorMessageProto.HasField('advancedOrderRejectJson') else ""
+        errorTime = errorMessageProto.errorTime if errorMessageProto.HasField('errorTime') else 0
+
+        self.wrapper.error(reqId, errorTime, errorCode, errorMsg, advancedOrderRejectJson)
+
     ######################################################################
 
     def readLastTradeDate(self, fields, contract: ContractDetails, isBond: bool):
@@ -1626,6 +1702,10 @@ class Decoder(Object):
     }
 
     msgId2handleInfoProtoBuf = {
+        IN.ORDER_STATUS: HandleInfo(proc=processOrderStatusMsgProtoBuf),
+        IN.ERR_MSG: HandleInfo(proc=processErrorMsgProtoBuf),
+        IN.OPEN_ORDER: HandleInfo(proc=processOpenOrderMsgProtoBuf),
         IN.EXECUTION_DATA: HandleInfo(proc=processExecutionDataMsgProtoBuf),
+        IN.OPEN_ORDER_END: HandleInfo(proc=processOpenOrdersEndMsgProtoBuf),
         IN.EXECUTION_DATA_END: HandleInfo(proc=processExecutionDataEndMsgProtoBuf),
     }

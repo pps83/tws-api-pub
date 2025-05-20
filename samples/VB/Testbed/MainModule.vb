@@ -784,10 +784,26 @@ Module MainModule
         executionFilter1.LastNDays = 7
         client.reqExecutions(10001, executionFilter1)
         Dim executionFilter2 As IBApi.ExecutionFilter = New IBApi.ExecutionFilter()
-        Dim specificDates As List(Of Integer) = New List(Of Integer) From {20250307, 20250312}
-        executionFilter2.SpecificDates = specificDates
+        Dim specificDates1 As List(Of Integer) = New List(Of Integer) From {20250307, 20250312}
+        executionFilter2.SpecificDates = specificDates1
         client.reqExecutions(10002, executionFilter2)
         '! [reqexecutions]
+
+        '! [reqexecutions_protobuf]
+        Dim executionFilterProto1 As New IBApi.protobuf.ExecutionFilter()
+        executionFilterProto1.LastNDays = 7
+        Dim executionRequestProto1 As New IBApi.protobuf.ExecutionRequest()
+        executionRequestProto1.ReqId = 10003
+        executionRequestProto1.ExecutionFilter = executionFilterProto1
+        client.reqExecutionsProtoBuf(executionRequestProto1)
+        Dim executionFilterProto2 As New IBApi.protobuf.ExecutionFilter()
+        Dim specificDates2 As List(Of Integer) = New List(Of Integer) From {20250512, 20250513, 20250514}
+        executionFilterProto2.SpecificDates.AddRange(specificDates2)
+        Dim executionRequestProto2 As New IBApi.protobuf.ExecutionRequest()
+        executionRequestProto2.ReqId = 10004
+        executionRequestProto2.ExecutionFilter = executionFilterProto2
+        client.reqExecutionsProtoBuf(executionRequestProto2)
+        '! [reqexecutions_protobuf]
 
         '! [reqcompletedorders]
         client.reqCompletedOrders(False)

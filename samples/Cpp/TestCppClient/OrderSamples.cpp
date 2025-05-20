@@ -6,7 +6,7 @@
 #include "OrderCancel.h"
 #include "OrderSamples.h"
 #include "PriceCondition.h"
-#include "executioncondition.h"
+#include "ExecutionCondition.h"
 #include "MarginCondition.h"
 #include "PercentChangeCondition.h"
 #include "TimeCondition.h"
@@ -911,7 +911,7 @@ Order OrderSamples::WhatIfLimitOrder(std::string action, Decimal quantity, doubl
 	return order;
 }
 
-OrderCondition* OrderSamples::Price_Condition(int conId, std::string exchange, double price, bool isMore, bool isConjunction){
+OrderCondition* OrderSamples::Price_Condition(int conId, std::string exchange, double price, PriceCondition::Method triggerMethod, bool isMore, bool isConjunction){
 	//! [price_condition]
 	//Conditions have to be created via the OrderCondition.Create 
 	PriceCondition* priceCondition = dynamic_cast<PriceCondition *>(OrderCondition::create(OrderCondition::OrderConditionType::Price));
@@ -925,6 +925,7 @@ OrderCondition* OrderSamples::Price_Condition(int conId, std::string exchange, d
 	priceCondition->price(price);
 	//AND | OR next condition (will be ignored if no more conditions are added)
 	priceCondition->conjunctionConnection(isConjunction);
+	priceCondition->triggerMethod(triggerMethod);
 	//! [price_condition]
 	return dynamic_cast<OrderCondition *>(priceCondition);
 }

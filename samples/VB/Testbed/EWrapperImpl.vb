@@ -869,6 +869,33 @@ Namespace Samples
         End Sub
         '! [currenttimeinmillis]
 
+
+        '! [protobuf]
+        Public Sub orderStatusProtoBuf(orderStatusProto As IBApi.protobuf.OrderStatus) Implements IBApi.EWrapper.orderStatusProtoBuf
+
+        End Sub
+
+        Public Sub openOrderProtoBuf(openOrderProto As IBApi.protobuf.OpenOrder) Implements IBApi.EWrapper.openOrderProtoBuf
+
+        End Sub
+
+        Public Sub openOrdersEndProtoBuf(openOrdersEndProto As IBApi.protobuf.OpenOrdersEnd) Implements IBApi.EWrapper.openOrdersEndProtoBuf
+
+        End Sub
+
+        Public Sub errorMessageProtoBuf(errorMessageProto As IBApi.protobuf.ErrorMessage) Implements IBApi.EWrapper.errorProtoBuf
+
+        End Sub
+
+        Public Sub executionDetailsProtoBuf(executionDetailsProto As IBApi.protobuf.ExecutionDetails) Implements IBApi.EWrapper.execDetailsProtoBuf
+
+        End Sub
+
+        Public Sub executionDetailsEndProtoBuf(executionDetailsEndProto As IBApi.protobuf.ExecutionDetailsEnd) Implements IBApi.EWrapper.execDetailsEndProtoBuf
+
+        End Sub
+        '! [protobuf]
+
     End Class
 
 End Namespace

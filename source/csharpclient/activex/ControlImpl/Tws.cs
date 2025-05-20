@@ -2262,6 +2262,16 @@ namespace TWSLib
                 sc.Post(state => t_currentTimeInMillis(timeInMillis.ToString("G")), null);
         }
 
+        /**
+         * Protobuf
+         */
+        void EWrapper.orderStatusProtoBuf(IBApi.protobuf.OrderStatus orderStatusProto) { }
+        void EWrapper.openOrderProtoBuf(IBApi.protobuf.OpenOrder openOrderProto) { }
+        void EWrapper.openOrdersEndProtoBuf(IBApi.protobuf.OpenOrdersEnd openOrdersEnd) { }
+        void EWrapper.errorProtoBuf(IBApi.protobuf.ErrorMessage errorMessageProto) { }
+        void EWrapper.execDetailsProtoBuf(IBApi.protobuf.ExecutionDetails executionDetailsProto) { }
+        void EWrapper.execDetailsEndProtoBuf(IBApi.protobuf.ExecutionDetailsEnd executionDetailsEndProto) { }
+
         #endregion
 
         List<ComboLeg> comboLegs = new List<ComboLeg>();

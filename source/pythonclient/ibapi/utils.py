@@ -154,6 +154,17 @@ def ExerciseStaticMethods(klass):
             print(var())
             print()
 
+def isValidFloatValue(val: float) -> bool:
+	return val != UNSET_DOUBLE
+
+def isValidIntValue(val: int) -> bool:
+    return val != UNSET_INTEGER
+
+def isValidLongValue(val: int) -> bool:
+    return val != UNSET_LONG
+
+def isValidDecimalValue(val: Decimal) -> bool:
+    return val != UNSET_DECIMAL
 
 def floatMaxString(val: float):
     if val is None:
@@ -176,6 +187,7 @@ def isAsciiPrintable(val):
 
 
 def decimalMaxString(val: Decimal):
+    val = Decimal(val)
     return f"{val:f}" if val != UNSET_DECIMAL else ""
 
 

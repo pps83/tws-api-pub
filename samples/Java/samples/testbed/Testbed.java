@@ -13,6 +13,8 @@ import samples.testbed.orders.OrderSamples;
 import samples.testbed.scanner.ScannerSubscriptionSamples;
 
 import com.ib.client.Types.FADataType;
+import com.ib.client.protobuf.ExecutionFilterProto;
+import com.ib.client.protobuf.ExecutionRequestProto;
 
 public class Testbed {
 
@@ -196,6 +198,21 @@ public class Testbed {
         executionFilter2.specificDates(Arrays.asList(20250221, 20250220));
         client.reqExecutions(10002, executionFilter2);
         //! [reqexecutions]
+
+        //! [reqexecutions_protobuf]
+        ExecutionFilterProto.ExecutionFilter.Builder executionFilterBuilder1 = ExecutionFilterProto.ExecutionFilter.newBuilder();
+        executionFilterBuilder1.setLastNDays(7);
+        ExecutionRequestProto.ExecutionRequest.Builder executionRequestBuilder1 = ExecutionRequestProto.ExecutionRequest.newBuilder();
+        executionRequestBuilder1.setReqId(10003);
+        executionRequestBuilder1.setExecutionFilter(executionFilterBuilder1.build());
+        client.reqExecutionsProtoBuf(executionRequestBuilder1.build());
+        ExecutionFilterProto.ExecutionFilter.Builder executionFilterBuilder2 = ExecutionFilterProto.ExecutionFilter.newBuilder();
+        executionFilterBuilder2.addAllSpecificDates(Arrays.asList(20250512, 20250513, 20250514));
+        ExecutionRequestProto.ExecutionRequest.Builder executionRequestBuilder2 = ExecutionRequestProto.ExecutionRequest.newBuilder();
+        executionRequestBuilder2.setReqId(10004);
+        executionRequestBuilder2.setExecutionFilter(executionFilterBuilder2.build());
+        client.reqExecutionsProtoBuf(executionRequestBuilder2.build());
+        //! [reqexecutions_protobuf]
 
 		int cancelID = nextOrderId -1;
 		//! [cancelorder]

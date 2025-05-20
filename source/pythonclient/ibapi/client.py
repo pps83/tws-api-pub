@@ -141,10 +141,14 @@ from ibapi.utils import (
 from ibapi.errors import INVALID_SYMBOL
 from ibapi.utils import isAsciiPrintable
 from ibapi.common import PROTOBUF_MSG_ID
+from ibapi.client_utils import createExecutionRequestProto, createPlaceOrderRequestProto, createCancelOrderRequestProto, createGlobalCancelRequestProto
 
 from ibapi.protobuf.ComboLeg_pb2 import ComboLeg as ComboLegProto
 from ibapi.protobuf.ExecutionFilter_pb2 import ExecutionFilter as ExecutionFilterProto
 from ibapi.protobuf.ExecutionRequest_pb2 import ExecutionRequest as ExecutionRequestProto
+from ibapi.protobuf.PlaceOrderRequest_pb2 import PlaceOrderRequest as PlaceOrderRequestProto
+from ibapi.protobuf.CancelOrderRequest_pb2 import CancelOrderRequest as CancelOrderRequestProto
+from ibapi.protobuf.GlobalCancelRequest_pb2 import GlobalCancelRequest as GlobalCancelRequestProto
 
 # TODO: use pylint
 
@@ -236,7 +240,8 @@ class EClient(object):
             )
 
     def useProtoBuf(self, msgId: int) -> bool:
-        return self.serverVersion() >= MIN_SERVER_VER_PROTOBUF and msgId in PROTOBUF_MSG_IDS
+        unifiedVersion = PROTOBUF_MSG_IDS.get(msgId)
+        return unifiedVersion is not None and unifiedVersion <= self.serverVersion()
 
     def startApi(self):
         """Initiates the message exchange between the client application and
@@ -1236,6 +1241,11 @@ class EClient(object):
         order:Order - This structure contains the details of tradedhe order.
             Note: Each client MUST connect with a unique clientId."""
 
+        if (self.useProtoBuf(OUT.PLACE_ORDER)):
+            placeOrderRequestProto = createPlaceOrderRequestProto(orderId, contract, order)
+            self.placeOrderProtoBuf(placeOrderRequestProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -2166,11 +2176,21 @@ class EClient(object):
 
         self.sendMsg(OUT.PLACE_ORDER, msg)
 
+    def placeOrderProtoBuf(self, placeOrderRequestProto: PlaceOrderRequestProto):
+        serializedString = placeOrderRequestProto.SerializeToString()
+
+        self.sendMsgProtoBuf(OUT.PLACE_ORDER + PROTOBUF_MSG_ID, serializedString)
+
     def cancelOrder(self, orderId: OrderId, orderCancel: OrderCancel):
         """Call this function to cancel an order.
 
         orderId:OrderId - The order ID that was specified previously in the call
             to placeOrder()"""
+
+        if (self.useProtoBuf(OUT.CANCEL_ORDER)):
+            cancelOrderRequestProto = createCancelOrderRequestProto(orderId, orderCancel)
+            self.cancelOrderProtoBuf(cancelOrderRequestProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -2229,6 +2249,11 @@ class EClient(object):
             return
 
         self.sendMsg(OUT.CANCEL_ORDER, msg)
+
+    def cancelOrderProtoBuf(self, cancelOrderRequestProto: CancelOrderRequestProto):
+        serializedString = cancelOrderRequestProto.SerializeToString()
+
+        self.sendMsgProtoBuf(OUT.CANCEL_ORDER + PROTOBUF_MSG_ID, serializedString)
 
     def reqOpenOrders(self):
         """Call this function to request the open orders that were
@@ -2306,6 +2331,11 @@ class EClient(object):
         If the order was created in TWS, it also gets canceled. If the order
         was initiated in the API, it also gets canceled."""
 
+        if (self.useProtoBuf(OUT.REQ_GLOBAL_CANCEL)):
+            globalCancelRequestProto = createGlobalCancelRequestProto(orderCancel)
+            self.reqGlobalCancelProtoBuf(globalCancelRequestProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -2341,6 +2371,11 @@ class EClient(object):
             return
 
         self.sendMsg(OUT.REQ_GLOBAL_CANCEL, msg)
+
+    def reqGlobalCancelProtoBuf(self, globalCancelRequestProto: GlobalCancelRequestProto):
+        serializedString = globalCancelRequestProto.SerializeToString()
+
+        self.sendMsgProtoBuf(OUT.REQ_GLOBAL_CANCEL + PROTOBUF_MSG_ID, serializedString)
 
     def reqIds(self, numIds: int):
         """Call this function to request from TWS the next valid ID that
@@ -2793,11 +2828,9 @@ class EClient(object):
 
         NOTE: Time format must be 'yyyymmdd-hh:mm:ss' Eg: '20030702-14:55'"""
         if (self.useProtoBuf(OUT.REQ_EXECUTIONS)):
-            self.reqExecutionsProtoBuf(reqId, execFilter);
-        else:
-            self.reqExecutionsNonProtoBuf(reqId, execFilter);
-
-    def reqExecutionsNonProtoBuf(self, reqId: int, execFilter: ExecutionFilter):
+            executionRequestProto = createExecutionRequestProto(reqId, execFilter)
+            self.reqExecutionsProtoBuf(executionRequestProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -2868,33 +2901,7 @@ class EClient(object):
 
         self.sendMsg(OUT.REQ_EXECUTIONS, msg)
 
-    def reqExecutionsProtoBuf(self, reqId: int, execFilter: ExecutionFilter):
-        # execution filter
-        executionFilterProto = ExecutionFilterProto()
-        if execFilter.clientId != UNSET_INTEGER:
-            executionFilterProto.clientId = execFilter.clientId
-        if execFilter.acctCode:
-            executionFilterProto.acctCode = execFilter.acctCode
-        if execFilter.time:
-            executionFilterProto.time = execFilter.time
-        if execFilter.symbol:
-            executionFilterProto.symbol = execFilter.symbol
-        if execFilter.secType:
-            executionFilterProto.secType = execFilter.secType
-        if execFilter.exchange:
-            executionFilterProto.exchange = execFilter.exchange
-        if execFilter.side:
-            executionFilterProto.side = execFilter.side
-        if execFilter.lastNDays != UNSET_INTEGER:
-            executionFilterProto.lastNDays = execFilter.lastNDays
-        if execFilter.specificDates is not None:
-            executionFilterProto.specificDates.extend(execFilter.specificDates)
-
-        # execution request
-        executionRequestProto = ExecutionRequestProto()
-        if reqId != UNSET_INTEGER:
-            executionRequestProto.reqId = reqId
-        executionRequestProto.executionFilter.CopyFrom(executionFilterProto)
+    def reqExecutionsProtoBuf(self, executionRequestProto: ExecutionRequestProto):
         serializedString = executionRequestProto.SerializeToString()
 
         self.sendMsgProtoBuf(OUT.REQ_EXECUTIONS + PROTOBUF_MSG_ID, serializedString)

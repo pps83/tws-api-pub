@@ -111,4 +111,14 @@ virtual void historicalSchedule(int reqId, const std::string& startDateTime, con
 virtual void userInfo(int reqId, const std::string& whiteBrandingId) EWRAPPER_VIRTUAL_IMPL;
 virtual void currentTimeInMillis(time_t timeInMillis) EWRAPPER_VIRTUAL_IMPL;
 
+// protobuf
+#if !defined(USE_WIN_DLL)
+virtual void execDetailsProtoBuf(const protobuf::ExecutionDetails& executionDetailsProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void execDetailsEndProtoBuf(const protobuf::ExecutionDetailsEnd& executionDetailsEndProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void orderStatusProtoBuf(const protobuf::OrderStatus& orderStatusProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void openOrderProtoBuf(const protobuf::OpenOrder& openOrderProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void openOrdersEndProtoBuf(const protobuf::OpenOrdersEnd& openOrderEndProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void errorProtoBuf(const protobuf::ErrorMessage& errorProto) EWRAPPER_VIRTUAL_IMPL;
+#endif
+
 #undef EWRAPPER_VIRTUAL_IMPL

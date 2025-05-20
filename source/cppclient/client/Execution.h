@@ -8,6 +8,7 @@
 #include <list>  
 #include <string>
 #include "Decimal.h"
+#include "CommonDefs.h"
 
 struct Execution
 {

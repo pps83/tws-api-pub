@@ -28,6 +28,7 @@
     <Compile Include="const.py" />
     <Compile Include="contract.py" />
     <Compile Include="decoder.py" />
+    <Compile Include="client_utils.py" />
     <Compile Include="decoder_utils.py" />
     <Compile Include="enum_implem.py" />
     <Compile Include="errors.py" />

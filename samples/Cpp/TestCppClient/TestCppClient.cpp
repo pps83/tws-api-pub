@@ -16,7 +16,7 @@
 #include "OrderSamples.h"
 #include "ScannerSubscription.h"
 #include "ScannerSubscriptionSamples.h"
-#include "executioncondition.h"
+#include "ExecutionCondition.h"
 #include "PriceCondition.h"
 #include "MarginCondition.h"
 #include "PercentChangeCondition.h"
@@ -885,9 +885,27 @@ void TestCppClient::orderOperations()
 	executionFilter1.m_lastNDays = 7;
 	m_pClient->reqExecutions(10001, executionFilter1);
 	ExecutionFilter executionFilter2;
-	/executionFilter2.m_specificDates = {20250303, 20250302};
+	executionFilter2.m_specificDates = {20250303, 20250302};
 	m_pClient->reqExecutions(10002, executionFilter2);
 	//! [reqexecutions]
+
+	//! [reqexecutions_protobuf]
+#if !defined(USE_WIN_DLL)
+	protobuf::ExecutionRequest executionRequestProto1;
+	executionRequestProto1.set_reqid(10003);
+	protobuf::ExecutionFilter* executionFilterProto1 = executionRequestProto1.mutable_executionfilter();
+	executionFilterProto1->set_lastndays(7);
+	m_pClient->reqExecutionsProtoBuf(executionRequestProto1);
+
+	protobuf::ExecutionRequest executionRequestProto2;
+	executionRequestProto2.set_reqid(10004);
+	protobuf::ExecutionFilter* executionFilterProto2 = executionRequestProto2.mutable_executionfilter();
+	executionFilterProto2->add_specificdates(20250514);
+	executionFilterProto2->add_specificdates(20250513);
+	executionFilterProto2->add_specificdates(20250512);
+	m_pClient->reqExecutionsProtoBuf(executionRequestProto2);
+#endif
+	//! [reqexecutions_protobuf]
 
 	//! [reqcompletedorders]
 	m_pClient->reqCompletedOrders(false);
@@ -968,7 +986,7 @@ void TestCppClient::conditionSamples()
 	//! [order_conditioning_activate]
 	Order lmt = OrderSamples::LimitOrder("BUY", DecimalFunctions::stringToDecimal("100"), 10);
 	//Order will become active if conditioning criteria is met
-	PriceCondition* priceCondition = dynamic_cast<PriceCondition *>(OrderSamples::Price_Condition(208813720, "SMART", 600, false, false));
+	PriceCondition* priceCondition = dynamic_cast<PriceCondition *>(OrderSamples::Price_Condition(8314, "SMART", 600, PriceCondition::Method::BidAsk, true, false));
 	ExecutionCondition* execCondition = dynamic_cast<ExecutionCondition *>(OrderSamples::Execution_Condition("EUR.USD", "CASH", "IDEALPRO", true));
 	MarginCondition* marginCondition = dynamic_cast<MarginCondition *>(OrderSamples::Margin_Condition(30, true, false));
 	PercentChangeCondition* pctChangeCondition = dynamic_cast<PercentChangeCondition *>(OrderSamples::Percent_Change_Condition(15.0, 208813720, "SMART", true, true));
@@ -989,7 +1007,7 @@ void TestCppClient::conditionSamples()
 	Order lmt2 = OrderSamples::LimitOrder("BUY", DecimalFunctions::stringToDecimal("100"), 20);
 	//The active order will be cancelled if conditioning criteria is met
 	lmt2.conditionsCancelOrder = true;
-	PriceCondition* priceCondition2 = dynamic_cast<PriceCondition *>(OrderSamples::Price_Condition(208813720, "SMART", 600, false, false));
+	PriceCondition* priceCondition2 = dynamic_cast<PriceCondition *>(OrderSamples::Price_Condition(208813720, "SMART", 600, PriceCondition::Method::BidAsk, false, false));
 	lmt2.conditions.push_back(std::shared_ptr<PriceCondition>(priceCondition2));
 	m_pClient->placeOrder(m_orderId++, ContractSamples::EuropeanStock(), lmt2);
 	//! [order_conditioning_cancel]
@@ -1650,9 +1668,16 @@ void TestCppClient::openOrder( OrderId orderId, const Contract& contract, const 
         order.faGroup.c_str(), order.faMethod.c_str(), order.customerAccount.c_str(), (order.professionalCustomer ? "true" : "false"), order.bondAccruedInterest.c_str(),
         (order.includeOvernight ? "true" : "false"), order.extOperator.c_str(), Utils::intMaxString(order.manualOrderIndicator).c_str(),
         order.submitter.c_str(), (order.imbalanceOnly ? "true" : "false"));
+	printTagValueList(order.algoParams, "AlgoParams");
+	printComboLegs(contract.comboLegs);
+	printOrderComboLegs(order.orderComboLegs);
+	printDeltaNeutralContract(contract.deltaNeutralContract);
+	printTagValueList(order.smartComboRoutingParams, "SmatComboRoutingParams");
+	printConditions(order.conditions);
+	printSoftDollarTier(order.softDollarTier);
 
 	if (order.whatIf) {
-		printf("WhatIf. InitMarginBefore: %s, MaintMarginBefore: %s, EquityWithLoanBefore: %s, "
+		printf("WhatIf. Status: %s, InitMarginBefore: %s, MaintMarginBefore: %s, EquityWithLoanBefore: %s, "
 			"InitMarginChange: %s, MaintMarginChange: %s, EquityWithLoanChange: %s, "
 			"InitMarginAfter: %s, MaintMarginAfter: %s, EquityWithLoanAfter: %s, "
 			"CommissionAndFees: %s, MinCommissionAndFees: %s, MaxCommissionAndFees: %s, "
@@ -1660,7 +1685,7 @@ void TestCppClient::openOrder( OrderId orderId, const Contract& contract, const 
 			"InitMarginBeforeOutsideRTH: %s, MaintMarginBeforeOutsideRTH: %s, EquityWithLoanBeforeOutsideRTH: %s, "
 			"InitMarginChangeOutsideRTH: %s, MaintMarginChangeOutsideRTH: %s, EquityWithLoanChangeOutsideRTH: %s, "
 			"InitMarginAfterOutsideRTH: %s, MaintMarginAfterOutsideRTH: %s, EquityWithLoanAfterOutsideRTH: %s, "
-			"SuggestedSize: %s, RejectReason: %s, WarningText: %s\n",
+			"SuggestedSize: %s, RejectReason: %s, WarningText: %s\n", orderState.status.c_str(),
 			orderState.initMarginBefore.c_str(), orderState.maintMarginBefore.c_str(), orderState.equityWithLoanBefore.c_str(),
 			orderState.initMarginChange.c_str(), orderState.maintMarginChange.c_str(), orderState.equityWithLoanChange.c_str(),
 			orderState.initMarginAfter.c_str(), orderState.maintMarginAfter.c_str(), orderState.equityWithLoanAfter.c_str(),
@@ -1827,6 +1852,63 @@ void TestCppClient::printContractDetailsSecIdList(const TagValueListSPtr &secIdL
 		for (size_t i = 0; i < secIdListCount; ++i) {
 			const TagValue* tagValue = ((*secIdList)[i]).get();
 			printf("%s=%s;",tagValue->tag.c_str(), tagValue->value.c_str());
+		}
+		printf("}\n");
+	}
+}
+
+void TestCppClient::printTagValueList(const TagValueListSPtr& tagValueList, std::string listName) {
+	const size_t tagValueListCount = tagValueList.get() ? tagValueList->size() : 0;
+	if (tagValueListCount > 0) {
+		printf("\t");
+		printf("%s", listName.c_str());
+		printf(":{");
+		for (size_t i = 0; i < tagValueListCount; ++i) {
+			const TagValue* tagValue = ((*tagValueList)[i]).get();
+			printf("%s=%s;", tagValue->tag.c_str(), tagValue->value.c_str());
+		}
+		printf("}\n");
+	}
+}
+
+void TestCppClient::printConditions(const std::vector<std::shared_ptr<OrderCondition>> conditions) {
+	const size_t conditionsCount = conditions.size();
+	if (conditionsCount > 0) {
+		printf("\tConditions:{");
+		for (size_t i = 0; i < conditionsCount; ++i) {
+			std::string conditionStr = conditions.at(i).get()->toString();
+			printf("%s; ", conditionStr.c_str());
+		}
+		printf("}\n");
+	}
+}
+
+void TestCppClient::printSoftDollarTier(const SoftDollarTier& softDollarTier) {
+	printf("\tSoftDollarTier:{name=%s, val=%s, displayName=%s}\n", softDollarTier.name().c_str(), softDollarTier.val().c_str(), softDollarTier.displayName().c_str());
+}
+
+void TestCppClient::printDeltaNeutralContract(DeltaNeutralContract* deltaNeutralContract) {
+	printf("\tDeltaNeutralContract:{conid=%s, delta=%s, price=%s}\n", Utils::intMaxString(deltaNeutralContract->conId).c_str(), Utils::doubleMaxString(deltaNeutralContract->delta).c_str(), Utils::doubleMaxString(deltaNeutralContract->price).c_str());
+}
+
+void TestCppClient::printComboLegs(const Contract::ComboLegListSPtr& comboLegList) {
+	const size_t comboLegListCount = comboLegList.get() ? comboLegList->size() : 0;
+	if (comboLegListCount > 0) {
+		printf("\tComboLegs:{");
+		for (size_t i = 0; i < comboLegListCount; ++i) {
+			const ComboLeg* comboLeg = ((*comboLegList)[i]).get();
+			printf("conId:%s, action:%s, ratio:%s, exchange:%s; ", Utils::intMaxString(comboLeg->conId).c_str(), comboLeg->action.c_str(), Utils::intMaxString(comboLeg->ratio).c_str(), comboLeg->exchange.c_str());
+		}
+		printf("}\n");
+	}
+}
+void TestCppClient::printOrderComboLegs(const Order::OrderComboLegListSPtr& orderComboLegList) {
+	const size_t orderComboLegListCount = orderComboLegList.get() ? orderComboLegList->size() : 0;
+	if (orderComboLegListCount > 0) {
+		printf("\tOrderComboLegs:{");
+		for (size_t i = 0; i < orderComboLegListCount; ++i) {
+			const OrderComboLeg* orderComboLeg = ((*orderComboLegList)[i]).get();
+			printf("price:%s; ", Utils::doubleMaxString(orderComboLeg->price).c_str());
 		}
 		printf("}\n");
 	}
@@ -2466,3 +2548,13 @@ void TestCppClient::currentTimeInMillis(time_t timeInMillis) {
 	printf("The current date/time in millis is %llu : %s.%03llu\n", static_cast<unsigned long long>(timeInMillis), currentTimeInMillis, static_cast<unsigned long long>(millis));
 }
 //! [currenttimeinmillis]
+
+// protobuf
+#if !defined(USE_WIN_DLL)
+void TestCppClient::execDetailsProtoBuf(const protobuf::ExecutionDetails& executionDetailsProto) {}
+void TestCppClient::execDetailsEndProtoBuf(const protobuf::ExecutionDetailsEnd& executionDetailsEndProto) {}
+void TestCppClient::orderStatusProtoBuf(const protobuf::OrderStatus& orderStatusProto) {}
+void TestCppClient::openOrderProtoBuf(const protobuf::OpenOrder& openOrderProto) {}
+void TestCppClient::openOrdersEndProtoBuf(const protobuf::OpenOrdersEnd& openOrderEndProto) {}
+void TestCppClient::errorProtoBuf(const protobuf::ErrorMessage& errorProto) {}
+#endif

@@ -20,8 +20,12 @@ import java.util.Set;
 import com.ib.client.Types.FundAssetType;
 import com.ib.client.Types.FundDistributionPolicyIndicator;
 import com.ib.client.Types.SecType;
+import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
+import com.ib.client.protobuf.OpenOrderProto;
+import com.ib.client.protobuf.OpenOrdersEndProto;
+import com.ib.client.protobuf.OrderStatusProto;
 
 class EDecoder implements ObjectInput {
     // incoming msg id's
@@ -182,358 +186,377 @@ class EDecoder implements ObjectInput {
             useProtoBuf = true;
             msgId -= EClient.PROTOBUF_MSG_ID;
         }
-
-        switch( msgId) {
-            case END_CONN:
-                return 0;
-                
-            case TICK_PRICE:
-                processTickPriceMsg();
-                break;
-
-            case TICK_SIZE:
-                processTickSizeMsg();
-                break;
-
-            case POSITION:
-                processPositionMsg();
-                break;
-
-            case POSITION_END:
-                processPositionEndMsg();
-                break;
-
-            case ACCOUNT_SUMMARY:
-                processAccountSummaryMsg();
-                break;
-
-            case ACCOUNT_SUMMARY_END:
-                processAccountSummaryEndMsg();
-                break;
-
-            case TICK_OPTION_COMPUTATION:
-                processTickOptionComputationMsg();
-            	break;
-
-            case TICK_GENERIC:
-                processTickGenericMsg();
-                break;
-
-            case TICK_STRING:
-                processTickStringMsg();
-                break;
-
-            case TICK_EFP:
-                processTickEFPMsg();
-                break;
-
-            case ORDER_STATUS:
-                processOrderStatusMsg();
-                break;
-
-            case ACCT_VALUE:
-                processAcctValueMsg();
-                break;
-
-            case PORTFOLIO_VALUE:
-                processPortfolioValueMsg();
-                break;
-
-            case ACCT_UPDATE_TIME:
-                processAcctUpdateTimeMsg();
-                break;
-
-            case ERR_MSG:
-                processErrMsgMsg();
-                break;
-
-            case OPEN_ORDER:
-                processOpenOrderMsg();
-                break;
-
-            case NEXT_VALID_ID:
-                processNextValidIdMsg();
-                break;
-
-            case SCANNER_DATA:
-                processScannerDataMsg();
-                break;
-
-            case CONTRACT_DATA:
-                processContractDataMsg();
-                break;
-           
-            case BOND_CONTRACT_DATA:
-                processBondContractDataMsg();
-                break;
-            
-            case EXECUTION_DATA:
-                if (useProtoBuf) {
+        
+        if (useProtoBuf) {
+            switch( msgId) {
+                case ORDER_STATUS:
+                    processOrderStatusMsgProtoBuf();
+                    break;
+                case ERR_MSG:
+                    processErrorMsgProtoBuf();
+                    break;
+                case OPEN_ORDER:
+                    processOpenOrderMsgProtoBuf();
+                    break;
+                case EXECUTION_DATA:
                     processExecutionDataMsgProtoBuf();
-                } else {
-                    processExecutionDataMsg();
-                }
-                break;
-            
-            case MARKET_DEPTH:
-                processMarketDepthMsg();
-                break;
-            
-            case MARKET_DEPTH_L2:
-                processMarketDepthL2Msg();
-                break;
-            
-            case NEWS_BULLETINS:
-                processNewsBulletinsMsg();
-                break;
-            
-            case MANAGED_ACCTS:
-                processManagedAcctsMsg();
-                break;
-
-            case RECEIVE_FA:
-                processReceiveFaMsg();
-                break;
-            
-            case HISTORICAL_DATA:
-                processHistoricalDataMsg();
-                break;
-            
-            case SCANNER_PARAMETERS:
-                processScannerParametersMsg();
-                break;
-
-            case CURRENT_TIME:
-                processCurrentTimeMsg();
-                break;
-            
-            case REAL_TIME_BARS:
-                processRealTimeBarsMsg();
-                break;
-            
-            case FUNDAMENTAL_DATA:
-                processFundamentalDataMsg();
-                break;
-            
-            case CONTRACT_DATA_END:
-                processContractDataEndMsg();
-                break;
-            
-            case OPEN_ORDER_END:
-                processOpenOrderEndMsg();
-                break;
-            
-            case ACCT_DOWNLOAD_END:
-                processAcctDownloadEndMsg();
-                break;
-            
-            case EXECUTION_DATA_END:
-                if (useProtoBuf) {
+                    break;
+                case OPEN_ORDER_END:
+                    processOpenOrderEndMsgProtoBuf();
+                    break;
+                case EXECUTION_DATA_END:
                     processExecutionDataEndMsgProtoBuf();
-                } else {
-                    processExecutionDataEndMsg();
+                    break;
+                default: {
+                    m_EWrapper.error( EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.UNKNOWN_ID.code(), EClientErrors.UNKNOWN_ID.msg(), null);
+                    return 0;
                 }
-                break;
-            
-            case DELTA_NEUTRAL_VALIDATION:
-                processDeltaNeutralValidationMsg();
-                break;
-            
-            case TICK_SNAPSHOT_END:
-                processTickSnapshotEndMsg();
-                break;
-            
-            case MARKET_DATA_TYPE:
-                processMarketDataTypeMsg();
-                break;
-            
-            case COMMISSION_AND_FEES_REPORT:
-                processCommissionAndFeesReportMsg();
-                break;
-            
-            case VERIFY_MESSAGE_API:
-                processVerifyMessageApiMsg();
-                break;
-            
-            case VERIFY_COMPLETED:
-                processVerifyCompletedMsg();
-                break;
-            
-            case DISPLAY_GROUP_LIST:
-                processDisplayGroupListMsg();
-                break;
-            
-            case DISPLAY_GROUP_UPDATED:
-                processDisplayGroupUpdatedMsg();
-                break;
-            
-            case VERIFY_AND_AUTH_MESSAGE_API:
-                processVerifyAndAuthMessageMsg();
-                break;
-            
-            case VERIFY_AND_AUTH_COMPLETED:
-                processVerifyAndAuthCompletedMsg();
-                break;
-            
-            case POSITION_MULTI:
-                processPositionMultiMsg();
-                break;
-            
-            case POSITION_MULTI_END:
-                processPositionMultiEndMsg();
-                break;
-            
-            case ACCOUNT_UPDATE_MULTI:
-                processAccountUpdateMultiMsg();
-                break;
-            
-            case ACCOUNT_UPDATE_MULTI_END:
-                processAccountUpdateMultiEndMsg();
-                break;            
-            
-            case SECURITY_DEFINITION_OPTION_PARAMETER:
-            	processSecurityDefinitionOptionalParameterMsg();
-            	break;
-            	
-            case SECURITY_DEFINITION_OPTION_PARAMETER_END:
-            	processSecurityDefinitionOptionalParameterEndMsg();
-            	break;
-            	
-            case SOFT_DOLLAR_TIERS:
-            	processSoftDollarTiersMsg();
-            	break;
+            }
+        } else {
+            switch( msgId) {
+                case END_CONN:
+                    return 0;
 
-            case FAMILY_CODES:
-                processFamilyCodesMsg();
-                break;           	
-            	
-            case SMART_COMPONENTS:
-            	processSmartComponentsMsg();
-            	break;
-            	
-            case TICK_REQ_PARAMS:
-            	processTickReqParamsMsg();
-            	break;
+                case TICK_PRICE:
+                    processTickPriceMsg();
+                    break;
 
-            case SYMBOL_SAMPLES:
-                processSymbolSamplesMsg();
-                break;
+                case TICK_SIZE:
+                    processTickSizeMsg();
+                    break;
 
-            case MKT_DEPTH_EXCHANGES:
-                processMktDepthExchangesMsg();
-                break;
-                
-            case HEAD_TIMESTAMP:
-            	processHeadTimestampMsg();
-            	break;
+                case POSITION:
+                    processPositionMsg();
+                    break;
 
-            case TICK_NEWS:
-                processTickNewsMsg();
-                break;
+                case POSITION_END:
+                    processPositionEndMsg();
+                    break;
 
-            case NEWS_PROVIDERS:
-                processNewsProvidersMsg();
-                break;
+                case ACCOUNT_SUMMARY:
+                    processAccountSummaryMsg();
+                    break;
 
-            case NEWS_ARTICLE:
-                processNewsArticleMsg();
-                break;
+                case ACCOUNT_SUMMARY_END:
+                    processAccountSummaryEndMsg();
+                    break;
 
-            case HISTORICAL_NEWS:
-                processHistoricalNewsMsg();
-                break;
+                case TICK_OPTION_COMPUTATION:
+                    processTickOptionComputationMsg();
+                    break;
 
-            case HISTORICAL_NEWS_END:
-                processHistoricalNewsEndMsg();
-                break;
-                
-            case HISTOGRAM_DATA:
-            	processHistogramDataMsg();
-            	break;
-            	
-            case HISTORICAL_DATA_UPDATE:
-                processHistoricalDataUpdateMsg();
-                break;
+                case TICK_GENERIC:
+                    processTickGenericMsg();
+                    break;
 
-            case REROUTE_MKT_DATA_REQ:
-                processRerouteMktDataReq();
-                break;
+                case TICK_STRING:
+                    processTickStringMsg();
+                    break;
 
-            case REROUTE_MKT_DEPTH_REQ:
-                processRerouteMktDepthReq();
-                break;
+                case TICK_EFP:
+                    processTickEFPMsg();
+                    break;
 
-            case MARKET_RULE:
-                processMarketRuleMsg();
-                break;
-                
-            case PNL:
-            	processPnLMsg();
-            	break;
-            	
-            case PNL_SINGLE:
-            	processPnLSingleMsg();
-            	break;
-            	
-            case HISTORICAL_TICKS:
-                processHistoricalTicks();
-                break;
-                
-            case HISTORICAL_TICKS_BID_ASK:
-                processHistoricalTicksBidAsk();
-                break;
-                
-            case HISTORICAL_TICKS_LAST:
-                processHistoricalTicksLast();
-                break;
+                case ORDER_STATUS:
+                    processOrderStatusMsg();
+                    break;
 
-            case TICK_BY_TICK:
-                processTickByTickMsg();
-                break;
+                case ACCT_VALUE:
+                    processAcctValueMsg();
+                    break;
 
-            case ORDER_BOUND:
-                processOrderBoundMsg();
-                break;
+                case PORTFOLIO_VALUE:
+                    processPortfolioValueMsg();
+                    break;
 
-            case COMPLETED_ORDER:
-                processCompletedOrderMsg();
-                break;
+                case ACCT_UPDATE_TIME:
+                    processAcctUpdateTimeMsg();
+                    break;
 
-            case COMPLETED_ORDERS_END:
-                processCompletedOrdersEndMsg();
-                break;
+                case ERR_MSG:
+                    processErrorMsg();
+                    break;
 
-            case REPLACE_FA_END:
-                processReplaceFAEndMsg();
-                break;
-                
-            case WSH_META_DATA:
-            	processWshMetaData();
-            	break;
-            	
-            case WSH_EVENT_DATA:
-            	processWshEventData();
-            	break;
+                case OPEN_ORDER:
+                    processOpenOrderMsg();
+                    break;
 
-            case HISTORICAL_SCHEDULE:
-                processHistoricalSchedule();
-                break;
+                case NEXT_VALID_ID:
+                    processNextValidIdMsg();
+                    break;
 
-            case USER_INFO:
-                processUserInfo();
-                break;
+                case SCANNER_DATA:
+                    processScannerDataMsg();
+                    break;
 
-            case HISTORICAL_DATA_END:
-                processHistoricalDataEndMsg();
-                break;
+                case CONTRACT_DATA:
+                    processContractDataMsg();
+                    break;
 
-            case CURRENT_TIME_IN_MILLIS:
-                processCurrentTimeInMillisMsg();
-                break;
+                case BOND_CONTRACT_DATA:
+                    processBondContractDataMsg();
+                    break;
 
-            default: {
-                m_EWrapper.error( EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.UNKNOWN_ID.code(), EClientErrors.UNKNOWN_ID.msg(), null);
-                return 0;
+                case EXECUTION_DATA:
+                    processExecutionDataMsg();
+                    break;
+
+                case MARKET_DEPTH:
+                    processMarketDepthMsg();
+                    break;
+
+                case MARKET_DEPTH_L2:
+                    processMarketDepthL2Msg();
+                    break;
+
+                case NEWS_BULLETINS:
+                    processNewsBulletinsMsg();
+                    break;
+
+                case MANAGED_ACCTS:
+                    processManagedAcctsMsg();
+                    break;
+
+                case RECEIVE_FA:
+                    processReceiveFaMsg();
+                    break;
+
+                case HISTORICAL_DATA:
+                    processHistoricalDataMsg();
+                    break;
+
+                case SCANNER_PARAMETERS:
+                    processScannerParametersMsg();
+                    break;
+
+                case CURRENT_TIME:
+                    processCurrentTimeMsg();
+                    break;
+
+                case REAL_TIME_BARS:
+                    processRealTimeBarsMsg();
+                    break;
+
+                case FUNDAMENTAL_DATA:
+                    processFundamentalDataMsg();
+                    break;
+
+                case CONTRACT_DATA_END:
+                    processContractDataEndMsg();
+                    break;
+
+                case OPEN_ORDER_END:
+                    processOpenOrderEndMsg();
+                    break;
+
+                case ACCT_DOWNLOAD_END:
+                    processAcctDownloadEndMsg();
+                    break;
+
+                case EXECUTION_DATA_END:
+                    processExecutionDataEndMsg();
+                    break;
+
+                case DELTA_NEUTRAL_VALIDATION:
+                    processDeltaNeutralValidationMsg();
+                    break;
+
+                case TICK_SNAPSHOT_END:
+                    processTickSnapshotEndMsg();
+                    break;
+
+                case MARKET_DATA_TYPE:
+                    processMarketDataTypeMsg();
+                    break;
+
+                case COMMISSION_AND_FEES_REPORT:
+                    processCommissionAndFeesReportMsg();
+                    break;
+
+                case VERIFY_MESSAGE_API:
+                    processVerifyMessageApiMsg();
+                    break;
+
+                case VERIFY_COMPLETED:
+                    processVerifyCompletedMsg();
+                    break;
+
+                case DISPLAY_GROUP_LIST:
+                    processDisplayGroupListMsg();
+                    break;
+
+                case DISPLAY_GROUP_UPDATED:
+                    processDisplayGroupUpdatedMsg();
+                    break;
+
+                case VERIFY_AND_AUTH_MESSAGE_API:
+                    processVerifyAndAuthMessageMsg();
+                    break;
+
+                case VERIFY_AND_AUTH_COMPLETED:
+                    processVerifyAndAuthCompletedMsg();
+                    break;
+
+                case POSITION_MULTI:
+                    processPositionMultiMsg();
+                    break;
+
+                case POSITION_MULTI_END:
+                    processPositionMultiEndMsg();
+                    break;
+
+                case ACCOUNT_UPDATE_MULTI:
+                    processAccountUpdateMultiMsg();
+                    break;
+
+                case ACCOUNT_UPDATE_MULTI_END:
+                    processAccountUpdateMultiEndMsg();
+                    break;
+
+                case SECURITY_DEFINITION_OPTION_PARAMETER:
+                    processSecurityDefinitionOptionalParameterMsg();
+                    break;
+
+                case SECURITY_DEFINITION_OPTION_PARAMETER_END:
+                    processSecurityDefinitionOptionalParameterEndMsg();
+                    break;
+
+                case SOFT_DOLLAR_TIERS:
+                    processSoftDollarTiersMsg();
+                    break;
+
+                case FAMILY_CODES:
+                    processFamilyCodesMsg();
+                    break;
+
+                case SMART_COMPONENTS:
+                    processSmartComponentsMsg();
+                    break;
+
+                case TICK_REQ_PARAMS:
+                    processTickReqParamsMsg();
+                    break;
+
+                case SYMBOL_SAMPLES:
+                    processSymbolSamplesMsg();
+                    break;
+
+                case MKT_DEPTH_EXCHANGES:
+                    processMktDepthExchangesMsg();
+                    break;
+
+                case HEAD_TIMESTAMP:
+                    processHeadTimestampMsg();
+                    break;
+
+                case TICK_NEWS:
+                    processTickNewsMsg();
+                    break;
+
+                case NEWS_PROVIDERS:
+                    processNewsProvidersMsg();
+                    break;
+
+                case NEWS_ARTICLE:
+                    processNewsArticleMsg();
+                    break;
+
+                case HISTORICAL_NEWS:
+                    processHistoricalNewsMsg();
+                    break;
+
+                case HISTORICAL_NEWS_END:
+                    processHistoricalNewsEndMsg();
+                    break;
+
+                case HISTOGRAM_DATA:
+                    processHistogramDataMsg();
+                    break;
+
+                case HISTORICAL_DATA_UPDATE:
+                    processHistoricalDataUpdateMsg();
+                    break;
+
+                case REROUTE_MKT_DATA_REQ:
+                    processRerouteMktDataReq();
+                    break;
+
+                case REROUTE_MKT_DEPTH_REQ:
+                    processRerouteMktDepthReq();
+                    break;
+
+                case MARKET_RULE:
+                    processMarketRuleMsg();
+                    break;
+
+                case PNL:
+                    processPnLMsg();
+                    break;
+
+                case PNL_SINGLE:
+                    processPnLSingleMsg();
+                    break;
+
+                case HISTORICAL_TICKS:
+                    processHistoricalTicks();
+                    break;
+
+                case HISTORICAL_TICKS_BID_ASK:
+                    processHistoricalTicksBidAsk();
+                    break;
+
+                case HISTORICAL_TICKS_LAST:
+                    processHistoricalTicksLast();
+                    break;
+
+                case TICK_BY_TICK:
+                    processTickByTickMsg();
+                    break;
+
+                case ORDER_BOUND:
+                    processOrderBoundMsg();
+                    break;
+
+                case COMPLETED_ORDER:
+                    processCompletedOrderMsg();
+                    break;
+
+                case COMPLETED_ORDERS_END:
+                    processCompletedOrdersEndMsg();
+                    break;
+
+                case REPLACE_FA_END:
+                    processReplaceFAEndMsg();
+                    break;
+
+                case WSH_META_DATA:
+                    processWshMetaData();
+                    break;
+
+                case WSH_EVENT_DATA:
+                    processWshEventData();
+                    break;
+
+                case HISTORICAL_SCHEDULE:
+                    processHistoricalSchedule();
+                    break;
+
+                case USER_INFO:
+                    processUserInfo();
+                    break;
+
+                case HISTORICAL_DATA_END:
+                    processHistoricalDataEndMsg();
+                    break;
+
+                case CURRENT_TIME_IN_MILLIS:
+                    processCurrentTimeInMillisMsg();
+                    break;
+
+                default: {
+                    m_EWrapper.error( EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.UNKNOWN_ID.code(), EClientErrors.UNKNOWN_ID.msg(), null);
+                    return 0;
+                }
             }
         }
         
@@ -983,6 +1006,7 @@ class EDecoder implements ObjectInput {
     private void processExecutionDataEndMsgProtoBuf() throws IOException {
         byte[] byteArray = readByteArray();
         ExecutionDetailsEndProto.ExecutionDetailsEnd executionDetailsEndProto = ExecutionDetailsEndProto.ExecutionDetailsEnd.parseFrom(byteArray);
+        m_EWrapper.execDetailsEndProtoBuf(executionDetailsEndProto);
         int reqId = executionDetailsEndProto.hasReqId() ? executionDetailsEndProto.getReqId() : 0;
         m_EWrapper.execDetailsEnd(reqId);
     }
@@ -993,6 +1017,13 @@ class EDecoder implements ObjectInput {
 		m_EWrapper.accountDownloadEnd( accountName);
 	}
 
+    private void processOpenOrderEndMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        OpenOrdersEndProto.OpenOrdersEnd openOrdersEndProto = OpenOrdersEndProto.OpenOrdersEnd.parseFrom(byteArray);
+        m_EWrapper.openOrdersEndProtoBuf(openOrdersEndProto);
+        m_EWrapper.openOrderEnd();
+    }
+	
 	private void processOpenOrderEndMsg() throws IOException {
 		/*int version =*/ readInt();
 		m_EWrapper.openOrderEnd();
@@ -1149,6 +1180,9 @@ class EDecoder implements ObjectInput {
     private void processExecutionDataMsgProtoBuf() throws IOException {
         byte[] byteArray = readByteArray();
         ExecutionDetailsProto.ExecutionDetails executionDetailsProto = ExecutionDetailsProto.ExecutionDetails.parseFrom(byteArray);
+
+        m_EWrapper.execDetailsProtoBuf(executionDetailsProto);
+
         int reqId = executionDetailsProto.hasReqId() ? executionDetailsProto.getReqId() : 0;
 
         // set contract fields
@@ -1496,6 +1530,33 @@ class EDecoder implements ObjectInput {
 		m_EWrapper.nextValidId( orderId);
 	}
 
+    private void processOpenOrderMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        OpenOrderProto.OpenOrder openOrderProto = OpenOrderProto.OpenOrder.parseFrom(byteArray);
+        m_EWrapper.openOrderProtoBuf(openOrderProto);
+
+        int orderId = openOrderProto.hasOrderId() ? openOrderProto.getOrderId() : 0;
+
+        // set contract fields
+        if (!openOrderProto.hasContract()) {
+            return;
+        }
+        Contract contract = EDecoderUtils.decodeContract(openOrderProto.getContract());
+
+        // set order fields
+        if (!openOrderProto.hasOrder()) {
+            return;
+        }
+        Order order  = EDecoderUtils.decodeOrder(openOrderProto.getContract(), openOrderProto.getOrder());
+        
+        // set order state fields
+        if (!openOrderProto.hasOrderState()) {
+            return;
+        }
+        OrderState orderState  = EDecoderUtils.decodeOrderState(openOrderProto.getOrderState());
+        m_EWrapper.openOrder(orderId, contract, order, orderState);
+    }
+	
     private void processOpenOrderMsg() throws IOException {
 
         // read version
@@ -1592,7 +1653,20 @@ class EDecoder implements ObjectInput {
         m_EWrapper.openOrder(order.orderId(), contract, order, orderState);
     }
 
-    private void processErrMsgMsg() throws IOException {
+    private void processErrorMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        ErrorMessageProto.ErrorMessage errorMessageProto = ErrorMessageProto.ErrorMessage.parseFrom(byteArray);
+        m_EWrapper.errorProtoBuf(errorMessageProto);
+
+        int id = errorMessageProto.hasId() ? errorMessageProto.getId() : 0;
+        int errorCode = errorMessageProto.hasErrorCode() ? errorMessageProto.getErrorCode() : 0;
+        String errorMsg = errorMessageProto.hasErrorMsg() ? errorMessageProto.getErrorMsg() : "";
+        String advancedOrderRejectJson = errorMessageProto.hasAdvancedOrderRejectJson() ? errorMessageProto.getAdvancedOrderRejectJson() : "";
+        long errorTime = errorMessageProto.hasErrorTime() ? errorMessageProto.getErrorTime() : 0;
+        m_EWrapper.error(id, errorTime, errorCode, errorMsg, advancedOrderRejectJson);
+    }
+
+    private void processErrorMsg() throws IOException {
         if (m_serverVersion < EClient.MIN_SERVER_VER_ERROR_TIME) {
             /*int version =*/ readInt();
         }
@@ -1675,6 +1749,25 @@ class EDecoder implements ObjectInput {
 		}
 		m_EWrapper.updateAccountValue(key, val, cur, accountName);
 	}
+
+	private void processOrderStatusMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        OrderStatusProto.OrderStatus orderStatusProto = OrderStatusProto.OrderStatus.parseFrom(byteArray);
+        m_EWrapper.orderStatusProtoBuf(orderStatusProto);
+
+        int orderId = orderStatusProto.hasOrderId() ? orderStatusProto.getOrderId() : Integer.MAX_VALUE;
+        String status = orderStatusProto.hasStatus() ? orderStatusProto.getStatus() : "";
+        Decimal filled = orderStatusProto.hasFilled() ? Util.stringToDecimal(orderStatusProto.getFilled()) : Decimal.INVALID;
+        Decimal remaining = orderStatusProto.hasRemaining() ? Util.stringToDecimal(orderStatusProto.getRemaining()) : Decimal.INVALID;
+        double avgFillPrice = orderStatusProto.hasAvgFillPrice() ? orderStatusProto.getAvgFillPrice() : Double.MAX_VALUE;
+        long permId = orderStatusProto.hasPermId() ? orderStatusProto.getPermId() : Long.MAX_VALUE;
+        int parentId = orderStatusProto.hasParentId() ? orderStatusProto.getParentId() : Integer.MAX_VALUE;
+        double lastFillPrice = orderStatusProto.hasLastFillPrice() ? orderStatusProto.getLastFillPrice() : Double.MAX_VALUE;
+        int clientId = orderStatusProto.hasClientId() ? orderStatusProto.getClientId() : Integer.MAX_VALUE;
+        String whyHeld = orderStatusProto.hasWhyHeld() ? orderStatusProto.getWhyHeld() : "";
+        double mktCapPrice = orderStatusProto.hasMktCapPrice() ? orderStatusProto.getMktCapPrice() : Double.MAX_VALUE;
+        m_EWrapper.orderStatus(orderId, status, filled, remaining, avgFillPrice, permId, parentId, lastFillPrice, clientId, whyHeld, mktCapPrice);
+    }
 
 	private void processOrderStatusMsg() throws IOException {
 		int version = m_serverVersion >= EClient.MIN_SERVER_VER_MARKET_CAP_PRICE ? Integer.MAX_VALUE : readInt();

@@ -160,12 +160,14 @@ const int MIN_SERVER_VER_IMBALANCE_ONLY              = 199;
 const int MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS = 200;
 const int MIN_SERVER_VER_PROTOBUF                        = 201;
 const int MIN_SERVER_VER_ZERO_STRIKE                     = 202;
+const int MIN_SERVER_VER_PROTOBUF_PLACE_ORDER            = 203;
+
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_ZERO_STRIKE;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_PROTOBUF_PLACE_ORDER;
 
 
 // incoming msg id's
@@ -382,7 +384,11 @@ class TWSAPIDLLEXP EDecoder
     const char* processCurrentTimeInMillisMsg(const char* ptr, const char* endPtr);
 
     // protobuf
+    const char* processOrderStatusMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processErrorMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processOpenOrderMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processExecutionDetailsMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processOpenOrderEndMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processExecutionDetailsEndMsgProtoBuf(const char* ptr, const char* endPtr);
 
     int processConnectAck(const char*& beginPtr, const char* endPtr);

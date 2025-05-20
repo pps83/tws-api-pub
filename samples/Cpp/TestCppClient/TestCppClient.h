@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 #pragma once
@@ -189,6 +189,12 @@ private:
 	void printBondContractDetailsMsg(const ContractDetails& contractDetails);
 	void printContractDetailsIneligibilityReasonList(const IneligibilityReasonListSPtr &ineligibilityReasonList);
 	void printOrderAllocationsList(const OrderAllocationListSPtr& orderAllocationList);
+	void printTagValueList(const TagValueListSPtr& tagValueList, std::string listName);
+	void printComboLegs(const Contract::ComboLegListSPtr& comboLegList);
+	void printOrderComboLegs(const Order::OrderComboLegListSPtr& orderComboLegList);
+	void printConditions(const std::vector<std::shared_ptr<OrderCondition>> conditions);
+	void printSoftDollarTier(const SoftDollarTier& softDollarTier);
+	void printDeltaNeutralContract(DeltaNeutralContract* deltaNeutralContract);
 
 private:
 	//! [socket_declare]

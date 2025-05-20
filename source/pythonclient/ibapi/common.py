@@ -9,6 +9,10 @@ from ibapi.enum_implem import Enum
 from ibapi.object_implem import Object
 from ibapi.utils import floatMaxString, decimalMaxString, intMaxString
 from ibapi.message import OUT
+from ibapi.server_versions import (
+    MIN_SERVER_VER_PROTOBUF,
+    MIN_SERVER_VER_PROTOBUF_PLACE_ORDER
+)
 
 TickerId = int
 OrderId = int
@@ -39,7 +43,12 @@ ListOfHistoricalTickLast = list
 ListOfHistoricalSessions = list
 
 PROTOBUF_MSG_ID = 200
-PROTOBUF_MSG_IDS = [ OUT.REQ_EXECUTIONS ]
+PROTOBUF_MSG_IDS = {
+    OUT.REQ_EXECUTIONS :  MIN_SERVER_VER_PROTOBUF,
+    OUT.PLACE_ORDER :  MIN_SERVER_VER_PROTOBUF_PLACE_ORDER,
+    OUT.CANCEL_ORDER :  MIN_SERVER_VER_PROTOBUF_PLACE_ORDER,
+    OUT.REQ_GLOBAL_CANCEL :  MIN_SERVER_VER_PROTOBUF_PLACE_ORDER
+}
 
 class BarData(Object):
     def __init__(self):

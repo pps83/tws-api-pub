@@ -13,6 +13,12 @@
       <UniqueIdentifier>{47050c63-4254-437a-8632-1ede3edf129e}</UniqueIdentifier>
       <Extensions>ico;cur;bmp;dlg;rc2;rct;bin;cnt;rtf;gif;jpg;jpeg;jpe</Extensions>
     </Filter>
+    <Filter Include="Header Files\ptotobuf">
+      <UniqueIdentifier>{bf95decf-9e3e-4d02-bb00-a7252ab2db2b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\protobuf">
+      <UniqueIdentifier>{e5d2c8f7-c665-4dd2-90ec-0aa4dd10edd1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="StdAfx.cpp">
@@ -84,32 +90,74 @@
     <ClCompile Include="Decimal.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="protobuf\ComboLeg.pb.cc">
+    <ClCompile Include="EDecoderUtils.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="protobuf\Contract.pb.cc">
+    <ClCompile Include="EClientUtils.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="protobuf\DeltaNeutralContract.pb.cc">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\protobuf</Filter>
     </ClCompile>
-    <ClCompile Include="protobuf\Execution.pb.cc">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="protobuf\Contract.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
     </ClCompile>
-    <ClCompile Include="protobuf\ExecutionDetails.pb.cc">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="protobuf\ComboLeg.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
     </ClCompile>
     <ClCompile Include="protobuf\ExecutionDetailsEnd.pb.cc">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\ExecutionDetails.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
     </ClCompile>
     <ClCompile Include="protobuf\ExecutionFilter.pb.cc">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\protobuf</Filter>
     </ClCompile>
     <ClCompile Include="protobuf\ExecutionRequest.pb.cc">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\protobuf</Filter>
     </ClCompile>
-    <ClCompile Include="EDecoderUtils.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="protobuf\Execution.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\CancelOrderRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\ErrorMessage.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\GlobalCancelRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\OpenOrder.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\OpenOrdersEnd.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\Order.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\OrderAllocation.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\OrderCancel.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\OrderCondition.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\OrderState.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\OrderStatus.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\PlaceOrderRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\SoftDollarTier.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -204,7 +252,7 @@
     <ClInclude Include="IExternalizable.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="executioncondition.h">
+    <ClInclude Include="ExecutionCondition.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="OperatorCondition.h">
@@ -297,32 +345,74 @@
     <ClInclude Include="OrderCancel.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="protobuf\ComboLeg.pb.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="protobuf\Contract.pb.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="protobuf\DeltaNeutralContract.pb.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="protobuf\Execution.pb.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="protobuf\ExecutionDetails.pb.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="protobuf\ExecutionDetailsEnd.pb.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="protobuf\ExecutionFilter.pb.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="protobuf\ExecutionRequest.pb.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="EDecoderUtils.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="EClientUtils.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\ComboLeg.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\DeltaNeutralContract.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\ExecutionDetailsEnd.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\ExecutionRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\ExecutionFilter.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\ExecutionDetails.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\Contract.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\Execution.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\CancelOrderRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\ErrorMessage.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\GlobalCancelRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\OpenOrder.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\OpenOrdersEnd.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\Order.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\OrderAllocation.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\OrderCancel.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\OrderCondition.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\OrderState.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\OrderStatus.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\PlaceOrderRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\SoftDollarTier.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

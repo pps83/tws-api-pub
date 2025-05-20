@@ -1,4 +1,4 @@
-﻿/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+﻿/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 #pragma once
@@ -24,6 +24,13 @@
 #include "HistoricalTickLast.h"
 #include "Decimal.h"
 #include "HistoricalSession.h"
+
+#include "ExecutionDetails.pb.h"
+#include "ExecutionDetailsEnd.pb.h"
+#include "ErrorMessage.pb.h"
+#include "OpenOrder.pb.h"
+#include "OpenOrdersEnd.pb.h"
+#include "OrderStatus.pb.h"
 
 enum TickType { BID_SIZE, BID, ASK, ASK_SIZE, LAST, LAST_SIZE,
 				HIGH, LOW, VOLUME, CLOSE,

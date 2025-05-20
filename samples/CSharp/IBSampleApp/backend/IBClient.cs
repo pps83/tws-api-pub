@@ -1019,5 +1019,50 @@ namespace IBSampleApp
             if (tmp != null)
                 sc.Post(t => tmp(timeInMillis), null);
         }
+
+        /**
+         * Protobuf
+         */
+        public event Action<IBApi.protobuf.OrderStatus> OrderStatusProtoBuf;
+        void EWrapper.orderStatusProtoBuf(IBApi.protobuf.OrderStatus orderStatusProto) {
+            var tmp = OrderStatusProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(orderStatusProto), null);
+        }
+
+        public event Action<IBApi.protobuf.OpenOrder> OpenOrderProtoBuf;
+        void EWrapper.openOrderProtoBuf(IBApi.protobuf.OpenOrder openOrderProto) {
+            var tmp = OpenOrderProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(openOrderProto), null);
+        }
+
+        public event Action<IBApi.protobuf.OpenOrdersEnd> OpenOrdersEndProtoBuf;
+        void EWrapper.openOrdersEndProtoBuf(IBApi.protobuf.OpenOrdersEnd openOrdersEndProto) {
+            var tmp = OpenOrdersEndProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(openOrdersEndProto), null);
+        }
+
+        public event Action<IBApi.protobuf.ErrorMessage> ErrorMessageProtoBuf;
+        void EWrapper.errorProtoBuf(IBApi.protobuf.ErrorMessage errorMessageProto) {
+            var tmp = ErrorMessageProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(errorMessageProto), null);
+        }
+
+        public event Action<IBApi.protobuf.ExecutionDetails> ExecutionDetailsProtoBuf;
+        void EWrapper.execDetailsProtoBuf(IBApi.protobuf.ExecutionDetails executionDetailsProto) {
+            var tmp = ExecutionDetailsProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(executionDetailsProto), null);
+        }
+
+        public event Action<IBApi.protobuf.ExecutionDetailsEnd> ExecutionDetailsEndProtoBuf;
+        void EWrapper.execDetailsEndProtoBuf(IBApi.protobuf.ExecutionDetailsEnd executionDetailsEndProto) {
+            var tmp = ExecutionDetailsEndProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(executionDetailsEndProto), null);
+        }
     }
 }

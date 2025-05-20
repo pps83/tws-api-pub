@@ -78,361 +78,293 @@ namespace IBApi
                 incomingMessage -= Constants.PROTOBUF_MSG_ID;
             }
 
-            switch (incomingMessage)
+            if (useProtoBuf)
             {
-                case IncomingMessage.TickPrice:
-                    TickPriceEvent();
-                    break;
-
-                case IncomingMessage.TickSize:
-                    TickSizeEvent();
-                    break;
-
-                case IncomingMessage.Tickstring:
-                    TickStringEvent();
-                    break;
-
-                case IncomingMessage.TickGeneric:
-                    TickGenericEvent();
-                    break;
-
-                case IncomingMessage.TickEFP:
-                    TickEFPEvent();
-                    break;
-
-                case IncomingMessage.TickSnapshotEnd:
-                    TickSnapshotEndEvent();
-                    break;
-
-                case IncomingMessage.Error:
-                    ErrorEvent();
-                    break;
-
-                case IncomingMessage.CurrentTime:
-                    CurrentTimeEvent();
-                    break;
-
-                case IncomingMessage.ManagedAccounts:
-                    ManagedAccountsEvent();
-                    break;
-
-                case IncomingMessage.NextValidId:
-                    NextValidIdEvent();
-                    break;
-
-                case IncomingMessage.DeltaNeutralValidation:
-                    DeltaNeutralValidationEvent();
-                    break;
-
-                case IncomingMessage.TickOptionComputation:
-                    TickOptionComputationEvent();
-                    break;
-
-                case IncomingMessage.AccountSummary:
-                    AccountSummaryEvent();
-                    break;
-
-                case IncomingMessage.AccountSummaryEnd:
-                    AccountSummaryEndEvent();
-                    break;
-
-                case IncomingMessage.AccountValue:
-                    AccountValueEvent();
-                    break;
-
-                case IncomingMessage.PortfolioValue:
-                    PortfolioValueEvent();
-                    break;
-
-                case IncomingMessage.AccountUpdateTime:
-                    AccountUpdateTimeEvent();
-                    break;
-
-                case IncomingMessage.AccountDownloadEnd:
-                    AccountDownloadEndEvent();
-                    break;
-
-                case IncomingMessage.OrderStatus:
-                    OrderStatusEvent();
-                    break;
-
-                case IncomingMessage.OpenOrder:
-                    OpenOrderEvent();
-                    break;
-
-                case IncomingMessage.OpenOrderEnd:
-                    OpenOrderEndEvent();
-                    break;
-
-                case IncomingMessage.ContractData:
-                    ContractDataEvent();
-                    break;
-
-                case IncomingMessage.ContractDataEnd:
-                    ContractDataEndEvent();
-                    break;
-
-                case IncomingMessage.ExecutionData:
-                    if (useProtoBuf) 
-                    {
+                switch (incomingMessage)
+                {
+                    case IncomingMessage.OrderStatus:
+                        OrderStatusEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.Error:
+                        ErrorEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.OpenOrder:
+                        OpenOrderEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.OpenOrderEnd:
+                        OpenOrderEndEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.ExecutionData:
                         ExecutionDataEventProtoBuf(len);
-                    }
-                    else
-                    {
-                        ExecutionDataEvent();
-                    }
-                    break;
-
-                case IncomingMessage.ExecutionDataEnd:
-                    if (useProtoBuf)
-                    {
+                        break;
+                    case IncomingMessage.ExecutionDataEnd:
                         ExecutionDataEndEventProtoBuf(len);
-                    }
-                    else
-                    {
+                        break;
+                    default:
+                        eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
+                        return false;
+                }
+            }
+            else
+            {
+                switch (incomingMessage)
+                {
+                    case IncomingMessage.TickPrice:
+                        TickPriceEvent();
+                        break;
+                    case IncomingMessage.TickSize:
+                        TickSizeEvent();
+                        break;
+                    case IncomingMessage.Tickstring:
+                        TickStringEvent();
+                        break;
+                    case IncomingMessage.TickGeneric:
+                        TickGenericEvent();
+                        break;
+                    case IncomingMessage.TickEFP:
+                        TickEFPEvent();
+                        break;
+                    case IncomingMessage.TickSnapshotEnd:
+                        TickSnapshotEndEvent();
+                        break;
+                    case IncomingMessage.Error:
+                        ErrorEvent();
+                        break;
+                    case IncomingMessage.CurrentTime:
+                        CurrentTimeEvent();
+                        break;
+                    case IncomingMessage.ManagedAccounts:
+                        ManagedAccountsEvent();
+                        break;
+                    case IncomingMessage.NextValidId:
+                        NextValidIdEvent();
+                        break;
+                    case IncomingMessage.DeltaNeutralValidation:
+                        DeltaNeutralValidationEvent();
+                        break;
+                    case IncomingMessage.TickOptionComputation:
+                        TickOptionComputationEvent();
+                        break;
+                    case IncomingMessage.AccountSummary:
+                        AccountSummaryEvent();
+                        break;
+                    case IncomingMessage.AccountSummaryEnd:
+                        AccountSummaryEndEvent();
+                        break;
+                    case IncomingMessage.AccountValue:
+                        AccountValueEvent();
+                        break;
+                    case IncomingMessage.PortfolioValue:
+                        PortfolioValueEvent();
+                        break;
+                    case IncomingMessage.AccountUpdateTime:
+                        AccountUpdateTimeEvent();
+                        break;
+                    case IncomingMessage.AccountDownloadEnd:
+                        AccountDownloadEndEvent();
+                        break;
+                    case IncomingMessage.OrderStatus:
+                        OrderStatusEvent();
+                        break;
+                    case IncomingMessage.OpenOrder:
+                        OpenOrderEvent();
+                        break;
+                    case IncomingMessage.OpenOrderEnd:
+                        OpenOrderEndEvent();
+                        break;
+                    case IncomingMessage.ContractData:
+                        ContractDataEvent();
+                        break;
+                    case IncomingMessage.ContractDataEnd:
+                        ContractDataEndEvent();
+                        break;
+                    case IncomingMessage.ExecutionData:
+                        ExecutionDataEvent();
+                        break;
+                    case IncomingMessage.ExecutionDataEnd:
                         ExecutionDataEndEvent();
-                    }
-                    break;
-
-                case IncomingMessage.CommissionsAndFeesReport:
-                    CommissionAndFeesReportEvent();
-                    break;
-
-                case IncomingMessage.FundamentalData:
-                    FundamentalDataEvent();
-                    break;
-
-                case IncomingMessage.HistoricalData:
-                    HistoricalDataEvent();
-                    break;
-
-                case IncomingMessage.MarketDataType:
-                    MarketDataTypeEvent();
-                    break;
-
-                case IncomingMessage.MarketDepth:
-                    MarketDepthEvent();
-                    break;
-
-                case IncomingMessage.MarketDepthL2:
-                    MarketDepthL2Event();
-                    break;
-
-                case IncomingMessage.NewsBulletins:
-                    NewsBulletinsEvent();
-                    break;
-
-                case IncomingMessage.Position:
-                    PositionEvent();
-                    break;
-
-                case IncomingMessage.PositionEnd:
-                    PositionEndEvent();
-                    break;
-
-                case IncomingMessage.RealTimeBars:
-                    RealTimeBarsEvent();
-                    break;
-
-                case IncomingMessage.ScannerParameters:
-                    ScannerParametersEvent();
-                    break;
-
-                case IncomingMessage.ScannerData:
-                    ScannerDataEvent();
-                    break;
-
-                case IncomingMessage.ReceiveFA:
-                    ReceiveFAEvent();
-                    break;
-
-                case IncomingMessage.BondContractData:
-                    BondContractDetailsEvent();
-                    break;
-
-                case IncomingMessage.VerifyMessageApi:
-                    VerifyMessageApiEvent();
-                    break;
-
-                case IncomingMessage.VerifyCompleted:
-                    VerifyCompletedEvent();
-                    break;
-
-                case IncomingMessage.DisplayGroupList:
-                    DisplayGroupListEvent();
-                    break;
-
-                case IncomingMessage.DisplayGroupUpdated:
-                    DisplayGroupUpdatedEvent();
-                    break;
-
-                case IncomingMessage.VerifyAndAuthMessageApi:
-                    VerifyAndAuthMessageApiEvent();
-                    break;
-
-                case IncomingMessage.VerifyAndAuthCompleted:
-                    VerifyAndAuthCompletedEvent();
-                    break;
-
-                case IncomingMessage.PositionMulti:
-                    PositionMultiEvent();
-                    break;
-
-                case IncomingMessage.PositionMultiEnd:
-                    PositionMultiEndEvent();
-                    break;
-
-                case IncomingMessage.AccountUpdateMulti:
-                    AccountUpdateMultiEvent();
-                    break;
-
-                case IncomingMessage.AccountUpdateMultiEnd:
-                    AccountUpdateMultiEndEvent();
-                    break;
-
-                case IncomingMessage.SecurityDefinitionOptionParameter:
-                    SecurityDefinitionOptionParameterEvent();
-                    break;
-
-                case IncomingMessage.SecurityDefinitionOptionParameterEnd:
-                    SecurityDefinitionOptionParameterEndEvent();
-                    break;
-
-                case IncomingMessage.SoftDollarTier:
-                    SoftDollarTierEvent();
-                    break;
-
-                case IncomingMessage.FamilyCodes:
-                    FamilyCodesEvent();
-                    break;
-
-                case IncomingMessage.SymbolSamples:
-                    SymbolSamplesEvent();
-                    break;
-
-                case IncomingMessage.MktDepthExchanges:
-                    MktDepthExchangesEvent();
-                    break;
-
-                case IncomingMessage.TickNews:
-                    TickNewsEvent();
-                    break;
-
-                case IncomingMessage.TickReqParams:
-                    TickReqParamsEvent();
-                    break;
-
-                case IncomingMessage.SmartComponents:
-                    SmartComponentsEvent();
-                    break;
-
-                case IncomingMessage.NewsProviders:
-                    NewsProvidersEvent();
-                    break;
-
-                case IncomingMessage.NewsArticle:
-                    NewsArticleEvent();
-                    break;
-
-                case IncomingMessage.HistoricalNews:
-                    HistoricalNewsEvent();
-                    break;
-
-                case IncomingMessage.HistoricalNewsEnd:
-                    HistoricalNewsEndEvent();
-                    break;
-
-                case IncomingMessage.HeadTimestamp:
-                    HeadTimestampEvent();
-                    break;
-
-                case IncomingMessage.HistogramData:
-                    HistogramDataEvent();
-                    break;
-
-                case IncomingMessage.HistoricalDataUpdate:
-                    HistoricalDataUpdateEvent();
-                    break;
-
-                case IncomingMessage.RerouteMktDataReq:
-                    RerouteMktDataReqEvent();
-                    break;
-
-                case IncomingMessage.RerouteMktDepthReq:
-                    RerouteMktDepthReqEvent();
-                    break;
-
-                case IncomingMessage.MarketRule:
-                    MarketRuleEvent();
-                    break;
-
-                case IncomingMessage.PnL:
-                    PnLEvent();
-                    break;
-
-                case IncomingMessage.PnLSingle:
-                    PnLSingleEvent();
-                    break;
-
-                case IncomingMessage.HistoricalTick:
-                    HistoricalTickEvent();
-                    break;
-
-                case IncomingMessage.HistoricalTickBidAsk:
-                    HistoricalTickBidAskEvent();
-                    break;
-
-                case IncomingMessage.HistoricalTickLast:
-                    HistoricalTickLastEvent();
-                    break;
-
-                case IncomingMessage.TickByTick:
-                    TickByTickEvent();
-                    break;
-
-                case IncomingMessage.OrderBound:
-                    OrderBoundEvent();
-                    break;
-
-                case IncomingMessage.CompletedOrder:
-                    CompletedOrderEvent();
-                    break;
-
-                case IncomingMessage.CompletedOrdersEnd:
-                    CompletedOrdersEndEvent();
-                    break;
-
-                case IncomingMessage.ReplaceFAEnd:
-                    ReplaceFAEndEvent();
-                    break;
-
-                case IncomingMessage.WshMetaData:
-                    ProcessWshMetaData();
-                    break;
-
-                case IncomingMessage.WshEventData:
-                    ProcessWshEventData();
-                    break;
-
-                case IncomingMessage.HistoricalSchedule:
-                    ProcessHistoricalScheduleEvent();
-                    break;
-
-                case IncomingMessage.UserInfo:
-                    ProcessUserInfoEvent();
-                    break;
-
-                case IncomingMessage.HistoricalDataEnd:
-                    HistoricalDataEndEvent();
-                    break;
-
-                case IncomingMessage.CurrentTimeInMillis:
-                    ProcessCurrentTimeInMillisEvent();
-                    break;
-
-                default:
-                    eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
-                    return false;
+                        break;
+                    case IncomingMessage.CommissionsAndFeesReport:
+                        CommissionAndFeesReportEvent();
+                        break;
+                    case IncomingMessage.FundamentalData:
+                        FundamentalDataEvent();
+                        break;
+                    case IncomingMessage.HistoricalData:
+                        HistoricalDataEvent();
+                        break;
+                    case IncomingMessage.MarketDataType:
+                        MarketDataTypeEvent();
+                        break;
+                    case IncomingMessage.MarketDepth:
+                        MarketDepthEvent();
+                        break;
+                    case IncomingMessage.MarketDepthL2:
+                        MarketDepthL2Event();
+                        break;
+                    case IncomingMessage.NewsBulletins:
+                        NewsBulletinsEvent();
+                        break;
+                    case IncomingMessage.Position:
+                        PositionEvent();
+                        break;
+                    case IncomingMessage.PositionEnd:
+                        PositionEndEvent();
+                        break;
+                    case IncomingMessage.RealTimeBars:
+                        RealTimeBarsEvent();
+                        break;
+                    case IncomingMessage.ScannerParameters:
+                        ScannerParametersEvent();
+                        break;
+                    case IncomingMessage.ScannerData:
+                        ScannerDataEvent();
+                        break;
+                    case IncomingMessage.ReceiveFA:
+                        ReceiveFAEvent();
+                        break;
+                    case IncomingMessage.BondContractData:
+                        BondContractDetailsEvent();
+                        break;
+                    case IncomingMessage.VerifyMessageApi:
+                        VerifyMessageApiEvent();
+                        break;
+                    case IncomingMessage.VerifyCompleted:
+                        VerifyCompletedEvent();
+                        break;
+                    case IncomingMessage.DisplayGroupList:
+                        DisplayGroupListEvent();
+                        break;
+                    case IncomingMessage.DisplayGroupUpdated:
+                        DisplayGroupUpdatedEvent();
+                        break;
+                    case IncomingMessage.VerifyAndAuthMessageApi:
+                        VerifyAndAuthMessageApiEvent();
+                        break;
+                    case IncomingMessage.VerifyAndAuthCompleted:
+                        VerifyAndAuthCompletedEvent();
+                        break;
+                    case IncomingMessage.PositionMulti:
+                        PositionMultiEvent();
+                        break;
+                    case IncomingMessage.PositionMultiEnd:
+                        PositionMultiEndEvent();
+                        break;
+                    case IncomingMessage.AccountUpdateMulti:
+                        AccountUpdateMultiEvent();
+                        break;
+                    case IncomingMessage.AccountUpdateMultiEnd:
+                        AccountUpdateMultiEndEvent();
+                        break;
+                    case IncomingMessage.SecurityDefinitionOptionParameter:
+                        SecurityDefinitionOptionParameterEvent();
+                        break;
+                    case IncomingMessage.SecurityDefinitionOptionParameterEnd:
+                        SecurityDefinitionOptionParameterEndEvent();
+                        break;
+                    case IncomingMessage.SoftDollarTier:
+                        SoftDollarTierEvent();
+                        break;
+                    case IncomingMessage.FamilyCodes:
+                        FamilyCodesEvent();
+                        break;
+                    case IncomingMessage.SymbolSamples:
+                        SymbolSamplesEvent();
+                        break;
+                    case IncomingMessage.MktDepthExchanges:
+                        MktDepthExchangesEvent();
+                        break;
+                    case IncomingMessage.TickNews:
+                        TickNewsEvent();
+                        break;
+                    case IncomingMessage.TickReqParams:
+                        TickReqParamsEvent();
+                        break;
+                    case IncomingMessage.SmartComponents:
+                        SmartComponentsEvent();
+                        break;
+                    case IncomingMessage.NewsProviders:
+                        NewsProvidersEvent();
+                        break;
+                    case IncomingMessage.NewsArticle:
+                        NewsArticleEvent();
+                        break;
+                    case IncomingMessage.HistoricalNews:
+                        HistoricalNewsEvent();
+                        break;
+                    case IncomingMessage.HistoricalNewsEnd:
+                        HistoricalNewsEndEvent();
+                        break;
+                    case IncomingMessage.HeadTimestamp:
+                        HeadTimestampEvent();
+                        break;
+                    case IncomingMessage.HistogramData:
+                        HistogramDataEvent();
+                        break;
+                    case IncomingMessage.HistoricalDataUpdate:
+                        HistoricalDataUpdateEvent();
+                        break;
+                    case IncomingMessage.RerouteMktDataReq:
+                        RerouteMktDataReqEvent();
+                        break;
+                    case IncomingMessage.RerouteMktDepthReq:
+                        RerouteMktDepthReqEvent();
+                        break;
+                    case IncomingMessage.MarketRule:
+                        MarketRuleEvent();
+                        break;
+                    case IncomingMessage.PnL:
+                        PnLEvent();
+                        break;
+                    case IncomingMessage.PnLSingle:
+                        PnLSingleEvent();
+                        break;
+                    case IncomingMessage.HistoricalTick:
+                        HistoricalTickEvent();
+                        break;
+                    case IncomingMessage.HistoricalTickBidAsk:
+                        HistoricalTickBidAskEvent();
+                        break;
+                    case IncomingMessage.HistoricalTickLast:
+                        HistoricalTickLastEvent();
+                        break;
+                    case IncomingMessage.TickByTick:
+                        TickByTickEvent();
+                        break;
+                    case IncomingMessage.OrderBound:
+                        OrderBoundEvent();
+                        break;
+                    case IncomingMessage.CompletedOrder:
+                        CompletedOrderEvent();
+                        break;
+                    case IncomingMessage.CompletedOrdersEnd:
+                        CompletedOrdersEndEvent();
+                        break;
+                    case IncomingMessage.ReplaceFAEnd:
+                        ReplaceFAEndEvent();
+                        break;
+                    case IncomingMessage.WshMetaData:
+                        ProcessWshMetaData();
+                        break;
+                    case IncomingMessage.WshEventData:
+                        ProcessWshEventData();
+                        break;
+                    case IncomingMessage.HistoricalSchedule:
+                        ProcessHistoricalScheduleEvent();
+                        break;
+                    case IncomingMessage.UserInfo:
+                        ProcessUserInfoEvent();
+                        break;
+                    case IncomingMessage.HistoricalDataEnd:
+                        HistoricalDataEndEvent();
+                        break;
+                    case IncomingMessage.CurrentTimeInMillis:
+                        ProcessCurrentTimeInMillisEvent();
+                        break;
+                    default:
+                        eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
+                        return false;
+                }
             }
 
             return true;
@@ -1164,6 +1096,21 @@ namespace IBApi
             eWrapper.error(id, errorTime, errorCode, errorMsg, advancedOrderRejectJson);
         }
 
+        private void ErrorEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.ErrorMessage errorMessageProto = protobuf.ErrorMessage.Parser.ParseFrom(byteArray);
+
+            eWrapper.errorProtoBuf(errorMessageProto);
+
+            int id = errorMessageProto.HasId ? errorMessageProto.Id : 0;
+            int errorCode = errorMessageProto.HasErrorCode ? errorMessageProto.ErrorCode : 0;
+            String errorMsg = errorMessageProto.HasErrorMsg ? errorMessageProto.ErrorMsg : "";
+            String advancedOrderRejectJson = errorMessageProto.HasAdvancedOrderRejectJson ? errorMessageProto.AdvancedOrderRejectJson : "";
+            long errorTime = errorMessageProto.HasErrorTime ? errorMessageProto.ErrorTime : 0;
+
+            eWrapper.error(id, errorTime, errorCode, errorMsg, advancedOrderRejectJson);
+        }
         private void CurrentTimeEvent()
         {
             _ = ReadInt(); //msgVersion
@@ -1458,6 +1405,28 @@ namespace IBApi
             eWrapper.orderStatus(id, status, filled, remaining, avgFillPrice, permId, parentId, lastFillPrice, clientId, whyHeld, mktCapPrice);
         }
 
+        private void OrderStatusEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.OrderStatus orderStatusProto = protobuf.OrderStatus.Parser.ParseFrom(byteArray);
+
+            eWrapper.orderStatusProtoBuf(orderStatusProto);
+
+            int orderId = orderStatusProto.HasOrderId ? orderStatusProto.OrderId : int.MaxValue;
+            string status = orderStatusProto.HasStatus ? orderStatusProto.Status : "";
+            decimal filled = orderStatusProto.HasFilled ? Util.StringToDecimal(orderStatusProto.Filled) : decimal.MaxValue;
+            decimal remaining = orderStatusProto.HasRemaining ? Util.StringToDecimal(orderStatusProto.Remaining) : decimal.MaxValue;
+            double avgFillPrice = orderStatusProto.HasAvgFillPrice ? orderStatusProto.AvgFillPrice : double.MaxValue;
+            long permId = orderStatusProto.HasPermId ? orderStatusProto.PermId : long.MaxValue;
+            int parentId = orderStatusProto.HasParentId ? orderStatusProto.ParentId : int.MaxValue;
+            double lastFillPrice = orderStatusProto.HasLastFillPrice ? orderStatusProto.LastFillPrice : double.MaxValue;
+            int clientId = orderStatusProto.HasClientId ? orderStatusProto.ClientId : int.MaxValue;
+            string whyHeld = orderStatusProto.HasWhyHeld ? orderStatusProto.WhyHeld : "";
+            double mktCapPrice = orderStatusProto.HasMktCapPrice ? orderStatusProto.MktCapPrice : double.MaxValue;
+
+            eWrapper.orderStatus(orderId, status, filled, remaining, avgFillPrice, permId, parentId, lastFillPrice, clientId, whyHeld, mktCapPrice);
+        }
+
         private void OpenOrderEvent()
         {
             var msgVersion = serverVersion < MinServerVer.ORDER_CONTAINER ? ReadInt() : serverVersion;
@@ -1553,9 +1522,52 @@ namespace IBApi
             eWrapper.openOrder(order.OrderId, contract, order, orderState);
         }
 
+        private void OpenOrderEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.OpenOrder openOrderProto = protobuf.OpenOrder.Parser.ParseFrom(byteArray);
+
+            eWrapper.openOrderProtoBuf(openOrderProto);
+
+            int orderId = openOrderProto.HasOrderId ? openOrderProto.OrderId : 0;
+
+            // set contract fields
+            if (openOrderProto.Contract == null)
+            {
+                return;
+            }
+            Contract contract = EDecoderUtils.decodeContract(openOrderProto.Contract);
+
+            // set order fields
+            if (openOrderProto.Order == null)
+            {
+                return;
+            }
+            Order order = EDecoderUtils.decodeOrder(openOrderProto.Contract, openOrderProto.Order);
+
+            // set order state fields
+            if (openOrderProto.OrderState == null)
+            {
+                return;
+            }
+            OrderState orderState = EDecoderUtils.decodeOrderState(openOrderProto.OrderState);
+
+            eWrapper.openOrder(orderId, contract, order, orderState);
+        }
+
         private void OpenOrderEndEvent()
         {
             _ = ReadInt(); //msgVersion
+            eWrapper.openOrderEnd();
+        }
+
+        private void OpenOrderEndEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.OpenOrdersEnd openOrdersEndProto = protobuf.OpenOrdersEnd.Parser.ParseFrom(byteArray);
+
+            eWrapper.openOrdersEndProtoBuf(openOrdersEndProto);
+
             eWrapper.openOrderEnd();
         }
 
@@ -1749,7 +1761,10 @@ namespace IBApi
         private void ExecutionDataEventProtoBuf(int len)
         {
             byte[] byteArray = ReadByteArray(len);
-            IBApi.protobuf.ExecutionDetails executionDetailsProto = IBApi.protobuf.ExecutionDetails.Parser.ParseFrom(byteArray);
+            protobuf.ExecutionDetails executionDetailsProto = protobuf.ExecutionDetails.Parser.ParseFrom(byteArray);
+
+            eWrapper.execDetailsProtoBuf(executionDetailsProto);
+
             int reqId = executionDetailsProto.HasReqId ? executionDetailsProto.ReqId : 0;
 
             // set contract fields
@@ -1779,8 +1794,12 @@ namespace IBApi
         private void ExecutionDataEndEventProtoBuf(int len)
         {
             byte[] byteArray = ReadByteArray(len);
-            IBApi.protobuf.ExecutionDetailsEnd executionDetailsEndProto = IBApi.protobuf.ExecutionDetailsEnd.Parser.ParseFrom(byteArray);
+            protobuf.ExecutionDetailsEnd executionDetailsEndProto = protobuf.ExecutionDetailsEnd.Parser.ParseFrom(byteArray);
+
+            eWrapper.execDetailsEndProtoBuf(executionDetailsEndProto);
+
             int reqId = executionDetailsEndProto.HasReqId ? executionDetailsEndProto.ReqId : 0;
+
             eWrapper.execDetailsEnd(reqId);
         }
 

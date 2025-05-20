@@ -107,3 +107,13 @@ void DefaultEWrapper::wshEventData(int reqId, const std::string& dataJson) { }
 void DefaultEWrapper::historicalSchedule(int reqId, const std::string& startDateTime, const std::string& endDateTime, const std::string& timeZone, const std::vector<HistoricalSession>& sessions) { }
 void DefaultEWrapper::userInfo(int reqId, const std::string& whiteBrandingId) { }
 void DefaultEWrapper::currentTimeInMillis(time_t timeInMillis) { }
+
+// protobuf
+#if !defined(USE_WIN_DLL)
+void DefaultEWrapper::execDetailsProtoBuf(const protobuf::ExecutionDetails& executionDetailsProto) { }
+void DefaultEWrapper::execDetailsEndProtoBuf(const protobuf::ExecutionDetailsEnd& executionDetailsEndProto) { }
+void DefaultEWrapper::orderStatusProtoBuf(const protobuf::OrderStatus& orderStatusProto) { }
+void DefaultEWrapper::openOrderProtoBuf(const protobuf::OpenOrder& openOrderProto) { }
+void DefaultEWrapper::openOrdersEndProtoBuf(const protobuf::OpenOrdersEnd& openOrderEndProto) { }
+void DefaultEWrapper::errorProtoBuf(const protobuf::ErrorMessage& errorProto) { }
+#endif

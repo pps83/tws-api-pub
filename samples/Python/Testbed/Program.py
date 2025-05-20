@@ -14,7 +14,7 @@ import os.path
 
 from ibapi import wrapper
 from ibapi.client import EClient
-from ibapi.utils import getTimeStrFromMillis, longMaxString
+from ibapi.utils import getTimeStrFromMillis, longMaxString, decimalMaxString
 from ibapi.utils import iswrapper
 
 # types
@@ -40,6 +40,14 @@ from ibapi.scanner import ScanData
 from decimal import Decimal
 from ibapi.ineligibility_reason import IneligibilityReason
 
+from ibapi.protobuf.OrderStatus_pb2 import OrderStatus as OrderStatusProto
+from ibapi.protobuf.OpenOrder_pb2 import OpenOrder as OpenOrderProto
+from ibapi.protobuf.OpenOrdersEnd_pb2 import OpenOrdersEnd as OpenOrdersEndProto
+from ibapi.protobuf.ErrorMessage_pb2 import ErrorMessage as ErrorMessageProto
+from ibapi.protobuf.ExecutionDetails_pb2 import ExecutionDetails as ExecutionDetailsProto
+from ibapi.protobuf.ExecutionDetailsEnd_pb2 import ExecutionDetailsEnd as ExecutionDetailsEndProto
+from ibapi.protobuf.ExecutionRequest_pb2 import ExecutionRequest as ExecutionRequestProto
+from ibapi.protobuf.ExecutionFilter_pb2 import ExecutionFilter as ExecutionFilterProto
 
 def SetupLogger():
     if not os.path.exists("log"):
@@ -285,6 +293,9 @@ class TestApp(TestWrapper, TestClient):
             #self.tickByTickOperations_req()
             #self.whatIfOrderOperations()
             #self.wshCalendarOperations()
+            #self.algoSamples()
+            #self.conditionSamples()
+
             
             print("Executing requests ... finished")
 
@@ -343,7 +354,7 @@ class TestApp(TestWrapper, TestClient):
                   orderState: OrderState):
         super().openOrder(orderId, contract, order, orderState)
         print("OpenOrder. PermId:", longMaxString(order.permId), "ClientId:", intMaxString(order.clientId), " OrderId:", intMaxString(orderId), 
-              "Account:", order.account, "Symbol:", contract.symbol, "SecType:", contract.secType, "Strike:", contract.strike,
+              "Account:", order.account, "Symbol:", contract.symbol, "SecType:", contract.secType, "Strike:", floatMaxString(contract.strike),
               "Exchange:", contract.exchange, "Action:", order.action, "OrderType:", order.orderType,
               "TotalQty:", decimalMaxString(order.totalQuantity), "CashQty:", floatMaxString(order.cashQty), 
               "LmtPrice:", floatMaxString(order.lmtPrice), "AuxPrice:", floatMaxString(order.auxPrice), "Status:", orderState.status,
@@ -352,7 +363,14 @@ class TestApp(TestWrapper, TestClient):
               "MidOffsetAtWhole:", floatMaxString(order.midOffsetAtWhole),"MidOffsetAtHalf:" ,floatMaxString(order.midOffsetAtHalf),
               "FAGroup:", order.faGroup, "FAMethod:", order.faMethod, "CustomerAccount:", order.customerAccount, "ProfessionalCustomer:", order.professionalCustomer, 
               "BondAccruedInterest:", order.bondAccruedInterest, "IncludeOvernight:", order.includeOvernight, "ExtOperator:", order.extOperator, 
-              "ManualOrderIndicator:", intMaxString(order.manualOrderIndicator), "Submitter:", order.submitter, "ImbalanceOnly:", order.imbalanceOnly)
+              "ManualOrderIndicator:", intMaxString(order.manualOrderIndicator), "Submitter:", order.submitter, "ImbalanceOnly:", order.imbalanceOnly, "AlgoStrategy:", order.algoStrategy)
+        self.printTagValueList(order.algoParams, "AlgoParams")
+        self.printComboLegs(contract.comboLegs)
+        self.printOrderComboLegs(order.orderComboLegs)
+        self.printDeltaNeutralContract(contract.deltaNeutralContract)
+        self.printTagValueList(order.smartComboRoutingParams, "SmartComboRoutingParams")
+        self.printConditions(order.conditions)
+        self.printSoftDollarTier(order.softDollarTier)
         
         if order.whatIf:
             print(orderState)
@@ -1872,8 +1890,23 @@ class TestApp(TestWrapper, TestClient):
         executionFilter2 = ExecutionFilter()
         executionFilter2.specificDates = {20250312, 20250306};
         self.reqExecutions(10002, executionFilter2)
-        # ! [reqexecutions]
-        
+        # # ! [reqexecutions]
+
+        # ! [reqexecutions_protobuf]
+        executionFilterProto1 = ExecutionFilterProto()
+        executionFilterProto1.lastNDays = 7
+        executionRequestProto1  = ExecutionRequestProto()
+        executionRequestProto1.reqId = 10003
+        executionRequestProto1.executionFilter.CopyFrom(executionFilterProto1)
+        self.reqExecutionsProtoBuf(executionRequestProto1)
+        executionFilterProto2 = ExecutionFilterProto()
+        executionFilterProto2.specificDates.extend({20250512, 20250513, 20250514})
+        executionRequestProto2  = ExecutionRequestProto()
+        executionRequestProto2.reqId = 10004
+        executionRequestProto2.executionFilter.CopyFrom(executionFilterProto2)
+        self.reqExecutionsProtoBuf(executionRequestProto2)
+        # ! [reqexecutions_protobuf]
+
         # Requesting completed orders
         # ! [reqcompletedorders]
         self.reqCompletedOrders(False)
@@ -2079,6 +2112,83 @@ class TestApp(TestWrapper, TestClient):
         super().currentTimeInMillis(timeInMillis)
         print("CurrentTimeInMillis:", timeInMillis, "-", getTimeStrFromMillis(timeInMillis))
     # ! [currenttimeinmillis]
+
+    def printTagValueList(self, tagValueList: list[TagValue], listName: str):
+        if tagValueList is not None and tagValueList: 
+            print("\t", listName, "{", end=" ")
+            for tagValue in tagValueList: 
+                print(tagValue.tag, "=", tagValue.value, end=" ")
+            print("}")
+
+    def printConditions(self, conditions: list[OrderCondition]):
+        if conditions is not None and conditions: 
+            print("\tConditions: {", end=" ")
+            for condition in conditions: 
+                print(condition, ";", end=" ")
+            print("}")
+
+    def printSoftDollarTier(self, softDollarTier: SoftDollarTier):
+        print("\tSoftDollarTier: {name:", softDollarTier.name, "val:", softDollarTier.val, "displayName:", softDollarTier.displayName, "}");
+        
+    def printDeltaNeutralContract(self, deltaNeutralContract: DeltaNeutralContract):
+        print("\tDeltaNeutralContract: {conid:", intMaxString(deltaNeutralContract.conId), "delta:", floatMaxString(deltaNeutralContract.delta), "price:" + floatMaxString(deltaNeutralContract.price), "}");
+
+    def printComboLegs(self, comboLegList: list[ComboLeg]):
+        if comboLegList is not None and comboLegList:
+            print("\tComboLegs:{", end=" ");
+            for comboLeg in comboLegList: 
+                print("conId: ", intMaxString(comboLeg.conId), "action: ", comboLeg.action, "ratio: ", intMaxString(comboLeg.ratio), "exchange: " + comboLeg.exchange, ";", end=" ");
+            print("}");
+
+    def printOrderComboLegs(self, orderComboLegList: list[OrderComboLeg]):
+        if orderComboLegList is not None and orderComboLegList:
+            print("\tOrderComboLegs:{", end=" ");
+            for orderComboLeg in orderComboLegList: 
+                print("price: ", floatMaxString(orderComboLeg.price), ";", end=" ");
+            print("}");
+
+    # Protobuf
+    @iswrapper
+    # ! [orderstatus_protobuf]
+    def orderStatusProtoBuf(self, orderStatusProto: OrderStatusProto):
+        super().orderStatusProtoBuf(orderStatusProto)
+        print("OrderStatusProtoBuf")
+    # ! [orderstatus_protobuf]
+
+    # ! [openorder_protobuf]
+    @iswrapper
+    def openOrderProtoBuf(self, openOrderProto: OpenOrderProto):
+        super().openOrderProtoBuf(openOrderProto)
+        print("OpenOrderProtoBuf")
+    # ! [openorder_protobuf]
+
+    # ! [openordersend_protobuf]
+    @iswrapper
+    def openOrdersEndProtoBuf(self, openOrdersEndProto: OpenOrdersEndProto):
+        super().openOrdersEndProtoBuf(openOrdersEndProto)
+        print("OpenOrdersEndProtoBuf")
+    # ! [openordersend_protobuf]
+
+    # ! [errormessage_protobuf]
+    @iswrapper
+    def errorProtoBuf(self, errorMessageProto: ErrorMessageProto):
+        super().errorProtoBuf(errorMessageProto)
+        print("ErrorProtoBuf")
+    # ! [errormessage_protobuf]
+
+    # ! [executiondetails_protobuf]
+    @iswrapper
+    def executionDetailsProtoBuf(self, executionDetailsProto: ExecutionDetailsProto):
+        super().executionDetailsProtoBuf(executionDetailsProto)
+        print("ExecutionDetailsProtoBuf")
+    # ! [executiondetails_protobuf]
+
+    # ! [executiondetailsend_protobuf]
+    @iswrapper
+    def executionDetailsEndProtoBuf(self, executionDetailsEndProto: ExecutionDetailsProto):
+        super().executionDetailsEndProtoBuf(executionDetailsEndProto)
+        print("ExecutionDetailsEndProtoBuf")
+    # ! [executiondetailsend_protobuf]
 
 def main():
     SetupLogger()

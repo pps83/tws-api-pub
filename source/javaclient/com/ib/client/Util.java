@@ -31,6 +31,14 @@ public class Util {
         return value != Integer.MAX_VALUE;
     }
 
+    public static boolean isValidValue(long value) {
+        return value != Long.MAX_VALUE;
+    }
+
+    public static boolean isValidValue(Decimal value) {
+        return value != null && value.isValid();
+    }
+
 	public static boolean StringIsEmpty(String str) {
 		return str == null || str.length() == 0;
 	}

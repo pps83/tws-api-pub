@@ -11,9 +11,6 @@
 #include "IneligibilityReason.h"
 #include <cfloat>
 
-#define UNSET_INTEGER INT_MAX
-#define UNSET_DOUBLE DBL_MAX
-
 /*
 	SAME_POS    = open/close leg value is same as combo
 	OPEN_POS    = open

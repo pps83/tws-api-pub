@@ -5,6 +5,7 @@
 #ifndef TWS_API_CLIENT_ORDER_H
 #define TWS_API_CLIENT_ORDER_H
 
+#include "CommonDefs.h"
 #include "TagValue.h"
 #include "OrderCondition.h"
 #include "SoftDollarTier.h"
@@ -14,9 +15,6 @@
 
 #include <cmath>
 
-#define UNSET_DOUBLE DBL_MAX
-#define UNSET_INTEGER INT_MAX
-#define UNSET_LONG LLONG_MAX
 #define COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID INFINITY
 
 enum Origin { CUSTOMER,
@@ -231,7 +229,7 @@ struct Order
 	std::string shareholder = "";
 	bool imbalanceOnly = false;
 	bool routeMarketableToBbo = false;
-	long long parentPermId = UNSET_LONG;
+	long long parentPermId = UNSET_LLONG;
 
 	UsePriceMmgtAlgo usePriceMgmtAlgo = UsePriceMmgtAlgo::DEFAULT;
 	int duration = UNSET_INTEGER;

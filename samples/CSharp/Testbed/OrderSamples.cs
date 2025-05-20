@@ -959,7 +959,7 @@ namespace Samples
             return order;
         }
 
-        public static PriceCondition PriceCondition(int conId, string exchange, double price, bool isMore, bool isConjunction)
+        public static PriceCondition PriceCondition(int conId, string exchange, double price, TriggerMethod triggermethod, bool isMore, bool isConjunction)
         {
             //! [price_condition]
             //Conditions have to be created via the OrderCondition.Create 
@@ -974,6 +974,7 @@ namespace Samples
             priceCondition.Price = price;
             //AND | OR next condition (will be ignored if no more conditions are added)
             priceCondition.IsConjunctionConnection = isConjunction;
+            priceCondition.TriggerMethod = triggermethod;
             //! [price_condition]
             return priceCondition;
         }

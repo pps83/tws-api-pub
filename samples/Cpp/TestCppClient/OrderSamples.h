@@ -7,6 +7,8 @@
 
 #include <vector>
 
+#include "PriceCondition.h"
+
 struct Order;
 struct OrderCancel;
 class OrderCondition;
@@ -58,7 +60,7 @@ public:
 	static Order AttachAdjustableToStopLimit(Order parent, double attachedOrderStopPrice, double triggerPrice, double adjustStopPrice, double adjustedStopLimitPrice);
 	static Order AttachAdjustableToTrail(Order parent, double attachedOrderStopPrice, double triggerPrice, double adjustStopPrice, double adjustedTrailAmount, int trailUnit);
 	static Order WhatIfLimitOrder(std::string action, Decimal quantity, double limitPrice);
-	static OrderCondition* Price_Condition(int conId, std::string exchange, double price, bool isMore, bool isConjunction);
+	static OrderCondition* Price_Condition(int conId, std::string exchange, double price, PriceCondition::Method triggerMethod, bool isMore, bool isConjunction);
 	static OrderCondition* Execution_Condition(std::string symbol, std::string secType, std::string exchange, bool isConjunction);
 	static OrderCondition* Margin_Condition(int percent, bool isMore, bool isConjunction);
 	static OrderCondition* Percent_Change_Condition(double pctChange, int conId, std::string exchange, bool isMore, bool isConjunction);

@@ -9,6 +9,12 @@ import java.util.Map.Entry;
 import java.util.Set;
 
 import com.ib.client.*;
+import com.ib.client.protobuf.ErrorMessageProto;
+import com.ib.client.protobuf.ExecutionDetailsEndProto;
+import com.ib.client.protobuf.ExecutionDetailsProto;
+import com.ib.client.protobuf.OpenOrderProto;
+import com.ib.client.protobuf.OpenOrdersEndProto;
+import com.ib.client.protobuf.OrderStatusProto;
 
 //! [ewrapperimpl]
 public class EWrapperImpl implements EWrapper {
@@ -664,4 +670,30 @@ public class EWrapperImpl implements EWrapper {
     public void currentTimeInMillis(long timeInMillis) {
         System.out.println(EWrapperMsgGenerator.currentTimeInMillis(timeInMillis));
     }
+    //! [currentTimeInMillis]
+    
+    // ---------------------------------------------- Protobuf ---------------------------------------------
+    //! [orderStatus]
+    @Override public void orderStatusProtoBuf(OrderStatusProto.OrderStatus orderStatusProto) { }
+    //! [orderStatus]
+
+    //! [openOrder]
+    @Override public void openOrderProtoBuf(OpenOrderProto.OpenOrder openOrderProto) { }
+    //! [openOrder]
+
+    //! [openOrdersEnd]
+    @Override public void openOrdersEndProtoBuf(OpenOrdersEndProto.OpenOrdersEnd openOrdersEnd) { }
+    //! [openOrdersEnd]
+
+    //! [error]
+    @Override public void errorProtoBuf(ErrorMessageProto.ErrorMessage errorMessageProto) { }
+    //! [error]
+
+    //! [execDetails]
+    @Override public void execDetailsProtoBuf(ExecutionDetailsProto.ExecutionDetails executionDetailsProto) { }
+    //! [execDetails]
+
+    //! [execDetailsEnd]
+    @Override public void execDetailsEndProtoBuf(ExecutionDetailsEndProto.ExecutionDetailsEnd executionDetailsEndProto) { }
+    //! [execDetailsEnd]
 }

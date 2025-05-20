@@ -858,6 +858,21 @@ namespace Samples
             client.reqExecutions(10002, executionFilter2);
             //! [reqexecutions]
 
+            //! [reqexecutions_protobuf]
+            IBApi.protobuf.ExecutionFilter executionFilterProto1 = new IBApi.protobuf.ExecutionFilter();
+            executionFilterProto1.LastNDays = 7;
+            IBApi.protobuf.ExecutionRequest executionRequestProto1 = new IBApi.protobuf.ExecutionRequest();
+            executionRequestProto1.ReqId = 10003;
+            executionRequestProto1.ExecutionFilter = executionFilterProto1;
+            client.reqExecutionsProtoBuf(executionRequestProto1);
+            IBApi.protobuf.ExecutionFilter executionFilterProto2 = new IBApi.protobuf.ExecutionFilter();
+            executionFilterProto2.SpecificDates.AddRange(new List<int>() { 20250512, 20250513, 20250514 });
+            IBApi.protobuf.ExecutionRequest executionRequestProto2 = new IBApi.protobuf.ExecutionRequest();
+            executionRequestProto2.ReqId = 10004;
+            executionRequestProto2.ExecutionFilter = executionFilterProto2;
+            client.reqExecutionsProtoBuf(executionRequestProto2);
+            //! [reqexecutions_protobuf]
+
             /*** Requesting completed orders ***/
             //! [reqcompletedorders]
             client.reqCompletedOrders(false);
@@ -970,7 +985,7 @@ namespace Samples
             //! [order_conditioning_activate]
             Order mkt = OrderSamples.MarketOrder("BUY", 100);
             //Order will become active if conditioning criteria is met
-            mkt.Conditions.Add(OrderSamples.PriceCondition(208813720, "SMART", 600, false, false));
+            mkt.Conditions.Add(OrderSamples.PriceCondition(208813720, "SMART", 600, TriggerMethod.BidAsk, true, false));
             mkt.Conditions.Add(OrderSamples.ExecutionCondition("EUR.USD", "CASH", "IDEALPRO", true));
             mkt.Conditions.Add(OrderSamples.MarginCondition(30, true, false));
             mkt.Conditions.Add(OrderSamples.PercentageChangeCondition(15.0, 208813720, "SMART", true, true));
@@ -984,7 +999,7 @@ namespace Samples
             Order lmt = OrderSamples.LimitOrder("BUY", 100, 20);
             //The active order will be cancelled if conditioning criteria is met
             lmt.ConditionsCancelOrder = true;
-            lmt.Conditions.Add(OrderSamples.PriceCondition(208813720, "SMART", 600, false, false));
+            lmt.Conditions.Add(OrderSamples.PriceCondition(208813720, "SMART", 600, TriggerMethod.BidAsk, false, false));
             client.placeOrder(nextOrderId++, ContractSamples.EuropeanStock(), lmt);
             //! [order_conditioning_cancel]
         }

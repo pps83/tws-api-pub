@@ -21,6 +21,7 @@
 #include "FamilyCode.h"
 #include "EClientException.h"
 #include "Utils.h"
+#include "EClientUtils.h"
 #include "ExecutionFilter.pb.h"
 #include "ExecutionRequest.pb.h"
 
@@ -188,7 +189,8 @@ EClient::~EClient()
 }
 
 bool EClient::useProtoBuf(int msgId) {
-    return serverVersion() >= MIN_SERVER_VER_PROTOBUF && PROTOBUF_MSG_IDS.find(msgId) != PROTOBUF_MSG_IDS.end();
+    auto it = PROTOBUF_MSG_IDS.find(msgId);
+    return it != PROTOBUF_MSG_IDS.end() && it->second <= serverVersion();
 }
 
 EClient::ConnState EClient::connState() const
@@ -1219,8 +1221,41 @@ void EClient::reqCurrentTime()
     closeAndSend( msg.str());
 }
 
+void EClient::placeOrderProtoBuf(const protobuf::PlaceOrderRequest& placeOrderRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    OrderId orderId = placeOrderRequestProto.has_orderid() ? placeOrderRequestProto.orderid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(orderId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send place orderrequest
+        ENCODE_MSG_ID(PLACE_ORDER + PROTOBUF_MSG_ID);
+        placeOrderRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(orderId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::placeOrder( OrderId id, const Contract& contract, const Order& order)
 {
+    if (useProtoBuf(PLACE_ORDER)) {
+        placeOrderProtoBuf(EClientUtils::createPlaceOrderRequestProto(id, contract, order));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(id, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -2049,8 +2084,42 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
     closeAndSend(msg.str());
 }
 
+
+void EClient::cancelOrderProtoBuf(const protobuf::CancelOrderRequest& cancelOrderRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    OrderId orderId = cancelOrderRequestProto.has_orderid() ? cancelOrderRequestProto.orderid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(orderId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send cancel order request
+        ENCODE_MSG_ID(CANCEL_ORDER + PROTOBUF_MSG_ID);
+        cancelOrderRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(orderId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::cancelOrder(OrderId id, const OrderCancel& orderCancel)
 {
+    if (useProtoBuf(CANCEL_ORDER)) {
+        cancelOrderProtoBuf(EClientUtils::createCancelOrderRequestProto(id, orderCancel));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(id, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -2197,21 +2266,15 @@ void EClient::reqAllOpenOrders()
     closeAndSend( msg.str());
 }
 
-void EClient::reqExecutions(int reqId, const ExecutionFilter& filter)
+void EClient::reqExecutionsProtoBuf(const protobuf::ExecutionRequest& executionRequestProto)
 {
-    if (useProtoBuf(REQ_EXECUTIONS)) {
-        reqExecutionsProtoBuf(reqId, filter);
-    }
-    else {
-        reqExecutionsNonProtoBuf(reqId, filter);
-    }
-}
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
 
-void EClient::reqExecutionsProtoBuf(int reqId, const ExecutionFilter& filter)
-{
+    int reqId = executionRequestProto.has_reqid() ? executionRequestProto.reqid() : NO_VALID_ID;
+
     // not connected?
     if (!isConnected()) {
-        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
     }
 
@@ -2219,52 +2282,9 @@ void EClient::reqExecutionsProtoBuf(int reqId, const ExecutionFilter& filter)
     prepareBuffer(msg);
 
     try {
-
-        GOOGLE_PROTOBUF_VERIFY_VERSION;
-    
-        // execution filter
-        protobuf::ExecutionFilter executionFilter;
-        if (filter.m_clientId != UNSET_LONG) {
-            executionFilter.set_clientid(filter.m_clientId);
-        }
-        if (!filter.m_acctCode.empty()) {
-            executionFilter.set_acctcode(filter.m_acctCode.c_str());
-        }
-        if (!filter.m_time.empty()) {
-            executionFilter.set_time(filter.m_time.c_str());
-        }
-        if (!filter.m_symbol.empty()) {
-            executionFilter.set_symbol(filter.m_symbol.c_str());
-        }
-        if (!filter.m_secType.empty()) {
-            executionFilter.set_sectype(filter.m_secType.c_str());
-        }
-        if (!filter.m_exchange.empty()) {
-            executionFilter.set_exchange(filter.m_exchange.c_str());
-        }
-        if (!filter.m_side.empty()) {
-            executionFilter.set_side(filter.m_side.c_str());
-        }
-        if (filter.m_lastNDays != UNSET_INTEGER) {
-            executionFilter.set_lastndays(filter.m_lastNDays);
-        }
-        
-        if (!filter.m_specificDates.empty()) {
-            for (long specificDate : filter.m_specificDates) {
-                executionFilter.add_specificdates(specificDate);
-            }
-        }
-
-        // execution request
-        protobuf::ExecutionRequest executionRequest;
-        executionRequest.set_reqid(reqId);
-        executionRequest.set_allocated_executionfilter(&executionFilter);
-
         // send execution request
         ENCODE_MSG_ID(REQ_EXECUTIONS + PROTOBUF_MSG_ID);
-        executionRequest.SerializeToOstream(&msg);
-
-        executionRequest.release_executionfilter();
+        executionRequestProto.SerializeToOstream(&msg);
     }
     catch (EClientException& ex) {
         m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
@@ -2274,9 +2294,13 @@ void EClient::reqExecutionsProtoBuf(int reqId, const ExecutionFilter& filter)
     closeAndSend(msg.str());
 }
 
-
-void EClient::reqExecutionsNonProtoBuf(int reqId, const ExecutionFilter& filter)
+void EClient::reqExecutions(int reqId, const ExecutionFilter& filter)
 {
+    if (useProtoBuf(REQ_EXECUTIONS)) {
+        reqExecutionsProtoBuf(EClientUtils::createExecutionRequestProto(reqId, filter));
+        return;
+    }
+
     //NOTE: Time format must be 'yyyymmdd-hh:mm:ss' E.g. '20030702-14:55'
 
     // not connected?
@@ -2582,8 +2606,40 @@ void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
     closeAndSend( msg.str());
 }
 
+
+void EClient::reqGlobalCancelProtoBuf(const protobuf::GlobalCancelRequest& globalCancelRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send global cancel request
+        ENCODE_MSG_ID(REQ_GLOBAL_CANCEL + PROTOBUF_MSG_ID);
+        globalCancelRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::reqGlobalCancel(const OrderCancel& orderCancel)
 {
+    if (useProtoBuf(REQ_GLOBAL_CANCEL)) {
+        reqGlobalCancelProtoBuf(EClientUtils::createGlobalCancelRequestProto(orderCancel));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");

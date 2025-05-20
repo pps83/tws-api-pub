@@ -202,5 +202,15 @@ namespace IBApi
         public virtual void userInfo(int reqId, string whiteBrandingId) { }
 
         public virtual void currentTimeInMillis(long timeInMillis) { }
+
+        /**
+         * Protobuf
+         */
+        public virtual void orderStatusProtoBuf(protobuf.OrderStatus orderStatusProto) { }
+        public virtual void openOrderProtoBuf(protobuf.OpenOrder openOrderProto) { }
+        public virtual void openOrdersEndProtoBuf(protobuf.OpenOrdersEnd openOrdersEndProto) { }
+        public virtual void errorProtoBuf(protobuf.ErrorMessage errorMessageProto) { }
+        public virtual void execDetailsProtoBuf(protobuf.ExecutionDetails executionDetailsProto) { }
+        public virtual void execDetailsEndProtoBuf(protobuf.ExecutionDetailsEnd executionDetailsEndProto) { }
     }
 }

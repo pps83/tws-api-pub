@@ -155,5 +155,6 @@ namespace IBApi
         public const int MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS = 200;
         public const int MIN_SERVER_VER_PROTOBUF = 201;
         public const int MIN_SERVER_ZERO_STRIKE = 202;
+        public const int MIN_SERVER_VER_PROTOBUF_PLACE_ORDER = 203;
     }
 }
