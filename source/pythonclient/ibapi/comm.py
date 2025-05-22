@@ -18,14 +18,14 @@ logger = logging.getLogger(__name__)
 
 def make_msg_proto(msgId: int, protobufData: bytes) -> bytes:
     """adds the length prefix"""
-    byteArray = msgId.to_bytes(4) + protobufData
+    byteArray = msgId.to_bytes(4, 'big') + protobufData
     msg = struct.pack(f"!I{len(byteArray)}s", len(byteArray), byteArray)
     return msg
 
 def make_msg(msgId:int, useRawIntMsgId: bool, text: str) -> bytes:
     """adds the length prefix"""
     if useRawIntMsgId:
-        text = msgId.to_bytes(4) + str.encode(text)
+        text = msgId.to_bytes(4, 'big') + str.encode(text)
     else:
         text = str.encode(make_field(msgId) + text)
 
