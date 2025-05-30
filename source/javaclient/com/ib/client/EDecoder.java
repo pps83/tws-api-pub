@@ -134,34 +134,39 @@ class EDecoder implements ObjectInput {
 	}
 	
     private void processFirstMsg() throws IOException {
-        m_serverVersion = readInt();
-        
-        // Handle redirect
-        if( m_serverVersion == REDIRECT_MSG_ID ) {
-            String newAddress = readStr();
+        try {
+            m_serverVersion = readInt();
 
-            m_serverVersion = 0;
-            
-            if (m_clientMsgSink != null)
-            	m_clientMsgSink.redirect(newAddress);
-        	
-        	return;
+            // Handle redirect
+            if (m_serverVersion == REDIRECT_MSG_ID) {
+                String newAddress = readStr();
+
+                m_serverVersion = 0;
+
+                if (m_clientMsgSink != null)
+                    m_clientMsgSink.redirect(newAddress);
+
+                return;
+            }
+
+
+            if (m_serverVersion >= 20) {
+                // currently with Unified both server version and time sent in one
+                // message
+                String twsTime = readStr();
+
+                if (m_clientMsgSink != null)
+                    m_clientMsgSink.serverVersion(m_serverVersion, twsTime);
+            } else {
+                if (m_clientMsgSink != null)
+                    m_clientMsgSink.serverVersion(m_serverVersion, null);
+            }
+
+            m_EWrapper.connectAck();
+        } catch (Exception ex) {
+            m_EWrapper.error(EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.SOCKET_EXCEPTION.code(),
+                    EClientErrors.SOCKET_EXCEPTION.msg() + ex.getMessage(), null);
         }
-       
-        
-		if (m_serverVersion >= 20) {
-			// currently with Unified both server version and time sent in one
-			// message
-			String twsTime = readStr();
-			
-			if (m_clientMsgSink != null)
-				m_clientMsgSink.serverVersion(m_serverVersion, twsTime);
-		} else {
-			if (m_clientMsgSink != null)
-				m_clientMsgSink.serverVersion(m_serverVersion, null);
-		}
-		
-		m_EWrapper.connectAck();
     } 
     
     private boolean readMessageToInternalBuf(InputStream dis) {
