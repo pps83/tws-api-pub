@@ -2890,7 +2890,7 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 		return processed;
 	}
 	catch(const std::exception& e) {
-		m_pEWrapper->error( NO_VALID_ID, Utils::currentTimeMillis(), SOCKET_EXCEPTION.code(), SOCKET_EXCEPTION.msg() + e.what(), "");
+		m_pEWrapper->error( NO_VALID_ID, Utils::currentTimeMillis(), BAD_MESSAGE.code(), BAD_MESSAGE.msg() + e.what(), "");
 	}
 	return 0;
 }
