@@ -187,7 +187,7 @@ namespace IBApi
                 return;
             }
 
-            CloseAndSend(paramsList, lengthPos);
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_STARTAPI);
         }
 
 
@@ -1356,7 +1356,7 @@ namespace IBApi
                 return;
             }
 
-            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQACCOUNTDATA);
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_ACCT);
         }
 
         /**
@@ -3003,7 +3003,7 @@ namespace IBApi
             paramsList.AddParameter(OutgoingMessages.CancelPnLSingle, serverVersion);
             paramsList.AddParameter(reqId);
 
-            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQPNLSINGLE);
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELPNLSINGLE);
         }
 
         /**
