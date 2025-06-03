@@ -22,7 +22,7 @@ from ibapi.softdollartier import SoftDollarTier
 from ibapi.ticktype import *  # @UnusedWildImport
 from ibapi.tag_value import TagValue
 from ibapi.scanner import ScanData
-from ibapi.errors import BAD_MESSAGE
+from ibapi.errors import BAD_MESSAGE, UNKNOWN_ID
 from ibapi.common import *  # @UnusedWildImport
 from ibapi.orderdecoder import OrderDecoder
 from ibapi.contract import FundDistributionPolicyIndicator
@@ -1570,6 +1570,7 @@ class Decoder(Object):
 
         if handleInfo is None:
             logger.debug("msgId:%d - %s: no handleInfo", fields)
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), UNKNOWN_ID.code(), UNKNOWN_ID.msg())
             return
 
         try:
@@ -1594,6 +1595,7 @@ class Decoder(Object):
 
         if handleInfo is None:
             logger.debug("msgId:%d - %s: no handleInfo for protobuf", msgId, protoBuf)
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), UNKNOWN_ID.code(), UNKNOWN_ID.msg())
             return
 
         try:

@@ -27,7 +27,28 @@ from ibapi.errors import (
     BAD_LENGTH,
     UPDATE_TWS,
     FA_PROFILE_NOT_SUPPORTED,
-    BAD_MESSAGE,
+    ALREADY_CONNECTED, FAIL_SEND_REQMKT, FAIL_SEND_CANMKT,
+    FAIL_SEND_ACCT, FAIL_SEND_EXEC, FAIL_SEND_ORDER,
+    FAIL_SEND_CORDER, FAIL_SEND_OORDER, FAIL_SEND_REQCONTRACT, FAIL_SEND_REQMKTDEPTH, FAIL_SEND_CANMKTDEPTH,
+    FAIL_SEND_SERVER_LOG_LEVEL, FAIL_SEND_FA_REQUEST, FAIL_SEND_FA_REPLACE, FAIL_SEND_REQSCANNER, FAIL_SEND_CANSCANNER,
+    FAIL_SEND_REQSCANNERPARAMETERS, FAIL_SEND_REQHISTDATA, FAIL_SEND_CANHISTDATA, FAIL_SEND_REQRTBARS,
+    FAIL_SEND_CANRTBARS, FAIL_SEND_REQCURRTIME, FAIL_SEND_REQFUNDDATA, FAIL_SEND_CANFUNDDATA,
+    FAIL_SEND_REQCALCIMPLIEDVOLAT, FAIL_SEND_REQCALCOPTIONPRICE, FAIL_SEND_CANCALCIMPLIEDVOLAT,
+    FAIL_SEND_CANCALCOPTIONPRICE, FAIL_SEND_REQGLOBALCANCEL, FAIL_SEND_REQMARKETDATATYPE, FAIL_SEND_REQPOSITIONS,
+    FAIL_SEND_CANPOSITIONS, FAIL_SEND_REQACCOUNTDATA, FAIL_SEND_CANACCOUNTDATA, FAIL_SEND_VERIFYREQUEST,
+    FAIL_SEND_VERIFYMESSAGE, FAIL_SEND_QUERYDISPLAYGROUPS, FAIL_SEND_SUBSCRIBETOGROUPEVENTS,
+    FAIL_SEND_UPDATEDISPLAYGROUP, FAIL_SEND_UNSUBSCRIBEFROMGROUPEVENTS, FAIL_SEND_STARTAPI,
+    FAIL_SEND_VERIFYANDAUTHREQUEST, FAIL_SEND_VERIFYANDAUTHMESSAGE, FAIL_SEND_REQPOSITIONSMULTI,
+    FAIL_SEND_CANPOSITIONSMULTI, FAIL_SEND_REQACCOUNTUPDATESMULTI, FAIL_SEND_CANACCOUNTUPDATESMULTI,
+    FAIL_SEND_REQSECDEFOPTPARAMS, FAIL_SEND_REQSOFTDOLLARTIERS, FAIL_SEND_REQFAMILYCODES, FAIL_SEND_REQMATCHINGSYMBOLS,
+    FAIL_SEND_REQMKTDEPTHEXCHANGES, FAIL_SEND_REQSMARTCOMPONENTS, FAIL_SEND_REQNEWSPROVIDERS, FAIL_SEND_REQNEWSARTICLE,
+    FAIL_SEND_REQHISTORICALNEWS, FAIL_SEND_REQHEADTIMESTAMP, FAIL_SEND_REQHISTOGRAMDATA, FAIL_SEND_CANCELHISTOGRAMDATA,
+    FAIL_SEND_CANCELHEADTIMESTAMP, FAIL_SEND_REQMARKETRULE, FAIL_SEND_REQPNL,
+    FAIL_SEND_CANCELPNL, FAIL_SEND_REQPNLSINGLE, FAIL_SEND_CANCELPNLSINGLE,
+    FAIL_SEND_REQHISTORICALTICKS, FAIL_SEND_REQTICKBYTICKDATA, FAIL_SEND_CANCELTICKBYTICKDATA,
+    FAIL_SEND_REQCOMPLETEDORDERS, FAIL_SEND_REQ_WSH_META_DATA, FAIL_SEND_CAN_WSH_META_DATA,
+    FAIL_SEND_REQ_WSH_EVENT_DATA, FAIL_SEND_CAN_WSH_EVENT_DATA, FAIL_SEND_REQ_USER_INFO,
+    FAIL_SEND_REQCURRTIMEINMILLIS,
 )
 from ibapi.execution import ExecutionFilter
 from ibapi.message import OUT
@@ -239,6 +260,14 @@ class EClient(object):
                 self.optCapab.encode(sys.stdout.encoding, errors="ignore").decode(sys.stdout.encoding),
             )
 
+    def checkConnected(self):
+        if self.isConnected() :
+            raise ClientException(
+                ALREADY_CONNECTED.code(),
+                ALREADY_CONNECTED.msg(),
+                ""
+            )
+
     def useProtoBuf(self, msgId: int) -> bool:
         unifiedVersion = PROTOBUF_MSG_IDS.get(msgId)
         return unifiedVersion is not None and unifiedVersion <= self.serverVersion()
@@ -261,11 +290,14 @@ class EClient(object):
             if self.serverVersion() >= MIN_SERVER_VER_OPTIONAL_CAPABILITIES:
                 msg += make_field(self.optCapab if self.optCapab is not None else "")
 
+            self.sendMsg(OUT.START_API, msg)
+
         except ClientException as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.START_API, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_STARTAPI.code(), FAIL_SEND_STARTAPI.msg() + str(ex))
+            return
 
     def connect(self, host, port, clientId):
         """This function must be called before any other. There is no
@@ -286,6 +318,12 @@ class EClient(object):
             self.validateInvalidSymbols(host)
         except ClientException as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+
+        try:
+            self.checkConnected()
+        except ClientException as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg)
             return
 
         try:
@@ -464,11 +502,15 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = f"{make_field(VERSION)}"
+            msg = f"{make_field(VERSION)}"
 
-        self.sendMsg(OUT.REQ_CURRENT_TIME, msg)
+            self.sendMsg(OUT.REQ_CURRENT_TIME, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQCURRTIME.code(), FAIL_SEND_REQCURRTIME.msg() + str(ex))
+            return
 
     def serverVersion(self):
         """Returns the version of the TWS instance to which the API application is connected."""
@@ -485,11 +527,14 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = f"{make_field(VERSION)}{make_field(logLevel)}"
-
-        self.sendMsg(OUT.SET_SERVER_LOGLEVEL, msg)
+            msg = f"{make_field(VERSION)}{make_field(logLevel)}"
+            self.sendMsg(OUT.SET_SERVER_LOGLEVEL, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_SERVER_LOG_LEVEL.code(), FAIL_SEND_SERVER_LOG_LEVEL.msg() + str(ex))
+            return
 
     def twsConnectionTime(self):
         """Returns the time the API application made a connection to TWS."""
@@ -649,12 +694,14 @@ class EClient(object):
                 ]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_MKT_DATA, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_MKT_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQMKT.code(), FAIL_SEND_REQMKT.msg() + str(ex))
+            return
 
     def cancelMktData(self, reqId: TickerId):
         """After calling this function, market data for the specified id
@@ -669,17 +716,21 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        VERSION = 2
+        try:
+            VERSION = 2
 
-        # send req mkt data msg
-        flds = []
-        flds += [
-            make_field(VERSION),
-            make_field(reqId),
-        ]
+            # send req mkt data msg
+            flds = []
+            flds += [
+                make_field(VERSION),
+                make_field(reqId),
+            ]
 
-        msg = "".join(flds)
-        self.sendMsg(OUT.CANCEL_MKT_DATA, msg)
+            msg = "".join(flds)
+            self.sendMsg(OUT.CANCEL_MKT_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANMKT.code(), FAIL_SEND_CANMKT.msg() + str(ex))
+            return
 
     def reqMarketDataType(self, marketDataType: int):
         """The API can receive frozen market data from Trader
@@ -708,17 +759,21 @@ class EClient(object):
             )
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        # send req mkt data msg
-        flds = []
-        flds += [
-            make_field(VERSION),
-            make_field(marketDataType),
-        ]
+            # send req mkt data msg
+            flds = []
+            flds += [
+                make_field(VERSION),
+                make_field(marketDataType),
+            ]
 
-        msg = "".join(flds)
-        self.sendMsg(OUT.REQ_MARKET_DATA_TYPE, msg)
+            msg = "".join(flds)
+            self.sendMsg(OUT.REQ_MARKET_DATA_TYPE, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQMARKETDATATYPE.code(), FAIL_SEND_REQMARKETDATATYPE.msg() + str(ex))
+            return
 
     def reqSmartComponents(self, reqId: int, bboExchange: str):
         self.logRequest(current_fn_name(), vars())
@@ -741,12 +796,14 @@ class EClient(object):
                 make_field(reqId)
                 + make_field(bboExchange)
             )
+            self.sendMsg(OUT.REQ_SMART_COMPONENTS, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_SMART_COMPONENTS, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQSMARTCOMPONENTS.code(), FAIL_SEND_REQSMARTCOMPONENTS.msg() + str(ex))
+            return
 
     def reqMarketRule(self, marketRuleId: int):
         self.logRequest(current_fn_name(), vars())
@@ -764,9 +821,12 @@ class EClient(object):
             )
             return
 
-        msg = make_field(marketRuleId)
-
-        self.sendMsg(OUT.REQ_MARKET_RULE, msg)
+        try:
+            msg = make_field(marketRuleId)
+            self.sendMsg(OUT.REQ_MARKET_RULE, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQMARKETRULE.code(), FAIL_SEND_REQMARKETRULE.msg() + str(ex))
+            return
 
     def reqTickByTickData(
         self,
@@ -822,12 +882,13 @@ class EClient(object):
 
             if self.serverVersion() >= MIN_SERVER_VER_TICK_BY_TICK_IGNORE_SIZE:
                 msg += make_field(numberOfTicks) + make_field(ignoreSize)
-
+            self.sendMsg(OUT.REQ_TICK_BY_TICK_DATA, msg)
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_TICK_BY_TICK_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQTICKBYTICKDATA.code(), FAIL_SEND_REQTICKBYTICKDATA.msg() + str(ex))
+            return
 
     def cancelTickByTickData(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -845,9 +906,12 @@ class EClient(object):
             )
             return
 
-        msg = make_field(reqId)
-
-        self.sendMsg(OUT.CANCEL_TICK_BY_TICK_DATA, msg)
+        try:
+            msg = make_field(reqId)
+            self.sendMsg(OUT.CANCEL_TICK_BY_TICK_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCELTICKBYTICKDATA.code(), FAIL_SEND_CANCELTICKBYTICKDATA.msg() + str(ex))
+            return
 
     ##########################################################################
     # Options
@@ -933,12 +997,14 @@ class EClient(object):
                 flds += [make_field(tagValuesCount), make_field(implVolOptStr)]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_CALC_IMPLIED_VOLAT, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_CALC_IMPLIED_VOLAT, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQCALCIMPLIEDVOLAT.code(), FAIL_SEND_REQCALCIMPLIEDVOLAT.msg() + str(ex))
+            return
 
     def cancelCalculateImpliedVolatility(self, reqId: TickerId):
         """Call this function to cancel a request to calculate
@@ -962,14 +1028,17 @@ class EClient(object):
             )
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = (
-            make_field(VERSION)
-            + make_field(reqId)
-        )
-
-        self.sendMsg(OUT.CANCEL_CALC_IMPLIED_VOLAT, msg)
+            msg = (
+                make_field(VERSION)
+                + make_field(reqId)
+            )
+            self.sendMsg(OUT.CANCEL_CALC_IMPLIED_VOLAT, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCALCIMPLIEDVOLAT.code(), FAIL_SEND_CANCALCIMPLIEDVOLAT.msg() + str(ex))
+            return
 
     def calculateOptionPrice(
         self,
@@ -1050,12 +1119,14 @@ class EClient(object):
                 flds += [make_field(tagValuesCount), make_field(optPrcOptStr)]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_CALC_OPTION_PRICE, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_CALC_OPTION_PRICE, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQCALCOPTIONPRICE.code(), FAIL_SEND_REQCALCOPTIONPRICE.msg() + str(ex))
+            return
 
     def cancelCalculateOptionPrice(self, reqId: TickerId):
         """Call this function to cancel a request to calculate the option
@@ -1079,14 +1150,17 @@ class EClient(object):
             )
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = (
-            make_field(VERSION)
-            + make_field(reqId)
-        )
-
-        self.sendMsg(OUT.CANCEL_CALC_OPTION_PRICE, msg)
+            msg = (
+                make_field(VERSION)
+                + make_field(reqId)
+            )
+            self.sendMsg(OUT.CANCEL_CALC_OPTION_PRICE, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCALCOPTIONPRICE.code(), FAIL_SEND_CANCALCOPTIONPRICE.msg() + str(ex))
+            return
 
     def exerciseOptions(
         self,
@@ -1218,12 +1292,14 @@ class EClient(object):
                 ]
 
             msg = "".join(fields)
+            self.sendMsg(OUT.EXERCISE_OPTIONS, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.EXERCISE_OPTIONS, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQMKT.code(), FAIL_SEND_REQMKT.msg() + str(ex))
+            return
 
     #########################################################################
     # Orders
@@ -2169,17 +2245,23 @@ class EClient(object):
                 flds.append(make_field(order.imbalanceOnly))
 
             msg = "".join(flds)
+            self.sendMsg(OUT.PLACE_ORDER, msg)
 
         except ClientException as ex:
             self.wrapper.error(orderId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.PLACE_ORDER, msg)
+        except Exception as ex:
+            self.wrapper.error(orderId, currentTimeMillis(), FAIL_SEND_ORDER.code(), FAIL_SEND_ORDER.msg() + str(ex))
+            return
 
     def placeOrderProtoBuf(self, placeOrderRequestProto: PlaceOrderRequestProto):
-        serializedString = placeOrderRequestProto.SerializeToString()
+        try:
+            serializedString = placeOrderRequestProto.SerializeToString()
 
-        self.sendMsgProtoBuf(OUT.PLACE_ORDER + PROTOBUF_MSG_ID, serializedString)
+            self.sendMsgProtoBuf(OUT.PLACE_ORDER + PROTOBUF_MSG_ID, serializedString)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_ORDER.code(), FAIL_SEND_ORDER.msg() + str(ex))
+            return
 
     def cancelOrder(self, orderId: OrderId, orderCancel: OrderCancel):
         """Call this function to cancel an order.
@@ -2243,17 +2325,23 @@ class EClient(object):
                 flds += [make_field(orderCancel.manualOrderIndicator)]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.CANCEL_ORDER, msg)
 
         except ClientException as ex:
             self.wrapper.error(orderId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.CANCEL_ORDER, msg)
+        except Exception as ex:
+            self.wrapper.error(orderId, currentTimeMillis(), FAIL_SEND_CORDER.code(), FAIL_SEND_CORDER.msg() + str(ex))
+            return
 
     def cancelOrderProtoBuf(self, cancelOrderRequestProto: CancelOrderRequestProto):
-        serializedString = cancelOrderRequestProto.SerializeToString()
+        try:
+            serializedString = cancelOrderRequestProto.SerializeToString()
 
-        self.sendMsgProtoBuf(OUT.CANCEL_ORDER + PROTOBUF_MSG_ID, serializedString)
+            self.sendMsgProtoBuf(OUT.CANCEL_ORDER + PROTOBUF_MSG_ID, serializedString)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_CORDER.code(), FAIL_SEND_CORDER.msg() + str(ex))
+            return
 
     def reqOpenOrders(self):
         """Call this function to request the open orders that were
@@ -2271,11 +2359,15 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = make_field(VERSION)
+            msg = make_field(VERSION)
 
-        self.sendMsg(OUT.REQ_OPEN_ORDERS, msg)
+            self.sendMsg(OUT.REQ_OPEN_ORDERS, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_OORDER.code(), FAIL_SEND_OORDER.msg() + str(ex))
+            return
 
     def reqAutoOpenOrders(self, bAutoBind: bool):
         """Call this function to request that newly created TWS orders
@@ -2295,14 +2387,17 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = (
-            make_field(VERSION)
-            + make_field(bAutoBind)
-        )
-
-        self.sendMsg(OUT.REQ_AUTO_OPEN_ORDERS, msg)
+            msg = (
+                make_field(VERSION)
+                + make_field(bAutoBind)
+            )
+            self.sendMsg(OUT.REQ_AUTO_OPEN_ORDERS, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_OORDER.code(), FAIL_SEND_OORDER.msg() + str(ex))
+            return
 
     def reqAllOpenOrders(self):
         """Call this function to request the open orders placed from all
@@ -2318,11 +2413,14 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = make_field(VERSION)
-
-        self.sendMsg(OUT.REQ_ALL_OPEN_ORDERS, msg)
+            msg = make_field(VERSION)
+            self.sendMsg(OUT.REQ_ALL_OPEN_ORDERS, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_OORDER.code(), FAIL_SEND_OORDER.msg() + str(ex))
+            return
 
     def reqGlobalCancel(self, orderCancel: OrderCancel):
         """Use this function to cancel all open orders globally. It
@@ -2365,17 +2463,23 @@ class EClient(object):
                 flds += [make_field(orderCancel.manualOrderIndicator)]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_GLOBAL_CANCEL, msg)
 
         except ClientException as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_GLOBAL_CANCEL, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQGLOBALCANCEL.code(), FAIL_SEND_REQGLOBALCANCEL.msg() + str(ex))
+            return
 
     def reqGlobalCancelProtoBuf(self, globalCancelRequestProto: GlobalCancelRequestProto):
-        serializedString = globalCancelRequestProto.SerializeToString()
+        try:
+            serializedString = globalCancelRequestProto.SerializeToString()
 
-        self.sendMsgProtoBuf(OUT.REQ_GLOBAL_CANCEL + PROTOBUF_MSG_ID, serializedString)
+            self.sendMsgProtoBuf(OUT.REQ_GLOBAL_CANCEL + PROTOBUF_MSG_ID, serializedString)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQGLOBALCANCEL.code(), FAIL_SEND_REQGLOBALCANCEL.msg() + str(ex))
+            return
 
     def reqIds(self, numIds: int):
         """Call this function to request from TWS the next valid ID that
@@ -2392,11 +2496,14 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = make_field(VERSION) + make_field(numIds)
-
-        self.sendMsg(OUT.REQ_IDS, msg)
+            msg = make_field(VERSION) + make_field(numIds)
+            self.sendMsg(OUT.REQ_IDS, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_CORDER.code(), FAIL_SEND_CORDER.msg() + str(ex))
+            return
 
     #########################################################################
     # Account and Portfolio
@@ -2430,12 +2537,14 @@ class EClient(object):
             ]  # srv v9 and above, the account code. This will only be used for FA clients
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_ACCT_DATA, msg)
 
         except ClientException as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_ACCT_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_ACCT.code(), FAIL_SEND_ACCT.msg() + str(ex))
+            return
 
     def reqAccountSummary(self, reqId: int, groupName: str, tags: str):
         """Call this method to request and keep up to date the data that appears
@@ -2507,12 +2616,14 @@ class EClient(object):
                 + make_field(groupName)
                 + make_field(tags)
             )
+            self.sendMsg(OUT.REQ_ACCOUNT_SUMMARY, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_ACCOUNT_SUMMARY, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQACCOUNTDATA.code(), FAIL_SEND_REQACCOUNTDATA.msg() + str(ex))
+            return
 
     def cancelAccountSummary(self, reqId: int):
         """Cancels the request for Account Window Summary tab data.
@@ -2525,14 +2636,17 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = (
-            make_field(VERSION)
-            + make_field(reqId)
-        )
-
-        self.sendMsg(OUT.CANCEL_ACCOUNT_SUMMARY, msg)
+            msg = (
+                make_field(VERSION)
+                + make_field(reqId)
+            )
+            self.sendMsg(OUT.CANCEL_ACCOUNT_SUMMARY, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANACCOUNTDATA.code(), FAIL_SEND_CANACCOUNTDATA.msg() + str(ex))
+            return
 
     def reqPositions(self):
         """Requests real-time position data for all accounts."""
@@ -2552,11 +2666,14 @@ class EClient(object):
             )
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = make_field(VERSION)
-
-        self.sendMsg(OUT.REQ_POSITIONS, msg)
+            msg = make_field(VERSION)
+            self.sendMsg(OUT.REQ_POSITIONS, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQPOSITIONS.code(), FAIL_SEND_REQPOSITIONS.msg() + str(ex))
+            return
 
     def cancelPositions(self):
         """Cancels real-time position updates."""
@@ -2576,11 +2693,15 @@ class EClient(object):
             )
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = make_field(VERSION)
+            msg = make_field(VERSION)
 
-        self.sendMsg(OUT.CANCEL_POSITIONS, msg)
+            self.sendMsg(OUT.CANCEL_POSITIONS, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_CANPOSITIONS.code(), FAIL_SEND_CANPOSITIONS.msg() + str(ex))
+            return
 
     def reqPositionsMulti(self, reqId: int, account: str, modelCode: str):
         """Requests positions for account and/or model.
@@ -2611,12 +2732,14 @@ class EClient(object):
                 + make_field(account)
                 + make_field(modelCode)
             )
+            self.sendMsg(OUT.REQ_POSITIONS_MULTI, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_POSITIONS_MULTI, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQPOSITIONSMULTI.code(), FAIL_SEND_REQPOSITIONSMULTI.msg() + str(ex))
+            return
 
     def cancelPositionsMulti(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -2635,13 +2758,17 @@ class EClient(object):
             )
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = (
-            make_field(VERSION)
-            + make_field(reqId)
-        )
-        self.sendMsg(OUT.CANCEL_POSITIONS_MULTI, msg)
+            msg = (
+                make_field(VERSION)
+                + make_field(reqId)
+            )
+            self.sendMsg(OUT.CANCEL_POSITIONS_MULTI, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANPOSITIONSMULTI.code(), FAIL_SEND_CANPOSITIONSMULTI.msg() + str(ex))
+            return
 
     def reqAccountUpdatesMulti(
         self, reqId: int, account: str, modelCode: str, ledgerAndNLV: bool
@@ -2674,12 +2801,14 @@ class EClient(object):
                 + make_field(modelCode)
                 + make_field(ledgerAndNLV)
             )
+            self.sendMsg(OUT.REQ_ACCOUNT_UPDATES_MULTI, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_ACCOUNT_UPDATES_MULTI, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQACCOUNTUPDATESMULTI.code(), FAIL_SEND_REQACCOUNTUPDATESMULTI.msg() + str(ex))
+            return
 
     def cancelAccountUpdatesMulti(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -2698,13 +2827,17 @@ class EClient(object):
             )
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = (
-            make_field(VERSION)
-            + make_field(reqId)
-        )
-        self.sendMsg(OUT.CANCEL_ACCOUNT_UPDATES_MULTI, msg)
+            msg = (
+                make_field(VERSION)
+                + make_field(reqId)
+            )
+            self.sendMsg(OUT.CANCEL_ACCOUNT_UPDATES_MULTI, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANACCOUNTUPDATESMULTI.code(), FAIL_SEND_CANACCOUNTUPDATESMULTI.msg() + str(ex))
+            return
 
     #########################################################################
     # Daily PnL
@@ -2732,12 +2865,15 @@ class EClient(object):
                 + make_field(account)
                 + make_field(modelCode)
             )
+            self.sendMsg(OUT.REQ_PNL, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQPNL.code(), FAIL_SEND_REQPNL.msg() + str(ex))
+            return
 
-        self.sendMsg(OUT.REQ_PNL, msg)
 
     def cancelPnL(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -2755,9 +2891,13 @@ class EClient(object):
             )
             return
 
-        msg = make_field(reqId)
+        try:
+            msg = make_field(reqId)
 
-        self.sendMsg(OUT.CANCEL_PNL, msg)
+            self.sendMsg(OUT.CANCEL_PNL, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCELPNL.code(), FAIL_SEND_CANCELPNL.msg() + str(ex))
+            return
 
     def reqPnLSingle(self, reqId: int, account: str, modelCode: str, conid: int):
         self.logRequest(current_fn_name(), vars())
@@ -2782,12 +2922,14 @@ class EClient(object):
                 + make_field(modelCode)
                 + make_field(conid)
             )
+            self.sendMsg(OUT.REQ_PNL_SINGLE, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_PNL_SINGLE, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQPNLSINGLE.code(), FAIL_SEND_REQPNLSINGLE.msg() + str(ex))
+            return
 
     def cancelPnLSingle(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -2805,9 +2947,12 @@ class EClient(object):
             )
             return
 
-        msg = make_field(reqId)
-
-        self.sendMsg(OUT.CANCEL_PNL_SINGLE, msg)
+        try:
+            msg = make_field(reqId)
+            self.sendMsg(OUT.CANCEL_PNL_SINGLE, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCELPNLSINGLE.code(), FAIL_SEND_CANCELPNLSINGLE.msg() + str(ex))
+            return
 
     #########################################################################
     # Executions
@@ -2894,17 +3039,23 @@ class EClient(object):
                     ]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_EXECUTIONS, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_EXECUTIONS, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_EXEC.code(), FAIL_SEND_EXEC.msg() + str(ex))
+            return
 
     def reqExecutionsProtoBuf(self, executionRequestProto: ExecutionRequestProto):
-        serializedString = executionRequestProto.SerializeToString()
+        try:
+            serializedString = executionRequestProto.SerializeToString()
 
-        self.sendMsgProtoBuf(OUT.REQ_EXECUTIONS + PROTOBUF_MSG_ID, serializedString)
+            self.sendMsgProtoBuf(OUT.REQ_EXECUTIONS + PROTOBUF_MSG_ID, serializedString)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_EXEC.code(), FAIL_SEND_EXEC.msg() + str(ex))
+            return
 
     #########################################################################
     # Contract Details
@@ -3028,12 +3179,14 @@ class EClient(object):
                 ]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_CONTRACT_DATA, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_CONTRACT_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQCONTRACT.code(), FAIL_SEND_REQCONTRACT.msg() + str(ex))
+            return
 
     #########################################################################
     # Market Depth
@@ -3056,7 +3209,11 @@ class EClient(object):
             )
             return
 
-        self.sendMsg(OUT.REQ_MKT_DEPTH_EXCHANGES, "")
+        try:
+            self.sendMsg(OUT.REQ_MKT_DEPTH_EXCHANGES, "")
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQMKTDEPTHEXCHANGES.code(), FAIL_SEND_REQMKTDEPTHEXCHANGES.msg() + str(ex))
+            return
 
     def reqMktDepth(
         self,
@@ -3178,12 +3335,14 @@ class EClient(object):
                 ]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_MKT_DEPTH, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_MKT_DEPTH, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQMKTDEPTH.code(), FAIL_SEND_REQMKTDEPTH.msg() + str(ex))
+            return
 
     def cancelMktDepth(self, reqId: TickerId, isSmartDepth: bool):
         """After calling this function, market depth data for the specified id
@@ -3208,21 +3367,24 @@ class EClient(object):
             )
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        # send cancel mkt depth msg
-        flds = []
-        flds += [
-            make_field(VERSION),
-            make_field(reqId),
-        ]
+            # send cancel mkt depth msg
+            flds = []
+            flds += [
+                make_field(VERSION),
+                make_field(reqId),
+            ]
 
-        if self.serverVersion() >= MIN_SERVER_VER_SMART_DEPTH:
-            flds += [make_field(isSmartDepth)]
+            if self.serverVersion() >= MIN_SERVER_VER_SMART_DEPTH:
+                flds += [make_field(isSmartDepth)]
 
-        msg = "".join(flds)
-
-        self.sendMsg(OUT.CANCEL_MKT_DEPTH, msg)
+            msg = "".join(flds)
+            self.sendMsg(OUT.CANCEL_MKT_DEPTH, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANMKTDEPTH.code(), FAIL_SEND_CANMKTDEPTH.msg() + str(ex))
+            return
 
     #########################################################################
     # News Bulletins
@@ -3241,15 +3403,18 @@ class EClient(object):
         if not self.isConnected():
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
+        try:
+            VERSION = 1
 
-        VERSION = 1
+            msg = (
+                make_field(VERSION)
+                + make_field(allMsgs)
+            )
 
-        msg = (
-            make_field(VERSION)
-            + make_field(allMsgs)
-        )
-
-        self.sendMsg(OUT.REQ_NEWS_BULLETINS, msg)
+            self.sendMsg(OUT.REQ_NEWS_BULLETINS, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_CORDER.code(), FAIL_SEND_CORDER.msg() + str(ex))
+            return
 
     def cancelNewsBulletins(self):
         """Call this function to stop receiving news bulletins."""
@@ -3260,11 +3425,14 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = make_field(VERSION)
-
-        self.sendMsg(OUT.CANCEL_NEWS_BULLETINS, msg)
+            msg = make_field(VERSION)
+            self.sendMsg(OUT.CANCEL_NEWS_BULLETINS, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_CORDER.code(), FAIL_SEND_CORDER.msg() + str(ex))
+            return
 
     #########################################################################
     # Financial Advisors
@@ -3282,11 +3450,14 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = make_field(VERSION)
-
-        return self.sendMsg(OUT.REQ_MANAGED_ACCTS, msg)
+            msg = make_field(VERSION)
+            return self.sendMsg(OUT.REQ_MANAGED_ACCTS, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_OORDER.code(), FAIL_SEND_OORDER.msg() + str(ex))
+            return
 
     def requestFA(self, faData: FaDataType):
         """Call this function to request FA configuration information from TWS.
@@ -3312,11 +3483,14 @@ class EClient(object):
             )
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = make_field(VERSION) + make_field(int(faData))
-
-        return self.sendMsg(OUT.REQ_FA, msg)
+            msg = make_field(VERSION) + make_field(int(faData))
+            return self.sendMsg(OUT.REQ_FA, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_FA_REQUEST.code(), FAIL_SEND_FA_REQUEST.msg() + str(ex))
+            return
 
     def replaceFA(self, reqId: TickerId, faData: FaDataType, cxml: str):
         """Call this function to modify FA configuration information from the
@@ -3351,12 +3525,14 @@ class EClient(object):
 
             if self.serverVersion() >= MIN_SERVER_VER_REPLACE_FA_END:
                 msg += make_field(reqId)
+            return self.sendMsg(OUT.REPLACE_FA, msg)
 
         except ClientException as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        return self.sendMsg(OUT.REPLACE_FA, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_FA_REPLACE.code(), FAIL_SEND_FA_REPLACE.msg() + str(ex))
+            return
 
     #########################################################################
     # Historical Data
@@ -3533,12 +3709,14 @@ class EClient(object):
                 ]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_HISTORICAL_DATA, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_HISTORICAL_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQHISTDATA.code(), FAIL_SEND_REQHISTDATA.msg() + str(ex))
+            return
 
     def cancelHistoricalData(self, reqId: TickerId):
         """Used if an internet disconnect has occurred or the results of a query
@@ -3553,14 +3731,17 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = (
-            make_field(VERSION)
-            + make_field(reqId)
-        )
-
-        self.sendMsg(OUT.CANCEL_HISTORICAL_DATA, msg)
+            msg = (
+                make_field(VERSION)
+                + make_field(reqId)
+            )
+            self.sendMsg(OUT.CANCEL_HISTORICAL_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANHISTDATA.code(), FAIL_SEND_CANHISTDATA.msg() + str(ex))
+            return
 
     # Note that formatData parameter affects intraday bars only
     # 1-day bars always return with date in YYYYMMDD format
@@ -3611,12 +3792,14 @@ class EClient(object):
             ]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_HEAD_TIMESTAMP, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_HEAD_TIMESTAMP, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQHEADTIMESTAMP.code(), FAIL_SEND_REQHEADTIMESTAMP.msg() + str(ex))
+            return
 
     def cancelHeadTimeStamp(self, reqId: TickerId):
         self.logRequest(current_fn_name(), vars())
@@ -3635,10 +3818,14 @@ class EClient(object):
             return
 
         flds = []
-        flds += [make_field(reqId)]
+        try:
+            flds += [make_field(reqId)]
 
-        msg = "".join(flds)
-        self.sendMsg(OUT.CANCEL_HEAD_TIMESTAMP, msg)
+            msg = "".join(flds)
+            self.sendMsg(OUT.CANCEL_HEAD_TIMESTAMP, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_CANCELHEADTIMESTAMP.code(), FAIL_SEND_CANCELHEADTIMESTAMP.msg() + str(ex))
+            return
 
     def reqHistogramData(
         self, tickerId: int, contract: Contract, useRTH: bool, timePeriod: str
@@ -3680,12 +3867,14 @@ class EClient(object):
             ]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_HISTOGRAM_DATA, msg)
 
         except ClientException as ex:
             self.wrapper.error(tickerId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_HISTOGRAM_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(tickerId, currentTimeMillis(), FAIL_SEND_REQHISTOGRAMDATA.code(), FAIL_SEND_REQHISTOGRAMDATA.msg() + str(ex))
+            return
 
     def cancelHistogramData(self, tickerId: int):
         self.logRequest(current_fn_name(), vars())
@@ -3705,7 +3894,11 @@ class EClient(object):
 
         msg = make_field(tickerId)
 
-        self.sendMsg(OUT.CANCEL_HISTOGRAM_DATA, msg)
+        try:
+            self.sendMsg(OUT.CANCEL_HISTOGRAM_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(tickerId, currentTimeMillis(), FAIL_SEND_CANCELHISTOGRAMDATA.code(), FAIL_SEND_CANCELHISTOGRAMDATA.msg() + str(ex))
+            return
 
     def reqHistoricalTicks(
         self,
@@ -3768,12 +3961,14 @@ class EClient(object):
             ]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_HISTORICAL_TICKS, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_HISTORICAL_TICKS, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQHISTORICALTICKS.code(), FAIL_SEND_REQHISTORICALTICKS.msg() + str(ex))
+            return
 
     #########################################################################
     # Market Scanners
@@ -3788,11 +3983,15 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = make_field(VERSION)
+            msg = make_field(VERSION)
 
-        self.sendMsg(OUT.REQ_SCANNER_PARAMETERS, msg)
+            self.sendMsg(OUT.REQ_SCANNER_PARAMETERS, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQSCANNERPARAMETERS.code(), FAIL_SEND_REQSCANNERPARAMETERS.msg() + str(ex))
+            return
 
     def reqScannerSubscription(
         self,
@@ -3880,12 +4079,14 @@ class EClient(object):
                 ]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_SCANNER_SUBSCRIPTION, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_SCANNER_SUBSCRIPTION, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQSCANNER.code(), FAIL_SEND_REQSCANNER.msg() + str(ex))
+            return
 
     def cancelScannerSubscription(self, reqId: int):
         """reqId:int - The ticker ID. Must be a unique value."""
@@ -3896,14 +4097,18 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = (
-            make_field(VERSION)
-            + make_field(reqId)
-        )
+            msg = (
+                make_field(VERSION)
+                + make_field(reqId)
+            )
 
-        self.sendMsg(OUT.CANCEL_SCANNER_SUBSCRIPTION, msg)
+            self.sendMsg(OUT.CANCEL_SCANNER_SUBSCRIPTION, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANSCANNER.code(), FAIL_SEND_CANSCANNER.msg() + str(ex))
+            return
 
     #########################################################################
     # Real Time Bars
@@ -4004,12 +4209,14 @@ class EClient(object):
                 ]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_REAL_TIME_BARS, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_REAL_TIME_BARS, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQRTBARS.code(), FAIL_SEND_REQRTBARS.msg() + str(ex))
+            return
 
     def cancelRealTimeBars(self, reqId: TickerId):
         """Call the cancelRealTimeBars() function to stop receiving real time bar results.
@@ -4022,17 +4229,21 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        # send req mkt data msg
-        flds = []
-        flds += [
-            make_field(VERSION),
-            make_field(reqId),
-        ]
+            # send req mkt data msg
+            flds = []
+            flds += [
+                make_field(VERSION),
+                make_field(reqId),
+            ]
 
-        msg = "".join(flds)
-        self.sendMsg(OUT.CANCEL_REAL_TIME_BARS, msg)
+            msg = "".join(flds)
+            self.sendMsg(OUT.CANCEL_REAL_TIME_BARS, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANRTBARS.code(), FAIL_SEND_CANRTBARS.msg() + str(ex))
+            return
 
     #########################################################################
     # Fundamental Data
@@ -4127,12 +4338,14 @@ class EClient(object):
                 flds += [make_field(tagValuesCount), make_field(fundDataOptStr)]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_FUNDAMENTAL_DATA, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_FUNDAMENTAL_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQFUNDDATA.code(), FAIL_SEND_REQFUNDDATA.msg() + str(ex))
+            return
 
     def cancelFundamentalData(self, reqId: TickerId):
         """Call this function to stop receiving fundamental data.
@@ -4154,14 +4367,18 @@ class EClient(object):
             )
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = (
-            make_field(VERSION)
-            + make_field(reqId)
-        )
+            msg = (
+                make_field(VERSION)
+                + make_field(reqId)
+            )
 
-        self.sendMsg(OUT.CANCEL_FUNDAMENTAL_DATA, msg)
+            self.sendMsg(OUT.CANCEL_FUNDAMENTAL_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANFUNDDATA.code(), FAIL_SEND_CANFUNDDATA.msg() + str(ex))
+            return
 
     ########################################################################
     # News
@@ -4183,7 +4400,11 @@ class EClient(object):
             )
             return
 
-        self.sendMsg(OUT.REQ_NEWS_PROVIDERS, "")
+        try:
+            self.sendMsg(OUT.REQ_NEWS_PROVIDERS, "")
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQNEWSPROVIDERS.code(), FAIL_SEND_REQNEWSPROVIDERS.msg() + str(ex))
+            return
 
     def reqNewsArticle(
         self,
@@ -4227,12 +4448,14 @@ class EClient(object):
                 ]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_NEWS_ARTICLE, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_NEWS_ARTICLE, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQNEWSARTICLE.code(), FAIL_SEND_REQNEWSARTICLE.msg() + str(ex))
+            return
 
     def reqHistoricalNews(
         self,
@@ -4282,12 +4505,14 @@ class EClient(object):
                 ]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_HISTORICAL_NEWS, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_HISTORICAL_NEWS, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQHISTORICALNEWS.code(), FAIL_SEND_REQHISTORICALNEWS.msg() + str(ex))
+            return
 
     #########################################################################
     # Display Groups
@@ -4317,14 +4542,17 @@ class EClient(object):
             )
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = (
-            make_field(VERSION)
-            + make_field(reqId)
-        )
-
-        self.sendMsg(OUT.QUERY_DISPLAY_GROUPS, msg)
+            msg = (
+                make_field(VERSION)
+                + make_field(reqId)
+            )
+            self.sendMsg(OUT.QUERY_DISPLAY_GROUPS, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_QUERYDISPLAYGROUPS.code(), FAIL_SEND_QUERYDISPLAYGROUPS.msg() + str(ex))
+            return
 
     def subscribeToGroupEvents(self, reqId: int, groupId: int):
         """reqId:int - The unique number associated with the notification.
@@ -4347,15 +4575,18 @@ class EClient(object):
             )
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = (
-            make_field(VERSION)
-            + make_field(reqId)
-            + make_field(groupId)
-        )
-
-        self.sendMsg(OUT.SUBSCRIBE_TO_GROUP_EVENTS, msg)
+            msg = (
+                make_field(VERSION)
+                + make_field(reqId)
+                + make_field(groupId)
+            )
+            self.sendMsg(OUT.SUBSCRIBE_TO_GROUP_EVENTS, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_SUBSCRIBETOGROUPEVENTS.code(), FAIL_SEND_SUBSCRIBETOGROUPEVENTS.msg() + str(ex))
+            return
 
     def updateDisplayGroup(self, reqId: int, contractInfo: str):
         """reqId:int - The requestId specified in subscribeToGroupEvents().
@@ -4390,12 +4621,14 @@ class EClient(object):
                 + make_field(reqId)
                 + make_field(contractInfo)
             )
+            self.sendMsg(OUT.UPDATE_DISPLAY_GROUP, msg)
 
         except ClientException as ex:
-            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.UPDATE_DISPLAY_GROUP, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_UPDATEDISPLAYGROUP.code(), FAIL_SEND_UPDATEDISPLAYGROUP.msg() + str(ex))
+            return
 
     def unsubscribeFromGroupEvents(self, reqId: int):
         """reqId:int - The requestId specified in subscribeToGroupEvents()."""
@@ -4416,14 +4649,17 @@ class EClient(object):
             )
             return
 
-        VERSION = 1
+        try:
+            VERSION = 1
 
-        msg = (
-            make_field(VERSION)
-            + make_field(reqId)
-        )
-
-        self.sendMsg(OUT.UNSUBSCRIBE_FROM_GROUP_EVENTS, msg)
+            msg = (
+                make_field(VERSION)
+                + make_field(reqId)
+            )
+            self.sendMsg(OUT.UNSUBSCRIBE_FROM_GROUP_EVENTS, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_UNSUBSCRIBEFROMGROUPEVENTS.code(), FAIL_SEND_UNSUBSCRIBEFROMGROUPEVENTS.msg() + str(ex))
+            return
 
     def verifyRequest(self, apiName: str, apiVersion: str):
         """For IB's internal purpose. Allows to provide means of verification
@@ -4448,8 +4684,8 @@ class EClient(object):
             self.wrapper.error(
                 NO_VALID_ID,
                 currentTimeMillis(),
-                BAD_MESSAGE.code(),
-                BAD_MESSAGE.msg()
+                FAIL_SEND_VERIFYMESSAGE.code(),
+                FAIL_SEND_VERIFYMESSAGE.msg()
                 + "  Intent to authenticate needs to be expressed during initial connect request.",
             )
             return
@@ -4462,12 +4698,14 @@ class EClient(object):
                 + make_field(apiName)
                 + make_field(apiVersion)
             )
+            self.sendMsg(OUT.VERIFY_REQUEST, msg)
 
         except ClientException as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.VERIFY_REQUEST, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_VERIFYREQUEST.code(), FAIL_SEND_VERIFYREQUEST.msg() + str(ex))
+            return
 
     def verifyMessage(self, apiData: str):
         """For IB's internal purpose. Allows to provide means of verification
@@ -4495,12 +4733,15 @@ class EClient(object):
                 make_field(VERSION)
                 + make_field(apiData)
             )
+            self.sendMsg(OUT.VERIFY_MESSAGE, msg)
 
         except ClientException as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_VERIFYMESSAGE.code(), FAIL_SEND_VERIFYMESSAGE.msg() + str(ex))
+            return
 
-        self.sendMsg(OUT.VERIFY_MESSAGE, msg)
 
     def verifyAndAuthRequest(self, apiName: str, apiVersion: str, opaqueIsvKey: str):
         """For IB's internal purpose. Allows to provide means of verification
@@ -4525,8 +4766,8 @@ class EClient(object):
             self.wrapper.error(
                 NO_VALID_ID,
                 currentTimeMillis(),
-                BAD_MESSAGE.code(),
-                BAD_MESSAGE.msg()
+                FAIL_SEND_VERIFYANDAUTHREQUEST.code(),
+                FAIL_SEND_VERIFYANDAUTHREQUEST.msg()
                 + "  Intent to authenticate needs to be expressed during initial connect request.",
             )
             return
@@ -4540,12 +4781,14 @@ class EClient(object):
                 + make_field(apiVersion)
                 + make_field(opaqueIsvKey)
             )
+            self.sendMsg(OUT.VERIFY_AND_AUTH_REQUEST, msg)
 
         except ClientException as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.VERIFY_AND_AUTH_REQUEST, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_VERIFYANDAUTHREQUEST.code(), FAIL_SEND_VERIFYANDAUTHREQUEST.msg() + str(ex))
+            return
 
     def verifyAndAuthMessage(self, apiData: str, xyzResponse: str):
         """For IB's internal purpose. Allows to provide means of verification
@@ -4574,12 +4817,14 @@ class EClient(object):
                 + make_field(apiData)
                 + make_field(xyzResponse)
             )
+            self.sendMsg(OUT.VERIFY_AND_AUTH_MESSAGE, msg)
 
         except ClientException as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.VERIFY_AND_AUTH_MESSAGE, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_VERIFYANDAUTHMESSAGE.code(), FAIL_SEND_VERIFYANDAUTHMESSAGE.msg() + str(ex))
+            return
 
     def reqSecDefOptParams(
         self,
@@ -4624,12 +4869,14 @@ class EClient(object):
             ]
 
             msg = "".join(flds)
+            self.sendMsg(OUT.REQ_SEC_DEF_OPT_PARAMS, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_SEC_DEF_OPT_PARAMS, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQSECDEFOPTPARAMS.code(), FAIL_SEND_REQSECDEFOPTPARAMS.msg() + str(ex))
+            return
 
     def reqSoftDollarTiers(self, reqId: int):
         """Requests pre-defined Soft Dollar Tiers. This is only supported for
@@ -4642,9 +4889,12 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        msg = make_field(reqId)
-
-        self.sendMsg(OUT.REQ_SOFT_DOLLAR_TIERS, msg)
+        try:
+            msg = make_field(reqId)
+            self.sendMsg(OUT.REQ_SOFT_DOLLAR_TIERS, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQSOFTDOLLARTIERS.code(), FAIL_SEND_REQSOFTDOLLARTIERS.msg() + str(ex))
+            return
 
     def reqFamilyCodes(self):
         self.logRequest(current_fn_name(), vars())
@@ -4662,7 +4912,11 @@ class EClient(object):
             )
             return
 
-        self.sendMsg(OUT.REQ_FAMILY_CODES, "")
+        try:
+            self.sendMsg(OUT.REQ_FAMILY_CODES, "")
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQFAMILYCODES.code(), FAIL_SEND_REQFAMILYCODES.msg() + str(ex))
+            return
 
     def reqMatchingSymbols(self, reqId: int, pattern: str):
         self.logRequest(current_fn_name(), vars())
@@ -4685,12 +4939,14 @@ class EClient(object):
                 make_field(reqId)
                 + make_field(pattern)
             )
+            self.sendMsg(OUT.REQ_MATCHING_SYMBOLS, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_MATCHING_SYMBOLS, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQMATCHINGSYMBOLS.code(), FAIL_SEND_REQMATCHINGSYMBOLS.msg() + str(ex))
+            return
 
     def reqCompletedOrders(self, apiOnly: bool):
         """Call this function to request the completed orders. If apiOnly parameter
@@ -4704,9 +4960,13 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
             return
 
-        msg = make_field(apiOnly)
+        try:
+            msg = make_field(apiOnly)
 
-        self.sendMsg(OUT.REQ_COMPLETED_ORDERS, msg)
+            self.sendMsg(OUT.REQ_COMPLETED_ORDERS, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQCOMPLETEDORDERS.code(), FAIL_SEND_REQCOMPLETEDORDERS.msg() + str(ex))
+            return
 
     def reqWshMetaData(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -4726,12 +4986,14 @@ class EClient(object):
 
         try:
             msg = make_field(reqId)
+            self.sendMsg(OUT.REQ_WSH_META_DATA, msg)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_WSH_META_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQ_WSH_META_DATA.code(), FAIL_SEND_REQ_WSH_META_DATA.msg() + str(ex))
+            return
 
     def cancelWshMetaData(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -4749,9 +5011,12 @@ class EClient(object):
             )
             return
 
-        msg = make_field(reqId)
-
-        self.sendMsg(OUT.CANCEL_WSH_META_DATA, msg)
+        try:
+            msg = make_field(reqId)
+            self.sendMsg(OUT.CANCEL_WSH_META_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CAN_WSH_META_DATA.code(), FAIL_SEND_CAN_WSH_META_DATA.msg() + str(ex))
+            return
 
     def reqWshEventData(
         self,
@@ -4822,12 +5087,13 @@ class EClient(object):
                 flds.append(make_field(wshEventData.totalLimit))
 
             msg = "".join(flds)
-
+            self.sendMsg(OUT.REQ_WSH_EVENT_DATA, msg)
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
-
-        self.sendMsg(OUT.REQ_WSH_EVENT_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQ_WSH_EVENT_DATA.code(), FAIL_SEND_REQ_WSH_EVENT_DATA.msg() + str(ex))
+            return
 
     def cancelWshEventData(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -4845,9 +5111,12 @@ class EClient(object):
             )
             return
 
-        msg = make_field(reqId)
-
-        self.sendMsg(OUT.CANCEL_WSH_EVENT_DATA, msg)
+        try:
+            msg = make_field(reqId)
+            self.sendMsg(OUT.CANCEL_WSH_EVENT_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CAN_WSH_EVENT_DATA.code(), FAIL_SEND_CAN_WSH_EVENT_DATA.msg() + str(ex))
+            return
 
     def reqUserInfo(self, reqId: int):
         self.logRequest(current_fn_name(), vars())
@@ -4865,9 +5134,12 @@ class EClient(object):
             )
             return
 
-        msg = make_field(reqId)
-
-        self.sendMsg(OUT.REQ_USER_INFO, msg)
+        try:
+            msg = make_field(reqId)
+            self.sendMsg(OUT.REQ_USER_INFO, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQ_USER_INFO.code(), FAIL_SEND_REQ_USER_INFO.msg() + str(ex))
+            return
         
     def reqCurrentTimeInMillis(self):
         """Asks the current system time in milliseconds on the server side."""
@@ -4886,6 +5158,9 @@ class EClient(object):
                 UPDATE_TWS.msg() + " It does not support current time in millis requests.",
             )
             return
-        
-        self.sendMsg(OUT.REQ_CURRENT_TIME_IN_MILLIS, "")
 
+        try:
+            self.sendMsg(OUT.REQ_CURRENT_TIME_IN_MILLIS, "")
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQCURRTIMEINMILLIS.code(), FAIL_SEND_REQCURRTIMEINMILLIS.msg() + str(ex))
+            return
