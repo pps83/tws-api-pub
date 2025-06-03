@@ -102,8 +102,18 @@ public class EClientSocket extends EClient implements EClientMsgSink  {
 	    if(m_host == null){
 	        return;
 	    }
-	    try{
-	        Socket socket = new Socket( m_host, port);
+
+		Socket socket;
+		try {
+			socket = new Socket(m_host, port);
+		} catch (IOException e) {
+			eDisconnect();
+			m_eWrapper.error(EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.FAIL_CREATE_SOCK.code(),
+					EClientErrors.FAIL_CREATE_SOCK.msg(), null);
+			return;
+		}
+
+        try{
 	        eConnect(socket);
 	    }
 	    catch( Exception e) {
