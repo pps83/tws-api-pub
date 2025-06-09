@@ -12,11 +12,14 @@ import java.util.Map.Entry;
 import java.util.Set;
 
 import com.ib.client.*;
+import com.ib.client.protobuf.CompletedOrderProto;
+import com.ib.client.protobuf.CompletedOrdersEndProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
 import com.ib.client.protobuf.OpenOrderProto;
 import com.ib.client.protobuf.OpenOrdersEndProto;
+import com.ib.client.protobuf.OrderBoundProto;
 import com.ib.client.protobuf.OrderStatusProto;
 
 import javax.swing.*;
@@ -483,4 +486,7 @@ public class Test implements EWrapper {
     @Override public void errorProtoBuf(ErrorMessageProto.ErrorMessage errorMessageProto) { }
     @Override public void execDetailsProtoBuf(ExecutionDetailsProto.ExecutionDetails executionDetailsProto) { }
     @Override public void execDetailsEndProtoBuf(ExecutionDetailsEndProto.ExecutionDetailsEnd executionDetailsEndProto) { }
+    @Override public void completedOrderProtoBuf(CompletedOrderProto.CompletedOrder completedOrderProto) { }
+    @Override public void completedOrdersEndProtoBuf(CompletedOrdersEndProto.CompletedOrdersEnd completedOrdersEndProto) { }
+    @Override public void orderBoundProtoBuf(OrderBoundProto.OrderBound orderBoundProto) { }
 }

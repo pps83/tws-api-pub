@@ -2205,8 +2205,33 @@ void EClient::reqAccountUpdates(bool subscribe, const std::string& acctCode)
     closeAndSend( msg.str());
 }
 
+void EClient::reqOpenOrdersProtoBuf(const protobuf::OpenOrdersRequest& openOrdersRequestProto) 
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    // send req open orders msg
+    ENCODE_MSG_ID(REQ_OPEN_ORDERS + PROTOBUF_MSG_ID);
+    openOrdersRequestProto.SerializeToOstream(&msg);
+
+    closeAndSend(msg.str());
+}
+
 void EClient::reqOpenOrders()
 {
+    if (useProtoBuf(REQ_OPEN_ORDERS)) {
+        reqOpenOrdersProtoBuf(EClientUtils::createOpenOrdersRequestProto());
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -2225,8 +2250,33 @@ void EClient::reqOpenOrders()
     closeAndSend( msg.str());
 }
 
+void EClient::reqAutoOpenOrdersProtoBuf(const protobuf::AutoOpenOrdersRequest& autoOpenOrdersRequestProto) 
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    // send req auto open orders msg
+    ENCODE_MSG_ID(REQ_AUTO_OPEN_ORDERS + PROTOBUF_MSG_ID);
+    autoOpenOrdersRequestProto.SerializeToOstream(&msg);
+
+    closeAndSend(msg.str());
+}
+
 void EClient::reqAutoOpenOrders(bool bAutoBind)
 {
+    if (useProtoBuf(REQ_AUTO_OPEN_ORDERS)) {
+        reqAutoOpenOrdersProtoBuf(EClientUtils::createAutoOpenOrdersRequestProto(bAutoBind));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -2246,8 +2296,33 @@ void EClient::reqAutoOpenOrders(bool bAutoBind)
     closeAndSend( msg.str());
 }
 
+void EClient::reqAllOpenOrdersProtoBuf(const protobuf::AllOpenOrdersRequest& allOpenOrdersRequestProto) 
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    // send req all open orders msg
+    ENCODE_MSG_ID(REQ_ALL_OPEN_ORDERS + PROTOBUF_MSG_ID);
+    allOpenOrdersRequestProto.SerializeToOstream(&msg);
+
+    closeAndSend(msg.str());
+}
+
 void EClient::reqAllOpenOrders()
 {
+    if (useProtoBuf(REQ_ALL_OPEN_ORDERS)) {
+        reqAllOpenOrdersProtoBuf(EClientUtils::createAllOpenOrdersRequestProto());
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3825,7 +3900,34 @@ void EClient::cancelTickByTickData(int reqId) {
     closeAndSend(msg.str());    
 }
 
-void EClient::reqCompletedOrders(bool apiOnly) {
+void EClient::reqCompletedOrdersProtoBuf(const protobuf::CompletedOrdersRequest& completedOrdersRequestProto) 
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    // send req completed orders msg
+    ENCODE_MSG_ID(REQ_COMPLETED_ORDERS + PROTOBUF_MSG_ID);
+    completedOrdersRequestProto.SerializeToOstream(&msg);
+
+    closeAndSend(msg.str());
+}
+
+void EClient::reqCompletedOrders(bool apiOnly) 
+{
+    if (useProtoBuf(REQ_COMPLETED_ORDERS)) {
+        reqCompletedOrdersProtoBuf(EClientUtils::createCompletedOrdersRequestProto(apiOnly));
+        return;
+    }
+
+    // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;

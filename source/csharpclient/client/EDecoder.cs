@@ -100,6 +100,16 @@ namespace IBApi
                     case IncomingMessage.ExecutionDataEnd:
                         ExecutionDataEndEventProtoBuf(len);
                         break;
+                    case IncomingMessage.CompletedOrder:
+                        CompletedOrderEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.CompletedOrdersEnd:
+                        CompletedOrdersEndEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.OrderBound:
+                        OrderBoundEventProtoBuf(len);
+                        break;
+
                     default:
                         eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
                         return false;
@@ -449,13 +459,68 @@ namespace IBApi
             eWrapper.completedOrder(contract, order, orderState);
         }
 
+        private void CompletedOrderEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.CompletedOrder completedOrderProto = protobuf.CompletedOrder.Parser.ParseFrom(byteArray);
+
+            eWrapper.completedOrderProtoBuf(completedOrderProto);
+
+            // set contract fields
+            if (completedOrderProto.Contract == null)
+            {
+                return;
+            }
+            Contract contract = EDecoderUtils.decodeContract(completedOrderProto.Contract);
+
+            // set order fields
+            if (completedOrderProto.Order == null)
+            {
+                return;
+            }
+            Order order = EDecoderUtils.decodeOrder(completedOrderProto.Contract, completedOrderProto.Order);
+
+            // set order state fields
+            if (completedOrderProto.OrderState == null)
+            {
+                return;
+            }
+            OrderState orderState = EDecoderUtils.decodeOrderState(completedOrderProto.OrderState);
+
+            eWrapper.completedOrder(contract, order, orderState);
+        }
+
         private void CompletedOrdersEndEvent() => eWrapper.completedOrdersEnd();
+
+        private void CompletedOrdersEndEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.CompletedOrdersEnd completedOrdersEndProto = protobuf.CompletedOrdersEnd.Parser.ParseFrom(byteArray);
+
+            eWrapper.completedOrdersEndProtoBuf(completedOrdersEndProto);
+
+            eWrapper.completedOrdersEnd();
+        }
 
         private void OrderBoundEvent()
         {
             var permId = ReadLong();
             var clientId = ReadInt();
             var orderId = ReadInt();
+
+            eWrapper.orderBound(permId, clientId, orderId);
+        }
+
+        private void OrderBoundEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.OrderBound orderBoundProto = protobuf.OrderBound.Parser.ParseFrom(byteArray);
+
+            eWrapper.orderBoundProtoBuf(orderBoundProto);
+
+            long permId = orderBoundProto.HasPermId ? orderBoundProto.PermId : long.MaxValue;
+            int clientId = orderBoundProto.HasClientId ? orderBoundProto.ClientId : int.MaxValue;
+            int orderId = orderBoundProto.HasOrderId ? orderBoundProto.OrderId : int.MaxValue;
 
             eWrapper.orderBound(permId, clientId, orderId);
         }

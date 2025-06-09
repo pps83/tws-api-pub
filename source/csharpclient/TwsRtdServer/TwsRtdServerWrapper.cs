@@ -312,5 +312,8 @@ namespace TwsRtdServer
         public void errorProtoBuf(IBApi.protobuf.ErrorMessage errorMessageProto) { }
         public void execDetailsProtoBuf(IBApi.protobuf.ExecutionDetails executionDetailsProto) { }
         public void execDetailsEndProtoBuf(IBApi.protobuf.ExecutionDetailsEnd executionDetailsEndProto) { }
+        public void completedOrderProtoBuf(IBApi.protobuf.CompletedOrder completedOrderProto) { }
+        public void completedOrdersEndProtoBuf(IBApi.protobuf.CompletedOrdersEnd completedOrdersEndProto) { }
+        public void orderBoundProtoBuf(IBApi.protobuf.OrderBound orderBoundProto) { }
     }
 }

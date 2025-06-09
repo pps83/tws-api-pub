@@ -3,7 +3,7 @@
 
 Class OpenOrdersEndProtoBufEventArgs
 
-    Property openOrdersEndProto As IBApi.protobuf.OpenOrdersEnd
+    Property OpenOrdersEndProto As IBApi.protobuf.OpenOrdersEnd
 
 End Class
 

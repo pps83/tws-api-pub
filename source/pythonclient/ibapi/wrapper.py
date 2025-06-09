@@ -56,6 +56,9 @@ from ibapi.protobuf.OpenOrdersEnd_pb2 import OpenOrdersEnd as OpenOrdersEndProto
 from ibapi.protobuf.ErrorMessage_pb2 import ErrorMessage as ErrorMessageProto
 from ibapi.protobuf.ExecutionDetails_pb2 import ExecutionDetails as ExecutionDetailsProto
 from ibapi.protobuf.ExecutionDetailsEnd_pb2 import ExecutionDetailsEnd as ExecutionDetailsEndProto
+from ibapi.protobuf.CompletedOrder_pb2 import CompletedOrder as CompletedOrderProto
+from ibapi.protobuf.CompletedOrdersEnd_pb2 import CompletedOrdersEnd as CompletedOrdersEndProto
+from ibapi.protobuf.OrderBound_pb2 import OrderBound as OrderBoundProto
 
 
 logger = logging.getLogger(__name__)
@@ -882,4 +885,13 @@ class EWrapper:
         logAnswer(current_fn_name(), vars())
 
     def executionDetailsEndProtoBuf(self, executionDetailsProto: ExecutionDetailsProto):
+        logAnswer(current_fn_name(), vars())
+
+    def completedOrderProtoBuf(self, completedOrderProto: CompletedOrderProto):
+        logAnswer(current_fn_name(), vars())
+
+    def completedOrdersEndProtoBuf(self, completedOrdersEndProto: CompletedOrdersEndProto):
+        logAnswer(current_fn_name(), vars())
+
+    def orderBoundProtoBuf(self, orderBoundProto: OrderBoundProto):
         logAnswer(current_fn_name(), vars())

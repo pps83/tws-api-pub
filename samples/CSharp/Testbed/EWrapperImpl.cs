@@ -1064,5 +1064,8 @@ namespace Samples
         public virtual void errorProtoBuf(IBApi.protobuf.ErrorMessage errorMessageProto) { }
         public virtual void execDetailsProtoBuf(IBApi.protobuf.ExecutionDetails executionDetailsProto) { }
         public virtual void execDetailsEndProtoBuf(IBApi.protobuf.ExecutionDetailsEnd executionDetailsEndProto) { }
+        public virtual void completedOrderProtoBuf(IBApi.protobuf.CompletedOrder completedOrderProto) { }
+        public virtual void completedOrdersEndProtoBuf(IBApi.protobuf.CompletedOrdersEnd completedOrdersEndProto) { }
+        public virtual void orderBoundProtoBuf(IBApi.protobuf.OrderBound orderBoundProto) { }
     }
 }

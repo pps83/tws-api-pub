@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.client;
@@ -245,7 +245,9 @@ public class Contract implements Cloneable {
 
             app( sb, m_lastTradeDateOrContractMonth);
             app( sb, m_lastTradeDate);
-            app( sb, m_strike);
+            if (m_strike != Double.MAX_VALUE) {
+                app( sb, m_strike);
+            }
 
             if( !Util.StringIsEmpty(m_right) && !m_right.equals("?") ) {
                 app( sb, m_right);

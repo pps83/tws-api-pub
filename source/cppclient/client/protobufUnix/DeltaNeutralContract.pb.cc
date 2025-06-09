@@ -63,9 +63,9 @@ const char descriptor_table_protodef_DeltaNeutralContract_2eproto[] PROTOBUF_SEC
   "\n\032DeltaNeutralContract.proto\022\010protobuf\"p"
   "\n\024DeltaNeutralContract\022\022\n\005conId\030\001 \001(\005H\000\210"
   "\001\001\022\022\n\005delta\030\002 \001(\001H\001\210\001\001\022\022\n\005price\030\003 \001(\001H\002\210"
-  "\001\001B\010\n\006_conIdB\010\n\006_deltaB\010\n\006_priceB3\n\026com."
+  "\001\001B\010\n\006_conIdB\010\n\006_deltaB\010\n\006_priceBD\n\026com."
   "ib.client.protobufB\031DeltaNeutralContract"
-  "Protob\006proto3"
+  "Proto\252\002\016IBApi.protobufb\006proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_DeltaNeutralContract_2eproto_deps[1] = {
 };
@@ -74,7 +74,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_Del
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_DeltaNeutralContract_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_DeltaNeutralContract_2eproto = {
-  false, false, descriptor_table_protodef_DeltaNeutralContract_2eproto, "DeltaNeutralContract.proto", 213,
+  false, false, descriptor_table_protodef_DeltaNeutralContract_2eproto, "DeltaNeutralContract.proto", 230,
   &descriptor_table_DeltaNeutralContract_2eproto_once, descriptor_table_DeltaNeutralContract_2eproto_sccs, descriptor_table_DeltaNeutralContract_2eproto_deps, 1, 0,
   schemas, file_default_instances, TableStruct_DeltaNeutralContract_2eproto::offsets,
   file_level_metadata_DeltaNeutralContract_2eproto, 1, file_level_enum_descriptors_DeltaNeutralContract_2eproto, file_level_service_descriptors_DeltaNeutralContract_2eproto,

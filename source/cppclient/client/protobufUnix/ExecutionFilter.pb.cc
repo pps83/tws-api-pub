@@ -80,8 +80,9 @@ const char descriptor_table_protodef_ExecutionFilter_2eproto[] PROTOBUF_SECTION_
   "\210\001\001\022\026\n\tlastNDays\030\010 \001(\005H\007\210\001\001\022\025\n\rspecificD"
   "ates\030\t \003(\005B\013\n\t_clientIdB\013\n\t_acctCodeB\007\n\005"
   "_timeB\t\n\007_symbolB\n\n\010_secTypeB\013\n\t_exchang"
-  "eB\007\n\005_sideB\014\n\n_lastNDaysB.\n\026com.ib.clien"
-  "t.protobufB\024ExecutionFilterProtob\006proto3"
+  "eB\007\n\005_sideB\014\n\n_lastNDaysB\?\n\026com.ib.clien"
+  "t.protobufB\024ExecutionFilterProto\252\002\016IBApi"
+  ".protobufb\006proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_ExecutionFilter_2eproto_deps[1] = {
 };
@@ -90,7 +91,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_Exe
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_ExecutionFilter_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_ExecutionFilter_2eproto = {
-  false, false, descriptor_table_protodef_ExecutionFilter_2eproto, "ExecutionFilter.proto", 400,
+  false, false, descriptor_table_protodef_ExecutionFilter_2eproto, "ExecutionFilter.proto", 417,
   &descriptor_table_ExecutionFilter_2eproto_once, descriptor_table_ExecutionFilter_2eproto_sccs, descriptor_table_ExecutionFilter_2eproto_deps, 1, 0,
   schemas, file_default_instances, TableStruct_ExecutionFilter_2eproto::offsets,
   file_level_metadata_ExecutionFilter_2eproto, 1, file_level_enum_descriptors_ExecutionFilter_2eproto, file_level_service_descriptors_ExecutionFilter_2eproto,

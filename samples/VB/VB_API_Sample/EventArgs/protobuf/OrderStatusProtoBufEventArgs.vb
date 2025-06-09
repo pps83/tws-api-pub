@@ -3,7 +3,7 @@
 
 Class OrderStatusProtoBufEventArgs
 
-    Property orderStatusProto As IBApi.protobuf.OrderStatus
+    Property OrderStatusProto As IBApi.protobuf.OrderStatus
 
 End Class
 

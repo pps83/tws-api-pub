@@ -15,6 +15,10 @@
 #include "ExecutionRequest.pb.h"
 #include "OrderCancel.pb.h"
 #include "PlaceOrderRequest.pb.h"
+#include "AllOpenOrdersRequest.pb.h"
+#include "AutoOpenOrdersRequest.pb.h"
+#include "OpenOrdersRequest.pb.h"
+#include "CompletedOrdersRequest.pb.h"
 
 class EClientUtils {
 
@@ -41,6 +45,10 @@ public:
 	static protobuf::CancelOrderRequest createCancelOrderRequestProto(OrderId id, const OrderCancel& orderCancel);
 	static protobuf::GlobalCancelRequest createGlobalCancelRequestProto(const OrderCancel& orderCancel);
 	static protobuf::OrderCancel createOrderCancelProto(const OrderCancel& orderCancel);
+	static protobuf::AllOpenOrdersRequest createAllOpenOrdersRequestProto();
+	static protobuf::AutoOpenOrdersRequest createAutoOpenOrdersRequestProto(bool autoBind);
+	static protobuf::OpenOrdersRequest createOpenOrdersRequestProto();
+	static protobuf::CompletedOrdersRequest createCompletedOrdersRequestProto(bool apiOnly);
 };
 
 #endif

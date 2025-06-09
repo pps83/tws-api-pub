@@ -981,5 +981,8 @@ namespace IBApi
         void errorProtoBuf(protobuf.ErrorMessage errorMessageProto);
         void execDetailsProtoBuf(protobuf.ExecutionDetails executionDetailsProto);
         void execDetailsEndProtoBuf(protobuf.ExecutionDetailsEnd executionDetailsEndProto);
+        void completedOrderProtoBuf(protobuf.CompletedOrder completedOrderProto);
+        void completedOrdersEndProtoBuf(protobuf.CompletedOrdersEnd completedOrdersEndProto);
+        void orderBoundProtoBuf(protobuf.OrderBound orderBoundProto);
     }
 }

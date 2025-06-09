@@ -102,7 +102,7 @@ Public Sub UpdateContractDetails(ByVal reqId As Long, ByVal ContractDetails As T
         .Cells(3).value = contract.SecType
         .Cells(4).value = contract.lastTradeDateOrContractMonth
         .Cells(5).value = contract.lastTradeDate
-        .Cells(6).value = contract.Strike
+        .Cells(6).value = Util.DblMaxStr(contract.Strike)
         .Cells(7).value = contract.Right
         .Cells(8).value = contract.multiplier
         .Cells(9).value = contract.Exchange

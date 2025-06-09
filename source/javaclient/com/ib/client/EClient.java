@@ -13,9 +13,13 @@ import java.util.stream.Collectors;
 
 import com.ib.client.Types.SecType;
 import com.ib.client.Types.WhatToShow;
+import com.ib.client.protobuf.AllOpenOrdersRequestProto;
+import com.ib.client.protobuf.AutoOpenOrdersRequestProto;
 import com.ib.client.protobuf.CancelOrderRequestProto;
+import com.ib.client.protobuf.CompletedOrdersRequestProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
 import com.ib.client.protobuf.GlobalCancelRequestProto;
+import com.ib.client.protobuf.OpenOrdersRequestProto;
 import com.ib.client.protobuf.PlaceOrderRequestProto;
 
 public abstract class EClient {
@@ -337,9 +341,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_PROTOBUF = 201;
     protected static final int MIN_SERVER_VER_ZERO_STRIKE = 202;
     protected static final int MIN_SERVER_VER_PROTOBUF_PLACE_ORDER = 203;
+    protected static final int MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER = 204;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_PLACE_ORDER; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();
@@ -348,6 +353,10 @@ public abstract class EClient {
         PROTOBUF_MSG_IDS.put(PLACE_ORDER, MIN_SERVER_VER_PROTOBUF_PLACE_ORDER);
         PROTOBUF_MSG_IDS.put(CANCEL_ORDER, MIN_SERVER_VER_PROTOBUF_PLACE_ORDER);
         PROTOBUF_MSG_IDS.put(REQ_GLOBAL_CANCEL, MIN_SERVER_VER_PROTOBUF_PLACE_ORDER);
+        PROTOBUF_MSG_IDS.put(REQ_ALL_OPEN_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER);
+        PROTOBUF_MSG_IDS.put(REQ_AUTO_OPEN_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER);
+        PROTOBUF_MSG_IDS.put(REQ_COMPLETED_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER);
+        PROTOBUF_MSG_IDS.put(REQ_OPEN_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER);
     }
 
     protected EReaderSignal m_signal;
@@ -2579,6 +2588,11 @@ public abstract class EClient {
     }
 
     public synchronized void reqOpenOrders() {
+        if (useProtoBuf(REQ_OPEN_ORDERS)) {
+            reqOpenOrdersProtoBuf(EClientUtils.createOpenOrdersRequestProto());
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -2597,6 +2611,29 @@ public abstract class EClient {
             closeAndSend(b);
         }
         catch( Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_OORDER, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void reqOpenOrdersProtoBuf(OpenOrdersRequestProto.OpenOrdersRequest openOrdersRequest) {
+        // not connected?
+        if( !isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send req open orders msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_OPEN_ORDERS + PROTOBUF_MSG_ID);
+
+            // send open orders request
+            byte[] byteArray = openOrdersRequest.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
             error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_OORDER, e.toString());
             close();
         }
@@ -2700,6 +2737,11 @@ public abstract class EClient {
     }
 
     public synchronized void reqAutoOpenOrders(boolean bAutoBind) {
+        if (useProtoBuf(REQ_AUTO_OPEN_ORDERS)) {
+            reqAutoOpenOrdersProtoBuf(EClientUtils.createAutoOpenOrdersRequestProto(bAutoBind));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -2724,7 +2766,35 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void reqAutoOpenOrdersProtoBuf(AutoOpenOrdersRequestProto.AutoOpenOrdersRequest autoOpenOrdersRequest) {
+        // not connected?
+        if( !isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send req auto open orders msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_AUTO_OPEN_ORDERS + PROTOBUF_MSG_ID);
+
+            // send auto open orders request
+            byte[] byteArray = autoOpenOrdersRequest.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_OORDER, e.toString());
+            close();
+        }
+    }
+
     public synchronized void reqAllOpenOrders() {
+        if (useProtoBuf(REQ_ALL_OPEN_ORDERS)) {
+            reqAllOpenOrdersProtoBuf(EClientUtils.createAllOpenOrdersRequestProto());
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -2743,6 +2813,29 @@ public abstract class EClient {
             closeAndSend(b);
         }
         catch( Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_OORDER, e.toString());
+            close();
+        }
+    }
+    
+    public synchronized void reqAllOpenOrdersProtoBuf(AllOpenOrdersRequestProto.AllOpenOrdersRequest allOpenOrdersRequest) {
+        // not connected?
+        if( !isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send req all open orders msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_ALL_OPEN_ORDERS + PROTOBUF_MSG_ID);
+
+            // send all open orders request
+            byte[] byteArray = allOpenOrdersRequest.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
             error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_OORDER, e.toString());
             close();
         }
@@ -4376,6 +4469,11 @@ public abstract class EClient {
     }
 
     public synchronized void reqCompletedOrders(boolean apiOnly) {
+        if (useProtoBuf(REQ_COMPLETED_ORDERS)) {
+            reqCompletedOrdersProtoBuf(EClientUtils.createCompletedOrdersRequestProto(apiOnly));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -4402,6 +4500,30 @@ public abstract class EClient {
             close();
         }
     }
+    
+    public synchronized void reqCompletedOrdersProtoBuf(CompletedOrdersRequestProto.CompletedOrdersRequest completedOrdersRequest) {
+        // not connected?
+        if( !isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send req completed orders msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_COMPLETED_ORDERS + PROTOBUF_MSG_ID);
+
+            // send completed orders request
+            byte[] byteArray = completedOrdersRequest.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQCOMPLETEDORDERS, e.toString());
+            close();
+        }
+    }
+    
     
     public synchronized void reqWshMetaData(int reqId) {
         // not connected?

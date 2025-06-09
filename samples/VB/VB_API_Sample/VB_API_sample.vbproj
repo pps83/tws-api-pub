@@ -134,6 +134,9 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="EventArgs\CurrentTimeInMillisEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\CompletedOrdersEndProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\OrderBoundProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\CompletedOrderProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\ExecutionDetailsEndProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\ExecutionDetailsProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\ErrorMessageProtoBufEventArgs.vb" />

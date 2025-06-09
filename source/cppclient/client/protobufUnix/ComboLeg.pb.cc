@@ -81,8 +81,9 @@ const char descriptor_table_protodef_ComboLeg_2eproto[] PROTOBUF_SECTION_VARIABL
   "rLegPrice\030\t \001(\001H\010\210\001\001B\010\n\006_conIdB\010\n\006_ratio"
   "B\t\n\007_actionB\013\n\t_exchangeB\014\n\n_openCloseB\021"
   "\n\017_shortSalesSlotB\025\n\023_designatedLocation"
-  "B\r\n\013_exemptCodeB\016\n\014_perLegPriceB\'\n\026com.i"
-  "b.client.protobufB\rComboLegProtob\006proto3"
+  "B\r\n\013_exemptCodeB\016\n\014_perLegPriceB8\n\026com.i"
+  "b.client.protobufB\rComboLegProto\252\002\016IBApi"
+  ".protobufb\006proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_ComboLeg_2eproto_deps[1] = {
 };
@@ -91,7 +92,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_Com
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_ComboLeg_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_ComboLeg_2eproto = {
-  false, false, descriptor_table_protodef_ComboLeg_2eproto, "ComboLeg.proto", 440,
+  false, false, descriptor_table_protodef_ComboLeg_2eproto, "ComboLeg.proto", 457,
   &descriptor_table_ComboLeg_2eproto_once, descriptor_table_ComboLeg_2eproto_sccs, descriptor_table_ComboLeg_2eproto_deps, 1, 0,
   schemas, file_default_instances, TableStruct_ComboLeg_2eproto::offsets,
   file_level_metadata_ComboLeg_2eproto, 1, file_level_enum_descriptors_ComboLeg_2eproto, file_level_service_descriptors_ComboLeg_2eproto,

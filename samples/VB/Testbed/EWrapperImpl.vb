@@ -894,6 +894,19 @@ Namespace Samples
         Public Sub executionDetailsEndProtoBuf(executionDetailsEndProto As IBApi.protobuf.ExecutionDetailsEnd) Implements IBApi.EWrapper.execDetailsEndProtoBuf
 
         End Sub
+
+        Public Sub completedOrderProtoBuf(completedOrderProto As IBApi.protobuf.CompletedOrder) Implements IBApi.EWrapper.completedOrderProtoBuf
+
+        End Sub
+
+        Public Sub completedOrdersEndProtoBuf(completedOrdersEndProto As IBApi.protobuf.CompletedOrdersEnd) Implements IBApi.EWrapper.completedOrdersEndProtoBuf
+
+        End Sub
+
+        Public Sub orderBoundProtoBuf(orderBoundProto As IBApi.protobuf.OrderBound) Implements IBApi.EWrapper.orderBoundProtoBuf
+
+        End Sub
+
         '! [protobuf]
 
     End Class

@@ -3,7 +3,7 @@
 
 Class ErrorMessageProtoBufEventArgs
 
-    Property errorMessageProto As IBApi.protobuf.ErrorMessage
+    Property ErrorMessageProto As IBApi.protobuf.ErrorMessage
 
 End Class
 

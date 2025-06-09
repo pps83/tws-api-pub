@@ -168,7 +168,7 @@ Public Sub UpdateScannerData(ByVal reqId As Long, ByVal rank As Long, ByVal Cont
         .Cells(2).value = contract.Symbol
         .Cells(3).value = contract.SecType
         .Cells(4).value = contract.lastTradeDateOrContractMonth
-        .Cells(5).value = contract.Strike
+        .Cells(5).value = Util.DblMaxStr(contract.Strike)
         .Cells(6).value = contract.Right
         .Cells(7).value = contract.Exchange
     

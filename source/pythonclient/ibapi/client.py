@@ -163,6 +163,7 @@ from ibapi.errors import INVALID_SYMBOL
 from ibapi.utils import isAsciiPrintable
 from ibapi.common import PROTOBUF_MSG_ID
 from ibapi.client_utils import createExecutionRequestProto, createPlaceOrderRequestProto, createCancelOrderRequestProto, createGlobalCancelRequestProto
+from ibapi.client_utils import createAllOpenOrdersRequestProto, createAutoOpenOrdersRequestProto, createOpenOrdersRequestProto, createCompletedOrdersRequestProto
 
 from ibapi.protobuf.ComboLeg_pb2 import ComboLeg as ComboLegProto
 from ibapi.protobuf.ExecutionFilter_pb2 import ExecutionFilter as ExecutionFilterProto
@@ -170,6 +171,10 @@ from ibapi.protobuf.ExecutionRequest_pb2 import ExecutionRequest as ExecutionReq
 from ibapi.protobuf.PlaceOrderRequest_pb2 import PlaceOrderRequest as PlaceOrderRequestProto
 from ibapi.protobuf.CancelOrderRequest_pb2 import CancelOrderRequest as CancelOrderRequestProto
 from ibapi.protobuf.GlobalCancelRequest_pb2 import GlobalCancelRequest as GlobalCancelRequestProto
+from ibapi.protobuf.AllOpenOrdersRequest_pb2 import AllOpenOrdersRequest as AllOpenOrdersRequestProto
+from ibapi.protobuf.AutoOpenOrdersRequest_pb2 import AutoOpenOrdersRequest as AutoOpenOrdersRequestProto
+from ibapi.protobuf.OpenOrdersRequest_pb2 import OpenOrdersRequest as OpenOrdersRequestProto
+from ibapi.protobuf.CompletedOrdersRequest_pb2 import CompletedOrdersRequest as CompletedOrdersRequestProto
 
 # TODO: use pylint
 
@@ -2353,6 +2358,11 @@ class EClient(object):
         orderId will be generated. This association will persist over multiple
         API and TWS sessions."""
 
+        if (self.useProtoBuf(OUT.REQ_OPEN_ORDERS)):
+            openOrdersRequestProto = createOpenOrdersRequestProto()
+            self.reqOpenOrdersProtoBuf(openOrdersRequestProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -2369,6 +2379,15 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_OORDER.code(), FAIL_SEND_OORDER.msg() + str(ex))
             return
 
+    def reqOpenOrdersProtoBuf(self, openOrdersRequestProto: OpenOrdersRequestProto):
+        try:
+            serializedString = openOrdersRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_OPEN_ORDERS + PROTOBUF_MSG_ID, serializedString)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_OORDER.code(), FAIL_SEND_OORDER.msg() + str(ex))
+            return
+
     def reqAutoOpenOrders(self, bAutoBind: bool):
         """Call this function to request that newly created TWS orders
         be implicitly associated with the client. When a new TWS order is
@@ -2380,6 +2399,11 @@ class EClient(object):
         bAutoBind: If set to TRUE, newly created TWS orders will be implicitly
         associated with the client. If set to FALSE, no association will be
         made."""
+
+        if (self.useProtoBuf(OUT.REQ_AUTO_OPEN_ORDERS)):
+            autoOpenOrdersRequestProto = createAutoOpenOrdersRequestProto(bAutoBind)
+            self.reqAutoOpenOrdersProtoBuf(autoOpenOrdersRequestProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -2399,6 +2423,15 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_OORDER.code(), FAIL_SEND_OORDER.msg() + str(ex))
             return
 
+    def reqAutoOpenOrdersProtoBuf(self, autoOpenOrdersRequestProto: AutoOpenOrdersRequestProto):
+        try:
+            serializedString = autoOpenOrdersRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_AUTO_OPEN_ORDERS + PROTOBUF_MSG_ID, serializedString)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_OORDER.code(), FAIL_SEND_OORDER.msg() + str(ex))
+            return
+
     def reqAllOpenOrders(self):
         """Call this function to request the open orders placed from all
         clients and also from TWS. Each open order will be fed back through the
@@ -2406,6 +2439,11 @@ class EClient(object):
 
         Note:  No association is made between the returned orders and the
         requesting client."""
+
+        if (self.useProtoBuf(OUT.REQ_ALL_OPEN_ORDERS)):
+            allOpenOrdersRequestProto = createAllOpenOrdersRequestProto()
+            self.reqAllOpenOrdersProtoBuf(allOpenOrdersRequestProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -2418,6 +2456,15 @@ class EClient(object):
 
             msg = make_field(VERSION)
             self.sendMsg(OUT.REQ_ALL_OPEN_ORDERS, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_OORDER.code(), FAIL_SEND_OORDER.msg() + str(ex))
+            return
+
+    def reqAllOpenOrdersProtoBuf(self, allOpenOrdersRequestProto: AllOpenOrdersRequestProto):
+        try:
+            serializedString = allOpenOrdersRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_ALL_OPEN_ORDERS + PROTOBUF_MSG_ID, serializedString)
         except Exception as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_OORDER.code(), FAIL_SEND_OORDER.msg() + str(ex))
             return
@@ -4954,6 +5001,11 @@ class EClient(object):
         Each completed order will be fed back through the
         completedOrder() function on the EWrapper."""
 
+        if (self.useProtoBuf(OUT.REQ_COMPLETED_ORDERS)):
+            completedOrdersRequestProto = createCompletedOrdersRequestProto(apiOnly)
+            self.reqCompletedOrdersProtoBuf(completedOrdersRequestProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -4964,6 +5016,15 @@ class EClient(object):
             msg = make_field(apiOnly)
 
             self.sendMsg(OUT.REQ_COMPLETED_ORDERS, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQCOMPLETEDORDERS.code(), FAIL_SEND_REQCOMPLETEDORDERS.msg() + str(ex))
+            return
+
+    def reqCompletedOrdersProtoBuf(self, completedOrdersRequestProto: CompletedOrdersRequestProto):
+        try:
+            serializedString = completedOrdersRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_COMPLETED_ORDERS + PROTOBUF_MSG_ID, serializedString)
         except Exception as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQCOMPLETEDORDERS.code(), FAIL_SEND_REQCOMPLETEDORDERS.msg() + str(ex))
             return

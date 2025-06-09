@@ -116,4 +116,7 @@ void DefaultEWrapper::orderStatusProtoBuf(const protobuf::OrderStatus& orderStat
 void DefaultEWrapper::openOrderProtoBuf(const protobuf::OpenOrder& openOrderProto) { }
 void DefaultEWrapper::openOrdersEndProtoBuf(const protobuf::OpenOrdersEnd& openOrderEndProto) { }
 void DefaultEWrapper::errorProtoBuf(const protobuf::ErrorMessage& errorProto) { }
+void DefaultEWrapper::completedOrderProtoBuf(const protobuf::CompletedOrder& completedOrderProto) { }
+void DefaultEWrapper::completedOrdersEndProtoBuf(const protobuf::CompletedOrdersEnd& completedOrdersEndProto) { }
+void DefaultEWrapper::orderBoundProtoBuf(const protobuf::OrderBound& orderBoundProto) { }
 #endif

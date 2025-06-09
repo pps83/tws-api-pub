@@ -251,6 +251,12 @@ def decodeOrder(contractProto: ContractProto, orderProto: OrderProto) -> Order:
     if orderProto.HasField('manualOrderIndicator'): order.manualOrderIndicator = orderProto.manualOrderIndicator
     if orderProto.HasField('submitter'): order.submitter = orderProto.submitter
     if orderProto.HasField('imbalanceOnly'): order.imbalanceOnly = orderProto.imbalanceOnly
+    if orderProto.HasField('autoCancelDate'): order.autoCancelDate = orderProto.autoCancelDate
+    if orderProto.HasField('filledQuantity'): order.filledQuantity = Decimal(orderProto.filledQuantity)
+    if orderProto.HasField('refFuturesConId'): order.refFuturesConId = orderProto.refFuturesConId
+    if orderProto.HasField('shareholder'): order.shareholder = orderProto.shareholder
+    if orderProto.HasField('routeMarketableToBbo'): order.routeMarketableToBbo = orderProto.routeMarketableToBbo
+    if orderProto.HasField('parentPermId'): order.parentPermId = orderProto.parentPermId
 
     return order
 
@@ -398,6 +404,9 @@ def decodeOrderState(orderStateProto: OrderStateProto) -> OrderState:
 
     orderAllocations = decodeOrderAllocations(orderStateProto)
     if orderAllocations is not None and orderAllocations: orderState.orderAllocations = orderAllocations
+
+    if orderStateProto.HasField('completedTime'): orderState.completedTime = orderStateProto.completedTime
+    if orderStateProto.HasField('completedStatus'): orderState.completedStatus = orderStateProto.completedStatus
 
     return orderState
 

@@ -7,11 +7,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import com.ib.client.protobuf.CompletedOrderProto;
+import com.ib.client.protobuf.CompletedOrdersEndProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
 import com.ib.client.protobuf.OpenOrderProto;
 import com.ib.client.protobuf.OpenOrdersEndProto;
+import com.ib.client.protobuf.OrderBoundProto;
 import com.ib.client.protobuf.OrderStatusProto;
 
 import java.util.Set;
@@ -124,9 +127,12 @@ public interface EWrapper {
     // protobuf
     void orderStatusProtoBuf(OrderStatusProto.OrderStatus orderStatusProto);
     void openOrderProtoBuf(OpenOrderProto.OpenOrder openOrderProto);
-    void openOrdersEndProtoBuf(OpenOrdersEndProto.OpenOrdersEnd openOrdersEnd);
+    void openOrdersEndProtoBuf(OpenOrdersEndProto.OpenOrdersEnd openOrdersEndProto);
     void errorProtoBuf(ErrorMessageProto.ErrorMessage errorMessageProto);
     void execDetailsProtoBuf(ExecutionDetailsProto.ExecutionDetails executionDetailsProto);
     void execDetailsEndProtoBuf(ExecutionDetailsEndProto.ExecutionDetailsEnd executionDetailsEndProto);
+    void completedOrderProtoBuf(CompletedOrderProto.CompletedOrder completedOrderProto);
+    void completedOrdersEndProtoBuf(CompletedOrdersEndProto.CompletedOrdersEnd completedOrdersEndProto);
+    void orderBoundProtoBuf(OrderBoundProto.OrderBound orderBoundProto);
 }
 

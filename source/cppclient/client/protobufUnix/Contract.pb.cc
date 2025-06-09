@@ -121,8 +121,8 @@ const char descriptor_table_protodef_Contract_2eproto[] PROTOBUF_SECTION_VARIABL
   "\017\n\r_tradingClassB\014\n\n_secIdTypeB\010\n\006_secId"
   "B\016\n\014_descriptionB\013\n\t_issuerIdB\027\n\025_deltaN"
   "eutralContractB\021\n\017_includeExpiredB\023\n\021_co"
-  "mboLegsDescripB\'\n\026com.ib.client.protobuf"
-  "B\rContractProtob\006proto3"
+  "mboLegsDescripB8\n\026com.ib.client.protobuf"
+  "B\rContractProto\252\002\016IBApi.protobufb\006proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_Contract_2eproto_deps[2] = {
   &::descriptor_table_ComboLeg_2eproto,
@@ -133,7 +133,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_Con
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_Contract_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_Contract_2eproto = {
-  false, false, descriptor_table_protodef_Contract_2eproto, "Contract.proto", 983,
+  false, false, descriptor_table_protodef_Contract_2eproto, "Contract.proto", 1000,
   &descriptor_table_Contract_2eproto_once, descriptor_table_Contract_2eproto_sccs, descriptor_table_Contract_2eproto_deps, 1, 2,
   schemas, file_default_instances, TableStruct_Contract_2eproto::offsets,
   file_level_metadata_Contract_2eproto, 1, file_level_enum_descriptors_Contract_2eproto, file_level_service_descriptors_Contract_2eproto,

@@ -2271,6 +2271,9 @@ namespace TWSLib
         void EWrapper.errorProtoBuf(IBApi.protobuf.ErrorMessage errorMessageProto) { }
         void EWrapper.execDetailsProtoBuf(IBApi.protobuf.ExecutionDetails executionDetailsProto) { }
         void EWrapper.execDetailsEndProtoBuf(IBApi.protobuf.ExecutionDetailsEnd executionDetailsEndProto) { }
+        void EWrapper.completedOrderProtoBuf(IBApi.protobuf.CompletedOrder completedOrderProto) { }
+        void EWrapper.completedOrdersEndProtoBuf(IBApi.protobuf.CompletedOrdersEnd completedOrdersEndProto) { }
+        void EWrapper.orderBoundProtoBuf(IBApi.protobuf.OrderBound orderBoundProto) { }
 
         #endregion
 

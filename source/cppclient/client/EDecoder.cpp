@@ -302,9 +302,6 @@ const char* EDecoder::processOrderStatusMsg(const char* ptr, const char* endPtr)
 }
 
 const char* EDecoder::processOrderStatusMsgProtoBuf(const char* ptr, const char* endPtr) {
-	if (!CheckOffset(ptr, endPtr))
-		return 0;
-
 	protobuf::OrderStatus orderStatusProto;
 	orderStatusProto.ParseFromArray(ptr, endPtr - ptr);
 	ptr = endPtr;
@@ -361,10 +358,6 @@ const char* EDecoder::processErrMsgMsg(const char* ptr, const char* endPtr) {
 }
 
 const char* EDecoder::processErrorMsgProtoBuf(const char* ptr, const char* endPtr) {
-
-	if (!CheckOffset(ptr, endPtr))
-		return 0;
-
 	protobuf::ErrorMessage errorMessageProto;
 	errorMessageProto.ParseFromArray(ptr, endPtr - ptr);
 	ptr = endPtr;
@@ -496,9 +489,6 @@ const char* EDecoder::processOpenOrderMsg(const char* ptr, const char* endPtr) {
 
 
 const char* EDecoder::processOpenOrderMsgProtoBuf(const char* ptr, const char* endPtr) {
-	if (!CheckOffset(ptr, endPtr))
-		return 0;
-
 	protobuf::OpenOrder openOrderProto;
 	openOrderProto.ParseFromArray(ptr, endPtr - ptr);
 	ptr = endPtr;
@@ -921,10 +911,6 @@ const char* EDecoder::processExecutionDetailsMsg(const char* ptr, const char* en
 }
 
 const char* EDecoder::processExecutionDetailsMsgProtoBuf(const char* ptr, const char* endPtr) {
-
-	if (!CheckOffset(ptr, endPtr))
-		return 0;
-
 	protobuf::ExecutionDetails executionDetailsProto;
 	executionDetailsProto.ParseFromArray(ptr, endPtr - ptr);
 	ptr = endPtr;
@@ -1283,10 +1269,6 @@ const char* EDecoder::processOpenOrderEndMsg(const char* ptr, const char* endPtr
 }
 
 const char* EDecoder::processOpenOrderEndMsgProtoBuf(const char* ptr, const char* endPtr) {
-
-	if (!CheckOffset(ptr, endPtr))
-		return 0;
-
 	protobuf::OpenOrdersEnd openOrdersEndProto;
 	openOrdersEndProto.ParseFromArray(ptr, endPtr - ptr);
 	ptr = endPtr;
@@ -1325,10 +1307,6 @@ const char* EDecoder::processExecutionDetailsEndMsg(const char* ptr, const char*
 }
 
 const char* EDecoder::processExecutionDetailsEndMsgProtoBuf(const char* ptr, const char* endPtr) {
-
-	if (!CheckOffset(ptr, endPtr))
-		return 0;
-
 	protobuf::ExecutionDetailsEnd executionDetailsEndProto;
 	executionDetailsEndProto.ParseFromArray(ptr, endPtr - ptr);
 	ptr = endPtr;
@@ -2296,6 +2274,24 @@ const char* EDecoder::processOrderBoundMsg(const char* ptr, const char* endPtr) 
 	return ptr;
 }
 
+const char* EDecoder::processOrderBoundMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::OrderBound orderBoundProto;
+	orderBoundProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->orderBoundProtoBuf(orderBoundProto);
+#endif
+
+	long permId = orderBoundProto.has_permid() ? orderBoundProto.permid() : UNSET_LONG;
+	int clientId = orderBoundProto.has_clientid() ? orderBoundProto.clientid() : UNSET_INTEGER;
+	int orderId = orderBoundProto.has_orderid() ? orderBoundProto.orderid() : UNSET_INTEGER;
+
+	m_pEWrapper->orderBound(permId, clientId, orderId);
+
+	return ptr;
+}
+
 const char* EDecoder::processCompletedOrderMsg(const char* ptr, const char* endPtr) 
 {
 	Order order;
@@ -2384,9 +2380,44 @@ const char* EDecoder::processCompletedOrderMsg(const char* ptr, const char* endP
 	return ptr;
 }
 
+const char* EDecoder::processCompletedOrderMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::CompletedOrder completedOrderProto;
+	completedOrderProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->completedOrderProtoBuf(completedOrderProto);
+#endif
+
+	Contract contract;
+	if (completedOrderProto.has_contract()) contract = EDecoderUtils::decodeContract(completedOrderProto.contract());
+	Order order;
+	if (completedOrderProto.has_order()) order = EDecoderUtils::decodeOrder(completedOrderProto.contract(), completedOrderProto.order());
+	OrderState orderState;
+	if (completedOrderProto.has_orderstate()) orderState = EDecoderUtils::decodeOrderState(completedOrderProto.orderstate());
+
+	m_pEWrapper->completedOrder(contract, order, orderState);
+
+	return ptr;
+}
+
 const char* EDecoder::processCompletedOrdersEndMsg(const char* ptr, const char* endPtr) 
 {
 	m_pEWrapper->completedOrdersEnd();
+	return ptr;
+}
+
+const char* EDecoder::processCompletedOrdersEndMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::CompletedOrdersEnd completedOrdersEndProto;
+	completedOrdersEndProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->completedOrdersEndProtoBuf(completedOrdersEndProto);
+#endif
+
+	m_pEWrapper->completedOrdersEnd();
+
 	return ptr;
 }
 
@@ -2521,10 +2552,22 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 
 			case OPEN_ORDER_END:
 				ptr = processOpenOrderEndMsgProtoBuf(ptr, endPtr);
-
 				break;
+
 			case EXECUTION_DATA_END:
 				ptr = processExecutionDetailsEndMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case COMPLETED_ORDER:
+				ptr = processCompletedOrderMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case COMPLETED_ORDERS_END:
+				ptr = processCompletedOrdersEndMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case ORDER_BOUND:
+				ptr = processOrderBoundMsgProtoBuf(ptr, endPtr);
 				break;
 
 			default:

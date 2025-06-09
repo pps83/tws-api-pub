@@ -169,7 +169,7 @@ Sub UpdateCompletedOrder(contract As TwsLib.IContract, order As TwsLib.IOrder, o
         contractTable(rowId, Col_SYMBOL).value = .Symbol
         contractTable(rowId, Col_SECTYPE).value = .SecType
         contractTable(rowId, Col_LASTTRADEDATE).value = .lastTradeDateOrContractMonth
-        contractTable(rowId, Col_STRIKE).value = .Strike
+        contractTable(rowId, Col_STRIKE).value = Util.DblMaxStr(.Strike)
         contractTable(rowId, Col_RIGHT).value = .Right
         contractTable(rowId, Col_MULTIPLIER).value = .multiplier
         contractTable(rowId, Col_EXCH).value = .Exchange

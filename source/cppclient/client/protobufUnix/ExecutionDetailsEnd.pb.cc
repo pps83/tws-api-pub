@@ -58,8 +58,9 @@ static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] =
 const char descriptor_table_protodef_ExecutionDetailsEnd_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n\031ExecutionDetailsEnd.proto\022\010protobuf\"3\n"
   "\023ExecutionDetailsEnd\022\022\n\005reqId\030\001 \001(\005H\000\210\001\001"
-  "B\010\n\006_reqIdB2\n\026com.ib.client.protobufB\030Ex"
-  "ecutionDetailsEndProtob\006proto3"
+  "B\010\n\006_reqIdBC\n\026com.ib.client.protobufB\030Ex"
+  "ecutionDetailsEndProto\252\002\016IBApi.protobufb"
+  "\006proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_ExecutionDetailsEnd_2eproto_deps[1] = {
 };
@@ -68,7 +69,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_Exe
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_ExecutionDetailsEnd_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_ExecutionDetailsEnd_2eproto = {
-  false, false, descriptor_table_protodef_ExecutionDetailsEnd_2eproto, "ExecutionDetailsEnd.proto", 150,
+  false, false, descriptor_table_protodef_ExecutionDetailsEnd_2eproto, "ExecutionDetailsEnd.proto", 167,
   &descriptor_table_ExecutionDetailsEnd_2eproto_once, descriptor_table_ExecutionDetailsEnd_2eproto_sccs, descriptor_table_ExecutionDetailsEnd_2eproto_deps, 1, 0,
   schemas, file_default_instances, TableStruct_ExecutionDetailsEnd_2eproto::offsets,
   file_level_metadata_ExecutionDetailsEnd_2eproto, 1, file_level_enum_descriptors_ExecutionDetailsEnd_2eproto, file_level_service_descriptors_ExecutionDetailsEnd_2eproto,

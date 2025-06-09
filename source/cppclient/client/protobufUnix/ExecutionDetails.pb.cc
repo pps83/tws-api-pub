@@ -69,9 +69,9 @@ const char descriptor_table_protodef_ExecutionDetails_2eproto[] PROTOBUF_SECTION
   "nDetails\022\022\n\005reqId\030\001 \001(\005H\000\210\001\001\022)\n\010contract"
   "\030\002 \001(\0132\022.protobuf.ContractH\001\210\001\001\022+\n\texecu"
   "tion\030\003 \001(\0132\023.protobuf.ExecutionH\002\210\001\001B\010\n\006"
-  "_reqIdB\013\n\t_contractB\014\n\n_executionB/\n\026com"
+  "_reqIdB\013\n\t_contractB\014\n\n_executionB@\n\026com"
   ".ib.client.protobufB\025ExecutionDetailsPro"
-  "tob\006proto3"
+  "to\252\002\016IBApi.protobufb\006proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_ExecutionDetails_2eproto_deps[2] = {
   &::descriptor_table_Contract_2eproto,
@@ -82,7 +82,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_Exe
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_ExecutionDetails_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_ExecutionDetails_2eproto = {
-  false, false, descriptor_table_protodef_ExecutionDetails_2eproto, "ExecutionDetails.proto", 290,
+  false, false, descriptor_table_protodef_ExecutionDetails_2eproto, "ExecutionDetails.proto", 307,
   &descriptor_table_ExecutionDetails_2eproto_once, descriptor_table_ExecutionDetails_2eproto_sccs, descriptor_table_ExecutionDetails_2eproto_deps, 1, 2,
   schemas, file_default_instances, TableStruct_ExecutionDetails_2eproto::offsets,
   file_level_metadata_ExecutionDetails_2eproto, 1, file_level_enum_descriptors_ExecutionDetails_2eproto, file_level_service_descriptors_ExecutionDetails_2eproto,

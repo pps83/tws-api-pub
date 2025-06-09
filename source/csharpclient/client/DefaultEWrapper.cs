@@ -212,5 +212,8 @@ namespace IBApi
         public virtual void errorProtoBuf(protobuf.ErrorMessage errorMessageProto) { }
         public virtual void execDetailsProtoBuf(protobuf.ExecutionDetails executionDetailsProto) { }
         public virtual void execDetailsEndProtoBuf(protobuf.ExecutionDetailsEnd executionDetailsEndProto) { }
+        public virtual void completedOrderProtoBuf(protobuf.CompletedOrder completedOrderProto) { }
+        public virtual void completedOrdersEndProtoBuf(protobuf.CompletedOrdersEnd completedOrdersEndProto) { }
+        public virtual void orderBoundProtoBuf(protobuf.OrderBound orderBoundProto) { }
     }
 }

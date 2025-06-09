@@ -227,6 +227,12 @@ namespace IBApi
          */
         public void reqCompletedOrders(bool apiOnly)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.ReqCompletedOrders))
+            {
+                reqCompletedOrdersProtoBuf(EClientUtils.createCompletedOrdersRequestProto(apiOnly));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.COMPLETED_ORDERS, " It does not support completed orders requests.")) return;
 
@@ -235,6 +241,20 @@ namespace IBApi
 
             paramsList.AddParameter(OutgoingMessages.ReqCompletedOrders, serverVersion);
             paramsList.AddParameter(apiOnly);
+
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCOMPLETEDORDERS);
+        }
+
+        public void reqCompletedOrdersProtoBuf(protobuf.CompletedOrdersRequest completedOrdersRequestProto)
+        {
+            if (completedOrdersRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            paramsList.AddParameter(OutgoingMessages.ReqCompletedOrders, serverVersion);
+            paramsList.AddParameter(completedOrdersRequestProto.ToByteArray());
 
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCOMPLETEDORDERS);
         }
@@ -1366,6 +1386,12 @@ namespace IBApi
          */
         public void reqAllOpenOrders()
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestAllOpenOrders))
+            {
+                reqAllOpenOrdersProtoBuf(EClientUtils.createAllOpenOrdersRequestProto());
+                return;
+            }
+
             var VERSION = 1;
             if (!CheckConnection()) return;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -1376,6 +1402,20 @@ namespace IBApi
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_OORDER);
         }
 
+        public void reqAllOpenOrdersProtoBuf(protobuf.AllOpenOrdersRequest allOpenOrdersRequestProto)
+        {
+            if (allOpenOrdersRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            paramsList.AddParameter(OutgoingMessages.RequestAllOpenOrders, serverVersion);
+            paramsList.AddParameter(allOpenOrdersRequestProto.ToByteArray());
+
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_OORDER);
+        }
+
         /**
          * @brief Requests status updates about future orders placed from TWS. Can only be used with client ID 0.
          * @param autoBind if set to true, the newly created orders will be assigned an API order ID and implicitly associated with this client. If set to false, future orders will not be.
@@ -1383,6 +1423,12 @@ namespace IBApi
          */
         public void reqAutoOpenOrders(bool autoBind)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestAutoOpenOrders))
+            {
+                reqAutoOpenOrdersProtoBuf(EClientUtils.createAutoOpenOrdersRequestProto(autoBind));
+                return;
+            }
+
             var VERSION = 1;
             if (!CheckConnection()) return;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -1391,6 +1437,20 @@ namespace IBApi
             paramsList.AddParameter(OutgoingMessages.RequestAutoOpenOrders, serverVersion);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(autoBind);
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_OORDER);
+        }
+
+        public void reqAutoOpenOrdersProtoBuf(protobuf.AutoOpenOrdersRequest autoOpenOrdersRequestProto)
+        {
+            if (autoOpenOrdersRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            paramsList.AddParameter(OutgoingMessages.RequestAutoOpenOrders, serverVersion);
+            paramsList.AddParameter(autoOpenOrdersRequestProto.ToByteArray());
+
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_OORDER);
         }
 
@@ -2039,6 +2099,12 @@ namespace IBApi
          */
         public void reqOpenOrders()
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestOpenOrders))
+            {
+                reqOpenOrdersProtoBuf(EClientUtils.createOpenOrdersRequestProto());
+                return;
+            }
+
             var VERSION = 1;
             if (!CheckConnection()) return;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -2046,6 +2112,20 @@ namespace IBApi
 
             paramsList.AddParameter(OutgoingMessages.RequestOpenOrders, serverVersion);
             paramsList.AddParameter(VERSION);
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_OORDER);
+        }
+
+        public void reqOpenOrdersProtoBuf(protobuf.OpenOrdersRequest openOrdersRequestProto)
+        {
+            if (openOrdersRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            paramsList.AddParameter(OutgoingMessages.RequestOpenOrders, serverVersion);
+            paramsList.AddParameter(openOrdersRequestProto.ToByteArray());
+
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_OORDER);
         }
 

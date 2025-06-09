@@ -21,6 +21,10 @@
 #include "PlaceOrderRequest.pb.h"
 #include "CancelOrderRequest.pb.h"
 #include "GlobalCancelRequest.pb.h"
+#include "AllOpenOrdersRequest.pb.h"
+#include "AutoOpenOrdersRequest.pb.h"
+#include "OpenOrdersRequest.pb.h"
+#include "CompletedOrdersRequest.pb.h"
 
 namespace ibapi {
 namespace client_constants {
@@ -210,6 +214,10 @@ const std::map<int, int> PROTOBUF_MSG_IDS = {
 	{PLACE_ORDER, MIN_SERVER_VER_PROTOBUF_PLACE_ORDER},
 	{CANCEL_ORDER, MIN_SERVER_VER_PROTOBUF_PLACE_ORDER},
 	{REQ_GLOBAL_CANCEL, MIN_SERVER_VER_PROTOBUF_PLACE_ORDER},
+	{REQ_ALL_OPEN_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER},
+	{REQ_AUTO_OPEN_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER},
+	{REQ_OPEN_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER},
+	{REQ_COMPLETED_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER}
 };
 
 } // namespace client_constants
@@ -390,6 +398,10 @@ public:
 	void placeOrderProtoBuf(const protobuf::PlaceOrderRequest& placeOrderRequestProto);
 	void cancelOrderProtoBuf(const protobuf::CancelOrderRequest& cancelOrderRequestProto);
 	void reqGlobalCancelProtoBuf(const protobuf::GlobalCancelRequest & globalCancelRequestProto);
+	void reqAllOpenOrdersProtoBuf(const protobuf::AllOpenOrdersRequest& allOpenOrdersRequestProto);
+	void reqAutoOpenOrdersProtoBuf(const protobuf::AutoOpenOrdersRequest& autoOpenOrdersRequestProto);
+	void reqOpenOrdersProtoBuf(const protobuf::OpenOrdersRequest& openOrdersRequestProto);
+	void reqCompletedOrdersProtoBuf(const protobuf::CompletedOrdersRequest& completedOrdersRequestProto);
 
 private:
 

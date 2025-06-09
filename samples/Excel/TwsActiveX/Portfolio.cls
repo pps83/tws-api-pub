@@ -129,7 +129,7 @@ Public Sub UpdatePortfolio(contract As TwsLib.IContract, position As Variant, ma
         contractTable(id, Col_SECTYPE).value = .SecType
         contractTable(id, Col_LASTTRADEDATE).value = .lastTradeDateOrContractMonth
         If .Strike > 0 Then
-            contractTable(id, Col_STRIKE).value = .Strike
+            contractTable(id, Col_STRIKE).value = Util.DblMaxStr(.Strike)
         End If
         If .Right <> STR_ZERO Then
             contractTable(id, Col_RIGHT).value = .Right

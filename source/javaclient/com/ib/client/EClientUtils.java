@@ -9,13 +9,17 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import com.google.protobuf.InvalidProtocolBufferException;
+import com.ib.client.protobuf.AllOpenOrdersRequestProto;
+import com.ib.client.protobuf.AutoOpenOrdersRequestProto;
 import com.ib.client.protobuf.CancelOrderRequestProto;
 import com.ib.client.protobuf.ComboLegProto;
+import com.ib.client.protobuf.CompletedOrdersRequestProto;
 import com.ib.client.protobuf.ContractProto;
 import com.ib.client.protobuf.DeltaNeutralContractProto;
 import com.ib.client.protobuf.ExecutionFilterProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
 import com.ib.client.protobuf.GlobalCancelRequestProto;
+import com.ib.client.protobuf.OpenOrdersRequestProto;
 import com.ib.client.protobuf.OrderCancelProto;
 import com.ib.client.protobuf.OrderConditionProto;
 import com.ib.client.protobuf.OrderProto;
@@ -458,4 +462,27 @@ public class EClientUtils {
         if (Util.isValidValue(orderCancel.manualOrderIndicator())) orderCancelBuilder.setManualOrderIndicator(orderCancel.manualOrderIndicator());
         return orderCancelBuilder.build();
     }
+    
+    public static AllOpenOrdersRequestProto.AllOpenOrdersRequest createAllOpenOrdersRequestProto() {
+        AllOpenOrdersRequestProto.AllOpenOrdersRequest.Builder allOpenOrdersRequestBuilder = AllOpenOrdersRequestProto.AllOpenOrdersRequest.newBuilder();
+        return allOpenOrdersRequestBuilder.build();
+    }
+
+    public static AutoOpenOrdersRequestProto.AutoOpenOrdersRequest createAutoOpenOrdersRequestProto(boolean autoBind) {
+        AutoOpenOrdersRequestProto.AutoOpenOrdersRequest.Builder autoOpenOrdersRequestBuilder = AutoOpenOrdersRequestProto.AutoOpenOrdersRequest.newBuilder();
+        if (autoBind) autoOpenOrdersRequestBuilder.setAutoBind(autoBind);
+        return autoOpenOrdersRequestBuilder.build();
+    }
+
+    public static OpenOrdersRequestProto.OpenOrdersRequest createOpenOrdersRequestProto() {
+        OpenOrdersRequestProto.OpenOrdersRequest.Builder openOrdersRequestBuilder = OpenOrdersRequestProto.OpenOrdersRequest.newBuilder();
+        return openOrdersRequestBuilder.build();
+    }
+
+    public static CompletedOrdersRequestProto.CompletedOrdersRequest createCompletedOrdersRequestProto(boolean apiOnly) {
+        CompletedOrdersRequestProto.CompletedOrdersRequest.Builder completedOrdersRequestBuilder = CompletedOrdersRequestProto.CompletedOrdersRequest.newBuilder();
+        if (apiOnly) completedOrdersRequestBuilder.setApiOnly(apiOnly);
+        return completedOrdersRequestBuilder.build();
+    }
+
 }

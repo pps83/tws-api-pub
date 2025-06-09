@@ -258,6 +258,12 @@ public class EDecoderUtils {
         if (orderProto.hasManualOrderIndicator()) order.manualOrderIndicator(orderProto.getManualOrderIndicator());
         if (orderProto.hasSubmitter()) order.submitter(orderProto.getSubmitter());
         if (orderProto.hasImbalanceOnly()) order.imbalanceOnly(orderProto.getImbalanceOnly());
+        if (orderProto.hasAutoCancelDate()) order.autoCancelDate(orderProto.getAutoCancelDate());
+        if (orderProto.hasFilledQuantity()) order.filledQuantity(Util.stringToDecimal(orderProto.getFilledQuantity()));
+        if (orderProto.hasRefFuturesConId()) order.refFuturesConId(orderProto.getRefFuturesConId());
+        if (orderProto.hasShareholder()) order.shareholder(orderProto.getShareholder());
+        if (orderProto.hasRouteMarketableToBbo()) order.routeMarketableToBbo(orderProto.getRouteMarketableToBbo());
+        if (orderProto.hasParentPermId()) order.parentPermId(orderProto.getParentPermId());
 
         return order;
     }
@@ -409,6 +415,9 @@ public class EDecoderUtils {
 
         List<OrderAllocation> orderAllocations = decodeOrderAllocations(orderStateProto);
         if (orderAllocations != null) orderState.orderAllocations(orderAllocations);
+
+        if (orderStateProto.hasCompletedTime()) orderState.completedTime(orderStateProto.getCompletedTime());
+        if (orderStateProto.hasCompletedStatus()) orderState.completedStatus(orderStateProto.getCompletedStatus());
 
         return orderState;
     }

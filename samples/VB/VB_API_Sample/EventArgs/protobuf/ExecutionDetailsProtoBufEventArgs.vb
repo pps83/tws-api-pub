@@ -3,7 +3,7 @@
 
 Class ExecutionDetailsProtoBufEventArgs
 
-    Property executionDetailsProto As IBApi.protobuf.ExecutionDetails
+    Property ExecutionDetailsProto As IBApi.protobuf.ExecutionDetails
 
 End Class
 

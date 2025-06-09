@@ -913,7 +913,7 @@ Friend Class ApiEventSource
     Public Sub EWrapper_OpenOrderProtoBuf(openOrderProto As IBApi.protobuf.OpenOrder) Implements IBApi.EWrapper.openOrderProtoBuf
         InvokeIfRequired(Sub()
                              RaiseEvent OpenOrderProtoBuf(Me, New OpenOrderProtoBufEventArgs With {
-                                                                     .openOrderProto = openOrderProto
+                                                                     .OpenOrderProto = openOrderProto
                                                                      })
                          End Sub)
     End Sub
@@ -921,7 +921,7 @@ Friend Class ApiEventSource
     Public Sub EWrapper_OpenOrdersEndProtoBuf(openOrdersEndProto As IBApi.protobuf.OpenOrdersEnd) Implements IBApi.EWrapper.openOrdersEndProtoBuf
         InvokeIfRequired(Sub()
                              RaiseEvent OpenOrdersEndProtoBuf(Me, New OpenOrdersEndProtoBufEventArgs With {
-                                                                     .openOrdersEndProto = openOrdersEndProto
+                                                                     .OpenOrdersEndProto = openOrdersEndProto
                                                                      })
                          End Sub)
     End Sub
@@ -929,7 +929,7 @@ Friend Class ApiEventSource
     Public Sub EWrapper_ErrorMessageProtoBuf(errorMessageProto As IBApi.protobuf.ErrorMessage) Implements IBApi.EWrapper.errorProtoBuf
         InvokeIfRequired(Sub()
                              RaiseEvent ErrorMessageProtoBuf(Me, New ErrorMessageProtoBufEventArgs With {
-                                                                     .errorMessageProto = errorMessageProto
+                                                                     .ErrorMessageProto = errorMessageProto
                                                                      })
                          End Sub)
     End Sub
@@ -937,7 +937,7 @@ Friend Class ApiEventSource
     Public Sub EWrapper_ExecutionDetailsProtoBuf(executionDetailsProto As IBApi.protobuf.ExecutionDetails) Implements IBApi.EWrapper.execDetailsProtoBuf
         InvokeIfRequired(Sub()
                              RaiseEvent ExecutionDetailsProtoBuf(Me, New ExecutionDetailsProtoBufEventArgs With {
-                                                                     .executionDetailsProto = executionDetailsProto
+                                                                     .ExecutionDetailsProto = executionDetailsProto
                                                                      })
                          End Sub)
     End Sub
@@ -945,7 +945,30 @@ Friend Class ApiEventSource
     Public Sub EWrapper_ExecutionDetailsEndProtoBuf(executionDetailsEndProto As IBApi.protobuf.ExecutionDetailsEnd) Implements IBApi.EWrapper.execDetailsEndProtoBuf
         InvokeIfRequired(Sub()
                              RaiseEvent ExecutionDetailsEndProtoBuf(Me, New ExecutionDetailsEndProtoBufEventArgs With {
-                                                                     .executionDetailsEndProto = executionDetailsEndProto
+                                                                     .ExecutionDetailsEndProto = executionDetailsEndProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_CompletedOrderProtoBuf(completedOrderProto As IBApi.protobuf.CompletedOrder) Implements IBApi.EWrapper.completedOrderProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent CompletedOrderProtoBuf(Me, New CompletedOrderProtoBufEventArgs With {
+                                                                     .CompletedOrderProto = completedOrderProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_CompletedOrdersEndProtoBuf(completedOrdersEndProto As IBApi.protobuf.CompletedOrdersEnd) Implements IBApi.EWrapper.completedOrdersEndProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent CompletedOrdersEndProtoBuf(Me, New CompletedOrdersEndProtoBufEventArgs With {
+                                                                     .CompletedOrdersEndProto = completedOrdersEndProto
+                                                                     })
+                         End Sub)
+    End Sub
+    Public Sub EWrapper_OrderBoundProtoBuf(orderBoundProto As IBApi.protobuf.OrderBound) Implements IBApi.EWrapper.orderBoundProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent OrderBoundProtoBuf(Me, New OrderBoundProtoBufEventArgs With {
+                                                                     .OrderBoundProto = orderBoundProto
                                                                      })
                          End Sub)
     End Sub
@@ -1047,6 +1070,9 @@ Friend Class ApiEventSource
     Event ErrorMessageProtoBuf(sender As Object, e As ErrorMessageProtoBufEventArgs)
     Event ExecutionDetailsProtoBuf(sender As Object, e As ExecutionDetailsProtoBufEventArgs)
     Event ExecutionDetailsEndProtoBuf(sender As Object, e As ExecutionDetailsEndProtoBufEventArgs)
+    Event CompletedOrderProtoBuf(sender As Object, e As CompletedOrderProtoBufEventArgs)
+    Event CompletedOrdersEndProtoBuf(sender As Object, e As CompletedOrdersEndProtoBufEventArgs)
+    Event OrderBoundProtoBuf(sender As Object, e As OrderBoundProtoBufEventArgs)
 
 
 

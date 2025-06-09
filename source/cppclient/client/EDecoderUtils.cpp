@@ -245,6 +245,12 @@ Order EDecoderUtils::decodeOrder(const protobuf::Contract& contractProto, const 
     if (orderProto.has_manualorderindicator()) order.manualOrderIndicator = orderProto.manualorderindicator();
     if (orderProto.has_submitter()) order.submitter = orderProto.submitter();
     if (orderProto.has_imbalanceonly()) order.imbalanceOnly = orderProto.imbalanceonly();
+    if (orderProto.has_autocanceldate()) order.autoCancelDate = orderProto.autocanceldate();
+    if (orderProto.has_filledquantity()) order.filledQuantity = DecimalFunctions::stringToDecimal(orderProto.filledquantity());
+    if (orderProto.has_reffuturesconid()) order.refFuturesConId = orderProto.reffuturesconid();
+    if (orderProto.has_shareholder()) order.shareholder = orderProto.shareholder();
+    if (orderProto.has_routemarketabletobbo()) order.routeMarketableToBbo = orderProto.routemarketabletobbo();
+    if (orderProto.has_parentpermid()) order.parentPermId = orderProto.parentpermid();
 
     return order;
 }
@@ -401,6 +407,9 @@ OrderState EDecoderUtils::decodeOrderState(const protobuf::OrderState& orderStat
 
     OrderAllocationListSPtr orderAllocations = decodeOrderAllocations(orderStateProto);
     if (!orderAllocations->empty()) orderState.orderAllocations = orderAllocations;
+
+    if (orderStateProto.has_completedtime()) orderState.completedTime = orderStateProto.completedtime();
+    if (orderStateProto.has_completedstatus()) orderState.completedStatus = orderStateProto.completedstatus();
 
     return orderState;
 }

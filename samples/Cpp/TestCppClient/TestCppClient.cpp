@@ -2557,4 +2557,7 @@ void TestCppClient::orderStatusProtoBuf(const protobuf::OrderStatus& orderStatus
 void TestCppClient::openOrderProtoBuf(const protobuf::OpenOrder& openOrderProto) {}
 void TestCppClient::openOrdersEndProtoBuf(const protobuf::OpenOrdersEnd& openOrderEndProto) {}
 void TestCppClient::errorProtoBuf(const protobuf::ErrorMessage& errorProto) {}
+void TestCppClient::completedOrderProtoBuf(const protobuf::CompletedOrder& completedOrderProto) {}
+void TestCppClient::completedOrdersEndProtoBuf(const protobuf::CompletedOrdersEnd& completedOrdersEndProto) {}
+void TestCppClient::orderBoundProtoBuf(const protobuf::OrderBound& orderBoundProto) {}
 #endif

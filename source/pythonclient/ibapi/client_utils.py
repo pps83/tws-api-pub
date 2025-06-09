@@ -25,6 +25,10 @@ from ibapi.protobuf.ExecutionFilter_pb2 import ExecutionFilter as ExecutionFilte
 from ibapi.protobuf.ExecutionRequest_pb2 import ExecutionRequest as ExecutionRequestProto
 from ibapi.protobuf.Order_pb2 import Order as OrderProto
 from ibapi.protobuf.SoftDollarTier_pb2 import SoftDollarTier as SoftDollarTierProto
+from ibapi.protobuf.AllOpenOrdersRequest_pb2 import AllOpenOrdersRequest as AllOpenOrdersRequestProto
+from ibapi.protobuf.AutoOpenOrdersRequest_pb2 import AutoOpenOrdersRequest as AutoOpenOrdersRequestProto
+from ibapi.protobuf.OpenOrdersRequest_pb2 import OpenOrdersRequest as OpenOrdersRequestProto
+from ibapi.protobuf.CompletedOrdersRequest_pb2 import CompletedOrdersRequest as CompletedOrdersRequestProto
 
 @staticmethod
 def createExecutionRequestProto(reqId: int, execFilter: ExecutionFilter) -> ExecutionRequestProto:
@@ -410,3 +414,25 @@ def createOrderCancelProto(orderCancel: OrderCancelProto) -> OrderCancelProto:
     if orderCancel.extOperator: orderCancelProto.extOperator = orderCancel.extOperator
     if isValidIntValue(orderCancel.manualOrderIndicator): orderCancelProto.manualOrderIndicator = orderCancel.manualOrderIndicator
     return orderCancelProto
+
+@staticmethod
+def createAllOpenOrdersRequestProto() -> AllOpenOrdersRequestProto:
+    allOpenOrdersRequestProto = AllOpenOrdersRequestProto()
+    return allOpenOrdersRequestProto
+
+@staticmethod
+def createAutoOpenOrdersRequestProto(autoBind: bool) -> AutoOpenOrdersRequestProto:
+    autoOpenOrdersRequestProto = AutoOpenOrdersRequestProto()
+    if autoBind: autoOpenOrdersRequestProto.autoBind = autoBind
+    return autoOpenOrdersRequestProto
+
+@staticmethod
+def createOpenOrdersRequestProto() -> OpenOrdersRequestProto:
+    openOrdersRequestProto = OpenOrdersRequestProto()
+    return openOrdersRequestProto
+
+@staticmethod
+def createCompletedOrdersRequestProto(apiOnly: bool) -> CompletedOrdersRequestProto:
+    completedOrdersRequestProto = CompletedOrdersRequestProto()
+    if apiOnly: completedOrdersRequestProto.apiOnly = apiOnly
+    return completedOrdersRequestProto

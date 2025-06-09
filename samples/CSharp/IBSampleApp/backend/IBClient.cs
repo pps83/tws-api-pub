@@ -1064,5 +1064,29 @@ namespace IBSampleApp
             if (tmp != null)
                 sc.Post(t => tmp(executionDetailsEndProto), null);
         }
+
+        public event Action<IBApi.protobuf.CompletedOrder> CompletedOrderProtoBuf;
+        void EWrapper.completedOrderProtoBuf(IBApi.protobuf.CompletedOrder completedOrderProto)
+        {
+            var tmp = CompletedOrderProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(completedOrderProto), null);
+        }
+
+        public event Action<IBApi.protobuf.CompletedOrdersEnd> CompletedOrdersEndProtoBuf;
+        void EWrapper.completedOrdersEndProtoBuf(IBApi.protobuf.CompletedOrdersEnd completedOrdersEndProto)
+        {
+            var tmp = CompletedOrdersEndProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(completedOrdersEndProto), null);
+        }
+
+        public event Action<IBApi.protobuf.OrderBound> OrderBoundProtoBuf;
+        void EWrapper.orderBoundProtoBuf(IBApi.protobuf.OrderBound orderBoundProto)
+        {
+            var tmp = OrderBoundProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(orderBoundProto), null);
+        }
     }
 }

@@ -20,11 +20,14 @@ import java.util.Set;
 import com.ib.client.Types.FundAssetType;
 import com.ib.client.Types.FundDistributionPolicyIndicator;
 import com.ib.client.Types.SecType;
+import com.ib.client.protobuf.CompletedOrderProto;
+import com.ib.client.protobuf.CompletedOrdersEndProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
 import com.ib.client.protobuf.OpenOrderProto;
 import com.ib.client.protobuf.OpenOrdersEndProto;
+import com.ib.client.protobuf.OrderBoundProto;
 import com.ib.client.protobuf.OrderStatusProto;
 
 class EDecoder implements ObjectInput {
@@ -211,6 +214,15 @@ class EDecoder implements ObjectInput {
                     break;
                 case EXECUTION_DATA_END:
                     processExecutionDataEndMsgProtoBuf();
+                    break;
+                case COMPLETED_ORDER:
+                    processCompletedOrderMsgProtoBuf();
+                    break;
+                case COMPLETED_ORDERS_END:
+                    processCompletedOrdersEndMsgProtoBuf();
+                    break;
+                case ORDER_BOUND:
+                    processOrderBoundMsgProtoBuf();
                     break;
                 default: {
                     m_EWrapper.error( EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.UNKNOWN_ID.code(), EClientErrors.UNKNOWN_ID.msg(), null);
@@ -2146,6 +2158,18 @@ class EDecoder implements ObjectInput {
         m_EWrapper.orderBound(permId, clientId, orderId);
     }
     
+    private void processOrderBoundMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        OrderBoundProto.OrderBound orderBoundProto = OrderBoundProto.OrderBound.parseFrom(byteArray);
+        m_EWrapper.orderBoundProtoBuf(orderBoundProto);
+
+        long permId = orderBoundProto.hasPermId() ? orderBoundProto.getPermId() : Long.MAX_VALUE;
+        int clientId = orderBoundProto.hasClientId() ? orderBoundProto.getClientId() : Integer.MAX_VALUE;
+        int orderId = orderBoundProto.hasOrderId() ? orderBoundProto.getOrderId() : Integer.MAX_VALUE;
+
+        m_EWrapper.orderBound(permId, clientId, orderId);
+    }
+
     private void processCompletedOrderMsg() throws IOException {
         Contract contract = new Contract();
         Order order = new Order();
@@ -2224,11 +2248,44 @@ class EDecoder implements ObjectInput {
 
         m_EWrapper.completedOrder(contract, order, orderState);
     }
-    
+
+    private void processCompletedOrderMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        
+        CompletedOrderProto.CompletedOrder completedOrderProto = CompletedOrderProto.CompletedOrder.parseFrom(byteArray);
+        m_EWrapper.completedOrderProtoBuf(completedOrderProto);
+
+        // set contract fields
+        if (!completedOrderProto.hasContract()) {
+            return;
+        }
+        Contract contract = EDecoderUtils.decodeContract(completedOrderProto.getContract());
+
+        // set order fields
+        if (!completedOrderProto.hasOrder()) {
+            return;
+        }
+        Order order  = EDecoderUtils.decodeOrder(completedOrderProto.getContract(), completedOrderProto.getOrder());
+        
+        // set order state fields
+        if (!completedOrderProto.hasOrderState()) {
+            return;
+        }
+        OrderState orderState  = EDecoderUtils.decodeOrderState(completedOrderProto.getOrderState());
+        m_EWrapper.completedOrder(contract, order, orderState);
+    }
+
     private void processCompletedOrdersEndMsg() throws IOException {
         m_EWrapper.completedOrdersEnd();
     }
-    
+
+    private void processCompletedOrdersEndMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        CompletedOrdersEndProto.CompletedOrdersEnd completedOrdersEndProto = CompletedOrdersEndProto.CompletedOrdersEnd.parseFrom(byteArray);
+        m_EWrapper.completedOrdersEndProtoBuf(completedOrdersEndProto);
+        m_EWrapper.completedOrdersEnd();
+    }
+
     private void processReplaceFAEndMsg() throws IOException {
         int reqId = readInt();
         String text = readStr();

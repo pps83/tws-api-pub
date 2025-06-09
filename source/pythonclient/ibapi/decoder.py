@@ -36,6 +36,9 @@ from ibapi.protobuf.OpenOrdersEnd_pb2 import OpenOrdersEnd as OpenOrdersEndProto
 from ibapi.protobuf.ErrorMessage_pb2 import ErrorMessage as ErrorMessageProto
 from ibapi.protobuf.ExecutionDetails_pb2 import ExecutionDetails as ExecutionDetailsProto
 from ibapi.protobuf.ExecutionDetailsEnd_pb2 import ExecutionDetailsEnd as ExecutionDetailsEndProto
+from ibapi.protobuf.CompletedOrder_pb2 import CompletedOrder as CompletedOrderProto
+from ibapi.protobuf.CompletedOrdersEnd_pb2 import CompletedOrdersEnd as CompletedOrdersEndProto
+from ibapi.protobuf.OrderBound_pb2 import OrderBound as OrderBoundProto
 
 logger = logging.getLogger(__name__)
 
@@ -1270,6 +1273,18 @@ class Decoder(Object):
 
         self.wrapper.orderBound(permId, clientId, orderId)
 
+    def processOrderBoundMsgProtoBuf(self, protobuf):
+        orderBoundProto = OrderBoundProto()
+        orderBoundProto.ParseFromString(protobuf)
+
+        self.wrapper.orderBoundProtoBuf(orderBoundProto)
+
+        permId = orderBoundProto.permId if orderBoundProto.HasField('permId') else UNSET_LONG
+        clientId = orderBoundProto.clientId if orderBoundProto.HasField('clientId') else UNSET_INTEGER
+        orderId = orderBoundProto.orderId if orderBoundProto.HasField('orderId') else UNSET_INTEGER
+
+        self.wrapper.orderBound(permId, clientId, orderId)
+
     def processMarketDepthMsg(self, fields):
         decode(int, fields)
         reqId = decode(int, fields)
@@ -1381,7 +1396,38 @@ class Decoder(Object):
 
         self.wrapper.completedOrder(contract, order, orderState)
 
+    def processCompletedOrderMsgProtoBuf(self, protobuf):
+        completedOrderProto = CompletedOrderProto()
+        completedOrderProto.ParseFromString(protobuf)
+
+        self.wrapper.completedOrderProtoBuf(completedOrderProto)
+
+        # decode contract fields
+        if not completedOrderProto.HasField('contract'):
+            return
+        contract = decodeContract(completedOrderProto.contract)
+
+        # decode order fields
+        if not completedOrderProto.HasField('order'):
+            return
+        order = decodeOrder(completedOrderProto.contract, completedOrderProto.order)
+        
+        # decode order state fields
+        if not completedOrderProto.HasField('orderState'):
+            return
+        orderState = decodeOrderState(completedOrderProto.orderState)
+
+        self.wrapper.completedOrder(contract, order, orderState);
+
     def processCompletedOrdersEndMsg(self, fields):
+        self.wrapper.completedOrdersEnd()
+
+    def processCompletedOrdersEndMsgProtoBuf(self, protobuf):
+        completedOrdersEndProto = CompletedOrdersEndProto()
+        completedOrdersEndProto.ParseFromString(protobuf)
+
+        self.wrapper.completedOrdersEndProtoBuf(completedOrdersEndProto)
+
         self.wrapper.completedOrdersEnd()
 
     def processReplaceFAEndMsg(self, fields):
@@ -1710,4 +1756,7 @@ class Decoder(Object):
         IN.EXECUTION_DATA: HandleInfo(proc=processExecutionDataMsgProtoBuf),
         IN.OPEN_ORDER_END: HandleInfo(proc=processOpenOrdersEndMsgProtoBuf),
         IN.EXECUTION_DATA_END: HandleInfo(proc=processExecutionDataEndMsgProtoBuf),
+        IN.COMPLETED_ORDER: HandleInfo(proc=processCompletedOrderMsgProtoBuf),
+        IN.COMPLETED_ORDERS_END: HandleInfo(proc=processCompletedOrdersEndMsgProtoBuf),
+        IN.ORDER_BOUND: HandleInfo(proc=processOrderBoundMsgProtoBuf),
     }

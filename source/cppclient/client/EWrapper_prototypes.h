@@ -119,6 +119,9 @@ virtual void orderStatusProtoBuf(const protobuf::OrderStatus& orderStatusProto) 
 virtual void openOrderProtoBuf(const protobuf::OpenOrder& openOrderProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void openOrdersEndProtoBuf(const protobuf::OpenOrdersEnd& openOrderEndProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void errorProtoBuf(const protobuf::ErrorMessage& errorProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void completedOrderProtoBuf(const protobuf::CompletedOrder& completedOrderProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void completedOrdersEndProtoBuf(const protobuf::CompletedOrdersEnd& completedOrdersEndProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void orderBoundProtoBuf(const protobuf::OrderBound& orderBoundProto) EWRAPPER_VIRTUAL_IMPL;
 #endif
 
 #undef EWRAPPER_VIRTUAL_IMPL

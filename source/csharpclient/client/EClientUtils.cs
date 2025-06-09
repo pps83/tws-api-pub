@@ -464,5 +464,31 @@ namespace IBApi
             if (Util.IsValidValue(orderCancel.ManualOrderIndicator)) orderCancelProto.ManualOrderIndicator = orderCancel.ManualOrderIndicator;
             return orderCancelProto;
         }
+
+        public static protobuf.AllOpenOrdersRequest createAllOpenOrdersRequestProto()
+        {
+            protobuf.AllOpenOrdersRequest allOpenOrdersRequestProto = new protobuf.AllOpenOrdersRequest();
+            return allOpenOrdersRequestProto;
+        }
+
+        public static protobuf.AutoOpenOrdersRequest createAutoOpenOrdersRequestProto(bool autoBind)
+        {
+            protobuf.AutoOpenOrdersRequest autoOpenOrdersRequestProto = new protobuf.AutoOpenOrdersRequest();
+            if (autoBind) autoOpenOrdersRequestProto.AutoBind = autoBind;
+            return autoOpenOrdersRequestProto;
+        }
+
+        public static protobuf.OpenOrdersRequest createOpenOrdersRequestProto()
+        {
+            protobuf.OpenOrdersRequest openOrdersRequestProto = new protobuf.OpenOrdersRequest();
+            return openOrdersRequestProto;
+        }
+
+        public static protobuf.CompletedOrdersRequest createCompletedOrdersRequestProto(bool apiOnly)
+        {
+            protobuf.CompletedOrdersRequest completedOrdersRequestProto = new protobuf.CompletedOrdersRequest();
+            if (apiOnly) completedOrdersRequestProto.ApiOnly = apiOnly;
+            return completedOrdersRequestProto;
+        }
     }
 }

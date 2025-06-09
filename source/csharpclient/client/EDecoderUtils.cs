@@ -263,6 +263,12 @@ namespace IBApi
             if (orderProto.HasManualOrderIndicator) order.ManualOrderIndicator = orderProto.ManualOrderIndicator;
             if (orderProto.HasSubmitter) order.Submitter = orderProto.Submitter;
             if (orderProto.HasImbalanceOnly) order.ImbalanceOnly = orderProto.ImbalanceOnly;
+            if (orderProto.HasAutoCancelDate) order.AutoCancelDate = orderProto.AutoCancelDate;
+            if (orderProto.HasFilledQuantity) order.FilledQuantity = Util.StringToDecimal(orderProto.FilledQuantity);
+            if (orderProto.HasRefFuturesConId) order.RefFuturesConId = orderProto.RefFuturesConId;
+            if (orderProto.HasShareholder) order.Shareholder = orderProto.Shareholder;
+            if (orderProto.HasRouteMarketableToBbo) order.RouteMarketableToBbo = orderProto.RouteMarketableToBbo;
+            if (orderProto.HasParentPermId) order.ParentPermId = orderProto.ParentPermId;
 
             return order;
         }
@@ -434,6 +440,9 @@ namespace IBApi
 
             List<OrderAllocation> orderAllocations = decodeOrderAllocations(orderStateProto);
             if (orderAllocations != null) orderState.OrderAllocations = orderAllocations;
+
+            if (orderStateProto.HasCompletedTime) orderState.CompletedTime = orderStateProto.CompletedTime;
+            if (orderStateProto.HasCompletedStatus) orderState.CompletedStatus = orderStateProto.CompletedStatus;
 
             return orderState;
         }

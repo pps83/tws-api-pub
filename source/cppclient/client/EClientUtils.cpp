@@ -464,3 +464,25 @@ protobuf::OrderCancel EClientUtils::createOrderCancelProto(const OrderCancel& or
     if (Utils::isValidValue(orderCancel.manualOrderIndicator)) orderCancelProto.set_manualorderindicator(orderCancel.manualOrderIndicator);
     return orderCancelProto;;
 }
+
+protobuf::AllOpenOrdersRequest EClientUtils::createAllOpenOrdersRequestProto() {
+    protobuf::AllOpenOrdersRequest allOpenOrdersRequestProto;
+    return allOpenOrdersRequestProto;
+}
+
+protobuf::AutoOpenOrdersRequest EClientUtils::createAutoOpenOrdersRequestProto(bool autoBind) {
+    protobuf::AutoOpenOrdersRequest autoOpenOrdersRequestProto;
+    if (autoBind) autoOpenOrdersRequestProto.set_autobind(autoBind);
+    return autoOpenOrdersRequestProto;
+}
+
+protobuf::OpenOrdersRequest EClientUtils::createOpenOrdersRequestProto() {
+    protobuf::OpenOrdersRequest openOrdersRequestProto;
+    return openOrdersRequestProto;
+}
+
+protobuf::CompletedOrdersRequest EClientUtils::createCompletedOrdersRequestProto(bool apiOnly) {
+    protobuf::CompletedOrdersRequest completedOrdersRequestProto;
+    if (apiOnly) completedOrdersRequestProto.set_apionly(apiOnly);
+    return completedOrdersRequestProto;
+}
