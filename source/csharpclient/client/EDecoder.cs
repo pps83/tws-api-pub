@@ -33,9 +33,16 @@ namespace IBApi
 
             if (serverVersion == 0)
             {
-                ProcessConnectAck();
-
-                return nDecodedLen;
+                try
+                {
+                    ProcessConnectAck();
+                    return nDecodedLen;
+                }
+                catch (Exception ex)
+                {
+                    eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.SOCKET_EXCEPTION.Code, EClientErrors.SOCKET_EXCEPTION.Message + ex.Message, "");
+                    return 0;
+                }
             }
 
             int msgId = serverVersion >= MinServerVer.MIN_SERVER_VER_PROTOBUF ? ReadRawInt() : ReadInt();
@@ -46,17 +53,6 @@ namespace IBApi
         private void ProcessConnectAck()
         {
             serverVersion = ReadInt();
-
-            if (serverVersion == -1)
-            {
-                var srv = ReadString();
-
-                serverVersion = 0;
-
-                eClientMsgSink?.redirect(srv);
-
-                return;
-            }
 
             var serverTime = "";
 

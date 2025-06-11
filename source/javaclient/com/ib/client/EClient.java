@@ -108,8 +108,6 @@ public abstract class EClient {
 	// 65 = can receive verifyAndAuthMessageAPI and verifyAndAuthCompleted messages
 	// 66 = can receive randomize size and randomize price order fields
 
-    protected static final int REDIRECT_COUNT_MAX = 2;
-
     protected static final int CLIENT_VERSION = 66;
     protected static final int MIN_SERVER_VER_SUPPORTED = 38; //all supported server versions are listed below
     
@@ -4792,7 +4790,7 @@ public abstract class EClient {
         error(EClientErrors.NO_VALID_ID, EClientErrors.NOT_CONNECTED, "");
     }
 
-    public String connectedHost()        { return m_host; } // Host that was connected/redirected
+    public String connectedHost()        { return m_host; } // Host that was connected
     protected void send( int val) throws IOException {
         send( String.valueOf( val) );
     }
