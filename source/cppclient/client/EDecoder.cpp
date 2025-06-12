@@ -1916,39 +1916,16 @@ int EDecoder::processConnectAck(const char*& beginPtr, const char* endPtr)
 		// check server version
 		DECODE_FIELD( m_serverVersion);
 
-		// handle redirects
-		if( m_serverVersion < 0) {
-			m_serverVersion = 0;
+		std::string twsTime;
 
-			std::string hostport, host;
-			int port = -1;
-
-			DECODE_FIELD( hostport);
-
-			std::string::size_type sep = hostport.find( ':');
-			if( sep != std::string::npos) {
-				host = hostport.substr(0, sep);
-				port = atoi( hostport.c_str() + ++sep);
-			}
-			else {
-				host = hostport;
-			}
-
-			if (m_pClientMsgSink)
-				m_pClientMsgSink->redirect(host.c_str(), port);
-		} else {
-			std::string twsTime;
-
-			if( m_serverVersion >= 20) {
-
-				DECODE_FIELD(twsTime);
-			}
-
-			if (m_pClientMsgSink)
-				m_pClientMsgSink->serverVersion(m_serverVersion, twsTime.c_str());
-
-			m_pEWrapper->connectAck();
+		if( m_serverVersion >= 20) {
+			DECODE_FIELD(twsTime);
 		}
+
+		if (m_pClientMsgSink)
+			m_pClientMsgSink->serverVersion(m_serverVersion, twsTime.c_str());
+
+		m_pEWrapper->connectAck();
 
 		int processed = ptr - beginPtr;
 		beginPtr = ptr;

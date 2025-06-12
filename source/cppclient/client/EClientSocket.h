@@ -37,8 +37,6 @@ public:
     void asyncEConnect(bool val);
     ESocket *getTransport();
 
-    void allowRedirect(bool v);
-    bool allowRedirect() const; 
 
 private:
 
@@ -62,17 +60,12 @@ private:
 private:
 
 	std::atomic<int> m_fd;
-    bool m_allowRedirect;    
     bool m_asyncEConnect;
     EReaderSignal *m_pSignal;
-    int m_redirectCount;
-
-    static const int REDIRECT_COUNT_MAX = 2;
 
 //EClientMsgSink implementation
 public:
     void serverVersion(int version, const char *time);
-    void redirect(const char *host, int port);    
 
 		// Register EReader for safe thread shutdown.
 public:

@@ -182,9 +182,7 @@ logger = logging.getLogger(__name__)
 
 
 class EClient(object):
-    (DISCONNECTED, CONNECTING, CONNECTED, REDIRECT) = range(4)
-
-    # TODO: support redirect !!
+    (DISCONNECTED, CONNECTING, CONNECTED) = range(3)
 
     def __init__(self, wrapper):
         self.msg_queue = queue.Queue()

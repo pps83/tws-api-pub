@@ -267,8 +267,7 @@ public:
 	enum ConnState {
 		CS_DISCONNECTED,
 		CS_CONNECTING,
-		CS_CONNECTED,
-		CS_REDIRECT
+		CS_CONNECTED
 	};
 
 	// connection state

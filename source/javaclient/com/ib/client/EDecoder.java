@@ -119,7 +119,6 @@ class EDecoder implements ObjectInput {
     private static final int CURRENT_TIME_IN_MILLIS = 109;
 
     static final int MAX_MSG_LENGTH = 0xffffff;
-    private static final int REDIRECT_MSG_ID = -1;
 
     private EClientMsgSink m_clientMsgSink;
     private EWrapper m_EWrapper;
@@ -137,39 +136,20 @@ class EDecoder implements ObjectInput {
 	}
 	
     private void processFirstMsg() throws IOException {
-        try {
-            m_serverVersion = readInt();
+        m_serverVersion = readInt();
+        if (m_serverVersion >= 20) {
+            // currently with Unified both server version and time sent in one
+            // message
+            String twsTime = readStr();
 
-            // Handle redirect
-            if (m_serverVersion == REDIRECT_MSG_ID) {
-                String newAddress = readStr();
-
-                m_serverVersion = 0;
-
-                if (m_clientMsgSink != null)
-                    m_clientMsgSink.redirect(newAddress);
-
-                return;
-            }
-
-
-            if (m_serverVersion >= 20) {
-                // currently with Unified both server version and time sent in one
-                // message
-                String twsTime = readStr();
-
-                if (m_clientMsgSink != null)
-                    m_clientMsgSink.serverVersion(m_serverVersion, twsTime);
-            } else {
-                if (m_clientMsgSink != null)
-                    m_clientMsgSink.serverVersion(m_serverVersion, null);
-            }
-
-            m_EWrapper.connectAck();
-        } catch (Exception ex) {
-            m_EWrapper.error(EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.SOCKET_EXCEPTION.code(),
-                    EClientErrors.SOCKET_EXCEPTION.msg() + ex.getMessage(), null);
+            if (m_clientMsgSink != null)
+                m_clientMsgSink.serverVersion(m_serverVersion, twsTime);
+        } else {
+            if (m_clientMsgSink != null)
+                m_clientMsgSink.serverVersion(m_serverVersion, null);
         }
+
+        m_EWrapper.connectAck();
     } 
     
     private boolean readMessageToInternalBuf(InputStream dis) {
@@ -183,9 +163,14 @@ class EDecoder implements ObjectInput {
     	}
     	
     	if (m_serverVersion == 0) {
-    		processFirstMsg();
-    		
-    		return m_messageReader.msgLength();
+            try {
+                processFirstMsg();
+                return m_messageReader.msgLength();
+            } catch (Exception ex) {
+                m_EWrapper.error(EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.SOCKET_EXCEPTION.code(),
+                        EClientErrors.SOCKET_EXCEPTION.msg() + ex.getMessage(), null);
+                return 0;
+            }
     	}
     	
         int msgId = m_serverVersion >= EClient.MIN_SERVER_VER_PROTOBUF ? readRawInt() : readInt();

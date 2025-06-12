@@ -34,7 +34,6 @@ namespace IBApi
         internal bool UseV100Plus => useV100Plus;
 
         private string connectOptions = "";
-        protected bool allowRedirect;
 
         /**
          * @brief Constructor
@@ -83,12 +82,6 @@ namespace IBApi
          * @brief Reference to the EWrapper implementing object.
          */
         public EWrapper Wrapper => wrapper;
-
-        public bool AllowRedirect
-        {
-            get => allowRedirect;
-            set => allowRedirect = value;
-        }
 
         /**
          * @brief returns the Host's version. Some of the API functionality might not be available in older Hosts and therefore it is essential to keep the TWS/Gateway as up to date as possible.

@@ -31,10 +31,10 @@ of version 954.1 or newer:  TWS: 7497; IB Gateway: 4002""",
 UPDATE_TWS = CodeMsgPair(503, "The TWS is out of date and must be upgraded.")
 NOT_CONNECTED = CodeMsgPair(504, "Not connected")
 UNKNOWN_ID = CodeMsgPair(505, "Fatal Error: Unknown message id.")
-UNSUPPORTED_VERSION = CodeMsgPair(506, "Unsupported version")
+# UNSUPPORTED_VERSION = CodeMsgPair(506, "Unsupported version") #not used
 BAD_LENGTH = CodeMsgPair(507, "Bad message length")
 BAD_MESSAGE = CodeMsgPair(508, "Bad message")
-SOCKET_EXCEPTION = CodeMsgPair(509, "Exception caught while reading socket - ")
+# SOCKET_EXCEPTION = CodeMsgPair(509, "Exception caught while reading socket - ") #not used
 FAIL_SEND_REQMKT = CodeMsgPair(510, "Request Market Data Sending Error - ")
 FAIL_SEND_CANMKT = CodeMsgPair(511, "Cancel Market Data Sending Error - ")
 FAIL_SEND_ORDER = CodeMsgPair(512, "Order Sending Error - ")
