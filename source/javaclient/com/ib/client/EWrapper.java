@@ -9,6 +9,8 @@ import java.util.Map.Entry;
 
 import com.ib.client.protobuf.CompletedOrderProto;
 import com.ib.client.protobuf.CompletedOrdersEndProto;
+import com.ib.client.protobuf.ContractDataEndProto;
+import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
@@ -134,5 +136,8 @@ public interface EWrapper {
     void completedOrderProtoBuf(CompletedOrderProto.CompletedOrder completedOrderProto);
     void completedOrdersEndProtoBuf(CompletedOrdersEndProto.CompletedOrdersEnd completedOrdersEndProto);
     void orderBoundProtoBuf(OrderBoundProto.OrderBound orderBoundProto);
+    void contractDataProtoBuf(ContractDataProto.ContractData contractDataProto);
+    void bondContractDataProtoBuf(ContractDataProto.ContractData contractDataProto);
+    void contractDataEndProtoBuf(ContractDataEndProto.ContractDataEnd contractDataEndProto);
 }
 

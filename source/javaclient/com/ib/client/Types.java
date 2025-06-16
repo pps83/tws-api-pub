@@ -1,4 +1,4 @@
-/* Copyright (C) 2023 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.client;
@@ -398,7 +398,7 @@ public class Types {
 
         public static FundDistributionPolicyIndicator get(String value) {
             for (FundDistributionPolicyIndicator v : values() ) {
-                if (v.m_value == value) {
+                if (v.m_value.equals(value)) {
                     return v;
                 }
             }
@@ -434,7 +434,7 @@ public class Types {
 
         public static FundAssetType get(String value) {
             for (FundAssetType v : values() ) {
-                if (v.m_value == value) {
+                if (v.m_value.equals(value)) {
                     return v;
                 }
             }

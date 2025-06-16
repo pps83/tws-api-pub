@@ -164,6 +164,7 @@ from ibapi.utils import isAsciiPrintable
 from ibapi.common import PROTOBUF_MSG_ID
 from ibapi.client_utils import createExecutionRequestProto, createPlaceOrderRequestProto, createCancelOrderRequestProto, createGlobalCancelRequestProto
 from ibapi.client_utils import createAllOpenOrdersRequestProto, createAutoOpenOrdersRequestProto, createOpenOrdersRequestProto, createCompletedOrdersRequestProto
+from ibapi.client_utils import createContractDataRequestProto
 
 from ibapi.protobuf.ComboLeg_pb2 import ComboLeg as ComboLegProto
 from ibapi.protobuf.ExecutionFilter_pb2 import ExecutionFilter as ExecutionFilterProto
@@ -175,6 +176,7 @@ from ibapi.protobuf.AllOpenOrdersRequest_pb2 import AllOpenOrdersRequest as AllO
 from ibapi.protobuf.AutoOpenOrdersRequest_pb2 import AutoOpenOrdersRequest as AutoOpenOrdersRequestProto
 from ibapi.protobuf.OpenOrdersRequest_pb2 import OpenOrdersRequest as OpenOrdersRequestProto
 from ibapi.protobuf.CompletedOrdersRequest_pb2 import CompletedOrdersRequest as CompletedOrdersRequestProto
+from ibapi.protobuf.ContractDataRequest_pb2 import ContractDataRequest as ContractDataRequestProto
 
 # TODO: use pylint
 
@@ -3116,6 +3118,11 @@ class EClient(object):
         contract:Contract - The summary description of the contract being looked
             up."""
 
+        if (self.useProtoBuf(OUT.REQ_CONTRACT_DATA)):
+            contractDataRequestProto = createContractDataRequestProto(reqId, contract)
+            self.reqContractDataProtoBuf(contractDataRequestProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -3231,6 +3238,15 @@ class EClient(object):
             return
         except Exception as ex:
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQCONTRACT.code(), FAIL_SEND_REQCONTRACT.msg() + str(ex))
+            return
+
+    def reqContractDataProtoBuf(self, contractDataRequestProto: ContractDataRequestProto):
+        try:
+            serializedString = contractDataRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_CONTRACT_DATA + PROTOBUF_MSG_ID, serializedString)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQCONTRACT.code(), FAIL_SEND_REQCONTRACT.msg() + str(ex))
             return
 
     #########################################################################

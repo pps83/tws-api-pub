@@ -119,4 +119,7 @@ void DefaultEWrapper::errorProtoBuf(const protobuf::ErrorMessage& errorProto) { 
 void DefaultEWrapper::completedOrderProtoBuf(const protobuf::CompletedOrder& completedOrderProto) { }
 void DefaultEWrapper::completedOrdersEndProtoBuf(const protobuf::CompletedOrdersEnd& completedOrdersEndProto) { }
 void DefaultEWrapper::orderBoundProtoBuf(const protobuf::OrderBound& orderBoundProto) { }
+void DefaultEWrapper::contractDataProtoBuf(const protobuf::ContractData& contractDataProto) { }
+void DefaultEWrapper::bondContractDataProtoBuf(const protobuf::ContractData& contractDataProto) { }
+void DefaultEWrapper::contractDataEndProtoBuf(const protobuf::ContractDataEnd& contractDataEndProto) { }
 #endif

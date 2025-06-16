@@ -180,6 +180,21 @@
     <ClCompile Include="protobuf\OrderBound.pb.cc">
       <Filter>Source Files\protobuf</Filter>
     </ClCompile>
+    <ClCompile Include="protobuf\ContractData.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\ContractDataEnd.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\ContractDataRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\ContractDetails.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\IneligibilityReason.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="TwsSocketClient.def">
@@ -454,6 +469,21 @@
       <Filter>Header Files\ptotobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\OrderBound.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\ContractData.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\ContractDataEnd.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\ContractDataRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\ContractDetails.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\IneligibilityReason.pb.h">
       <Filter>Header Files\ptotobuf</Filter>
     </ClInclude>
   </ItemGroup>

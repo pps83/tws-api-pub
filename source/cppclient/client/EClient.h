@@ -25,6 +25,7 @@
 #include "AutoOpenOrdersRequest.pb.h"
 #include "OpenOrdersRequest.pb.h"
 #include "CompletedOrdersRequest.pb.h"
+#include "ContractDataRequest.pb.h"
 
 namespace ibapi {
 namespace client_constants {
@@ -217,7 +218,8 @@ const std::map<int, int> PROTOBUF_MSG_IDS = {
 	{REQ_ALL_OPEN_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER},
 	{REQ_AUTO_OPEN_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER},
 	{REQ_OPEN_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER},
-	{REQ_COMPLETED_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER}
+	{REQ_COMPLETED_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER},
+	{REQ_CONTRACT_DATA, MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA}
 };
 
 } // namespace client_constants
@@ -401,6 +403,7 @@ public:
 	void reqAutoOpenOrdersProtoBuf(const protobuf::AutoOpenOrdersRequest& autoOpenOrdersRequestProto);
 	void reqOpenOrdersProtoBuf(const protobuf::OpenOrdersRequest& openOrdersRequestProto);
 	void reqCompletedOrdersProtoBuf(const protobuf::CompletedOrdersRequest& completedOrdersRequestProto);
+	void reqContractDataProtoBuf(const protobuf::ContractDataRequest& contractDataRequestProto);
 
 private:
 

@@ -157,5 +157,6 @@ namespace IBApi
         public const int MIN_SERVER_ZERO_STRIKE = 202;
         public const int MIN_SERVER_VER_PROTOBUF_PLACE_ORDER = 203;
         public const int MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER = 204;
+        public const int MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA = 205;
     }
 }

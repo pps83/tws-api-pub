@@ -1088,5 +1088,29 @@ namespace IBSampleApp
             if (tmp != null)
                 sc.Post(t => tmp(orderBoundProto), null);
         }
+
+        public event Action<IBApi.protobuf.ContractData> ContractDataProtoBuf;
+        void EWrapper.contractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto)
+        {
+            var tmp = ContractDataProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(contractDataProto), null);
+        }
+
+        public event Action<IBApi.protobuf.ContractData> BondContractDataProtoBuf;
+        void EWrapper.bondContractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto)
+        {
+            var tmp = BondContractDataProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(contractDataProto), null);
+        }
+
+        public event Action<IBApi.protobuf.ContractDataEnd> ContractDataEndProtoBuf;
+        void EWrapper.contractDataEndProtoBuf(IBApi.protobuf.ContractDataEnd contractDataEndProto)
+        {
+            var tmp = ContractDataEndProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(contractDataEndProto), null);
+        }
     }
 }

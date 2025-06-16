@@ -1,10 +1,13 @@
 ﻿/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Google.Protobuf.Collections;
 using Google.Protobuf.WellKnownTypes;
+using IBApi.protobuf;
 
 namespace IBApi
 {
@@ -29,7 +32,10 @@ namespace IBApi
             List<ComboLeg> comboLegs = decodeComboLegs(contractProto); 
             if (comboLegs != null && comboLegs.Any()) contract.ComboLegs = comboLegs;
             DeltaNeutralContract deltaNeutralContract = decodeDeltaNeutralContract(contractProto);
-            if (deltaNeutralContract != null) contract.DeltaNeutralContract = deltaNeutralContract; 
+            if (deltaNeutralContract != null) contract.DeltaNeutralContract = deltaNeutralContract;
+
+            if (contractProto.HasLastTradeDate) contract.LastTradeDate = contractProto.LastTradeDate;
+            if (contractProto.HasPrimaryExch) contract.PrimaryExch = contractProto.PrimaryExch;
 
             return contract;
         }
@@ -120,9 +126,11 @@ namespace IBApi
             return execution;
         }
 
-        public static Order decodeOrder(protobuf.Contract contractProto, protobuf.Order orderProto) 
+        public static Order decodeOrder(int orderId, protobuf.Contract contractProto, protobuf.Order orderProto) 
         {
             Order order = new Order();
+            if (Util.IsValidValue(orderId)) order.OrderId = orderId;
+            if (orderProto.HasOrderId) order.OrderId = orderProto.OrderId;
             if (orderProto.HasAction) order.Action = orderProto.Action;
             if (orderProto.HasTotalQuantity) order.TotalQuantity = Util.StringToDecimal(orderProto.TotalQuantity);
             if (orderProto.HasOrderType) order.OrderType = orderProto.OrderType;
@@ -466,5 +474,121 @@ namespace IBApi
             }
             return orderAllocations;
         }
+
+        public static ContractDetails decodeContractDetails(protobuf.Contract contractProto, protobuf.ContractDetails contractDetailsProto, bool isBond)
+        {
+            ContractDetails contractDetails = new ContractDetails();
+            Contract contract = decodeContract(contractProto);
+            if (contract != null) contractDetails.Contract = contract;
+
+            if (contractDetailsProto.HasMarketName) contractDetails.MarketName = contractDetailsProto.MarketName;
+            if (contractDetailsProto.HasMinTick) contractDetails.MinTick = Util.StringToDoubleMax(contractDetailsProto.MinTick);
+            if (contractDetailsProto.HasPriceMagnifier) contractDetails.PriceMagnifier = contractDetailsProto.PriceMagnifier;
+            if (contractDetailsProto.HasOrderTypes) contractDetails.OrderTypes = contractDetailsProto.OrderTypes;
+            if (contractDetailsProto.HasValidExchanges) contractDetails.ValidExchanges = contractDetailsProto.ValidExchanges;
+            if (contractDetailsProto.HasUnderConId) contractDetails.UnderConId = contractDetailsProto.UnderConId;
+            if (contractDetailsProto.HasLongName) contractDetails.LongName = contractDetailsProto.LongName;
+            if (contractDetailsProto.HasContractMonth) contractDetails.ContractMonth = contractDetailsProto.ContractMonth;
+            if (contractDetailsProto.HasIndustry) contractDetails.Industry = contractDetailsProto.Industry;
+            if (contractDetailsProto.HasCategory) contractDetails.Category = contractDetailsProto.Category;
+            if (contractDetailsProto.HasSubcategory) contractDetails.Subcategory = contractDetailsProto.Subcategory;
+            if (contractDetailsProto.HasTimeZoneId) contractDetails.TimeZoneId = contractDetailsProto.TimeZoneId;
+            if (contractDetailsProto.HasTradingHours) contractDetails.TradingHours = contractDetailsProto.TradingHours;
+            if (contractDetailsProto.HasLiquidHours) contractDetails.LiquidHours = contractDetailsProto.LiquidHours;
+            if (contractDetailsProto.HasEvRule) contractDetails.EvRule = contractDetailsProto.EvRule;
+            if (contractDetailsProto.HasEvMultiplier) contractDetails.EvMultiplier = contractDetailsProto.EvMultiplier;
+
+            if (contractDetailsProto.SecIdList.Count > 0)
+            {
+                List<TagValue> secIdList = decodeTagValueList(contractDetailsProto.SecIdList);
+                contractDetails.SecIdList = secIdList;
+            }
+
+            if (contractDetailsProto.HasAggGroup) contractDetails.AggGroup = contractDetailsProto.AggGroup;
+            if (contractDetailsProto.HasUnderSymbol) contractDetails.UnderSymbol = contractDetailsProto.UnderSymbol;
+            if (contractDetailsProto.HasUnderSecType) contractDetails.UnderSecType = contractDetailsProto.UnderSecType;
+            if (contractDetailsProto.HasMarketRuleIds) contractDetails.MarketRuleIds = contractDetailsProto.MarketRuleIds;
+            if (contractDetailsProto.HasRealExpirationDate) contractDetails.RealExpirationDate = contractDetailsProto.RealExpirationDate;
+            if (contractDetailsProto.HasStockType) contractDetails.StockType = contractDetailsProto.StockType;
+            if (contractDetailsProto.HasMinSize) contractDetails.MinSize = Util.StringToDecimal(contractDetailsProto.MinSize);
+            if (contractDetailsProto.HasSizeIncrement) contractDetails.SizeIncrement = Util.StringToDecimal(contractDetailsProto.SizeIncrement);
+            if (contractDetailsProto.HasSuggestedSizeIncrement) contractDetails.SuggestedSizeIncrement = Util.StringToDecimal(contractDetailsProto.SuggestedSizeIncrement);
+
+            SetLastTradeDate(contract.LastTradeDateOrContractMonth, contractDetails, isBond);
+
+            if (contractDetailsProto.HasCusip) contractDetails.Cusip = contractDetailsProto.Cusip;
+            if (contractDetailsProto.HasRatings) contractDetails.Ratings = contractDetailsProto.Ratings;
+            if (contractDetailsProto.HasDescAppend) contractDetails.DescAppend = contractDetailsProto.DescAppend;
+            if (contractDetailsProto.HasBondType) contractDetails.BondType = contractDetailsProto.BondType;
+            if (contractDetailsProto.HasCoupon) contractDetails.Coupon = contractDetailsProto.Coupon;
+            if (contractDetailsProto.HasCouponType) contractDetails.CouponType = contractDetailsProto.CouponType;
+            if (contractDetailsProto.HasCallable) contractDetails.Callable = contractDetailsProto.Callable;
+            if (contractDetailsProto.HasPuttable) contractDetails.Putable = contractDetailsProto.Puttable;
+            if (contractDetailsProto.HasConvertible) contractDetails.Convertible = contractDetailsProto.Convertible;
+            if (contractDetailsProto.HasIssueDate) contractDetails.IssueDate = contractDetailsProto.IssueDate;
+            if (contractDetailsProto.HasNextOptionDate) contractDetails.NextOptionDate = contractDetailsProto.NextOptionDate;
+            if (contractDetailsProto.HasNextOptionType) contractDetails.NextOptionType = contractDetailsProto.NextOptionType;
+            if (contractDetailsProto.HasNextOptionPartial) contractDetails.NextOptionPartial = contractDetailsProto.NextOptionPartial;
+            if (contractDetailsProto.HasBondNotes) contractDetails.Notes = contractDetailsProto.BondNotes;
+
+            if (contractDetailsProto.HasFundName) contractDetails.FundName = contractDetailsProto.FundName;
+            if (contractDetailsProto.HasFundFamily) contractDetails.FundFamily = contractDetailsProto.FundFamily;
+            if (contractDetailsProto.HasFundType) contractDetails.FundType = contractDetailsProto.FundType;
+            if (contractDetailsProto.HasFundFrontLoad) contractDetails.FundFrontLoad = contractDetailsProto.FundFrontLoad;
+            if (contractDetailsProto.HasFundBackLoad) contractDetails.FundBackLoad = contractDetailsProto.FundBackLoad;
+            if (contractDetailsProto.HasFundBackLoadTimeInterval) contractDetails.FundBackLoadTimeInterval = contractDetailsProto.FundBackLoadTimeInterval;
+            if (contractDetailsProto.HasFundManagementFee) contractDetails.FundManagementFee = contractDetailsProto.FundManagementFee;
+            if (contractDetailsProto.HasFundClosed) contractDetails.FundClosed = contractDetailsProto.FundClosed;
+            if (contractDetailsProto.HasFundClosedForNewInvestors) contractDetails.FundClosedForNewInvestors = contractDetailsProto.FundClosedForNewInvestors;
+            if (contractDetailsProto.HasFundClosedForNewMoney) contractDetails.FundClosedForNewMoney = contractDetailsProto.FundClosedForNewMoney;
+            if (contractDetailsProto.HasFundNotifyAmount) contractDetails.FundNotifyAmount = contractDetailsProto.FundNotifyAmount;
+            if (contractDetailsProto.HasFundMinimumInitialPurchase) contractDetails.FundMinimumInitialPurchase = contractDetailsProto.FundMinimumInitialPurchase;
+            if (contractDetailsProto.HasFundMinimumSubsequentPurchase) contractDetails.FundSubsequentMinimumPurchase = contractDetailsProto.FundMinimumSubsequentPurchase;
+            if (contractDetailsProto.HasFundBlueSkyStates) contractDetails.FundBlueSkyStates = contractDetailsProto.FundBlueSkyStates;
+            if (contractDetailsProto.HasFundBlueSkyTerritories) contractDetails.FundBlueSkyTerritories = contractDetailsProto.FundBlueSkyTerritories;
+            if (contractDetailsProto.HasFundDistributionPolicyIndicator) contractDetails.FundDistributionPolicyIndicator = CFundDistributionPolicyIndicator.getFundDistributionPolicyIndicator(contractDetailsProto.FundDistributionPolicyIndicator);
+            if (contractDetailsProto.HasFundAssetType) contractDetails.FundAssetType = CFundAssetType.getFundAssetType(contractDetailsProto.FundAssetType);
+
+            List<IneligibilityReason> ineligibilityReasonList = decodeIneligibilityReasonList(contractDetailsProto);
+            if (ineligibilityReasonList != null && ineligibilityReasonList.Any()) contractDetails.IneligibilityReasonList = ineligibilityReasonList;
+
+            return contractDetails;
+        }
+
+        public static List<IneligibilityReason> decodeIneligibilityReasonList(protobuf.ContractDetails contractDetailsProto)
+        {
+            List<IneligibilityReason> ineligibilityReasonList = null;
+
+            if (contractDetailsProto.IneligibilityReasonList.Count > 0)
+            {
+                List<protobuf.IneligibilityReason> ineligibilityReasonProtoList = new List<protobuf.IneligibilityReason>();
+                ineligibilityReasonProtoList.AddRange(contractDetailsProto.IneligibilityReasonList);
+                ineligibilityReasonList = new List<IneligibilityReason>();
+
+                foreach (protobuf.IneligibilityReason ineligibilityReasonProto in ineligibilityReasonProtoList)
+                {
+                    IneligibilityReason ineligibilityReason = new IneligibilityReason();
+                    if (ineligibilityReasonProto.HasId) ineligibilityReason.Id = ineligibilityReasonProto.Id;
+                    if (ineligibilityReasonProto.HasDescription) ineligibilityReason.Description = ineligibilityReasonProto.Description;
+                    ineligibilityReasonList.Add(ineligibilityReason);
+                }
+            }
+            return ineligibilityReasonList;
+        }
+        public static void SetLastTradeDate(string lastTradeDateOrContractMonth, ContractDetails contract, bool isBond)
+        {
+            if (lastTradeDateOrContractMonth != null)
+            {
+                var split = lastTradeDateOrContractMonth.Contains("-") ? Regex.Split(lastTradeDateOrContractMonth, "-") : Regex.Split(lastTradeDateOrContractMonth, "\\s+");
+                if (split.Length > 0)
+                {
+                    if (isBond) contract.Maturity = split[0];
+                    else contract.Contract.LastTradeDateOrContractMonth = split[0];
+                }
+                if (split.Length > 1) contract.LastTradeTime = split[1];
+                if (isBond && split.Length > 2) contract.TimeZoneId = split[2];
+            }
+        }
+
     }
 }

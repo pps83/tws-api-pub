@@ -25,6 +25,8 @@ import com.ib.client.Types.NewsType;
 import com.ib.client.Types.WhatToShow;
 import com.ib.client.protobuf.CompletedOrderProto;
 import com.ib.client.protobuf.CompletedOrdersEndProto;
+import com.ib.client.protobuf.ContractDataEndProto;
+import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
@@ -2118,4 +2120,7 @@ public class ApiController implements EWrapper {
     @Override public void completedOrderProtoBuf(CompletedOrderProto.CompletedOrder completedOrderProto) { }
     @Override public void completedOrdersEndProtoBuf(CompletedOrdersEndProto.CompletedOrdersEnd completedOrdersEndProto) { }
     @Override public void orderBoundProtoBuf(OrderBoundProto.OrderBound orderBoundProto) { }
+    @Override public void contractDataProtoBuf(ContractDataProto.ContractData contractDataProto) { }
+    @Override public void bondContractDataProtoBuf(ContractDataProto.ContractData contractDataProto) { }
+    @Override public void contractDataEndProtoBuf(ContractDataEndProto.ContractDataEnd contractDataEndProto) { }
 }

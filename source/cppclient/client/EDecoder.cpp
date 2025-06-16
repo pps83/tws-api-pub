@@ -501,7 +501,7 @@ const char* EDecoder::processOpenOrderMsgProtoBuf(const char* ptr, const char* e
 	Contract contract;
 	if (openOrderProto.has_contract()) contract = EDecoderUtils::decodeContract(openOrderProto.contract());
 	Order order;
-	if (openOrderProto.has_order()) order = EDecoderUtils::decodeOrder(openOrderProto.contract(), openOrderProto.order());
+	if (openOrderProto.has_order()) order = EDecoderUtils::decodeOrder(orderId, openOrderProto.contract(), openOrderProto.order());
 	OrderState orderState;
 	if (openOrderProto.has_orderstate()) orderState = EDecoderUtils::decodeOrderState(openOrderProto.orderstate());
 
@@ -744,6 +744,26 @@ const char* EDecoder::processContractDataMsg(const char* ptr, const char* endPtr
 	return ptr;
 }
 
+const char* EDecoder::processContractDataMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::ContractData contractDataProto;
+	contractDataProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->contractDataProtoBuf(contractDataProto);
+#endif
+
+	int reqId = contractDataProto.has_reqid() ? contractDataProto.reqid() : 0;
+
+	// set contract details fields
+	ContractDetails contractDetails;
+    if (contractDataProto.has_contract() && contractDataProto.has_contractdetails()) contractDetails = EDecoderUtils::decodeContractDetails(contractDataProto.contract(), contractDataProto.contractdetails(), false);
+
+	m_pEWrapper->contractDetails(reqId, contractDetails);
+
+	return ptr;
+}
+
 const char* EDecoder::processBondContractDataMsg(const char* ptr, const char* endPtr) {
 	int version = 6;
 	if (m_serverVersion < MIN_SERVER_VER_SIZE_RULES) {
@@ -825,6 +845,26 @@ const char* EDecoder::processBondContractDataMsg(const char* ptr, const char* en
 	}
 
 	m_pEWrapper->bondContractDetails( reqId, contract);
+
+	return ptr;
+}
+
+const char* EDecoder::processBondContractDataMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::ContractData contractDataProto;
+	contractDataProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->bondContractDataProtoBuf(contractDataProto);
+#endif
+
+	int reqId = contractDataProto.has_reqid() ? contractDataProto.reqid() : 0;
+
+	// set contract details fields
+	ContractDetails contractDetails;
+	if (contractDataProto.has_contract() && contractDataProto.has_contractdetails()) contractDetails = EDecoderUtils::decodeContractDetails(contractDataProto.contract(), contractDataProto.contractdetails(), true);
+
+	m_pEWrapper->bondContractDetails(reqId, contractDetails);
 
 	return ptr;
 }
@@ -1254,6 +1294,22 @@ const char* EDecoder::processContractDataEndMsg(const char* ptr, const char* end
 	DECODE_FIELD( reqId);
 
 	m_pEWrapper->contractDetailsEnd( reqId);
+
+	return ptr;
+}
+
+const char* EDecoder::processContractDataEndMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::ContractDataEnd contractDataEndProto;
+	contractDataEndProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->contractDataEndProtoBuf(contractDataEndProto);
+#endif
+
+	int reqId = contractDataEndProto.has_reqid() ? contractDataEndProto.reqid() : 0;
+
+	m_pEWrapper->contractDetailsEnd(reqId);
 
 	return ptr;
 }
@@ -2369,7 +2425,7 @@ const char* EDecoder::processCompletedOrderMsgProtoBuf(const char* ptr, const ch
 	Contract contract;
 	if (completedOrderProto.has_contract()) contract = EDecoderUtils::decodeContract(completedOrderProto.contract());
 	Order order;
-	if (completedOrderProto.has_order()) order = EDecoderUtils::decodeOrder(completedOrderProto.contract(), completedOrderProto.order());
+	if (completedOrderProto.has_order()) order = EDecoderUtils::decodeOrder(UNSET_INTEGER, completedOrderProto.contract(), completedOrderProto.order());
 	OrderState orderState;
 	if (completedOrderProto.has_orderstate()) orderState = EDecoderUtils::decodeOrderState(completedOrderProto.orderstate());
 
@@ -2545,6 +2601,18 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 
 			case ORDER_BOUND:
 				ptr = processOrderBoundMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case CONTRACT_DATA:
+				ptr = processContractDataMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case BOND_CONTRACT_DATA:
+				ptr = processBondContractDataMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case CONTRACT_DATA_END:
+				ptr = processContractDataEndMsgProtoBuf(ptr, endPtr);
 				break;
 
 			default:
@@ -3084,31 +3152,8 @@ bool EDecoder::DecodeFieldMax(double& doubleValue, const char*& ptr, const char*
 
 const char* EDecoder::decodeLastTradeDate(const char* ptr, const char* endPtr, ContractDetails& contract, bool isBond) {
 	std::string lastTradeDateOrContractMonth;
-	DECODE_FIELD( lastTradeDateOrContractMonth);
-	if (!lastTradeDateOrContractMonth.empty()){
-		char split_with = ' ';
-		if (lastTradeDateOrContractMonth.find("-") != std::string::npos) {
-			split_with = '-';
-		}
-		std::vector<std::string> split;
-		std::istringstream buf(lastTradeDateOrContractMonth);
-		std::string s;
-		while (getline(buf, s, split_with)) {
-			split.push_back(s);
-		}
-		if (split.size() > 0) {
-			if (isBond) {
-				contract.maturity = split[0];
-			} else {
-				contract.contract.lastTradeDateOrContractMonth = split[0];
-			}
-		}
-		if (split.size() > 1) {
-			contract.lastTradeTime = split[1];
-		}
-		if (isBond && split.size() > 2) {
-			contract.timeZoneId = split[2];
-		}
-	}
+	DECODE_FIELD(lastTradeDateOrContractMonth);
+	EDecoderUtils::setLastTradeDate(lastTradeDateOrContractMonth, contract, isBond);
 	return ptr;
 }
+

@@ -111,4 +111,5 @@ FAIL_SEND_CAN_WSH_EVENT_DATA = CodeMsgPair(583, "Cancel WSH Event Data Sending E
 FAIL_SEND_REQ_USER_INFO = CodeMsgPair(584, "Request User Info Sending Error - ")
 FA_PROFILE_NOT_SUPPORTED = CodeMsgPair(585, "FA Profile is not supported anymore, use FA Group instead - ")
 FAIL_SEND_REQCURRTIMEINMILLIS = CodeMsgPair(587, "Request Current Time In Millis Sending Error - ")
+ERROR_ENCODING_PROTOBUF = CodeMsgPair(588, "Error encoding protobuf - ")
 FAIL_SEND_CANMKTDEPTH = CodeMsgPair(589, "Cancel Market Depth Sending Error - ")

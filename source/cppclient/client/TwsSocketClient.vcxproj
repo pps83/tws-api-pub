@@ -208,7 +208,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;TWSAPIDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <DisableSpecificWarnings>4355;4800;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <AdditionalIncludeDirectories>../Shared;%(AdditionalIncludeDirectories);$(ProjectDir);$(ProjectDir)/protobuf;</AdditionalIncludeDirectories>
-      <PrecompiledHeader>Create</PrecompiledHeader>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -223,7 +223,7 @@
     <ClCompile>
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <DisableSpecificWarnings>4355;4800;%(DisableSpecificWarnings)</DisableSpecificWarnings>
-      <PrecompiledHeader>Create</PrecompiledHeader>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>Level4</WarningLevel>
       <AdditionalIncludeDirectories>../Shared;%(AdditionalIncludeDirectories);$(ProjectDir);$(ProjectDir)/protobuf;</AdditionalIncludeDirectories>
       <BrowseInformation>true</BrowseInformation>
@@ -284,6 +284,22 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\ContractData.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\ContractDataEnd.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\ContractDataRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\ContractDetails.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="protobuf\DeltaNeutralContract.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -313,6 +329,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\GlobalCancelRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\IneligibilityReason.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -425,6 +445,10 @@
     <ClInclude Include="protobuf\CompletedOrdersEnd.pb.h" />
     <ClInclude Include="protobuf\CompletedOrdersRequest.pb.h" />
     <ClInclude Include="protobuf\Contract.pb.h" />
+    <ClInclude Include="protobuf\ContractData.pb.h" />
+    <ClInclude Include="protobuf\ContractDataEnd.pb.h" />
+    <ClInclude Include="protobuf\ContractDataRequest.pb.h" />
+    <ClInclude Include="protobuf\ContractDetails.pb.h" />
     <ClInclude Include="protobuf\DeltaNeutralContract.pb.h" />
     <ClInclude Include="protobuf\ErrorMessage.pb.h" />
     <ClInclude Include="protobuf\Execution.pb.h" />
@@ -433,6 +457,7 @@
     <ClInclude Include="protobuf\ExecutionFilter.pb.h" />
     <ClInclude Include="protobuf\ExecutionRequest.pb.h" />
     <ClInclude Include="protobuf\GlobalCancelRequest.pb.h" />
+    <ClInclude Include="protobuf\IneligibilityReason.pb.h" />
     <ClInclude Include="protobuf\OpenOrder.pb.h" />
     <ClInclude Include="protobuf\OpenOrdersEnd.pb.h" />
     <ClInclude Include="protobuf\OpenOrdersRequest.pb.h" />

@@ -29,6 +29,11 @@ from ibapi.protobuf.AllOpenOrdersRequest_pb2 import AllOpenOrdersRequest as AllO
 from ibapi.protobuf.AutoOpenOrdersRequest_pb2 import AutoOpenOrdersRequest as AutoOpenOrdersRequestProto
 from ibapi.protobuf.OpenOrdersRequest_pb2 import OpenOrdersRequest as OpenOrdersRequestProto
 from ibapi.protobuf.CompletedOrdersRequest_pb2 import CompletedOrdersRequest as CompletedOrdersRequestProto
+from ibapi.protobuf.ContractDataRequest_pb2 import ContractDataRequest as ContractDataRequestProto
+from ibapi.errors import (
+    ERROR_ENCODING_PROTOBUF
+)
+from ibapi.utils import ClientException
 
 @staticmethod
 def createExecutionRequestProto(reqId: int, execFilter: ExecutionFilter) -> ExecutionRequestProto:
@@ -102,7 +107,7 @@ def createDeltaNeutralContractProto(contract: Contract) -> DeltaNeutralContractP
 @staticmethod
 def createComboLegProtoList(contract: Contract, order: Order) -> list[ComboLegProto]:
     comboLegs = contract.comboLegs
-    orderComboLegs = order.orderComboLegs
+    orderComboLegs = order.orderComboLegs if order is not None else None 
     comboLegProtoList = []
     if comboLegs is not None and comboLegs:
         for i, comboLeg in enumerate(comboLegs):
@@ -277,24 +282,28 @@ def createOrderProto(order: Order) -> OrderProto:
 
 def createConditionsProto(order: Order) -> list[OrderConditionProto]:
     orderConditionProtoList = []
-    if order.conditions is not None and order.conditions:
-        for orderCondition in order.conditions:
-            conditionType = orderCondition.condType
+    try:
+        if order.conditions is not None and order.conditions:
+            for orderCondition in order.conditions:
+                conditionType = orderCondition.condType
 
-            if OrderCondition.Price == conditionType:
-                orderConditionProto = createPriceConditionProto(orderCondition)
-            elif OrderCondition.Time == conditionType:
-                orderConditionProto = createTimeConditionProto(orderCondition)
-            elif OrderCondition.Margin == conditionType:
-                orderConditionProto = createMarginConditionProto(orderCondition)
-            elif OrderCondition.Execution == conditionType:
-                orderConditionProto = createExecutionConditionProto(orderCondition)
-            elif OrderCondition.Volume == conditionType:
-                orderConditionProto = createVolumeConditionProto(orderCondition)
-            elif OrderCondition.PercentChange == conditionType:
-                orderConditionProto = createPercentChangeConditionProto(orderCondition)
+                if OrderCondition.Price == conditionType:
+                    orderConditionProto = createPriceConditionProto(orderCondition)
+                elif OrderCondition.Time == conditionType:
+                    orderConditionProto = createTimeConditionProto(orderCondition)
+                elif OrderCondition.Margin == conditionType:
+                    orderConditionProto = createMarginConditionProto(orderCondition)
+                elif OrderCondition.Execution == conditionType:
+                    orderConditionProto = createExecutionConditionProto(orderCondition)
+                elif OrderCondition.Volume == conditionType:
+                    orderConditionProto = createVolumeConditionProto(orderCondition)
+                elif OrderCondition.PercentChange == conditionType:
+                    orderConditionProto = createPercentChangeConditionProto(orderCondition)
 
-            if orderConditionProto is not None: orderConditionProtoList.append(orderConditionProto)
+                if orderConditionProto is not None: orderConditionProtoList.append(orderConditionProto)
+
+    except Exception:
+        raise ClientException(ERROR_ENCODING_PROTOBUF.code(), ERROR_ENCODING_PROTOBUF.msg(), "Error encoding conditions")
 
     return orderConditionProtoList
 
@@ -436,3 +445,11 @@ def createCompletedOrdersRequestProto(apiOnly: bool) -> CompletedOrdersRequestPr
     completedOrdersRequestProto = CompletedOrdersRequestProto()
     if apiOnly: completedOrdersRequestProto.apiOnly = apiOnly
     return completedOrdersRequestProto
+
+@staticmethod
+def createContractDataRequestProto(reqId: int, contract: Contract) -> ContractDataRequestProto:
+    contractDataRequestProto = ContractDataRequestProto()
+    if isValidIntValue(reqId): contractDataRequestProto.reqId = reqId
+    contractProto = createContractProto(contract, None)
+    if contractProto is not None: contractDataRequestProto.contract.CopyFrom(contractProto)
+    return contractDataRequestProto

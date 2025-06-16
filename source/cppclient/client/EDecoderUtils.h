@@ -17,10 +17,12 @@
 #include "ExecutionCondition.h"
 #include "VolumeCondition.h"
 #include "PercentChangeCondition.h"
+#include "IneligibilityReason.h"
 
 #include "ExecutionDetails.pb.h"
 #include "Order.pb.h"
 #include "OrderState.pb.h"
+#include "ContractDetails.pb.h"
 
 class EDecoderUtils {
 
@@ -30,7 +32,7 @@ public:
     static Order::OrderComboLegListSPtr decodeOrderComboLegs(const protobuf::Contract& contractProto);
     static DeltaNeutralContract* decodeDeltaNeutralContract(const protobuf::Contract& contractProto);
     static Execution decodeExecution(const protobuf::Execution& executionProto);
-    static Order decodeOrder(const protobuf::Contract& contractProto, const protobuf::Order& orderProto);
+    static Order decodeOrder(int orderId, const protobuf::Contract& contractProto, const protobuf::Order& orderProto);
     static std::vector<std::shared_ptr<OrderCondition>> decodeConditions(const protobuf::Order& order);
     static void setConditionFields(const protobuf::OrderCondition& orderConditionProto, OrderCondition& orderCondition);
     static void setOperatorConditionFields(const protobuf::OrderCondition& orderConditionProto, OperatorCondition& operatorCondition);
@@ -45,6 +47,9 @@ public:
     static TagValueListSPtr decodeTagValueList(google::protobuf::Map<std::string, std::string> stringStringMap);
     static OrderState decodeOrderState(const protobuf::OrderState& orderStateProto);
     static OrderAllocationListSPtr decodeOrderAllocations(const protobuf::OrderState& orderStateProto);
+    static ContractDetails decodeContractDetails(const protobuf::Contract& contractProto, const protobuf::ContractDetails& contractDetailsProto, bool isBond);
+    static IneligibilityReasonListSPtr decodeIneligibilityReasonList(protobuf::ContractDetails contractDetailsProto);
+    static void setLastTradeDate(std::string lastTradeDateOrContractMonth, ContractDetails& contract, bool isBond);
 };
 
 #endif

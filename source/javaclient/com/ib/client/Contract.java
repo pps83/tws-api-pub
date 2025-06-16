@@ -276,7 +276,7 @@ public class Contract implements Cloneable {
         add( sb, "secType", m_secType);
         add( sb, "lastTradeDateOrContractMonth", m_lastTradeDateOrContractMonth);
         add( sb, "lastTradeDate", m_lastTradeDate);
-        add( sb, "strike", m_strike);
+        add( sb, "strike", Util.DoubleMaxString(m_strike));
         add( sb, "right", m_right);
         add( sb, "multiplier", m_multiplier);
         add( sb, "exchange", m_exchange);

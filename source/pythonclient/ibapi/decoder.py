@@ -28,7 +28,7 @@ from ibapi.orderdecoder import OrderDecoder
 from ibapi.contract import FundDistributionPolicyIndicator
 from ibapi.contract import FundAssetType
 from ibapi.ineligibility_reason import IneligibilityReason
-from ibapi.decoder_utils import decodeContract, decodeOrder, decodeExecution, decodeOrderState
+from ibapi.decoder_utils import decodeContract, decodeOrder, decodeExecution, decodeOrderState, decodeContractDetails, setLastTradeDate
 
 from ibapi.protobuf.OrderStatus_pb2 import OrderStatus as OrderStatusProto
 from ibapi.protobuf.OpenOrder_pb2 import OpenOrder as OpenOrderProto
@@ -39,6 +39,8 @@ from ibapi.protobuf.ExecutionDetailsEnd_pb2 import ExecutionDetailsEnd as Execut
 from ibapi.protobuf.CompletedOrder_pb2 import CompletedOrder as CompletedOrderProto
 from ibapi.protobuf.CompletedOrdersEnd_pb2 import CompletedOrdersEnd as CompletedOrdersEndProto
 from ibapi.protobuf.OrderBound_pb2 import OrderBound as OrderBoundProto
+from ibapi.protobuf.ContractData_pb2 import ContractData as ContractDataProto
+from ibapi.protobuf.ContractDataEnd_pb2 import ContractDataEnd as ContractDataEndProto
 
 logger = logging.getLogger(__name__)
 
@@ -283,7 +285,7 @@ class Decoder(Object):
         # decode order fields
         if not openOrderProto.HasField('order'):
             return
-        order = decodeOrder(openOrderProto.contract, openOrderProto.order)
+        order = decodeOrder(orderId, openOrderProto.contract, openOrderProto.order)
         
         # decode order state fields
         if not openOrderProto.HasField('orderState'):
@@ -469,6 +471,21 @@ class Decoder(Object):
 
         self.wrapper.contractDetails(reqId, contract)
 
+    def processContractDataMsgProtoBuf(self, protobuf):
+        contractDataProto = ContractDataProto()
+        contractDataProto.ParseFromString(protobuf)
+
+        self.wrapper.contractDataProtoBuf(contractDataProto)
+
+        reqId = contractDataProto.reqId if contractDataProto.HasField('reqId') else 0
+
+        # decode contract details fields
+        if not contractDataProto.HasField('contract') or not contractDataProto.HasField('contractDetails'):
+            return
+        contractDetails = decodeContractDetails(contractDataProto.contract, contractDataProto.contractDetails, False)
+
+        self.wrapper.contractDetails(reqId, contractDetails)
+
     def processBondContractDataMsg(self, fields):
         version = 6
         if self.serverVersion < MIN_SERVER_VER_SIZE_RULES:
@@ -540,6 +557,31 @@ class Decoder(Object):
             contract.suggestedSizeIncrement = decode(Decimal, fields)
 
         self.wrapper.bondContractDetails(reqId, contract)
+
+    def processBondContractDataMsgProtoBuf(self, protobuf):
+        contractDataProto = ContractDataProto()
+        contractDataProto.ParseFromString(protobuf)
+
+        self.wrapper.bondContractDataProtoBuf(contractDataProto)
+
+        reqId = contractDataProto.reqId if contractDataProto.HasField('reqId') else 0
+
+        # decode contract details fields
+        if not contractDataProto.HasField('contract') or not contractDataProto.HasField('contractDetails'):
+            return
+        contractDetails = decodeContractDetails(contractDataProto.contract, contractDataProto.contractDetails, False)
+
+        self.wrapper.bondContractDetails(reqId, contractDetails)
+
+    def processContractDataEndMsgProtoBuf(self, protobuf):
+        contractDataEndProto = ContractDataEndProto()
+        contractDataEndProto.ParseFromString(protobuf)
+
+        self.wrapper.contractDataEndProtoBuf(contractDataEndProto)
+
+        reqId = contractDataEndProto.reqId if contractDataEndProto.HasField('reqId') else 0
+
+        self.wrapper.contractDetailsEnd(reqId)
 
     def processScannerDataMsg(self, fields):
         decode(int, fields)
@@ -1410,7 +1452,7 @@ class Decoder(Object):
         # decode order fields
         if not completedOrderProto.HasField('order'):
             return
-        order = decodeOrder(completedOrderProto.contract, completedOrderProto.order)
+        order = decodeOrder(UNSET_INTEGER, completedOrderProto.contract, completedOrderProto.order)
         
         # decode order state fields
         if not completedOrderProto.HasField('orderState'):
@@ -1514,23 +1556,7 @@ class Decoder(Object):
 
     def readLastTradeDate(self, fields, contract: ContractDetails, isBond: bool):
         lastTradeDateOrContractMonth = decode(str, fields)
-        if lastTradeDateOrContractMonth is not None:
-            if "-" in lastTradeDateOrContractMonth:
-                split = lastTradeDateOrContractMonth.split("-")
-            else:
-                split = lastTradeDateOrContractMonth.split()
-
-            if len(split) > 0:
-                if isBond:
-                    contract.maturity = split[0]
-                else:
-                    contract.contract.lastTradeDateOrContractMonth = split[0]
-
-            if len(split) > 1:
-                contract.lastTradeTime = split[1]
-
-            if isBond and len(split) > 2:
-                contract.timeZoneId = split[2]
+        setLastTradeDate(lastTradeDateOrContractMonth, contract, isBond)
 
     ######################################################################
 
@@ -1759,4 +1785,7 @@ class Decoder(Object):
         IN.COMPLETED_ORDER: HandleInfo(proc=processCompletedOrderMsgProtoBuf),
         IN.COMPLETED_ORDERS_END: HandleInfo(proc=processCompletedOrdersEndMsgProtoBuf),
         IN.ORDER_BOUND: HandleInfo(proc=processOrderBoundMsgProtoBuf),
+        IN.CONTRACT_DATA: HandleInfo(proc=processContractDataMsgProtoBuf),
+        IN.BOND_CONTRACT_DATA: HandleInfo(proc=processBondContractDataMsgProtoBuf),
+        IN.CONTRACT_DATA_END: HandleInfo(proc=processContractDataEndMsgProtoBuf),
     }

@@ -315,5 +315,8 @@ namespace TwsRtdServer
         public void completedOrderProtoBuf(IBApi.protobuf.CompletedOrder completedOrderProto) { }
         public void completedOrdersEndProtoBuf(IBApi.protobuf.CompletedOrdersEnd completedOrdersEndProto) { }
         public void orderBoundProtoBuf(IBApi.protobuf.OrderBound orderBoundProto) { }
+        public void contractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto) { }
+        public void bondContractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto) { }
+        public void contractDataEndProtoBuf(IBApi.protobuf.ContractDataEnd contractDataEndProto) { }
     }
 }

@@ -907,6 +907,18 @@ Namespace Samples
 
         End Sub
 
+        Public Sub contractDataProtoBuf(contractDataProto As IBApi.protobuf.ContractData) Implements IBApi.EWrapper.contractDataProtoBuf
+
+        End Sub
+
+        Public Sub bondContractDatarProtoBuf(contractDataProto As IBApi.protobuf.ContractData) Implements IBApi.EWrapper.bondContractDataProtoBuf
+
+        End Sub
+
+        Public Sub contractDataEndProtoBuf(contractDataEndProto As IBApi.protobuf.ContractDataEnd) Implements IBApi.EWrapper.contractDataEndProtoBuf
+
+        End Sub
+
         '! [protobuf]
 
     End Class

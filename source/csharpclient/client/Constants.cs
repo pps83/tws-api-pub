@@ -15,7 +15,7 @@ namespace IBApi
         public const int FaGroups = 1;
         public const int FaAliases = 3;
         public const int MinVersion = 100;
-        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER;
+        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA;
         public const int MaxMsgSize = 0x00FFFFFF;
 
         public const int PROTOBUF_MSG_ID = 200;
@@ -28,7 +28,8 @@ namespace IBApi
             { OutgoingMessages.RequestAllOpenOrders, MinServerVer.MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER },
             { OutgoingMessages.RequestAutoOpenOrders, MinServerVer.MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER },
             { OutgoingMessages.RequestOpenOrders, MinServerVer.MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER },
-            { OutgoingMessages.ReqCompletedOrders, MinServerVer.MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER }
+            { OutgoingMessages.ReqCompletedOrders, MinServerVer.MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER },
+            { OutgoingMessages.RequestContractData, MinServerVer.MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA }
         };
     }
 }

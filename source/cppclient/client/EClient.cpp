@@ -1102,6 +1102,11 @@ void EClient::cancelCalculateOptionPrice(TickerId reqId) {
 
 void EClient::reqContractDetails( int reqId, const Contract& contract)
 {
+    if (useProtoBuf(REQ_CONTRACT_DATA)) {
+        reqContractDataProtoBuf(EClientUtils::createContractDataRequestProto(reqId, contract));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -1199,6 +1204,34 @@ void EClient::reqContractDetails( int reqId, const Contract& contract)
     }
 
     closeAndSend( msg.str());
+}
+
+void EClient::reqContractDataProtoBuf(const protobuf::ContractDataRequest& contractDataRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = contractDataRequestProto.has_reqid() ? contractDataRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send contract data request
+        ENCODE_MSG_ID(REQ_CONTRACT_DATA + PROTOBUF_MSG_ID);
+        contractDataRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
 }
 
 void EClient::reqCurrentTime()

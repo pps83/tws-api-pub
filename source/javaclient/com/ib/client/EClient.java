@@ -17,6 +17,7 @@ import com.ib.client.protobuf.AllOpenOrdersRequestProto;
 import com.ib.client.protobuf.AutoOpenOrdersRequestProto;
 import com.ib.client.protobuf.CancelOrderRequestProto;
 import com.ib.client.protobuf.CompletedOrdersRequestProto;
+import com.ib.client.protobuf.ContractDataRequestProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
 import com.ib.client.protobuf.GlobalCancelRequestProto;
 import com.ib.client.protobuf.OpenOrdersRequestProto;
@@ -340,9 +341,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_ZERO_STRIKE = 202;
     protected static final int MIN_SERVER_VER_PROTOBUF_PLACE_ORDER = 203;
     protected static final int MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER = 204;
+    protected static final int MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA = 205;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();
@@ -355,6 +357,7 @@ public abstract class EClient {
         PROTOBUF_MSG_IDS.put(REQ_AUTO_OPEN_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER);
         PROTOBUF_MSG_IDS.put(REQ_COMPLETED_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER);
         PROTOBUF_MSG_IDS.put(REQ_OPEN_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER);
+        PROTOBUF_MSG_IDS.put(REQ_CONTRACT_DATA, MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA);
     }
 
     protected EReaderSignal m_signal;
@@ -1093,6 +1096,11 @@ public abstract class EClient {
     }
 
     public synchronized void reqContractDetails(int reqId, Contract contract) {
+        if (useProtoBuf(REQ_CONTRACT_DATA)) {
+            reqContractDataProtoBuf(EClientUtils.createContractDataRequestProto(reqId, contract));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -1192,6 +1200,38 @@ public abstract class EClient {
             if (m_serverVersion >= MIN_SERVER_VER_BOND_ISSUERID) {
                 b.send(contract.issuerId());
             }
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQCONTRACT, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void reqContractDataProtoBuf(ContractDataRequestProto.ContractDataRequest contractDataRequestProto) {
+        if (contractDataRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if( !isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = contractDataRequestProto.hasReqId() ? contractDataRequestProto.getReqId() : Integer.MAX_VALUE;
+
+        // send req contract data msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_CONTRACT_DATA + PROTOBUF_MSG_ID);
+
+            // send contract data request
+            byte[] byteArray = contractDataRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
             closeAndSend(b);
         }
         catch(EClientException e) {

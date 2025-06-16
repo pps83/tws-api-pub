@@ -162,13 +162,14 @@ const int MIN_SERVER_VER_PROTOBUF                        = 201;
 const int MIN_SERVER_VER_ZERO_STRIKE                     = 202;
 const int MIN_SERVER_VER_PROTOBUF_PLACE_ORDER            = 203;
 const int MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER        = 204;
+const int MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA          = 205;
 
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA;
 
 
 // incoming msg id's
@@ -394,6 +395,9 @@ class TWSAPIDLLEXP EDecoder
     const char* processCompletedOrderMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processCompletedOrdersEndMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processOrderBoundMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processContractDataMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processBondContractDataMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processContractDataEndMsgProtoBuf(const char* ptr, const char* endPtr);
 
     int processConnectAck(const char*& beginPtr, const char* endPtr);
 

@@ -14,7 +14,7 @@ import os.path
 
 from ibapi import wrapper
 from ibapi.client import EClient
-from ibapi.utils import getTimeStrFromMillis, longMaxString, decimalMaxString
+from ibapi.utils import getTimeStrFromMillis, longMaxString, decimalMaxString, getEnumTypeName
 from ibapi.utils import iswrapper
 
 # types
@@ -38,7 +38,6 @@ from ScannerSubscriptionSamples import ScannerSubscriptionSamples
 from FaAllocationSamples import FaAllocationSamples
 from ibapi.scanner import ScanData
 from decimal import Decimal
-from ibapi.ineligibility_reason import IneligibilityReason
 
 from ibapi.protobuf.OrderStatus_pb2 import OrderStatus as OrderStatusProto
 from ibapi.protobuf.OpenOrder_pb2 import OpenOrder as OpenOrderProto

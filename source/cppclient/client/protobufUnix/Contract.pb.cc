@@ -68,13 +68,14 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Contract_2eproto::offsets[] PR
   PROTOBUF_FIELD_OFFSET(::protobuf::Contract, includeexpired_),
   PROTOBUF_FIELD_OFFSET(::protobuf::Contract, combolegsdescrip_),
   PROTOBUF_FIELD_OFFSET(::protobuf::Contract, combolegs_),
-  17,
+  PROTOBUF_FIELD_OFFSET(::protobuf::Contract, lasttradedate_),
+  18,
   0,
   1,
   2,
-  15,
-  3,
   16,
+  3,
+  17,
   4,
   5,
   6,
@@ -84,13 +85,14 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Contract_2eproto::offsets[] PR
   10,
   11,
   12,
-  14,
-  18,
+  15,
+  19,
   13,
   ~0u,
+  14,
 };
 static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
-  { 0, 25, sizeof(::protobuf::Contract)},
+  { 0, 26, sizeof(::protobuf::Contract)},
 };
 
 static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
@@ -99,7 +101,7 @@ static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] =
 
 const char descriptor_table_protodef_Contract_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n\016Contract.proto\022\010protobuf\032\016ComboLeg.pro"
-  "to\032\032DeltaNeutralContract.proto\"\335\006\n\010Contr"
+  "to\032\032DeltaNeutralContract.proto\"\213\007\n\010Contr"
   "act\022\022\n\005conId\030\001 \001(\005H\000\210\001\001\022\023\n\006symbol\030\002 \001(\tH"
   "\001\210\001\001\022\024\n\007secType\030\003 \001(\tH\002\210\001\001\022)\n\034lastTradeD"
   "ateOrContractMonth\030\004 \001(\tH\003\210\001\001\022\023\n\006strike\030"
@@ -113,16 +115,18 @@ const char descriptor_table_protodef_Contract_2eproto[] PROTOBUF_SECTION_VARIABL
   "taNeutralContract\030\021 \001(\0132\036.protobuf.Delta"
   "NeutralContractH\020\210\001\001\022\033\n\016includeExpired\030\022"
   " \001(\010H\021\210\001\001\022\035\n\020comboLegsDescrip\030\023 \001(\tH\022\210\001\001"
-  "\022%\n\tcomboLegs\030\024 \003(\0132\022.protobuf.ComboLegB"
-  "\010\n\006_conIdB\t\n\007_symbolB\n\n\010_secTypeB\037\n\035_las"
-  "tTradeDateOrContractMonthB\t\n\007_strikeB\010\n\006"
-  "_rightB\r\n\013_multiplierB\013\n\t_exchangeB\016\n\014_p"
-  "rimaryExchB\013\n\t_currencyB\016\n\014_localSymbolB"
-  "\017\n\r_tradingClassB\014\n\n_secIdTypeB\010\n\006_secId"
-  "B\016\n\014_descriptionB\013\n\t_issuerIdB\027\n\025_deltaN"
-  "eutralContractB\021\n\017_includeExpiredB\023\n\021_co"
-  "mboLegsDescripB8\n\026com.ib.client.protobuf"
-  "B\rContractProto\252\002\016IBApi.protobufb\006proto3"
+  "\022%\n\tcomboLegs\030\024 \003(\0132\022.protobuf.ComboLeg\022"
+  "\032\n\rlastTradeDate\030\025 \001(\tH\023\210\001\001B\010\n\006_conIdB\t\n"
+  "\007_symbolB\n\n\010_secTypeB\037\n\035_lastTradeDateOr"
+  "ContractMonthB\t\n\007_strikeB\010\n\006_rightB\r\n\013_m"
+  "ultiplierB\013\n\t_exchangeB\016\n\014_primaryExchB\013"
+  "\n\t_currencyB\016\n\014_localSymbolB\017\n\r_tradingC"
+  "lassB\014\n\n_secIdTypeB\010\n\006_secIdB\016\n\014_descrip"
+  "tionB\013\n\t_issuerIdB\027\n\025_deltaNeutralContra"
+  "ctB\021\n\017_includeExpiredB\023\n\021_comboLegsDescr"
+  "ipB\020\n\016_lastTradeDateB8\n\026com.ib.client.pr"
+  "otobufB\rContractProto\252\002\016IBApi.protobufb\006"
+  "proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_Contract_2eproto_deps[2] = {
   &::descriptor_table_ComboLeg_2eproto,
@@ -133,7 +137,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_Con
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_Contract_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_Contract_2eproto = {
-  false, false, descriptor_table_protodef_Contract_2eproto, "Contract.proto", 1000,
+  false, false, descriptor_table_protodef_Contract_2eproto, "Contract.proto", 1046,
   &descriptor_table_Contract_2eproto_once, descriptor_table_Contract_2eproto_sccs, descriptor_table_Contract_2eproto_deps, 1, 2,
   schemas, file_default_instances, TableStruct_Contract_2eproto::offsets,
   file_level_metadata_Contract_2eproto, 1, file_level_enum_descriptors_Contract_2eproto, file_level_service_descriptors_Contract_2eproto,
@@ -153,7 +157,7 @@ class Contract::_Internal {
  public:
   using HasBits = decltype(std::declval<Contract>()._has_bits_);
   static void set_has_conid(HasBits* has_bits) {
-    (*has_bits)[0] |= 131072u;
+    (*has_bits)[0] |= 262144u;
   }
   static void set_has_symbol(HasBits* has_bits) {
     (*has_bits)[0] |= 1u;
@@ -165,13 +169,13 @@ class Contract::_Internal {
     (*has_bits)[0] |= 4u;
   }
   static void set_has_strike(HasBits* has_bits) {
-    (*has_bits)[0] |= 32768u;
+    (*has_bits)[0] |= 65536u;
   }
   static void set_has_right(HasBits* has_bits) {
     (*has_bits)[0] |= 8u;
   }
   static void set_has_multiplier(HasBits* has_bits) {
-    (*has_bits)[0] |= 65536u;
+    (*has_bits)[0] |= 131072u;
   }
   static void set_has_exchange(HasBits* has_bits) {
     (*has_bits)[0] |= 16u;
@@ -202,13 +206,16 @@ class Contract::_Internal {
   }
   static const ::protobuf::DeltaNeutralContract& deltaneutralcontract(const Contract* msg);
   static void set_has_deltaneutralcontract(HasBits* has_bits) {
-    (*has_bits)[0] |= 16384u;
+    (*has_bits)[0] |= 32768u;
   }
   static void set_has_includeexpired(HasBits* has_bits) {
-    (*has_bits)[0] |= 262144u;
+    (*has_bits)[0] |= 524288u;
   }
   static void set_has_combolegsdescrip(HasBits* has_bits) {
     (*has_bits)[0] |= 8192u;
+  }
+  static void set_has_lasttradedate(HasBits* has_bits) {
+    (*has_bits)[0] |= 16384u;
   }
 };
 
@@ -221,7 +228,7 @@ void Contract::clear_deltaneutralcontract() {
     delete deltaneutralcontract_;
   }
   deltaneutralcontract_ = nullptr;
-  _has_bits_[0] &= ~0x00004000u;
+  _has_bits_[0] &= ~0x00008000u;
 }
 void Contract::clear_combolegs() {
   combolegs_.Clear();
@@ -308,6 +315,11 @@ Contract::Contract(const Contract& from)
     combolegsdescrip_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_combolegsdescrip(),
       GetArena());
   }
+  lasttradedate_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (from._internal_has_lasttradedate()) {
+    lasttradedate_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_lasttradedate(),
+      GetArena());
+  }
   if (from._internal_has_deltaneutralcontract()) {
     deltaneutralcontract_ = new ::protobuf::DeltaNeutralContract(*from.deltaneutralcontract_);
   } else {
@@ -335,6 +347,7 @@ void Contract::SharedCtor() {
   description_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   issuerid_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   combolegsdescrip_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  lasttradedate_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   ::memset(&deltaneutralcontract_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&includeexpired_) -
       reinterpret_cast<char*>(&deltaneutralcontract_)) + sizeof(includeexpired_));
@@ -362,6 +375,7 @@ void Contract::SharedDtor() {
   description_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   issuerid_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   combolegsdescrip_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  lasttradedate_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   if (this != internal_default_instance()) delete deltaneutralcontract_;
 }
 
@@ -414,7 +428,7 @@ void Contract::Clear() {
       localsymbol_.ClearNonDefaultToEmpty();
     }
   }
-  if (cached_has_bits & 0x00007f00u) {
+  if (cached_has_bits & 0x0000ff00u) {
     if (cached_has_bits & 0x00000100u) {
       tradingclass_.ClearNonDefaultToEmpty();
     }
@@ -434,17 +448,19 @@ void Contract::Clear() {
       combolegsdescrip_.ClearNonDefaultToEmpty();
     }
     if (cached_has_bits & 0x00004000u) {
+      lasttradedate_.ClearNonDefaultToEmpty();
+    }
+    if (cached_has_bits & 0x00008000u) {
       if (GetArena() == nullptr && deltaneutralcontract_ != nullptr) {
         delete deltaneutralcontract_;
       }
       deltaneutralcontract_ = nullptr;
     }
   }
-  strike_ = 0;
-  if (cached_has_bits & 0x00070000u) {
-    ::memset(&multiplier_, 0, static_cast<size_t>(
+  if (cached_has_bits & 0x000f0000u) {
+    ::memset(&strike_, 0, static_cast<size_t>(
         reinterpret_cast<char*>(&includeexpired_) -
-        reinterpret_cast<char*>(&multiplier_)) + sizeof(includeexpired_));
+        reinterpret_cast<char*>(&strike_)) + sizeof(includeexpired_));
   }
   _has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
@@ -634,6 +650,15 @@ const char* Contract::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::i
             CHK_(ptr);
             if (!ctx->DataAvailable(ptr)) break;
           } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<162>(ptr));
+        } else goto handle_unusual;
+        continue;
+      // string lastTradeDate = 21;
+      case 21:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 170)) {
+          auto str = _internal_mutable_lasttradedate();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "protobuf.Contract.lastTradeDate"));
+          CHK_(ptr);
         } else goto handle_unusual;
         continue;
       default: {
@@ -845,6 +870,16 @@ failure:
       InternalWriteMessage(20, this->_internal_combolegs(i), target, stream);
   }
 
+  // string lastTradeDate = 21;
+  if (_internal_has_lasttradedate()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_lasttradedate().data(), static_cast<int>(this->_internal_lasttradedate().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "protobuf.Contract.lastTradeDate");
+    target = stream->WriteStringMaybeAliased(
+        21, this->_internal_lasttradedate(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -970,34 +1005,41 @@ size_t Contract::ByteSizeLong() const {
           this->_internal_combolegsdescrip());
     }
 
-    // .protobuf.DeltaNeutralContract deltaNeutralContract = 17;
+    // string lastTradeDate = 21;
     if (cached_has_bits & 0x00004000u) {
+      total_size += 2 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_lasttradedate());
+    }
+
+    // .protobuf.DeltaNeutralContract deltaNeutralContract = 17;
+    if (cached_has_bits & 0x00008000u) {
       total_size += 2 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
           *deltaneutralcontract_);
     }
 
-    // double strike = 5;
-    if (cached_has_bits & 0x00008000u) {
-      total_size += 1 + 8;
-    }
-
   }
-  if (cached_has_bits & 0x00070000u) {
-    // double multiplier = 7;
+  if (cached_has_bits & 0x000f0000u) {
+    // double strike = 5;
     if (cached_has_bits & 0x00010000u) {
       total_size += 1 + 8;
     }
 
-    // int32 conId = 1;
+    // double multiplier = 7;
     if (cached_has_bits & 0x00020000u) {
+      total_size += 1 + 8;
+    }
+
+    // int32 conId = 1;
+    if (cached_has_bits & 0x00040000u) {
       total_size += 1 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_conid());
     }
 
     // bool includeExpired = 18;
-    if (cached_has_bits & 0x00040000u) {
+    if (cached_has_bits & 0x00080000u) {
       total_size += 2 + 1;
     }
 
@@ -1081,21 +1123,23 @@ void Contract::MergeFrom(const Contract& from) {
       _internal_set_combolegsdescrip(from._internal_combolegsdescrip());
     }
     if (cached_has_bits & 0x00004000u) {
-      _internal_mutable_deltaneutralcontract()->::protobuf::DeltaNeutralContract::MergeFrom(from._internal_deltaneutralcontract());
+      _internal_set_lasttradedate(from._internal_lasttradedate());
     }
     if (cached_has_bits & 0x00008000u) {
+      _internal_mutable_deltaneutralcontract()->::protobuf::DeltaNeutralContract::MergeFrom(from._internal_deltaneutralcontract());
+    }
+  }
+  if (cached_has_bits & 0x000f0000u) {
+    if (cached_has_bits & 0x00010000u) {
       strike_ = from.strike_;
     }
-    _has_bits_[0] |= cached_has_bits;
-  }
-  if (cached_has_bits & 0x00070000u) {
-    if (cached_has_bits & 0x00010000u) {
+    if (cached_has_bits & 0x00020000u) {
       multiplier_ = from.multiplier_;
     }
-    if (cached_has_bits & 0x00020000u) {
+    if (cached_has_bits & 0x00040000u) {
       conid_ = from.conid_;
     }
-    if (cached_has_bits & 0x00040000u) {
+    if (cached_has_bits & 0x00080000u) {
       includeexpired_ = from.includeexpired_;
     }
     _has_bits_[0] |= cached_has_bits;
@@ -1139,6 +1183,7 @@ void Contract::InternalSwap(Contract* other) {
   description_.Swap(&other->description_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   issuerid_.Swap(&other->issuerid_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   combolegsdescrip_.Swap(&other->combolegsdescrip_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  lasttradedate_.Swap(&other->lasttradedate_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(Contract, includeexpired_)
       + sizeof(Contract::includeexpired_)

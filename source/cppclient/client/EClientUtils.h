@@ -19,6 +19,7 @@
 #include "AutoOpenOrdersRequest.pb.h"
 #include "OpenOrdersRequest.pb.h"
 #include "CompletedOrdersRequest.pb.h"
+#include "ContractDataRequest.pb.h"
 
 class EClientUtils {
 
@@ -49,6 +50,7 @@ public:
 	static protobuf::AutoOpenOrdersRequest createAutoOpenOrdersRequestProto(bool autoBind);
 	static protobuf::OpenOrdersRequest createOpenOrdersRequestProto();
 	static protobuf::CompletedOrdersRequest createCompletedOrdersRequestProto(bool apiOnly);
+	static protobuf::ContractDataRequest createContractDataRequestProto(int reqId, const Contract& contract);
 };
 
 #endif

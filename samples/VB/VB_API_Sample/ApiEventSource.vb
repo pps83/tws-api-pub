@@ -972,6 +972,30 @@ Friend Class ApiEventSource
                                                                      })
                          End Sub)
     End Sub
+
+    Public Sub EWrapper_ContractDataProtoBuf(contractDataProto As IBApi.protobuf.ContractData) Implements IBApi.EWrapper.contractDataProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent ContractDataProtoBuf(Me, New ContractDataProtoBufEventArgs With {
+                                                                     .ContractDataProto = contractDataProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_BondContractDataProtoBuf(contractDataProto As IBApi.protobuf.ContractData) Implements IBApi.EWrapper.bondContractDataProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent BondContractDataProtoBuf(Me, New ContractDataProtoBufEventArgs With {
+                                                                     .ContractDataProto = contractDataProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_contractDataEndProtoBuf(contractDataEndProto As IBApi.protobuf.ContractDataEnd) Implements IBApi.EWrapper.contractDataEndProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent ContractDataEndProtoBuf(Me, New ContractDataEndProtoBufEventArgs With {
+                                                                     .ContractDataEndProto = contractDataEndProto
+                                                                     })
+                         End Sub)
+    End Sub
     '! [protobuf]
 
 #End Region
@@ -1073,6 +1097,9 @@ Friend Class ApiEventSource
     Event CompletedOrderProtoBuf(sender As Object, e As CompletedOrderProtoBufEventArgs)
     Event CompletedOrdersEndProtoBuf(sender As Object, e As CompletedOrdersEndProtoBufEventArgs)
     Event OrderBoundProtoBuf(sender As Object, e As OrderBoundProtoBufEventArgs)
+    Event ContractDataProtoBuf(sender As Object, e As ContractDataProtoBufEventArgs)
+    Event BondContractDataProtoBuf(sender As Object, e As ContractDataProtoBufEventArgs)
+    Event ContractDataEndProtoBuf(sender As Object, e As ContractDataEndProtoBufEventArgs)
 
 
 

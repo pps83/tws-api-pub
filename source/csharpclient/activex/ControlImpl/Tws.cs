@@ -2274,7 +2274,9 @@ namespace TWSLib
         void EWrapper.completedOrderProtoBuf(IBApi.protobuf.CompletedOrder completedOrderProto) { }
         void EWrapper.completedOrdersEndProtoBuf(IBApi.protobuf.CompletedOrdersEnd completedOrdersEndProto) { }
         void EWrapper.orderBoundProtoBuf(IBApi.protobuf.OrderBound orderBoundProto) { }
-
+        void EWrapper.contractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto) { }
+        void EWrapper.bondContractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto) { }
+        void EWrapper.contractDataEndProtoBuf(IBApi.protobuf.ContractDataEnd contractDataEndProto) { }
         #endregion
 
         List<ComboLeg> comboLegs = new List<ComboLeg>();

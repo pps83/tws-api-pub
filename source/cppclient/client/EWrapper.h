@@ -34,6 +34,8 @@
 #include "CompletedOrder.pb.h"
 #include "CompletedOrdersEnd.pb.h"
 #include "OrderBound.pb.h"
+#include "ContractData.pb.h"
+#include "ContractDataEnd.pb.h"
 
 enum TickType { BID_SIZE, BID, ASK, ASK_SIZE, LAST, LAST_SIZE,
 				HIGH, LOW, VOLUME, CLOSE,

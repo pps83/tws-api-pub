@@ -2,9 +2,11 @@
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 #include <string>
+#include <sstream>
 #include "StdAfx.h"
 #include "Utils.h"
 #include "EDecoderUtils.h"
+#include <EDecoder.h>
 
 Contract EDecoderUtils::decodeContract(const protobuf::Contract& contractProto) {
     Contract contract;
@@ -26,6 +28,9 @@ Contract EDecoderUtils::decodeContract(const protobuf::Contract& contractProto) 
 
     DeltaNeutralContract* deltaNeutralContract = decodeDeltaNeutralContract(contractProto);
     if (deltaNeutralContract != NULL) contract.deltaNeutralContract = deltaNeutralContract;
+
+    if (contractProto.has_lasttradedate()) contract.lastTradeDate = contractProto.lasttradedate();
+    if (contractProto.has_primaryexch()) contract.primaryExchange = contractProto.primaryexch();
 
     return contract;
 }
@@ -107,8 +112,10 @@ Execution EDecoderUtils::decodeExecution(const protobuf::Execution& executionPro
     return execution;
 }
 
-Order EDecoderUtils::decodeOrder(const protobuf::Contract& contractProto, const protobuf::Order& orderProto) {
+Order EDecoderUtils::decodeOrder(int orderId, const protobuf::Contract& contractProto, const protobuf::Order& orderProto) {
     Order order;
+    if (Utils::isValidValue(orderId)) order.orderId = orderId;
+    if (orderProto.has_orderid()) order.orderId = orderProto.orderid();
     if (orderProto.has_action()) order.action = orderProto.action();
     if (orderProto.has_totalquantity()) order.totalQuantity = DecimalFunctions::stringToDecimal(orderProto.totalquantity());
     if (orderProto.has_ordertype()) order.orderType = orderProto.ordertype();
@@ -436,4 +443,129 @@ OrderAllocationListSPtr EDecoderUtils::decodeOrderAllocations(const protobuf::Or
         }
     }
     return orderAllocations;
+}
+
+ContractDetails EDecoderUtils::decodeContractDetails(const protobuf::Contract& contractProto, const protobuf::ContractDetails& contractDetailsProto, bool isBond) {
+    ContractDetails contractDetails;
+    Contract contract = decodeContract(contractProto);
+    contractDetails.contract = contract;
+
+    if (contractDetailsProto.has_marketname()) contractDetails.marketName = contractDetailsProto.marketname();
+    if (contractDetailsProto.has_mintick()) contractDetails.minTick = atof(contractDetailsProto.mintick().c_str());
+    if (contractDetailsProto.has_pricemagnifier()) contractDetails.priceMagnifier = contractDetailsProto.pricemagnifier();
+    if (contractDetailsProto.has_ordertypes()) contractDetails.orderTypes = contractDetailsProto.ordertypes();
+    if (contractDetailsProto.has_validexchanges()) contractDetails.validExchanges = contractDetailsProto.validexchanges();
+    if (contractDetailsProto.has_underconid()) contractDetails.underConId = contractDetailsProto.underconid();
+    if (contractDetailsProto.has_longname()) contractDetails.longName = contractDetailsProto.longname();
+    if (contractDetailsProto.has_contractmonth()) contractDetails.contractMonth = contractDetailsProto.contractmonth();
+    if (contractDetailsProto.has_industry()) contractDetails.industry = contractDetailsProto.industry();
+    if (contractDetailsProto.has_category()) contractDetails.category = contractDetailsProto.category();
+    if (contractDetailsProto.has_subcategory()) contractDetails.subcategory = contractDetailsProto.subcategory();
+    if (contractDetailsProto.has_timezoneid()) contractDetails.timeZoneId = contractDetailsProto.timezoneid();
+    if (contractDetailsProto.has_tradinghours()) contractDetails.tradingHours = contractDetailsProto.tradinghours();
+    if (contractDetailsProto.has_liquidhours()) contractDetails.liquidHours = contractDetailsProto.liquidhours();
+    if (contractDetailsProto.has_evrule()) contractDetails.evRule = contractDetailsProto.evrule();
+    if (contractDetailsProto.has_evmultiplier()) contractDetails.evMultiplier = contractDetailsProto.evmultiplier();
+
+    TagValueListSPtr tagValueList = decodeTagValueList(contractDetailsProto.secidlist());
+    if (tagValueList->size() > 0) contractDetails.secIdList = tagValueList;
+
+    if (contractDetailsProto.has_agggroup()) contractDetails.aggGroup = contractDetailsProto.agggroup();
+    if (contractDetailsProto.has_undersymbol()) contractDetails.underSymbol = contractDetailsProto.undersymbol();
+    if (contractDetailsProto.has_undersectype()) contractDetails.underSecType = contractDetailsProto.undersectype();
+    if (contractDetailsProto.has_marketruleids()) contractDetails.marketRuleIds = contractDetailsProto.marketruleids();
+    if (contractDetailsProto.has_realexpirationdate()) contractDetails.realExpirationDate = contractDetailsProto.realexpirationdate();
+    if (contractDetailsProto.has_stocktype()) contractDetails.stockType = contractDetailsProto.stocktype();
+    if (contractDetailsProto.has_minsize()) contractDetails.minSize = DecimalFunctions::stringToDecimal(contractDetailsProto.minsize());
+    if (contractDetailsProto.has_sizeincrement()) contractDetails.sizeIncrement = DecimalFunctions::stringToDecimal(contractDetailsProto.sizeincrement());
+    if (contractDetailsProto.has_suggestedsizeincrement()) contractDetails.suggestedSizeIncrement = DecimalFunctions::stringToDecimal(contractDetailsProto.suggestedsizeincrement());
+
+    setLastTradeDate(contract.lastTradeDateOrContractMonth, contractDetails, isBond);
+
+    if (contractDetailsProto.has_cusip()) contractDetails.cusip = contractDetailsProto.cusip();
+    if (contractDetailsProto.has_ratings()) contractDetails.ratings = contractDetailsProto.ratings();
+    if (contractDetailsProto.has_descappend()) contractDetails.descAppend = contractDetailsProto.descappend();
+    if (contractDetailsProto.has_bondtype()) contractDetails.bondType = contractDetailsProto.bondtype();
+    if (contractDetailsProto.has_coupon()) contractDetails.coupon = contractDetailsProto.coupon();
+    if (contractDetailsProto.has_coupontype()) contractDetails.couponType = contractDetailsProto.coupontype();
+    if (contractDetailsProto.has_callable()) contractDetails.callable = contractDetailsProto.callable();
+    if (contractDetailsProto.has_puttable()) contractDetails.putable = contractDetailsProto.puttable();
+    if (contractDetailsProto.has_convertible()) contractDetails.convertible = contractDetailsProto.convertible();
+    if (contractDetailsProto.has_issuedate()) contractDetails.issueDate = contractDetailsProto.issuedate();
+    if (contractDetailsProto.has_nextoptiondate()) contractDetails.nextOptionDate = contractDetailsProto.nextoptiondate();
+    if (contractDetailsProto.has_nextoptiontype()) contractDetails.nextOptionType = contractDetailsProto.nextoptiontype();
+    if (contractDetailsProto.has_nextoptionpartial()) contractDetails.nextOptionPartial = contractDetailsProto.nextoptionpartial();
+    if (contractDetailsProto.has_bondnotes()) contractDetails.notes = contractDetailsProto.bondnotes();
+
+    if (contractDetailsProto.has_fundname()) contractDetails.fundName = contractDetailsProto.fundname();
+    if (contractDetailsProto.has_fundfamily()) contractDetails.fundFamily = contractDetailsProto.fundfamily();
+    if (contractDetailsProto.has_fundtype()) contractDetails.fundType = contractDetailsProto.fundtype();
+    if (contractDetailsProto.has_fundfrontload()) contractDetails.fundFrontLoad = contractDetailsProto.fundfrontload();
+    if (contractDetailsProto.has_fundbackload()) contractDetails.fundBackLoad = contractDetailsProto.fundbackload();
+    if (contractDetailsProto.has_fundbackloadtimeinterval()) contractDetails.fundBackLoadTimeInterval = contractDetailsProto.fundbackloadtimeinterval();
+    if (contractDetailsProto.has_fundmanagementfee()) contractDetails.fundManagementFee = contractDetailsProto.fundmanagementfee();
+    if (contractDetailsProto.has_fundclosed()) contractDetails.fundClosed = contractDetailsProto.fundclosed();
+    if (contractDetailsProto.has_fundclosedfornewinvestors()) contractDetails.fundClosedForNewInvestors = contractDetailsProto.fundclosedfornewinvestors();
+    if (contractDetailsProto.has_fundclosedfornewmoney()) contractDetails.fundClosedForNewMoney = contractDetailsProto.fundclosedfornewmoney();
+    if (contractDetailsProto.has_fundnotifyamount()) contractDetails.fundNotifyAmount = contractDetailsProto.fundnotifyamount();
+    if (contractDetailsProto.has_fundminimuminitialpurchase()) contractDetails.fundMinimumInitialPurchase = contractDetailsProto.fundminimuminitialpurchase();
+    if (contractDetailsProto.has_fundminimumsubsequentpurchase()) contractDetails.fundSubsequentMinimumPurchase = contractDetailsProto.fundminimumsubsequentpurchase();
+    if (contractDetailsProto.has_fundblueskystates()) contractDetails.fundBlueSkyStates = contractDetailsProto.fundblueskystates();
+    if (contractDetailsProto.has_fundblueskyterritories()) contractDetails.fundBlueSkyTerritories = contractDetailsProto.fundblueskyterritories();
+
+    if (contractDetailsProto.has_funddistributionpolicyindicator()) contractDetails.fundDistributionPolicyIndicator = Utils::getFundDistributionPolicyIndicator(contractDetailsProto.funddistributionpolicyindicator());
+    if (contractDetailsProto.has_fundassettype()) contractDetails.fundAssetType = Utils::getFundAssetType(contractDetailsProto.fundassettype());
+
+    IneligibilityReasonListSPtr ineligibilityReasonList = decodeIneligibilityReasonList(contractDetailsProto);
+    if (!ineligibilityReasonList->empty()) contractDetails.ineligibilityReasonList = ineligibilityReasonList;
+
+    return contractDetails;
+}
+
+IneligibilityReasonListSPtr EDecoderUtils::decodeIneligibilityReasonList(protobuf::ContractDetails contractDetailsProto) {
+
+    IneligibilityReasonListSPtr ineligibilityReasonList(new IneligibilityReasonList);
+    int ineligibilityReasonListCount = contractDetailsProto.ineligibilityreasonlist_size();
+    if (ineligibilityReasonListCount > 0) {
+        ineligibilityReasonList->reserve(ineligibilityReasonListCount);
+
+        for (int i = 0; i < ineligibilityReasonListCount; ++i) {
+            protobuf::IneligibilityReason ineligibilityReasonProto = contractDetailsProto.ineligibilityreasonlist().at(i);
+            IneligibilityReasonSPtr ineligibilityReason(new IneligibilityReason());
+            if (ineligibilityReasonProto.has_id()) ineligibilityReason->id = ineligibilityReasonProto.id();
+            if (ineligibilityReasonProto.has_description()) ineligibilityReason->description = ineligibilityReasonProto.description();
+            ineligibilityReasonList->push_back(ineligibilityReason);
+        }
+    }
+
+    return ineligibilityReasonList;
+}
+
+void EDecoderUtils::setLastTradeDate(std::string lastTradeDateOrContractMonth, ContractDetails& contract, bool isBond) {
+    if (!lastTradeDateOrContractMonth.empty()) {
+        char split_with = ' ';
+        if (lastTradeDateOrContractMonth.find("-") != std::string::npos) {
+            split_with = '-';
+        }
+        std::vector<std::string> split;
+        std::istringstream buf(lastTradeDateOrContractMonth);
+        std::string s;
+        while (getline(buf, s, split_with)) {
+            split.push_back(s);
+        }
+        if (split.size() > 0) {
+            if (isBond) {
+                contract.maturity = split[0];
+            }
+            else {
+                contract.contract.lastTradeDateOrContractMonth = split[0];
+            }
+        }
+        if (split.size() > 1) {
+            contract.lastTradeTime = split[1];
+        }
+        if (isBond && split.size() > 2) {
+            contract.timeZoneId = split[2];
+        }
+    }
 }

@@ -59,6 +59,8 @@ from ibapi.protobuf.ExecutionDetailsEnd_pb2 import ExecutionDetailsEnd as Execut
 from ibapi.protobuf.CompletedOrder_pb2 import CompletedOrder as CompletedOrderProto
 from ibapi.protobuf.CompletedOrdersEnd_pb2 import CompletedOrdersEnd as CompletedOrdersEndProto
 from ibapi.protobuf.OrderBound_pb2 import OrderBound as OrderBoundProto
+from ibapi.protobuf.ContractData_pb2 import ContractData as ContractDataProto
+from ibapi.protobuf.ContractDataEnd_pb2 import ContractDataEnd as ContractDataEndProto
 
 
 logger = logging.getLogger(__name__)
@@ -894,4 +896,13 @@ class EWrapper:
         logAnswer(current_fn_name(), vars())
 
     def orderBoundProtoBuf(self, orderBoundProto: OrderBoundProto):
+        logAnswer(current_fn_name(), vars())
+
+    def contractDataProtoBuf(self, contractDataProto: ContractDataProto):
+        logAnswer(current_fn_name(), vars())
+
+    def bondContractDataProtoBuf(self, contractDataProto: ContractDataProto):
+        logAnswer(current_fn_name(), vars())
+
+    def contractDataEndProtoBuf(self, contractDataEndProto: ContractDataEndProto):
         logAnswer(current_fn_name(), vars())

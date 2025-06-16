@@ -213,7 +213,7 @@ public class EWrapperMsgGenerator {
         + "marketName = " + contractDetails.marketName() + "\n"
         + "tradingClass = " + contract.tradingClass() + "\n"
         + "conid = " + contract.conid() + "\n"
-        + "minTick = " + Util.DoubleMaxString(contractDetails.minTick()) + "\n"
+        + "minTick = " + Util.formatDouble(contractDetails.minTick()) + "\n"
         + "orderTypes = " + contractDetails.orderTypes() + "\n"
         + "validExchanges = " + contractDetails.validExchanges() + "\n"
         + "nextOptionDate = " + contractDetails.nextOptionDate() + "\n"

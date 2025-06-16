@@ -984,5 +984,8 @@ namespace IBApi
         void completedOrderProtoBuf(protobuf.CompletedOrder completedOrderProto);
         void completedOrdersEndProtoBuf(protobuf.CompletedOrdersEnd completedOrdersEndProto);
         void orderBoundProtoBuf(protobuf.OrderBound orderBoundProto);
+        void contractDataProtoBuf(protobuf.ContractData contractDataProto);
+        void bondContractDataProtoBuf(protobuf.ContractData contractDataProto);
+        void contractDataEndProtoBuf(protobuf.ContractDataEnd contractDataEndProto);
     }
 }

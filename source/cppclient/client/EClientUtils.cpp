@@ -12,6 +12,8 @@
 #include "ExecutionCondition.h"
 #include "VolumeCondition.h"
 #include "PercentChangeCondition.h"
+#include "TwsSocketClientErrors.h"
+#include "EClientException.h"
 
 protobuf::ExecutionRequest EClientUtils::createExecutionRequestProto(int reqId, const ExecutionFilter& filter) {
     protobuf::ExecutionRequest executionRequestProto;
@@ -207,34 +209,41 @@ protobuf::Order EClientUtils::createOrderProto(const Order& order) {
 
 std::list<protobuf::OrderCondition> EClientUtils::createConditionsProto(Order order) {
     std::list<protobuf::OrderCondition> orderConditionList;
-    if (order.conditions.size() > 0) {
-        for (std::shared_ptr<OrderCondition> orderCondition : order.conditions) {
-            OrderCondition::OrderConditionType type = orderCondition->type();
 
-            protobuf::OrderCondition orderConditionProto;
-            switch (type) {
-            case OrderCondition::OrderConditionType::Price:
-                orderConditionProto = createPriceConditionProto(*orderCondition);
-                break;
-            case OrderCondition::OrderConditionType::Time:
-                orderConditionProto = createTimeConditionProto(*orderCondition);
-                break;
-            case OrderCondition::OrderConditionType::Margin:
-                orderConditionProto = createMarginConditionProto(*orderCondition);
-                break;
-            case OrderCondition::OrderConditionType::Execution:
-                orderConditionProto = createExecutionConditionProto(*orderCondition);
-                break;
-            case OrderCondition::OrderConditionType::Volume:
-                orderConditionProto = createVolumeConditionProto(*orderCondition);
-                break;
-            case OrderCondition::OrderConditionType::PercentChange:
-                orderConditionProto = createPercentChangeConditionProto(*orderCondition);
-                break;
+    try {
+        if (order.conditions.size() > 0) {
+            for (std::shared_ptr<OrderCondition> orderCondition : order.conditions) {
+                OrderCondition::OrderConditionType type = orderCondition->type();
+
+                protobuf::OrderCondition orderConditionProto;
+                switch (type) {
+                case OrderCondition::OrderConditionType::Price:
+                    orderConditionProto = createPriceConditionProto(*orderCondition);
+                    break;
+                case OrderCondition::OrderConditionType::Time:
+                    orderConditionProto = createTimeConditionProto(*orderCondition);
+                    break;
+                case OrderCondition::OrderConditionType::Margin:
+                    orderConditionProto = createMarginConditionProto(*orderCondition);
+                    break;
+                case OrderCondition::OrderConditionType::Execution:
+                    orderConditionProto = createExecutionConditionProto(*orderCondition);
+                    break;
+                case OrderCondition::OrderConditionType::Volume:
+                    orderConditionProto = createVolumeConditionProto(*orderCondition);
+                    break;
+                case OrderCondition::OrderConditionType::PercentChange:
+                    orderConditionProto = createPercentChangeConditionProto(*orderCondition);
+                    break;
+                }
+                orderConditionList.push_back(orderConditionProto);
             }
-            orderConditionList.push_back(orderConditionProto);
         }
     }
+    catch (const std::exception& e) {
+        throw new EClientException(ERROR_ENCODING_PROTOBUF, "Error encoding conditions");
+    }
+
     return orderConditionList;
 }
 
@@ -485,4 +494,12 @@ protobuf::CompletedOrdersRequest EClientUtils::createCompletedOrdersRequestProto
     protobuf::CompletedOrdersRequest completedOrdersRequestProto;
     if (apiOnly) completedOrdersRequestProto.set_apionly(apiOnly);
     return completedOrdersRequestProto;
+}
+
+protobuf::ContractDataRequest EClientUtils::createContractDataRequestProto(int reqId, const Contract& contract) {
+    protobuf::ContractDataRequest contractDataRequestProto;
+    if (Utils::isValidValue(reqId)) contractDataRequestProto.set_reqid(reqId);
+    Order order;
+    contractDataRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    return contractDataRequestProto;
 }

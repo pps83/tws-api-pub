@@ -8,10 +8,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.google.protobuf.InvalidProtocolBufferException;
+import com.ib.client.Types.FundAssetType;
+import com.ib.client.Types.FundDistributionPolicyIndicator;
 import com.ib.client.protobuf.ComboLegProto;
+import com.ib.client.protobuf.ContractDetailsProto;
 import com.ib.client.protobuf.ContractProto;
 import com.ib.client.protobuf.DeltaNeutralContractProto;
 import com.ib.client.protobuf.ExecutionProto;
+import com.ib.client.protobuf.IneligibilityReasonProto;
 import com.ib.client.protobuf.OrderAllocationProto;
 import com.ib.client.protobuf.OrderConditionProto;
 import com.ib.client.protobuf.OrderProto;
@@ -37,8 +41,103 @@ public class EDecoderUtils {
         List<ComboLeg> comboLegs = decodeComboLegs(contractProto); 
         if (comboLegs != null && !comboLegs.isEmpty()) contract.comboLegs(comboLegs);
         DeltaNeutralContract deltaNeutralContract = decodeDeltaNeutralContract(contractProto);
-        if (deltaNeutralContract != null) contract.deltaNeutralContract(deltaNeutralContract); 
+        if (deltaNeutralContract != null) contract.deltaNeutralContract(deltaNeutralContract);
+        if (contractProto.hasLastTradeDate()) contract.lastTradeDate(contractProto.getLastTradeDate());
+        if (contractProto.hasPrimaryExch()) contract.primaryExch(contractProto.getPrimaryExch());
         return contract;
+    }
+
+    public static ContractDetails decodeContractDetails(ContractProto.Contract contractProto, ContractDetailsProto.ContractDetails contractDetailsProto, boolean isBond) {
+        ContractDetails contractDetails = new ContractDetails();
+        Contract contract = decodeContract(contractProto);
+        if (contract != null) contractDetails.contract(contract);
+        if (contractDetailsProto.hasMarketName()) contractDetails.marketName(contractDetailsProto.getMarketName());
+        if (contractDetailsProto.hasMinTick()) contractDetails.minTick(Double.parseDouble(contractDetailsProto.getMinTick()));
+        if (contractDetailsProto.hasPriceMagnifier()) contractDetails.priceMagnifier(contractDetailsProto.getPriceMagnifier());
+        if (contractDetailsProto.hasOrderTypes()) contractDetails.orderTypes(contractDetailsProto.getOrderTypes());
+        if (contractDetailsProto.hasValidExchanges()) contractDetails.validExchanges(contractDetailsProto.getValidExchanges());
+        if (contractDetailsProto.hasUnderConId()) contractDetails.underConid(contractDetailsProto.getUnderConId());
+        if (contractDetailsProto.hasLongName()) contractDetails.longName(contractDetailsProto.getLongName());
+        if (contractDetailsProto.hasContractMonth()) contractDetails.contractMonth(contractDetailsProto.getContractMonth());
+        if (contractDetailsProto.hasIndustry()) contractDetails.industry(contractDetailsProto.getIndustry());
+        if (contractDetailsProto.hasCategory()) contractDetails.category(contractDetailsProto.getCategory());
+        if (contractDetailsProto.hasSubcategory()) contractDetails.subcategory(contractDetailsProto.getSubcategory());
+        if (contractDetailsProto.hasTimeZoneId()) contractDetails.timeZoneId(contractDetailsProto.getTimeZoneId());
+        if (contractDetailsProto.hasTradingHours()) contractDetails.tradingHours(contractDetailsProto.getTradingHours());
+        if (contractDetailsProto.hasLiquidHours()) contractDetails.liquidHours(contractDetailsProto.getLiquidHours());
+        if (contractDetailsProto.hasEvRule()) contractDetails.evRule(contractDetailsProto.getEvRule());
+        if (contractDetailsProto.hasEvMultiplier()) contractDetails.evMultiplier(contractDetailsProto.getEvMultiplier());
+
+        if (contractDetailsProto.getSecIdListCount() > 0) {
+            List<TagValue> secIdList = new ArrayList<TagValue>();
+            contractDetailsProto.getSecIdListMap().forEach((k, v) -> secIdList.add(new TagValue(k, v)));
+            contractDetails.secIdList(secIdList);
+        }
+
+        if (contractDetailsProto.hasAggGroup()) contractDetails.aggGroup(contractDetailsProto.getAggGroup());
+        if (contractDetailsProto.hasUnderSymbol()) contractDetails.underSymbol(contractDetailsProto.getUnderSymbol());
+        if (contractDetailsProto.hasUnderSecType()) contractDetails.underSecType(contractDetailsProto.getUnderSecType());
+        if (contractDetailsProto.hasMarketRuleIds()) contractDetails.marketRuleIds(contractDetailsProto.getMarketRuleIds());
+        if (contractDetailsProto.hasRealExpirationDate()) contractDetails.realExpirationDate(contractDetailsProto.getRealExpirationDate());
+        if (contractDetailsProto.hasStockType()) contractDetails.stockType(contractDetailsProto.getStockType());
+        if (contractDetailsProto.hasMinSize()) contractDetails.minSize(Util.stringToDecimal(contractDetailsProto.getMinSize()));
+        if (contractDetailsProto.hasSizeIncrement()) contractDetails.sizeIncrement(Util.stringToDecimal(contractDetailsProto.getSizeIncrement()));
+        if (contractDetailsProto.hasSuggestedSizeIncrement()) contractDetails.suggestedSizeIncrement(Util.stringToDecimal(contractDetailsProto.getSuggestedSizeIncrement()));
+
+        setLastTradeDate(contract.lastTradeDateOrContractMonth(), contractDetails, isBond);
+
+        if (contractDetailsProto.hasCusip()) contractDetails.cusip(contractDetailsProto.getCusip());
+        if (contractDetailsProto.hasRatings()) contractDetails.ratings(contractDetailsProto.getRatings());
+        if (contractDetailsProto.hasDescAppend()) contractDetails.descAppend(contractDetailsProto.getDescAppend());
+        if (contractDetailsProto.hasBondType()) contractDetails.bondType(contractDetailsProto.getBondType());
+        if (contractDetailsProto.hasCoupon()) contractDetails.coupon(contractDetailsProto.getCoupon());
+        if (contractDetailsProto.hasCouponType()) contractDetails.couponType(contractDetailsProto.getCouponType());
+        if (contractDetailsProto.hasCallable()) contractDetails.callable(contractDetailsProto.getCallable());
+        if (contractDetailsProto.hasPuttable()) contractDetails.putable(contractDetailsProto.getPuttable());
+        if (contractDetailsProto.hasConvertible()) contractDetails.convertible(contractDetailsProto.getConvertible());
+        if (contractDetailsProto.hasIssueDate()) contractDetails.issueDate(contractDetailsProto.getIssueDate());
+        if (contractDetailsProto.hasNextOptionDate()) contractDetails.nextOptionDate(contractDetailsProto.getNextOptionDate());
+        if (contractDetailsProto.hasNextOptionType()) contractDetails.nextOptionType(contractDetailsProto.getNextOptionType());
+        if (contractDetailsProto.hasNextOptionPartial()) contractDetails.nextOptionPartial(contractDetailsProto.getNextOptionPartial());
+        if (contractDetailsProto.hasBondNotes()) contractDetails.notes(contractDetailsProto.getBondNotes());
+
+        if (contractDetailsProto.hasFundName()) contractDetails.fundName(contractDetailsProto.getFundName());
+        if (contractDetailsProto.hasFundFamily()) contractDetails.fundFamily(contractDetailsProto.getFundFamily());
+        if (contractDetailsProto.hasFundType()) contractDetails.fundType(contractDetailsProto.getFundType());
+        if (contractDetailsProto.hasFundFrontLoad()) contractDetails.fundFrontLoad(contractDetailsProto.getFundFrontLoad());
+        if (contractDetailsProto.hasFundBackLoad()) contractDetails.fundBackLoad(contractDetailsProto.getFundBackLoad());
+        if (contractDetailsProto.hasFundBackLoadTimeInterval()) contractDetails.fundBackLoadTimeInterval(contractDetailsProto.getFundBackLoadTimeInterval());
+        if (contractDetailsProto.hasFundManagementFee()) contractDetails.fundManagementFee(contractDetailsProto.getFundManagementFee());
+        if (contractDetailsProto.hasFundClosed()) contractDetails.fundClosed(contractDetailsProto.getFundClosed());
+        if (contractDetailsProto.hasFundClosedForNewInvestors()) contractDetails.fundClosedForNewInvestors(contractDetailsProto.getFundClosedForNewInvestors());
+        if (contractDetailsProto.hasFundClosedForNewMoney()) contractDetails.fundClosedForNewMoney(contractDetailsProto.getFundClosedForNewMoney());
+        if (contractDetailsProto.hasFundNotifyAmount()) contractDetails.fundNotifyAmount(contractDetailsProto.getFundNotifyAmount());
+        if (contractDetailsProto.hasFundMinimumInitialPurchase()) contractDetails.fundMinimumInitialPurchase(contractDetailsProto.getFundMinimumInitialPurchase());
+        if (contractDetailsProto.hasFundMinimumSubsequentPurchase()) contractDetails.fundSubsequentMinimumPurchase(contractDetailsProto.getFundMinimumSubsequentPurchase());
+        if (contractDetailsProto.hasFundBlueSkyStates()) contractDetails.fundBlueSkyStates(contractDetailsProto.getFundBlueSkyStates());
+        if (contractDetailsProto.hasFundBlueSkyTerritories()) contractDetails.fundBlueSkyTerritories(contractDetailsProto.getFundBlueSkyTerritories());
+        if (contractDetailsProto.hasFundDistributionPolicyIndicator()) contractDetails.fundDistributionPolicyIndicator(FundDistributionPolicyIndicator.get(contractDetailsProto.getFundDistributionPolicyIndicator()));
+        if (contractDetailsProto.hasFundAssetType()) contractDetails.fundAssetType(FundAssetType.get(contractDetailsProto.getFundAssetType()));
+        
+        List<IneligibilityReason> ineligibilityReasonList = decodeIneligibilityReasonList(contractDetailsProto);
+        if (ineligibilityReasonList != null && !ineligibilityReasonList.isEmpty()) contractDetails.ineligibilityReasonList(ineligibilityReasonList);
+
+        return contractDetails;
+    }
+
+    public static List<IneligibilityReason> decodeIneligibilityReasonList(ContractDetailsProto.ContractDetails contractDetailsProto) {
+        List<IneligibilityReason> ineligibilityReasonList = null;
+        if (contractDetailsProto.getIneligibilityReasonListCount() > 0) {
+            ineligibilityReasonList = new ArrayList<IneligibilityReason>();
+            for (IneligibilityReasonProto.IneligibilityReason ineligibilityReasonProto : contractDetailsProto.getIneligibilityReasonListList()) {
+                IneligibilityReason ineligibilityReason = new IneligibilityReason();
+                if (ineligibilityReasonProto.hasId()) ineligibilityReason.id(ineligibilityReasonProto.getId());
+                if (ineligibilityReasonProto.hasDescription()) ineligibilityReason.description(ineligibilityReasonProto.getDescription());
+                
+                ineligibilityReasonList.add(ineligibilityReason);
+            }
+        }
+        return ineligibilityReasonList;
     }
 
     public static List<ComboLeg> decodeComboLegs(ContractProto.Contract contractProto) {
@@ -116,8 +215,10 @@ public class EDecoderUtils {
         return execution;
     }
     
-    public static Order decodeOrder(ContractProto.Contract contractProto, OrderProto.Order orderProto) throws IOException {
+    public static Order decodeOrder(int orderId, ContractProto.Contract contractProto, OrderProto.Order orderProto) throws IOException {
         Order order = new Order();
+        if (Util.isValidValue(orderId)) order.orderId(orderId);
+        if (orderProto.hasOrderId()) order.orderId(orderProto.getOrderId());
         if (orderProto.hasAction()) order.action(orderProto.getAction());
         if (orderProto.hasTotalQuantity()) order.totalQuantity(Util.stringToDecimal(orderProto.getTotalQuantity()));
         if (orderProto.hasOrderType()) order.orderType(orderProto.getOrderType());
@@ -439,5 +540,24 @@ public class EDecoderUtils {
             }
         }
         return orderAllocations;
+    }
+    
+    public static void setLastTradeDate(String lastTradeDateOrContractMonth, ContractDetails contract, boolean isBond) {
+        if (lastTradeDateOrContractMonth != null) {
+            String[] split = lastTradeDateOrContractMonth.contains("-") ? lastTradeDateOrContractMonth.split("-") : lastTradeDateOrContractMonth.split("\\s+");
+            if (split.length > 0) {
+                if (isBond) {
+                    contract.maturity(split[0]);
+                } else {
+                    contract.contract().lastTradeDateOrContractMonth(split[0]);
+                }
+            }
+            if (split.length > 1) {
+                contract.lastTradeTime(split[1]);
+            }
+            if (isBond && split.length > 2) {
+                contract.timeZoneId(split[2]);
+            }
+        }
     }
 }

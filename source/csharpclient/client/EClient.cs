@@ -1456,6 +1456,12 @@ namespace IBApi
          */
         public void reqContractDetails(int reqId, Contract contract)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestContractData))
+            {
+                reqContractDataProtoBuf(EClientUtils.createContractDataRequestProto(reqId, contract));
+                return;
+            }
+
             if (!CheckConnection()) return;
 
             if ((!IsEmpty(contract.SecIdType) || !IsEmpty(contract.SecId)) && !CheckServerVersion(reqId, MinServerVer.SEC_ID_TYPE, " It does not support secIdType not secId attributes")) return;
@@ -1507,6 +1513,30 @@ namespace IBApi
                     paramsList.AddParameter(contract.SecId);
                 }
                 if (serverVersion >= MinServerVer.MIN_SERVER_VER_BOND_ISSUERID) paramsList.AddParameter(contract.IssuerId);
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCONTRACT);
+        }
+
+        public void reqContractDataProtoBuf(protobuf.ContractDataRequest contractDataRequestProto)
+        {
+            if (contractDataRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = contractDataRequestProto.HasReqId ? contractDataRequestProto.ReqId : int.MaxValue;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestContractData, serverVersion);
+                paramsList.AddParameter(contractDataRequestProto.ToByteArray());
             }
             catch (EClientException e)
             {

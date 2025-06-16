@@ -122,6 +122,9 @@ virtual void errorProtoBuf(const protobuf::ErrorMessage& errorProto) EWRAPPER_VI
 virtual void completedOrderProtoBuf(const protobuf::CompletedOrder& completedOrderProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void completedOrdersEndProtoBuf(const protobuf::CompletedOrdersEnd& completedOrdersEndProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void orderBoundProtoBuf(const protobuf::OrderBound& orderBoundProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void contractDataProtoBuf(const protobuf::ContractData& contractDataProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void bondContractDataProtoBuf(const protobuf::ContractData& contractDataProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void contractDataEndProtoBuf(const protobuf::ContractDataEnd& contractDataEndProto) EWRAPPER_VIRTUAL_IMPL;
 #endif
 
 #undef EWRAPPER_VIRTUAL_IMPL

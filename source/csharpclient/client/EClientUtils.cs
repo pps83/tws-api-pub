@@ -1,6 +1,7 @@
 /* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -207,35 +208,43 @@ namespace IBApi
         public static List<protobuf.OrderCondition> createConditionsProto(Order order) 
         {
             List<protobuf.OrderCondition> orderConditionList = new List<protobuf.OrderCondition>();
-            if (order.Conditions != null && order.Conditions.Count > 0) {
-                foreach (OrderCondition condition in order.Conditions) {
-                    OrderConditionType type = condition.Type;
-                    protobuf.OrderCondition orderConditionProto = null;
-                    switch(type) {
-                        case OrderConditionType.Price:
-                            orderConditionProto = createPriceConditionProto(condition);
-                            break;
-                        case OrderConditionType.Time:
-                            orderConditionProto = createTimeConditionProto(condition);
-                            break;
-                        case OrderConditionType.Margin:
-                            orderConditionProto = createMarginConditionProto(condition);
-                            break;
-                        case OrderConditionType.Execution:
-                            orderConditionProto = createExecutionConditionProto(condition);
-                            break;
-                        case OrderConditionType.Volume:
-                            orderConditionProto = createVolumeConditionProto(condition);
-                            break;
-                        case OrderConditionType.PercentCange:
-                            orderConditionProto = createPercentChangeConditionProto(condition);
-                            break;
-                    }
-                    if (orderConditionProto != null) {
-                        orderConditionList.Add(orderConditionProto);
+            try
+            {
+                if (order.Conditions != null && order.Conditions.Count > 0) {
+                    foreach (OrderCondition condition in order.Conditions) {
+                        OrderConditionType type = condition.Type;
+                        protobuf.OrderCondition orderConditionProto = null;
+                        switch (type) {
+                            case OrderConditionType.Price:
+                                orderConditionProto = createPriceConditionProto(condition);
+                                break;
+                            case OrderConditionType.Time:
+                                orderConditionProto = createTimeConditionProto(condition);
+                                break;
+                            case OrderConditionType.Margin:
+                                orderConditionProto = createMarginConditionProto(condition);
+                                break;
+                            case OrderConditionType.Execution:
+                                orderConditionProto = createExecutionConditionProto(condition);
+                                break;
+                            case OrderConditionType.Volume:
+                                orderConditionProto = createVolumeConditionProto(condition);
+                                break;
+                            case OrderConditionType.PercentCange:
+                                orderConditionProto = createPercentChangeConditionProto(condition);
+                                break;
+                        }
+                        if (orderConditionProto != null) {
+                            orderConditionList.Add(orderConditionProto);
+                        }
                     }
                 }
             }
+            catch (Exception)
+            {
+                throw new EClientException(EClientErrors.ERROR_ENCODING_PROTOBUF, "Error encoding conditions");
+            }
+
             return orderConditionList;
         }
 
@@ -415,7 +424,7 @@ namespace IBApi
             for(int i = 0; i < comboLegs.Count; i++) {
                 ComboLeg comboLeg = comboLegs.ElementAt(i);
                 double perLegPrice = double.MaxValue;
-                if (i < order.OrderComboLegs.Count) {
+                if (order != null && i < order.OrderComboLegs.Count) {
                     perLegPrice = order.OrderComboLegs.ElementAt(i).Price;
                 }
                 protobuf.ComboLeg comboLegProto = createComboLegProto(comboLeg, perLegPrice);
@@ -490,5 +499,15 @@ namespace IBApi
             if (apiOnly) completedOrdersRequestProto.ApiOnly = apiOnly;
             return completedOrdersRequestProto;
         }
+
+        public static protobuf.ContractDataRequest createContractDataRequestProto(int reqId, Contract contract)
+        {
+            protobuf.ContractDataRequest contractDataRequestProto = new protobuf.ContractDataRequest();
+            if (Util.IsValidValue(reqId)) contractDataRequestProto.ReqId = reqId;
+            protobuf.Contract contractProto = createContractProto(contract, null);
+            if (contractProto != null) contractDataRequestProto.Contract = contractProto;
+            return contractDataRequestProto;
+        }
+
     }
 }

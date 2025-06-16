@@ -215,5 +215,8 @@ namespace IBApi
         public virtual void completedOrderProtoBuf(protobuf.CompletedOrder completedOrderProto) { }
         public virtual void completedOrdersEndProtoBuf(protobuf.CompletedOrdersEnd completedOrdersEndProto) { }
         public virtual void orderBoundProtoBuf(protobuf.OrderBound orderBoundProto) { }
+        public virtual void contractDataProtoBuf(protobuf.ContractData contractDataProto) { }
+        public virtual void bondContractDataProtoBuf(protobuf.ContractData contractDataProto) { }
+        public virtual void contractDataEndProtoBuf(protobuf.ContractDataEnd contractDataEndProto) { }
     }
 }

@@ -231,6 +231,7 @@ class Contract final : public ::google::protobuf::Message
     kDescriptionFieldNumber = 15,
     kIssuerIdFieldNumber = 16,
     kComboLegsDescripFieldNumber = 19,
+    kLastTradeDateFieldNumber = 21,
     kDeltaNeutralContractFieldNumber = 17,
     kStrikeFieldNumber = 5,
     kMultiplierFieldNumber = 7,
@@ -492,6 +493,23 @@ class Contract final : public ::google::protobuf::Message
   std::string* _internal_mutable_combolegsdescrip();
 
   public:
+  // optional string lastTradeDate = 21;
+  bool has_lasttradedate() const;
+  void clear_lasttradedate() ;
+  const std::string& lasttradedate() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_lasttradedate(Arg_&& arg, Args_... args);
+  std::string* mutable_lasttradedate();
+  PROTOBUF_NODISCARD std::string* release_lasttradedate();
+  void set_allocated_lasttradedate(std::string* value);
+
+  private:
+  const std::string& _internal_lasttradedate() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_lasttradedate(
+      const std::string& value);
+  std::string* _internal_mutable_lasttradedate();
+
+  public:
   // optional .protobuf.DeltaNeutralContract deltaNeutralContract = 17;
   bool has_deltaneutralcontract() const;
   void clear_deltaneutralcontract() ;
@@ -556,8 +574,8 @@ class Contract final : public ::google::protobuf::Message
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      5, 20, 2,
-      187, 2>
+      5, 21, 2,
+      200, 2>
       _table_;
 
   friend class ::google::protobuf::MessageLite;
@@ -591,6 +609,7 @@ class Contract final : public ::google::protobuf::Message
     ::google::protobuf::internal::ArenaStringPtr description_;
     ::google::protobuf::internal::ArenaStringPtr issuerid_;
     ::google::protobuf::internal::ArenaStringPtr combolegsdescrip_;
+    ::google::protobuf::internal::ArenaStringPtr lasttradedate_;
     ::protobuf::DeltaNeutralContract* deltaneutralcontract_;
     double strike_;
     double multiplier_;
@@ -620,13 +639,13 @@ class Contract final : public ::google::protobuf::Message
 
 // optional int32 conId = 1;
 inline bool Contract::has_conid() const {
-  bool value = (_impl_._has_bits_[0] & 0x00020000u) != 0;
+  bool value = (_impl_._has_bits_[0] & 0x00040000u) != 0;
   return value;
 }
 inline void Contract::clear_conid() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.conid_ = 0;
-  _impl_._has_bits_[0] &= ~0x00020000u;
+  _impl_._has_bits_[0] &= ~0x00040000u;
 }
 inline ::int32_t Contract::conid() const {
   // @@protoc_insertion_point(field_get:protobuf.Contract.conId)
@@ -634,7 +653,7 @@ inline ::int32_t Contract::conid() const {
 }
 inline void Contract::set_conid(::int32_t value) {
   _internal_set_conid(value);
-  _impl_._has_bits_[0] |= 0x00020000u;
+  _impl_._has_bits_[0] |= 0x00040000u;
   // @@protoc_insertion_point(field_set:protobuf.Contract.conId)
 }
 inline ::int32_t Contract::_internal_conid() const {
@@ -855,13 +874,13 @@ inline void Contract::set_allocated_lasttradedateorcontractmonth(std::string* va
 
 // optional double strike = 5;
 inline bool Contract::has_strike() const {
-  bool value = (_impl_._has_bits_[0] & 0x00008000u) != 0;
+  bool value = (_impl_._has_bits_[0] & 0x00010000u) != 0;
   return value;
 }
 inline void Contract::clear_strike() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.strike_ = 0;
-  _impl_._has_bits_[0] &= ~0x00008000u;
+  _impl_._has_bits_[0] &= ~0x00010000u;
 }
 inline double Contract::strike() const {
   // @@protoc_insertion_point(field_get:protobuf.Contract.strike)
@@ -869,7 +888,7 @@ inline double Contract::strike() const {
 }
 inline void Contract::set_strike(double value) {
   _internal_set_strike(value);
-  _impl_._has_bits_[0] |= 0x00008000u;
+  _impl_._has_bits_[0] |= 0x00010000u;
   // @@protoc_insertion_point(field_set:protobuf.Contract.strike)
 }
 inline double Contract::_internal_strike() const {
@@ -952,13 +971,13 @@ inline void Contract::set_allocated_right(std::string* value) {
 
 // optional double multiplier = 7;
 inline bool Contract::has_multiplier() const {
-  bool value = (_impl_._has_bits_[0] & 0x00010000u) != 0;
+  bool value = (_impl_._has_bits_[0] & 0x00020000u) != 0;
   return value;
 }
 inline void Contract::clear_multiplier() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.multiplier_ = 0;
-  _impl_._has_bits_[0] &= ~0x00010000u;
+  _impl_._has_bits_[0] &= ~0x00020000u;
 }
 inline double Contract::multiplier() const {
   // @@protoc_insertion_point(field_get:protobuf.Contract.multiplier)
@@ -966,7 +985,7 @@ inline double Contract::multiplier() const {
 }
 inline void Contract::set_multiplier(double value) {
   _internal_set_multiplier(value);
-  _impl_._has_bits_[0] |= 0x00010000u;
+  _impl_._has_bits_[0] |= 0x00020000u;
   // @@protoc_insertion_point(field_set:protobuf.Contract.multiplier)
 }
 inline double Contract::_internal_multiplier() const {
@@ -1601,7 +1620,7 @@ inline void Contract::set_allocated_issuerid(std::string* value) {
 
 // optional .protobuf.DeltaNeutralContract deltaNeutralContract = 17;
 inline bool Contract::has_deltaneutralcontract() const {
-  bool value = (_impl_._has_bits_[0] & 0x00004000u) != 0;
+  bool value = (_impl_._has_bits_[0] & 0x00008000u) != 0;
   PROTOBUF_ASSUME(!value || _impl_.deltaneutralcontract_ != nullptr);
   return value;
 }
@@ -1621,16 +1640,16 @@ inline void Contract::unsafe_arena_set_allocated_deltaneutralcontract(::protobuf
   }
   _impl_.deltaneutralcontract_ = reinterpret_cast<::protobuf::DeltaNeutralContract*>(value);
   if (value != nullptr) {
-    _impl_._has_bits_[0] |= 0x00004000u;
+    _impl_._has_bits_[0] |= 0x00008000u;
   } else {
-    _impl_._has_bits_[0] &= ~0x00004000u;
+    _impl_._has_bits_[0] &= ~0x00008000u;
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:protobuf.Contract.deltaNeutralContract)
 }
 inline ::protobuf::DeltaNeutralContract* Contract::release_deltaneutralcontract() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  _impl_._has_bits_[0] &= ~0x00004000u;
+  _impl_._has_bits_[0] &= ~0x00008000u;
   ::protobuf::DeltaNeutralContract* released = _impl_.deltaneutralcontract_;
   _impl_.deltaneutralcontract_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -1650,7 +1669,7 @@ inline ::protobuf::DeltaNeutralContract* Contract::unsafe_arena_release_deltaneu
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:protobuf.Contract.deltaNeutralContract)
 
-  _impl_._has_bits_[0] &= ~0x00004000u;
+  _impl_._has_bits_[0] &= ~0x00008000u;
   ::protobuf::DeltaNeutralContract* temp = _impl_.deltaneutralcontract_;
   _impl_.deltaneutralcontract_ = nullptr;
   return temp;
@@ -1664,7 +1683,7 @@ inline ::protobuf::DeltaNeutralContract* Contract::_internal_mutable_deltaneutra
   return _impl_.deltaneutralcontract_;
 }
 inline ::protobuf::DeltaNeutralContract* Contract::mutable_deltaneutralcontract() ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  _impl_._has_bits_[0] |= 0x00004000u;
+  _impl_._has_bits_[0] |= 0x00008000u;
   ::protobuf::DeltaNeutralContract* _msg = _internal_mutable_deltaneutralcontract();
   // @@protoc_insertion_point(field_mutable:protobuf.Contract.deltaNeutralContract)
   return _msg;
@@ -1681,9 +1700,9 @@ inline void Contract::set_allocated_deltaneutralcontract(::protobuf::DeltaNeutra
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    _impl_._has_bits_[0] |= 0x00004000u;
+    _impl_._has_bits_[0] |= 0x00008000u;
   } else {
-    _impl_._has_bits_[0] &= ~0x00004000u;
+    _impl_._has_bits_[0] &= ~0x00008000u;
   }
 
   _impl_.deltaneutralcontract_ = reinterpret_cast<::protobuf::DeltaNeutralContract*>(value);
@@ -1692,13 +1711,13 @@ inline void Contract::set_allocated_deltaneutralcontract(::protobuf::DeltaNeutra
 
 // optional bool includeExpired = 18;
 inline bool Contract::has_includeexpired() const {
-  bool value = (_impl_._has_bits_[0] & 0x00040000u) != 0;
+  bool value = (_impl_._has_bits_[0] & 0x00080000u) != 0;
   return value;
 }
 inline void Contract::clear_includeexpired() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.includeexpired_ = false;
-  _impl_._has_bits_[0] &= ~0x00040000u;
+  _impl_._has_bits_[0] &= ~0x00080000u;
 }
 inline bool Contract::includeexpired() const {
   // @@protoc_insertion_point(field_get:protobuf.Contract.includeExpired)
@@ -1706,7 +1725,7 @@ inline bool Contract::includeexpired() const {
 }
 inline void Contract::set_includeexpired(bool value) {
   _internal_set_includeexpired(value);
-  _impl_._has_bits_[0] |= 0x00040000u;
+  _impl_._has_bits_[0] |= 0x00080000u;
   // @@protoc_insertion_point(field_set:protobuf.Contract.includeExpired)
 }
 inline bool Contract::_internal_includeexpired() const {
@@ -1830,6 +1849,75 @@ inline ::google::protobuf::RepeatedPtrField<::protobuf::ComboLeg>*
 Contract::_internal_mutable_combolegs() {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return &_impl_.combolegs_;
+}
+
+// optional string lastTradeDate = 21;
+inline bool Contract::has_lasttradedate() const {
+  bool value = (_impl_._has_bits_[0] & 0x00004000u) != 0;
+  return value;
+}
+inline void Contract::clear_lasttradedate() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.lasttradedate_.ClearToEmpty();
+  _impl_._has_bits_[0] &= ~0x00004000u;
+}
+inline const std::string& Contract::lasttradedate() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:protobuf.Contract.lastTradeDate)
+  return _internal_lasttradedate();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void Contract::set_lasttradedate(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[0] |= 0x00004000u;
+  _impl_.lasttradedate_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:protobuf.Contract.lastTradeDate)
+}
+inline std::string* Contract::mutable_lasttradedate() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_lasttradedate();
+  // @@protoc_insertion_point(field_mutable:protobuf.Contract.lastTradeDate)
+  return _s;
+}
+inline const std::string& Contract::_internal_lasttradedate() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.lasttradedate_.Get();
+}
+inline void Contract::_internal_set_lasttradedate(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[0] |= 0x00004000u;
+  _impl_.lasttradedate_.Set(value, GetArena());
+}
+inline std::string* Contract::_internal_mutable_lasttradedate() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[0] |= 0x00004000u;
+  return _impl_.lasttradedate_.Mutable( GetArena());
+}
+inline std::string* Contract::release_lasttradedate() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:protobuf.Contract.lastTradeDate)
+  if ((_impl_._has_bits_[0] & 0x00004000u) == 0) {
+    return nullptr;
+  }
+  _impl_._has_bits_[0] &= ~0x00004000u;
+  auto* released = _impl_.lasttradedate_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.lasttradedate_.Set("", GetArena());
+  }
+  return released;
+}
+inline void Contract::set_allocated_lasttradedate(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    _impl_._has_bits_[0] |= 0x00004000u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00004000u;
+  }
+  _impl_.lasttradedate_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.lasttradedate_.IsDefault()) {
+    _impl_.lasttradedate_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:protobuf.Contract.lastTradeDate)
 }
 
 #ifdef __GNUC__

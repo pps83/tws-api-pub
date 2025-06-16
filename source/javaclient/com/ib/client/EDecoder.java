@@ -22,6 +22,8 @@ import com.ib.client.Types.FundDistributionPolicyIndicator;
 import com.ib.client.Types.SecType;
 import com.ib.client.protobuf.CompletedOrderProto;
 import com.ib.client.protobuf.CompletedOrdersEndProto;
+import com.ib.client.protobuf.ContractDataEndProto;
+import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
@@ -208,6 +210,15 @@ class EDecoder implements ObjectInput {
                     break;
                 case ORDER_BOUND:
                     processOrderBoundMsgProtoBuf();
+                    break;
+                case CONTRACT_DATA:
+                    processContractDataMsgProtoBuf();
+                    break;
+                case BOND_CONTRACT_DATA:
+                    processBondContractDataMsgProtoBuf();
+                    break;
+                case CONTRACT_DATA_END:
+                    processContractDataEndMsgProtoBuf();
                     break;
                 default: {
                     m_EWrapper.error( EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.UNKNOWN_ID.code(), EClientErrors.UNKNOWN_ID.msg(), null);
@@ -1036,6 +1047,14 @@ class EDecoder implements ObjectInput {
 		int reqId = readInt();
 		m_EWrapper.contractDetailsEnd(reqId);
 	}
+	
+    private void processContractDataEndMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        ContractDataEndProto.ContractDataEnd contractDataEndProto = ContractDataEndProto.ContractDataEnd.parseFrom(byteArray);
+        m_EWrapper.contractDataEndProtoBuf(contractDataEndProto);
+        int reqId = contractDataEndProto.hasReqId() ? contractDataEndProto.getReqId() : 0;
+        m_EWrapper.contractDetailsEnd(reqId);
+    }
 
 	private void processFundamentalDataMsg() throws IOException {
 		/*int version =*/ readInt();
@@ -1365,6 +1384,24 @@ class EDecoder implements ObjectInput {
 		
 		m_EWrapper.bondContractDetails( reqId, contract);
 	}
+	
+    private void processBondContractDataMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        ContractDataProto.ContractData contractDataProto = ContractDataProto.ContractData.parseFrom(byteArray);
+        m_EWrapper.bondContractDataProtoBuf(contractDataProto);
+
+        int reqId = contractDataProto.hasReqId() ? contractDataProto.getReqId() : 0;
+
+        if (!contractDataProto.hasContract() || !contractDataProto.hasContractDetails()) {
+            return;
+        }
+        // set contract details fields
+        ContractDetails contractDetails = EDecoderUtils.decodeContractDetails(contractDataProto.getContract(), contractDataProto.getContractDetails(), true);
+        
+        m_EWrapper.bondContractDetails(reqId, contractDetails);
+    }
+	
 
 	private void processContractDataMsg() throws IOException {
 		int version = 8;
@@ -1493,6 +1530,23 @@ class EDecoder implements ObjectInput {
 		m_EWrapper.contractDetails( reqId, contract);
 	}
 
+    private void processContractDataMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        ContractDataProto.ContractData contractDataProto = ContractDataProto.ContractData.parseFrom(byteArray);
+        m_EWrapper.contractDataProtoBuf(contractDataProto);
+
+        int reqId = contractDataProto.hasReqId() ? contractDataProto.getReqId() : 0;
+
+        if (!contractDataProto.hasContract() || !contractDataProto.hasContractDetails()) {
+            return;
+        }
+        // set contract details fields
+        ContractDetails contractDetails = EDecoderUtils.decodeContractDetails(contractDataProto.getContract(), contractDataProto.getContractDetails(), false);
+        
+        m_EWrapper.contractDetails(reqId, contractDetails);
+    }
+	
 	private void processScannerDataMsg() throws IOException {
 		int version = readInt();
 		int tickerId = readInt();
@@ -1549,7 +1603,7 @@ class EDecoder implements ObjectInput {
         if (!openOrderProto.hasOrder()) {
             return;
         }
-        Order order  = EDecoderUtils.decodeOrder(openOrderProto.getContract(), openOrderProto.getOrder());
+        Order order = EDecoderUtils.decodeOrder(orderId, openOrderProto.getContract(), openOrderProto.getOrder());
         
         // set order state fields
         if (!openOrderProto.hasOrderState()) {
@@ -2250,7 +2304,7 @@ class EDecoder implements ObjectInput {
         if (!completedOrderProto.hasOrder()) {
             return;
         }
-        Order order  = EDecoderUtils.decodeOrder(completedOrderProto.getContract(), completedOrderProto.getOrder());
+        Order order  = EDecoderUtils.decodeOrder(Integer.MAX_VALUE, completedOrderProto.getContract(), completedOrderProto.getOrder());
         
         // set order state fields
         if (!completedOrderProto.hasOrderState()) {
@@ -2324,22 +2378,7 @@ class EDecoder implements ObjectInput {
 
     private void readLastTradeDate(ContractDetails contract, boolean isBond) throws IOException {
         String lastTradeDateOrContractMonth = readStr();
-        if (lastTradeDateOrContractMonth != null) {
-            String[] split = lastTradeDateOrContractMonth.contains("-") ? lastTradeDateOrContractMonth.split("-") : lastTradeDateOrContractMonth.split("\\s+");
-            if (split.length > 0) {
-                if (isBond) {
-                    contract.maturity(split[0]);
-                } else {
-                    contract.contract().lastTradeDateOrContractMonth(split[0]);
-                }
-            }
-            if (split.length > 1) {
-                contract.lastTradeTime(split[1]);
-            }
-            if (isBond && split.length > 2) {
-                contract.timeZoneId(split[2]);
-            }
-        }
+        EDecoderUtils.setLastTradeDate(lastTradeDateOrContractMonth, contract, isBond);
     }
 
     public String readStr() throws IOException {

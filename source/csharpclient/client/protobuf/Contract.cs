@@ -25,7 +25,7 @@ namespace IBApi.protobuf {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
             "Cg5Db250cmFjdC5wcm90bxIIcHJvdG9idWYaDkNvbWJvTGVnLnByb3RvGhpE",
-            "ZWx0YU5ldXRyYWxDb250cmFjdC5wcm90byLdBgoIQ29udHJhY3QSEgoFY29u",
+            "ZWx0YU5ldXRyYWxDb250cmFjdC5wcm90byKLBwoIQ29udHJhY3QSEgoFY29u",
             "SWQYASABKAVIAIgBARITCgZzeW1ib2wYAiABKAlIAYgBARIUCgdzZWNUeXBl",
             "GAMgASgJSAKIAQESKQocbGFzdFRyYWRlRGF0ZU9yQ29udHJhY3RNb250aBgE",
             "IAEoCUgDiAEBEhMKBnN0cmlrZRgFIAEoAUgEiAEBEhIKBXJpZ2h0GAYgASgJ",
@@ -38,19 +38,20 @@ namespace IBApi.protobuf {
             "Y3QYESABKAsyHi5wcm90b2J1Zi5EZWx0YU5ldXRyYWxDb250cmFjdEgQiAEB",
             "EhsKDmluY2x1ZGVFeHBpcmVkGBIgASgISBGIAQESHQoQY29tYm9MZWdzRGVz",
             "Y3JpcBgTIAEoCUgSiAEBEiUKCWNvbWJvTGVncxgUIAMoCzISLnByb3RvYnVm",
-            "LkNvbWJvTGVnQggKBl9jb25JZEIJCgdfc3ltYm9sQgoKCF9zZWNUeXBlQh8K",
-            "HV9sYXN0VHJhZGVEYXRlT3JDb250cmFjdE1vbnRoQgkKB19zdHJpa2VCCAoG",
-            "X3JpZ2h0Qg0KC19tdWx0aXBsaWVyQgsKCV9leGNoYW5nZUIOCgxfcHJpbWFy",
-            "eUV4Y2hCCwoJX2N1cnJlbmN5Qg4KDF9sb2NhbFN5bWJvbEIPCg1fdHJhZGlu",
-            "Z0NsYXNzQgwKCl9zZWNJZFR5cGVCCAoGX3NlY0lkQg4KDF9kZXNjcmlwdGlv",
-            "bkILCglfaXNzdWVySWRCFwoVX2RlbHRhTmV1dHJhbENvbnRyYWN0QhEKD19p",
-            "bmNsdWRlRXhwaXJlZEITChFfY29tYm9MZWdzRGVzY3JpcEI4ChZjb20uaWIu",
-            "Y2xpZW50LnByb3RvYnVmQg1Db250cmFjdFByb3RvqgIOSUJBcGkucHJvdG9i",
-            "dWZiBnByb3RvMw=="));
+            "LkNvbWJvTGVnEhoKDWxhc3RUcmFkZURhdGUYFSABKAlIE4gBAUIICgZfY29u",
+            "SWRCCQoHX3N5bWJvbEIKCghfc2VjVHlwZUIfCh1fbGFzdFRyYWRlRGF0ZU9y",
+            "Q29udHJhY3RNb250aEIJCgdfc3RyaWtlQggKBl9yaWdodEINCgtfbXVsdGlw",
+            "bGllckILCglfZXhjaGFuZ2VCDgoMX3ByaW1hcnlFeGNoQgsKCV9jdXJyZW5j",
+            "eUIOCgxfbG9jYWxTeW1ib2xCDwoNX3RyYWRpbmdDbGFzc0IMCgpfc2VjSWRU",
+            "eXBlQggKBl9zZWNJZEIOCgxfZGVzY3JpcHRpb25CCwoJX2lzc3VlcklkQhcK",
+            "FV9kZWx0YU5ldXRyYWxDb250cmFjdEIRCg9faW5jbHVkZUV4cGlyZWRCEwoR",
+            "X2NvbWJvTGVnc0Rlc2NyaXBCEAoOX2xhc3RUcmFkZURhdGVCOAoWY29tLmli",
+            "LmNsaWVudC5wcm90b2J1ZkINQ29udHJhY3RQcm90b6oCDklCQXBpLnByb3Rv",
+            "YnVmYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::IBApi.protobuf.ComboLegReflection.Descriptor, global::IBApi.protobuf.DeltaNeutralContractReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::IBApi.protobuf.Contract), global::IBApi.protobuf.Contract.Parser, new[]{ "ConId", "Symbol", "SecType", "LastTradeDateOrContractMonth", "Strike", "Right", "Multiplier", "Exchange", "PrimaryExch", "Currency", "LocalSymbol", "TradingClass", "SecIdType", "SecId", "Description", "IssuerId", "DeltaNeutralContract", "IncludeExpired", "ComboLegsDescrip", "ComboLegs" }, new[]{ "ConId", "Symbol", "SecType", "LastTradeDateOrContractMonth", "Strike", "Right", "Multiplier", "Exchange", "PrimaryExch", "Currency", "LocalSymbol", "TradingClass", "SecIdType", "SecId", "Description", "IssuerId", "DeltaNeutralContract", "IncludeExpired", "ComboLegsDescrip" }, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::IBApi.protobuf.Contract), global::IBApi.protobuf.Contract.Parser, new[]{ "ConId", "Symbol", "SecType", "LastTradeDateOrContractMonth", "Strike", "Right", "Multiplier", "Exchange", "PrimaryExch", "Currency", "LocalSymbol", "TradingClass", "SecIdType", "SecId", "Description", "IssuerId", "DeltaNeutralContract", "IncludeExpired", "ComboLegsDescrip", "ComboLegs", "LastTradeDate" }, new[]{ "ConId", "Symbol", "SecType", "LastTradeDateOrContractMonth", "Strike", "Right", "Multiplier", "Exchange", "PrimaryExch", "Currency", "LocalSymbol", "TradingClass", "SecIdType", "SecId", "Description", "IssuerId", "DeltaNeutralContract", "IncludeExpired", "ComboLegsDescrip", "LastTradeDate" }, null, null, null)
           }));
     }
     #endregion
@@ -114,6 +115,7 @@ namespace IBApi.protobuf {
       includeExpired_ = other.includeExpired_;
       comboLegsDescrip_ = other.comboLegsDescrip_;
       comboLegs_ = other.comboLegs_.Clone();
+      lastTradeDate_ = other.lastTradeDate_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -618,6 +620,32 @@ namespace IBApi.protobuf {
       get { return comboLegs_; }
     }
 
+    /// <summary>Field number for the "lastTradeDate" field.</summary>
+    public const int LastTradeDateFieldNumber = 21;
+    private readonly static string LastTradeDateDefaultValue = "";
+
+    private string lastTradeDate_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string LastTradeDate {
+      get { return lastTradeDate_ ?? LastTradeDateDefaultValue; }
+      set {
+        lastTradeDate_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+    /// <summary>Gets whether the "lastTradeDate" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasLastTradeDate {
+      get { return lastTradeDate_ != null; }
+    }
+    /// <summary>Clears the value of the "lastTradeDate" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearLastTradeDate() {
+      lastTradeDate_ = null;
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -653,6 +681,7 @@ namespace IBApi.protobuf {
       if (IncludeExpired != other.IncludeExpired) return false;
       if (ComboLegsDescrip != other.ComboLegsDescrip) return false;
       if(!comboLegs_.Equals(other.comboLegs_)) return false;
+      if (LastTradeDate != other.LastTradeDate) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -680,6 +709,7 @@ namespace IBApi.protobuf {
       if (HasIncludeExpired) hash ^= IncludeExpired.GetHashCode();
       if (HasComboLegsDescrip) hash ^= ComboLegsDescrip.GetHashCode();
       hash ^= comboLegs_.GetHashCode();
+      if (HasLastTradeDate) hash ^= LastTradeDate.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -775,6 +805,10 @@ namespace IBApi.protobuf {
         output.WriteString(ComboLegsDescrip);
       }
       comboLegs_.WriteTo(output, _repeated_comboLegs_codec);
+      if (HasLastTradeDate) {
+        output.WriteRawTag(170, 1);
+        output.WriteString(LastTradeDate);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -862,6 +896,10 @@ namespace IBApi.protobuf {
         output.WriteString(ComboLegsDescrip);
       }
       comboLegs_.WriteTo(ref output, _repeated_comboLegs_codec);
+      if (HasLastTradeDate) {
+        output.WriteRawTag(170, 1);
+        output.WriteString(LastTradeDate);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -930,6 +968,9 @@ namespace IBApi.protobuf {
         size += 2 + pb::CodedOutputStream.ComputeStringSize(ComboLegsDescrip);
       }
       size += comboLegs_.CalculateSize(_repeated_comboLegs_codec);
+      if (HasLastTradeDate) {
+        size += 2 + pb::CodedOutputStream.ComputeStringSize(LastTradeDate);
+      }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -1003,6 +1044,9 @@ namespace IBApi.protobuf {
         ComboLegsDescrip = other.ComboLegsDescrip;
       }
       comboLegs_.Add(other.comboLegs_);
+      if (other.HasLastTradeDate) {
+        LastTradeDate = other.LastTradeDate;
+      }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -1105,6 +1149,10 @@ namespace IBApi.protobuf {
             comboLegs_.AddEntriesFrom(input, _repeated_comboLegs_codec);
             break;
           }
+          case 170: {
+            LastTradeDate = input.ReadString();
+            break;
+          }
         }
       }
     #endif
@@ -1205,6 +1253,10 @@ namespace IBApi.protobuf {
           }
           case 162: {
             comboLegs_.AddEntriesFrom(ref input, _repeated_comboLegs_codec);
+            break;
+          }
+          case 170: {
+            LastTradeDate = input.ReadString();
             break;
           }
         }

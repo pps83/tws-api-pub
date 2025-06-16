@@ -105,6 +105,15 @@ namespace IBApi
                     case IncomingMessage.OrderBound:
                         OrderBoundEventProtoBuf(len);
                         break;
+                    case IncomingMessage.ContractData:
+                        ContractDataEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.BondContractData:
+                        BondContractDataEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.ContractDataEnd:
+                        ContractDataEndEventProtoBuf(len);
+                        break;
 
                     default:
                         eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
@@ -474,7 +483,7 @@ namespace IBApi
             {
                 return;
             }
-            Order order = EDecoderUtils.decodeOrder(completedOrderProto.Contract, completedOrderProto.Order);
+            Order order = EDecoderUtils.decodeOrder(int.MaxValue, completedOrderProto.Contract, completedOrderProto.Order);
 
             // set order state fields
             if (completedOrderProto.OrderState == null)
@@ -1381,6 +1390,25 @@ namespace IBApi
             eWrapper.bondContractDetails(requestId, contract);
         }
 
+        private void BondContractDataEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.ContractData contractDataProto = protobuf.ContractData.Parser.ParseFrom(byteArray);
+
+            eWrapper.bondContractDataProtoBuf(contractDataProto);
+
+            int reqId = contractDataProto.HasReqId ? contractDataProto.ReqId : 0;
+
+            if (contractDataProto.Contract is null || contractDataProto.ContractDetails is null)
+            {
+                return;
+            }
+            // set contract details fields
+            ContractDetails contractDetails = EDecoderUtils.decodeContractDetails(contractDataProto.Contract, contractDataProto.ContractDetails, true);
+
+            eWrapper.bondContractDetails(reqId, contractDetails);
+        }
+
         private void PortfolioValueEvent()
         {
             var msgVersion = ReadInt();
@@ -1604,7 +1632,7 @@ namespace IBApi
             {
                 return;
             }
-            Order order = EDecoderUtils.decodeOrder(openOrderProto.Contract, openOrderProto.Order);
+            Order order = EDecoderUtils.decodeOrder(orderId, openOrderProto.Contract, openOrderProto.Order);
 
             // set order state fields
             if (openOrderProto.OrderState == null)
@@ -1753,12 +1781,42 @@ namespace IBApi
             eWrapper.contractDetails(requestId, contract);
         }
 
+        private void ContractDataEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.ContractData contractDataProto = protobuf.ContractData.Parser.ParseFrom(byteArray);
+
+            eWrapper.contractDataProtoBuf(contractDataProto);
+
+            int reqId = contractDataProto.HasReqId ? contractDataProto.ReqId : 0;
+
+            if (contractDataProto.Contract is null || contractDataProto.ContractDetails is null)
+            {
+                return;
+            }
+            // set contract details fields
+            ContractDetails contractDetails = EDecoderUtils.decodeContractDetails(contractDataProto.Contract, contractDataProto.ContractDetails, false);
+
+            eWrapper.contractDetails(reqId, contractDetails);
+        }
 
         private void ContractDataEndEvent()
         {
             _ = ReadInt(); //msgVersion
             var requestId = ReadInt();
             eWrapper.contractDetailsEnd(requestId);
+        }
+
+        private void ContractDataEndEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.ContractDataEnd contractDataEndProto = protobuf.ContractDataEnd.Parser.ParseFrom(byteArray);
+
+            eWrapper.contractDataEndProtoBuf(contractDataEndProto);
+
+            int reqId = contractDataEndProto.HasReqId ? contractDataEndProto.ReqId : 0;
+
+            eWrapper.contractDetailsEnd(reqId);
         }
 
         private void ExecutionDataEvent()
@@ -2285,17 +2343,8 @@ namespace IBApi
         private void readLastTradeDate(ContractDetails contract, bool isBond)
         {
             var lastTradeDateOrContractMonth = ReadString();
-            if (lastTradeDateOrContractMonth != null)
-            {
-                var split = lastTradeDateOrContractMonth.Contains("-") ? Regex.Split(lastTradeDateOrContractMonth, "-") : Regex.Split(lastTradeDateOrContractMonth, "\\s+");
-                if (split.Length > 0)
-                {
-                    if (isBond) contract.Maturity = split[0];
-                    else contract.Contract.LastTradeDateOrContractMonth = split[0];
-                }
-                if (split.Length > 1) contract.LastTradeTime = split[1];
-                if (isBond && split.Length > 2) contract.TimeZoneId = split[2];
-            }
+            EDecoderUtils.SetLastTradeDate(lastTradeDateOrContractMonth, contract, isBond);
         }
+
     }
 }

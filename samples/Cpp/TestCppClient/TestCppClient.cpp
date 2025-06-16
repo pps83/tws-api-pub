@@ -2560,4 +2560,7 @@ void TestCppClient::errorProtoBuf(const protobuf::ErrorMessage& errorProto) {}
 void TestCppClient::completedOrderProtoBuf(const protobuf::CompletedOrder& completedOrderProto) {}
 void TestCppClient::completedOrdersEndProtoBuf(const protobuf::CompletedOrdersEnd& completedOrdersEndProto) {}
 void TestCppClient::orderBoundProtoBuf(const protobuf::OrderBound& orderBoundProto) {}
+void TestCppClient::contractDataProtoBuf(const protobuf::ContractData& contractDataProto) {}
+void TestCppClient::bondContractDataProtoBuf(const protobuf::ContractData& contractDataProto) {}
+void TestCppClient::contractDataEndProtoBuf(const protobuf::ContractDataEnd& contractDataEndProto) {}
 #endif

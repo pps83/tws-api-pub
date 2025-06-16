@@ -218,7 +218,7 @@ public class ContractDetails {
         StringBuilder sb = new StringBuilder( m_contract.toString() );
 
         add( sb, "marketName", m_marketName);
-        add( sb, "minTick", m_minTick);
+        add( sb, "minTick", Util.formatDouble(m_minTick));
         add( sb, "priceMagnifier", m_priceMagnifier);
         add( sb, "orderTypes", m_orderTypes);
         add( sb, "validExchanges", m_validExchanges);

@@ -1067,5 +1067,8 @@ namespace Samples
         public virtual void completedOrderProtoBuf(IBApi.protobuf.CompletedOrder completedOrderProto) { }
         public virtual void completedOrdersEndProtoBuf(IBApi.protobuf.CompletedOrdersEnd completedOrdersEndProto) { }
         public virtual void orderBoundProtoBuf(IBApi.protobuf.OrderBound orderBoundProto) { }
+        public virtual void contractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto) { }
+        public virtual void bondContractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto) { }
+        public virtual void contractDataEndProtoBuf(IBApi.protobuf.ContractDataEnd contractDataEndProto) { }
     }
 }

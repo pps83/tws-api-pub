@@ -14,6 +14,7 @@ import com.ib.client.protobuf.AutoOpenOrdersRequestProto;
 import com.ib.client.protobuf.CancelOrderRequestProto;
 import com.ib.client.protobuf.ComboLegProto;
 import com.ib.client.protobuf.CompletedOrdersRequestProto;
+import com.ib.client.protobuf.ContractDataRequestProto;
 import com.ib.client.protobuf.ContractProto;
 import com.ib.client.protobuf.DeltaNeutralContractProto;
 import com.ib.client.protobuf.ExecutionFilterProto;
@@ -248,7 +249,7 @@ public class EClientUtils {
                     }
                 }
             }
-        } catch (InvalidProtocolBufferException e) {
+        } catch (Exception e) {
             throw new EClientException(EClientErrors.ERROR_ENCODING_PROTOBUF, "Error encoding conditions");
         }
         return orderConditionList;
@@ -417,7 +418,7 @@ public class EClientUtils {
         for(int i = 0; i < comboLegs.size(); i++) {
             ComboLeg comboLeg = comboLegs.get(i);
             double perLegPrice = Double.MAX_VALUE;
-            if (i < order.orderComboLegs().size()) {
+            if (order != null && i < order.orderComboLegs().size()) {
                 perLegPrice = order.orderComboLegs().get(i).price();
             }
             ComboLegProto.ComboLeg comboLegProto = createComboLegProto(comboLeg, perLegPrice);
@@ -484,5 +485,12 @@ public class EClientUtils {
         if (apiOnly) completedOrdersRequestBuilder.setApiOnly(apiOnly);
         return completedOrdersRequestBuilder.build();
     }
-
+    
+    public static ContractDataRequestProto.ContractDataRequest createContractDataRequestProto(int reqId, Contract contract) {
+        ContractDataRequestProto.ContractDataRequest.Builder contractDataRequestBuilder = ContractDataRequestProto.ContractDataRequest.newBuilder();
+        if (Util.isValidValue(reqId)) contractDataRequestBuilder.setReqId(reqId);
+        ContractProto.Contract contractProto = createContractProto(contract, null);
+        if (contractProto != null) contractDataRequestBuilder.setContract(contractProto);
+        return contractDataRequestBuilder.build();
+    }
 }
