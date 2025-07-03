@@ -1888,7 +1888,9 @@ void TestCppClient::printSoftDollarTier(const SoftDollarTier& softDollarTier) {
 }
 
 void TestCppClient::printDeltaNeutralContract(DeltaNeutralContract* deltaNeutralContract) {
-	printf("\tDeltaNeutralContract:{conid=%s, delta=%s, price=%s}\n", Utils::intMaxString(deltaNeutralContract->conId).c_str(), Utils::doubleMaxString(deltaNeutralContract->delta).c_str(), Utils::doubleMaxString(deltaNeutralContract->price).c_str());
+	if (deltaNeutralContract != NULL) {
+		printf("\tDeltaNeutralContract:{conid=%s, delta=%s, price=%s}\n", Utils::intMaxString(deltaNeutralContract->conId).c_str(), Utils::doubleMaxString(deltaNeutralContract->delta).c_str(), Utils::doubleMaxString(deltaNeutralContract->price).c_str());
+	}
 }
 
 void TestCppClient::printComboLegs(const Contract::ComboLegListSPtr& comboLegList) {

@@ -288,8 +288,11 @@ namespace Samples
 
         public void printDeltaNeutralContract(DeltaNeutralContract deltaNeutralContract) 
         {
-            Console.WriteLine("\tDeltaNeutralContract: {conid=" + Util.IntMaxString(deltaNeutralContract.ConId) + ", delta=" + Util.DoubleMaxString(deltaNeutralContract.Delta) + 
-                ", price=" + Util.DoubleMaxString(deltaNeutralContract.Price) + "}");
+            if (deltaNeutralContract != null)
+            {
+                Console.WriteLine("\tDeltaNeutralContract: {conid=" + Util.IntMaxString(deltaNeutralContract.ConId) + ", delta=" + Util.DoubleMaxString(deltaNeutralContract.Delta) +
+                    ", price=" + Util.DoubleMaxString(deltaNeutralContract.Price) + "}");
+            }
         }
 
         public void printComboLegs(List<ComboLeg> comboLegList)

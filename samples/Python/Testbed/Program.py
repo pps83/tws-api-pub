@@ -2130,7 +2130,8 @@ class TestApp(TestWrapper, TestClient):
         print("\tSoftDollarTier: {name:", softDollarTier.name, "val:", softDollarTier.val, "displayName:", softDollarTier.displayName, "}");
         
     def printDeltaNeutralContract(self, deltaNeutralContract: DeltaNeutralContract):
-        print("\tDeltaNeutralContract: {conid:", intMaxString(deltaNeutralContract.conId), "delta:", floatMaxString(deltaNeutralContract.delta), "price:" + floatMaxString(deltaNeutralContract.price), "}");
+        if deltaNeutralContract is not None:
+            print("\tDeltaNeutralContract: {conid:", intMaxString(deltaNeutralContract.conId), "delta:", floatMaxString(deltaNeutralContract.delta), "price:" + floatMaxString(deltaNeutralContract.price), "}");
 
     def printComboLegs(self, comboLegList: list[ComboLeg]):
         if comboLegList is not None and comboLegList:

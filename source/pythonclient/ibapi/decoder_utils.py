@@ -87,13 +87,14 @@ def decodeOrderComboLegs(contractProto: ContractProto) -> list[OrderComboLeg]:
 @staticmethod
 def decodeDeltaNeutralContract(contractProto: ContractProto) -> DeltaNeutralContract:
     deltaNeutralContract = None
-    deltaNeutralContractProto = DeltaNeutralContractProto()
-    if contractProto.HasField('deltaNeutralContract'): deltaNeutralContractProto.CopyFrom(contractProto.deltaNeutralContract)
-    if deltaNeutralContractProto is not None: 
-        deltaNeutralContract = DeltaNeutralContract()
-        if (deltaNeutralContractProto.HasField('conId')): deltaNeutralContract.conId = deltaNeutralContractProto.conId
-        if (deltaNeutralContractProto.HasField('delta')): deltaNeutralContract.delta = deltaNeutralContractProto.delta
-        if (deltaNeutralContractProto.HasField('price')): deltaNeutralContract.price = deltaNeutralContractProto.price
+    if contractProto.HasField('deltaNeutralContract'): 
+        deltaNeutralContractProto = DeltaNeutralContractProto()
+        deltaNeutralContractProto.CopyFrom(contractProto.deltaNeutralContract)
+        if deltaNeutralContractProto is not None: 
+            deltaNeutralContract = DeltaNeutralContract()
+            if (deltaNeutralContractProto.HasField('conId')): deltaNeutralContract.conId = deltaNeutralContractProto.conId
+            if (deltaNeutralContractProto.HasField('delta')): deltaNeutralContract.delta = deltaNeutralContractProto.delta
+            if (deltaNeutralContractProto.HasField('price')): deltaNeutralContract.price = deltaNeutralContractProto.price
 
     return deltaNeutralContract
 
