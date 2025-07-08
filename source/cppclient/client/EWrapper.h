@@ -36,6 +36,16 @@
 #include "OrderBound.pb.h"
 #include "ContractData.pb.h"
 #include "ContractDataEnd.pb.h"
+#include "TickPrice.pb.h"
+#include "TickSize.pb.h"
+#include "TickOptionComputation.pb.h"
+#include "TickGeneric.pb.h"
+#include "TickString.pb.h"
+#include "TickSnapshotEnd.pb.h"
+#include "MarketDepth.pb.h"
+#include "MarketDepthL2.pb.h"
+#include "MarketDataType.pb.h"
+#include "TickReqParams.pb.h"
 
 enum TickType { BID_SIZE, BID, ASK, ASK_SIZE, LAST, LAST_SIZE,
 				HIGH, LOW, VOLUME, CLOSE,

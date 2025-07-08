@@ -467,6 +467,10 @@ namespace IBApi
 
         public static protobuf.OrderCancel createOrderCancelProto(OrderCancel orderCancel) 
         {
+            if (orderCancel == null)
+            {
+                return null;
+            }
             protobuf.OrderCancel orderCancelProto = new protobuf.OrderCancel();
             if (!Util.StringIsEmpty(orderCancel.ManualOrderCancelTime)) orderCancelProto.ManualOrderCancelTime = orderCancel.ManualOrderCancelTime;
             if (!Util.StringIsEmpty(orderCancel.ExtOperator)) orderCancelProto.ExtOperator = orderCancel.ExtOperator;
@@ -507,6 +511,63 @@ namespace IBApi
             protobuf.Contract contractProto = createContractProto(contract, null);
             if (contractProto != null) contractDataRequestProto.Contract = contractProto;
             return contractDataRequestProto;
+        }
+
+        public static protobuf.MarketDataRequest createMarketDataRequestProto(int reqId, Contract contract, string genericTickList, bool snapshot, bool regulatorySnapshot, List<TagValue> marketDataOptionsList)
+        {
+            protobuf.MarketDataRequest marketDataRequestProto = new protobuf.MarketDataRequest();
+            if (Util.IsValidValue(reqId)) marketDataRequestProto.ReqId = reqId;
+            protobuf.Contract contractProto = createContractProto(contract, null);
+            if (contractProto != null) marketDataRequestProto.Contract = contractProto;
+            if (!Util.StringIsEmpty(genericTickList)) marketDataRequestProto.GenericTickList = genericTickList;
+            if (snapshot) marketDataRequestProto.Snapshot = snapshot;
+            if (regulatorySnapshot) marketDataRequestProto.RegulatorySnapshot = regulatorySnapshot;
+
+            if (marketDataOptionsList != null && marketDataOptionsList.Any())
+            {
+                Dictionary<string, string> marketDataOptions = marketDataOptionsList.ToDictionary(tagValue => tagValue.Tag, tagValue => tagValue.Value);
+                marketDataRequestProto.MarketDataOptions.Add(marketDataOptions);
+            }
+            return marketDataRequestProto;
+        }
+
+        public static protobuf.MarketDepthRequest createMarketDepthRequestProto(int reqId, Contract contract, int numRows, bool isSmartDepth, List<TagValue> marketDepthOptionsList)
+        {
+            protobuf.MarketDepthRequest marketDepthRequestProto = new protobuf.MarketDepthRequest();
+            if (Util.IsValidValue(reqId)) marketDepthRequestProto.ReqId = reqId;
+            protobuf.Contract contractProto = createContractProto(contract, null);
+            if (contractProto != null) marketDepthRequestProto.Contract = contractProto;
+            if (Util.IsValidValue(numRows)) marketDepthRequestProto.NumRows = numRows;
+            if (isSmartDepth) marketDepthRequestProto.IsSmartDepth = isSmartDepth;
+
+            if (marketDepthOptionsList != null && marketDepthOptionsList.Any())
+            {
+                Dictionary<string, string> marketDepthOptions = marketDepthOptionsList.ToDictionary(tagValue => tagValue.Tag, tagValue => tagValue.Value);
+                marketDepthRequestProto.MarketDepthOptions.Add(marketDepthOptions);
+            }
+            return marketDepthRequestProto;
+        }
+
+        public static protobuf.MarketDataTypeRequest createMarketDataTypeRequestProto(int marketDataType)
+        {
+            protobuf.MarketDataTypeRequest marketDataTypeRequestProto = new protobuf.MarketDataTypeRequest();
+            if (Util.IsValidValue(marketDataType)) marketDataTypeRequestProto.MarketDataType = marketDataType;
+            return marketDataTypeRequestProto;
+        }
+
+        public static protobuf.CancelMarketData createCancelMarketDataProto(int reqId)
+        {
+            protobuf.CancelMarketData cancelMarketDataProto = new protobuf.CancelMarketData();
+            if (Util.IsValidValue(reqId)) cancelMarketDataProto.ReqId = reqId;
+            return cancelMarketDataProto;
+        }
+
+        public static protobuf.CancelMarketDepth createCancelMarketDepthProto(int reqId, bool isSmartDepth)
+        {
+            protobuf.CancelMarketDepth cancelMarketDepthProto = new protobuf.CancelMarketDepth();
+            if (Util.IsValidValue(reqId)) cancelMarketDepthProto.ReqId = reqId;
+            if (isSmartDepth) cancelMarketDepthProto.IsSmartDepth = isSmartDepth;
+            return cancelMarketDepthProto;
         }
 
     }

@@ -273,8 +273,13 @@ int EClient::bufferedSend(const std::string& msg) {
 }
 
 void EClient::reqMktData(TickerId tickerId, const Contract& contract,
-                         const std::string& genericTicks, bool snapshot, bool regulatorySnaphsot, const TagValueListSPtr& mktDataOptions)
+                         const std::string& genericTicks, bool snapshot, bool regulatorySnapshot, const TagValueListSPtr& mktDataOptions)
 {
+    if (useProtoBuf(REQ_MKT_DATA)) {
+        reqMarketDataProtoBuf(EClientUtils::createMarketDataRequestProto(tickerId, contract, genericTicks, snapshot, regulatorySnapshot, mktDataOptions));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -372,7 +377,7 @@ void EClient::reqMktData(TickerId tickerId, const Contract& contract,
         ENCODE_FIELD( snapshot); // srv v35 and above
 
         if (m_serverVersion >= MIN_SERVER_VER_REQ_SMART_COMPONENTS) {
-            ENCODE_FIELD(regulatorySnaphsot);
+            ENCODE_FIELD(regulatorySnapshot);
         }
 
         // send mktDataOptions parameter
@@ -388,8 +393,41 @@ void EClient::reqMktData(TickerId tickerId, const Contract& contract,
     closeAndSend( msg.str());
 }
 
+void EClient::reqMarketDataProtoBuf(const protobuf::MarketDataRequest& marketDataRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = marketDataRequestProto.has_reqid() ? marketDataRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send market data request
+        ENCODE_MSG_ID(REQ_MKT_DATA + PROTOBUF_MSG_ID);
+        marketDataRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::cancelMktData(TickerId tickerId)
 {
+    if (useProtoBuf(CANCEL_MKT_DATA)) {
+        cancelMarketDataProtoBuf(EClientUtils::createCancelMarketDataProto(tickerId));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -409,8 +447,41 @@ void EClient::cancelMktData(TickerId tickerId)
     closeAndSend( msg.str());
 }
 
+void EClient::cancelMarketDataProtoBuf(const protobuf::CancelMarketData& cancelMarketDataProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelMarketDataProto.has_reqid() ? cancelMarketDataProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send cancel market data
+        ENCODE_MSG_ID(CANCEL_MKT_DATA + PROTOBUF_MSG_ID);
+        cancelMarketDataProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::reqMktDepth( TickerId tickerId, const Contract& contract, int numRows, bool isSmartDepth, const TagValueListSPtr& mktDepthOptions)
 {
+    if (useProtoBuf(REQ_MKT_DEPTH)) {
+        reqMarketDepthProtoBuf(EClientUtils::createMarketDepthRequestProto(tickerId, contract, numRows, isSmartDepth, mktDepthOptions));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -487,9 +558,41 @@ void EClient::reqMktDepth( TickerId tickerId, const Contract& contract, int numR
     closeAndSend( msg.str());
 }
 
+void EClient::reqMarketDepthProtoBuf(const protobuf::MarketDepthRequest& marketDepthRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = marketDepthRequestProto.has_reqid() ? marketDepthRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send market depth request
+        ENCODE_MSG_ID(REQ_MKT_DEPTH + PROTOBUF_MSG_ID);
+        marketDepthRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
 
 void EClient::cancelMktDepth( TickerId tickerId, bool isSmartDepth)
 {
+    if (useProtoBuf(CANCEL_MKT_DEPTH)) {
+        cancelMarketDepthProtoBuf(EClientUtils::createCancelMarketDepthProto(tickerId, isSmartDepth));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -517,6 +620,34 @@ void EClient::cancelMktDepth( TickerId tickerId, bool isSmartDepth)
     }
 
     closeAndSend( msg.str());
+}
+
+void EClient::cancelMarketDepthProtoBuf(const protobuf::CancelMarketDepth& cancelMarketDepthProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelMarketDepthProto.has_reqid() ? cancelMarketDepthProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send cancel market depth
+        ENCODE_MSG_ID(CANCEL_MKT_DEPTH + PROTOBUF_MSG_ID);
+        cancelMarketDepthProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
 }
 
 void EClient::reqHistoricalData(TickerId tickerId, const Contract& contract,
@@ -2789,6 +2920,11 @@ void EClient::reqGlobalCancel(const OrderCancel& orderCancel)
 
 void EClient::reqMarketDataType( int marketDataType)
 {
+    if (useProtoBuf(REQ_MARKET_DATA_TYPE)) {
+        reqMarketDataTypeProtoBuf(EClientUtils::createMarketDataTypeRequestProto(marketDataType));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -2811,6 +2947,32 @@ void EClient::reqMarketDataType( int marketDataType)
     ENCODE_FIELD( marketDataType);
 
     closeAndSend( msg.str());
+}
+
+void EClient::reqMarketDataTypeProtoBuf(const protobuf::MarketDataTypeRequest& marketDataTypeRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send market data type request
+        ENCODE_MSG_ID(REQ_MARKET_DATA_TYPE + PROTOBUF_MSG_ID);
+        marketDataTypeRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
 }
 
 void EClient::reqPositions()

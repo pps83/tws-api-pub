@@ -10,4 +10,5 @@ option java_package = "com.ib.client.protobuf";
 option csharp_namespace = "IBApi.protobuf";
 
 message OpenOrdersRequest {
+    // empty
 }

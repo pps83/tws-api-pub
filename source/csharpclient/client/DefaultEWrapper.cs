@@ -218,5 +218,15 @@ namespace IBApi
         public virtual void contractDataProtoBuf(protobuf.ContractData contractDataProto) { }
         public virtual void bondContractDataProtoBuf(protobuf.ContractData contractDataProto) { }
         public virtual void contractDataEndProtoBuf(protobuf.ContractDataEnd contractDataEndProto) { }
+        public virtual void tickPriceProtoBuf(protobuf.TickPrice tickPriceProto) { }
+        public virtual void tickSizeProtoBuf(protobuf.TickSize tickSizeProto) { }
+        public virtual void tickOptionComputationProtoBuf(protobuf.TickOptionComputation tickOptionComputationProto) { }
+        public virtual void tickGenericProtoBuf(protobuf.TickGeneric tickGenericProto) { }
+        public virtual void tickStringProtoBuf(protobuf.TickString tickStringProto) { }
+        public virtual void tickSnapshotEndProtoBuf(protobuf.TickSnapshotEnd tickSnapshotEndProto) { }
+        public virtual void updateMarketDepthProtoBuf(protobuf.MarketDepth marketDepthProto) { }
+        public virtual void updateMarketDepthL2ProtoBuf(protobuf.MarketDepthL2 marketDepthL2Proto) { }
+        public virtual void marketDataTypeProtoBuf(protobuf.MarketDataType marketDataTypeProto) { }
+        public virtual void tickReqParamsProtoBuf(protobuf.TickReqParams tickReqParamsProto) { }
     }
 }

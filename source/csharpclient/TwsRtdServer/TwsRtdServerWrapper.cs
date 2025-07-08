@@ -318,5 +318,15 @@ namespace TwsRtdServer
         public void contractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto) { }
         public void bondContractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto) { }
         public void contractDataEndProtoBuf(IBApi.protobuf.ContractDataEnd contractDataEndProto) { }
+        public void tickPriceProtoBuf(IBApi.protobuf.TickPrice tickPriceProto) { }
+        public void tickSizeProtoBuf(IBApi.protobuf.TickSize tickSizeProto) { }
+        public void tickOptionComputationProtoBuf(IBApi.protobuf.TickOptionComputation tickOptionComputationProto) { }
+        public void tickGenericProtoBuf(IBApi.protobuf.TickGeneric tickGenericProto) { }
+        public void tickStringProtoBuf(IBApi.protobuf.TickString tickStringProto) { }
+        public void tickSnapshotEndProtoBuf(IBApi.protobuf.TickSnapshotEnd tickSnapshotEndProto) { }
+        public void updateMarketDepthProtoBuf(IBApi.protobuf.MarketDepth marketDepthProto) { }
+        public void updateMarketDepthL2ProtoBuf(IBApi.protobuf.MarketDepthL2 marketDepthL2Proto) { }
+        public void marketDataTypeProtoBuf(IBApi.protobuf.MarketDataType marketDataTypeProto) { }
+        public void tickReqParamsProtoBuf(IBApi.protobuf.TickReqParams tickReqParamsProto) { }
     }
 }

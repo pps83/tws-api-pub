@@ -526,7 +526,9 @@ class MarketDataPanel extends JPanel {
 		}
 
 		void onCancelTop() {
-			m_topResultPanel.m_model.removeSelectedRows();
+			if (m_topResultPanel != null) {
+				m_topResultPanel.m_model.removeSelectedRows();
+			}
 		}
 	}
 	

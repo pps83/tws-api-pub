@@ -30,6 +30,10 @@ public final class CompletedOrdersEndProto {
       com.google.protobuf.MessageOrBuilder {
   }
   /**
+   * <pre>
+   * empty
+   * </pre>
+   *
    * Protobuf type {@code protobuf.CompletedOrdersEnd}
    */
   public static final class CompletedOrdersEnd extends
@@ -213,6 +217,10 @@ public final class CompletedOrdersEndProto {
       return builder;
     }
     /**
+     * <pre>
+     * empty
+     * </pre>
+     *
      * Protobuf type {@code protobuf.CompletedOrdersEnd}
      */
     public static final class Builder extends

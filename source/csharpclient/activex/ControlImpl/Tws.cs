@@ -2277,6 +2277,16 @@ namespace TWSLib
         void EWrapper.contractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto) { }
         void EWrapper.bondContractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto) { }
         void EWrapper.contractDataEndProtoBuf(IBApi.protobuf.ContractDataEnd contractDataEndProto) { }
+        void EWrapper.tickPriceProtoBuf(IBApi.protobuf.TickPrice tickPriceProto) { }
+        void EWrapper.tickSizeProtoBuf(IBApi.protobuf.TickSize tickSizeProto) { }
+        void EWrapper.tickOptionComputationProtoBuf(IBApi.protobuf.TickOptionComputation tickOptionComputationProto) { }
+        void EWrapper.tickGenericProtoBuf(IBApi.protobuf.TickGeneric tickGenericProto) { }
+        void EWrapper.tickStringProtoBuf(IBApi.protobuf.TickString tickStringProto) { }
+        void EWrapper.tickSnapshotEndProtoBuf(IBApi.protobuf.TickSnapshotEnd tickSnapshotEndProto) { }
+        void EWrapper.updateMarketDepthProtoBuf(IBApi.protobuf.MarketDepth marketDepthProto) { }
+        void EWrapper.updateMarketDepthL2ProtoBuf(IBApi.protobuf.MarketDepthL2 marketDepthL2Proto) { }
+        void EWrapper.marketDataTypeProtoBuf(IBApi.protobuf.MarketDataType marketDataTypeProto) { }
+        void EWrapper.tickReqParamsProtoBuf(IBApi.protobuf.TickReqParams tickReqParamsProto) { }
         #endregion
 
         List<ComboLeg> comboLegs = new List<ComboLeg>();

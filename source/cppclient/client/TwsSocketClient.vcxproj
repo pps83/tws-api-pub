@@ -260,6 +260,8 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\CancelMarketData.pb.cc" />
+    <ClCompile Include="protobuf\CancelMarketDepth.pb.cc" />
     <ClCompile Include="protobuf\CancelOrderRequest.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
@@ -336,6 +338,13 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\MarketDataRequest.pb.cc" />
+    <ClCompile Include="protobuf\MarketDataType.pb.cc" />
+    <ClCompile Include="protobuf\MarketDataTypeRequest.pb.cc" />
+    <ClCompile Include="protobuf\MarketDepth.pb.cc" />
+    <ClCompile Include="protobuf\MarketDepthData.pb.cc" />
+    <ClCompile Include="protobuf\MarketDepthL2.pb.cc" />
+    <ClCompile Include="protobuf\MarketDepthRequest.pb.cc" />
     <ClCompile Include="protobuf\OpenOrder.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
@@ -384,6 +393,13 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\TickGeneric.pb.cc" />
+    <ClCompile Include="protobuf\TickOptionComputation.pb.cc" />
+    <ClCompile Include="protobuf\TickPrice.pb.cc" />
+    <ClCompile Include="protobuf\TickReqParams.pb.cc" />
+    <ClCompile Include="protobuf\TickSize.pb.cc" />
+    <ClCompile Include="protobuf\TickSnapshotEnd.pb.cc" />
+    <ClCompile Include="protobuf\TickString.pb.cc" />
     <ClCompile Include="SoftDollarTier.cpp" />
     <ClCompile Include="StdAfx.cpp" />
     <ClCompile Include="TimeCondition.cpp" />
@@ -439,6 +455,8 @@
     <ClInclude Include="PriceIncrement.h" />
     <ClInclude Include="protobuf\AllOpenOrdersRequest.pb.h" />
     <ClInclude Include="protobuf\AutoOpenOrdersRequest.pb.h" />
+    <ClInclude Include="protobuf\CancelMarketData.pb.h" />
+    <ClInclude Include="protobuf\CancelMarketDepth.pb.h" />
     <ClInclude Include="protobuf\CancelOrderRequest.pb.h" />
     <ClInclude Include="protobuf\ComboLeg.pb.h" />
     <ClInclude Include="protobuf\CompletedOrder.pb.h" />
@@ -458,6 +476,13 @@
     <ClInclude Include="protobuf\ExecutionRequest.pb.h" />
     <ClInclude Include="protobuf\GlobalCancelRequest.pb.h" />
     <ClInclude Include="protobuf\IneligibilityReason.pb.h" />
+    <ClInclude Include="protobuf\MarketDataRequest.pb.h" />
+    <ClInclude Include="protobuf\MarketDataType.pb.h" />
+    <ClInclude Include="protobuf\MarketDataTypeRequest.pb.h" />
+    <ClInclude Include="protobuf\MarketDepth.pb.h" />
+    <ClInclude Include="protobuf\MarketDepthData.pb.h" />
+    <ClInclude Include="protobuf\MarketDepthL2.pb.h" />
+    <ClInclude Include="protobuf\MarketDepthRequest.pb.h" />
     <ClInclude Include="protobuf\OpenOrder.pb.h" />
     <ClInclude Include="protobuf\OpenOrdersEnd.pb.h" />
     <ClInclude Include="protobuf\OpenOrdersRequest.pb.h" />
@@ -470,6 +495,13 @@
     <ClInclude Include="protobuf\OrderStatus.pb.h" />
     <ClInclude Include="protobuf\PlaceOrderRequest.pb.h" />
     <ClInclude Include="protobuf\SoftDollarTier.pb.h" />
+    <ClInclude Include="protobuf\TickGeneric.pb.h" />
+    <ClInclude Include="protobuf\TickOptionComputation.pb.h" />
+    <ClInclude Include="protobuf\TickPrice.pb.h" />
+    <ClInclude Include="protobuf\TickReqParams.pb.h" />
+    <ClInclude Include="protobuf\TickSize.pb.h" />
+    <ClInclude Include="protobuf\TickSnapshotEnd.pb.h" />
+    <ClInclude Include="protobuf\TickString.pb.h" />
     <ClInclude Include="SoftDollarTier.h" />
     <ClInclude Include="StdAfx.h" />
     <ClInclude Include="CommissionAndFeesReport.h" />

@@ -27,10 +27,21 @@ import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
+import com.ib.client.protobuf.MarketDataTypeProto;
+import com.ib.client.protobuf.MarketDepthDataProto;
+import com.ib.client.protobuf.MarketDepthL2Proto;
+import com.ib.client.protobuf.MarketDepthProto;
 import com.ib.client.protobuf.OpenOrderProto;
 import com.ib.client.protobuf.OpenOrdersEndProto;
 import com.ib.client.protobuf.OrderBoundProto;
 import com.ib.client.protobuf.OrderStatusProto;
+import com.ib.client.protobuf.TickGenericProto;
+import com.ib.client.protobuf.TickOptionComputationProto;
+import com.ib.client.protobuf.TickPriceProto;
+import com.ib.client.protobuf.TickReqParamsProto;
+import com.ib.client.protobuf.TickSizeProto;
+import com.ib.client.protobuf.TickSnapshotEndProto;
+import com.ib.client.protobuf.TickStringProto;
 
 class EDecoder implements ObjectInput {
     // incoming msg id's
@@ -220,6 +231,37 @@ class EDecoder implements ObjectInput {
                 case CONTRACT_DATA_END:
                     processContractDataEndMsgProtoBuf();
                     break;
+                case TICK_PRICE:
+                    processTickPriceMsgProtoBuf();
+                    break;
+                case TICK_SIZE:
+                    processTickSizeMsgProtoBuf();
+                    break;
+                case MARKET_DEPTH:
+                    processMarketDepthMsgProtoBuf();
+                    break;
+                case MARKET_DEPTH_L2:
+                    processMarketDepthL2MsgProtoBuf();
+                    break;
+                case TICK_OPTION_COMPUTATION:
+                    processTickOptionComputationMsgProtoBuf();
+                    break;
+                case TICK_GENERIC:
+                    processTickGenericMsgProtoBuf();
+                    break;
+                case TICK_STRING:
+                    processTickStringMsgProtoBuf();
+                    break;
+                case TICK_SNAPSHOT_END:
+                    processTickSnapshotEndMsgProtoBuf();
+                    break;
+                case MARKET_DATA_TYPE:
+                    processMarketDataTypeMsgProtoBuf();
+                    break;
+                case TICK_REQ_PARAMS:
+                    processTickReqParamsMsgProtoBuf();
+                    break;
+                    
                 default: {
                     m_EWrapper.error( EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.UNKNOWN_ID.code(), EClientErrors.UNKNOWN_ID.msg(), null);
                     return 0;
@@ -994,6 +1036,18 @@ class EDecoder implements ObjectInput {
 
 		m_EWrapper.marketDataType( reqId, marketDataType);
 	}
+	
+    private void processMarketDataTypeMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        MarketDataTypeProto.MarketDataType marketDataTypeProto = MarketDataTypeProto.MarketDataType.parseFrom(byteArray);
+        m_EWrapper.marketDataTypeProtoBuf(marketDataTypeProto);
+
+        int reqId = marketDataTypeProto.hasReqId() ? marketDataTypeProto.getReqId() : EClientErrors.NO_VALID_ID;
+        int marketDataType = marketDataTypeProto.hasMarketDataType() ? marketDataTypeProto.getMarketDataType() : 0;
+
+        m_EWrapper.marketDataType(reqId, marketDataType);
+    }
 
 	private void processTickSnapshotEndMsg() throws IOException {
 		/*int version =*/ readInt();
@@ -1001,6 +1055,17 @@ class EDecoder implements ObjectInput {
 
 		m_EWrapper.tickSnapshotEnd( reqId);
 	}
+
+    private void processTickSnapshotEndMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        TickSnapshotEndProto.TickSnapshotEnd tickSnapshotEndProto = TickSnapshotEndProto.TickSnapshotEnd.parseFrom(byteArray);
+        m_EWrapper.tickSnapshotEndProtoBuf(tickSnapshotEndProto);
+
+        int reqId = tickSnapshotEndProto.hasReqId() ? tickSnapshotEndProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        m_EWrapper.tickSnapshotEnd(reqId);
+    }
 
 	private void processDeltaNeutralValidationMsg() throws IOException {
 		/*int version =*/ readInt();
@@ -1020,7 +1085,7 @@ class EDecoder implements ObjectInput {
         byte[] byteArray = readByteArray();
         ExecutionDetailsEndProto.ExecutionDetailsEnd executionDetailsEndProto = ExecutionDetailsEndProto.ExecutionDetailsEnd.parseFrom(byteArray);
         m_EWrapper.execDetailsEndProtoBuf(executionDetailsEndProto);
-        int reqId = executionDetailsEndProto.hasReqId() ? executionDetailsEndProto.getReqId() : 0;
+        int reqId = executionDetailsEndProto.hasReqId() ? executionDetailsEndProto.getReqId() : EClientErrors.NO_VALID_ID;
         m_EWrapper.execDetailsEnd(reqId);
     }
 
@@ -1052,7 +1117,7 @@ class EDecoder implements ObjectInput {
         byte[] byteArray = readByteArray();
         ContractDataEndProto.ContractDataEnd contractDataEndProto = ContractDataEndProto.ContractDataEnd.parseFrom(byteArray);
         m_EWrapper.contractDataEndProtoBuf(contractDataEndProto);
-        int reqId = contractDataEndProto.hasReqId() ? contractDataEndProto.getReqId() : 0;
+        int reqId = contractDataEndProto.hasReqId() ? contractDataEndProto.getReqId() : EClientErrors.NO_VALID_ID;
         m_EWrapper.contractDetailsEnd(reqId);
     }
 
@@ -1184,6 +1249,29 @@ class EDecoder implements ObjectInput {
 		                operation, side, price, size, isSmartDepth);
 	}
 
+    private void processMarketDepthL2MsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        MarketDepthL2Proto.MarketDepthL2 marketDepthL2Proto = MarketDepthL2Proto.MarketDepthL2.parseFrom(byteArray);
+        m_EWrapper.updateMarketDepthL2ProtoBuf(marketDepthL2Proto);
+
+        int reqId = marketDepthL2Proto.hasReqId() ? marketDepthL2Proto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        if (!marketDepthL2Proto.hasMarketDepthData()) {
+            return;
+        }
+        MarketDepthDataProto.MarketDepthData marketDepthDataProto = marketDepthL2Proto.getMarketDepthData();
+        int position = marketDepthDataProto.hasPosition() ? marketDepthDataProto.getPosition() : 0;
+        String marketMaker = marketDepthDataProto.hasMarketMaker() ? marketDepthDataProto.getMarketMaker() : "";
+        int operation = marketDepthDataProto.hasOperation() ? marketDepthDataProto.getOperation() : 0;
+        int side = marketDepthDataProto.hasSide() ? marketDepthDataProto.getSide() : 0;
+        double price = marketDepthDataProto.hasPrice() ? marketDepthDataProto.getPrice() : 0;
+        Decimal size = marketDepthDataProto.hasSize() ? Util.stringToDecimal(marketDepthDataProto.getSize()) : Decimal.INVALID;
+        boolean isSmartDepth = marketDepthDataProto.hasIsSmartDepth() ? marketDepthDataProto.getIsSmartDepth() : false;
+
+        m_EWrapper.updateMktDepthL2(reqId, position, marketMaker, operation, side, price, size, isSmartDepth);
+    }
+
 	private void processMarketDepthMsg() throws IOException {
 		/*int version =*/ readInt();
 		int id = readInt();
@@ -1198,13 +1286,34 @@ class EDecoder implements ObjectInput {
 		                side, price, size);
 	}
 
+    private void processMarketDepthMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        MarketDepthProto.MarketDepth marketDepthProto = MarketDepthProto.MarketDepth.parseFrom(byteArray);
+        m_EWrapper.updateMarketDepthProtoBuf(marketDepthProto);
+
+        int reqId = marketDepthProto.hasReqId() ? marketDepthProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        if (!marketDepthProto.hasMarketDepthData()) {
+            return;
+        }
+        MarketDepthDataProto.MarketDepthData marketDepthDataProto = marketDepthProto.getMarketDepthData();
+        int position = marketDepthDataProto.hasPosition() ? marketDepthDataProto.getPosition() : 0;
+        int operation = marketDepthDataProto.hasOperation() ? marketDepthDataProto.getOperation() : 0;
+        int side = marketDepthDataProto.hasSide() ? marketDepthDataProto.getSide() : 0;
+        double price = marketDepthDataProto.hasPrice() ? marketDepthDataProto.getPrice() : 0;
+        Decimal size = marketDepthDataProto.hasSize() ? Util.stringToDecimal(marketDepthDataProto.getSize()) : Decimal.INVALID;
+
+        m_EWrapper.updateMktDepth(reqId, position, operation, side, price, size);
+    }
+
     private void processExecutionDataMsgProtoBuf() throws IOException {
         byte[] byteArray = readByteArray();
         ExecutionDetailsProto.ExecutionDetails executionDetailsProto = ExecutionDetailsProto.ExecutionDetails.parseFrom(byteArray);
 
         m_EWrapper.execDetailsProtoBuf(executionDetailsProto);
 
-        int reqId = executionDetailsProto.hasReqId() ? executionDetailsProto.getReqId() : 0;
+        int reqId = executionDetailsProto.hasReqId() ? executionDetailsProto.getReqId() : EClientErrors.NO_VALID_ID;
 
         // set contract fields
         if (!executionDetailsProto.hasContract()) {
@@ -1391,7 +1500,7 @@ class EDecoder implements ObjectInput {
         ContractDataProto.ContractData contractDataProto = ContractDataProto.ContractData.parseFrom(byteArray);
         m_EWrapper.bondContractDataProtoBuf(contractDataProto);
 
-        int reqId = contractDataProto.hasReqId() ? contractDataProto.getReqId() : 0;
+        int reqId = contractDataProto.hasReqId() ? contractDataProto.getReqId() : EClientErrors.NO_VALID_ID;
 
         if (!contractDataProto.hasContract() || !contractDataProto.hasContractDetails()) {
             return;
@@ -1536,7 +1645,7 @@ class EDecoder implements ObjectInput {
         ContractDataProto.ContractData contractDataProto = ContractDataProto.ContractData.parseFrom(byteArray);
         m_EWrapper.contractDataProtoBuf(contractDataProto);
 
-        int reqId = contractDataProto.hasReqId() ? contractDataProto.getReqId() : 0;
+        int reqId = contractDataProto.hasReqId() ? contractDataProto.getReqId() : EClientErrors.NO_VALID_ID;
 
         if (!contractDataProto.hasContract() || !contractDataProto.hasContractDetails()) {
             return;
@@ -1892,6 +2001,19 @@ class EDecoder implements ObjectInput {
 		m_EWrapper.tickString( tickerId, tickType, value);
 	}
 
+    private void processTickStringMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        TickStringProto.TickString tickStringProto = TickStringProto.TickString.parseFrom(byteArray);
+        m_EWrapper.tickStringProtoBuf(tickStringProto);
+
+        int reqId = tickStringProto.hasReqId() ? tickStringProto.getReqId() : EClientErrors.NO_VALID_ID;
+        int tickType = tickStringProto.hasTickType() ? tickStringProto.getTickType() : 0;
+        String value = tickStringProto.hasValue() ? tickStringProto.getValue() : "";
+
+        m_EWrapper.tickString(reqId, tickType, value);
+    }
+
 	private void processTickGenericMsg() throws IOException {
 		/*int version =*/ readInt();
 		int tickerId = readInt();
@@ -1900,6 +2022,19 @@ class EDecoder implements ObjectInput {
 
 		m_EWrapper.tickGeneric( tickerId, tickType, value);
 	}
+
+    private void processTickGenericMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        TickGenericProto.TickGeneric tickGenericProto = TickGenericProto.TickGeneric.parseFrom(byteArray);
+        m_EWrapper.tickGenericProtoBuf(tickGenericProto);
+
+        int reqId = tickGenericProto.hasReqId() ? tickGenericProto.getReqId() : EClientErrors.NO_VALID_ID;
+        int tickType = tickGenericProto.hasTickType() ? tickGenericProto.getTickType() : 0;
+        double value = tickGenericProto.hasValue() ? tickGenericProto.getValue() : 0;
+
+        m_EWrapper.tickGeneric(reqId, tickType, value);
+    }
 
 	private void processTickOptionComputationMsg() throws IOException {
 		int version = m_serverVersion >= EClient.MIN_SERVER_VER_PRICE_BASED_VOLATILITY ? Integer.MAX_VALUE : readInt();
@@ -1956,6 +2091,51 @@ class EDecoder implements ObjectInput {
 
 		m_EWrapper.tickOptionComputation( tickerId, tickType, tickAttrib, impliedVol, delta, optPrice, pvDividend, gamma, vega, theta, undPrice);
 	}
+
+    private void processTickOptionComputationMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        TickOptionComputationProto.TickOptionComputation tickOptionComputationProto = TickOptionComputationProto.TickOptionComputation.parseFrom(byteArray);
+        m_EWrapper.tickOptionComputationProtoBuf(tickOptionComputationProto);
+
+        int reqId = tickOptionComputationProto.hasReqId() ? tickOptionComputationProto.getReqId() : EClientErrors.NO_VALID_ID;
+        int tickType = tickOptionComputationProto.hasTickType() ? tickOptionComputationProto.getTickType() : 0;
+        int tickAttrib = tickOptionComputationProto.hasTickAttrib() ? tickOptionComputationProto.getTickAttrib() : 0;
+        double impliedVol = tickOptionComputationProto.hasImpliedVol() ? tickOptionComputationProto.getImpliedVol() : Double.MAX_VALUE;
+        if (Double.compare(impliedVol, -1) == 0) { // -1 is the "not yet computed" indicator
+            impliedVol = Double.MAX_VALUE;
+        }
+        double delta = tickOptionComputationProto.hasDelta() ? tickOptionComputationProto.getDelta() : Double.MAX_VALUE;
+        if (Double.compare(delta, -2) == 0) { // -2 is the "not yet computed" indicator
+            delta = Double.MAX_VALUE;
+        }
+        double optPrice = tickOptionComputationProto.hasOptPrice() ? tickOptionComputationProto.getOptPrice() : Double.MAX_VALUE;
+        if (Double.compare(optPrice, -1) == 0) { // -1 is the "not yet computed" indicator
+            optPrice = Double.MAX_VALUE;
+        }
+        double pvDividend = tickOptionComputationProto.hasPvDividend() ? tickOptionComputationProto.getPvDividend() : Double.MAX_VALUE;
+        if (Double.compare(pvDividend, -1) == 0) { // -1 is the "not yet computed" indicator
+            pvDividend = Double.MAX_VALUE;
+        }
+        double gamma = tickOptionComputationProto.hasGamma() ? tickOptionComputationProto.getGamma() : Double.MAX_VALUE;
+        if (Double.compare(gamma, -2) == 0) { // -2 is the "not yet computed" indicator
+            gamma = Double.MAX_VALUE;
+        }
+        double vega = tickOptionComputationProto.hasVega() ? tickOptionComputationProto.getVega() : Double.MAX_VALUE;
+        if (Double.compare(vega,  -2) == 0) { // -2 is the "not yet computed" indicator
+            vega = Double.MAX_VALUE;
+        }
+        double theta = tickOptionComputationProto.hasTheta() ? tickOptionComputationProto.getTheta() : Double.MAX_VALUE;
+        if (Double.compare(theta, -2) == 0) { // -2 is the "not yet computed" indicator
+            theta = Double.MAX_VALUE;
+        }
+        double undPrice = tickOptionComputationProto.hasUndPrice() ? tickOptionComputationProto.getUndPrice() : Double.MAX_VALUE;
+        if (Double.compare(undPrice, -1) == 0) { // -1 is the "not yet computed" indicator
+            undPrice = Double.MAX_VALUE;
+        }
+
+        m_EWrapper.tickOptionComputation(reqId, tickType, tickAttrib, impliedVol, delta, optPrice, pvDividend, gamma, vega, theta, undPrice);
+    }
 
 	private void processAccountSummaryEndMsg() throws IOException {
 		/*int version =*/ readInt();
@@ -2014,6 +2194,19 @@ class EDecoder implements ObjectInput {
 
 		m_EWrapper.tickSize( tickerId, tickType, size);
 	}
+
+	private void processTickSizeMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        TickSizeProto.TickSize tickSizeProto = TickSizeProto.TickSize.parseFrom(byteArray);
+        m_EWrapper.tickSizeProtoBuf(tickSizeProto);
+
+        int reqId = tickSizeProto.hasReqId() ? tickSizeProto.getReqId() : EClientErrors.NO_VALID_ID;
+        int tickType = tickSizeProto.hasTickType() ? tickSizeProto.getTickType() : 0;
+        Decimal size = tickSizeProto.hasSize() ? Util.stringToDecimal(tickSizeProto.getSize()) : Decimal.INVALID;
+
+        m_EWrapper.tickSize(reqId, tickType, size);
+    }
 
 	private void processTickPriceMsg() throws IOException {
 		int version = readInt();
@@ -2075,7 +2268,54 @@ class EDecoder implements ObjectInput {
 		    }
 		}
 	}
-    
+
+    private void processTickPriceMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        TickPriceProto.TickPrice tickPriceProto = TickPriceProto.TickPrice.parseFrom(byteArray);
+        m_EWrapper.tickPriceProtoBuf(tickPriceProto);
+
+        int reqId = tickPriceProto.hasReqId() ? tickPriceProto.getReqId() : EClientErrors.NO_VALID_ID;
+        int tickType = tickPriceProto.hasTickType() ? tickPriceProto.getTickType() : 0;
+        double price = tickPriceProto.hasPrice() ? tickPriceProto.getPrice() : 0;
+        Decimal size = tickPriceProto.hasSize() ? Util.stringToDecimal(tickPriceProto.getSize()) : Decimal.INVALID;
+        TickAttrib attribs = new TickAttrib();
+        int attrMask = tickPriceProto.hasAttrMask() ? tickPriceProto.getAttrMask() : 0;
+        BitMask mask = new BitMask(attrMask);
+        attribs.canAutoExecute(mask.get(0));
+        attribs.pastLimit(mask.get(1));
+        attribs.preOpen(mask.get(2));
+
+        m_EWrapper.tickPrice(reqId, tickType, price, attribs);
+
+        final int sizeTickType;
+        switch (tickType) {
+            case 1: // BID
+                sizeTickType = 0 ; // BID_SIZE
+                break ;
+            case 2: // ASK
+                sizeTickType = 3 ; // ASK_SIZE
+                break ;
+            case 4: // LAST
+                sizeTickType = 5 ; // LAST_SIZE
+                break ;
+            case 66: // DELAYED_BID
+                sizeTickType = 69 ; // DELAYED_BID_SIZE
+                break ;
+            case 67: // DELAYED_ASK
+                sizeTickType = 70 ; // DELAYED_ASK_SIZE
+                break ;
+            case 68: // DELAYED_LAST
+                sizeTickType = 71 ; // DELAYED_LAST_SIZE
+                break ;
+            default:
+                sizeTickType = -1; // not a tick
+        }
+        if (sizeTickType != -1) {
+            m_EWrapper.tickSize(reqId, sizeTickType, size);
+        }
+    }
+
     private void processPositionMultiMsg() throws IOException {
         /*int version =*/ readInt();
         int reqId = readInt();
@@ -2149,6 +2389,20 @@ class EDecoder implements ObjectInput {
     	int snapshotPermissions = readInt();
     	
     	m_EWrapper.tickReqParams(tickerId, minTick, bboExchange, snapshotPermissions);
+    }
+
+    private void processTickReqParamsMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        TickReqParamsProto.TickReqParams tickReqParamsProto = TickReqParamsProto.TickReqParams.parseFrom(byteArray);
+        m_EWrapper.tickReqParamsProtoBuf(tickReqParamsProto);
+
+        int reqId = tickReqParamsProto.hasReqId() ? tickReqParamsProto.getReqId() : EClientErrors.NO_VALID_ID;
+        double minTick = tickReqParamsProto.hasMinTick() ? Double.parseDouble(tickReqParamsProto.getMinTick()) : Double.MAX_VALUE;
+        String bboExchange = tickReqParamsProto.hasBboExchange() ? tickReqParamsProto.getBboExchange() : "";
+        int snapshotPermissions = tickReqParamsProto.hasSnapshotPermissions() ? tickReqParamsProto.getSnapshotPermissions() : Integer.MAX_VALUE;
+
+        m_EWrapper.tickReqParams(reqId, minTick, bboExchange, snapshotPermissions);
     }
     
     private void processTickByTickMsg() throws IOException {

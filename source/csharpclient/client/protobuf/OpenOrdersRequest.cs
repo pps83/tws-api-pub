@@ -37,6 +37,9 @@ namespace IBApi.protobuf {
 
   }
   #region Messages
+  /// <summary>
+  /// empty
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class OpenOrdersRequest : pb::IMessage<OpenOrdersRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE

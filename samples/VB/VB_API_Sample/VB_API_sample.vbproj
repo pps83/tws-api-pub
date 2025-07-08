@@ -135,6 +135,16 @@
     </Compile>
     <Compile Include="EventArgs\CurrentTimeInMillisEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\ContractDataEndProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\TickOptionComputationProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\TickGenericProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\TickReqParamsProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\UpdateMarketDepthL2ProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\MarketDataTypeProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\UpdateMarketDepthProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\TickSnapshotEndProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\TickStringProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\TickSizeProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\TickPriceProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\ContractDataProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\CompletedOrdersEndProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\OrderBoundProtoBufEventArgs.vb" />

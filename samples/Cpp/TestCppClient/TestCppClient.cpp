@@ -2565,4 +2565,14 @@ void TestCppClient::orderBoundProtoBuf(const protobuf::OrderBound& orderBoundPro
 void TestCppClient::contractDataProtoBuf(const protobuf::ContractData& contractDataProto) {}
 void TestCppClient::bondContractDataProtoBuf(const protobuf::ContractData& contractDataProto) {}
 void TestCppClient::contractDataEndProtoBuf(const protobuf::ContractDataEnd& contractDataEndProto) {}
+void TestCppClient::tickPriceProtoBuf(const protobuf::TickPrice& tickPriceProto) {}
+void TestCppClient::tickSizeProtoBuf(const protobuf::TickSize& tickSizeProto) {}
+void TestCppClient::tickOptionComputationProtoBuf(const protobuf::TickOptionComputation& tickOptionComputationProto) {}
+void TestCppClient::tickGenericProtoBuf(const protobuf::TickGeneric& tickGenericProto) {}
+void TestCppClient::tickStringProtoBuf(const protobuf::TickString& tickStringProto) {}
+void TestCppClient::tickSnapshotEndProtoBuf(const protobuf::TickSnapshotEnd& tickSnapshotEndProto) {}
+void TestCppClient::updateMarketDepthProtoBuf(const protobuf::MarketDepth& marketDepthProto) {}
+void TestCppClient::updateMarketDepthL2ProtoBuf(const protobuf::MarketDepthL2& marketDepthL2Proto) {}
+void TestCppClient::marketDataTypeProtoBuf(const protobuf::MarketDataType& marketDataTypeProto) {}
+void TestCppClient::tickReqParamsProtoBuf(const protobuf::TickReqParams& tickReqParamnsProto) {}
 #endif

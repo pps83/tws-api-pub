@@ -20,6 +20,11 @@
 #include "OpenOrdersRequest.pb.h"
 #include "CompletedOrdersRequest.pb.h"
 #include "ContractDataRequest.pb.h"
+#include "MarketDataRequest.pb.h"
+#include "MarketDepthRequest.pb.h"
+#include "MarketDataTypeRequest.pb.h"
+#include "CancelMarketData.pb.h"
+#include "CancelMarketDepth.pb.h"
 
 class EClientUtils {
 
@@ -51,6 +56,11 @@ public:
 	static protobuf::OpenOrdersRequest createOpenOrdersRequestProto();
 	static protobuf::CompletedOrdersRequest createCompletedOrdersRequestProto(bool apiOnly);
 	static protobuf::ContractDataRequest createContractDataRequestProto(int reqId, const Contract& contract);
+	static protobuf::MarketDataRequest createMarketDataRequestProto(int reqId, const Contract& contract, const std::string& genericTickList, bool snapshot, bool regulatorySnapshot, const TagValueListSPtr marketDataOptionsList);
+	static protobuf::MarketDepthRequest createMarketDepthRequestProto(int reqId, const Contract& contract, int numRows, bool isSmartDepth, const TagValueListSPtr marketDepthOptionsList);
+	static protobuf::MarketDataTypeRequest createMarketDataTypeRequestProto(int marketDataType);
+	static protobuf::CancelMarketData createCancelMarketDataProto(int reqId);
+	static protobuf::CancelMarketDepth createCancelMarketDepthProto(int reqId, bool isSmartDepth);
 };
 
 #endif

@@ -164,7 +164,8 @@ from ibapi.utils import isAsciiPrintable
 from ibapi.common import PROTOBUF_MSG_ID
 from ibapi.client_utils import createExecutionRequestProto, createPlaceOrderRequestProto, createCancelOrderRequestProto, createGlobalCancelRequestProto
 from ibapi.client_utils import createAllOpenOrdersRequestProto, createAutoOpenOrdersRequestProto, createOpenOrdersRequestProto, createCompletedOrdersRequestProto
-from ibapi.client_utils import createContractDataRequestProto
+from ibapi.client_utils import createContractDataRequestProto, createMarketDataTypeRequestProto
+from ibapi.client_utils import createMarketDataRequestProto, createMarketDepthRequestProto, createCancelMarketDataProto, createCancelMarketDepthProto
 
 from ibapi.protobuf.ComboLeg_pb2 import ComboLeg as ComboLegProto
 from ibapi.protobuf.ExecutionFilter_pb2 import ExecutionFilter as ExecutionFilterProto
@@ -177,6 +178,11 @@ from ibapi.protobuf.AutoOpenOrdersRequest_pb2 import AutoOpenOrdersRequest as Au
 from ibapi.protobuf.OpenOrdersRequest_pb2 import OpenOrdersRequest as OpenOrdersRequestProto
 from ibapi.protobuf.CompletedOrdersRequest_pb2 import CompletedOrdersRequest as CompletedOrdersRequestProto
 from ibapi.protobuf.ContractDataRequest_pb2 import ContractDataRequest as ContractDataRequestProto
+from ibapi.protobuf.MarketDataRequest_pb2 import MarketDataRequest as MarketDataRequestProto
+from ibapi.protobuf.CancelMarketData_pb2 import CancelMarketData as CancelMarketDataProto
+from ibapi.protobuf.MarketDepthRequest_pb2 import MarketDepthRequest as MarketDepthRequestProto
+from ibapi.protobuf.CancelMarketDepth_pb2 import CancelMarketDepth as CancelMarketDepthProto
+from ibapi.protobuf.MarketDataTypeRequest_pb2 import MarketDataTypeRequest as MarketDataTypeRequestProto
 
 # TODO: use pylint
 
@@ -580,6 +586,11 @@ class EClient(object):
         mktDataOptions:TagValueList - For internal use only.
             Use default value XYZ."""
 
+        if (self.useProtoBuf(OUT.REQ_MKT_DATA)):
+            marketDataRequestProto = createMarketDataRequestProto(reqId, contract, genericTickList, snapshot, regulatorySnapshot, mktDataOptions)
+            self.reqMarketDataProtoBuf(marketDataRequestProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -708,12 +719,41 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQMKT.code(), FAIL_SEND_REQMKT.msg() + str(ex))
             return
 
+    def reqMarketDataProtoBuf(self, marketDataRequestProto: MarketDataRequestProto):
+        if marketDataRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = marketDataRequestProto.reqId if marketDataRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = marketDataRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_MKT_DATA + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQMKT.code(), FAIL_SEND_REQMKT.msg() + str(ex))
+            return
+
     def cancelMktData(self, reqId: TickerId):
         """After calling this function, market data for the specified id
         will stop flowing.
 
         reqId: TickerId - The ID that was specified in the call to
             reqMktData()."""
+
+        if (self.useProtoBuf(OUT.CANCEL_MKT_DATA)):
+            cancelMarketDataProto = createCancelMarketDataProto(reqId)
+            self.cancelMarketDataProtoBuf(cancelMarketDataProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -737,6 +777,28 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANMKT.code(), FAIL_SEND_CANMKT.msg() + str(ex))
             return
 
+
+    def cancelMarketDataProtoBuf(self, cancelMarketDataProto: CancelMarketDataProto):
+        if cancelMarketDataProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = cancelMarketDataProto.reqId if cancelMarketDataProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = cancelMarketDataProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.CANCEL_MKT_DATA + PROTOBUF_MSG_ID, serializedString)
+
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANMKT.code(), FAIL_SEND_CANMKT.msg() + str(ex))
+            return
+
     def reqMarketDataType(self, marketDataType: int):
         """The API can receive frozen market data from Trader
         Workstation. Frozen market data is the last data recorded in our system.
@@ -748,6 +810,11 @@ class EClient(object):
 
         marketDataType:int - 1 for real-time streaming market data or 2 for
             frozen market data"""
+
+        if (self.useProtoBuf(OUT.REQ_MARKET_DATA_TYPE)):
+            marketDataTypeRequestProto = createMarketDataTypeRequestProto(marketDataType)
+            self.reqMarketDataTypeProtoBuf(marketDataTypeRequestProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -776,6 +843,25 @@ class EClient(object):
 
             msg = "".join(flds)
             self.sendMsg(OUT.REQ_MARKET_DATA_TYPE, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQMARKETDATATYPE.code(), FAIL_SEND_REQMARKETDATATYPE.msg() + str(ex))
+            return
+
+    def reqMarketDataTypeProtoBuf(self, marketDataTypeRequestProto: MarketDataTypeRequestProto):
+        if marketDataTypeRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = marketDataTypeRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_MARKET_DATA_TYPE + PROTOBUF_MSG_ID, serializedString)
+
         except Exception as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQMARKETDATATYPE.code(), FAIL_SEND_REQMARKETDATATYPE.msg() + str(ex))
             return
@@ -995,11 +1081,11 @@ class EClient(object):
 
             if self.serverVersion() >= MIN_SERVER_VER_LINKING:
                 implVolOptStr = ""
-                tagValuesCount = len(implVolOptions) if implVolOptions else 0
                 if implVolOptions:
-                    for implVolOpt in implVolOptions:
-                        implVolOptStr += str(implVolOpt)
-                flds += [make_field(tagValuesCount), make_field(implVolOptStr)]
+                    raise NotImplementedError("not supported")
+                flds += [
+                    make_field(implVolOptStr)
+                ]
 
             msg = "".join(flds)
             self.sendMsg(OUT.REQ_CALC_IMPLIED_VOLAT, msg)
@@ -1117,11 +1203,11 @@ class EClient(object):
 
             if self.serverVersion() >= MIN_SERVER_VER_LINKING:
                 optPrcOptStr = ""
-                tagValuesCount = len(optPrcOptions) if optPrcOptions else 0
                 if optPrcOptions:
-                    for implVolOpt in optPrcOptions:
-                        optPrcOptStr += str(implVolOpt)
-                flds += [make_field(tagValuesCount), make_field(optPrcOptStr)]
+                    raise NotImplementedError("not supported")
+                flds += [
+                    make_field(optPrcOptStr)
+                ]
 
             msg = "".join(flds)
             self.sendMsg(OUT.REQ_CALC_OPTION_PRICE, msg)
@@ -2260,12 +2346,27 @@ class EClient(object):
             return
 
     def placeOrderProtoBuf(self, placeOrderRequestProto: PlaceOrderRequestProto):
+        if placeOrderRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        orderId = placeOrderRequestProto.orderId if placeOrderRequestProto.HasField('orderId') else 0
+
+        if not self.isConnected():
+            self.wrapper.error(orderId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
         try:
             serializedString = placeOrderRequestProto.SerializeToString()
 
             self.sendMsgProtoBuf(OUT.PLACE_ORDER + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(orderId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
         except Exception as ex:
-            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_ORDER.code(), FAIL_SEND_ORDER.msg() + str(ex))
+            self.wrapper.error(orderId, currentTimeMillis(), FAIL_SEND_ORDER.code(), FAIL_SEND_ORDER.msg() + str(ex))
             return
 
     def cancelOrder(self, orderId: OrderId, orderCancel: OrderCancel):
@@ -2340,12 +2441,27 @@ class EClient(object):
             return
 
     def cancelOrderProtoBuf(self, cancelOrderRequestProto: CancelOrderRequestProto):
+        if cancelOrderRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        orderId = cancelOrderRequestProto.orderId if cancelOrderRequestProto.HasField('orderId') else 0
+
+        if not self.isConnected():
+            self.wrapper.error(orderId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
         try:
             serializedString = cancelOrderRequestProto.SerializeToString()
 
             self.sendMsgProtoBuf(OUT.CANCEL_ORDER + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(orderId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
         except Exception as ex:
-            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_CORDER.code(), FAIL_SEND_CORDER.msg() + str(ex))
+            self.wrapper.error(orderId, currentTimeMillis(), FAIL_SEND_CORDER.code(), FAIL_SEND_CORDER.msg() + str(ex))
             return
 
     def reqOpenOrders(self):
@@ -2380,6 +2496,15 @@ class EClient(object):
             return
 
     def reqOpenOrdersProtoBuf(self, openOrdersRequestProto: OpenOrdersRequestProto):
+        if openOrdersRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
         try:
             serializedString = openOrdersRequestProto.SerializeToString()
 
@@ -2424,6 +2549,15 @@ class EClient(object):
             return
 
     def reqAutoOpenOrdersProtoBuf(self, autoOpenOrdersRequestProto: AutoOpenOrdersRequestProto):
+        if autoOpenOrdersRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
         try:
             serializedString = autoOpenOrdersRequestProto.SerializeToString()
 
@@ -2461,6 +2595,15 @@ class EClient(object):
             return
 
     def reqAllOpenOrdersProtoBuf(self, allOpenOrdersRequestProto: AllOpenOrdersRequestProto):
+        if allOpenOrdersRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
         try:
             serializedString = allOpenOrdersRequestProto.SerializeToString()
 
@@ -2520,10 +2663,23 @@ class EClient(object):
             return
 
     def reqGlobalCancelProtoBuf(self, globalCancelRequestProto: GlobalCancelRequestProto):
+        if globalCancelRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
         try:
             serializedString = globalCancelRequestProto.SerializeToString()
 
             self.sendMsgProtoBuf(OUT.REQ_GLOBAL_CANCEL + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
         except Exception as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQGLOBALCANCEL.code(), FAIL_SEND_REQGLOBALCANCEL.msg() + str(ex))
             return
@@ -3096,12 +3252,27 @@ class EClient(object):
             return
 
     def reqExecutionsProtoBuf(self, executionRequestProto: ExecutionRequestProto):
+        if executionRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = executionRequestProto.reqId if executionRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
         try:
             serializedString = executionRequestProto.SerializeToString()
 
             self.sendMsgProtoBuf(OUT.REQ_EXECUTIONS + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
         except Exception as ex:
-            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_EXEC.code(), FAIL_SEND_EXEC.msg() + str(ex))
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_EXEC.code(), FAIL_SEND_EXEC.msg() + str(ex))
             return
 
     #########################################################################
@@ -3241,12 +3412,27 @@ class EClient(object):
             return
 
     def reqContractDataProtoBuf(self, contractDataRequestProto: ContractDataRequestProto):
+        if contractDataRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = contractDataRequestProto.reqId if contractDataRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
         try:
             serializedString = contractDataRequestProto.SerializeToString()
 
             self.sendMsgProtoBuf(OUT.REQ_CONTRACT_DATA + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
         except Exception as ex:
-            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQCONTRACT.code(), FAIL_SEND_REQCONTRACT.msg() + str(ex))
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQCONTRACT.code(), FAIL_SEND_REQCONTRACT.msg() + str(ex))
             return
 
     #########################################################################
@@ -3302,6 +3488,11 @@ class EClient(object):
         isSmartDepth:bool - specifies SMART depth request
         mktDepthOptions:TagValueList - For internal use only. Use default value
             XYZ."""
+
+        if (self.useProtoBuf(OUT.REQ_MKT_DEPTH)):
+            marketDepthRequestProto = createMarketDepthRequestProto(reqId, contract, numRows, isSmartDepth, mktDepthOptions)
+            self.reqMarketDepthProtoBuf(marketDepthRequestProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -3405,6 +3596,30 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQMKTDEPTH.code(), FAIL_SEND_REQMKTDEPTH.msg() + str(ex))
             return
 
+    def reqMarketDepthProtoBuf(self, marketDepthRequestProto: MarketDepthRequestProto):
+        if marketDepthRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = marketDepthRequestProto.reqId if marketDepthRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = marketDepthRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_MKT_DEPTH + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQMKTDEPTH.code(), FAIL_SEND_REQMKTDEPTH.msg() + str(ex))
+            return
+
     def cancelMktDepth(self, reqId: TickerId, isSmartDepth: bool):
         """After calling this function, market depth data for the specified id
         will stop flowing.
@@ -3412,6 +3627,11 @@ class EClient(object):
         reqId:TickerId - The ID that was specified in the call to
             reqMktDepth().
         isSmartDepth:bool - specifies SMART depth request"""
+
+        if (self.useProtoBuf(OUT.CANCEL_MKT_DEPTH)):
+            cancelMarketDepthProto = createCancelMarketDepthProto(reqId, isSmartDepth)
+            self.cancelMarketDepthProtoBuf(cancelMarketDepthProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -3443,6 +3663,27 @@ class EClient(object):
 
             msg = "".join(flds)
             self.sendMsg(OUT.CANCEL_MKT_DEPTH, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANMKTDEPTH.code(), FAIL_SEND_CANMKTDEPTH.msg() + str(ex))
+            return
+
+    def cancelMarketDepthProtoBuf(self, cancelMarketDepthProto: CancelMarketDepthProto):
+        if cancelMarketDepthProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = cancelMarketDepthProto.reqId if cancelMarketDepthProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = cancelMarketDepthProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.CANCEL_MKT_DEPTH + PROTOBUF_MSG_ID, serializedString)
+
         except Exception as ex:
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANMKTDEPTH.code(), FAIL_SEND_CANMKTDEPTH.msg() + str(ex))
             return
@@ -5035,6 +5276,15 @@ class EClient(object):
             return
 
     def reqCompletedOrdersProtoBuf(self, completedOrdersRequestProto: CompletedOrdersRequestProto):
+        if completedOrdersRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
         try:
             serializedString = completedOrdersRequestProto.SerializeToString()
 

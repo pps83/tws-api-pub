@@ -919,6 +919,45 @@ Namespace Samples
 
         End Sub
 
+        Public Sub tickPriceProtoBuf(tickPriceProto As IBApi.protobuf.TickPrice) Implements IBApi.EWrapper.tickPriceProtoBuf
+
+        End Sub
+
+        Public Sub tickSizeProtoBuf(tickSizeProto As IBApi.protobuf.TickSize) Implements IBApi.EWrapper.tickSizeProtoBuf
+
+        End Sub
+
+        Public Sub tickOptionComputationProtoBuf(tickOptionComputationProto As IBApi.protobuf.TickOptionComputation) Implements IBApi.EWrapper.tickOptionComputationProtoBuf
+
+        End Sub
+
+        Public Sub tickGenericProtoBuf(tickGenericProto As IBApi.protobuf.TickGeneric) Implements IBApi.EWrapper.tickGenericProtoBuf
+
+        End Sub
+
+        Public Sub tickStringProtoBuf(tickStringProto As IBApi.protobuf.TickString) Implements IBApi.EWrapper.tickStringProtoBuf
+
+        End Sub
+
+        Public Sub tickSnapshotEndProtoBuf(tickSnapshotEndProto As IBApi.protobuf.TickSnapshotEnd) Implements IBApi.EWrapper.tickSnapshotEndProtoBuf
+
+        End Sub
+
+        Public Sub updateMarketDepthProtoBuf(marketDepthProto As IBApi.protobuf.MarketDepth) Implements IBApi.EWrapper.updateMarketDepthProtoBuf
+
+        End Sub
+
+        Public Sub updateMarketDepthL2ProtoBuf(marketDepthL2Proto As IBApi.protobuf.MarketDepthL2) Implements IBApi.EWrapper.updateMarketDepthL2ProtoBuf
+
+        End Sub
+
+        Public Sub marketDataTypeProtoBuf(marketDataTypeProto As IBApi.protobuf.MarketDataType) Implements IBApi.EWrapper.marketDataTypeProtoBuf
+
+        End Sub
+
+        Public Sub tickReqParamsProtoBuf(tickReqParamsProto As IBApi.protobuf.TickReqParams) Implements IBApi.EWrapper.tickReqParamsProtoBuf
+
+        End Sub
         '! [protobuf]
 
     End Class

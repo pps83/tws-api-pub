@@ -14,10 +14,20 @@ import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
+import com.ib.client.protobuf.MarketDataTypeProto;
+import com.ib.client.protobuf.MarketDepthL2Proto;
+import com.ib.client.protobuf.MarketDepthProto;
 import com.ib.client.protobuf.OpenOrderProto;
 import com.ib.client.protobuf.OpenOrdersEndProto;
 import com.ib.client.protobuf.OrderBoundProto;
 import com.ib.client.protobuf.OrderStatusProto;
+import com.ib.client.protobuf.TickGenericProto;
+import com.ib.client.protobuf.TickOptionComputationProto;
+import com.ib.client.protobuf.TickPriceProto;
+import com.ib.client.protobuf.TickReqParamsProto;
+import com.ib.client.protobuf.TickSizeProto;
+import com.ib.client.protobuf.TickSnapshotEndProto;
+import com.ib.client.protobuf.TickStringProto;
 
 import java.util.Set;
 
@@ -139,5 +149,15 @@ public interface EWrapper {
     void contractDataProtoBuf(ContractDataProto.ContractData contractDataProto);
     void bondContractDataProtoBuf(ContractDataProto.ContractData contractDataProto);
     void contractDataEndProtoBuf(ContractDataEndProto.ContractDataEnd contractDataEndProto);
+    void tickPriceProtoBuf(TickPriceProto.TickPrice tickPriceProto);
+    void tickSizeProtoBuf(TickSizeProto.TickSize tickSizeProto);
+    void tickOptionComputationProtoBuf(TickOptionComputationProto.TickOptionComputation tickOptionComputationProto);
+    void tickGenericProtoBuf(TickGenericProto.TickGeneric tickGenericProto);
+    void tickStringProtoBuf(TickStringProto.TickString tickStringProto);
+    void tickSnapshotEndProtoBuf(TickSnapshotEndProto.TickSnapshotEnd tickSnapshotEndProto);
+    void updateMarketDepthProtoBuf(MarketDepthProto.MarketDepth marketDepthProto);
+    void updateMarketDepthL2ProtoBuf(MarketDepthL2Proto.MarketDepthL2 marketDepthL2Proto);
+    void marketDataTypeProtoBuf(MarketDataTypeProto.MarketDataType marketDataTypeProto);
+    void tickReqParamsProtoBuf(TickReqParamsProto.TickReqParams tickReqParamsProto);
 }
 

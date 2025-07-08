@@ -11,6 +11,8 @@ import java.util.stream.Collectors;
 import com.google.protobuf.InvalidProtocolBufferException;
 import com.ib.client.protobuf.AllOpenOrdersRequestProto;
 import com.ib.client.protobuf.AutoOpenOrdersRequestProto;
+import com.ib.client.protobuf.CancelMarketDataProto;
+import com.ib.client.protobuf.CancelMarketDepthProto;
 import com.ib.client.protobuf.CancelOrderRequestProto;
 import com.ib.client.protobuf.ComboLegProto;
 import com.ib.client.protobuf.CompletedOrdersRequestProto;
@@ -20,6 +22,9 @@ import com.ib.client.protobuf.DeltaNeutralContractProto;
 import com.ib.client.protobuf.ExecutionFilterProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
 import com.ib.client.protobuf.GlobalCancelRequestProto;
+import com.ib.client.protobuf.MarketDataRequestProto;
+import com.ib.client.protobuf.MarketDataTypeRequestProto;
+import com.ib.client.protobuf.MarketDepthRequestProto;
 import com.ib.client.protobuf.OpenOrdersRequestProto;
 import com.ib.client.protobuf.OrderCancelProto;
 import com.ib.client.protobuf.OrderConditionProto;
@@ -446,7 +451,7 @@ public class EClientUtils {
         if (Util.isValidValue(id)) cancelOrderRequestBuilder.setOrderId(id);
         OrderCancelProto.OrderCancel orderCancelproto = createOrderCancelProto(orderCancel);
         if (orderCancelproto != null) cancelOrderRequestBuilder.setOrderCancel(orderCancelproto);
-        return cancelOrderRequestBuilder .build();
+        return cancelOrderRequestBuilder.build();
     }
 
     public static GlobalCancelRequestProto.GlobalCancelRequest createGlobalCancelRequestProto(OrderCancel orderCancel) {
@@ -457,6 +462,9 @@ public class EClientUtils {
     }
 
     public static OrderCancelProto.OrderCancel createOrderCancelProto(OrderCancel orderCancel) {
+        if (orderCancel == null) {
+            return null;
+        }
         OrderCancelProto.OrderCancel.Builder orderCancelBuilder = OrderCancelProto.OrderCancel.newBuilder();
         if (!Util.StringIsEmpty(orderCancel.manualOrderCancelTime())) orderCancelBuilder.setManualOrderCancelTime(orderCancel.manualOrderCancelTime());
         if (!Util.StringIsEmpty(orderCancel.extOperator())) orderCancelBuilder.setExtOperator(orderCancel.extOperator());
@@ -492,5 +500,54 @@ public class EClientUtils {
         ContractProto.Contract contractProto = createContractProto(contract, null);
         if (contractProto != null) contractDataRequestBuilder.setContract(contractProto);
         return contractDataRequestBuilder.build();
+    }
+
+    public static MarketDataRequestProto.MarketDataRequest createMarketDataRequestProto(int reqId, Contract contract, String genericTickList, boolean snapshot, boolean regulatorySnapshot, List<TagValue> marketDataOptionsList) {
+        MarketDataRequestProto.MarketDataRequest.Builder marketDataRequestBuilder = MarketDataRequestProto.MarketDataRequest.newBuilder();
+        if (Util.isValidValue(reqId)) marketDataRequestBuilder.setReqId(reqId);
+        ContractProto.Contract contractProto = createContractProto(contract, null);
+        if (contractProto != null) marketDataRequestBuilder.setContract(contractProto);
+        if (!Util.StringIsEmpty(genericTickList)) marketDataRequestBuilder.setGenericTickList(genericTickList);
+        if (snapshot) marketDataRequestBuilder.setSnapshot(snapshot);
+        if (regulatorySnapshot) marketDataRequestBuilder.setRegulatorySnapshot(regulatorySnapshot);
+        if (marketDataOptionsList != null && !marketDataOptionsList.isEmpty()) {
+            Map<String, String> marketDataOptions = marketDataOptionsList.stream().collect(Collectors.toMap(e -> e.m_tag, e -> e.m_value)); 
+            marketDataRequestBuilder.putAllMarketDataOptions(marketDataOptions);
+        }
+        return marketDataRequestBuilder.build();
+    }
+
+    public static MarketDepthRequestProto.MarketDepthRequest createMarketDepthRequestProto(int reqId, Contract contract, int numRows, boolean isSmartDepth, List<TagValue> marketDepthOptionsList) {
+        MarketDepthRequestProto.MarketDepthRequest.Builder marketDepthRequestBuilder = MarketDepthRequestProto.MarketDepthRequest.newBuilder();
+        if (Util.isValidValue(reqId)) marketDepthRequestBuilder.setReqId(reqId);
+        ContractProto.Contract contractProto = createContractProto(contract, null);
+        if (contractProto != null) marketDepthRequestBuilder.setContract(contractProto);
+        if (Util.isValidValue(numRows)) marketDepthRequestBuilder.setNumRows(numRows);
+        if (isSmartDepth) marketDepthRequestBuilder.setIsSmartDepth(isSmartDepth);
+        
+        if (marketDepthOptionsList != null && !marketDepthOptionsList.isEmpty()) {
+            Map<String, String> marketDepthOptions = marketDepthOptionsList.stream().collect(Collectors.toMap(e -> e.m_tag, e -> e.m_value)); 
+            marketDepthRequestBuilder.putAllMarketDepthOptions(marketDepthOptions);
+        }
+        return marketDepthRequestBuilder.build();
+    }
+
+    public static MarketDataTypeRequestProto.MarketDataTypeRequest createMarketDataTypeRequestProto(int marketDataType) {
+        MarketDataTypeRequestProto.MarketDataTypeRequest.Builder marketDataTypeRequestBuilder = MarketDataTypeRequestProto.MarketDataTypeRequest.newBuilder();
+        if (Util.isValidValue(marketDataType)) marketDataTypeRequestBuilder.setMarketDataType(marketDataType);
+        return marketDataTypeRequestBuilder.build();
+    }
+
+    public static CancelMarketDataProto.CancelMarketData createCancelMarketDataProto(int reqId) {
+        CancelMarketDataProto.CancelMarketData.Builder cancelMarketDataBuilder = CancelMarketDataProto.CancelMarketData.newBuilder();
+        if (Util.isValidValue(reqId)) cancelMarketDataBuilder.setReqId(reqId);
+        return cancelMarketDataBuilder.build();
+    }
+
+    public static CancelMarketDepthProto.CancelMarketDepth createCancelMarketDepthProto(int reqId, boolean isSmartDepth) {
+        CancelMarketDepthProto.CancelMarketDepth.Builder cancelMarketDepthBuilder = CancelMarketDepthProto.CancelMarketDepth.newBuilder();
+        if (Util.isValidValue(reqId)) cancelMarketDepthBuilder.setReqId(reqId);
+        if (isSmartDepth) cancelMarketDepthBuilder.setIsSmartDepth(isSmartDepth);
+        return cancelMarketDepthBuilder.build();
     }
 }

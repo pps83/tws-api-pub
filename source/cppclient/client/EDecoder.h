@@ -163,13 +163,14 @@ const int MIN_SERVER_VER_ZERO_STRIKE                     = 202;
 const int MIN_SERVER_VER_PROTOBUF_PLACE_ORDER            = 203;
 const int MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER        = 204;
 const int MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA          = 205;
+const int MIN_SERVER_VER_PROTOBUF_MARKET_DATA            = 206;
 
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_PROTOBUF_MARKET_DATA;
 
 
 // incoming msg id's
@@ -398,6 +399,16 @@ class TWSAPIDLLEXP EDecoder
     const char* processContractDataMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processBondContractDataMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processContractDataEndMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processTickPriceMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processTickSizeMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processTickStringMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processTickGenericMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processTickOptionComputationMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processTickSnapshotEndMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processMarketDataTypeMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processMarketDepthMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processMarketDepthL2MsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processTickReqParamsMsgProtoBuf(const char* ptr, const char* endPtr);
 
     int processConnectAck(const char*& beginPtr, const char* endPtr);
 

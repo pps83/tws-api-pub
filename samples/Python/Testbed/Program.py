@@ -47,6 +47,21 @@ from ibapi.protobuf.ExecutionDetails_pb2 import ExecutionDetails as ExecutionDet
 from ibapi.protobuf.ExecutionDetailsEnd_pb2 import ExecutionDetailsEnd as ExecutionDetailsEndProto
 from ibapi.protobuf.ExecutionRequest_pb2 import ExecutionRequest as ExecutionRequestProto
 from ibapi.protobuf.ExecutionFilter_pb2 import ExecutionFilter as ExecutionFilterProto
+from ibapi.protobuf.CompletedOrder_pb2 import CompletedOrder as CompletedOrderProto
+from ibapi.protobuf.CompletedOrdersEnd_pb2 import CompletedOrdersEnd as CompletedOrdersEndProto
+from ibapi.protobuf.OrderBound_pb2 import OrderBound as OrderBoundProto
+from ibapi.protobuf.ContractData_pb2 import ContractData as ContractDataProto
+from ibapi.protobuf.ContractDataEnd_pb2 import ContractDataEnd as ContractDataEndProto
+from ibapi.protobuf.TickPrice_pb2 import TickPrice as TickPriceProto
+from ibapi.protobuf.TickSize_pb2 import TickSize as TickSizeProto
+from ibapi.protobuf.TickOptionComputation_pb2 import TickOptionComputation as TickOptionComputationProto
+from ibapi.protobuf.TickGeneric_pb2 import TickGeneric as TickGenericProto
+from ibapi.protobuf.TickString_pb2 import TickString as TickStringProto
+from ibapi.protobuf.TickSnapshotEnd_pb2 import TickSnapshotEnd as TickSnapshotEndProto
+from ibapi.protobuf.MarketDepth_pb2 import MarketDepth as MarketDepthProto
+from ibapi.protobuf.MarketDepthL2_pb2 import MarketDepthL2 as MarketDepthL2Proto
+from ibapi.protobuf.MarketDataType_pb2 import MarketDataType as MarketDataTypeProto
+from ibapi.protobuf.TickReqParams_pb2 import TickReqParams as TickReqParamsProto
 
 def SetupLogger():
     if not os.path.exists("log"):
@@ -2189,6 +2204,118 @@ class TestApp(TestWrapper, TestClient):
         super().executionDetailsEndProtoBuf(executionDetailsEndProto)
         print("ExecutionDetailsEndProtoBuf")
     # ! [executiondetailsend_protobuf]
+
+    # ! [completedorder_protobuf]
+    @iswrapper
+    def completedOrderProtoBuf(self, completedOrderProto: CompletedOrderProto):
+        super().completedOrderProtoBuf(completedOrderProto)
+        print("CompletedOrderProtoBuf")
+    # ! [completedorder_protobuf]
+
+    # ! [completedordersend_protobuf]
+    @iswrapper
+    def completedOrdersEndProtoBuf(self, completedOrdersEndProto: CompletedOrdersEndProto):
+        super().completedOrdersEndProtoBuf(completedOrdersEndProto)
+        print("CompletedOrdersEndProtoBuf")
+    # ! [completedordersend_protobuf]
+
+    # ! [orderbound_protobuf]
+    @iswrapper
+    def orderBoundProtoBuf(self, orderBoundProto: OrderBoundProto):
+        super().orderBoundProtoBuf(orderBoundProto)
+        print("OrderBoundProtoBuf")
+    # ! [orderbound_protobuf]
+
+    # ! [contractdata_protobuf]
+    @iswrapper
+    def contractDataProtoBuf(self, contractDataProto: ContractDataProto):
+        super().contractDataProtoBuf(contractDataProto)
+        print("ContractDataProtoBuf")
+    # ! [contractdata_protobuf]
+
+    # ! [bondcontractdata_protobuf]
+    @iswrapper
+    def bondContractDataProtoBuf(self, contractDataProto: ContractDataProto):
+        super().bondContractDataProtoBuf(contractDataProto)
+        print("BondContractDataProtoBuf")
+    # ! [bondcontractdata_protobuf]
+
+    # ! [contractdataend_protobuf]
+    @iswrapper
+    def contractDataEndProtoBuf(self, contractDataEndProto: ContractDataEndProto):
+        super().contractDataEndProtoBuf(contractDataEndProto)
+        print("ContractDataEndProtoBuf")
+    # ! [contractdataend_protobuf]
+
+    # ! [tickprice_protobuf]
+    @iswrapper
+    def tickPriceProtoBuf(self, tickPriceProto: TickPriceProto):
+        super().tickPriceProtoBuf(tickPriceProto)
+        print("TickPriceProtoBuf")
+    # ! [tickprice_protobuf]
+
+    # ! [ticksize_protobuf]
+    @iswrapper
+    def tickSizeProtoBuf(self, tickSizeProto: TickSizeProto):
+        super().tickSizeProtoBuf(tickSizeProto)
+        print("TickSizeProtoBuf")
+    # ! [ticksize_protobuf]
+
+    # ! [tickoptioncomputation_protobuf]
+    @iswrapper
+    def tickOptionComputationProtoBuf(self, tickOptionComputationProto: TickOptionComputationProto):
+        super().tickOptionComputationProtoBuf(tickOptionComputationProto)
+        print("TickOptionComputationProtoBuf")
+    # ! [tickoptioncomputation_protobuf]
+
+    # ! [tickgeneric_protobuf]
+    @iswrapper
+    def tickGenericProtoBuf(self, tickGenericProto: TickGenericProto):
+        super().tickGenericProtoBuf(tickGenericProto)
+        print("TickGenericProtoBuf")
+    # ! [tickgeneric_protobuf]
+
+    # ! [tickstring_protobuf]
+    @iswrapper
+    def tickStringProtoBuf(self, tickStringProto: TickStringProto):
+        super().tickStringProtoBuf(tickStringProto)
+        print("TickStringProtoBuf")
+    # ! [tickstring_protobuf]
+
+    # ! [ticksnapshotend_protobuf]
+    @iswrapper
+    def tickSnapshotEndProtoBuf(self, tickSnapshotEndProto: TickSnapshotEndProto):
+        super().tickSnapshotEndProtoBuf(tickSnapshotEndProto)
+        print("TickSnapshotEndProtoBuf")
+    # ! [ticksnapshotend_protobuf]
+
+    # ! [updatemarketdepth_protobuf]
+    @iswrapper
+    def updateMarketDepthProtoBuf(self, marketDepthProto: MarketDepthProto):
+        super().updateMarketDepthProtoBuf(marketDepthProto)
+        print("UpdateMarketDepthProtoBuf")
+    # ! [updatemarketdepth_protobuf]
+
+    # ! [updatemarketdepthl2_protobuf]
+    @iswrapper
+    def updateMarketDepthL2ProtoBuf(self, marketDepthL2Proto: MarketDepthL2Proto):
+        super().updateMarketDepthL2ProtoBuf(marketDepthL2Proto)
+        print("UpdateMarketDepthL2ProtoBuf")
+    # ! [updatemarketdepthl2_protobuf]
+
+    # ! [updatemarketdatatype_protobuf]
+    @iswrapper
+    def updateMarketDataTypeProtoBuf(self, marketDataTypeProto: MarketDataTypeProto):
+        super().updateMarketDataTypeProtoBuf(marketDataTypeProto)
+        print("UpdateMarketDataTypeProtoBuf")
+    # ! [updatemarketdatatype_protobuf]
+
+    # ! [tickreqparams_protobuf]
+    @iswrapper
+    def tickReqParamsProtoBuf(self, tickReqParamsProto: TickReqParamsProto):
+        super().tickReqParamsProtoBuf(tickReqParamsProto)
+        print("TickReqParamsProtoBuf")
+    # ! [tickreqparams_protobuf]
 
 def main():
     SetupLogger()

@@ -61,7 +61,16 @@ from ibapi.protobuf.CompletedOrdersEnd_pb2 import CompletedOrdersEnd as Complete
 from ibapi.protobuf.OrderBound_pb2 import OrderBound as OrderBoundProto
 from ibapi.protobuf.ContractData_pb2 import ContractData as ContractDataProto
 from ibapi.protobuf.ContractDataEnd_pb2 import ContractDataEnd as ContractDataEndProto
-
+from ibapi.protobuf.TickPrice_pb2 import TickPrice as TickPriceProto
+from ibapi.protobuf.TickSize_pb2 import TickSize as TickSizeProto
+from ibapi.protobuf.TickOptionComputation_pb2 import TickOptionComputation as TickOptionComputationProto
+from ibapi.protobuf.TickGeneric_pb2 import TickGeneric as TickGenericProto
+from ibapi.protobuf.TickString_pb2 import TickString as TickStringProto
+from ibapi.protobuf.TickSnapshotEnd_pb2 import TickSnapshotEnd as TickSnapshotEndProto
+from ibapi.protobuf.MarketDepth_pb2 import MarketDepth as MarketDepthProto
+from ibapi.protobuf.MarketDepthL2_pb2 import MarketDepthL2 as MarketDepthL2Proto
+from ibapi.protobuf.MarketDataType_pb2 import MarketDataType as MarketDataTypeProto
+from ibapi.protobuf.TickReqParams_pb2 import TickReqParams as TickReqParamsProto
 
 logger = logging.getLogger(__name__)
 
@@ -905,4 +914,34 @@ class EWrapper:
         logAnswer(current_fn_name(), vars())
 
     def contractDataEndProtoBuf(self, contractDataEndProto: ContractDataEndProto):
+        logAnswer(current_fn_name(), vars())
+
+    def tickPriceProtoBuf(self, tickPriceProto: TickPriceProto):
+        logAnswer(current_fn_name(), vars())
+
+    def tickSizeProtoBuf(self, tickSizeProto: TickSizeProto):
+        logAnswer(current_fn_name(), vars())
+
+    def tickOptionComputationProtoBuf(self, tickOptionComputationProto: TickOptionComputationProto):
+        logAnswer(current_fn_name(), vars())
+
+    def tickGenericProtoBuf(self, tickGenericProto: TickGenericProto):
+        logAnswer(current_fn_name(), vars())
+
+    def tickStringProtoBuf(self, tickStringProto: TickStringProto):
+        logAnswer(current_fn_name(), vars())
+
+    def tickSnapshotEndProtoBuf(self, tickSnapshotEndProto: TickSnapshotEndProto):
+        logAnswer(current_fn_name(), vars())
+
+    def updateMarketDepthProtoBuf(self, marketDepthProto: MarketDepthProto):
+        logAnswer(current_fn_name(), vars())
+
+    def updateMarketDepthL2ProtoBuf(self, marketDepthL2Proto: MarketDepthL2Proto):
+        logAnswer(current_fn_name(), vars())
+
+    def updateMarketDataTypeProtoBuf(self, marketDataTypeProto: MarketDataTypeProto):
+        logAnswer(current_fn_name(), vars())
+
+    def tickReqParamsProtoBuf(self, tickReqParamsProto: TickReqParamsProto):
         logAnswer(current_fn_name(), vars())

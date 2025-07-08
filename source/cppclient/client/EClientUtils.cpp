@@ -503,3 +503,53 @@ protobuf::ContractDataRequest EClientUtils::createContractDataRequestProto(int r
     contractDataRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
     return contractDataRequestProto;
 }
+
+protobuf::MarketDataRequest EClientUtils::createMarketDataRequestProto(int reqId, const Contract& contract, const std::string& genericTickList, bool snapshot, bool regulatorySnapshot, const TagValueListSPtr marketDataOptionsList) {
+    protobuf::MarketDataRequest marketDataRequestProto;
+    if (Utils::isValidValue(reqId)) marketDataRequestProto.set_reqid(reqId);
+    Order order;
+    marketDataRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    if (!Utils::stringIsEmpty(genericTickList)) marketDataRequestProto.set_genericticklist(genericTickList);
+    if (snapshot) marketDataRequestProto.set_snapshot(snapshot);
+    if (regulatorySnapshot) marketDataRequestProto.set_regulatorysnapshot(regulatorySnapshot);
+
+    std::map<std::string, std::string> marketDataOptionsMap = createStringStringMap(marketDataOptionsList);
+    for (std::pair<std::string, std::string> marketDataOptionsParam : marketDataOptionsMap) {
+        (*marketDataRequestProto.mutable_marketdataoptions())[marketDataOptionsParam.first] = marketDataOptionsParam.second;
+    }
+    return marketDataRequestProto;
+}
+
+protobuf::MarketDepthRequest EClientUtils::createMarketDepthRequestProto(int reqId, const Contract& contract, int numRows, bool isSmartDepth, const TagValueListSPtr marketDepthOptionsList) {
+    protobuf::MarketDepthRequest marketDepthRequestProto;
+    if (Utils::isValidValue(reqId)) marketDepthRequestProto.set_reqid(reqId);
+    Order order;
+    marketDepthRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    if (Utils::isValidValue(numRows)) marketDepthRequestProto.set_numrows(numRows);
+    if (isSmartDepth) marketDepthRequestProto.set_issmartdepth(isSmartDepth);
+
+    std::map<std::string, std::string> marketDepthOptionsMap = createStringStringMap(marketDepthOptionsList);
+    for (std::pair<std::string, std::string> marketDepthOption : marketDepthOptionsMap) {
+        (*marketDepthRequestProto.mutable_marketdepthoptions())[marketDepthOption.first] = marketDepthOption.second;
+    }
+    return marketDepthRequestProto;
+}
+
+protobuf::MarketDataTypeRequest EClientUtils::createMarketDataTypeRequestProto(int marketDataType) {
+    protobuf::MarketDataTypeRequest marketDataTypeRequestProto;
+    if (Utils::isValidValue(marketDataType)) marketDataTypeRequestProto.set_marketdatatype(marketDataType);
+    return marketDataTypeRequestProto;
+}
+
+protobuf::CancelMarketData EClientUtils::createCancelMarketDataProto(int reqId) {
+    protobuf::CancelMarketData cancelMarketDataProto;
+    if (Utils::isValidValue(reqId)) cancelMarketDataProto.set_reqid(reqId);
+    return cancelMarketDataProto;
+}
+
+protobuf::CancelMarketDepth EClientUtils::createCancelMarketDepthProto(int reqId, bool isSmartDepth) {
+    protobuf::CancelMarketDepth cancelMarketDepthProto;
+    if (Utils::isValidValue(reqId)) cancelMarketDepthProto.set_reqid(reqId);
+    if (isSmartDepth) cancelMarketDepthProto.set_issmartdepth(isSmartDepth);
+    return cancelMarketDepthProto;
+}

@@ -41,6 +41,21 @@ from ibapi.protobuf.CompletedOrdersEnd_pb2 import CompletedOrdersEnd as Complete
 from ibapi.protobuf.OrderBound_pb2 import OrderBound as OrderBoundProto
 from ibapi.protobuf.ContractData_pb2 import ContractData as ContractDataProto
 from ibapi.protobuf.ContractDataEnd_pb2 import ContractDataEnd as ContractDataEndProto
+from ibapi.protobuf.CompletedOrder_pb2 import CompletedOrder as CompletedOrderProto
+from ibapi.protobuf.CompletedOrdersEnd_pb2 import CompletedOrdersEnd as CompletedOrdersEndProto
+from ibapi.protobuf.OrderBound_pb2 import OrderBound as OrderBoundProto
+from ibapi.protobuf.ContractData_pb2 import ContractData as ContractDataProto
+from ibapi.protobuf.ContractDataEnd_pb2 import ContractDataEnd as ContractDataEndProto
+from ibapi.protobuf.TickPrice_pb2 import TickPrice as TickPriceProto
+from ibapi.protobuf.TickSize_pb2 import TickSize as TickSizeProto
+from ibapi.protobuf.TickOptionComputation_pb2 import TickOptionComputation as TickOptionComputationProto
+from ibapi.protobuf.TickGeneric_pb2 import TickGeneric as TickGenericProto
+from ibapi.protobuf.TickString_pb2 import TickString as TickStringProto
+from ibapi.protobuf.TickSnapshotEnd_pb2 import TickSnapshotEnd as TickSnapshotEndProto
+from ibapi.protobuf.MarketDepth_pb2 import MarketDepth as MarketDepthProto
+from ibapi.protobuf.MarketDepthL2_pb2 import MarketDepthL2 as MarketDepthL2Proto
+from ibapi.protobuf.MarketDataType_pb2 import MarketDataType as MarketDataTypeProto
+from ibapi.protobuf.TickReqParams_pb2 import TickReqParams as TickReqParamsProto
 
 logger = logging.getLogger(__name__)
 
@@ -103,6 +118,41 @@ class Decoder(Object):
         if sizeTickType != TickTypeEnum.NOT_SET:
             self.wrapper.tickSize(reqId, sizeTickType, size)
 
+    def processTickPriceMsgProtoBuf(self, protobuf):
+        tickPriceProto = TickPriceProto()
+        tickPriceProto.ParseFromString(protobuf)
+
+        self.wrapper.tickPriceProtoBuf(tickPriceProto)
+
+        reqId = tickPriceProto.reqId if tickPriceProto.HasField('reqId') else NO_VALID_ID
+        tickType = tickPriceProto.tickType if tickPriceProto.HasField('tickType') else UNSET_INTEGER
+        price = tickPriceProto.price if tickPriceProto.HasField('price') else UNSET_DOUBLE
+        size = Decimal(tickPriceProto.size) if tickPriceProto.HasField('size') else UNSET_DECIMAL
+        attrMask = tickPriceProto.attrMask if tickPriceProto.HasField('attrMask') else UNSET_INTEGER
+        attrib = TickAttrib()
+        attrib.canAutoExecute = attrMask & 1 != 0
+        attrib.pastLimit = attrMask & 2 != 0
+        attrib.preOpen = attrMask & 4 != 0
+
+        self.wrapper.tickPrice(reqId, tickType, price, attrib)
+
+        sizeTickType = TickTypeEnum.NOT_SET
+        if TickTypeEnum.BID == tickType:
+            sizeTickType = TickTypeEnum.BID_SIZE
+        elif TickTypeEnum.ASK == tickType:
+            sizeTickType = TickTypeEnum.ASK_SIZE
+        elif TickTypeEnum.LAST == tickType:
+            sizeTickType = TickTypeEnum.LAST_SIZE
+        elif TickTypeEnum.DELAYED_BID == tickType:
+            sizeTickType = TickTypeEnum.DELAYED_BID_SIZE
+        elif TickTypeEnum.DELAYED_ASK == tickType:
+            sizeTickType = TickTypeEnum.DELAYED_ASK_SIZE
+        elif TickTypeEnum.DELAYED_LAST == tickType:
+            sizeTickType = TickTypeEnum.DELAYED_LAST_SIZE
+
+        if sizeTickType != TickTypeEnum.NOT_SET:
+            self.wrapper.tickSize(reqId, sizeTickType, size)
+
     def processTickSizeMsg(self, fields):
         decode(int, fields)
 
@@ -112,6 +162,19 @@ class Decoder(Object):
 
         if sizeTickType != TickTypeEnum.NOT_SET:
             self.wrapper.tickSize(reqId, sizeTickType, size)
+
+    def processTickSizeMsgProtoBuf(self, protobuf):
+        tickSizeProto = TickSizeProto()
+        tickSizeProto.ParseFromString(protobuf)
+
+        self.wrapper.tickSizeProtoBuf(tickSizeProto)
+
+        reqId = tickSizeProto.reqId if tickSizeProto.HasField('reqId') else NO_VALID_ID
+        tickType = tickSizeProto.tickType if tickSizeProto.HasField('tickType') else UNSET_INTEGER
+        size = Decimal(tickSizeProto.size) if tickSizeProto.HasField('size') else UNSET_DECIMAL
+
+        if tickType != TickTypeEnum.NOT_SET:
+            self.wrapper.tickSize(reqId, tickType, size)
 
     def processOrderStatusMsg(self, fields):
         if self.serverVersion < MIN_SERVER_VER_MARKET_CAP_PRICE:
@@ -477,7 +540,7 @@ class Decoder(Object):
 
         self.wrapper.contractDataProtoBuf(contractDataProto)
 
-        reqId = contractDataProto.reqId if contractDataProto.HasField('reqId') else 0
+        reqId = contractDataProto.reqId if contractDataProto.HasField('reqId') else NO_VALID_ID
 
         # decode contract details fields
         if not contractDataProto.HasField('contract') or not contractDataProto.HasField('contractDetails'):
@@ -564,7 +627,7 @@ class Decoder(Object):
 
         self.wrapper.bondContractDataProtoBuf(contractDataProto)
 
-        reqId = contractDataProto.reqId if contractDataProto.HasField('reqId') else 0
+        reqId = contractDataProto.reqId if contractDataProto.HasField('reqId') else NO_VALID_ID
 
         # decode contract details fields
         if not contractDataProto.HasField('contract') or not contractDataProto.HasField('contractDetails'):
@@ -579,7 +642,7 @@ class Decoder(Object):
 
         self.wrapper.contractDataEndProtoBuf(contractDataEndProto)
 
-        reqId = contractDataEndProto.reqId if contractDataEndProto.HasField('reqId') else 0
+        reqId = contractDataEndProto.reqId if contractDataEndProto.HasField('reqId') else NO_VALID_ID
 
         self.wrapper.contractDetailsEnd(reqId)
 
@@ -690,7 +753,7 @@ class Decoder(Object):
 
         self.wrapper.executionDetailsEndProtoBuf(executionDetailsEndProto)
 
-        reqId = executionDetailsEndProto.reqId if executionDetailsEndProto.HasField('reqId') else 0
+        reqId = executionDetailsEndProto.reqId if executionDetailsEndProto.HasField('reqId') else NO_VALID_ID
 
         self.wrapper.execDetailsEnd(reqId)
 
@@ -700,7 +763,7 @@ class Decoder(Object):
 
         self.wrapper.executionDetailsProtoBuf(executionDetailsProto)
 
-        reqId = executionDetailsProto.reqId if executionDetailsProto.HasField('reqId') else 0
+        reqId = executionDetailsProto.reqId if executionDetailsProto.HasField('reqId') else NO_VALID_ID
 
         # decode contract fields
         if not executionDetailsProto.HasField('contract'):
@@ -863,6 +926,42 @@ class Decoder(Object):
             undPrice,
         )
 
+    def processTickOptionComputationMsgProtoBuf(self, protobuf):
+        tickOptionComputationProto = TickOptionComputationProto()
+        tickOptionComputationProto.ParseFromString(protobuf)
+
+        self.wrapper.tickOptionComputationProtoBuf(tickOptionComputationProto)
+
+        reqId = tickOptionComputationProto.reqId if tickOptionComputationProto.HasField('reqId') else NO_VALID_ID
+        tickType = tickOptionComputationProto.tickType if tickOptionComputationProto.HasField('tickType') else UNSET_INTEGER
+        tickAttrib = tickOptionComputationProto.tickAttrib if tickOptionComputationProto.HasField('tickAttrib') else UNSET_INTEGER
+        impliedVol = tickOptionComputationProto.impliedVol if tickOptionComputationProto.HasField('impliedVol') else None
+        if impliedVol < 0:  # -1 is the "not computed" indicator
+            impliedVol = None
+        delta = tickOptionComputationProto.delta if tickOptionComputationProto.HasField('delta') else None
+        if delta == -2:  # -2 is the "not computed" indicator
+            delta = None
+        optPrice = tickOptionComputationProto.optPrice if tickOptionComputationProto.HasField('optPrice') else None
+        if optPrice == -1:  # -1 is the "not computed" indicator
+            optPrice = None
+        pvDividend = tickOptionComputationProto.pvDividend if tickOptionComputationProto.HasField('pvDividend') else None
+        if pvDividend == -1:  # -1 is the "not computed" indicator
+            pvDividend = None
+        gamma = tickOptionComputationProto.gamma if tickOptionComputationProto.HasField('gamma') else None
+        if gamma == -2:  # -2 is the "not yet computed" indicator
+            gamma = None
+        vega = tickOptionComputationProto.vega if tickOptionComputationProto.HasField('vega') else None
+        if vega == -2:  # -2 is the "not yet computed" indicator
+            vega = None
+        theta = tickOptionComputationProto.theta if tickOptionComputationProto.HasField('theta') else None
+        if theta == -2:  # -2 is the "not yet computed" indicator
+            theta = None
+        undPrice = tickOptionComputationProto.undPrice if tickOptionComputationProto.HasField('undPrice') else None
+        if undPrice == -1:  # -1 is the "not computed" indicator
+            undPrice = None
+
+        self.wrapper.tickOptionComputation(reqId, tickType, tickAttrib, impliedVol, delta, optPrice, pvDividend, gamma, vega, theta, undPrice)
+
     def processDeltaNeutralValidationMsg(self, fields):
         decode(int, fields)
         reqId = decode(int, fields)
@@ -879,6 +978,17 @@ class Decoder(Object):
         decode(int, fields)
         reqId = decode(int, fields)
         marketDataType = decode(int, fields)
+
+        self.wrapper.marketDataType(reqId, marketDataType)
+
+    def processMarketDataTypeMsgProtoBuf(self, protobuf):
+        marketDataTypeProto = MarketDataTypeProto()
+        marketDataTypeProto.ParseFromString(protobuf)
+
+        self.wrapper.updateMarketDataTypeProtoBuf(marketDataTypeProto)
+
+        reqId = marketDataTypeProto.reqId if marketDataTypeProto.HasField('reqId') else NO_VALID_ID
+        marketDataType = marketDataTypeProto.marketDataType if marketDataTypeProto.HasField('marketDataType') else UNSET_INTEGER
 
         self.wrapper.marketDataType(reqId, marketDataType)
 
@@ -1052,6 +1162,19 @@ class Decoder(Object):
         bboExchange = decode(str, fields)
         snapshotPermissions = decode(int, fields)
         self.wrapper.tickReqParams(tickerId, minTick, bboExchange, snapshotPermissions)
+
+    def processTickReqParamsMsgProtoBuf(self, protobuf):
+        tickReqParamsProto = TickReqParamsProto()
+        tickReqParamsProto.ParseFromString(protobuf)
+
+        self.wrapper.tickReqParamsProtoBuf(tickReqParamsProto)
+
+        reqId = tickReqParamsProto.reqId if tickReqParamsProto.HasField('reqId') else NO_VALID_ID
+        minTick = float(tickReqParamsProto.minTick) if tickReqParamsProto.HasField('minTick') else UNSET_DOUBLE
+        bboExchange = tickReqParamsProto.bboExchange if tickReqParamsProto.HasField('bboExchange') else ""
+        snapshotPermissions = tickReqParamsProto.snapshotPermissions if tickReqParamsProto.HasField('snapshotPermissions') else UNSET_INTEGER
+
+        self.wrapper.tickReqParams(reqId, minTick, bboExchange, snapshotPermissions)
 
     def processMktDepthExchanges(self, fields):
         depthMktDataDescriptions = []
@@ -1339,6 +1462,27 @@ class Decoder(Object):
 
         self.wrapper.updateMktDepth(reqId, position, operation, side, price, size)
 
+    def processMarketDepthMsgProtoBuf(self, protobuf):
+        marketDepthProto = MarketDepthProto()
+        marketDepthProto.ParseFromString(protobuf)
+
+        self.wrapper.updateMarketDepthProtoBuf(marketDepthProto)
+
+        reqId = marketDepthProto.reqId if marketDepthProto.HasField('reqId') else NO_VALID_ID
+
+        # decode market depth fields
+        if not marketDepthProto.HasField('marketDepthData'):
+            return
+        marketDepthDataProto = marketDepthProto.marketDepthData
+
+        position = marketDepthDataProto.position if marketDepthDataProto.HasField('position') else UNSET_INTEGER
+        operation = marketDepthDataProto.operation if marketDepthDataProto.HasField('operation') else UNSET_INTEGER
+        side = marketDepthDataProto.side if marketDepthDataProto.HasField('side') else UNSET_INTEGER
+        price = marketDepthDataProto.price if marketDepthDataProto.HasField('price') else UNSET_DOUBLE
+        size = Decimal(marketDepthDataProto.size) if marketDepthDataProto.HasField('size') else UNSET_DECIMAL
+
+        self.wrapper.updateMktDepth(reqId, position, operation, side, price, size)
+
     def processMarketDepthL2Msg(self, fields):
         decode(int, fields)
         reqId = decode(int, fields)
@@ -1357,6 +1501,29 @@ class Decoder(Object):
         self.wrapper.updateMktDepthL2(
             reqId, position, marketMaker, operation, side, price, size, isSmartDepth
         )
+
+    def processMarketDepthL2MsgProtoBuf(self, protobuf):
+        marketDepthL2Proto = MarketDepthL2Proto()
+        marketDepthL2Proto.ParseFromString(protobuf)
+
+        self.wrapper.updateMarketDepthL2ProtoBuf(marketDepthL2Proto)
+
+        reqId = marketDepthL2Proto.reqId if marketDepthL2Proto.HasField('reqId') else NO_VALID_ID
+
+        # decode market depth fields
+        if not marketDepthL2Proto.HasField('marketDepthData'):
+            return
+        marketDepthDataProto = marketDepthL2Proto.marketDepthData
+
+        position = marketDepthDataProto.position if marketDepthDataProto.HasField('position') else 0
+        marketMaker = marketDepthDataProto.marketMaker if marketDepthDataProto.HasField('marketMaker') else ""
+        operation = marketDepthDataProto.operation if marketDepthDataProto.HasField('operation') else UNSET_INTEGER
+        side = marketDepthDataProto.side if marketDepthDataProto.HasField('side') else UNSET_INTEGER
+        price = marketDepthDataProto.price if marketDepthDataProto.HasField('price') else UNSET_DOUBLE
+        size = Decimal(marketDepthDataProto.size) if marketDepthDataProto.HasField('size') else UNSET_DECIMAL
+        isSmartDepth = marketDepthDataProto.isSmartDepth if marketDepthDataProto.HasField('isSmartDepth') else False
+
+        self.wrapper.updateMktDepthL2(reqId, position, marketMaker, operation, side, price, size, isSmartDepth)
 
     def processCompletedOrderMsg(self, fields):
         order = Order()
@@ -1551,6 +1718,42 @@ class Decoder(Object):
         errorTime = errorMessageProto.errorTime if errorMessageProto.HasField('errorTime') else 0
 
         self.wrapper.error(reqId, errorTime, errorCode, errorMsg, advancedOrderRejectJson)
+
+    def processTickStringMsgProtoBuf(self, protobuf):
+        tickStringProto = TickStringProto()
+        tickStringProto.ParseFromString(protobuf)
+
+        self.wrapper.tickStringProtoBuf(tickStringProto)
+
+        reqId = tickStringProto.reqId if tickStringProto.HasField('reqId') else NO_VALID_ID
+        tickType = tickStringProto.tickType if tickStringProto.HasField('tickType') else UNSET_INTEGER
+        value = tickStringProto.value if tickStringProto.HasField('value') else ""
+
+        if tickType != TickTypeEnum.NOT_SET:
+            self.wrapper.tickString(reqId, tickType, value)
+
+    def processTickGenericMsgProtoBuf(self, protobuf):
+        tickGenericProto = TickGenericProto()
+        tickGenericProto.ParseFromString(protobuf)
+
+        self.wrapper.tickGenericProtoBuf(tickGenericProto)
+
+        reqId = tickGenericProto.reqId if tickGenericProto.HasField('reqId') else NO_VALID_ID
+        tickType = tickGenericProto.tickType if tickGenericProto.HasField('tickType') else UNSET_INTEGER
+        value = tickGenericProto.value if tickGenericProto.HasField('value') else UNSET_DOUBLE
+
+        if tickType != TickTypeEnum.NOT_SET:
+            self.wrapper.tickGeneric(reqId, tickType, value)
+
+    def processTickSnapshotEndMsgProtoBuf(self, protobuf):
+        tickSnapshotEndProto = TickSnapshotEndProto()
+        tickSnapshotEndProto.ParseFromString(protobuf)
+
+        self.wrapper.tickSnapshotEndProtoBuf(tickSnapshotEndProto)
+
+        reqId = tickSnapshotEndProto.reqId if tickSnapshotEndProto.HasField('reqId') else NO_VALID_ID
+
+        self.wrapper.tickSnapshotEnd(reqId)
 
     ######################################################################
 
@@ -1788,4 +1991,14 @@ class Decoder(Object):
         IN.CONTRACT_DATA: HandleInfo(proc=processContractDataMsgProtoBuf),
         IN.BOND_CONTRACT_DATA: HandleInfo(proc=processBondContractDataMsgProtoBuf),
         IN.CONTRACT_DATA_END: HandleInfo(proc=processContractDataEndMsgProtoBuf),
+        IN.TICK_PRICE: HandleInfo(proc=processTickPriceMsgProtoBuf),
+        IN.TICK_SIZE: HandleInfo(proc=processTickSizeMsgProtoBuf),
+        IN.TICK_OPTION_COMPUTATION: HandleInfo(proc=processTickOptionComputationMsgProtoBuf),
+        IN.TICK_GENERIC: HandleInfo(proc=processTickGenericMsgProtoBuf),
+        IN.TICK_STRING: HandleInfo(proc=processTickStringMsgProtoBuf),
+        IN.TICK_SNAPSHOT_END: HandleInfo(proc=processTickSnapshotEndMsgProtoBuf),
+        IN.MARKET_DEPTH: HandleInfo(proc=processMarketDepthMsgProtoBuf),
+        IN.MARKET_DEPTH_L2: HandleInfo(proc=processMarketDepthL2MsgProtoBuf),
+        IN.MARKET_DATA_TYPE: HandleInfo(proc=processMarketDataTypeMsgProtoBuf),
+        IN.TICK_REQ_PARAMS: HandleInfo(proc=processTickReqParamsMsgProtoBuf),
     }

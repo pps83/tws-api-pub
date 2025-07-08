@@ -16,10 +16,20 @@ import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
+import com.ib.client.protobuf.MarketDataTypeProto;
+import com.ib.client.protobuf.MarketDepthL2Proto;
+import com.ib.client.protobuf.MarketDepthProto;
 import com.ib.client.protobuf.OpenOrderProto;
 import com.ib.client.protobuf.OpenOrdersEndProto;
 import com.ib.client.protobuf.OrderBoundProto;
 import com.ib.client.protobuf.OrderStatusProto;
+import com.ib.client.protobuf.TickGenericProto;
+import com.ib.client.protobuf.TickOptionComputationProto;
+import com.ib.client.protobuf.TickPriceProto;
+import com.ib.client.protobuf.TickReqParamsProto;
+import com.ib.client.protobuf.TickSizeProto;
+import com.ib.client.protobuf.TickSnapshotEndProto;
+import com.ib.client.protobuf.TickStringProto;
 
 //! [ewrapperimpl]
 public class EWrapperImpl implements EWrapper {
@@ -725,4 +735,44 @@ public class EWrapperImpl implements EWrapper {
     //! [contractDataEnd]
     @Override public void contractDataEndProtoBuf(ContractDataEndProto.ContractDataEnd contractDataEndProto) { }
     //! [contractDataEnd]
+
+    //! [tickPrice]
+    @Override public void tickPriceProtoBuf(TickPriceProto.TickPrice tickPriceProto) { }
+    //! [tickPrice]
+
+    //! [tickPrice]
+    @Override public void tickSizeProtoBuf(TickSizeProto.TickSize tickSizeProto) { }
+    //! [tickPrice]
+
+    //! [tickOptionComputation]
+    @Override public void tickOptionComputationProtoBuf(TickOptionComputationProto.TickOptionComputation tickOptionComputationProto) { }
+    //! [tickOptionComputation]
+
+    //! [tickGeneric]
+    @Override public void tickGenericProtoBuf(TickGenericProto.TickGeneric tickGenericProto) { }
+    //! [tickGeneric]
+
+    //! [tickString]
+    @Override public void tickStringProtoBuf(TickStringProto.TickString tickStringProto) { }
+    //! [tickString]
+
+    //! [tickSnapshotEnd]
+    @Override public void tickSnapshotEndProtoBuf(TickSnapshotEndProto.TickSnapshotEnd tickSnapshotEndProto) { }
+    //! [tickSnapshotEnd]
+
+    //! [updateMarketDepth]
+    @Override public void updateMarketDepthProtoBuf(MarketDepthProto.MarketDepth marketDepthProto) { }
+    //! [updateMarketDepth]
+
+    //! [updateMarketDepthL2]
+    @Override public void updateMarketDepthL2ProtoBuf(MarketDepthL2Proto.MarketDepthL2 marketDepthL2Proto) { }
+    //! [updateMarketDepthL2]
+    
+    //! [marketDataType]
+    @Override public void marketDataTypeProtoBuf(MarketDataTypeProto.MarketDataType marketDataTypeProto) { }
+    //! [marketDataType]
+    
+    //! [tickReqParams]
+    @Override public void tickReqParamsProtoBuf(TickReqParamsProto.TickReqParams tickReqParamsProto) { }
+    //! [tickReqParams]
 }

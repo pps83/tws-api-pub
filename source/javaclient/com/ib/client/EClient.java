@@ -5,21 +5,24 @@ package com.ib.client;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import com.ib.client.Types.SecType;
 import com.ib.client.Types.WhatToShow;
 import com.ib.client.protobuf.AllOpenOrdersRequestProto;
 import com.ib.client.protobuf.AutoOpenOrdersRequestProto;
+import com.ib.client.protobuf.CancelMarketDataProto;
+import com.ib.client.protobuf.CancelMarketDepthProto;
 import com.ib.client.protobuf.CancelOrderRequestProto;
 import com.ib.client.protobuf.CompletedOrdersRequestProto;
 import com.ib.client.protobuf.ContractDataRequestProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
 import com.ib.client.protobuf.GlobalCancelRequestProto;
+import com.ib.client.protobuf.MarketDataRequestProto;
+import com.ib.client.protobuf.MarketDataTypeRequestProto;
+import com.ib.client.protobuf.MarketDepthRequestProto;
 import com.ib.client.protobuf.OpenOrdersRequestProto;
 import com.ib.client.protobuf.PlaceOrderRequestProto;
 
@@ -342,9 +345,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_PROTOBUF_PLACE_ORDER = 203;
     protected static final int MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER = 204;
     protected static final int MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA = 205;
+    protected static final int MIN_SERVER_VER_PROTOBUF_MARKET_DATA = 206;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_MARKET_DATA; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();
@@ -358,6 +362,11 @@ public abstract class EClient {
         PROTOBUF_MSG_IDS.put(REQ_COMPLETED_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER);
         PROTOBUF_MSG_IDS.put(REQ_OPEN_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER);
         PROTOBUF_MSG_IDS.put(REQ_CONTRACT_DATA, MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_MKT_DATA, MIN_SERVER_VER_PROTOBUF_MARKET_DATA);
+        PROTOBUF_MSG_IDS.put(CANCEL_MKT_DATA, MIN_SERVER_VER_PROTOBUF_MARKET_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_MKT_DEPTH, MIN_SERVER_VER_PROTOBUF_MARKET_DATA);
+        PROTOBUF_MSG_IDS.put(CANCEL_MKT_DEPTH, MIN_SERVER_VER_PROTOBUF_MARKET_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_MARKET_DATA_TYPE, MIN_SERVER_VER_PROTOBUF_MARKET_DATA);
     }
 
     protected EReaderSignal m_signal;
@@ -631,8 +640,13 @@ public abstract class EClient {
 
     public synchronized void reqMktData(int tickerId, Contract contract,
     		String genericTickList, boolean snapshot, boolean regulatorySnapshot, List<TagValue> mktDataOptions) {
+        if (useProtoBuf(REQ_MKT_DATA)) {
+            reqMarketDataProtoBuf(EClientUtils.createMarketDataRequestProto(tickerId, contract, genericTickList, snapshot, regulatorySnapshot, mktDataOptions));
+            return;
+        }
+
         if (!isConnected()) {
-            error(EClientErrors.NO_VALID_ID, EClientErrors.NOT_CONNECTED, "");
+            notConnected();
             return;
         }
 
@@ -772,6 +786,37 @@ public abstract class EClient {
         }
         catch(Exception e) {
             error(tickerId, EClientErrors.FAIL_SEND_REQMKT, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void reqMarketDataProtoBuf(MarketDataRequestProto.MarketDataRequest marketDataRequestProto) {
+        if (marketDataRequestProto == null) {
+            return;
+        }
+
+        if( !isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = marketDataRequestProto.hasReqId() ? marketDataRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req market data msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_MKT_DATA + PROTOBUF_MSG_ID);
+
+            // send market data request
+            byte[] byteArray = marketDataRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQMKT, e.toString());
             close();
         }
     }
@@ -1222,7 +1267,7 @@ public abstract class EClient {
             return;
         }
 
-        int reqId = contractDataRequestProto.hasReqId() ? contractDataRequestProto.getReqId() : Integer.MAX_VALUE;
+        int reqId = contractDataRequestProto.hasReqId() ? contractDataRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
 
         // send req contract data msg
         try {
@@ -1244,6 +1289,11 @@ public abstract class EClient {
     }
 
     public synchronized void reqMktDepth( int tickerId, Contract contract, int numRows, boolean isSmartDepth, List<TagValue> mktDepthOptions) {
+        if (useProtoBuf(REQ_MKT_DEPTH)) {
+            reqMarketDepthProtoBuf(EClientUtils.createMarketDepthRequestProto(tickerId, contract, numRows, isSmartDepth, mktDepthOptions));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -1338,7 +1388,43 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void reqMarketDepthProtoBuf(MarketDepthRequestProto.MarketDepthRequest marketDepthRequestProto) {
+        if (marketDepthRequestProto == null) {
+            return;
+        }
+
+        if( !isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = marketDepthRequestProto.hasReqId() ? marketDepthRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req market depth msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_MKT_DEPTH + PROTOBUF_MSG_ID);
+
+            // send market depth request
+            byte[] byteArray = marketDepthRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQMKTDEPTH, e.toString());
+            close();
+        }
+    }
+
     public synchronized void cancelMktData( int tickerId) {
+        if (useProtoBuf(CANCEL_MKT_DATA)) {
+            cancelMarketDataProtoBuf(EClientUtils.createCancelMarketDataProto(tickerId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -1363,7 +1449,43 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void cancelMarketDataProtoBuf(CancelMarketDataProto.CancelMarketData cancelMarketDataProto) {
+        if (cancelMarketDataProto == null) {
+            return;
+        }
+
+        if( !isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelMarketDataProto.hasReqId() ? cancelMarketDataProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel market data msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_MKT_DATA + PROTOBUF_MSG_ID);
+
+            // send cancel market data
+            byte[] byteArray = cancelMarketDataProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANMKT, e.toString());
+            close();
+        }
+    }
+
     public synchronized void cancelMktDepth( int tickerId, boolean isSmartDepth) {
+        if (useProtoBuf(CANCEL_MKT_DEPTH)) {
+            cancelMarketDepthProtoBuf(EClientUtils.createCancelMarketDepthProto(tickerId, isSmartDepth));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -1402,6 +1524,37 @@ public abstract class EClient {
         }
         catch( Exception e) {
             error( tickerId, EClientErrors.FAIL_SEND_CANMKTDEPTH, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void cancelMarketDepthProtoBuf(CancelMarketDepthProto.CancelMarketDepth cancelMarketDepthProto) {
+        if (cancelMarketDepthProto == null) {
+            return;
+        }
+
+        if( !isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelMarketDepthProto.hasReqId() ? cancelMarketDepthProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel market depth msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_MKT_DEPTH + PROTOBUF_MSG_ID);
+
+            // send cancel market depth
+            byte[] byteArray = cancelMarketDepthProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANMKTDEPTH, e.toString());
             close();
         }
     }
@@ -2442,7 +2595,7 @@ public abstract class EClient {
             return;
         }
 
-        int reqId = executionRequestProto.hasReqId() ? executionRequestProto.getReqId() : Integer.MAX_VALUE;
+        int reqId = executionRequestProto.hasReqId() ? executionRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
 
         // send req executions msg
         try {
@@ -3380,6 +3533,11 @@ public abstract class EClient {
     }
 
     public synchronized void reqMarketDataType(int marketDataType) {
+        if (useProtoBuf(REQ_MARKET_DATA_TYPE)) {
+            reqMarketDataTypeProtoBuf(EClientUtils.createMarketDataTypeRequestProto(marketDataType));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3406,6 +3564,35 @@ public abstract class EClient {
         }
         catch( Exception e) {
             error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQMARKETDATATYPE, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void reqMarketDataTypeProtoBuf(MarketDataTypeRequestProto.MarketDataTypeRequest marketDataTypeRequestProto) {
+        if (marketDataTypeRequestProto == null) {
+            return;
+        }
+
+        if( !isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send req market data type msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_MARKET_DATA_TYPE + PROTOBUF_MSG_ID);
+
+            // send market data type request
+            byte[] byteArray = marketDataTypeRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(EClientErrors.NO_VALID_ID, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQMARKETDATATYPE, e.toString());
             close();
         }
     }

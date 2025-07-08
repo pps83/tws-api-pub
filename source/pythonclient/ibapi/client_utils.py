@@ -12,6 +12,8 @@ from ibapi.order_condition import OrderCondition, OperatorCondition, ContractCon
 from ibapi.tag_value import TagValue
 from ibapi.utils import isValidIntValue, isValidFloatValue, isValidLongValue, isValidDecimalValue, decimalMaxString
 from ibapi.order_condition import Create
+from ibapi.common import TagValueList
+from ibapi.order_cancel import OrderCancel
 
 from ibapi.protobuf.ComboLeg_pb2 import ComboLeg as ComboLegProto
 from ibapi.protobuf.Contract_pb2 import Contract as ContractProto
@@ -30,6 +32,12 @@ from ibapi.protobuf.AutoOpenOrdersRequest_pb2 import AutoOpenOrdersRequest as Au
 from ibapi.protobuf.OpenOrdersRequest_pb2 import OpenOrdersRequest as OpenOrdersRequestProto
 from ibapi.protobuf.CompletedOrdersRequest_pb2 import CompletedOrdersRequest as CompletedOrdersRequestProto
 from ibapi.protobuf.ContractDataRequest_pb2 import ContractDataRequest as ContractDataRequestProto
+from ibapi.protobuf.MarketDataRequest_pb2 import MarketDataRequest as MarketDataRequestProto
+from ibapi.protobuf.CancelMarketData_pb2 import CancelMarketData as CancelMarketDataProto
+from ibapi.protobuf.MarketDepthRequest_pb2 import MarketDepthRequest as MarketDepthRequestProto
+from ibapi.protobuf.CancelMarketDepth_pb2 import CancelMarketDepth as CancelMarketDepthProto
+from ibapi.protobuf.MarketDataTypeRequest_pb2 import MarketDataTypeRequest as MarketDataTypeRequestProto
+
 from ibapi.errors import (
     ERROR_ENCODING_PROTOBUF
 )
@@ -402,7 +410,7 @@ def fillTagValueList(tagValueList: list, orderProtoMap: dict):
             orderProtoMap[tagValue.tag] = tagValue.value
 
 @staticmethod
-def createCancelOrderRequestProto(orderId: int, orderCancel: OrderCancelProto) -> CancelOrderRequestProto:
+def createCancelOrderRequestProto(orderId: int, orderCancel: OrderCancel) -> CancelOrderRequestProto:
     cancelOrderRequestProto = CancelOrderRequestProto()
     if isValidIntValue(orderId): cancelOrderRequestProto.orderId = orderId
     orderCancelProto = createOrderCancelProto(orderCancel)
@@ -410,14 +418,16 @@ def createCancelOrderRequestProto(orderId: int, orderCancel: OrderCancelProto) -
     return cancelOrderRequestProto
 
 @staticmethod
-def createGlobalCancelRequestProto(orderCancel: OrderCancelProto) -> GlobalCancelRequestProto:
+def createGlobalCancelRequestProto(orderCancel: OrderCancel) -> GlobalCancelRequestProto:
     globalCancelRequestProto = GlobalCancelRequestProto()
     orderCancelProto = createOrderCancelProto(orderCancel)
     if orderCancelProto is not None: globalCancelRequestProto.orderCancel.CopyFrom(orderCancelProto)
     return globalCancelRequestProto
 
 @staticmethod
-def createOrderCancelProto(orderCancel: OrderCancelProto) -> OrderCancelProto:
+def createOrderCancelProto(orderCancel: OrderCancel) -> OrderCancelProto:
+    if orderCancel is None:
+        return None
     orderCancelProto = OrderCancelProto()
     if orderCancel.manualOrderCancelTime: orderCancelProto.manualOrderCancelTime = orderCancel.manualOrderCancelTime
     if orderCancel.extOperator: orderCancelProto.extOperator = orderCancel.extOperator
@@ -453,3 +463,45 @@ def createContractDataRequestProto(reqId: int, contract: Contract) -> ContractDa
     contractProto = createContractProto(contract, None)
     if contractProto is not None: contractDataRequestProto.contract.CopyFrom(contractProto)
     return contractDataRequestProto
+
+@staticmethod
+def createMarketDataRequestProto(reqId: int, contract: Contract, genericTickList: str, snapshot: bool, regulatorySnapshot: bool, marketDataOptionsList: TagValueList) -> MarketDataRequestProto:
+    marketDataRequestProto = MarketDataRequestProto()
+    if isValidIntValue(reqId): marketDataRequestProto.reqId = reqId
+    contractProto = createContractProto(contract, None)
+    if contractProto is not None: marketDataRequestProto.contract.CopyFrom(contractProto)
+    if genericTickList: marketDataRequestProto.genericTickList = genericTickList
+    if snapshot: marketDataRequestProto.snapshot = snapshot
+    if regulatorySnapshot: marketDataRequestProto.regulatorySnapshot = regulatorySnapshot
+    fillTagValueList(marketDataOptionsList, marketDataRequestProto.marketDataOptions)
+    return marketDataRequestProto
+
+@staticmethod
+def createMarketDepthRequestProto(reqId: int, contract: Contract, numRows: int, isSmartDepth: bool, marketDepthOptionsList: TagValueList) -> MarketDepthRequestProto:
+    marketDepthRequestProto = MarketDepthRequestProto()
+    if isValidIntValue(reqId): marketDepthRequestProto.reqId = reqId
+    contractProto = createContractProto(contract, None)
+    if contractProto is not None: marketDepthRequestProto.contract.CopyFrom(contractProto)
+    if isValidIntValue(numRows): marketDepthRequestProto.numRows = numRows
+    if isSmartDepth: marketDepthRequestProto.isSmartDepth = isSmartDepth
+    fillTagValueList(marketDepthOptionsList, marketDepthRequestProto.marketDepthOptions)
+    return marketDepthRequestProto
+
+@staticmethod
+def createMarketDataTypeRequestProto(marketDataType: int) -> MarketDataTypeRequestProto:
+    marketDataTypeRequestProto = MarketDataTypeRequestProto()
+    if isValidIntValue(marketDataType): marketDataTypeRequestProto.marketDataType = marketDataType
+    return marketDataTypeRequestProto
+
+@staticmethod
+def createCancelMarketDataProto(reqId: int) -> CancelMarketDataProto:
+    cancelMarketDataProto = CancelMarketDataProto()
+    if isValidIntValue(reqId): cancelMarketDataProto.reqId = reqId
+    return cancelMarketDataProto
+
+@staticmethod
+def createCancelMarketDepthProto(reqId: int, isSmartDepth: bool) -> CancelMarketDepthProto:
+    cancelMarketDepthProto = CancelMarketDepthProto()
+    if isValidIntValue(reqId): cancelMarketDepthProto.reqId = reqId
+    if isSmartDepth: cancelMarketDepthProto.isSmartDepth = isSmartDepth
+    return cancelMarketDepthProto

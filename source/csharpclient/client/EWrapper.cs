@@ -987,5 +987,15 @@ namespace IBApi
         void contractDataProtoBuf(protobuf.ContractData contractDataProto);
         void bondContractDataProtoBuf(protobuf.ContractData contractDataProto);
         void contractDataEndProtoBuf(protobuf.ContractDataEnd contractDataEndProto);
+        void tickPriceProtoBuf(protobuf.TickPrice tickPriceProto);
+        void tickSizeProtoBuf(protobuf.TickSize tickSizeProto);
+        void tickOptionComputationProtoBuf(protobuf.TickOptionComputation tickOptionComputationProto);
+        void tickGenericProtoBuf(protobuf.TickGeneric tickGenericProto);
+        void tickStringProtoBuf(protobuf.TickString tickStringProto);
+        void tickSnapshotEndProtoBuf(protobuf.TickSnapshotEnd tickSnapshotEndProto);
+        void updateMarketDepthProtoBuf(protobuf.MarketDepth marketDepthProto);
+        void updateMarketDepthL2ProtoBuf(protobuf.MarketDepthL2 marketDepthL2Proto);
+        void marketDataTypeProtoBuf(protobuf.MarketDataType marketDataTypeProto);
+        void tickReqParamsProtoBuf(protobuf.TickReqParams tickReqParamsProto);
     }
 }

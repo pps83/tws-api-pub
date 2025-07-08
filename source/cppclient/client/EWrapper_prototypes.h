@@ -125,6 +125,16 @@ virtual void orderBoundProtoBuf(const protobuf::OrderBound& orderBoundProto) EWR
 virtual void contractDataProtoBuf(const protobuf::ContractData& contractDataProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void bondContractDataProtoBuf(const protobuf::ContractData& contractDataProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void contractDataEndProtoBuf(const protobuf::ContractDataEnd& contractDataEndProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void tickPriceProtoBuf(const protobuf::TickPrice& tickPriceProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void tickSizeProtoBuf(const protobuf::TickSize& tickSizeProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void tickOptionComputationProtoBuf(const protobuf::TickOptionComputation& tickOptionComputationProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void tickGenericProtoBuf(const protobuf::TickGeneric& tickGenericProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void tickStringProtoBuf(const protobuf::TickString& tickStringProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void tickSnapshotEndProtoBuf(const protobuf::TickSnapshotEnd& tickSnapshotEndProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void updateMarketDepthProtoBuf(const protobuf::MarketDepth& marketDepthProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void updateMarketDepthL2ProtoBuf(const protobuf::MarketDepthL2& marketDepthL2Proto) EWRAPPER_VIRTUAL_IMPL;
+virtual void marketDataTypeProtoBuf(const protobuf::MarketDataType& marketDataTypeProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void tickReqParamsProtoBuf(const protobuf::TickReqParams& tickReqParamsProto) EWRAPPER_VIRTUAL_IMPL;
 #endif
 
 #undef EWRAPPER_VIRTUAL_IMPL

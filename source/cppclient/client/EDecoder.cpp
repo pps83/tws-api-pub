@@ -104,6 +104,59 @@ const char* EDecoder::processTickPriceMsg(const char* ptr, const char* endPtr) {
 	return ptr;
 }
 
+const char* EDecoder::processTickPriceMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::TickPrice tickPriceProto;
+	tickPriceProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->tickPriceProtoBuf(tickPriceProto);
+#endif
+
+	int reqId = tickPriceProto.has_reqid() ? tickPriceProto.reqid() : NO_VALID_ID;
+	int tickType = tickPriceProto.has_ticktype() ? tickPriceProto.ticktype() : 0;
+	double price = tickPriceProto.has_price() ? tickPriceProto.price() : 0;
+	Decimal size = tickPriceProto.has_size() ? DecimalFunctions::stringToDecimal(tickPriceProto.size()) : UNSET_DECIMAL;
+	int attrMask = tickPriceProto.has_attrmask() ? tickPriceProto.attrmask() : 0;
+
+	TickAttrib attrib = {};
+	std::bitset<32> mask(attrMask);
+	attrib.canAutoExecute = mask[0];
+	attrib.pastLimit = mask[1];
+	attrib.preOpen = mask[2];
+
+	m_pEWrapper->tickPrice(reqId, (TickType)tickType, price, attrib);
+
+	// process size tick
+	TickType sizeTickType = NOT_SET;
+	switch ((TickType)tickType) {
+		case BID:
+			sizeTickType = BID_SIZE;
+			break;
+		case ASK:
+			sizeTickType = ASK_SIZE;
+			break;
+		case LAST:
+			sizeTickType = LAST_SIZE;
+			break;
+		case DELAYED_BID:
+			sizeTickType = DELAYED_BID_SIZE;
+			break;
+		case DELAYED_ASK:
+			sizeTickType = DELAYED_ASK_SIZE;
+			break;
+		case DELAYED_LAST:
+			sizeTickType = DELAYED_LAST_SIZE;
+			break;
+		default:
+			break;
+	}
+	if (sizeTickType != NOT_SET)
+		m_pEWrapper->tickSize(reqId, sizeTickType, size);
+
+	return ptr;
+}
+
 const char* EDecoder::processTickSizeMsg(const char* ptr, const char* endPtr) {
 	int version;
 	int tickerId;
@@ -116,6 +169,24 @@ const char* EDecoder::processTickSizeMsg(const char* ptr, const char* endPtr) {
 	DECODE_FIELD( size);
 
 	m_pEWrapper->tickSize( tickerId, (TickType)tickTypeInt, size);
+
+	return ptr;
+}
+
+const char* EDecoder::processTickSizeMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::TickSize tickSizeProto;
+	tickSizeProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->tickSizeProtoBuf(tickSizeProto);
+#endif
+
+	int reqId = tickSizeProto.has_reqid() ? tickSizeProto.reqid() : NO_VALID_ID;
+	int tickType = tickSizeProto.has_ticktype() ? tickSizeProto.ticktype() : 0;
+	Decimal size = tickSizeProto.has_size() ? DecimalFunctions::stringToDecimal(tickSizeProto.size()) : UNSET_DECIMAL;
+
+	m_pEWrapper->tickSize(reqId, (TickType)tickType, size);
 
 	return ptr;
 }
@@ -197,6 +268,57 @@ const char* EDecoder::processTickOptionComputationMsg(const char* ptr, const cha
 	return ptr;
 }
 
+const char* EDecoder::processTickOptionComputationMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::TickOptionComputation tickOptionComputationProto;
+	tickOptionComputationProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->tickOptionComputationProtoBuf(tickOptionComputationProto);
+#endif
+
+	int reqId = tickOptionComputationProto.has_reqid() ? tickOptionComputationProto.reqid() : NO_VALID_ID;
+	int tickType = tickOptionComputationProto.has_ticktype() ? tickOptionComputationProto.ticktype() : 0;
+	int tickAttrib = tickOptionComputationProto.has_tickattrib() ? tickOptionComputationProto.tickattrib() : 0;
+
+	double impliedVol = tickOptionComputationProto.has_impliedvol() ? tickOptionComputationProto.impliedvol() : UNSET_DOUBLE;
+	if (impliedVol == -1) { // -1 is the "not computed" indicator
+		impliedVol = UNSET_DOUBLE;
+	}
+	double delta = tickOptionComputationProto.has_delta() ? tickOptionComputationProto.delta() : UNSET_DOUBLE;
+	if (delta == -2) { // -2 is the "not computed" indicator
+		delta = UNSET_DOUBLE;
+	}
+	double optPrice = tickOptionComputationProto.has_optprice() ? tickOptionComputationProto.optprice() : UNSET_DOUBLE;
+	if (optPrice == -1) { // -1 is the "not computed" indicator
+		optPrice = UNSET_DOUBLE;
+	}
+	double pvDividend = tickOptionComputationProto.has_pvdividend() ? tickOptionComputationProto.pvdividend() : UNSET_DOUBLE;
+	if (pvDividend == -1) { // -1 is the "not computed" indicator
+		pvDividend = UNSET_DOUBLE;
+	}
+	double gamma = tickOptionComputationProto.has_gamma() ? tickOptionComputationProto.gamma() : UNSET_DOUBLE;
+	if (gamma == -2) { // -2 is the "not computed" indicator
+		gamma = UNSET_DOUBLE;
+	}
+	double vega = tickOptionComputationProto.has_vega() ? tickOptionComputationProto.vega() : UNSET_DOUBLE;
+	if (vega == -2) { // -2 is the "not computed" indicator
+		vega = UNSET_DOUBLE;
+	}
+	double theta = tickOptionComputationProto.has_theta() ? tickOptionComputationProto.theta() : UNSET_DOUBLE;
+	if (theta == -2) { // -2 is the "not computed" indicator
+		theta = UNSET_DOUBLE;
+	}
+	double undPrice = tickOptionComputationProto.has_undprice() ? tickOptionComputationProto.undprice() : UNSET_DOUBLE;
+	if (undPrice == -1) { // -1 is the "not computed" indicator
+		undPrice = UNSET_DOUBLE;
+	}
+
+	m_pEWrapper->tickOptionComputation(reqId, (TickType)tickType, tickAttrib, impliedVol, delta, optPrice, pvDividend, gamma, vega, theta, undPrice);
+
+	return ptr;
+}
+
 const char* EDecoder::processTickGenericMsg(const char* ptr, const char* endPtr) {
 	int version;
 	int tickerId;
@@ -213,6 +335,24 @@ const char* EDecoder::processTickGenericMsg(const char* ptr, const char* endPtr)
 	return ptr;
 }
 
+const char* EDecoder::processTickGenericMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::TickGeneric tickGenericProto;
+	tickGenericProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->tickGenericProtoBuf(tickGenericProto);
+#endif
+
+	int reqId = tickGenericProto.has_reqid() ? tickGenericProto.reqid() : NO_VALID_ID;
+	int tickType = tickGenericProto.has_ticktype() ? tickGenericProto.ticktype() : 0;
+	double value = tickGenericProto.has_value() ? tickGenericProto.value() : 0;
+
+	m_pEWrapper->tickGeneric(reqId, (TickType)tickType, value);
+
+	return ptr;
+}
+
 const char* EDecoder::processTickStringMsg(const char* ptr, const char* endPtr) {
 	int version;
 	int tickerId;
@@ -225,6 +365,24 @@ const char* EDecoder::processTickStringMsg(const char* ptr, const char* endPtr) 
 	DECODE_FIELD( value);
 
 	m_pEWrapper->tickString( tickerId, (TickType)tickTypeInt, value);
+
+	return ptr;
+}
+
+const char* EDecoder::processTickStringMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::TickString tickStringProto;
+	tickStringProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->tickStringProtoBuf(tickStringProto);
+#endif
+
+	int reqId = tickStringProto.has_reqid() ? tickStringProto.reqid() : NO_VALID_ID;
+	int tickType = tickStringProto.has_ticktype() ? tickStringProto.ticktype() : 0;
+	std::string value = tickStringProto.has_value() ? tickStringProto.value() : "";
+
+	m_pEWrapper->tickString(reqId, (TickType)tickType, value);
 
 	return ptr;
 }
@@ -753,7 +911,7 @@ const char* EDecoder::processContractDataMsgProtoBuf(const char* ptr, const char
 	m_pEWrapper->contractDataProtoBuf(contractDataProto);
 #endif
 
-	int reqId = contractDataProto.has_reqid() ? contractDataProto.reqid() : 0;
+	int reqId = contractDataProto.has_reqid() ? contractDataProto.reqid() : NO_VALID_ID;
 
 	// set contract details fields
 	ContractDetails contractDetails;
@@ -858,7 +1016,7 @@ const char* EDecoder::processBondContractDataMsgProtoBuf(const char* ptr, const 
 	m_pEWrapper->bondContractDataProtoBuf(contractDataProto);
 #endif
 
-	int reqId = contractDataProto.has_reqid() ? contractDataProto.reqid() : 0;
+	int reqId = contractDataProto.has_reqid() ? contractDataProto.reqid() : NO_VALID_ID;
 
 	// set contract details fields
 	ContractDetails contractDetails;
@@ -959,7 +1117,7 @@ const char* EDecoder::processExecutionDetailsMsgProtoBuf(const char* ptr, const 
 	m_pEWrapper->execDetailsProtoBuf(executionDetailsProto);
 #endif
 
-	int reqId = executionDetailsProto.has_reqid() ? executionDetailsProto.reqid() : 0;
+	int reqId = executionDetailsProto.has_reqid() ? executionDetailsProto.reqid() : NO_VALID_ID;
 	Contract contract;
 	if (executionDetailsProto.has_contract()) contract = EDecoderUtils::decodeContract(executionDetailsProto.contract());
 	Execution execution;
@@ -992,6 +1150,33 @@ const char* EDecoder::processMarketDepthMsg(const char* ptr, const char* endPtr)
 	return ptr;
 }
 
+const char* EDecoder::processMarketDepthMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::MarketDepth marketDepthProto;
+	marketDepthProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->updateMarketDepthProtoBuf(marketDepthProto);
+#endif
+
+	int reqId = marketDepthProto.has_reqid() ? marketDepthProto.reqid() : NO_VALID_ID;
+
+	if (!marketDepthProto.has_marketdepthdata()) {
+		return ptr;
+	}
+
+	const protobuf::MarketDepthData& marketDepthDataProto = marketDepthProto.marketdepthdata();
+	int position = marketDepthDataProto.has_position() ? marketDepthDataProto.position() : 0;
+	int operation = marketDepthDataProto.has_operation() ? marketDepthDataProto.operation() : 0;
+	int side = marketDepthDataProto.has_side() ? marketDepthDataProto.side() : 0;
+	double price = marketDepthDataProto.has_price() ? marketDepthDataProto.price() : 0;
+	Decimal size = marketDepthDataProto.has_size() ? DecimalFunctions::stringToDecimal(marketDepthDataProto.size()) : UNSET_DECIMAL;
+
+	m_pEWrapper->updateMktDepth(reqId, position, operation, side, price, size);
+
+	return ptr;
+}
+
 const char* EDecoder::processMarketDepthL2Msg(const char* ptr, const char* endPtr) {
 	int version;
 	int id;
@@ -1018,6 +1203,35 @@ const char* EDecoder::processMarketDepthL2Msg(const char* ptr, const char* endPt
 
 	m_pEWrapper->updateMktDepthL2( id, position, marketMaker, operation, side,
 		price, size, isSmartDepth);
+
+	return ptr;
+}
+
+const char* EDecoder::processMarketDepthL2MsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::MarketDepthL2 marketDepthL2Proto;
+	marketDepthL2Proto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->updateMarketDepthL2ProtoBuf(marketDepthL2Proto);
+#endif
+
+	int reqId = marketDepthL2Proto.has_reqid() ? marketDepthL2Proto.reqid() : NO_VALID_ID;
+
+	if (!marketDepthL2Proto.has_marketdepthdata()) {
+		return ptr;
+	}
+
+	const protobuf::MarketDepthData& marketDepthDataProto = marketDepthL2Proto.marketdepthdata();
+	int position = marketDepthDataProto.has_position() ? marketDepthDataProto.position() : 0;
+	std::string marketMaker = marketDepthDataProto.has_marketmaker() ? marketDepthDataProto.marketmaker() : "";
+	int operation = marketDepthDataProto.has_operation() ? marketDepthDataProto.operation() : 0;
+	int side = marketDepthDataProto.has_side() ? marketDepthDataProto.side() : 0;
+	double price = marketDepthDataProto.has_price() ? marketDepthDataProto.price() : 0;
+	Decimal size = marketDepthDataProto.has_size() ? DecimalFunctions::stringToDecimal(marketDepthDataProto.size()) : UNSET_DECIMAL;
+	bool isSmartDepth = marketDepthDataProto.has_issmartdepth() ? marketDepthDataProto.issmartdepth() : false;
+
+	m_pEWrapper->updateMktDepthL2(reqId, position, marketMaker, operation, side, price, size, isSmartDepth);
 
 	return ptr;
 }
@@ -1307,7 +1521,7 @@ const char* EDecoder::processContractDataEndMsgProtoBuf(const char* ptr, const c
 	m_pEWrapper->contractDataEndProtoBuf(contractDataEndProto);
 #endif
 
-	int reqId = contractDataEndProto.has_reqid() ? contractDataEndProto.reqid() : 0;
+	int reqId = contractDataEndProto.has_reqid() ? contractDataEndProto.reqid() : NO_VALID_ID;
 
 	m_pEWrapper->contractDetailsEnd(reqId);
 
@@ -1371,7 +1585,7 @@ const char* EDecoder::processExecutionDetailsEndMsgProtoBuf(const char* ptr, con
 	m_pEWrapper->execDetailsEndProtoBuf(executionDetailsEndProto);
 #endif
 
-	int reqId = executionDetailsEndProto.has_reqid() ? executionDetailsEndProto.reqid() : 0;
+	int reqId = executionDetailsEndProto.has_reqid() ? executionDetailsEndProto.reqid() : NO_VALID_ID;
 
 	m_pEWrapper->execDetailsEnd(reqId);
 
@@ -1408,6 +1622,22 @@ const char* EDecoder::processTickSnapshotEndMsg(const char* ptr, const char* end
 	return ptr;
 }
 
+const char* EDecoder::processTickSnapshotEndMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::TickSnapshotEnd tickSnapshotEndProto;
+	tickSnapshotEndProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->tickSnapshotEndProtoBuf(tickSnapshotEndProto);
+#endif
+
+	int reqId = tickSnapshotEndProto.has_reqid() ? tickSnapshotEndProto.reqid() : NO_VALID_ID;
+
+	m_pEWrapper->tickSnapshotEnd(reqId);
+
+	return ptr;
+}
+
 const char* EDecoder::processMarketDataTypeMsg(const char* ptr, const char* endPtr) {
 	int version;
 	int reqId;
@@ -1418,6 +1648,23 @@ const char* EDecoder::processMarketDataTypeMsg(const char* ptr, const char* endP
 	DECODE_FIELD( marketDataType);
 
 	m_pEWrapper->marketDataType( reqId, marketDataType);
+
+	return ptr;
+}
+
+const char* EDecoder::processMarketDataTypeMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::MarketDataType marketDataTypeProto;
+	marketDataTypeProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->marketDataTypeProtoBuf(marketDataTypeProto);
+#endif
+
+	int reqId = marketDataTypeProto.has_reqid() ? marketDataTypeProto.reqid() : NO_VALID_ID;
+	int marketDataType = marketDataTypeProto.has_marketdatatype() ? marketDataTypeProto.marketdatatype() : 0;
+
+	m_pEWrapper->marketDataType(reqId, marketDataType);
 
 	return ptr;
 }
@@ -2035,6 +2282,25 @@ const char* EDecoder::processTickReqParamsMsg(const char* ptr, const char* endPt
 	return ptr;
 }
 
+const char* EDecoder::processTickReqParamsMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::TickReqParams tickReqParamsProto;
+	tickReqParamsProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->tickReqParamsProtoBuf(tickReqParamsProto);
+#endif
+
+	int reqId = tickReqParamsProto.has_reqid() ? tickReqParamsProto.reqid() : NO_VALID_ID;
+	double minTick = tickReqParamsProto.has_mintick() ? atof(tickReqParamsProto.mintick().c_str()) : UNSET_DOUBLE;
+	std::string bboExchange = tickReqParamsProto.has_bboexchange() ? tickReqParamsProto.bboexchange() : "";
+	int snapshotPermissions = tickReqParamsProto.has_snapshotpermissions() ? tickReqParamsProto.snapshotpermissions() : UNSET_INTEGER;
+
+	m_pEWrapper->tickReqParams(reqId, minTick, bboExchange, snapshotPermissions);
+
+	return ptr;
+}
+
 const char* EDecoder::processHeadTimestampMsg(const char* ptr, const char* endPtr) {
 	int reqId;
 	std::string headTimestamp;
@@ -2613,6 +2879,46 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 
 			case CONTRACT_DATA_END:
 				ptr = processContractDataEndMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case TICK_PRICE:
+				ptr = processTickPriceMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case TICK_SIZE:
+				ptr = processTickSizeMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case MARKET_DEPTH:
+				ptr = processMarketDepthMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case MARKET_DEPTH_L2:
+				ptr = processMarketDepthL2MsgProtoBuf(ptr, endPtr);
+				break;
+
+			case TICK_OPTION_COMPUTATION:
+				ptr = processTickOptionComputationMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case TICK_GENERIC:
+				ptr = processTickGenericMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case TICK_STRING:
+				ptr = processTickStringMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case TICK_SNAPSHOT_END:
+				ptr = processTickSnapshotEndMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case MARKET_DATA_TYPE:
+				ptr = processMarketDataTypeMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case TICK_REQ_PARAMS:
+				ptr = processTickReqParamsMsgProtoBuf(ptr, endPtr);
 				break;
 
 			default:

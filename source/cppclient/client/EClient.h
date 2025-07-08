@@ -26,6 +26,11 @@
 #include "OpenOrdersRequest.pb.h"
 #include "CompletedOrdersRequest.pb.h"
 #include "ContractDataRequest.pb.h"
+#include "MarketDataRequest.pb.h"
+#include "CancelMarketData.pb.h"
+#include "MarketDepthRequest.pb.h"
+#include "CancelMarketDepth.pb.h"
+#include "MarketDataTypeRequest.pb.h"
 
 namespace ibapi {
 namespace client_constants {
@@ -219,7 +224,12 @@ const std::map<int, int> PROTOBUF_MSG_IDS = {
 	{REQ_AUTO_OPEN_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER},
 	{REQ_OPEN_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER},
 	{REQ_COMPLETED_ORDERS, MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER},
-	{REQ_CONTRACT_DATA, MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA}
+	{REQ_CONTRACT_DATA, MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA},
+	{REQ_MKT_DATA, MIN_SERVER_VER_PROTOBUF_MARKET_DATA},
+	{CANCEL_MKT_DATA, MIN_SERVER_VER_PROTOBUF_MARKET_DATA},
+	{REQ_MKT_DEPTH, MIN_SERVER_VER_PROTOBUF_MARKET_DATA},
+	{CANCEL_MKT_DEPTH, MIN_SERVER_VER_PROTOBUF_MARKET_DATA},
+	{REQ_MARKET_DATA_TYPE, MIN_SERVER_VER_PROTOBUF_MARKET_DATA}
 };
 
 } // namespace client_constants
@@ -404,6 +414,11 @@ public:
 	void reqOpenOrdersProtoBuf(const protobuf::OpenOrdersRequest& openOrdersRequestProto);
 	void reqCompletedOrdersProtoBuf(const protobuf::CompletedOrdersRequest& completedOrdersRequestProto);
 	void reqContractDataProtoBuf(const protobuf::ContractDataRequest& contractDataRequestProto);
+	void reqMarketDataProtoBuf(const protobuf::MarketDataRequest& marketDataRequestProto);
+	void cancelMarketDataProtoBuf(const protobuf::CancelMarketData& cancelMarketDataProto);
+	void reqMarketDepthProtoBuf(const protobuf::MarketDepthRequest& marketDepthRequestProto);
+	void cancelMarketDepthProtoBuf(const protobuf::CancelMarketDepth& cancelMarketDepthProto);
+	void reqMarketDataTypeProtoBuf(const protobuf::MarketDataTypeRequest& marketDataTypeRequestProto);
 
 private:
 

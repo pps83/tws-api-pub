@@ -493,9 +493,39 @@ namespace IBApi
          */
         public void cancelMktData(int tickerId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelMarketData))
+            {
+                cancelMarketDataProtoBuf(EClientUtils.createCancelMarketDataProto(tickerId));
+                return;
+            }
+
             if (!CheckConnection()) return;
 
             SendCancelRequest(OutgoingMessages.CancelMarketData, 1, tickerId, EClientErrors.FAIL_SEND_CANMKT, serverVersion);
+        }
+
+        public void cancelMarketDataProtoBuf(protobuf.CancelMarketData cancelMarketDataProto)
+        {
+            if (cancelMarketDataProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelMarketDataProto.HasReqId ? cancelMarketDataProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelMarketData, serverVersion);
+                paramsList.AddParameter(cancelMarketDataProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANMKT);
         }
 
         /**
@@ -505,6 +535,12 @@ namespace IBApi
          */
         public void cancelMktDepth(int tickerId, bool isSmartDepth)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelMarketDepth))
+            {
+                cancelMarketDepthProtoBuf(EClientUtils.createCancelMarketDepthProto(tickerId, isSmartDepth));
+                return;
+            }
+
             if (!CheckConnection()) return;
 
             if (isSmartDepth && !CheckServerVersion(tickerId, MinServerVer.SMART_DEPTH, " It does not support SMART depth cancel.")) return;
@@ -519,6 +555,30 @@ namespace IBApi
             if (serverVersion >= MinServerVer.SMART_DEPTH) paramsList.AddParameter(isSmartDepth);
 
             CloseAndSend(tickerId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANMKTDEPTH);
+        }
+
+        public void cancelMarketDepthProtoBuf(protobuf.CancelMarketDepth cancelMarketDepthProto)
+        {
+            if (cancelMarketDepthProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelMarketDepthProto.HasReqId ? cancelMarketDepthProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelMarketDepth, serverVersion);
+                paramsList.AddParameter(cancelMarketDepthProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANMKTDEPTH);
         }
 
         /**
@@ -1531,7 +1591,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            int reqId = contractDataRequestProto.HasReqId ? contractDataRequestProto.ReqId : int.MaxValue;
+            int reqId = contractDataRequestProto.HasReqId ? contractDataRequestProto.ReqId : IncomingMessage.NotValid;
 
             try
             {
@@ -1637,7 +1697,7 @@ namespace IBApi
             var paramsList = new BinaryWriter(new MemoryStream());
             var lengthPos = prepareBuffer(paramsList);
 
-            int reqId = executionRequestProto.HasReqId ? executionRequestProto.ReqId : int.MaxValue;
+            int reqId = executionRequestProto.HasReqId ? executionRequestProto.ReqId : IncomingMessage.NotValid;
 
             try
             { 
@@ -1945,8 +2005,14 @@ namespace IBApi
          * @param regulatory snapshot for US stocks requests NBBO snapshots for users which have "US Securities Snapshot Bundle" subscription but not corresponding Network A, B, or C subscription necessary for streaming market data. One-time snapshot of current market price that will incur a fee of 1 cent to the account per snapshot.
          * @sa cancelMktData, EWrapper::tickPrice, EWrapper::tickSize, EWrapper::tickString, EWrapper::tickEFP, EWrapper::tickGeneric, EWrapper::tickOptionComputation, EWrapper::tickSnapshotEnd
          */
-        public void reqMktData(int tickerId, Contract contract, string genericTickList, bool snapshot, bool regulatorySnaphsot, List<TagValue> mktDataOptions)
+        public void reqMktData(int tickerId, Contract contract, string genericTickList, bool snapshot, bool regulatorySnapshot, List<TagValue> mktDataOptions)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestMarketData))
+            {
+                reqMarketDataProtoBuf(EClientUtils.createMarketDataRequestProto(tickerId, contract, genericTickList, snapshot, regulatorySnapshot, mktDataOptions));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (snapshot && !CheckServerVersion(tickerId, MinServerVer.SNAPSHOT_MKT_DATA, "It does not support snapshot market data requests.")) return;
             if (contract.DeltaNeutralContract != null && !CheckServerVersion(tickerId, MinServerVer.DELTA_NEUTRAL, " It does not support delta-neutral orders")) return;
@@ -2010,7 +2076,7 @@ namespace IBApi
                 }
                 if (serverVersion >= 31) paramsList.AddParameter(genericTickList);
                 if (serverVersion >= MinServerVer.SNAPSHOT_MKT_DATA) paramsList.AddParameter(snapshot);
-                if (serverVersion >= MinServerVer.SMART_COMPONENTS) paramsList.AddParameter(regulatorySnaphsot);
+                if (serverVersion >= MinServerVer.SMART_COMPONENTS) paramsList.AddParameter(regulatorySnapshot);
                 if (serverVersion >= MinServerVer.LINKING) paramsList.AddParameter(mktDataOptions);
             }
             catch (EClientException e)
@@ -2020,6 +2086,30 @@ namespace IBApi
             }
 
             CloseAndSend(tickerId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQMKT);
+        }
+
+        public void reqMarketDataProtoBuf(protobuf.MarketDataRequest marketDataRequestProto)
+        {
+            if (marketDataRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = marketDataRequestProto.HasReqId ? marketDataRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestMarketData, serverVersion);
+                paramsList.AddParameter(marketDataRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQMKT);
         }
 
         /**
@@ -2034,6 +2124,12 @@ namespace IBApi
          */
         public void reqMarketDataType(int marketDataType)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestMarketDataType))
+            {
+                reqMarketDataTypeProtoBuf(EClientUtils.createMarketDataTypeRequestProto(marketDataType));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.REQ_MARKET_DATA_TYPE, " It does not support market data type requests.")) return;
 
@@ -2047,6 +2143,28 @@ namespace IBApi
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQMARKETDATATYPE);
         }
 
+        public void reqMarketDataTypeProtoBuf(protobuf.MarketDataTypeRequest marketDataTypeRequestProto)
+        {
+            if (marketDataTypeRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestMarketDataType, serverVersion);
+                paramsList.AddParameter(marketDataTypeRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(int.MaxValue, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(int.MaxValue, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQMARKETDATATYPE);
+        }
+
         /**
          * @brief Requests the contract's market depth (order book).\n This request must be direct-routed to an exchange and not smart-routed. The number of simultaneous market depth requests allowed in an account is calculated based on a formula that looks at an accounts equity, commission and fees, and quote booster packs.
          * @param tickerId the request's identifier
@@ -2057,6 +2175,12 @@ namespace IBApi
          */
         public void reqMarketDepth(int tickerId, Contract contract, int numRows, bool isSmartDepth, List<TagValue> mktDepthOptions)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestMarketDepth))
+            {
+                reqMarketDepthProtoBuf(EClientUtils.createMarketDepthRequestProto(tickerId, contract, numRows, isSmartDepth, mktDepthOptions));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if ((!IsEmpty(contract.TradingClass) || contract.ConId > 0) && !CheckServerVersion(tickerId, MinServerVer.TRADING_CLASS, " It does not support ConId nor TradingClass parameters in reqMktDepth.")) return;
             if (isSmartDepth && !CheckServerVersion(tickerId, MinServerVer.SMART_DEPTH, " It does not support SMART depth request.")) return;
@@ -2095,6 +2219,30 @@ namespace IBApi
             }
 
             CloseAndSend(tickerId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQMKTDEPTH);
+        }
+
+        public void reqMarketDepthProtoBuf(protobuf.MarketDepthRequest marketDepthRequestProto)
+        {
+            if (marketDepthRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = marketDepthRequestProto.HasReqId ? marketDepthRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestMarketDepth, serverVersion);
+                paramsList.AddParameter(marketDepthRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQMKTDEPTH);
         }
 
         /**

@@ -114,6 +114,36 @@ namespace IBApi
                     case IncomingMessage.ContractDataEnd:
                         ContractDataEndEventProtoBuf(len);
                         break;
+                    case IncomingMessage.TickPrice:
+                        TickPriceEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.TickSize:
+                        TickSizeEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.MarketDepth:
+                        MarketDepthEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.MarketDepthL2:
+                        MarketDepthL2EventProtoBuf(len);
+                        break;
+                    case IncomingMessage.TickOptionComputation:
+                        TickOptionComputationEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.TickGeneric:
+                        TickGenericEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.TickString:
+                        TickStringEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.TickSnapshotEnd:
+                        TickSnapshotEndEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.MarketDataType:
+                        MarketDataTypeEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.TickReqParams:
+                        TickReqParamsEventProtoBuf(len);
+                        break;
 
                     default:
                         eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
@@ -130,7 +160,7 @@ namespace IBApi
                     case IncomingMessage.TickSize:
                         TickSizeEvent();
                         break;
-                    case IncomingMessage.Tickstring:
+                    case IncomingMessage.TickString:
                         TickStringEvent();
                         break;
                     case IncomingMessage.TickGeneric:
@@ -833,6 +863,21 @@ namespace IBApi
             eWrapper.tickReqParams(tickerId, minTick, bboExchange, snapshotPermissions);
         }
 
+        private void TickReqParamsEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.TickReqParams tickReqParamsProto = protobuf.TickReqParams.Parser.ParseFrom(byteArray);
+
+            eWrapper.tickReqParamsProtoBuf(tickReqParamsProto);
+
+            int reqId = tickReqParamsProto.HasReqId ? tickReqParamsProto.ReqId : IncomingMessage.NotValid;
+            double minTick = tickReqParamsProto.HasMinTick ? Util.StringToDoubleMax(tickReqParamsProto.MinTick) : double.MaxValue;
+            string bboExchange = tickReqParamsProto.HasBboExchange ? tickReqParamsProto.BboExchange : "";
+            int snapshotPermissions = tickReqParamsProto.HasSnapshotPermissions ? tickReqParamsProto.SnapshotPermissions : int.MaxValue;
+
+            eWrapper.tickReqParams(reqId, minTick, bboExchange, snapshotPermissions);
+        }
+
         private void TickNewsEvent()
         {
             var tickerId = ReadInt();
@@ -1093,6 +1138,54 @@ namespace IBApi
             if (sizeTickType != -1) eWrapper.tickSize(requestId, sizeTickType, size);
         }
 
+        private void TickPriceEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.TickPrice tickPriceProto = protobuf.TickPrice.Parser.ParseFrom(byteArray);
+
+            eWrapper.tickPriceProtoBuf(tickPriceProto);
+
+            int reqId = tickPriceProto.HasReqId ? tickPriceProto.ReqId : IncomingMessage.NotValid;
+            int tickType = tickPriceProto.HasTickType ? tickPriceProto.TickType : 0;
+            double price = tickPriceProto.HasPrice ? tickPriceProto.Price : 0;
+            decimal size = tickPriceProto.HasSize ? Util.StringToDecimal(tickPriceProto.Size) : decimal.MaxValue;
+            var attribs = new TickAttrib();
+            int attrMask = tickPriceProto.HasAttrMask ? tickPriceProto.AttrMask : 0;
+            var mask = new BitMask(attrMask);
+            attribs.CanAutoExecute = mask[0];
+            attribs.PastLimit = mask[1];
+            attribs.PreOpen = mask[2];
+
+            eWrapper.tickPrice(reqId, tickType, price, attribs);
+
+            var sizeTickType = -1; // not a tick
+            switch (tickType)
+            {
+                case TickType.BID:
+                    sizeTickType = TickType.BID_SIZE;
+                    break;
+                case TickType.ASK:
+                    sizeTickType = TickType.ASK_SIZE;
+                    break;
+                case TickType.LAST:
+                    sizeTickType = TickType.LAST_SIZE;
+                    break;
+                case TickType.DELAYED_BID:
+                    sizeTickType = TickType.DELAYED_BID_SIZE;
+                    break;
+                case TickType.DELAYED_ASK:
+                    sizeTickType = TickType.DELAYED_ASK_SIZE;
+                    break;
+                case TickType.DELAYED_LAST:
+                    sizeTickType = TickType.DELAYED_LAST_SIZE;
+                    break;
+            }
+            if (sizeTickType != -1)
+            {
+                eWrapper.tickSize(reqId, sizeTickType, size);
+            }
+        }
+
         private void TickSizeEvent()
         {
             _ = ReadInt(); //msgVersion
@@ -1100,6 +1193,20 @@ namespace IBApi
             var tickType = ReadInt();
             var size = ReadDecimal();
             eWrapper.tickSize(requestId, tickType, size);
+        }
+
+        private void TickSizeEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.TickSize tickSizeProto = protobuf.TickSize.Parser.ParseFrom(byteArray);
+
+            eWrapper.tickSizeProtoBuf(tickSizeProto);
+
+            int reqId = tickSizeProto.HasReqId ? tickSizeProto.ReqId : IncomingMessage.NotValid;
+            int tickType = tickSizeProto.HasTickType ? tickSizeProto.TickType : 0;
+            decimal size = tickSizeProto.HasSize ? Util.StringToDecimal(tickSizeProto.Size) : decimal.MaxValue;
+
+            eWrapper.tickSize(reqId, tickType, size);
         }
 
         private void TickStringEvent()
@@ -1111,6 +1218,20 @@ namespace IBApi
             eWrapper.tickString(requestId, tickType, value);
         }
 
+        private void TickStringEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.TickString tickStringProto = protobuf.TickString.Parser.ParseFrom(byteArray);
+
+            eWrapper.tickStringProtoBuf(tickStringProto);
+
+            int reqId = tickStringProto.HasReqId ? tickStringProto.ReqId : IncomingMessage.NotValid;
+            int tickType = tickStringProto.HasTickType ? tickStringProto.TickType : 0;
+            string value = tickStringProto.HasValue ? tickStringProto.Value : "";
+
+            eWrapper.tickString(reqId, tickType, value);
+        }
+
         private void TickGenericEvent()
         {
             _ = ReadInt(); //msgVersion
@@ -1118,6 +1239,20 @@ namespace IBApi
             var tickType = ReadInt();
             var value = ReadDouble();
             eWrapper.tickGeneric(requestId, tickType, value);
+        }
+
+        private void TickGenericEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.TickGeneric tickGenericProto = protobuf.TickGeneric.Parser.ParseFrom(byteArray);
+
+            eWrapper.tickGenericProtoBuf(tickGenericProto);
+
+            int reqId = tickGenericProto.HasReqId ? tickGenericProto.ReqId : IncomingMessage.NotValid;
+            int tickType = tickGenericProto.HasTickType ? tickGenericProto.TickType : 0;
+            double value = tickGenericProto.HasValue ? tickGenericProto.Value : 0;
+
+            eWrapper.tickGeneric(reqId, tickType, value);
         }
 
         private void TickEFPEvent()
@@ -1140,6 +1275,18 @@ namespace IBApi
             _ = ReadInt(); //msgVersion
             var requestId = ReadInt();
             eWrapper.tickSnapshotEnd(requestId);
+        }
+
+        private void TickSnapshotEndEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.TickSnapshotEnd tickSnapshotEndProto = protobuf.TickSnapshotEnd.Parser.ParseFrom(byteArray);
+
+            eWrapper.tickSnapshotEndProtoBuf(tickSnapshotEndProto);
+
+            int reqId = tickSnapshotEndProto.HasReqId ? tickSnapshotEndProto.ReqId : IncomingMessage.NotValid;
+
+            eWrapper.tickSnapshotEnd(reqId);
         }
 
         private void ErrorEvent()
@@ -1282,6 +1429,68 @@ namespace IBApi
             eWrapper.tickOptionComputation(requestId, tickType, tickAttrib, impliedVolatility, delta, optPrice, pvDividend, gamma, vega, theta, undPrice);
         }
 
+        private void TickOptionComputationEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.TickOptionComputation tickOptionComputationProto = protobuf.TickOptionComputation.Parser.ParseFrom(byteArray);
+
+            eWrapper.tickOptionComputationProtoBuf(tickOptionComputationProto);
+
+            int reqId = tickOptionComputationProto.HasReqId ? tickOptionComputationProto.ReqId : IncomingMessage.NotValid;
+            int tickType = tickOptionComputationProto.HasTickType ? tickOptionComputationProto.TickType : 0;
+            int tickAttrib = tickOptionComputationProto.HasTickAttrib ? tickOptionComputationProto.TickAttrib : 0;
+
+            double impliedVol = tickOptionComputationProto.HasImpliedVol ? tickOptionComputationProto.ImpliedVol : double.MaxValue;
+            if (impliedVol.Equals(-1))
+            { // -1 is the "not yet computed" indicator
+                impliedVol = double.MaxValue;
+            }
+
+            double delta = tickOptionComputationProto.HasDelta ? tickOptionComputationProto.Delta : double.MaxValue;
+            if (delta.Equals(-2))
+            { // -2 is the "not yet computed" indicator
+                delta = double.MaxValue;
+            }
+
+            double optPrice = tickOptionComputationProto.HasOptPrice ? tickOptionComputationProto.OptPrice : double.MaxValue;
+            if (optPrice.Equals(-1))
+            { // -1 is the "not yet computed" indicator
+                optPrice = double.MaxValue;
+            }
+
+            double pvDividend = tickOptionComputationProto.HasPvDividend ? tickOptionComputationProto.PvDividend : double.MaxValue;
+            if (pvDividend.Equals(-1))
+            { // -1 is the "not yet computed" indicator
+                pvDividend = double.MaxValue;
+            }
+
+            double gamma = tickOptionComputationProto.HasGamma ? tickOptionComputationProto.Gamma : double.MaxValue;
+            if (gamma.Equals(-2))
+            { // -2 is the "not yet computed" indicator
+                gamma = double.MaxValue;
+            }
+
+            double vega = tickOptionComputationProto.HasVega ? tickOptionComputationProto.Vega : double.MaxValue;
+            if (vega.Equals(-2))
+            { // -2 is the "not yet computed" indicator
+                vega = double.MaxValue;
+            }
+
+            double theta = tickOptionComputationProto.HasTheta ? tickOptionComputationProto.Theta : double.MaxValue;
+            if (theta.Equals(-2))
+            { // -2 is the "not yet computed" indicator
+                theta = double.MaxValue;
+            }
+
+            double undPrice = tickOptionComputationProto.HasUndPrice ? tickOptionComputationProto.UndPrice : double.MaxValue;
+            if (undPrice.Equals(-1))
+            { // -1 is the "not yet computed" indicator
+                undPrice = double.MaxValue;
+            }
+
+            eWrapper.tickOptionComputation(reqId, tickType, tickAttrib, impliedVol, delta, optPrice, pvDividend, gamma, vega, theta, undPrice);
+        }
+
         private void AccountSummaryEvent()
         {
             _ = ReadInt(); //msgVersion
@@ -1397,7 +1606,7 @@ namespace IBApi
 
             eWrapper.bondContractDataProtoBuf(contractDataProto);
 
-            int reqId = contractDataProto.HasReqId ? contractDataProto.ReqId : 0;
+            int reqId = contractDataProto.HasReqId ? contractDataProto.ReqId : IncomingMessage.NotValid;
 
             if (contractDataProto.Contract is null || contractDataProto.ContractDetails is null)
             {
@@ -1788,7 +1997,7 @@ namespace IBApi
 
             eWrapper.contractDataProtoBuf(contractDataProto);
 
-            int reqId = contractDataProto.HasReqId ? contractDataProto.ReqId : 0;
+            int reqId = contractDataProto.HasReqId ? contractDataProto.ReqId : IncomingMessage.NotValid;
 
             if (contractDataProto.Contract is null || contractDataProto.ContractDetails is null)
             {
@@ -1814,7 +2023,7 @@ namespace IBApi
 
             eWrapper.contractDataEndProtoBuf(contractDataEndProto);
 
-            int reqId = contractDataEndProto.HasReqId ? contractDataEndProto.ReqId : 0;
+            int reqId = contractDataEndProto.HasReqId ? contractDataEndProto.ReqId : IncomingMessage.NotValid;
 
             eWrapper.contractDetailsEnd(reqId);
         }
@@ -1884,7 +2093,7 @@ namespace IBApi
 
             eWrapper.execDetailsProtoBuf(executionDetailsProto);
 
-            int reqId = executionDetailsProto.HasReqId ? executionDetailsProto.ReqId : 0;
+            int reqId = executionDetailsProto.HasReqId ? executionDetailsProto.ReqId : IncomingMessage.NotValid;
 
             // set contract fields
             if (executionDetailsProto.Contract is null)
@@ -1917,7 +2126,7 @@ namespace IBApi
 
             eWrapper.execDetailsEndProtoBuf(executionDetailsEndProto);
 
-            int reqId = executionDetailsEndProto.HasReqId ? executionDetailsEndProto.ReqId : 0;
+            int reqId = executionDetailsEndProto.HasReqId ? executionDetailsEndProto.ReqId : IncomingMessage.NotValid;
 
             eWrapper.execDetailsEnd(reqId);
         }
@@ -2010,6 +2219,19 @@ namespace IBApi
             eWrapper.marketDataType(requestId, marketDataType);
         }
 
+        private void MarketDataTypeEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.MarketDataType marketDataTypeProto = protobuf.MarketDataType.Parser.ParseFrom(byteArray);
+
+            eWrapper.marketDataTypeProtoBuf(marketDataTypeProto);
+
+            int reqId = marketDataTypeProto.HasReqId ? marketDataTypeProto.ReqId : IncomingMessage.NotValid;
+            int marketDataType = marketDataTypeProto.HasMarketDataType_ ? marketDataTypeProto.MarketDataType_ : 0;
+
+            eWrapper.marketDataType(reqId, marketDataType);
+        }
+
         private void MarketDepthEvent()
         {
             _ = ReadInt(); //msgVersion
@@ -2020,6 +2242,30 @@ namespace IBApi
             var price = ReadDouble();
             var size = ReadDecimal();
             eWrapper.updateMktDepth(requestId, position, operation, side, price, size);
+        }
+
+        private void MarketDepthEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.MarketDepth marketDepthProto = protobuf.MarketDepth.Parser.ParseFrom(byteArray);
+
+            eWrapper.updateMarketDepthProtoBuf(marketDepthProto);
+
+            int reqId = marketDepthProto.HasReqId ? marketDepthProto.ReqId : IncomingMessage.NotValid;
+
+            if (marketDepthProto.MarketDepthData is null)
+            {
+                return;
+            }
+
+            protobuf.MarketDepthData marketDepthDataProto = marketDepthProto.MarketDepthData;
+            int position = marketDepthDataProto.HasPosition ? marketDepthDataProto.Position : 0;
+            int operation = marketDepthDataProto.HasOperation ? marketDepthDataProto.Operation : 0;
+            int side = marketDepthDataProto.HasSide ? marketDepthDataProto.Side : 0;
+            double price = marketDepthDataProto.HasPrice ? marketDepthDataProto.Price : 0;
+            decimal size = marketDepthDataProto.HasSize ? Util.StringToDecimal(marketDepthDataProto.Size) : decimal.MaxValue;
+
+            eWrapper.updateMktDepth(reqId, position, operation, side, price, size);
         }
 
         private void MarketDepthL2Event()
@@ -2037,6 +2283,32 @@ namespace IBApi
             if (serverVersion >= MinServerVer.SMART_DEPTH) isSmartDepth = ReadBoolFromInt();
 
             eWrapper.updateMktDepthL2(requestId, position, marketMaker, operation, side, price, size, isSmartDepth);
+        }
+
+        private void MarketDepthL2EventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.MarketDepthL2 marketDepthL2Proto = protobuf.MarketDepthL2.Parser.ParseFrom(byteArray);
+
+            eWrapper.updateMarketDepthL2ProtoBuf(marketDepthL2Proto);
+
+            int reqId = marketDepthL2Proto.HasReqId ? marketDepthL2Proto.ReqId : IncomingMessage.NotValid;
+
+            if (marketDepthL2Proto.MarketDepthData is null)
+            {
+                return;
+            }
+
+            protobuf.MarketDepthData marketDepthDataProto = marketDepthL2Proto.MarketDepthData;
+            int position = marketDepthDataProto.HasPosition ? marketDepthDataProto.Position : 0;
+            string marketMaker = marketDepthDataProto.HasMarketMaker ? marketDepthDataProto.MarketMaker : "";
+            int operation = marketDepthDataProto.HasOperation ? marketDepthDataProto.Operation : 0;
+            int side = marketDepthDataProto.HasSide ? marketDepthDataProto.Side : 0;
+            double price = marketDepthDataProto.HasPrice ? marketDepthDataProto.Price : 0;
+            decimal size = marketDepthDataProto.HasSize ? Util.StringToDecimal(marketDepthDataProto.Size) : decimal.MaxValue;
+            bool isSmartDepth = marketDepthDataProto.HasIsSmartDepth ? marketDepthDataProto.IsSmartDepth : false;
+
+            eWrapper.updateMktDepthL2(reqId, position, marketMaker, operation, side, price, size, isSmartDepth);
         }
 
         private void NewsBulletinsEvent()

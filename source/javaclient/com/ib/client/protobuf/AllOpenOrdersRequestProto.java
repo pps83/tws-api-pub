@@ -30,6 +30,10 @@ public final class AllOpenOrdersRequestProto {
       com.google.protobuf.MessageOrBuilder {
   }
   /**
+   * <pre>
+   * empty
+   * </pre>
+   *
    * Protobuf type {@code protobuf.AllOpenOrdersRequest}
    */
   public static final class AllOpenOrdersRequest extends
@@ -213,6 +217,10 @@ public final class AllOpenOrdersRequestProto {
       return builder;
     }
     /**
+     * <pre>
+     * empty
+     * </pre>
+     *
      * Protobuf type {@code protobuf.AllOpenOrdersRequest}
      */
     public static final class Builder extends

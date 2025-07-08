@@ -1112,5 +1112,85 @@ namespace IBSampleApp
             if (tmp != null)
                 sc.Post(t => tmp(contractDataEndProto), null);
         }
+
+        public event Action<IBApi.protobuf.TickPrice> TickPriceProtoBuf;
+        void EWrapper.tickPriceProtoBuf(IBApi.protobuf.TickPrice tickPriceProto)
+        {
+            var tmp = TickPriceProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(tickPriceProto), null);
+        }
+
+        public event Action<IBApi.protobuf.TickSize> TickSizeProtoBuf;
+        void EWrapper.tickSizeProtoBuf(IBApi.protobuf.TickSize tickSizeProto)
+        {
+            var tmp = TickSizeProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(tickSizeProto), null);
+        }
+
+        public event Action<IBApi.protobuf.TickOptionComputation> TickOptionComputationProtoBuf;
+        void EWrapper.tickOptionComputationProtoBuf(IBApi.protobuf.TickOptionComputation tickOptionComputationProto)
+        {
+            var tmp = TickOptionComputationProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(tickOptionComputationProto), null);
+        }
+
+        public event Action<IBApi.protobuf.TickGeneric> TickGenericProtoBuf;
+        void EWrapper.tickGenericProtoBuf(IBApi.protobuf.TickGeneric tickGenericProto)
+        {
+            var tmp = TickGenericProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(tickGenericProto), null);
+        }
+
+        public event Action<IBApi.protobuf.TickString> TickStringProtoBuf;
+        void EWrapper.tickStringProtoBuf(IBApi.protobuf.TickString tickStringProto)
+        {
+            var tmp = TickStringProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(tickStringProto), null);
+        }
+
+        public event Action<IBApi.protobuf.TickSnapshotEnd> TickSnapshotEndProtoBuf;
+        void EWrapper.tickSnapshotEndProtoBuf(IBApi.protobuf.TickSnapshotEnd tickSnapshotEndProto)
+        {
+            var tmp = TickSnapshotEndProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(tickSnapshotEndProto), null);
+        }
+
+        public event Action<IBApi.protobuf.MarketDepth> UpdateMarketDepthProtoBuf;
+        void EWrapper.updateMarketDepthProtoBuf(IBApi.protobuf.MarketDepth marketDepthProto)
+        {
+            var tmp = UpdateMarketDepthProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(marketDepthProto), null);
+        }
+
+        public event Action<IBApi.protobuf.MarketDepthL2> UpdateMarketDepthL2ProtoBuf;
+        void EWrapper.updateMarketDepthL2ProtoBuf(IBApi.protobuf.MarketDepthL2 marketDepthL2Proto)
+        {
+            var tmp = UpdateMarketDepthL2ProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(marketDepthL2Proto), null);
+        }
+
+        public event Action<IBApi.protobuf.MarketDataType> MarketDataTypeProtoBuf;
+        void EWrapper.marketDataTypeProtoBuf(IBApi.protobuf.MarketDataType marketDataTypeProto)
+        {
+            var tmp = MarketDataTypeProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(marketDataTypeProto), null);
+        }
+
+        public event Action<IBApi.protobuf.TickReqParams> TickReqParamsProtoBuf;
+        void EWrapper.tickReqParamsProtoBuf(IBApi.protobuf.TickReqParams tickReqParamsProto)
+        {
+            var tmp = TickReqParamsProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(tickReqParamsProto), null);
+        }
     }
 }

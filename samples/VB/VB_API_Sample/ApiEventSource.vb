@@ -996,6 +996,86 @@ Friend Class ApiEventSource
                                                                      })
                          End Sub)
     End Sub
+
+    Public Sub EWrapper_tickPriceProtoBuf(tickPriceProto As IBApi.protobuf.TickPrice) Implements IBApi.EWrapper.tickPriceProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent TickPriceProtoBuf(Me, New TickPriceProtoBufEventArgs With {
+                                                                     .TickPriceProto = tickPriceProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_tickSizeProtoBuf(tickSizeProto As IBApi.protobuf.TickSize) Implements IBApi.EWrapper.tickSizeProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent TickSizeProtoBuf(Me, New TickSizeProtoBufEventArgs With {
+                                                                     .TickSizeProto = tickSizeProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_tickOptionComputationProtoBuf(tickOptionComputationProto As IBApi.protobuf.TickOptionComputation) Implements IBApi.EWrapper.tickOptionComputationProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent TickOptionComputationProtoBuf(Me, New TickOptionComputationProtoBufEventArgs With {
+                                                                     .TickOptionComputationProto = tickOptionComputationProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_tickGenericProtoBuf(tickGenericProto As IBApi.protobuf.TickGeneric) Implements IBApi.EWrapper.tickGenericProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent TickGenericProtoBuf(Me, New TickGenericProtoBufEventArgs With {
+                                                                     .TickGenericProto = tickGenericProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_tickStringProtoBuf(tickStringProto As IBApi.protobuf.TickString) Implements IBApi.EWrapper.tickStringProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent TickStringProtoBuf(Me, New TickStringProtoBufEventArgs With {
+                                                                     .TickStringProto = tickStringProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_tickSnapshotEndProtoBuf(tickSnapshotEndProto As IBApi.protobuf.TickSnapshotEnd) Implements IBApi.EWrapper.tickSnapshotEndProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent TickSnapshotEndProtoBuf(Me, New TickSnapshotEndProtoBufEventArgs With {
+                                                                     .TickSnapshotEndProto = tickSnapshotEndProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_updateMarketDepthProtoBuf(marketDepthProto As IBApi.protobuf.MarketDepth) Implements IBApi.EWrapper.updateMarketDepthProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent UpdateMarketDepthProtoBuf(Me, New UpdateMarketDepthProtoBufEventArgs With {
+                                                                     .marketDepthProto = marketDepthProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_updateMarketDepthL2ProtoBuf(marketDepthL2Proto As IBApi.protobuf.MarketDepthL2) Implements IBApi.EWrapper.updateMarketDepthL2ProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent UpdateMarketDepthL2ProtoBuf(Me, New UpdateMarketDepthL2ProtoBufEventArgs With {
+                                                                     .marketDepthL2Proto = marketDepthL2Proto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_marketDataTypeProtoBuf(marketDataTypeProto As IBApi.protobuf.MarketDataType) Implements IBApi.EWrapper.marketDataTypeProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent marketDataTypeProtoBuf(Me, New MarketDataTypeProtoBufEventArgs With {
+                                                                     .marketDataTypeProto = marketDataTypeProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_tickReqParamsProtoBuf(tickReqParamsProto As IBApi.protobuf.TickReqParams) Implements IBApi.EWrapper.tickReqParamsProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent TickReqParamsProtoBuf(Me, New TickReqParamsProtoBufEventArgs With {
+                                                                     .TickReqParamsProto = tickReqParamsProto
+                                                                     })
+                         End Sub)
+    End Sub
     '! [protobuf]
 
 #End Region
@@ -1100,9 +1180,16 @@ Friend Class ApiEventSource
     Event ContractDataProtoBuf(sender As Object, e As ContractDataProtoBufEventArgs)
     Event BondContractDataProtoBuf(sender As Object, e As ContractDataProtoBufEventArgs)
     Event ContractDataEndProtoBuf(sender As Object, e As ContractDataEndProtoBufEventArgs)
-
-
-
+    Event TickPriceProtoBuf(sender As Object, e As TickPriceProtoBufEventArgs)
+    Event TickSizeProtoBuf(sender As Object, e As TickSizeProtoBufEventArgs)
+    Event TickOptionComputationProtoBuf(sender As Object, e As TickOptionComputationProtoBufEventArgs)
+    Event TickGenericProtoBuf(sender As Object, e As TickGenericProtoBufEventArgs)
+    Event TickStringProtoBuf(sender As Object, e As TickStringProtoBufEventArgs)
+    Event TickSnapshotEndProtoBuf(sender As Object, e As TickSnapshotEndProtoBufEventArgs)
+    Event UpdateMarketDepthProtoBuf(sender As Object, e As UpdateMarketDepthProtoBufEventArgs)
+    Event UpdateMarketDepthL2ProtoBuf(sender As Object, e As UpdateMarketDepthL2ProtoBufEventArgs)
+    Event MarketDataTypeProtoBuf(sender As Object, e As MarketDataTypeProtoBufEventArgs)
+    Event TickReqParamsProtoBuf(sender As Object, e As TickReqParamsProtoBufEventArgs)
 #End Region
 
 End Class

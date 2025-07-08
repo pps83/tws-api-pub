@@ -1073,5 +1073,15 @@ namespace Samples
         public virtual void contractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto) { }
         public virtual void bondContractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto) { }
         public virtual void contractDataEndProtoBuf(IBApi.protobuf.ContractDataEnd contractDataEndProto) { }
+        public virtual void tickPriceProtoBuf(IBApi.protobuf.TickPrice tickPriceProto) { }
+        public virtual void tickSizeProtoBuf(IBApi.protobuf.TickSize tickSizeProto) { }
+        public virtual void tickOptionComputationProtoBuf(IBApi.protobuf.TickOptionComputation tickOptionComputationProto) { }
+        public virtual void tickGenericProtoBuf(IBApi.protobuf.TickGeneric tickGenericProto) { }
+        public virtual void tickStringProtoBuf(IBApi.protobuf.TickString tickStringProto) { }
+        public virtual void tickSnapshotEndProtoBuf(IBApi.protobuf.TickSnapshotEnd tickSnapshotEndProto) { }
+        public virtual void updateMarketDepthProtoBuf(IBApi.protobuf.MarketDepth marketDepthProto) { }
+        public virtual void updateMarketDepthL2ProtoBuf(IBApi.protobuf.MarketDepthL2 marketDepthL2Proto) { }
+        public virtual void marketDataTypeProtoBuf(IBApi.protobuf.MarketDataType marketDataTypeProto) { }
+        public virtual void tickReqParamsProtoBuf(IBApi.protobuf.TickReqParams tickReqParamsProto) { }
     }
 }

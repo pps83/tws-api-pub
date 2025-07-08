@@ -122,4 +122,14 @@ void DefaultEWrapper::orderBoundProtoBuf(const protobuf::OrderBound& orderBoundP
 void DefaultEWrapper::contractDataProtoBuf(const protobuf::ContractData& contractDataProto) { }
 void DefaultEWrapper::bondContractDataProtoBuf(const protobuf::ContractData& contractDataProto) { }
 void DefaultEWrapper::contractDataEndProtoBuf(const protobuf::ContractDataEnd& contractDataEndProto) { }
+void DefaultEWrapper::tickPriceProtoBuf(const protobuf::TickPrice& tickPriceProto) { }
+void DefaultEWrapper::tickSizeProtoBuf(const protobuf::TickSize& tickSizeProto) { }
+void DefaultEWrapper::tickOptionComputationProtoBuf(const protobuf::TickOptionComputation& tickOptionComputationProto) { }
+void DefaultEWrapper::tickGenericProtoBuf(const protobuf::TickGeneric& tickGenericProto) { }
+void DefaultEWrapper::tickStringProtoBuf(const protobuf::TickString& tickStringProto) { }
+void DefaultEWrapper::tickSnapshotEndProtoBuf(const protobuf::TickSnapshotEnd& tickSnapshotEndProto) { }
+void DefaultEWrapper::updateMarketDepthProtoBuf(const protobuf::MarketDepth& marketDepthProto) { }
+void DefaultEWrapper::updateMarketDepthL2ProtoBuf(const protobuf::MarketDepthL2& marketDepthL2Proto) { }
+void DefaultEWrapper::marketDataTypeProtoBuf(const protobuf::MarketDataType& marketDataTypeProto) { }
+void DefaultEWrapper::tickReqParamsProtoBuf(const protobuf::TickReqParams& tickReqParamnsProto) { }
 #endif
