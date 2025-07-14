@@ -228,5 +228,18 @@ namespace IBApi
         public virtual void updateMarketDepthL2ProtoBuf(protobuf.MarketDepthL2 marketDepthL2Proto) { }
         public virtual void marketDataTypeProtoBuf(protobuf.MarketDataType marketDataTypeProto) { }
         public virtual void tickReqParamsProtoBuf(protobuf.TickReqParams tickReqParamsProto) { }
+        public virtual void updateAccountValueProtoBuf(protobuf.AccountValue accountValueProto) { }
+        public virtual void updatePortfolioProtoBuf(protobuf.PortfolioValue portfolioValueProto) { }
+        public virtual void updateAccountTimeProtoBuf(protobuf.AccountUpdateTime accountUpdateTimeProto) { }
+        public virtual void accountDataEndProtoBuf(protobuf.AccountDataEnd accountDataEndProto) { }
+        public virtual void managedAccountsProtoBuf(protobuf.ManagedAccounts managedAccountsProto) { }
+        public virtual void positionProtoBuf(protobuf.Position positionProto) { }
+        public virtual void positionEndProtoBuf(protobuf.PositionEnd positionEndProto) { }
+        public virtual void accountSummaryProtoBuf(protobuf.AccountSummary accountSummaryProto) { }
+        public virtual void accountSummaryEndProtoBuf(protobuf.AccountSummaryEnd accountSummaryEndProto) { }
+        public virtual void positionMultiProtoBuf(protobuf.PositionMulti positionMultiProto) { }
+        public virtual void positionMultiEndProtoBuf(protobuf.PositionMultiEnd positionMultiEndProto) { }
+        public virtual void accountUpdateMultiProtoBuf(protobuf.AccountUpdateMulti accountUpdateMultiProto) { }
+        public virtual void accountUpdateMultiEndProtoBuf(protobuf.AccountUpdateMultiEnd accountUpdateMultiEndProto) { }
     }
 }

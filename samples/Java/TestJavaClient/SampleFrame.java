@@ -23,6 +23,13 @@ import java.util.concurrent.ExecutionException;
 import javax.swing.*;
 
 import com.ib.client.*;
+import com.ib.client.protobuf.AccountDataEndProto;
+import com.ib.client.protobuf.AccountSummaryEndProto;
+import com.ib.client.protobuf.AccountSummaryProto;
+import com.ib.client.protobuf.AccountUpdateMultiEndProto;
+import com.ib.client.protobuf.AccountUpdateMultiProto;
+import com.ib.client.protobuf.AccountUpdateTimeProto;
+import com.ib.client.protobuf.AccountValueProto;
 import com.ib.client.protobuf.CompletedOrderProto;
 import com.ib.client.protobuf.CompletedOrdersEndProto;
 import com.ib.client.protobuf.ContractDataEndProto;
@@ -30,6 +37,7 @@ import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
+import com.ib.client.protobuf.ManagedAccountsProto;
 import com.ib.client.protobuf.MarketDataTypeProto;
 import com.ib.client.protobuf.MarketDepthL2Proto;
 import com.ib.client.protobuf.MarketDepthProto;
@@ -37,6 +45,11 @@ import com.ib.client.protobuf.OpenOrderProto;
 import com.ib.client.protobuf.OpenOrdersEndProto;
 import com.ib.client.protobuf.OrderBoundProto;
 import com.ib.client.protobuf.OrderStatusProto;
+import com.ib.client.protobuf.PortfolioValueProto;
+import com.ib.client.protobuf.PositionEndProto;
+import com.ib.client.protobuf.PositionMultiEndProto;
+import com.ib.client.protobuf.PositionMultiProto;
+import com.ib.client.protobuf.PositionProto;
 import com.ib.client.protobuf.TickGenericProto;
 import com.ib.client.protobuf.TickOptionComputationProto;
 import com.ib.client.protobuf.TickPriceProto;
@@ -1959,4 +1972,17 @@ class SampleFrame extends JFrame implements EWrapper {
     @Override public void updateMarketDepthL2ProtoBuf(MarketDepthL2Proto.MarketDepthL2 marketDepthL2Proto) { }
     @Override public void marketDataTypeProtoBuf(MarketDataTypeProto.MarketDataType marketDataTypeProto) { }
     @Override public void tickReqParamsProtoBuf(TickReqParamsProto.TickReqParams tickReqParamsProto) { }
+    @Override public void updateAccountValueProtoBuf(AccountValueProto.AccountValue accounValueProto) { }
+    @Override public void updatePortfolioProtoBuf(PortfolioValueProto.PortfolioValue portfolioValueProto) { }
+    @Override public void updateAccountTimeProtoBuf(AccountUpdateTimeProto.AccountUpdateTime accountUpdateTimeProto) { }
+    @Override public void accountDataEndProtoBuf(AccountDataEndProto.AccountDataEnd accountDataEndProto) { }
+    @Override public void managedAccountsProtoBuf(ManagedAccountsProto.ManagedAccounts managedAccountsProto) { }
+    @Override public void positionProtoBuf(PositionProto.Position positionProto) { }
+    @Override public void positionEndProtoBuf(PositionEndProto.PositionEnd positionEndProto) { }
+    @Override public void accountSummaryProtoBuf(AccountSummaryProto.AccountSummary accountSummaryProto) { }
+    @Override public void accountSummaryEndProtoBuf(AccountSummaryEndProto.AccountSummaryEnd accountSummaryEndProto) { }
+    @Override public void positionMultiProtoBuf(PositionMultiProto.PositionMulti positionMultiProto) { }
+    @Override public void positionMultiEndProtoBuf(PositionMultiEndProto.PositionMultiEnd positionMultiEndProto) { }
+    @Override public void accountUpdateMultiProtoBuf(AccountUpdateMultiProto.AccountUpdateMulti accountUpdateMultiProto) { }
+    @Override public void accountUpdateMultiEndProtoBuf(AccountUpdateMultiEndProto.AccountUpdateMultiEnd accountUpdateMultiEndProto) { }
 }

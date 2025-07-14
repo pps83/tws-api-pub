@@ -37,6 +37,16 @@ from ibapi.protobuf.CancelMarketData_pb2 import CancelMarketData as CancelMarket
 from ibapi.protobuf.MarketDepthRequest_pb2 import MarketDepthRequest as MarketDepthRequestProto
 from ibapi.protobuf.CancelMarketDepth_pb2 import CancelMarketDepth as CancelMarketDepthProto
 from ibapi.protobuf.MarketDataTypeRequest_pb2 import MarketDataTypeRequest as MarketDataTypeRequestProto
+from ibapi.protobuf.AccountDataRequest_pb2 import AccountDataRequest as AccountDataRequestProto
+from ibapi.protobuf.ManagedAccountsRequest_pb2 import ManagedAccountsRequest as ManagedAccountsRequestProto
+from ibapi.protobuf.PositionsRequest_pb2 import PositionsRequest as PositionsRequestProto
+from ibapi.protobuf.CancelPositions_pb2 import CancelPositions as CancelPositionsProto
+from ibapi.protobuf.AccountSummaryRequest_pb2 import AccountSummaryRequest as AccountSummaryRequestProto
+from ibapi.protobuf.CancelAccountSummary_pb2 import CancelAccountSummary as CancelAccountSummaryProto
+from ibapi.protobuf.PositionsMultiRequest_pb2 import PositionsMultiRequest as PositionsMultiRequestProto
+from ibapi.protobuf.CancelPositionsMulti_pb2 import CancelPositionsMulti as CancelPositionsMultiProto
+from ibapi.protobuf.AccountUpdatesMultiRequest_pb2 import AccountUpdatesMultiRequest as AccountUpdatesMultiRequestProto
+from ibapi.protobuf.CancelAccountUpdatesMulti_pb2 import CancelAccountUpdatesMulti as CancelAccountUpdatesMultiProto
 
 from ibapi.errors import (
     ERROR_ENCODING_PROTOBUF
@@ -505,3 +515,68 @@ def createCancelMarketDepthProto(reqId: int, isSmartDepth: bool) -> CancelMarket
     if isValidIntValue(reqId): cancelMarketDepthProto.reqId = reqId
     if isSmartDepth: cancelMarketDepthProto.isSmartDepth = isSmartDepth
     return cancelMarketDepthProto
+
+@staticmethod
+def createAccountDataRequestProto(subscribe: bool, acctCode: str) -> AccountDataRequestProto:
+    accountDataRequestProto = AccountDataRequestProto()
+    if subscribe: accountDataRequestProto.subscribe = subscribe
+    if acctCode: accountDataRequestProto.acctCode = acctCode
+    return accountDataRequestProto
+
+@staticmethod
+def createManagedAccountsRequestProto() -> ManagedAccountsRequestProto:
+    managedAccountsRequestProto = ManagedAccountsRequestProto()
+    return managedAccountsRequestProto
+
+@staticmethod
+def createPositionsRequestProto() -> PositionsRequestProto:
+    positionsRequestProto = PositionsRequestProto()
+    return positionsRequestProto
+
+@staticmethod
+def createCancelPositionsRequestProto() -> CancelPositionsProto:
+    cancelPositionsProto = CancelPositionsProto()
+    return cancelPositionsProto
+
+@staticmethod
+def createAccountSummaryRequestProto(reqId: int, group: str, tags: str) -> AccountSummaryRequestProto:
+    accountSummaryRequestProto = AccountSummaryRequestProto()
+    if isValidIntValue(reqId): accountSummaryRequestProto.reqId = reqId
+    if group: accountSummaryRequestProto.group = group
+    if tags: accountSummaryRequestProto.tags = tags
+    return accountSummaryRequestProto
+
+@staticmethod
+def createCancelAccountSummaryRequestProto(reqId: int) -> CancelAccountSummaryProto:
+    cancelAccountSummaryProto = CancelAccountSummaryProto()
+    if isValidIntValue(reqId): cancelAccountSummaryProto.reqId = reqId
+    return cancelAccountSummaryProto
+
+@staticmethod
+def createPositionsMultiRequestProto(reqId: int, account: str, modelCode: str) -> PositionsMultiRequestProto:
+    positionsMultiRequestProto = PositionsMultiRequestProto()
+    if isValidIntValue(reqId): positionsMultiRequestProto.reqId = reqId
+    if account: positionsMultiRequestProto.account = account
+    if modelCode: positionsMultiRequestProto.modelCode = modelCode
+    return positionsMultiRequestProto
+
+@staticmethod
+def createCancelPositionsMultiRequestProto(reqId: int) -> CancelPositionsMultiProto:
+    cancelPositionsMultiProto = CancelPositionsMultiProto()
+    if isValidIntValue(reqId): cancelPositionsMultiProto.reqId = reqId
+    return cancelPositionsMultiProto
+
+@staticmethod
+def createAccountUpdatesMultiRequestProto(reqId: int, account: str, modelCode: str, ledgerAndNLV: bool) -> AccountUpdatesMultiRequestProto:
+    accountUpdatesMultiRequestProto = AccountUpdatesMultiRequestProto()
+    if isValidIntValue(reqId): accountUpdatesMultiRequestProto.reqId = reqId
+    if account: accountUpdatesMultiRequestProto.account = account
+    if modelCode: accountUpdatesMultiRequestProto.modelCode = modelCode
+    if ledgerAndNLV: accountUpdatesMultiRequestProto.ledgerAndNLV = ledgerAndNLV
+    return accountUpdatesMultiRequestProto
+
+@staticmethod
+def createCancelAccountUpdatesMultiRequestProto(reqId: int) -> CancelAccountUpdatesMultiProto:
+    cancelAccountUpdatesMultiProto = CancelAccountUpdatesMultiProto()
+    if isValidIntValue(reqId): cancelAccountUpdatesMultiProto.reqId = reqId
+    return cancelAccountUpdatesMultiProto

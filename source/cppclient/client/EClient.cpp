@@ -2341,6 +2341,11 @@ void EClient::cancelOrder(OrderId id, const OrderCancel& orderCancel)
 
 void EClient::reqAccountUpdates(bool subscribe, const std::string& acctCode)
 {
+    if (useProtoBuf(REQ_ACCT_DATA)) {
+        reqAccountUpdatesProtoBuf(EClientUtils::createAccountDataRequestProto(subscribe, acctCode));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -2367,6 +2372,32 @@ void EClient::reqAccountUpdates(bool subscribe, const std::string& acctCode)
     }
 
     closeAndSend( msg.str());
+}
+
+void EClient::reqAccountUpdatesProtoBuf(const protobuf::AccountDataRequest& accountDataRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send account data request
+        ENCODE_MSG_ID(REQ_ACCT_DATA + PROTOBUF_MSG_ID);
+        accountDataRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
 }
 
 void EClient::reqOpenOrdersProtoBuf(const protobuf::OpenOrdersRequest& openOrdersRequestProto) 
@@ -2680,6 +2711,11 @@ void EClient::setServerLogLevel(int logLevel)
 
 void EClient::reqManagedAccts()
 {
+    if (useProtoBuf(REQ_MANAGED_ACCTS)) {
+        reqManagedAcctsProtoBuf(EClientUtils::createManagedAccountsRequestProto());
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -2698,6 +2734,31 @@ void EClient::reqManagedAccts()
     closeAndSend( msg.str());
 }
 
+void EClient::reqManagedAcctsProtoBuf(const protobuf::ManagedAccountsRequest& managedAccountsRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send managed accounts request
+        ENCODE_MSG_ID(REQ_MANAGED_ACCTS + PROTOBUF_MSG_ID);
+        managedAccountsRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
 
 void EClient::requestFA(faDataType pFaDataType)
 {
@@ -2977,6 +3038,11 @@ void EClient::reqMarketDataTypeProtoBuf(const protobuf::MarketDataTypeRequest& m
 
 void EClient::reqPositions()
 {
+    if (useProtoBuf(REQ_POSITIONS)) {
+        reqPositionsProtoBuf(EClientUtils::createPositionsRequestProto());
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3000,8 +3066,39 @@ void EClient::reqPositions()
     closeAndSend( msg.str());
 }
 
+void EClient::reqPositionsProtoBuf(const protobuf::PositionsRequest& positionsRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send positions request
+        ENCODE_MSG_ID(REQ_POSITIONS + PROTOBUF_MSG_ID);
+        positionsRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::cancelPositions()
 {
+    if (useProtoBuf(CANCEL_POSITIONS)) {
+        cancelPositionsProtoBuf(EClientUtils::createCancelPositionsRequestProto());
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3025,8 +3122,39 @@ void EClient::cancelPositions()
     closeAndSend( msg.str());
 }
 
+void EClient::cancelPositionsProtoBuf(const protobuf::CancelPositions& cancelPositionsProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send cancel positions request
+        ENCODE_MSG_ID(CANCEL_POSITIONS + PROTOBUF_MSG_ID);
+        cancelPositionsProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::reqAccountSummary( int reqId, const std::string& groupName, const std::string& tags)
 {
+    if (useProtoBuf(REQ_ACCOUNT_SUMMARY)) {
+        reqAccountSummaryProtoBuf(EClientUtils::createAccountSummaryRequestProto(reqId, groupName, tags));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3059,8 +3187,41 @@ void EClient::reqAccountSummary( int reqId, const std::string& groupName, const 
     closeAndSend( msg.str());
 }
 
+void EClient::reqAccountSummaryProtoBuf(const protobuf::AccountSummaryRequest& accountSummaryRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = accountSummaryRequestProto.has_reqid() ? accountSummaryRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send account summary request
+        ENCODE_MSG_ID(REQ_ACCOUNT_SUMMARY + PROTOBUF_MSG_ID);
+        accountSummaryRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::cancelAccountSummary( int reqId)
 {
+    if (useProtoBuf(CANCEL_ACCOUNT_SUMMARY)) {
+        cancelAccountSummaryProtoBuf(EClientUtils::createCancelAccountSummaryRequestProto(reqId));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3083,6 +3244,34 @@ void EClient::cancelAccountSummary( int reqId)
     ENCODE_FIELD( reqId);
 
     closeAndSend( msg.str());
+}
+
+void EClient::cancelAccountSummaryProtoBuf(const protobuf::CancelAccountSummary& cancelAccountSummaryProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelAccountSummaryProto.has_reqid() ? cancelAccountSummaryProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send cancel account summary request
+        ENCODE_MSG_ID(CANCEL_ACCOUNT_SUMMARY + PROTOBUF_MSG_ID);
+        cancelAccountSummaryProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
 }
 
 void EClient::verifyRequest(const std::string& apiName, const std::string& apiVersion)
@@ -3382,6 +3571,11 @@ void EClient::unsubscribeFromGroupEvents( int reqId)
 
 void EClient::reqPositionsMulti( int reqId, const std::string& account, const std::string& modelCode)
 {
+    if (useProtoBuf(REQ_POSITIONS_MULTI)) {
+        reqPositionsMultiProtoBuf(EClientUtils::createPositionsMultiRequestProto(reqId, account, modelCode));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3414,8 +3608,41 @@ void EClient::reqPositionsMulti( int reqId, const std::string& account, const st
     closeAndSend( msg.str());
 }
 
+void EClient::reqPositionsMultiProtoBuf(const protobuf::PositionsMultiRequest& positionsMultiRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = positionsMultiRequestProto.has_reqid() ? positionsMultiRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send positions multi request
+        ENCODE_MSG_ID(REQ_POSITIONS_MULTI + PROTOBUF_MSG_ID);
+        positionsMultiRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::cancelPositionsMulti( int reqId)
 {
+    if (useProtoBuf(CANCEL_POSITIONS_MULTI)) {
+        cancelPositionsMultiProtoBuf(EClientUtils::createCancelPositionsMultiRequestProto(reqId));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3440,8 +3667,41 @@ void EClient::cancelPositionsMulti( int reqId)
     closeAndSend( msg.str());
 }
 
+void EClient::cancelPositionsMultiProtoBuf(const protobuf::CancelPositionsMulti& cancelPositionsMultiProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelPositionsMultiProto.has_reqid() ? cancelPositionsMultiProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send cancel positions multi request
+        ENCODE_MSG_ID(CANCEL_POSITIONS_MULTI + PROTOBUF_MSG_ID);
+        cancelPositionsMultiProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::reqAccountUpdatesMulti( int reqId, const std::string& account, const std::string& modelCode, bool ledgerAndNLV)
 {
+    if (useProtoBuf(REQ_ACCOUNT_UPDATES_MULTI)) {
+        reqAccountUpdatesMultiProtoBuf(EClientUtils::createAccountUpdatesMultiRequestProto(reqId, account, modelCode, ledgerAndNLV));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3475,8 +3735,41 @@ void EClient::reqAccountUpdatesMulti( int reqId, const std::string& account, con
     closeAndSend( msg.str());
 }
 
+void EClient::reqAccountUpdatesMultiProtoBuf(const protobuf::AccountUpdatesMultiRequest& accountUpdatesMultiRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = accountUpdatesMultiRequestProto.has_reqid() ? accountUpdatesMultiRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send account updates multi request
+        ENCODE_MSG_ID(REQ_ACCOUNT_UPDATES_MULTI + PROTOBUF_MSG_ID);
+        accountUpdatesMultiRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::cancelAccountUpdatesMulti( int reqId)
 {
+    if (useProtoBuf(CANCEL_ACCOUNT_UPDATES_MULTI)) {
+        cancelAccountUpdatesMultiProtoBuf(EClientUtils::createCancelAccountUpdatesMultiRequestProto(reqId));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3499,6 +3792,34 @@ void EClient::cancelAccountUpdatesMulti( int reqId)
     ENCODE_FIELD( reqId);
 
     closeAndSend( msg.str());
+}
+
+void EClient::cancelAccountUpdatesMultiProtoBuf(const protobuf::CancelAccountUpdatesMulti& cancelAccountUpdatesMultiProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelAccountUpdatesMultiProto.has_reqid() ? cancelAccountUpdatesMultiProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send cancel account updates multi request
+        ENCODE_MSG_ID(CANCEL_ACCOUNT_UPDATES_MULTI + PROTOBUF_MSG_ID);
+        cancelAccountUpdatesMultiProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
 }
 
 void EClient::reqSecDefOptParams(int reqId, const std::string& underlyingSymbol, const std::string& futFopExchange, const std::string& underlyingSecType, int underlyingConId)

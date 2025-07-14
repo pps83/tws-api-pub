@@ -553,3 +553,68 @@ protobuf::CancelMarketDepth EClientUtils::createCancelMarketDepthProto(int reqId
     if (isSmartDepth) cancelMarketDepthProto.set_issmartdepth(isSmartDepth);
     return cancelMarketDepthProto;
 }
+
+protobuf::AccountDataRequest EClientUtils::createAccountDataRequestProto(bool subscribe, const std::string& acctCode) {
+    protobuf::AccountDataRequest accountDataRequestProto;
+    if (subscribe) accountDataRequestProto.set_subscribe(subscribe);
+    if (!Utils::stringIsEmpty(acctCode)) accountDataRequestProto.set_acctcode(acctCode);
+    return accountDataRequestProto;
+}
+
+protobuf::ManagedAccountsRequest EClientUtils::createManagedAccountsRequestProto() {
+    protobuf::ManagedAccountsRequest managedAccountsRequestProto;
+    return managedAccountsRequestProto;
+}
+
+protobuf::PositionsRequest EClientUtils::createPositionsRequestProto() {
+    protobuf::PositionsRequest positionsRequestProto;
+    return positionsRequestProto;
+}
+
+protobuf::CancelPositions EClientUtils::createCancelPositionsRequestProto() {
+    protobuf::CancelPositions cancelPositionsProto;
+    return cancelPositionsProto;
+}
+
+protobuf::AccountSummaryRequest EClientUtils::createAccountSummaryRequestProto(int reqId, const std::string& group, const std::string& tags) {
+    protobuf::AccountSummaryRequest accountSummaryRequestProto;
+    if (Utils::isValidValue(reqId)) accountSummaryRequestProto.set_reqid(reqId);
+    if (!Utils::stringIsEmpty(group)) accountSummaryRequestProto.set_group(group);
+    if (!Utils::stringIsEmpty(tags)) accountSummaryRequestProto.set_tags(tags);
+    return accountSummaryRequestProto;
+}
+
+protobuf::CancelAccountSummary EClientUtils::createCancelAccountSummaryRequestProto(int reqId) {
+    protobuf::CancelAccountSummary cancelAccountSummaryProto;
+    if (Utils::isValidValue(reqId)) cancelAccountSummaryProto.set_reqid(reqId);
+    return cancelAccountSummaryProto;
+}
+
+protobuf::PositionsMultiRequest EClientUtils::createPositionsMultiRequestProto(int reqId, const std::string& account, const std::string& modelCode) {
+    protobuf::PositionsMultiRequest positionsMultiRequestProto;
+    if (Utils::isValidValue(reqId)) positionsMultiRequestProto.set_reqid(reqId);
+    if (!Utils::stringIsEmpty(account)) positionsMultiRequestProto.set_account(account);
+    if (!Utils::stringIsEmpty(modelCode)) positionsMultiRequestProto.set_modelcode(modelCode);
+    return positionsMultiRequestProto;
+}
+
+protobuf::CancelPositionsMulti EClientUtils::createCancelPositionsMultiRequestProto(int reqId) {
+    protobuf::CancelPositionsMulti cancelPositionsMultiProto;
+    if (Utils::isValidValue(reqId)) cancelPositionsMultiProto.set_reqid(reqId);
+    return cancelPositionsMultiProto;
+}
+
+protobuf::AccountUpdatesMultiRequest EClientUtils::createAccountUpdatesMultiRequestProto(int reqId, const std::string& account, const std::string& modelCode, bool ledgerAndNLV) {
+    protobuf::AccountUpdatesMultiRequest accountUpdatesMultiRequestProto;
+    if (Utils::isValidValue(reqId)) accountUpdatesMultiRequestProto.set_reqid(reqId);
+    if (!Utils::stringIsEmpty(account)) accountUpdatesMultiRequestProto.set_account(account);
+    if (!Utils::stringIsEmpty(modelCode)) accountUpdatesMultiRequestProto.set_modelcode(modelCode);
+    if (ledgerAndNLV) accountUpdatesMultiRequestProto.set_ledgerandnlv(ledgerAndNLV);
+    return accountUpdatesMultiRequestProto;
+}
+
+protobuf::CancelAccountUpdatesMulti EClientUtils::createCancelAccountUpdatesMultiRequestProto(int reqId) {
+    protobuf::CancelAccountUpdatesMulti cancelAccountUpdatesMultiProto;
+    if (Utils::isValidValue(reqId)) cancelAccountUpdatesMultiProto.set_reqid(reqId);
+    return cancelAccountUpdatesMultiProto;
+}

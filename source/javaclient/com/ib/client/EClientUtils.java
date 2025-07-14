@@ -9,11 +9,18 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import com.google.protobuf.InvalidProtocolBufferException;
+import com.ib.client.protobuf.AccountDataRequestProto;
+import com.ib.client.protobuf.AccountSummaryRequestProto;
+import com.ib.client.protobuf.AccountUpdatesMultiRequestProto;
 import com.ib.client.protobuf.AllOpenOrdersRequestProto;
 import com.ib.client.protobuf.AutoOpenOrdersRequestProto;
+import com.ib.client.protobuf.CancelAccountSummaryProto;
+import com.ib.client.protobuf.CancelAccountUpdatesMultiProto;
 import com.ib.client.protobuf.CancelMarketDataProto;
 import com.ib.client.protobuf.CancelMarketDepthProto;
 import com.ib.client.protobuf.CancelOrderRequestProto;
+import com.ib.client.protobuf.CancelPositionsMultiProto;
+import com.ib.client.protobuf.CancelPositionsProto;
 import com.ib.client.protobuf.ComboLegProto;
 import com.ib.client.protobuf.CompletedOrdersRequestProto;
 import com.ib.client.protobuf.ContractDataRequestProto;
@@ -22,6 +29,7 @@ import com.ib.client.protobuf.DeltaNeutralContractProto;
 import com.ib.client.protobuf.ExecutionFilterProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
 import com.ib.client.protobuf.GlobalCancelRequestProto;
+import com.ib.client.protobuf.ManagedAccountsRequestProto;
 import com.ib.client.protobuf.MarketDataRequestProto;
 import com.ib.client.protobuf.MarketDataTypeRequestProto;
 import com.ib.client.protobuf.MarketDepthRequestProto;
@@ -30,6 +38,8 @@ import com.ib.client.protobuf.OrderCancelProto;
 import com.ib.client.protobuf.OrderConditionProto;
 import com.ib.client.protobuf.OrderProto;
 import com.ib.client.protobuf.PlaceOrderRequestProto;
+import com.ib.client.protobuf.PositionsMultiRequestProto;
+import com.ib.client.protobuf.PositionsRequestProto;
 import com.ib.client.protobuf.SoftDollarTierProto;
 
 public class EClientUtils {
@@ -550,4 +560,70 @@ public class EClientUtils {
         if (isSmartDepth) cancelMarketDepthBuilder.setIsSmartDepth(isSmartDepth);
         return cancelMarketDepthBuilder.build();
     }
+    
+    public static AccountDataRequestProto.AccountDataRequest createAccountDataRequestProto(boolean subscribe, String acctCode) {
+        AccountDataRequestProto.AccountDataRequest.Builder accountDataRequestBuilder = AccountDataRequestProto.AccountDataRequest.newBuilder();
+        if (subscribe) accountDataRequestBuilder.setSubscribe(subscribe);
+        if (!Util.StringIsEmpty(acctCode)) accountDataRequestBuilder.setAcctCode(acctCode);
+        return accountDataRequestBuilder.build();
+    }
+
+    public static ManagedAccountsRequestProto.ManagedAccountsRequest createManagedAccountsRequestProto() {
+        ManagedAccountsRequestProto.ManagedAccountsRequest.Builder managedAccountsRequestBuilder = ManagedAccountsRequestProto.ManagedAccountsRequest.newBuilder();
+        return managedAccountsRequestBuilder.build();
+    }
+
+    public static PositionsRequestProto.PositionsRequest createPositionsRequestProto() {
+        PositionsRequestProto.PositionsRequest.Builder positionsRequestBuilder = PositionsRequestProto.PositionsRequest.newBuilder();
+        return positionsRequestBuilder.build();
+    }
+
+    public static CancelPositionsProto.CancelPositions createCancelPositionsRequestProto() {
+        CancelPositionsProto.CancelPositions.Builder cancelPositionsBuilder = CancelPositionsProto.CancelPositions.newBuilder();
+        return cancelPositionsBuilder.build();
+    }
+
+    public static AccountSummaryRequestProto.AccountSummaryRequest createAccountSummaryRequestProto(int reqId, String group, String tags) {
+        AccountSummaryRequestProto.AccountSummaryRequest.Builder accountSummaryRequestBuilder = AccountSummaryRequestProto.AccountSummaryRequest.newBuilder();
+        if (Util.isValidValue(reqId)) accountSummaryRequestBuilder.setReqId(reqId);
+        if (!Util.StringIsEmpty(group)) accountSummaryRequestBuilder.setGroup(group);
+        if (!Util.StringIsEmpty(tags)) accountSummaryRequestBuilder.setTags(tags);
+        return accountSummaryRequestBuilder.build();
+    }
+
+    public static CancelAccountSummaryProto.CancelAccountSummary createCancelAccountSummaryRequestProto(int reqId) {
+        CancelAccountSummaryProto.CancelAccountSummary.Builder cancelAccountSummaryBuilder = CancelAccountSummaryProto.CancelAccountSummary.newBuilder();
+        if (Util.isValidValue(reqId)) cancelAccountSummaryBuilder.setReqId(reqId);
+        return cancelAccountSummaryBuilder.build();
+    }
+
+    public static PositionsMultiRequestProto.PositionsMultiRequest createPositionsMultiRequestProto(int reqId, String account, String modelCode) {
+        PositionsMultiRequestProto.PositionsMultiRequest.Builder positionsMultiRequestBuilder = PositionsMultiRequestProto.PositionsMultiRequest.newBuilder();
+        if (Util.isValidValue(reqId)) positionsMultiRequestBuilder.setReqId(reqId);
+        if (!Util.StringIsEmpty(account)) positionsMultiRequestBuilder.setAccount(account);
+        if (!Util.StringIsEmpty(modelCode)) positionsMultiRequestBuilder.setModelCode(modelCode);
+        return positionsMultiRequestBuilder.build();
+    }
+
+    public static CancelPositionsMultiProto.CancelPositionsMulti createCancelPositionsMultiRequestProto(int reqId) {
+        CancelPositionsMultiProto.CancelPositionsMulti.Builder cancelPositionsMultiBuilder = CancelPositionsMultiProto.CancelPositionsMulti.newBuilder();
+        if (Util.isValidValue(reqId)) cancelPositionsMultiBuilder.setReqId(reqId);
+        return cancelPositionsMultiBuilder.build();
+    }
+
+    public static AccountUpdatesMultiRequestProto.AccountUpdatesMultiRequest createAccountUpdatesMultiRequestProto(int reqId, String account, String modelCode, boolean ledgerAndNLV) {
+        AccountUpdatesMultiRequestProto.AccountUpdatesMultiRequest.Builder accountUpdatesMultiRequestBuilder = AccountUpdatesMultiRequestProto.AccountUpdatesMultiRequest.newBuilder();
+        if (Util.isValidValue(reqId)) accountUpdatesMultiRequestBuilder.setReqId(reqId);
+        if (!Util.StringIsEmpty(account)) accountUpdatesMultiRequestBuilder.setAccount(account);
+        if (!Util.StringIsEmpty(modelCode)) accountUpdatesMultiRequestBuilder.setModelCode(modelCode);
+        if (ledgerAndNLV) accountUpdatesMultiRequestBuilder.setLedgerAndNLV(ledgerAndNLV);
+        return accountUpdatesMultiRequestBuilder.build();
+    }
+
+    public static CancelAccountUpdatesMultiProto.CancelAccountUpdatesMulti createCancelAccountUpdatesMultiRequestProto(int reqId) {
+        CancelAccountUpdatesMultiProto.CancelAccountUpdatesMulti.Builder cancelAccountUpdatesMultiBuilder = CancelAccountUpdatesMultiProto.CancelAccountUpdatesMulti.newBuilder();
+        if (Util.isValidValue(reqId)) cancelAccountUpdatesMultiBuilder.setReqId(reqId);
+        return cancelAccountUpdatesMultiBuilder.build();
+    }
+
 }

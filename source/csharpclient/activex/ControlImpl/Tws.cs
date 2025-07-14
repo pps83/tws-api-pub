@@ -2287,6 +2287,19 @@ namespace TWSLib
         void EWrapper.updateMarketDepthL2ProtoBuf(IBApi.protobuf.MarketDepthL2 marketDepthL2Proto) { }
         void EWrapper.marketDataTypeProtoBuf(IBApi.protobuf.MarketDataType marketDataTypeProto) { }
         void EWrapper.tickReqParamsProtoBuf(IBApi.protobuf.TickReqParams tickReqParamsProto) { }
+        void EWrapper.updateAccountValueProtoBuf(IBApi.protobuf.AccountValue accountValueProto) { }
+        void EWrapper.updatePortfolioProtoBuf(IBApi.protobuf.PortfolioValue portfolioValueProto) { }
+        void EWrapper.updateAccountTimeProtoBuf(IBApi.protobuf.AccountUpdateTime accountUpdateTimeProto) { }
+        void EWrapper.accountDataEndProtoBuf(IBApi.protobuf.AccountDataEnd accountDataEndProto) { }
+        void EWrapper.managedAccountsProtoBuf(IBApi.protobuf.ManagedAccounts managedAccountsProto) { }
+        void EWrapper.positionProtoBuf(IBApi.protobuf.Position positionProto) { }
+        void EWrapper.positionEndProtoBuf(IBApi.protobuf.PositionEnd positionEndProto) { }
+        void EWrapper.accountSummaryProtoBuf(IBApi.protobuf.AccountSummary accountSummaryProto) { }
+        void EWrapper.accountSummaryEndProtoBuf(IBApi.protobuf.AccountSummaryEnd accountSummaryEndProto) { }
+        void EWrapper.positionMultiProtoBuf(IBApi.protobuf.PositionMulti positionMultiProto) { }
+        void EWrapper.positionMultiEndProtoBuf(IBApi.protobuf.PositionMultiEnd positionMultiEndProto) { }
+        void EWrapper.accountUpdateMultiProtoBuf(IBApi.protobuf.AccountUpdateMulti accountUpdateMultiProto) { }
+        void EWrapper.accountUpdateMultiEndProtoBuf(IBApi.protobuf.AccountUpdateMultiEnd accountUpdateMultiEndProto) { }
         #endregion
 
         List<ComboLeg> comboLegs = new List<ComboLeg>();

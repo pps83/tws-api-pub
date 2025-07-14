@@ -1192,5 +1192,109 @@ namespace IBSampleApp
             if (tmp != null)
                 sc.Post(t => tmp(tickReqParamsProto), null);
         }
+
+        public event Action<IBApi.protobuf.AccountValue> UpdateAccountValueProtoBuf;
+        void EWrapper.updateAccountValueProtoBuf(IBApi.protobuf.AccountValue accountValueProto)
+        {
+            var tmp = UpdateAccountValueProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(accountValueProto), null);
+        }
+
+        public event Action<IBApi.protobuf.PortfolioValue> UpdatePortfolioProtoBuf;
+        void EWrapper.updatePortfolioProtoBuf(IBApi.protobuf.PortfolioValue portfolioValueProto)
+        {
+            var tmp = UpdatePortfolioProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(portfolioValueProto), null);
+        }
+
+        public event Action<IBApi.protobuf.AccountUpdateTime> UpdateAccountTimeProtoBuf;
+        void EWrapper.updateAccountTimeProtoBuf(IBApi.protobuf.AccountUpdateTime accountUpdateTimeProto)
+        {
+            var tmp = UpdateAccountTimeProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(accountUpdateTimeProto), null);
+        }
+
+        public event Action<IBApi.protobuf.AccountDataEnd> AccountDataEndProtoBuf;
+        void EWrapper.accountDataEndProtoBuf(IBApi.protobuf.AccountDataEnd accountDataEndProto)
+        {
+            var tmp = AccountDataEndProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(accountDataEndProto), null);
+        }
+
+        public event Action<IBApi.protobuf.ManagedAccounts> ManagedAccountsProtoBuf;
+        void EWrapper.managedAccountsProtoBuf(IBApi.protobuf.ManagedAccounts managedAccountsProto)
+        {
+            var tmp = ManagedAccountsProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(managedAccountsProto), null);
+        }
+
+        public event Action<IBApi.protobuf.Position> PositionProtoBuf;
+        void EWrapper.positionProtoBuf(IBApi.protobuf.Position positionProto)
+        {
+            var tmp = PositionProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(positionProto), null);
+        }
+
+        public event Action<IBApi.protobuf.PositionEnd> PositionEndProtoBuf;
+        void EWrapper.positionEndProtoBuf(IBApi.protobuf.PositionEnd positionEndProto)
+        {
+            var tmp = PositionEndProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(positionEndProto), null);
+        }
+
+        public event Action<IBApi.protobuf.AccountSummary> AccountSummaryProtoBuf;
+        void EWrapper.accountSummaryProtoBuf(IBApi.protobuf.AccountSummary accountSummaryProto)
+        {
+            var tmp = AccountSummaryProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(accountSummaryProto), null);
+        }
+
+        public event Action<IBApi.protobuf.AccountSummaryEnd> AccountSummaryEndProtoBuf;
+        void EWrapper.accountSummaryEndProtoBuf(IBApi.protobuf.AccountSummaryEnd accountSummaryEndProto)
+        {
+            var tmp = AccountSummaryEndProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(accountSummaryEndProto), null);
+        }
+
+        public event Action<IBApi.protobuf.PositionMulti> PositionMultiProtoBuf;
+        void EWrapper.positionMultiProtoBuf(IBApi.protobuf.PositionMulti positionMultiProto)
+        {
+            var tmp = PositionMultiProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(positionMultiProto), null);
+        }
+
+        public event Action<IBApi.protobuf.PositionMultiEnd> PositionMultiEndProtoBuf;
+        void EWrapper.positionMultiEndProtoBuf(IBApi.protobuf.PositionMultiEnd positionMultiEndProto)
+        {
+            var tmp = PositionMultiEndProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(positionMultiEndProto), null);
+        }
+
+        public event Action<IBApi.protobuf.AccountUpdateMulti> AccountUpdateMultiProtoBuf;
+        void EWrapper.accountUpdateMultiProtoBuf(IBApi.protobuf.AccountUpdateMulti accountUpdateMultiProto)
+        {
+            var tmp = AccountUpdateMultiProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(accountUpdateMultiProto), null);
+        }
+
+        public event Action<IBApi.protobuf.AccountUpdateMultiEnd> AccountUpdateMultiEndProtoBuf;
+        void EWrapper.accountUpdateMultiEndProtoBuf(IBApi.protobuf.AccountUpdateMultiEnd accountUpdateMultiEndProto)
+        {
+            var tmp = AccountUpdateMultiEndProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(accountUpdateMultiEndProto), null);
+        }
     }
 }

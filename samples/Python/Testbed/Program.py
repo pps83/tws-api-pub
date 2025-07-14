@@ -62,6 +62,19 @@ from ibapi.protobuf.MarketDepth_pb2 import MarketDepth as MarketDepthProto
 from ibapi.protobuf.MarketDepthL2_pb2 import MarketDepthL2 as MarketDepthL2Proto
 from ibapi.protobuf.MarketDataType_pb2 import MarketDataType as MarketDataTypeProto
 from ibapi.protobuf.TickReqParams_pb2 import TickReqParams as TickReqParamsProto
+from ibapi.protobuf.AccountValue_pb2 import AccountValue as AccountValueProto
+from ibapi.protobuf.PortfolioValue_pb2 import PortfolioValue as PortfolioValueProto
+from ibapi.protobuf.AccountUpdateTime_pb2 import AccountUpdateTime as AccountUpdateTimeProto
+from ibapi.protobuf.AccountDataEnd_pb2 import AccountDataEnd as AccountDataEndProto
+from ibapi.protobuf.ManagedAccounts_pb2 import ManagedAccounts as ManagedAccountsProto
+from ibapi.protobuf.Position_pb2 import Position as PositionProto
+from ibapi.protobuf.PositionEnd_pb2 import PositionEnd as PositionEndProto
+from ibapi.protobuf.AccountSummary_pb2 import AccountSummary as AccountSummaryProto
+from ibapi.protobuf.AccountSummaryEnd_pb2 import AccountSummaryEnd as AccountSummaryEndProto
+from ibapi.protobuf.PositionMulti_pb2 import PositionMulti as PositionMultiProto
+from ibapi.protobuf.PositionMultiEnd_pb2 import PositionMultiEnd as PositionMultiEndProto
+from ibapi.protobuf.AccountUpdateMulti_pb2 import AccountUpdateMulti as AccountUpdateMultiProto
+from ibapi.protobuf.AccountUpdateMultiEnd_pb2 import AccountUpdateMultiEnd as AccountUpdateMultiEndProto
 
 def SetupLogger():
     if not os.path.exists("log"):
@@ -2316,6 +2329,98 @@ class TestApp(TestWrapper, TestClient):
         super().tickReqParamsProtoBuf(tickReqParamsProto)
         print("TickReqParamsProtoBuf")
     # ! [tickreqparams_protobuf]
+
+    # ! [updateaccountvalue_protobuf]
+    @iswrapper
+    def updateAccountValueProtoBuf(self, accountValueProto: AccountValueProto):
+        super().updateAccountValueProtoBuf(accountValueProto)
+        print("UpdateAccountValueProtoBuf")
+    # ! [updateaccountvalue_protobuf]
+
+    # ! [updateportfolio_protobuf]
+    @iswrapper
+    def updatePortfolioProtoBuf(self, portfolioValueProto: PortfolioValueProto):
+        super().updatePortfolioProtoBuf(portfolioValueProto)
+        print("UpdatePortfolioProtoBuf")
+    # ! [updateportfolio_protobuf]
+
+    # ! [updateaccounttime_protobuf]
+    @iswrapper
+    def updateAccountTimeProtoBuf(self, accountUpdateTimeProto: AccountUpdateTimeProto):
+        super().updateAccountTimeProtoBuf(accountUpdateTimeProto)
+        print("UpdateAccountTimeProtoBuf")
+    # ! [updateaccounttime_protobuf]
+
+    # ! [accountdataend_protobuf]
+    @iswrapper
+    def accountDataEndProtoBuf(self, accountDataEndProto: AccountDataEndProto):
+        super().accountDataEndProtoBuf(accountDataEndProto)
+        print("AccountDataEndProtoBuf")
+    # ! [accountdataend_protobuf]
+
+    # ! [managedaccounts_protobuf]
+    @iswrapper
+    def managedAccountsProtoBuf(self, managedAccountsProto: ManagedAccountsProto):
+        super().managedAccountsProtoBuf(managedAccountsProto)
+        print("ManagedAccountsProtoBuf")
+    # ! [managedaccounts_protobuf]
+
+    # ! [position_protobuf]
+    @iswrapper
+    def positionProtoBuf(self, positionProto: PositionProto):
+        super().positionProtoBuf(positionProto)
+        print("PositionProtoBuf")
+    # ! [position_protobuf]
+
+    # ! [positionend_protobuf]
+    @iswrapper
+    def positionEndProtoBuf(self, positionEndProto: PositionEndProto):
+        super().positionEndProtoBuf(positionEndProto)
+        print("PositionEndProtoBuf")
+    # ! [positionend_protobuf]
+
+    # ! [accountsummary_protobuf]
+    @iswrapper
+    def accountSummaryProtoBuf(self, accountSummaryProto: AccountSummaryProto):
+        super().accountSummaryProtoBuf(accountSummaryProto)
+        print("AccountSummaryProtoBuf")
+    # ! [accountsummary_protobuf]
+
+    # ! [accountsummaryend_protobuf]
+    @iswrapper
+    def accountSummaryEndProtoBuf(self, accountSummaryEndProto: AccountSummaryEndProto):
+        super().accountSummaryEndProtoBuf(accountSummaryEndProto)
+        print("AccountSummaryEndProtoBuf")
+    # ! [accountsummaryend_protobuf]
+
+    # ! [positionmulti_protobuf]
+    @iswrapper
+    def positionMultiProtoBuf(self, positionMultiProto: PositionMultiProto):
+        super().positionMultiProtoBuf(positionMultiProto)
+        print("PositionMultiProtoBuf")
+    # ! [positionmulti_protobuf]
+
+    # ! [positionmultiend_protobuf]
+    @iswrapper
+    def positionMultiEndProtoBuf(self, positionMultiEndProto: PositionMultiEndProto):
+        super().positionMultiEndProtoBuf(positionMultiEndProto)
+        print("PositionMultiEndProtoBuf")
+    # ! [positionmultiend_protobuf]
+
+    # ! [accountupdatemulti_protobuf]
+    @iswrapper
+    def accountUpdateMultiProtoBuf(self, accountUpdateMultiProto: AccountUpdateMultiProto):
+        super().accountUpdateMultiProtoBuf(accountUpdateMultiProto)
+        print("AccountUpdateMultiProtoBuf")
+    # ! [accountupdatemulti_protobuf]
+
+    # ! [accountupdatemultiend_protobuf]
+    @iswrapper
+    def accountUpdateMultiEndProtoBuf(self, accountUpdateMultiEndProto: AccountUpdateMultiEndProto):
+        super().accountUpdateMultiEndProtoBuf(accountUpdateMultiEndProto)
+        print("AccountUpdateMultiEndProtoBuf")
+    # ! [accountupdatemultiend_protobuf]
+
 
 def main():
     SetupLogger()

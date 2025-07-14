@@ -25,6 +25,16 @@
 #include "MarketDataTypeRequest.pb.h"
 #include "CancelMarketData.pb.h"
 #include "CancelMarketDepth.pb.h"
+#include "AccountDataRequest.pb.h"
+#include "ManagedAccountsRequest.pb.h"
+#include "PositionsRequest.pb.h"
+#include "CancelPositions.pb.h"
+#include "AccountSummaryRequest.pb.h"
+#include "CancelAccountSummary.pb.h"
+#include "PositionsMultiRequest.pb.h"
+#include "CancelPositionsMulti.pb.h"
+#include "AccountUpdatesMultiRequest.pb.h"
+#include "CancelAccountUpdatesMulti.pb.h"
 
 class EClientUtils {
 
@@ -61,6 +71,16 @@ public:
 	static protobuf::MarketDataTypeRequest createMarketDataTypeRequestProto(int marketDataType);
 	static protobuf::CancelMarketData createCancelMarketDataProto(int reqId);
 	static protobuf::CancelMarketDepth createCancelMarketDepthProto(int reqId, bool isSmartDepth);
+	static protobuf::AccountDataRequest createAccountDataRequestProto(bool subscribe, const std::string& acctCode);
+	static protobuf::ManagedAccountsRequest createManagedAccountsRequestProto();
+	static protobuf::PositionsRequest createPositionsRequestProto();
+	static protobuf::CancelPositions createCancelPositionsRequestProto();
+	static protobuf::AccountSummaryRequest createAccountSummaryRequestProto(int reqId, const std::string& group, const std::string& tags);
+	static protobuf::CancelAccountSummary createCancelAccountSummaryRequestProto(int reqId);
+	static protobuf::PositionsMultiRequest createPositionsMultiRequestProto(int reqId, const std::string& account, const std::string& modelCode);
+	static protobuf::CancelPositionsMulti createCancelPositionsMultiRequestProto(int reqId);
+	static protobuf::AccountUpdatesMultiRequest createAccountUpdatesMultiRequestProto(int reqId, const std::string& account, const std::string& modelCode, bool ledgerAndNLV);
+	static protobuf::CancelAccountUpdatesMulti createCancelAccountUpdatesMultiRequestProto(int reqId);
 };
 
 #endif

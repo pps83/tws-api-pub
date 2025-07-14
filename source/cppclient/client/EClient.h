@@ -31,6 +31,16 @@
 #include "MarketDepthRequest.pb.h"
 #include "CancelMarketDepth.pb.h"
 #include "MarketDataTypeRequest.pb.h"
+#include "AccountDataRequest.pb.h"
+#include "ManagedAccountsRequest.pb.h"
+#include "PositionsRequest.pb.h"
+#include "AccountSummaryRequest.pb.h"
+#include "CancelAccountSummary.pb.h"
+#include "CancelPositions.pb.h"
+#include "PositionsMultiRequest.pb.h"
+#include "CancelPositionsMulti.pb.h"
+#include "AccountUpdatesMultiRequest.pb.h"
+#include "CancelAccountUpdatesMulti.pb.h"
 
 namespace ibapi {
 namespace client_constants {
@@ -229,7 +239,17 @@ const std::map<int, int> PROTOBUF_MSG_IDS = {
 	{CANCEL_MKT_DATA, MIN_SERVER_VER_PROTOBUF_MARKET_DATA},
 	{REQ_MKT_DEPTH, MIN_SERVER_VER_PROTOBUF_MARKET_DATA},
 	{CANCEL_MKT_DEPTH, MIN_SERVER_VER_PROTOBUF_MARKET_DATA},
-	{REQ_MARKET_DATA_TYPE, MIN_SERVER_VER_PROTOBUF_MARKET_DATA}
+	{REQ_MARKET_DATA_TYPE, MIN_SERVER_VER_PROTOBUF_MARKET_DATA},
+	{REQ_ACCT_DATA, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS},
+	{REQ_MANAGED_ACCTS, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS},
+	{REQ_POSITIONS, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS},
+	{CANCEL_POSITIONS, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS},
+	{REQ_ACCOUNT_SUMMARY, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS},
+	{CANCEL_ACCOUNT_SUMMARY, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS},
+	{REQ_POSITIONS_MULTI, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS},
+	{CANCEL_POSITIONS_MULTI, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS},
+	{REQ_ACCOUNT_UPDATES_MULTI, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS},
+	{CANCEL_ACCOUNT_UPDATES_MULTI, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS}
 };
 
 } // namespace client_constants
@@ -419,6 +439,16 @@ public:
 	void reqMarketDepthProtoBuf(const protobuf::MarketDepthRequest& marketDepthRequestProto);
 	void cancelMarketDepthProtoBuf(const protobuf::CancelMarketDepth& cancelMarketDepthProto);
 	void reqMarketDataTypeProtoBuf(const protobuf::MarketDataTypeRequest& marketDataTypeRequestProto);
+    void reqAccountUpdatesProtoBuf(const protobuf::AccountDataRequest &accountDataRequestProto);
+    void reqManagedAcctsProtoBuf(const protobuf::ManagedAccountsRequest &managedAccountsRequestProto);
+    void reqPositionsProtoBuf(const protobuf::PositionsRequest &positionsRequestProto);
+    void reqAccountSummaryProtoBuf(const protobuf::AccountSummaryRequest &accountSummaryRequestProto);
+    void cancelAccountSummaryProtoBuf(const protobuf::CancelAccountSummary &cancelAccountSummaryProto);
+    void cancelPositionsProtoBuf(const protobuf::CancelPositions &cancelPositionsProto);
+    void reqPositionsMultiProtoBuf(const protobuf::PositionsMultiRequest &positionsMultiRequestProto);
+    void cancelPositionsMultiProtoBuf(const protobuf::CancelPositionsMulti &cancelPositionsMultiProto);
+    void reqAccountUpdatesMultiProtoBuf(const protobuf::AccountUpdatesMultiRequest &accountUpdatesMultiRequestProto);
+    void cancelAccountUpdatesMultiProtoBuf(const protobuf::CancelAccountUpdatesMulti &cancelAccountUpdatesMultiProto);
 
 private:
 

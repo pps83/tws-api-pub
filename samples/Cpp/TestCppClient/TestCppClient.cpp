@@ -2575,4 +2575,17 @@ void TestCppClient::updateMarketDepthProtoBuf(const protobuf::MarketDepth& marke
 void TestCppClient::updateMarketDepthL2ProtoBuf(const protobuf::MarketDepthL2& marketDepthL2Proto) {}
 void TestCppClient::marketDataTypeProtoBuf(const protobuf::MarketDataType& marketDataTypeProto) {}
 void TestCppClient::tickReqParamsProtoBuf(const protobuf::TickReqParams& tickReqParamnsProto) {}
+void TestCppClient::updateAccountValueProtoBuf(const protobuf::AccountValue& accountValueProto) {}
+void TestCppClient::updatePortfolioProtoBuf(const protobuf::PortfolioValue& portfolioValueProto) {}
+void TestCppClient::updateAccountTimeProtoBuf(const protobuf::AccountUpdateTime& accountUpdateTimeProto) {}
+void TestCppClient::accountDataEndProtoBuf(const protobuf::AccountDataEnd& accountDataEndProto) {}
+void TestCppClient::managedAccountsProtoBuf(const protobuf::ManagedAccounts& managedAccountsProto) {}
+void TestCppClient::positionProtoBuf(const protobuf::Position& positionProto) {}
+void TestCppClient::positionEndProtoBuf(const protobuf::PositionEnd& positionEndProto) {}
+void TestCppClient::accountSummaryProtoBuf(const protobuf::AccountSummary& accountSummaryProto) {}
+void TestCppClient::accountSummaryEndProtoBuf(const protobuf::AccountSummaryEnd& accountSummaryEndProto) {}
+void TestCppClient::positionMultiProtoBuf(const protobuf::PositionMulti& positionMultiProto) {}
+void TestCppClient::positionMultiEndProtoBuf(const protobuf::PositionMultiEnd& positionMultiEndProto) {}
+void TestCppClient::accountUpdateMultiProtoBuf(const protobuf::AccountUpdateMulti& accountUpdateMultiProto) {}
+void TestCppClient::accountUpdateMultiEndProtoBuf(const protobuf::AccountUpdateMultiEnd& accountUpdateMultiEndProto) {}
 #endif

@@ -164,13 +164,14 @@ const int MIN_SERVER_VER_PROTOBUF_PLACE_ORDER            = 203;
 const int MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER        = 204;
 const int MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA          = 205;
 const int MIN_SERVER_VER_PROTOBUF_MARKET_DATA            = 206;
+const int MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS     = 207;
 
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_PROTOBUF_MARKET_DATA;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS;
 
 
 // incoming msg id's
@@ -409,6 +410,19 @@ class TWSAPIDLLEXP EDecoder
     const char* processMarketDepthMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processMarketDepthL2MsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processTickReqParamsMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processAccountValueMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processPortfolioValueMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processAcctUpdateTimeMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processAccountDataEndMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processManagedAccountsMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processPositionMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processPositionEndMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processAccountSummaryMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processAccountSummaryEndMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processPositionMultiMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processPositionMultiEndMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processAccountUpdateMultiMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processAccountUpdateMultiEndMsgProtoBuf(const char* ptr, const char* endPtr);
 
     int processConnectAck(const char*& beginPtr, const char* endPtr);
 

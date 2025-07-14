@@ -56,6 +56,19 @@ from ibapi.protobuf.MarketDepth_pb2 import MarketDepth as MarketDepthProto
 from ibapi.protobuf.MarketDepthL2_pb2 import MarketDepthL2 as MarketDepthL2Proto
 from ibapi.protobuf.MarketDataType_pb2 import MarketDataType as MarketDataTypeProto
 from ibapi.protobuf.TickReqParams_pb2 import TickReqParams as TickReqParamsProto
+from ibapi.protobuf.AccountValue_pb2 import AccountValue as AccountValueProto
+from ibapi.protobuf.PortfolioValue_pb2 import PortfolioValue as PortfolioValueProto
+from ibapi.protobuf.AccountUpdateTime_pb2 import AccountUpdateTime as AccountUpdateTimeProto
+from ibapi.protobuf.AccountDataEnd_pb2 import AccountDataEnd as AccountDataEndProto
+from ibapi.protobuf.ManagedAccounts_pb2 import ManagedAccounts as ManagedAccountsProto
+from ibapi.protobuf.Position_pb2 import Position as PositionProto
+from ibapi.protobuf.PositionEnd_pb2 import PositionEnd as PositionEndProto
+from ibapi.protobuf.AccountSummary_pb2 import AccountSummary as AccountSummaryProto
+from ibapi.protobuf.AccountSummaryEnd_pb2 import AccountSummaryEnd as AccountSummaryEndProto
+from ibapi.protobuf.PositionMulti_pb2 import PositionMulti as PositionMultiProto
+from ibapi.protobuf.PositionMultiEnd_pb2 import PositionMultiEnd as PositionMultiEndProto
+from ibapi.protobuf.AccountUpdateMulti_pb2 import AccountUpdateMulti as AccountUpdateMultiProto
+from ibapi.protobuf.AccountUpdateMultiEnd_pb2 import AccountUpdateMultiEnd as AccountUpdateMultiEndProto
 
 logger = logging.getLogger(__name__)
 
@@ -409,6 +422,27 @@ class Decoder(Object):
             realizedPNL,
             accountName,
         )
+
+    def processPortfolioValueMsgProtoBuf(self, protobuf):
+        portfolioValueProto = PortfolioValueProto()
+        portfolioValueProto.ParseFromString(protobuf)
+
+        self.wrapper.updatePortfolioProtoBuf(portfolioValueProto)
+
+        # decode contract fields
+        if not portfolioValueProto.HasField('contract'):
+            return
+        contract = decodeContract(portfolioValueProto.contract)
+
+        position = Decimal(portfolioValueProto.position) if portfolioValueProto.HasField('position') else UNSET_DECIMAL
+        marketPrice = portfolioValueProto.marketPrice if portfolioValueProto.HasField('marketPrice') else 0
+        marketValue = portfolioValueProto.marketValue if portfolioValueProto.HasField('marketValue') else 0
+        averageCost = portfolioValueProto.averageCost if portfolioValueProto.HasField('averageCost') else 0
+        unrealizedPNL = portfolioValueProto.unrealizedPNL if portfolioValueProto.HasField('unrealizedPNL') else 0
+        realizedPNL = portfolioValueProto.realizedPNL if portfolioValueProto.HasField('realizedPNL') else 0
+        accountName = portfolioValueProto.accountName if portfolioValueProto.HasField('accountName') else ""
+
+        self.wrapper.updatePortfolio(contract, position, marketPrice, marketValue, averageCost, unrealizedPNL, realizedPNL, accountName)
 
     def processContractDataMsg(self, fields):
         version = 8
@@ -1033,6 +1067,23 @@ class Decoder(Object):
 
         self.wrapper.position(account, contract, position, avgCost)
 
+    def processPositionMsgProtoBuf(self, protobuf):
+        positionProto = PositionProto()
+        positionProto.ParseFromString(protobuf)
+
+        self.wrapper.positionProtoBuf(positionProto)
+
+        # decode contract fields
+        if not positionProto.HasField('contract'):
+            return
+        contract = decodeContract(positionProto.contract)
+
+        position = Decimal(positionProto.position) if positionProto.HasField('position') else UNSET_DECIMAL
+        avgCost = positionProto.avgCost if positionProto.HasField('avgCost') else 0
+        account = positionProto.account if positionProto.HasField('account') else ""
+
+        self.wrapper.position(account, contract, position, avgCost)
+
     def processPositionMultiMsg(self, fields):
         decode(int, fields)
         reqId = decode(int, fields)
@@ -1058,6 +1109,26 @@ class Decoder(Object):
         self.wrapper.positionMulti(
             reqId, account, modelCode, contract, position, avgCost
         )
+
+    def processPositionMultiMsgProtoBuf(self, protobuf):
+        positionMultiProto = PositionMultiProto()
+        positionMultiProto.ParseFromString(protobuf)
+
+        self.wrapper.positionMultiProtoBuf(positionMultiProto)
+
+        reqId = positionMultiProto.reqId if positionMultiProto.HasField('reqId') else NO_VALID_ID
+        account = positionMultiProto.account if positionMultiProto.HasField('account') else ""
+        modelCode = positionMultiProto.modelCode if positionMultiProto.HasField('modelCode') else ""
+
+        # decode contract fields
+        if not positionMultiProto.HasField('contract'):
+            return
+        contract = decodeContract(positionMultiProto.contract)
+
+        position = Decimal(positionMultiProto.position) if positionMultiProto.HasField('position') else UNSET_DECIMAL
+        avgCost = positionMultiProto.avgCost if positionMultiProto.HasField('avgCost') else 0
+
+        self.wrapper.positionMulti(reqId, account, modelCode, contract, position, avgCost)
 
     def processSecurityDefinitionOptionParameterMsg(self, fields):
         reqId = decode(int, fields)
@@ -1755,6 +1826,116 @@ class Decoder(Object):
 
         self.wrapper.tickSnapshotEnd(reqId)
 
+    def processAccountValueMsgProtoBuf(self, protobuf):
+        accountValueProto = AccountValueProto()
+        accountValueProto.ParseFromString(protobuf)
+
+        self.wrapper.updateAccountValueProtoBuf(accountValueProto)
+
+        key = accountValueProto.key if accountValueProto.HasField('key') else ""
+        value = accountValueProto.value if accountValueProto.HasField('value') else ""
+        currency = accountValueProto.currency if accountValueProto.HasField('currency') else ""
+        accountName = accountValueProto.accountName if accountValueProto.HasField('accountName') else ""
+
+        self.wrapper.updateAccountValue(key, value, currency, accountName)
+
+    def processAcctUpdateTimeMsgProtoBuf(self, protobuf):
+        accountUpdateTimeProto = AccountUpdateTimeProto()
+        accountUpdateTimeProto.ParseFromString(protobuf)
+
+        self.wrapper.updateAccountTimeProtoBuf(accountUpdateTimeProto)
+
+        timeStamp = accountUpdateTimeProto.timeStamp if accountUpdateTimeProto.HasField('timeStamp') else ""
+
+        self.wrapper.updateAccountTime(timeStamp)
+
+    def processAccountDataEndMsgProtoBuf(self, protobuf):
+        accountDataEndProto = AccountDataEndProto()
+        accountDataEndProto.ParseFromString(protobuf)
+
+        self.wrapper.accountDataEndProtoBuf(accountDataEndProto)
+
+        accountName = accountDataEndProto.accountName if accountDataEndProto.HasField('accountName') else ""
+
+        self.wrapper.accountDownloadEnd(accountName)
+
+    def processManagedAccountsMsgProtoBuf(self, protobuf):
+        managedAccountsProto = ManagedAccountsProto()
+        managedAccountsProto.ParseFromString(protobuf)
+
+        self.wrapper.managedAccountsProtoBuf(managedAccountsProto)
+
+        accountsList = managedAccountsProto.accountsList if managedAccountsProto.HasField('accountsList') else ""
+
+        self.wrapper.managedAccounts(accountsList)
+
+    def processPositionEndMsgProtoBuf(self, protobuf):
+        positionEndProto = PositionEndProto()
+        positionEndProto.ParseFromString(protobuf)
+
+        self.wrapper.positionEndProtoBuf(positionEndProto)
+
+        self.wrapper.positionEnd()
+
+    def processAccountSummaryMsgProtoBuf(self, protobuf):
+        accountSummaryProto = AccountSummaryProto()
+        accountSummaryProto.ParseFromString(protobuf)
+
+        self.wrapper.accountSummaryProtoBuf(accountSummaryProto)
+
+        reqId = accountSummaryProto.reqId if accountSummaryProto.HasField('reqId') else NO_VALID_ID
+        account = accountSummaryProto.account if accountSummaryProto.HasField('account') else ""
+        tag = accountSummaryProto.tag if accountSummaryProto.HasField('tag') else ""
+        value = accountSummaryProto.value if accountSummaryProto.HasField('value') else ""
+        currency = accountSummaryProto.currency if accountSummaryProto.HasField('currency') else ""
+
+        self.wrapper.accountSummary(reqId, account, tag, value, currency)
+
+    def processAccountSummaryEndMsgProtoBuf(self, protobuf):
+        accountSummaryEndProto = AccountSummaryEndProto()
+        accountSummaryEndProto.ParseFromString(protobuf)
+
+        self.wrapper.accountSummaryEndProtoBuf(accountSummaryEndProto)
+
+        reqId = accountSummaryEndProto.reqId if accountSummaryEndProto.HasField('reqId') else NO_VALID_ID
+
+        self.wrapper.accountSummaryEnd(reqId)
+
+    def processPositionMultiEndMsgProtoBuf(self, protobuf):
+        positionMultiEndProto = PositionMultiEndProto()
+        positionMultiEndProto.ParseFromString(protobuf)
+
+        self.wrapper.positionMultiEndProtoBuf(positionMultiEndProto)
+
+        reqId = positionMultiEndProto.reqId if positionMultiEndProto.HasField('reqId') else NO_VALID_ID
+
+        self.wrapper.positionMultiEnd(reqId)
+
+    def processAccountUpdateMultiMsgProtoBuf(self, protobuf):
+        accountUpdateMultiProto = AccountUpdateMultiProto()
+        accountUpdateMultiProto.ParseFromString(protobuf)
+
+        self.wrapper.accountUpdateMultiProtoBuf(accountUpdateMultiProto)
+
+        reqId = accountUpdateMultiProto.reqId if accountUpdateMultiProto.HasField('reqId') else NO_VALID_ID
+        account = accountUpdateMultiProto.account if accountUpdateMultiProto.HasField('account') else ""
+        modelCode = accountUpdateMultiProto.modelCode if accountUpdateMultiProto.HasField('modelCode') else ""
+        key = accountUpdateMultiProto.key if accountUpdateMultiProto.HasField('key') else ""
+        value = accountUpdateMultiProto.value if accountUpdateMultiProto.HasField('value') else ""
+        currency = accountUpdateMultiProto.currency if accountUpdateMultiProto.HasField('currency') else ""
+
+        self.wrapper.accountUpdateMulti(reqId, account, modelCode, key, value, currency)
+
+    def processAccountUpdateMultiEndMsgProtoBuf(self, protobuf):
+        accountUpdateMultiEndProto = AccountUpdateMultiEndProto()
+        accountUpdateMultiEndProto.ParseFromString(protobuf)
+
+        self.wrapper.accountUpdateMultiEndProtoBuf(accountUpdateMultiEndProto)
+
+        reqId = accountUpdateMultiEndProto.reqId if accountUpdateMultiEndProto.HasField('reqId') else NO_VALID_ID
+
+        self.wrapper.accountUpdateMultiEnd(reqId)
+
     ######################################################################
 
     def readLastTradeDate(self, fields, contract: ContractDetails, isBond: bool):
@@ -2001,4 +2182,17 @@ class Decoder(Object):
         IN.MARKET_DEPTH_L2: HandleInfo(proc=processMarketDepthL2MsgProtoBuf),
         IN.MARKET_DATA_TYPE: HandleInfo(proc=processMarketDataTypeMsgProtoBuf),
         IN.TICK_REQ_PARAMS: HandleInfo(proc=processTickReqParamsMsgProtoBuf),
+        IN.ACCT_VALUE: HandleInfo(proc=processAccountValueMsgProtoBuf),
+        IN.PORTFOLIO_VALUE: HandleInfo(proc=processPortfolioValueMsgProtoBuf),
+        IN.ACCT_UPDATE_TIME: HandleInfo(proc=processAcctUpdateTimeMsgProtoBuf),
+        IN.ACCT_DOWNLOAD_END: HandleInfo(proc=processAccountDataEndMsgProtoBuf),
+        IN.MANAGED_ACCTS: HandleInfo(proc=processManagedAccountsMsgProtoBuf),
+        IN.POSITION_DATA: HandleInfo(proc=processPositionMsgProtoBuf),
+        IN.POSITION_END: HandleInfo(proc=processPositionEndMsgProtoBuf),
+        IN.ACCOUNT_SUMMARY: HandleInfo(proc=processAccountSummaryMsgProtoBuf),
+        IN.ACCOUNT_SUMMARY_END: HandleInfo(proc=processAccountSummaryEndMsgProtoBuf),
+        IN.POSITION_MULTI: HandleInfo(proc=processPositionMultiMsgProtoBuf),
+        IN.POSITION_MULTI_END: HandleInfo(proc=processPositionMultiEndMsgProtoBuf),
+        IN.ACCOUNT_UPDATE_MULTI: HandleInfo(proc=processAccountUpdateMultiMsgProtoBuf),
+        IN.ACCOUNT_UPDATE_MULTI_END: HandleInfo(proc=processAccountUpdateMultiEndMsgProtoBuf),
     }

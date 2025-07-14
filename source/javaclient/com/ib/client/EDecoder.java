@@ -20,6 +20,13 @@ import java.util.Set;
 import com.ib.client.Types.FundAssetType;
 import com.ib.client.Types.FundDistributionPolicyIndicator;
 import com.ib.client.Types.SecType;
+import com.ib.client.protobuf.AccountDataEndProto;
+import com.ib.client.protobuf.AccountSummaryEndProto;
+import com.ib.client.protobuf.AccountSummaryProto;
+import com.ib.client.protobuf.AccountUpdateMultiEndProto;
+import com.ib.client.protobuf.AccountUpdateMultiProto;
+import com.ib.client.protobuf.AccountUpdateTimeProto;
+import com.ib.client.protobuf.AccountValueProto;
 import com.ib.client.protobuf.CompletedOrderProto;
 import com.ib.client.protobuf.CompletedOrdersEndProto;
 import com.ib.client.protobuf.ContractDataEndProto;
@@ -27,6 +34,7 @@ import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
+import com.ib.client.protobuf.ManagedAccountsProto;
 import com.ib.client.protobuf.MarketDataTypeProto;
 import com.ib.client.protobuf.MarketDepthDataProto;
 import com.ib.client.protobuf.MarketDepthL2Proto;
@@ -35,6 +43,11 @@ import com.ib.client.protobuf.OpenOrderProto;
 import com.ib.client.protobuf.OpenOrdersEndProto;
 import com.ib.client.protobuf.OrderBoundProto;
 import com.ib.client.protobuf.OrderStatusProto;
+import com.ib.client.protobuf.PortfolioValueProto;
+import com.ib.client.protobuf.PositionEndProto;
+import com.ib.client.protobuf.PositionMultiEndProto;
+import com.ib.client.protobuf.PositionMultiProto;
+import com.ib.client.protobuf.PositionProto;
 import com.ib.client.protobuf.TickGenericProto;
 import com.ib.client.protobuf.TickOptionComputationProto;
 import com.ib.client.protobuf.TickPriceProto;
@@ -261,7 +274,45 @@ class EDecoder implements ObjectInput {
                 case TICK_REQ_PARAMS:
                     processTickReqParamsMsgProtoBuf();
                     break;
-                    
+                case ACCT_VALUE:
+                    processAccountValueMsgProtoBuf();
+                    break;
+                case PORTFOLIO_VALUE:
+                    processPortfolioValueMsgProtoBuf();
+                    break;
+                case ACCT_UPDATE_TIME:
+                    processAcctUpdateTimeMsgProtoBuf();
+                    break;
+                case ACCT_DOWNLOAD_END:
+                    processAccountDataEndMsgProtoBuf();
+                    break;
+                case MANAGED_ACCTS:
+                    processManagedAccountsMsgProtoBuf();
+                    break;
+                case POSITION:
+                    processPositionMsgProtoBuf();
+                    break;
+                case POSITION_END:
+                    processPositionEndMsgProtoBuf();
+                    break;
+                case ACCOUNT_SUMMARY:
+                    processAccountSummaryMsgProtoBuf();
+                    break;
+                case ACCOUNT_SUMMARY_END:
+                    processAccountSummaryEndMsgProtoBuf();
+                    break;
+                case POSITION_MULTI:
+                    processPositionMultiMsgProtoBuf();
+                    break;
+                case POSITION_MULTI_END:
+                    processPositionMultiEndMsgProtoBuf();
+                    break;
+                case ACCOUNT_UPDATE_MULTI:
+                    processAccountUpdateMultiMsgProtoBuf();
+                    break;
+                case ACCOUNT_UPDATE_MULTI_END:
+                    processAccountUpdateMultiEndMsgProtoBuf();
+                    break;
                 default: {
                     m_EWrapper.error( EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.UNKNOWN_ID.code(), EClientErrors.UNKNOWN_ID.msg(), null);
                     return 0;
@@ -1095,6 +1146,17 @@ class EDecoder implements ObjectInput {
 		m_EWrapper.accountDownloadEnd( accountName);
 	}
 
+    private void processAccountDataEndMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        AccountDataEndProto.AccountDataEnd accountDataEndProto = AccountDataEndProto.AccountDataEnd.parseFrom(byteArray);
+        m_EWrapper.accountDataEndProtoBuf(accountDataEndProto);
+
+        String accountName = accountDataEndProto.hasAccountName() ? accountDataEndProto.getAccountName() : "";
+
+        m_EWrapper.accountDownloadEnd(accountName);
+    }
+
     private void processOpenOrderEndMsgProtoBuf() throws IOException {
         byte[] byteArray = readByteArray();
         OpenOrdersEndProto.OpenOrdersEnd openOrdersEndProto = OpenOrdersEndProto.OpenOrdersEnd.parseFrom(byteArray);
@@ -1218,6 +1280,17 @@ class EDecoder implements ObjectInput {
 
 		m_EWrapper.managedAccounts( accountsList);
 	}
+
+    private void processManagedAccountsMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        ManagedAccountsProto.ManagedAccounts managedAccountsProto = ManagedAccountsProto.ManagedAccounts.parseFrom(byteArray);
+        m_EWrapper.managedAccountsProtoBuf(managedAccountsProto);
+
+        String accountsList = managedAccountsProto.hasAccountsList() ? managedAccountsProto.getAccountsList() : "";
+
+        m_EWrapper.managedAccounts(accountsList);
+    }
 
 	private void processNewsBulletinsMsg() throws IOException {
 		/*int version =*/ readInt();
@@ -1855,6 +1928,17 @@ class EDecoder implements ObjectInput {
 		m_EWrapper.updateAccountTime(timeStamp);
 	}
 
+    private void processAcctUpdateTimeMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        AccountUpdateTimeProto.AccountUpdateTime accountUpdateTimeProto = AccountUpdateTimeProto.AccountUpdateTime.parseFrom(byteArray);
+        m_EWrapper.updateAccountTimeProtoBuf(accountUpdateTimeProto);
+
+        String timeStamp = accountUpdateTimeProto.hasTimeStamp() ? accountUpdateTimeProto.getTimeStamp() : "";
+
+        m_EWrapper.updateAccountTime(timeStamp);
+    }
+
 	private void processPortfolioValueMsg() throws IOException {
 		int version = readInt();
 		Contract contract = new Contract();
@@ -1903,6 +1987,29 @@ class EDecoder implements ObjectInput {
 		                averageCost, unrealizedPNL, realizedPNL, accountName);
 	}
 
+    private void processPortfolioValueMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        PortfolioValueProto.PortfolioValue portfolioValueProto = PortfolioValueProto.PortfolioValue.parseFrom(byteArray);
+        m_EWrapper.updatePortfolioProtoBuf(portfolioValueProto);
+
+        // set contract fields
+        if (!portfolioValueProto.hasContract()) {
+            return;
+        }
+        Contract contract = EDecoderUtils.decodeContract(portfolioValueProto.getContract());
+
+        Decimal position = portfolioValueProto.hasPosition() ? Util.stringToDecimal(portfolioValueProto.getPosition()) : Decimal.INVALID;
+        double marketPrice = portfolioValueProto.hasMarketPrice() ? portfolioValueProto.getMarketPrice() : 0.0;
+        double marketValue = portfolioValueProto.hasMarketValue() ? portfolioValueProto.getMarketValue() : 0.0;
+        double averageCost = portfolioValueProto.hasAverageCost() ? portfolioValueProto.getAverageCost() : 0.0;
+        double unrealizedPNL = portfolioValueProto.hasUnrealizedPNL() ? portfolioValueProto.getUnrealizedPNL() : 0.0;
+        double realizedPNL = portfolioValueProto.hasRealizedPNL() ? portfolioValueProto.getRealizedPNL() : 0.0;
+        String accountName = portfolioValueProto.hasAccountName() ? portfolioValueProto.getAccountName() : "";
+
+        m_EWrapper.updatePortfolio(contract, position, marketPrice, marketValue, averageCost, unrealizedPNL, realizedPNL, accountName);
+    }
+
 	private void processAcctValueMsg() throws IOException {
 		int version = readInt();
 		String key = readStr();
@@ -1914,6 +2021,20 @@ class EDecoder implements ObjectInput {
 		}
 		m_EWrapper.updateAccountValue(key, val, cur, accountName);
 	}
+	
+    private void processAccountValueMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        AccountValueProto.AccountValue accountValueProto = AccountValueProto.AccountValue.parseFrom(byteArray);
+        m_EWrapper.updateAccountValueProtoBuf(accountValueProto);
+
+        String key = accountValueProto.hasKey() ? accountValueProto.getKey() : "";
+        String value = accountValueProto.hasValue() ? accountValueProto.getValue() : "";
+        String currency = accountValueProto.hasCurrency() ? accountValueProto.getCurrency() : "";
+        String accountName = accountValueProto.hasAccountName() ? accountValueProto.getAccountName() : "";
+
+        m_EWrapper.updateAccountValue(key, value, currency, accountName);
+    }
 
 	private void processOrderStatusMsgProtoBuf() throws IOException {
         byte[] byteArray = readByteArray();
@@ -2143,6 +2264,17 @@ class EDecoder implements ObjectInput {
 		m_EWrapper.accountSummaryEnd(reqId);
 	}
 
+    private void processAccountSummaryEndMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        AccountSummaryEndProto.AccountSummaryEnd accountSummaryEndProto = AccountSummaryEndProto.AccountSummaryEnd.parseFrom(byteArray);
+        m_EWrapper.accountSummaryEndProtoBuf(accountSummaryEndProto);
+
+        int reqId = accountSummaryEndProto.hasReqId() ? accountSummaryEndProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        m_EWrapper.accountSummaryEnd(reqId);
+    }
+
 	private void processAccountSummaryMsg() throws IOException {
 		/*int version =*/ readInt();
 		int reqId = readInt();
@@ -2153,10 +2285,34 @@ class EDecoder implements ObjectInput {
 		m_EWrapper.accountSummary(reqId, account, tag, value, currency);
 	}
 
+    private void processAccountSummaryMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        AccountSummaryProto.AccountSummary accountSummaryProto = AccountSummaryProto.AccountSummary.parseFrom(byteArray);
+        m_EWrapper.accountSummaryProtoBuf(accountSummaryProto);
+
+        int reqId = accountSummaryProto.hasReqId() ? accountSummaryProto.getReqId() : EClientErrors.NO_VALID_ID;
+        String account = accountSummaryProto.hasAccount() ? accountSummaryProto.getAccount() : "";
+        String tag = accountSummaryProto.hasTag() ? accountSummaryProto.getTag() : "";
+        String value = accountSummaryProto.hasValue() ? accountSummaryProto.getValue() : "";
+        String currency = accountSummaryProto.hasCurrency() ? accountSummaryProto.getCurrency() : "";
+
+        m_EWrapper.accountSummary(reqId, account, tag, value, currency);
+    }
+
 	private void processPositionEndMsg() throws IOException {
 		/*int version =*/ readInt();
 		m_EWrapper.positionEnd();
 	}
+
+    private void processPositionEndMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        PositionEndProto.PositionEnd positionEndProto = PositionEndProto.PositionEnd.parseFrom(byteArray);
+        m_EWrapper.positionEndProtoBuf(positionEndProto);
+
+        m_EWrapper.positionEnd();
+    }
 
 	private void processPositionMsg() throws IOException {
 		int version = readInt();
@@ -2185,6 +2341,26 @@ class EDecoder implements ObjectInput {
 
 		m_EWrapper.position( account, contract, pos, avgCost);
 	}
+
+    private void processPositionMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        PositionProto.Position positionProto = PositionProto.Position.parseFrom(byteArray);
+        m_EWrapper.positionProtoBuf(positionProto);
+
+        String account = positionProto.hasAccount() ? positionProto.getAccount() : "";
+
+        // set contract fields
+        if (!positionProto.hasContract()) {
+            return;
+        }
+        Contract contract = EDecoderUtils.decodeContract(positionProto.getContract());
+
+        Decimal position = positionProto.hasPosition() ? Util.stringToDecimal(positionProto.getPosition()) : Decimal.INVALID;
+        double avgCost = positionProto.hasAvgCost() ? positionProto.getAvgCost() : 0.0;
+
+        m_EWrapper.position(account, contract, position, avgCost);
+    }
 
 	private void processTickSizeMsg() throws IOException {
 		/*int version =*/ readInt();
@@ -2340,11 +2516,44 @@ class EDecoder implements ObjectInput {
         m_EWrapper.positionMulti( reqId, account, modelCode, contract, pos, avgCost);
     }
 
+    private void processPositionMultiMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        PositionMultiProto.PositionMulti positionMultiProto = PositionMultiProto.PositionMulti.parseFrom(byteArray);
+        m_EWrapper.positionMultiProtoBuf(positionMultiProto);
+
+        int reqId = positionMultiProto.hasReqId() ? positionMultiProto.getReqId() : EClientErrors.NO_VALID_ID;
+        String account = positionMultiProto.hasAccount() ? positionMultiProto.getAccount() : "";
+        String modelCode = positionMultiProto.hasModelCode() ? positionMultiProto.getModelCode() : "";
+
+        // set contract fields
+        if (!positionMultiProto.hasContract()) {
+            return;
+        }
+        Contract contract = EDecoderUtils.decodeContract(positionMultiProto.getContract());
+
+        Decimal position = positionMultiProto.hasPosition() ? Util.stringToDecimal(positionMultiProto.getPosition()) : Decimal.INVALID;
+        double avgCost = positionMultiProto.hasAvgCost() ? positionMultiProto.getAvgCost() : 0.0;
+
+        m_EWrapper.positionMulti(reqId, account, modelCode, contract, position, avgCost);
+    }
+
     private void processPositionMultiEndMsg() throws IOException {
         /*int version =*/ readInt();
         int reqId = readInt();
 
         m_EWrapper.positionMultiEnd( reqId);
+    }
+
+    private void processPositionMultiEndMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        PositionMultiEndProto.PositionMultiEnd positionMultiEndProto = PositionMultiEndProto.PositionMultiEnd.parseFrom(byteArray);
+        m_EWrapper.positionMultiEndProtoBuf(positionMultiEndProto);
+
+        int reqId = positionMultiEndProto.hasReqId() ? positionMultiEndProto.getReqId() : EClientErrors.NO_VALID_ID;
+        
+        m_EWrapper.positionMultiEnd(reqId);
     }
 
     private void processAccountUpdateMultiMsg() throws IOException {
@@ -2359,13 +2568,40 @@ class EDecoder implements ObjectInput {
         m_EWrapper.accountUpdateMulti( reqId, account, modelCode, key, value, currency);
     }
 
+    private void processAccountUpdateMultiMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        AccountUpdateMultiProto.AccountUpdateMulti accountUpdateMultiProto = AccountUpdateMultiProto.AccountUpdateMulti.parseFrom(byteArray);
+        m_EWrapper.accountUpdateMultiProtoBuf(accountUpdateMultiProto);
+
+        int reqId = accountUpdateMultiProto.hasReqId() ? accountUpdateMultiProto.getReqId() : EClientErrors.NO_VALID_ID;
+        String account = accountUpdateMultiProto.hasAccount() ? accountUpdateMultiProto.getAccount() : "";
+        String modelCode = accountUpdateMultiProto.hasModelCode() ? accountUpdateMultiProto.getModelCode() : "";
+        String key = accountUpdateMultiProto.hasKey() ? accountUpdateMultiProto.getKey() : "";
+        String value = accountUpdateMultiProto.hasValue() ? accountUpdateMultiProto.getValue() : "";
+        String currency = accountUpdateMultiProto.hasCurrency() ? accountUpdateMultiProto.getCurrency() : "";
+
+        m_EWrapper.accountUpdateMulti(reqId, account, modelCode, key, value, currency);
+    }
+
     private void processAccountUpdateMultiEndMsg() throws IOException {
         /*int version =*/ readInt();
         int reqId = readInt();
 
         m_EWrapper.accountUpdateMultiEnd( reqId);
     }  
-    
+
+    private void processAccountUpdateMultiEndMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        AccountUpdateMultiEndProto.AccountUpdateMultiEnd accountUpdateMultiEndProto = AccountUpdateMultiEndProto.AccountUpdateMultiEnd.parseFrom(byteArray);
+        m_EWrapper.accountUpdateMultiEndProtoBuf(accountUpdateMultiEndProto);
+
+        int reqId = accountUpdateMultiEndProto.hasReqId() ? accountUpdateMultiEndProto.getReqId() : EClientErrors.NO_VALID_ID;
+        
+        m_EWrapper.accountUpdateMultiEnd(reqId);
+    }
+
     private void processSmartComponentsMsg() throws IOException {
     	int reqId = readInt();
     	int n = readInt();    	

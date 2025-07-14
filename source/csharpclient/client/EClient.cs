@@ -10,6 +10,7 @@ using System.Net.Sockets;
 using System.Reflection;
 using System.Text;
 using Google.Protobuf;
+using IBApi.protobuf;
 
 namespace IBApi
 {
@@ -445,9 +446,39 @@ namespace IBApi
          */
         public void cancelAccountSummary(int reqId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelAccountSummary))
+            {
+                cancelAccountSummaryProtoBuf(EClientUtils.createCancelAccountSummaryRequestProto(reqId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.ACCT_SUMMARY, " It does not support account summary cancellation.")) return;
             SendCancelRequest(OutgoingMessages.CancelAccountSummary, 1, reqId, EClientErrors.FAIL_SEND_CANACCOUNTDATA, serverVersion);
+        }
+
+        public void cancelAccountSummaryProtoBuf(protobuf.CancelAccountSummary cancelAccountSummaryProto)
+        {
+            if (cancelAccountSummaryProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelAccountSummaryProto.HasReqId ? cancelAccountSummaryProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelAccountSummary, serverVersion);
+                paramsList.AddParameter(cancelAccountSummaryProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANACCOUNTDATA);
         }
 
         /**
@@ -681,10 +712,38 @@ namespace IBApi
          */
         public void cancelPositions()
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelPositions))
+            {
+                cancelPositionsProtoBuf(EClientUtils.createCancelPositionsRequestProto());
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.ACCT_SUMMARY, " It does not support position cancellation.")) return;
 
             SendCancelRequest(OutgoingMessages.CancelPositions, 1, EClientErrors.FAIL_SEND_CANPOSITIONS, serverVersion);
+        }
+
+        public void cancelPositionsProtoBuf(protobuf.CancelPositions cancelPositionsProto)
+        {
+            if (cancelPositionsProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelPositions, serverVersion);
+                paramsList.AddParameter(cancelPositionsProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CANPOSITIONS);
         }
 
         /**
@@ -1377,6 +1436,12 @@ namespace IBApi
          */
         public void reqAccountSummary(int reqId, string group, string tags)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestAccountSummary))
+            {
+                reqAccountSummaryProtoBuf(EClientUtils.createAccountSummaryRequestProto(reqId, group, tags));
+                return;
+            }
+
             var VERSION = 1;
             if (!CheckConnection()) return;
             if (!CheckServerVersion(reqId, MinServerVer.ACCT_SUMMARY, " It does not support account summary requests.")) return;
@@ -1401,6 +1466,30 @@ namespace IBApi
             CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQACCOUNTDATA);
         }
 
+        public void reqAccountSummaryProtoBuf(protobuf.AccountSummaryRequest accountSummaryRequestProto)
+        {
+            if (accountSummaryRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = accountSummaryRequestProto.HasReqId ? accountSummaryRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestAccountSummary, serverVersion);
+                paramsList.AddParameter(accountSummaryRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQACCOUNTDATA);
+        }
+
         /**
          * @brief Subscribes to a specific account's information and portfolio.
          * Through this method, a single account's subscription can be started/stopped. As a result from the subscription, the account's information, portfolio and last update time will be received at EWrapper::updateAccountValue, EWrapper::updateAccountPortfolio, EWrapper::updateAccountTime respectively. All account values and positions will be returned initially, and then there will only be updates when there is a change in a position, or to an account value every 3 minutes if it has changed.
@@ -1411,6 +1500,12 @@ namespace IBApi
          */
         public void reqAccountUpdates(bool subscribe, string acctCode)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestAccountData))
+            {
+                reqAccountUpdatesProtoBuf(EClientUtils.createAccountDataRequestProto(subscribe, acctCode));
+                return;
+            }
+
             var VERSION = 2;
             if (!CheckConnection()) return;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -1422,6 +1517,28 @@ namespace IBApi
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(subscribe);
                 if (serverVersion >= 9) paramsList.AddParameter(acctCode);
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_ACCT);
+        }
+
+        public void reqAccountUpdatesProtoBuf(protobuf.AccountDataRequest accountDataRequestProto)
+        {
+            if (accountDataRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestAccountData, serverVersion);
+                paramsList.AddParameter(accountDataRequestProto.ToByteArray());
             }
             catch (EClientException e)
             {
@@ -1970,6 +2087,12 @@ namespace IBApi
          */
         public void reqManagedAccts()
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestManagedAccounts))
+            {
+                reqManagedAcctsProtoBuf(EClientUtils.createManagedAccountsRequestProto());
+                return;
+            }
+
             if (!CheckConnection()) return;
             const int VERSION = 1;
             var paramsList = new BinaryWriter(new MemoryStream());
@@ -1978,6 +2101,28 @@ namespace IBApi
             paramsList.AddParameter(OutgoingMessages.RequestManagedAccounts, serverVersion);
             paramsList.AddParameter(VERSION);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_GENERIC);
+        }
+
+        public void reqManagedAcctsProtoBuf(protobuf.ManagedAccountsRequest managedAccountsRequestProto)
+        {
+            if (managedAccountsRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestManagedAccounts, serverVersion);
+                paramsList.AddParameter(managedAccountsRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_OORDER);
         }
 
         /**
@@ -2306,6 +2451,12 @@ namespace IBApi
          */
         public void reqPositions()
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestPositions))
+            {
+                reqPositionsProtoBuf(EClientUtils.createPositionsRequestProto());
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.ACCT_SUMMARY, " It does not support position requests.")) return;
 
@@ -2315,6 +2466,28 @@ namespace IBApi
 
             paramsList.AddParameter(OutgoingMessages.RequestPositions, serverVersion);
             paramsList.AddParameter(VERSION);
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQPOSITIONS);
+        }
+
+        public void reqPositionsProtoBuf(protobuf.PositionsRequest positionsRequestProto)
+        {
+            if (positionsRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestPositions, serverVersion);
+                paramsList.AddParameter(positionsRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQPOSITIONS);
         }
 
@@ -2704,6 +2877,12 @@ namespace IBApi
          */
         public void reqPositionsMulti(int requestId, string account, string modelCode)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestPositionsMulti))
+            {
+                reqPositionsMultiProtoBuf(EClientUtils.createPositionsMultiRequestProto(requestId, account, modelCode));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.MODELS_SUPPORT, " It does not support positions multi requests.")) return;
 
@@ -2728,6 +2907,30 @@ namespace IBApi
             CloseAndSend(requestId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQPOSITIONSMULTI);
         }
 
+        public void reqPositionsMultiProtoBuf(protobuf.PositionsMultiRequest positionsMultiRequestProto)
+        {
+            if (positionsMultiRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = positionsMultiRequestProto.HasReqId ? positionsMultiRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestPositionsMulti, serverVersion);
+                paramsList.AddParameter(positionsMultiRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQPOSITIONSMULTI);
+        }
+
         /**
          * @brief Cancels positions request for account and/or model
          * @param requestId - the identifier of the request to be canceled.
@@ -2735,6 +2938,12 @@ namespace IBApi
          */
         public void cancelPositionsMulti(int requestId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelPositionsMulti))
+            {
+                cancelPositionsMultiProtoBuf(EClientUtils.createCancelPositionsMultiRequestProto(requestId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.MODELS_SUPPORT, " It does not support positions multi cancellation.")) return;
 
@@ -2748,6 +2957,29 @@ namespace IBApi
             CloseAndSend(requestId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANPOSITIONSMULTI);
         }
 
+        public void cancelPositionsMultiProtoBuf(protobuf.CancelPositionsMulti cancelPositionsMultiProto)
+        {
+            if (cancelPositionsMultiProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelPositionsMultiProto.HasReqId ? cancelPositionsMultiProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelPositionsMulti, serverVersion);
+                paramsList.AddParameter(cancelPositionsMultiProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANPOSITIONSMULTI);
+        }
         /**
          * @brief Requests account updates for account and/or model
          * @param reqId identifier to label the request
@@ -2758,6 +2990,12 @@ namespace IBApi
          */
         public void reqAccountUpdatesMulti(int requestId, string account, string modelCode, bool ledgerAndNLV)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestAccountUpdatesMulti))
+            {
+                reqAccountUpdatesMultiProtoBuf(EClientUtils.createAccountUpdatesMultiRequestProto(requestId, account, modelCode, ledgerAndNLV));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.MODELS_SUPPORT, " It does not support account updates multi requests.")) return;
 
@@ -2783,6 +3021,30 @@ namespace IBApi
             CloseAndSend(requestId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQACCOUNTUPDATESMULTI);
         }
 
+        public void reqAccountUpdatesMultiProtoBuf(AccountUpdatesMultiRequest accountUpdatesMultiRequestProto)
+        {
+            if (accountUpdatesMultiRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = accountUpdatesMultiRequestProto.HasReqId ? accountUpdatesMultiRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestAccountUpdatesMulti, serverVersion);
+                paramsList.AddParameter(accountUpdatesMultiRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQACCOUNTUPDATESMULTI);
+        }
+
         /**
          * @brief Cancels account updates request for account and/or model
          * @param requestId account subscription to cancel
@@ -2790,6 +3052,12 @@ namespace IBApi
          */
         public void cancelAccountUpdatesMulti(int requestId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelAccountUpdatesMulti))
+            {
+                cancelAccountUpdatesMultiProtoBuf(EClientUtils.createCancelAccountUpdatesMultiRequestProto(requestId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.MODELS_SUPPORT, " It does not support account updates multi cancellation.")) return;
 
@@ -2801,6 +3069,30 @@ namespace IBApi
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(requestId);
             CloseAndSend(requestId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANACCOUNTUPDATESMULTI);
+        }
+
+        public void cancelAccountUpdatesMultiProtoBuf(protobuf.CancelAccountUpdatesMulti cancelAccountUpdatesMultiProto)
+        {
+            if (cancelAccountUpdatesMultiProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelAccountUpdatesMultiProto.HasReqId ? cancelAccountUpdatesMultiProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelAccountUpdatesMulti, serverVersion);
+                paramsList.AddParameter(cancelAccountUpdatesMultiProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANACCOUNTUPDATESMULTI);
         }
 
         /**

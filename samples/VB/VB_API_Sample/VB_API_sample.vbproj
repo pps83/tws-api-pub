@@ -134,10 +134,22 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="EventArgs\CurrentTimeInMillisEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\AccountDataEndProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\AccountSummaryEndProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\AccountSummaryProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\AccountUpdateMultiEndProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\AccountUpdateMultiProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\ContractDataEndProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\ManagedAccountsProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\PositionEndProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\PositionMultiEndProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\PositionMultiProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\PositionProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\TickOptionComputationProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\TickGenericProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\TickReqParamsProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\UpdateAccountTimeProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\UpdateAccountValueProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\UpdateMarketDepthL2ProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\MarketDataTypeProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\UpdateMarketDepthProtoBufEventArgs.vb" />
@@ -155,6 +167,7 @@
     <Compile Include="EventArgs\protobuf\OpenOrdersEndProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\OpenOrderProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\OrderStatusProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\UpdatePortfolioProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\UserInfoEventArgs.vb" />
     <Compile Include="EventArgs\HistoricalScheduleEventArgs.vb" />
     <Compile Include="EventArgs\ReplaceFAEndEventArgs.vb" />

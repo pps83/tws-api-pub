@@ -15,7 +15,7 @@ namespace IBApi
         public const int FaGroups = 1;
         public const int FaAliases = 3;
         public const int MinVersion = 100;
-        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_MARKET_DATA;
+        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS;
         public const int MaxMsgSize = 0x00FFFFFF;
 
         public const int PROTOBUF_MSG_ID = 200;
@@ -34,7 +34,17 @@ namespace IBApi
             { OutgoingMessages.CancelMarketData, MinServerVer.MIN_SERVER_VER_PROTOBUF_MARKET_DATA },
             { OutgoingMessages.RequestMarketDepth, MinServerVer.MIN_SERVER_VER_PROTOBUF_MARKET_DATA },
             { OutgoingMessages.CancelMarketDepth, MinServerVer.MIN_SERVER_VER_PROTOBUF_MARKET_DATA },
-            { OutgoingMessages.RequestMarketDataType, MinServerVer.MIN_SERVER_VER_PROTOBUF_MARKET_DATA }
+            { OutgoingMessages.RequestMarketDataType, MinServerVer.MIN_SERVER_VER_PROTOBUF_MARKET_DATA },
+            { OutgoingMessages.RequestAccountData, MinServerVer.MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS },
+            { OutgoingMessages.RequestManagedAccounts, MinServerVer.MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS },
+            { OutgoingMessages.RequestPositions, MinServerVer.MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS },
+            { OutgoingMessages.CancelPositions, MinServerVer.MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS },
+            { OutgoingMessages.RequestAccountSummary, MinServerVer.MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS },
+            { OutgoingMessages.CancelAccountSummary, MinServerVer.MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS },
+            { OutgoingMessages.RequestPositionsMulti, MinServerVer.MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS },
+            { OutgoingMessages.CancelPositionsMulti, MinServerVer.MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS },
+            { OutgoingMessages.RequestAccountUpdatesMulti, MinServerVer.MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS },
+            { OutgoingMessages.CancelAccountUpdatesMulti, MinServerVer.MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS }
         };
     }
 }

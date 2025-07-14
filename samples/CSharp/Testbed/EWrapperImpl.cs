@@ -1083,5 +1083,18 @@ namespace Samples
         public virtual void updateMarketDepthL2ProtoBuf(IBApi.protobuf.MarketDepthL2 marketDepthL2Proto) { }
         public virtual void marketDataTypeProtoBuf(IBApi.protobuf.MarketDataType marketDataTypeProto) { }
         public virtual void tickReqParamsProtoBuf(IBApi.protobuf.TickReqParams tickReqParamsProto) { }
+        public virtual void updateAccountValueProtoBuf(IBApi.protobuf.AccountValue accountValueProto) { }
+        public virtual void updatePortfolioProtoBuf(IBApi.protobuf.PortfolioValue portfolioValueProto) { }
+        public virtual void updateAccountTimeProtoBuf(IBApi.protobuf.AccountUpdateTime accountUpdateTimeProto) { }
+        public virtual void accountDataEndProtoBuf(IBApi.protobuf.AccountDataEnd accountDataEndProto) { }
+        public virtual void managedAccountsProtoBuf(IBApi.protobuf.ManagedAccounts managedAccountsProto) { }
+        public virtual void positionProtoBuf(IBApi.protobuf.Position positionProto) { }
+        public virtual void positionEndProtoBuf(IBApi.protobuf.PositionEnd positionEndProto) { }
+        public virtual void accountSummaryProtoBuf(IBApi.protobuf.AccountSummary accountSummaryProto) { }
+        public virtual void accountSummaryEndProtoBuf(IBApi.protobuf.AccountSummaryEnd accountSummaryEndProto) { }
+        public virtual void positionMultiProtoBuf(IBApi.protobuf.PositionMulti positionMultiProto) { }
+        public virtual void positionMultiEndProtoBuf(IBApi.protobuf.PositionMultiEnd positionMultiEndProto) { }
+        public virtual void accountUpdateMultiProtoBuf(IBApi.protobuf.AccountUpdateMulti accountUpdateMultiProto) { }
+        public virtual void accountUpdateMultiEndProtoBuf(IBApi.protobuf.AccountUpdateMultiEnd accountUpdateMultiEndProto) { }
     }
 }

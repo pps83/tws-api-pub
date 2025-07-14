@@ -1076,6 +1076,110 @@ Friend Class ApiEventSource
                                                                      })
                          End Sub)
     End Sub
+
+    Public Sub EWrapper_updateAccountValueProtoBuf(accountValueProto As IBApi.protobuf.AccountValue) Implements IBApi.EWrapper.updateAccountValueProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent UpdateAccountValueProtoBuf(Me, New UpdateAccountValueProtoBufEventArgs With {
+                                                                     .accountValueProto = accountValueProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_updatePortfolioProtoBuf(portfolioValueProto As IBApi.protobuf.PortfolioValue) Implements IBApi.EWrapper.updatePortfolioProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent UpdatePortfolioProtoBuf(Me, New UpdatePortfolioProtoBufEventArgs With {
+                                                                     .portfolioValueProto = portfolioValueProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_updateAccountTimeProtoBuf(accountUpdateTimeProto As IBApi.protobuf.AccountUpdateTime) Implements IBApi.EWrapper.updateAccountTimeProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent UpdateAccountTimeProtoBuf(Me, New UpdateAccountTimeProtoBufEventArgs With {
+                                                                     .accountUpdateTimeProto = accountUpdateTimeProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_accountDataEndProtoBuf(accountDataEndProto As IBApi.protobuf.AccountDataEnd) Implements IBApi.EWrapper.accountDataEndProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent AccountDataEndProtoBuf(Me, New AccountDataEndProtoBufEventArgs With {
+                                                                     .accountDataEndProto = accountDataEndProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_managedAccountsProtoBuf(managedAccountsProto As IBApi.protobuf.ManagedAccounts) Implements IBApi.EWrapper.managedAccountsProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent ManagedAccountsProtoBuf(Me, New ManagedAccountsProtoBufEventArgs With {
+                                                                     .managedAccountsProto = managedAccountsProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_positionProtoBuf(positionProto As IBApi.protobuf.Position) Implements IBApi.EWrapper.positionProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent PositionProtoBuf(Me, New PositionProtoBufEventArgs With {
+                                                                     .positionProto = positionProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_positionEndProtoBuf(positionEndProto As IBApi.protobuf.PositionEnd) Implements IBApi.EWrapper.positionEndProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent PositionEndProtoBuf(Me, New PositionEndProtoBufEventArgs With {
+                                                                     .positionEndProto = positionEndProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_accountSummaryProtoBuf(accountSummaryProto As IBApi.protobuf.AccountSummary) Implements IBApi.EWrapper.accountSummaryProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent AccountSummaryProtoBuf(Me, New AccountSummaryProtoBufEventArgs With {
+                                                                     .accountSummaryProto = accountSummaryProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_accountSummaryEndProtoBuf(accountSummaryEndProto As IBApi.protobuf.AccountSummaryEnd) Implements IBApi.EWrapper.accountSummaryEndProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent AccountSummaryEndProtoBuf(Me, New AccountSummaryEndProtoBufEventArgs With {
+                                                                     .accountSummaryEndProto = accountSummaryEndProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_positionMultiProtoBuf(positionMultiProto As IBApi.protobuf.PositionMulti) Implements IBApi.EWrapper.positionMultiProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent PositionMultiProtoBuf(Me, New PositionMultiProtoBufEventArgs With {
+                                                                     .positionMultiProto = positionMultiProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_positionMultiEndProtoBuf(positionMultiEndProto As IBApi.protobuf.PositionMultiEnd) Implements IBApi.EWrapper.positionMultiEndProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent PositionMultiEndProtoBuf(Me, New PositionMultiEndProtoBufEventArgs With {
+                                                                     .positionMultiEndProto = positionMultiEndProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_accountUpdateMultiProtoBuf(accountUpdateMultiProto As IBApi.protobuf.AccountUpdateMulti) Implements IBApi.EWrapper.accountUpdateMultiProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent AccountUpdateMultiProtoBuf(Me, New AccountUpdateMultiProtoBufEventArgs With {
+                                                                     .accountUpdateMultiProto = accountUpdateMultiProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_accountUpdateMultiEndProtoBuf(accountUpdateMultiEndProto As IBApi.protobuf.AccountUpdateMultiEnd) Implements IBApi.EWrapper.accountUpdateMultiEndProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent AccountUpdateMultiEndProtoBuf(Me, New AccountUpdateMultiEndProtoBufEventArgs With {
+                                                                     .accountUpdateMultiEndProto = accountUpdateMultiEndProto
+                                                                     })
+                         End Sub)
+    End Sub
     '! [protobuf]
 
 #End Region
@@ -1190,6 +1294,19 @@ Friend Class ApiEventSource
     Event UpdateMarketDepthL2ProtoBuf(sender As Object, e As UpdateMarketDepthL2ProtoBufEventArgs)
     Event MarketDataTypeProtoBuf(sender As Object, e As MarketDataTypeProtoBufEventArgs)
     Event TickReqParamsProtoBuf(sender As Object, e As TickReqParamsProtoBufEventArgs)
+    Event UpdateAccountValueProtoBuf(sender As Object, e As UpdateAccountValueProtoBufEventArgs)
+    Event UpdatePortfolioProtoBuf(sender As Object, e As UpdatePortfolioProtoBufEventArgs)
+    Event UpdateAccountTimeProtoBuf(sender As Object, e As UpdateAccountTimeProtoBufEventArgs)
+    Event AccountDataEndProtoBuf(sender As Object, e As AccountDataEndProtoBufEventArgs)
+    Event ManagedAccountsProtoBuf(sender As Object, e As ManagedAccountsProtoBufEventArgs)
+    Event PositionProtoBuf(sender As Object, e As PositionProtoBufEventArgs)
+    Event PositionEndProtoBuf(sender As Object, e As PositionEndProtoBufEventArgs)
+    Event AccountSummaryProtoBuf(sender As Object, e As AccountSummaryProtoBufEventArgs)
+    Event AccountSummaryEndProtoBuf(sender As Object, e As AccountSummaryEndProtoBufEventArgs)
+    Event PositionMultiProtoBuf(sender As Object, e As PositionMultiProtoBufEventArgs)
+    Event PositionMultiEndProtoBuf(sender As Object, e As PositionMultiEndProtoBufEventArgs)
+    Event AccountUpdateMultiProtoBuf(sender As Object, e As AccountUpdateMultiProtoBufEventArgs)
+    Event AccountUpdateMultiEndProtoBuf(sender As Object, e As AccountUpdateMultiEndProtoBufEventArgs)
 #End Region
 
 End Class

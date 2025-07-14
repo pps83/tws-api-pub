@@ -144,6 +144,45 @@ namespace IBApi
                     case IncomingMessage.TickReqParams:
                         TickReqParamsEventProtoBuf(len);
                         break;
+                    case IncomingMessage.AccountValue:
+                        AccountValueEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.PortfolioValue:
+                        PortfolioValueEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.AccountUpdateTime:
+                        AccountUpdateTimeEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.AccountDownloadEnd:
+                        AccountDataEndEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.ManagedAccounts:
+                        ManagedAccountsEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.Position:
+                        PositionEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.PositionEnd:
+                        PositionEndEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.AccountSummary:
+                        AccountSummaryEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.AccountSummaryEnd:
+                        AccountSummaryEndEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.PositionMulti:
+                        PositionMultiEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.PositionMultiEnd:
+                        PositionMultiEndEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.AccountUpdateMulti:
+                        AccountUpdateMultiEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.AccountUpdateMultiEnd:
+                        AccountUpdateMultiEndEventProtoBuf(len);
+                        break;
 
                     default:
                         eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
@@ -1342,6 +1381,18 @@ namespace IBApi
             eWrapper.managedAccounts(accountsList);
         }
 
+        private void ManagedAccountsEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.ManagedAccounts managedAccountsProto = protobuf.ManagedAccounts.Parser.ParseFrom(byteArray);
+
+            eWrapper.managedAccountsProtoBuf(managedAccountsProto);
+
+            string accountsList = managedAccountsProto.HasAccountsList ? managedAccountsProto.AccountsList : "";
+
+            eWrapper.managedAccounts(accountsList);
+        }
+
         private void NextValidIdEvent()
         {
             _ = ReadInt(); //msgVersion
@@ -1502,11 +1553,39 @@ namespace IBApi
             eWrapper.accountSummary(requestId, account, tag, value, currency);
         }
 
+        private void AccountSummaryEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.AccountSummary accountSummaryProto = protobuf.AccountSummary.Parser.ParseFrom(byteArray);
+
+            eWrapper.accountSummaryProtoBuf(accountSummaryProto);
+
+            int reqId = accountSummaryProto.HasReqId ? accountSummaryProto.ReqId : IncomingMessage.NotValid;
+            string account = accountSummaryProto.HasAccount ? accountSummaryProto.Account : "";
+            string tag = accountSummaryProto.HasTag ? accountSummaryProto.Tag : "";
+            string value = accountSummaryProto.HasValue ? accountSummaryProto.Value : "";
+            string currency = accountSummaryProto.HasCurrency ? accountSummaryProto.Currency : "";
+
+            eWrapper.accountSummary(reqId, account, tag, value, currency);
+        }
+
         private void AccountSummaryEndEvent()
         {
             _ = ReadInt(); //msgVersion
             var requestId = ReadInt();
             eWrapper.accountSummaryEnd(requestId);
+        }
+
+        private void AccountSummaryEndEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.AccountSummaryEnd accountSummaryEndProto = protobuf.AccountSummaryEnd.Parser.ParseFrom(byteArray);
+
+            eWrapper.accountSummaryEndProtoBuf(accountSummaryEndProto);
+
+            int reqId = accountSummaryEndProto.HasReqId ? accountSummaryEndProto.ReqId : IncomingMessage.NotValid;
+
+            eWrapper.accountSummaryEnd(reqId);
         }
 
         private void AccountValueEvent()
@@ -1517,6 +1596,21 @@ namespace IBApi
             var currency = ReadString();
             string accountName = null;
             if (msgVersion >= 2) accountName = ReadString();
+            eWrapper.updateAccountValue(key, value, currency, accountName);
+        }
+
+        private void AccountValueEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.AccountValue accountValueProto = protobuf.AccountValue.Parser.ParseFrom(byteArray);
+
+            eWrapper.updateAccountValueProtoBuf(accountValueProto);
+
+            string key = accountValueProto.HasKey ? accountValueProto.Key : "";
+            string value = accountValueProto.HasValue ? accountValueProto.Value : "";
+            string currency = accountValueProto.HasCurrency ? accountValueProto.Currency : "";
+            string accountName = accountValueProto.HasAccountName ? accountValueProto.AccountName : "";
+
             eWrapper.updateAccountValue(key, value, currency, accountName);
         }
 
@@ -1658,10 +1752,46 @@ namespace IBApi
             eWrapper.updatePortfolio(contract, position, marketPrice, marketValue, averageCost, unrealizedPNL, realizedPNL, accountName);
         }
 
+        private void PortfolioValueEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.PortfolioValue portfolioValueProto = protobuf.PortfolioValue.Parser.ParseFrom(byteArray);
+
+            eWrapper.updatePortfolioProtoBuf(portfolioValueProto);
+
+            if (portfolioValueProto.Contract == null)
+            {
+                return;
+            }
+
+            Contract contract = EDecoderUtils.decodeContract(portfolioValueProto.Contract);
+            Decimal position = portfolioValueProto.HasPosition ? Util.StringToDecimal(portfolioValueProto.Position) : Decimal.MaxValue;
+            double marketPrice = portfolioValueProto.HasMarketPrice ? portfolioValueProto.MarketPrice : 0;
+            double marketValue = portfolioValueProto.HasMarketValue ? portfolioValueProto.MarketValue : 0;
+            double averageCost = portfolioValueProto.HasAverageCost ? portfolioValueProto.AverageCost : 0;
+            double unrealizedPNL = portfolioValueProto.HasUnrealizedPNL ? portfolioValueProto.UnrealizedPNL : 0;
+            double realizedPNL = portfolioValueProto.HasRealizedPNL ? portfolioValueProto.RealizedPNL : 0;
+            string accountName = portfolioValueProto.HasAccountName ? portfolioValueProto.AccountName : "";
+
+            eWrapper.updatePortfolio(contract, position, marketPrice, marketValue, averageCost, unrealizedPNL, realizedPNL, accountName);
+        }
+
         private void AccountUpdateTimeEvent()
         {
             _ = ReadInt(); //msgVersion
             var timestamp = ReadString();
+            eWrapper.updateAccountTime(timestamp);
+        }
+
+        private void AccountUpdateTimeEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.AccountUpdateTime accountUpdateTimeProto = protobuf.AccountUpdateTime.Parser.ParseFrom(byteArray);
+
+            eWrapper.updateAccountTimeProtoBuf(accountUpdateTimeProto);
+
+            string timestamp = accountUpdateTimeProto.HasTimeStamp ? accountUpdateTimeProto.TimeStamp : "";
+
             eWrapper.updateAccountTime(timestamp);
         }
 
@@ -1670,6 +1800,18 @@ namespace IBApi
             _ = ReadInt(); //msgVersion
             var account = ReadString();
             eWrapper.accountDownloadEnd(account);
+        }
+
+        private void AccountDataEndEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.AccountDataEnd accountDataEndProto = protobuf.AccountDataEnd.Parser.ParseFrom(byteArray);
+
+            eWrapper.accountDataEndProtoBuf(accountDataEndProto);
+
+            string accountName = accountDataEndProto.HasAccountName ? accountDataEndProto.AccountName : "";
+
+            eWrapper.accountDownloadEnd(accountName);
         }
 
         private void OrderStatusEvent()
@@ -2352,6 +2494,36 @@ namespace IBApi
             eWrapper.positionEnd();
         }
 
+        private void PositionEndEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.PositionEnd positionEndProto = protobuf.PositionEnd.Parser.ParseFrom(byteArray);
+
+            eWrapper.positionEndProtoBuf(positionEndProto);
+
+            eWrapper.positionEnd();
+        }
+
+        private void PositionEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.Position positionProto = protobuf.Position.Parser.ParseFrom(byteArray);
+
+            eWrapper.positionProtoBuf(positionProto);
+
+            if (positionProto.Contract == null)
+            {
+                return;
+            }
+
+            Contract contract = EDecoderUtils.decodeContract(positionProto.Contract);
+            Decimal position = positionProto.HasPosition_ ? Util.StringToDecimal(positionProto.Position_) : Decimal.MaxValue;
+            double avgCost = positionProto.HasAvgCost ? positionProto.AvgCost : 0;
+            string account = positionProto.HasAccount ? positionProto.Account : "";
+
+            eWrapper.position(account, contract, position, avgCost);
+        }
+
         private void RealTimeBarsEvent()
         {
             _ = ReadInt(); //msgVersion
@@ -2437,11 +2609,46 @@ namespace IBApi
             eWrapper.positionMulti(requestId, account, modelCode, contract, pos, avgCost);
         }
 
+        private void PositionMultiEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.PositionMulti positionMultiProto = protobuf.PositionMulti.Parser.ParseFrom(byteArray);
+
+            eWrapper.positionMultiProtoBuf(positionMultiProto);
+
+            int reqId = positionMultiProto.HasReqId ? positionMultiProto.ReqId : IncomingMessage.NotValid;
+            string account = positionMultiProto.HasAccount ? positionMultiProto.Account : "";
+            string modelCode = positionMultiProto.HasModelCode ? positionMultiProto.ModelCode : "";
+
+            if (positionMultiProto.Contract == null)
+            {
+                return;
+            }
+
+            Contract contract = EDecoderUtils.decodeContract(positionMultiProto.Contract);
+            Decimal position = positionMultiProto.HasPosition ? Util.StringToDecimal(positionMultiProto.Position) : Decimal.MaxValue;
+            double avgCost = positionMultiProto.HasAvgCost ? positionMultiProto.AvgCost : 0;
+
+            eWrapper.positionMulti(reqId, account, modelCode, contract, position, avgCost);
+        }
+
         private void PositionMultiEndEvent()
         {
             _ = ReadInt(); //msgVersion
             var requestId = ReadInt();
             eWrapper.positionMultiEnd(requestId);
+        }
+
+        private void PositionMultiEndEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.PositionMultiEnd positionMultiEndProto = protobuf.PositionMultiEnd.Parser.ParseFrom(byteArray);
+
+            eWrapper.positionMultiEndProtoBuf(positionMultiEndProto);
+
+            int reqId = positionMultiEndProto.HasReqId ? positionMultiEndProto.ReqId : IncomingMessage.NotValid;
+
+            eWrapper.positionMultiEnd(reqId);
         }
 
         private void AccountUpdateMultiEvent()
@@ -2456,11 +2663,40 @@ namespace IBApi
             eWrapper.accountUpdateMulti(requestId, account, modelCode, key, value, currency);
         }
 
+        private void AccountUpdateMultiEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.AccountUpdateMulti accountUpdateMultiProto = protobuf.AccountUpdateMulti.Parser.ParseFrom(byteArray);
+
+            eWrapper.accountUpdateMultiProtoBuf(accountUpdateMultiProto);
+
+            int reqId = accountUpdateMultiProto.HasReqId ? accountUpdateMultiProto.ReqId : IncomingMessage.NotValid;
+            string account = accountUpdateMultiProto.HasAccount ? accountUpdateMultiProto.Account : "";
+            string modelCode = accountUpdateMultiProto.HasModelCode ? accountUpdateMultiProto.ModelCode : "";
+            string key = accountUpdateMultiProto.HasKey ? accountUpdateMultiProto.Key : "";
+            string value = accountUpdateMultiProto.HasValue ? accountUpdateMultiProto.Value : "";
+            string currency = accountUpdateMultiProto.HasCurrency ? accountUpdateMultiProto.Currency : "";
+
+            eWrapper.accountUpdateMulti(reqId, account, modelCode, key, value, currency);
+        }
+
         private void AccountUpdateMultiEndEvent()
         {
             _ = ReadInt(); //msgVersion
             var requestId = ReadInt();
             eWrapper.accountUpdateMultiEnd(requestId);
+        }
+
+        private void AccountUpdateMultiEndEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.AccountUpdateMultiEnd accountUpdateMultiEndProto = protobuf.AccountUpdateMultiEnd.Parser.ParseFrom(byteArray);
+
+            eWrapper.accountUpdateMultiEndProtoBuf(accountUpdateMultiEndProto);
+
+            int reqId = accountUpdateMultiEndProto.HasReqId ? accountUpdateMultiEndProto.ReqId : IncomingMessage.NotValid;
+
+            eWrapper.accountUpdateMultiEnd(reqId);
         }
 
         private void ReplaceFAEndEvent()

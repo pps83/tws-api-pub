@@ -135,6 +135,19 @@ virtual void updateMarketDepthProtoBuf(const protobuf::MarketDepth& marketDepthP
 virtual void updateMarketDepthL2ProtoBuf(const protobuf::MarketDepthL2& marketDepthL2Proto) EWRAPPER_VIRTUAL_IMPL;
 virtual void marketDataTypeProtoBuf(const protobuf::MarketDataType& marketDataTypeProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void tickReqParamsProtoBuf(const protobuf::TickReqParams& tickReqParamsProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void updateAccountValueProtoBuf(const protobuf::AccountValue& accountValueProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void updatePortfolioProtoBuf(const protobuf::PortfolioValue& portfolioValueProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void updateAccountTimeProtoBuf(const protobuf::AccountUpdateTime& accountUpdateTimeProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void accountDataEndProtoBuf(const protobuf::AccountDataEnd& accountDataEndProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void managedAccountsProtoBuf(const protobuf::ManagedAccounts& managedAccountsProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void positionProtoBuf(const protobuf::Position& positionProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void positionEndProtoBuf(const protobuf::PositionEnd& positionEndProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void accountSummaryProtoBuf(const protobuf::AccountSummary& accountSummaryProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void accountSummaryEndProtoBuf(const protobuf::AccountSummaryEnd& accountSummaryEndProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void positionMultiProtoBuf(const protobuf::PositionMulti& positionMultiProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void positionMultiEndProtoBuf(const protobuf::PositionMultiEnd& positionMultiEndProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void accountUpdateMultiProtoBuf(const protobuf::AccountUpdateMulti& accountUpdateMultiProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void accountUpdateMultiEndProtoBuf(const protobuf::AccountUpdateMultiEnd& accountUpdateMultiEndProto) EWRAPPER_VIRTUAL_IMPL;
 #endif
 
 #undef EWRAPPER_VIRTUAL_IMPL

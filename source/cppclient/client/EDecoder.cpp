@@ -685,6 +685,25 @@ const char* EDecoder::processAcctValueMsg(const char* ptr, const char* endPtr) {
 	return ptr;
 }
 
+const char* EDecoder::processAccountValueMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::AccountValue accountValueProto;
+	accountValueProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->updateAccountValueProtoBuf(accountValueProto);
+#endif
+
+	std::string key = accountValueProto.has_key() ? accountValueProto.key() : "";
+	std::string value = accountValueProto.has_value() ? accountValueProto.value() : "";
+	std::string currency = accountValueProto.has_currency() ? accountValueProto.currency() : "";
+	std::string accountName = accountValueProto.has_accountname() ? accountValueProto.accountname() : "";
+
+	m_pEWrapper->updateAccountValue(key, value, currency, accountName);
+
+	return ptr;
+}
+
 const char* EDecoder::processPortfolioValueMsg(const char* ptr, const char* endPtr) {
 	// decode version
 	int version;
@@ -738,6 +757,33 @@ const char* EDecoder::processPortfolioValueMsg(const char* ptr, const char* endP
 	return ptr;
 }
 
+const char* EDecoder::processPortfolioValueMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::PortfolioValue portfolioValueProto;
+	portfolioValueProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->updatePortfolioProtoBuf(portfolioValueProto);
+#endif
+
+	if (!portfolioValueProto.has_contract()) {
+		return ptr;
+	}
+
+	Contract contract = EDecoderUtils::decodeContract(portfolioValueProto.contract());
+	Decimal position = portfolioValueProto.has_position() ? DecimalFunctions::stringToDecimal(portfolioValueProto.position()) : UNSET_DECIMAL;
+	double marketPrice = portfolioValueProto.has_marketprice() ? portfolioValueProto.marketprice() : 0;
+	double marketValue = portfolioValueProto.has_marketvalue() ? portfolioValueProto.marketvalue() : 0;
+	double averageCost = portfolioValueProto.has_averagecost() ? portfolioValueProto.averagecost() : 0;
+	double unrealizedPNL = portfolioValueProto.has_unrealizedpnl() ? portfolioValueProto.unrealizedpnl() : 0;
+	double realizedPNL = portfolioValueProto.has_realizedpnl() ? portfolioValueProto.realizedpnl() : 0;
+	std::string accountName = portfolioValueProto.has_accountname() ? portfolioValueProto.accountname() : "";
+
+	m_pEWrapper->updatePortfolio(contract, position, marketPrice, marketValue, averageCost, unrealizedPNL, realizedPNL, accountName);
+
+	return ptr;
+}
+
 const char* EDecoder::processAcctUpdateTimeMsg(const char* ptr, const char* endPtr) {
 	int version;
 	std::string accountTime;
@@ -746,6 +792,22 @@ const char* EDecoder::processAcctUpdateTimeMsg(const char* ptr, const char* endP
 	DECODE_FIELD( accountTime);
 
 	m_pEWrapper->updateAccountTime( accountTime);
+
+	return ptr;
+}
+
+const char* EDecoder::processAcctUpdateTimeMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::AccountUpdateTime accountUpdateTimeProto;
+	accountUpdateTimeProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->updateAccountTimeProtoBuf(accountUpdateTimeProto);
+#endif
+
+	std::string timeStamp = accountUpdateTimeProto.has_timestamp() ? accountUpdateTimeProto.timestamp() : "";
+
+	m_pEWrapper->updateAccountTime(timeStamp);
 
 	return ptr;
 }
@@ -1266,6 +1328,22 @@ const char* EDecoder::processManagedAcctsMsg(const char* ptr, const char* endPtr
 	return ptr;
 }
 
+const char* EDecoder::processManagedAccountsMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::ManagedAccounts managedAccountsProto;
+	managedAccountsProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->managedAccountsProtoBuf(managedAccountsProto);
+#endif
+
+	std::string accountsList = managedAccountsProto.has_accountslist() ? managedAccountsProto.accountslist() : "";
+
+	m_pEWrapper->managedAccounts(accountsList);
+
+	return ptr;
+}
+
 const char* EDecoder::processReceiveFaMsg(const char* ptr, const char* endPtr) {
 	int version;
 	int faDataTypeInt;
@@ -1564,6 +1642,22 @@ const char* EDecoder::processAcctDownloadEndMsg(const char* ptr, const char* end
 	return ptr;
 }
 
+const char* EDecoder::processAccountDataEndMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::AccountDataEnd accountDataEndProto;
+	accountDataEndProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->accountDataEndProtoBuf(accountDataEndProto);
+#endif
+
+	std::string accountName = accountDataEndProto.has_accountname() ? accountDataEndProto.accountname() : "";
+
+	m_pEWrapper->accountDownloadEnd(accountName);
+
+	return ptr;
+}
+
 const char* EDecoder::processExecutionDetailsEndMsg(const char* ptr, const char* endPtr) {
 	int version;
 	int reqId;
@@ -1720,10 +1814,47 @@ const char* EDecoder::processPositionDataMsg(const char* ptr, const char* endPtr
 	return ptr;
 }
 
+const char* EDecoder::processPositionMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::Position positionProto;
+	positionProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->positionProtoBuf(positionProto);
+#endif
+
+	if (!positionProto.has_contract()) {
+		return ptr;
+	}
+
+	Contract contract = EDecoderUtils::decodeContract(positionProto.contract());
+	Decimal position = positionProto.has_position() ? DecimalFunctions::stringToDecimal(positionProto.position()) : UNSET_DECIMAL;
+	double avgCost = positionProto.has_avgcost() ? positionProto.avgcost() : 0;
+	std::string account = positionProto.has_account() ? positionProto.account() : "";
+
+	m_pEWrapper->position(account, contract, position, avgCost);
+
+	return ptr;
+}
+
 const char* EDecoder::processPositionEndMsg(const char* ptr, const char* endPtr) {
 	int version;
 
 	DECODE_FIELD( version);
+
+	m_pEWrapper->positionEnd();
+
+	return ptr;
+}
+
+const char* EDecoder::processPositionEndMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::PositionEnd positionEndProto;
+	positionEndProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->positionEndProtoBuf(positionEndProto);
+#endif
 
 	m_pEWrapper->positionEnd();
 
@@ -1750,6 +1881,26 @@ const char* EDecoder::processAccountSummaryMsg(const char* ptr, const char* endP
 	return ptr;
 }
 
+const char* EDecoder::processAccountSummaryMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::AccountSummary accountSummaryProto;
+	accountSummaryProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->accountSummaryProtoBuf(accountSummaryProto);
+#endif
+
+	int reqId = accountSummaryProto.has_reqid() ? accountSummaryProto.reqid() : NO_VALID_ID;
+	std::string account = accountSummaryProto.has_account() ? accountSummaryProto.account() : "";
+	std::string tag = accountSummaryProto.has_tag() ? accountSummaryProto.tag() : "";
+	std::string value = accountSummaryProto.has_value() ? accountSummaryProto.value() : "";
+	std::string currency = accountSummaryProto.has_currency() ? accountSummaryProto.currency() : "";
+
+	m_pEWrapper->accountSummary(reqId, account, tag, value, currency);
+
+	return ptr;
+}
+
 const char* EDecoder::processAccountSummaryEndMsg(const char* ptr, const char* endPtr) {
 	int version;
 	int reqId;
@@ -1758,6 +1909,22 @@ const char* EDecoder::processAccountSummaryEndMsg(const char* ptr, const char* e
 	DECODE_FIELD( reqId);
 
 	m_pEWrapper->accountSummaryEnd( reqId);
+
+	return ptr;
+}
+
+const char* EDecoder::processAccountSummaryEndMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::AccountSummaryEnd accountSummaryEndProto;
+	accountSummaryEndProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->accountSummaryEndProtoBuf(accountSummaryEndProto);
+#endif
+
+	int reqId = accountSummaryEndProto.has_reqid() ? accountSummaryEndProto.reqid() : NO_VALID_ID;
+
+	m_pEWrapper->accountSummaryEnd(reqId);
 
 	return ptr;
 }
@@ -1882,6 +2049,32 @@ const char* EDecoder::processPositionMultiMsg(const char* ptr, const char* endPt
 	return ptr;
 }
 
+const char* EDecoder::processPositionMultiMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::PositionMulti positionMultiProto;
+	positionMultiProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->positionMultiProtoBuf(positionMultiProto);
+#endif
+
+	int reqId = positionMultiProto.has_reqid() ? positionMultiProto.reqid() : NO_VALID_ID;
+	std::string account = positionMultiProto.has_account() ? positionMultiProto.account() : "";
+	std::string modelCode = positionMultiProto.has_modelcode() ? positionMultiProto.modelcode() : "";
+
+	if (!positionMultiProto.has_contract()) {
+		return ptr;
+	}
+
+	Contract contract = EDecoderUtils::decodeContract(positionMultiProto.contract());
+	Decimal position = positionMultiProto.has_position() ? DecimalFunctions::stringToDecimal(positionMultiProto.position()) : UNSET_DECIMAL;
+	double avgCost = positionMultiProto.has_avgcost() ? positionMultiProto.avgcost() : 0;
+
+	m_pEWrapper->positionMulti(reqId, account, modelCode, contract, position, avgCost);
+
+	return ptr;
+}
+
 const char* EDecoder::processPositionMultiEndMsg(const char* ptr, const char* endPtr) {
 	int version;
 	int reqId;
@@ -1890,6 +2083,22 @@ const char* EDecoder::processPositionMultiEndMsg(const char* ptr, const char* en
 	DECODE_FIELD( reqId);
 
 	m_pEWrapper->positionMultiEnd( reqId);
+
+	return ptr;
+}
+
+const char* EDecoder::processPositionMultiEndMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::PositionMultiEnd positionMultiEndProto;
+	positionMultiEndProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->positionMultiEndProtoBuf(positionMultiEndProto);
+#endif
+
+	int reqId = positionMultiEndProto.has_reqid() ? positionMultiEndProto.reqid() : NO_VALID_ID;
+
+	m_pEWrapper->positionMultiEnd(reqId);
 
 	return ptr;
 }
@@ -1916,6 +2125,27 @@ const char* EDecoder::processAccountUpdateMultiMsg(const char* ptr, const char* 
 	return ptr;
 }
 
+const char* EDecoder::processAccountUpdateMultiMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::AccountUpdateMulti accountUpdateMultiProto;
+	accountUpdateMultiProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->accountUpdateMultiProtoBuf(accountUpdateMultiProto);
+#endif
+
+	int reqId = accountUpdateMultiProto.has_reqid() ? accountUpdateMultiProto.reqid() : NO_VALID_ID;
+	std::string account = accountUpdateMultiProto.has_account() ? accountUpdateMultiProto.account() : "";
+	std::string modelCode = accountUpdateMultiProto.has_modelcode() ? accountUpdateMultiProto.modelcode() : "";
+	std::string key = accountUpdateMultiProto.has_key() ? accountUpdateMultiProto.key() : "";
+	std::string value = accountUpdateMultiProto.has_value() ? accountUpdateMultiProto.value() : "";
+	std::string currency = accountUpdateMultiProto.has_currency() ? accountUpdateMultiProto.currency() : "";
+
+	m_pEWrapper->accountUpdateMulti(reqId, account, modelCode, key, value, currency);
+
+	return ptr;
+}
+
 const char* EDecoder::processAccountUpdateMultiEndMsg(const char* ptr, const char* endPtr) {
 	int version;
 	int reqId;
@@ -1924,6 +2154,22 @@ const char* EDecoder::processAccountUpdateMultiEndMsg(const char* ptr, const cha
 	DECODE_FIELD( reqId);
 
 	m_pEWrapper->accountUpdateMultiEnd( reqId);
+
+	return ptr;
+}
+
+const char* EDecoder::processAccountUpdateMultiEndMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::AccountUpdateMultiEnd accountUpdateMultiEndProto;
+	accountUpdateMultiEndProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->accountUpdateMultiEndProtoBuf(accountUpdateMultiEndProto);
+#endif
+
+	int reqId = accountUpdateMultiEndProto.has_reqid() ? accountUpdateMultiEndProto.reqid() : NO_VALID_ID;
+
+	m_pEWrapper->accountUpdateMultiEnd(reqId);
 
 	return ptr;
 }
@@ -2919,6 +3165,58 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 
 			case TICK_REQ_PARAMS:
 				ptr = processTickReqParamsMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case ACCT_VALUE:
+				ptr = processAccountValueMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case PORTFOLIO_VALUE:
+				ptr = processPortfolioValueMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case ACCT_UPDATE_TIME:
+				ptr = processAcctUpdateTimeMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case ACCT_DOWNLOAD_END:
+				ptr = processAccountDataEndMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case MANAGED_ACCTS:
+				ptr = processManagedAccountsMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case POSITION_DATA:
+				ptr = processPositionMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case POSITION_END:
+				ptr = processPositionEndMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case ACCOUNT_SUMMARY:
+				ptr = processAccountSummaryMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case ACCOUNT_SUMMARY_END:
+				ptr = processAccountSummaryEndMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case POSITION_MULTI:
+				ptr = processPositionMultiMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case POSITION_MULTI_END:
+				ptr = processPositionMultiEndMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case ACCOUNT_UPDATE_MULTI:
+				ptr = processAccountUpdateMultiMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case ACCOUNT_UPDATE_MULTI_END:
+				ptr = processAccountUpdateMultiEndMsgProtoBuf(ptr, endPtr);
 				break;
 
 			default:

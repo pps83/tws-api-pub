@@ -958,6 +958,58 @@ Namespace Samples
         Public Sub tickReqParamsProtoBuf(tickReqParamsProto As IBApi.protobuf.TickReqParams) Implements IBApi.EWrapper.tickReqParamsProtoBuf
 
         End Sub
+
+        Public Sub updateAccountValueProtoBuf(accountValueProto As IBApi.protobuf.AccountValue) Implements IBApi.EWrapper.updateAccountValueProtoBuf
+
+        End Sub
+
+        Public Sub updatePortfolioProtoBuf(portfolioValueProto As IBApi.protobuf.PortfolioValue) Implements IBApi.EWrapper.updatePortfolioProtoBuf
+
+        End Sub
+
+        Public Sub updateAccountTimeProtoBuf(accountUpdateTimeProto As IBApi.protobuf.AccountUpdateTime) Implements IBApi.EWrapper.updateAccountTimeProtoBuf
+
+        End Sub
+
+        Public Sub accountDataEndProtoBuf(accountDataEndProto As IBApi.protobuf.AccountDataEnd) Implements IBApi.EWrapper.accountDataEndProtoBuf
+
+        End Sub
+
+        Public Sub managedAccountsProtoBuf(managedAccountsProto As IBApi.protobuf.ManagedAccounts) Implements IBApi.EWrapper.managedAccountsProtoBuf
+
+        End Sub
+
+        Public Sub positionProtoBuf(positionProto As IBApi.protobuf.Position) Implements IBApi.EWrapper.positionProtoBuf
+
+        End Sub
+
+        Public Sub positionEndProtoBuf(positionEndProto As IBApi.protobuf.PositionEnd) Implements IBApi.EWrapper.positionEndProtoBuf
+
+        End Sub
+
+        Public Sub accountSummaryProtoBuf(accountSummaryProto As IBApi.protobuf.AccountSummary) Implements IBApi.EWrapper.accountSummaryProtoBuf
+
+        End Sub
+
+        Public Sub accountSummaryEndProtoBuf(accountSummaryEndProto As IBApi.protobuf.AccountSummaryEnd) Implements IBApi.EWrapper.accountSummaryEndProtoBuf
+
+        End Sub
+
+        Public Sub positionMultiProtoBuf(positionMultiProto As IBApi.protobuf.PositionMulti) Implements IBApi.EWrapper.positionMultiProtoBuf
+
+        End Sub
+
+        Public Sub positionMultiEndProtoBuf(positionMultiEndProto As IBApi.protobuf.PositionMultiEnd) Implements IBApi.EWrapper.positionMultiEndProtoBuf
+
+        End Sub
+
+        Public Sub accountUpdateMultiProtoBuf(accountUpdateMultiProto As IBApi.protobuf.AccountUpdateMulti) Implements IBApi.EWrapper.accountUpdateMultiProtoBuf
+
+        End Sub
+
+        Public Sub accountUpdateMultiEndProtoBuf(accountUpdateMultiEndProto As IBApi.protobuf.AccountUpdateMultiEnd) Implements IBApi.EWrapper.accountUpdateMultiEndProtoBuf
+
+        End Sub
         '! [protobuf]
 
     End Class

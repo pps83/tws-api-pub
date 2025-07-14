@@ -252,6 +252,16 @@
     <ClCompile Include="OrderCondition.cpp" />
     <ClCompile Include="PercentChangeCondition.cpp" />
     <ClCompile Include="PriceCondition.cpp" />
+    <ClCompile Include="protobuf\AccountDataEnd.pb.cc" />
+    <ClCompile Include="protobuf\AccountDataRequest.pb.cc" />
+    <ClCompile Include="protobuf\AccountSummary.pb.cc" />
+    <ClCompile Include="protobuf\AccountSummaryEnd.pb.cc" />
+    <ClCompile Include="protobuf\AccountSummaryRequest.pb.cc" />
+    <ClCompile Include="protobuf\AccountUpdateMulti.pb.cc" />
+    <ClCompile Include="protobuf\AccountUpdateMultiEnd.pb.cc" />
+    <ClCompile Include="protobuf\AccountUpdatesMultiRequest.pb.cc" />
+    <ClCompile Include="protobuf\AccountUpdateTime.pb.cc" />
+    <ClCompile Include="protobuf\AccountValue.pb.cc" />
     <ClCompile Include="protobuf\AllOpenOrdersRequest.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
@@ -260,12 +270,16 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\CancelAccountSummary.pb.cc" />
+    <ClCompile Include="protobuf\CancelAccountUpdatesMulti.pb.cc" />
     <ClCompile Include="protobuf\CancelMarketData.pb.cc" />
     <ClCompile Include="protobuf\CancelMarketDepth.pb.cc" />
     <ClCompile Include="protobuf\CancelOrderRequest.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\CancelPositions.pb.cc" />
+    <ClCompile Include="protobuf\CancelPositionsMulti.pb.cc" />
     <ClCompile Include="protobuf\ComboLeg.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -338,6 +352,8 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\ManagedAccounts.pb.cc" />
+    <ClCompile Include="protobuf\ManagedAccountsRequest.pb.cc" />
     <ClCompile Include="protobuf\MarketDataRequest.pb.cc" />
     <ClCompile Include="protobuf\MarketDataType.pb.cc" />
     <ClCompile Include="protobuf\MarketDataTypeRequest.pb.cc" />
@@ -389,6 +405,13 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\PortfolioValue.pb.cc" />
+    <ClCompile Include="protobuf\Position.pb.cc" />
+    <ClCompile Include="protobuf\PositionEnd.pb.cc" />
+    <ClCompile Include="protobuf\PositionMulti.pb.cc" />
+    <ClCompile Include="protobuf\PositionMultiEnd.pb.cc" />
+    <ClCompile Include="protobuf\PositionsMultiRequest.pb.cc" />
+    <ClCompile Include="protobuf\PositionsRequest.pb.cc" />
     <ClCompile Include="protobuf\SoftDollarTier.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
@@ -453,11 +476,25 @@
     <ClInclude Include="platformspecific.h" />
     <ClInclude Include="PriceCondition.h" />
     <ClInclude Include="PriceIncrement.h" />
+    <ClInclude Include="protobuf\AccountDataEnd.pb.h" />
+    <ClInclude Include="protobuf\AccountDataRequest.pb.h" />
+    <ClInclude Include="protobuf\AccountSummary.pb.h" />
+    <ClInclude Include="protobuf\AccountSummaryEnd.pb.h" />
+    <ClInclude Include="protobuf\AccountSummaryRequest.pb.h" />
+    <ClInclude Include="protobuf\AccountUpdateMulti.pb.h" />
+    <ClInclude Include="protobuf\AccountUpdateMultiEnd.pb.h" />
+    <ClInclude Include="protobuf\AccountUpdatesMultiRequest.pb.h" />
+    <ClInclude Include="protobuf\AccountUpdateTime.pb.h" />
+    <ClInclude Include="protobuf\AccountValue.pb.h" />
     <ClInclude Include="protobuf\AllOpenOrdersRequest.pb.h" />
     <ClInclude Include="protobuf\AutoOpenOrdersRequest.pb.h" />
+    <ClInclude Include="protobuf\CancelAccountSummary.pb.h" />
+    <ClInclude Include="protobuf\CancelAccountUpdatesMulti.pb.h" />
     <ClInclude Include="protobuf\CancelMarketData.pb.h" />
     <ClInclude Include="protobuf\CancelMarketDepth.pb.h" />
     <ClInclude Include="protobuf\CancelOrderRequest.pb.h" />
+    <ClInclude Include="protobuf\CancelPositions.pb.h" />
+    <ClInclude Include="protobuf\CancelPositionsMulti.pb.h" />
     <ClInclude Include="protobuf\ComboLeg.pb.h" />
     <ClInclude Include="protobuf\CompletedOrder.pb.h" />
     <ClInclude Include="protobuf\CompletedOrdersEnd.pb.h" />
@@ -476,6 +513,8 @@
     <ClInclude Include="protobuf\ExecutionRequest.pb.h" />
     <ClInclude Include="protobuf\GlobalCancelRequest.pb.h" />
     <ClInclude Include="protobuf\IneligibilityReason.pb.h" />
+    <ClInclude Include="protobuf\ManagedAccounts.pb.h" />
+    <ClInclude Include="protobuf\ManagedAccountsRequest.pb.h" />
     <ClInclude Include="protobuf\MarketDataRequest.pb.h" />
     <ClInclude Include="protobuf\MarketDataType.pb.h" />
     <ClInclude Include="protobuf\MarketDataTypeRequest.pb.h" />
@@ -494,6 +533,13 @@
     <ClInclude Include="protobuf\OrderState.pb.h" />
     <ClInclude Include="protobuf\OrderStatus.pb.h" />
     <ClInclude Include="protobuf\PlaceOrderRequest.pb.h" />
+    <ClInclude Include="protobuf\PortfolioValue.pb.h" />
+    <ClInclude Include="protobuf\Position.pb.h" />
+    <ClInclude Include="protobuf\PositionEnd.pb.h" />
+    <ClInclude Include="protobuf\PositionMulti.pb.h" />
+    <ClInclude Include="protobuf\PositionMultiEnd.pb.h" />
+    <ClInclude Include="protobuf\PositionsMultiRequest.pb.h" />
+    <ClInclude Include="protobuf\PositionsRequest.pb.h" />
     <ClInclude Include="protobuf\SoftDollarTier.pb.h" />
     <ClInclude Include="protobuf\TickGeneric.pb.h" />
     <ClInclude Include="protobuf\TickOptionComputation.pb.h" />

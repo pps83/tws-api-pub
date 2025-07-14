@@ -267,6 +267,22 @@ public class ContractSamples {
 		return contract;
 	}
 	
+	public static Contract optionSample() {
+		//! [optcontract]
+		Contract contract = new Contract();
+		contract.conid(785790272);
+		contract.symbol("BMW");        // BMW AG
+		contract.secType("OPT");       // Option
+		contract.exchange("EUREX");      // Deutsche Terminbörse (Eurex)
+		contract.currency("EUR");      // Euro
+		contract.lastTradeDateOrContractMonth("202507");  // July 2025
+		contract.strike(83);           // 83 EUR strike price
+		contract.right("P");           // Put option
+		contract.multiplier("100");    // Standard multiplier for German options
+		return contract;
+		//! [optcontract]
+	}
+	
 	public static Contract DutchWarrant() {
 		//! [ioptcontract]
 		Contract contract = new Contract();

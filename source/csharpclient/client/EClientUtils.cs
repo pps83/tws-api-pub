@@ -570,5 +570,80 @@ namespace IBApi
             return cancelMarketDepthProto;
         }
 
+        public static protobuf.AccountDataRequest createAccountDataRequestProto(bool subscribe, string acctCode)
+        {
+            protobuf.AccountDataRequest accountDataRequestProto = new protobuf.AccountDataRequest();
+            if (subscribe) accountDataRequestProto.Subscribe = subscribe;
+            if (!Util.StringIsEmpty(acctCode)) accountDataRequestProto.AcctCode = acctCode;
+            return accountDataRequestProto;
+        }
+
+        public static protobuf.ManagedAccountsRequest createManagedAccountsRequestProto()
+        {
+            protobuf.ManagedAccountsRequest managedAccountsRequestProto = new protobuf.ManagedAccountsRequest();
+            return managedAccountsRequestProto;
+        }
+
+        public static protobuf.PositionsRequest createPositionsRequestProto()
+        {
+            protobuf.PositionsRequest positionsRequestProto = new protobuf.PositionsRequest();
+            return positionsRequestProto;
+        }
+
+        public static protobuf.CancelPositions createCancelPositionsRequestProto()
+        {
+            protobuf.CancelPositions cancelPositionsProto = new protobuf.CancelPositions();
+            return cancelPositionsProto;
+        }
+
+        public static protobuf.AccountSummaryRequest createAccountSummaryRequestProto(int reqId, string group, string tags)
+        {
+            protobuf.AccountSummaryRequest accountSummaryRequestProto = new protobuf.AccountSummaryRequest();
+            if (Util.IsValidValue(reqId)) accountSummaryRequestProto.ReqId = reqId;
+            if (!Util.StringIsEmpty(group)) accountSummaryRequestProto.Group = group;
+            if (!Util.StringIsEmpty(tags)) accountSummaryRequestProto.Tags = tags;
+            return accountSummaryRequestProto;
+        }
+
+        public static protobuf.CancelAccountSummary createCancelAccountSummaryRequestProto(int reqId)
+        {
+            protobuf.CancelAccountSummary cancelAccountSummaryProto = new protobuf.CancelAccountSummary();
+            if (Util.IsValidValue(reqId)) cancelAccountSummaryProto.ReqId = reqId;
+            return cancelAccountSummaryProto;
+        }
+
+        public static protobuf.PositionsMultiRequest createPositionsMultiRequestProto(int reqId, string account, string modelCode)
+        {
+            protobuf.PositionsMultiRequest positionsMultiRequestProto = new protobuf.PositionsMultiRequest();
+            if (Util.IsValidValue(reqId)) positionsMultiRequestProto.ReqId = reqId;
+            if (!Util.StringIsEmpty(account)) positionsMultiRequestProto.Account = account;
+            if (!Util.StringIsEmpty(modelCode)) positionsMultiRequestProto.ModelCode = modelCode;
+            return positionsMultiRequestProto;
+        }
+
+        public static protobuf.CancelPositionsMulti createCancelPositionsMultiRequestProto(int reqId)
+        {
+            protobuf.CancelPositionsMulti cancelPositionsMultiProto = new protobuf.CancelPositionsMulti();
+            if (Util.IsValidValue(reqId)) cancelPositionsMultiProto.ReqId = reqId;
+            return cancelPositionsMultiProto;
+        }
+
+        public static protobuf.AccountUpdatesMultiRequest createAccountUpdatesMultiRequestProto(int reqId, string account, string modelCode, bool ledgerAndNLV)
+        {
+            protobuf.AccountUpdatesMultiRequest accountUpdatesMultiRequestProto = new protobuf.AccountUpdatesMultiRequest();
+            if (Util.IsValidValue(reqId)) accountUpdatesMultiRequestProto.ReqId = reqId;
+            if (!Util.StringIsEmpty(account)) accountUpdatesMultiRequestProto.Account = account;
+            if (!Util.StringIsEmpty(modelCode)) accountUpdatesMultiRequestProto.ModelCode = modelCode;
+            if (ledgerAndNLV) accountUpdatesMultiRequestProto.LedgerAndNLV = ledgerAndNLV;
+            return accountUpdatesMultiRequestProto;
+        }
+
+        public static protobuf.CancelAccountUpdatesMulti createCancelAccountUpdatesMultiRequestProto(int reqId)
+        {
+            protobuf.CancelAccountUpdatesMulti cancelAccountUpdatesMultiProto = new protobuf.CancelAccountUpdatesMulti();
+            if (Util.IsValidValue(reqId)) cancelAccountUpdatesMultiProto.ReqId = reqId;
+            return cancelAccountUpdatesMultiProto;
+        }
+
     }
 }

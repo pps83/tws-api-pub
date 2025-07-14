@@ -132,4 +132,17 @@ void DefaultEWrapper::updateMarketDepthProtoBuf(const protobuf::MarketDepth& mar
 void DefaultEWrapper::updateMarketDepthL2ProtoBuf(const protobuf::MarketDepthL2& marketDepthL2Proto) { }
 void DefaultEWrapper::marketDataTypeProtoBuf(const protobuf::MarketDataType& marketDataTypeProto) { }
 void DefaultEWrapper::tickReqParamsProtoBuf(const protobuf::TickReqParams& tickReqParamnsProto) { }
+void DefaultEWrapper::updateAccountValueProtoBuf(const protobuf::AccountValue& accountValueProto) { }
+void DefaultEWrapper::updatePortfolioProtoBuf(const protobuf::PortfolioValue& portfolioValueProto) { }
+void DefaultEWrapper::updateAccountTimeProtoBuf(const protobuf::AccountUpdateTime& accountUpdateTimeProto) { }
+void DefaultEWrapper::accountDataEndProtoBuf(const protobuf::AccountDataEnd& accountDataEndProto) { }
+void DefaultEWrapper::managedAccountsProtoBuf(const protobuf::ManagedAccounts& managedAccountsProto) { }
+void DefaultEWrapper::positionProtoBuf(const protobuf::Position& positionProto) { }
+void DefaultEWrapper::positionEndProtoBuf(const protobuf::PositionEnd& positionEndProto) { }
+void DefaultEWrapper::accountSummaryProtoBuf(const protobuf::AccountSummary& accountSummaryProto) { }
+void DefaultEWrapper::accountSummaryEndProtoBuf(const protobuf::AccountSummaryEnd& accountSummaryEndProto) { }
+void DefaultEWrapper::positionMultiProtoBuf(const protobuf::PositionMulti& positionMultiProto) { }
+void DefaultEWrapper::positionMultiEndProtoBuf(const protobuf::PositionMultiEnd& positionMultiEndProto) { }
+void DefaultEWrapper::accountUpdateMultiProtoBuf(const protobuf::AccountUpdateMulti& accountUpdateMultiProto) { }
+void DefaultEWrapper::accountUpdateMultiEndProtoBuf(const protobuf::AccountUpdateMultiEnd& accountUpdateMultiEndProto) { }
 #endif

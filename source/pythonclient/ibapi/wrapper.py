@@ -71,6 +71,19 @@ from ibapi.protobuf.MarketDepth_pb2 import MarketDepth as MarketDepthProto
 from ibapi.protobuf.MarketDepthL2_pb2 import MarketDepthL2 as MarketDepthL2Proto
 from ibapi.protobuf.MarketDataType_pb2 import MarketDataType as MarketDataTypeProto
 from ibapi.protobuf.TickReqParams_pb2 import TickReqParams as TickReqParamsProto
+from ibapi.protobuf.AccountValue_pb2 import AccountValue as AccountValueProto
+from ibapi.protobuf.PortfolioValue_pb2 import PortfolioValue as PortfolioValueProto
+from ibapi.protobuf.AccountUpdateTime_pb2 import AccountUpdateTime as AccountUpdateTimeProto
+from ibapi.protobuf.AccountDataEnd_pb2 import AccountDataEnd as AccountDataEndProto
+from ibapi.protobuf.ManagedAccounts_pb2 import ManagedAccounts as ManagedAccountsProto
+from ibapi.protobuf.Position_pb2 import Position as PositionProto
+from ibapi.protobuf.PositionEnd_pb2 import PositionEnd as PositionEndProto
+from ibapi.protobuf.AccountSummary_pb2 import AccountSummary as AccountSummaryProto
+from ibapi.protobuf.AccountSummaryEnd_pb2 import AccountSummaryEnd as AccountSummaryEndProto
+from ibapi.protobuf.PositionMulti_pb2 import PositionMulti as PositionMultiProto
+from ibapi.protobuf.PositionMultiEnd_pb2 import PositionMultiEnd as PositionMultiEndProto
+from ibapi.protobuf.AccountUpdateMulti_pb2 import AccountUpdateMulti as AccountUpdateMultiProto
+from ibapi.protobuf.AccountUpdateMultiEnd_pb2 import AccountUpdateMultiEnd as AccountUpdateMultiEndProto
 
 logger = logging.getLogger(__name__)
 
@@ -944,4 +957,43 @@ class EWrapper:
         logAnswer(current_fn_name(), vars())
 
     def tickReqParamsProtoBuf(self, tickReqParamsProto: TickReqParamsProto):
+        logAnswer(current_fn_name(), vars())
+
+    def updateAccountValueProtoBuf(self, accountValueProto: AccountValueProto):
+        logAnswer(current_fn_name(), vars())
+
+    def updatePortfolioProtoBuf(self, portfolioValueProto: PortfolioValueProto):
+        logAnswer(current_fn_name(), vars())
+
+    def updateAccountTimeProtoBuf(self, accountUpdateTimeProto: AccountUpdateTimeProto):
+        logAnswer(current_fn_name(), vars())
+
+    def accountDataEndProtoBuf(self, accountDataEndProto: AccountDataEndProto):
+        logAnswer(current_fn_name(), vars())
+
+    def managedAccountsProtoBuf(self, managedAccountsProto: ManagedAccountsProto):
+        logAnswer(current_fn_name(), vars())
+
+    def positionProtoBuf(self, positionProto: PositionProto):
+        logAnswer(current_fn_name(), vars())
+
+    def positionEndProtoBuf(self, positionEndProto: PositionEndProto):
+        logAnswer(current_fn_name(), vars())
+
+    def accountSummaryProtoBuf(self, accountSummaryProto: AccountSummaryProto):
+        logAnswer(current_fn_name(), vars())
+
+    def accountSummaryEndProtoBuf(self, accountSummaryEndProto: AccountSummaryEndProto):
+        logAnswer(current_fn_name(), vars())
+
+    def positionMultiProtoBuf(self, positionMultiProto: PositionMultiProto):
+        logAnswer(current_fn_name(), vars())
+
+    def positionMultiEndProtoBuf(self, positionMultiEndProto: PositionMultiEndProto):
+        logAnswer(current_fn_name(), vars())
+
+    def accountUpdateMultiProtoBuf(self, accountUpdateMultiProto: AccountUpdateMultiProto):
+        logAnswer(current_fn_name(), vars())
+
+    def accountUpdateMultiEndProtoBuf(self, accountUpdateMultiEndProto: AccountUpdateMultiEndProto):
         logAnswer(current_fn_name(), vars())

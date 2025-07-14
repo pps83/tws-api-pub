@@ -328,5 +328,18 @@ namespace TwsRtdServer
         public void updateMarketDepthL2ProtoBuf(IBApi.protobuf.MarketDepthL2 marketDepthL2Proto) { }
         public void marketDataTypeProtoBuf(IBApi.protobuf.MarketDataType marketDataTypeProto) { }
         public void tickReqParamsProtoBuf(IBApi.protobuf.TickReqParams tickReqParamsProto) { }
+        public void updateAccountValueProtoBuf(IBApi.protobuf.AccountValue accountValueProto) { }
+        public void updatePortfolioProtoBuf(IBApi.protobuf.PortfolioValue portfolioValueProto) { }
+        public void updateAccountTimeProtoBuf(IBApi.protobuf.AccountUpdateTime accountUpdateTimeProto) { }
+        public void accountDataEndProtoBuf(IBApi.protobuf.AccountDataEnd accountDataEndProto) { }
+        public void managedAccountsProtoBuf(IBApi.protobuf.ManagedAccounts managedAccountsProto) { }
+        public void positionProtoBuf(IBApi.protobuf.Position positionProto) { }
+        public void positionEndProtoBuf(IBApi.protobuf.PositionEnd positionEndProto) { }
+        public void accountSummaryProtoBuf(IBApi.protobuf.AccountSummary accountSummaryProto) { }
+        public void accountSummaryEndProtoBuf(IBApi.protobuf.AccountSummaryEnd accountSummaryEndProto) { }
+        public void positionMultiProtoBuf(IBApi.protobuf.PositionMulti positionMultiProto) { }
+        public void positionMultiEndProtoBuf(IBApi.protobuf.PositionMultiEnd positionMultiEndProto) { }
+        public void accountUpdateMultiProtoBuf(IBApi.protobuf.AccountUpdateMulti accountUpdateMultiProto) { }
+        public void accountUpdateMultiEndProtoBuf(IBApi.protobuf.AccountUpdateMultiEnd accountUpdateMultiEndProto) { }
     }
 }

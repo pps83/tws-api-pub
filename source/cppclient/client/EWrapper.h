@@ -46,6 +46,19 @@
 #include "MarketDepthL2.pb.h"
 #include "MarketDataType.pb.h"
 #include "TickReqParams.pb.h"
+#include "AccountValue.pb.h"
+#include "PortfolioValue.pb.h"
+#include "AccountUpdateTime.pb.h"
+#include "AccountDataEnd.pb.h"
+#include "ManagedAccounts.pb.h"
+#include "Position.pb.h"
+#include "PositionEnd.pb.h"
+#include "AccountSummary.pb.h"
+#include "AccountSummaryEnd.pb.h"
+#include "PositionMulti.pb.h"
+#include "PositionMultiEnd.pb.h"
+#include "AccountUpdateMulti.pb.h"
+#include "AccountUpdateMultiEnd.pb.h"
 
 enum TickType { BID_SIZE, BID, ASK, ASK_SIZE, LAST, LAST_SIZE,
 				HIGH, LOW, VOLUME, CLOSE,

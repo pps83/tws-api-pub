@@ -11,20 +11,30 @@ import java.util.Map;
 
 import com.ib.client.Types.SecType;
 import com.ib.client.Types.WhatToShow;
+import com.ib.client.protobuf.AccountDataRequestProto;
+import com.ib.client.protobuf.AccountSummaryRequestProto;
+import com.ib.client.protobuf.AccountUpdatesMultiRequestProto;
 import com.ib.client.protobuf.AllOpenOrdersRequestProto;
 import com.ib.client.protobuf.AutoOpenOrdersRequestProto;
+import com.ib.client.protobuf.CancelAccountSummaryProto;
+import com.ib.client.protobuf.CancelAccountUpdatesMultiProto;
 import com.ib.client.protobuf.CancelMarketDataProto;
 import com.ib.client.protobuf.CancelMarketDepthProto;
 import com.ib.client.protobuf.CancelOrderRequestProto;
+import com.ib.client.protobuf.CancelPositionsMultiProto;
+import com.ib.client.protobuf.CancelPositionsProto;
 import com.ib.client.protobuf.CompletedOrdersRequestProto;
 import com.ib.client.protobuf.ContractDataRequestProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
 import com.ib.client.protobuf.GlobalCancelRequestProto;
+import com.ib.client.protobuf.ManagedAccountsRequestProto;
 import com.ib.client.protobuf.MarketDataRequestProto;
 import com.ib.client.protobuf.MarketDataTypeRequestProto;
 import com.ib.client.protobuf.MarketDepthRequestProto;
 import com.ib.client.protobuf.OpenOrdersRequestProto;
 import com.ib.client.protobuf.PlaceOrderRequestProto;
+import com.ib.client.protobuf.PositionsMultiRequestProto;
+import com.ib.client.protobuf.PositionsRequestProto;
 
 public abstract class EClient {
 
@@ -346,9 +356,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_PROTOBUF_COMPLETED_ORDER = 204;
     protected static final int MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA = 205;
     protected static final int MIN_SERVER_VER_PROTOBUF_MARKET_DATA = 206;
+    protected static final int MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS = 207;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_MARKET_DATA; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();
@@ -367,6 +378,16 @@ public abstract class EClient {
         PROTOBUF_MSG_IDS.put(REQ_MKT_DEPTH, MIN_SERVER_VER_PROTOBUF_MARKET_DATA);
         PROTOBUF_MSG_IDS.put(CANCEL_MKT_DEPTH, MIN_SERVER_VER_PROTOBUF_MARKET_DATA);
         PROTOBUF_MSG_IDS.put(REQ_MARKET_DATA_TYPE, MIN_SERVER_VER_PROTOBUF_MARKET_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_ACCOUNT_DATA, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS);
+        PROTOBUF_MSG_IDS.put(REQ_MANAGED_ACCTS, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS);
+        PROTOBUF_MSG_IDS.put(REQ_POSITIONS, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS);
+        PROTOBUF_MSG_IDS.put(CANCEL_POSITIONS, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS);
+        PROTOBUF_MSG_IDS.put(REQ_ACCOUNT_SUMMARY, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS);
+        PROTOBUF_MSG_IDS.put(CANCEL_ACCOUNT_SUMMARY, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS);
+        PROTOBUF_MSG_IDS.put(REQ_POSITIONS_MULTI, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS);
+        PROTOBUF_MSG_IDS.put(CANCEL_POSITIONS_MULTI, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS);
+        PROTOBUF_MSG_IDS.put(REQ_ACCOUNT_UPDATES_MULTI, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS);
+        PROTOBUF_MSG_IDS.put(CANCEL_ACCOUNT_UPDATES_MULTI, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS);
     }
 
     protected EReaderSignal m_signal;
@@ -2553,6 +2574,11 @@ public abstract class EClient {
     }
 
     public synchronized void reqAccountUpdates(boolean subscribe, String acctCode) {
+        if (useProtoBuf(REQ_ACCOUNT_DATA)) {
+            reqAccountUpdatesProtoBuf(EClientUtils.createAccountDataRequestProto(subscribe, acctCode));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -2573,6 +2599,36 @@ public abstract class EClient {
             if ( m_serverVersion >= 9 ) {
                 b.send( acctCode);
             }
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(EClientErrors.NO_VALID_ID, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_ACCT, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void reqAccountUpdatesProtoBuf(AccountDataRequestProto.AccountDataRequest accountDataRequestProto) {
+        if (accountDataRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send account data request msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_ACCOUNT_DATA + PROTOBUF_MSG_ID);
+
+            // send account data request
+            byte[] byteArray = accountDataRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
             closeAndSend(b);
         }
         catch(EClientException e) {
@@ -3033,6 +3089,11 @@ public abstract class EClient {
     }
 
     public synchronized void reqManagedAccts() {
+        if (useProtoBuf(REQ_MANAGED_ACCTS)) {
+            reqManagedAcctsProtoBuf(EClientUtils.createManagedAccountsRequestProto());
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3051,6 +3112,33 @@ public abstract class EClient {
             closeAndSend(b);
         }
         catch( Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_OORDER, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void reqManagedAcctsProtoBuf(ManagedAccountsRequestProto.ManagedAccountsRequest managedAccountsRequestProto) {
+        if (managedAccountsRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send req managed accts msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_MANAGED_ACCTS + PROTOBUF_MSG_ID);
+
+            // send managed accounts request
+            byte[] byteArray = managedAccountsRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
             error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_OORDER, e.toString());
             close();
         }
@@ -3598,6 +3686,11 @@ public abstract class EClient {
     }
 
     public synchronized void reqPositions() {
+        if (useProtoBuf(REQ_POSITIONS)) {
+            reqPositionsProtoBuf(EClientUtils.createPositionsRequestProto());
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3621,9 +3714,36 @@ public abstract class EClient {
         }
         catch (IOException e) {
             error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQPOSITIONS, e.toString());
+            close();
         }
     }
-    
+
+    public synchronized void reqPositionsProtoBuf(PositionsRequestProto.PositionsRequest positionsRequestProto) {
+        if (positionsRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send req positions msg
+        try {
+            Builder b = prepareBuffer();
+            sendMsgId(b, REQ_POSITIONS + PROTOBUF_MSG_ID);
+
+            // send positions request
+            byte[] byteArray = positionsRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch (Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQPOSITIONS, e.toString());
+            close();
+        }
+    }
 
 	public synchronized void reqSecDefOptParams(int reqId, String underlyingSymbol, String futFopExchange, String underlyingSecType, int underlyingConId) {
         // not connected?
@@ -3679,10 +3799,16 @@ public abstract class EClient {
         }
         catch (IOException e) {
             error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQSOFTDOLLARTIERS, e.toString());
+            close();
         }
 	}
 
     public synchronized void cancelPositions() {
+        if (useProtoBuf(CANCEL_POSITIONS)) {
+            cancelPositionsProtoBuf(EClientUtils.createCancelPositionsRequestProto());
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3706,10 +3832,43 @@ public abstract class EClient {
         }
         catch (IOException e) {
             error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_CANPOSITIONS, e.toString());
+            close();
         }
     }
     
+    public synchronized void cancelPositionsProtoBuf(CancelPositionsProto.CancelPositions cancelPositionsProto) {
+        if (cancelPositionsProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send cancel positions msg
+        try {
+            Builder b = prepareBuffer();
+            sendMsgId(b, CANCEL_POSITIONS + PROTOBUF_MSG_ID);
+
+            // send cancel positions request
+            byte[] byteArray = cancelPositionsProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch (Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_CANPOSITIONS, e.toString());
+            close();
+        }
+    }
+
     public synchronized void reqPositionsMulti( int reqId, String account, String modelCode) {
+        if (useProtoBuf(REQ_POSITIONS_MULTI)) {
+            reqPositionsMultiProtoBuf(EClientUtils.createPositionsMultiRequestProto(reqId, account, modelCode));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3717,7 +3876,7 @@ public abstract class EClient {
         }
 
         if (m_serverVersion < MIN_SERVER_VER_MODELS_SUPPORT) {
-            error(EClientErrors.NO_VALID_ID, EClientErrors.UPDATE_TWS,
+            error(reqId, EClientErrors.UPDATE_TWS,
             "  It does not support positions multi request.");
             return;
         }
@@ -3743,7 +3902,44 @@ public abstract class EClient {
         }
     }    
     
+    public synchronized void reqPositionsMultiProtoBuf(PositionsMultiRequestProto.PositionsMultiRequest positionsMultiRequestProto) {
+        if (positionsMultiRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = positionsMultiRequestProto.hasReqId() ? positionsMultiRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send positions multi request msg
+        try {
+            Builder b = prepareBuffer();
+            sendMsgId(b, REQ_POSITIONS_MULTI + PROTOBUF_MSG_ID);
+
+            // send positions multi request
+            byte[] byteArray = positionsMultiRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQPOSITIONSMULTI, e.toString());
+            close();
+        }
+    }
+
     public synchronized void cancelPositionsMulti( int reqId) {
+        if (useProtoBuf(CANCEL_POSITIONS_MULTI)) {
+            cancelPositionsMultiProtoBuf(EClientUtils.createCancelPositionsMultiRequestProto(reqId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3751,7 +3947,7 @@ public abstract class EClient {
         }
 
         if (m_serverVersion < MIN_SERVER_VER_MODELS_SUPPORT) {
-            error(EClientErrors.NO_VALID_ID, EClientErrors.UPDATE_TWS,
+            error(reqId, EClientErrors.UPDATE_TWS,
             "  It does not support positions multi cancellation.");
             return;
         }
@@ -3767,11 +3963,46 @@ public abstract class EClient {
             closeAndSend(b);
         }
         catch (IOException e) {
-            error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_CANPOSITIONSMULTI, e.toString());
+            error(reqId, EClientErrors.FAIL_SEND_CANPOSITIONSMULTI, e.toString());
+            close();
         }
     }
-    
-	public synchronized void cancelAccountUpdatesMulti( int reqId) {
+
+    public synchronized void cancelPositionsMultiProtoBuf(CancelPositionsMultiProto.CancelPositionsMulti cancelPositionsMultiProto) {
+        if (cancelPositionsMultiProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelPositionsMultiProto.hasReqId() ? cancelPositionsMultiProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel positions multi msg
+        try {
+            Builder b = prepareBuffer();
+            sendMsgId(b, CANCEL_POSITIONS_MULTI + PROTOBUF_MSG_ID);
+
+            // send cancel positions multi
+            byte[] byteArray = cancelPositionsMultiProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANPOSITIONSMULTI, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void cancelAccountUpdatesMulti( int reqId) {
+        if (useProtoBuf(CANCEL_ACCOUNT_UPDATES_MULTI)) {
+            cancelAccountUpdatesMultiProtoBuf(EClientUtils.createCancelAccountUpdatesMultiRequestProto(reqId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3779,7 +4010,7 @@ public abstract class EClient {
         }
 
         if (m_serverVersion < MIN_SERVER_VER_MODELS_SUPPORT) {
-            error(EClientErrors.NO_VALID_ID, EClientErrors.UPDATE_TWS,
+            error(reqId, EClientErrors.UPDATE_TWS,
             "  It does not support account updates multi cancellation.");
             return;
         }
@@ -3796,10 +4027,45 @@ public abstract class EClient {
         }
         catch (IOException e) {
             error(reqId, EClientErrors.FAIL_SEND_CANACCOUNTUPDATESMULTI, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void cancelAccountUpdatesMultiProtoBuf(CancelAccountUpdatesMultiProto.CancelAccountUpdatesMulti cancelAccountUpdatesMultiProto) {
+        if (cancelAccountUpdatesMultiProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelAccountUpdatesMultiProto.hasReqId() ? cancelAccountUpdatesMultiProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel account updates multi msg
+        try {
+            Builder b = prepareBuffer();
+            sendMsgId(b, CANCEL_ACCOUNT_UPDATES_MULTI + PROTOBUF_MSG_ID);
+
+            // send cancel account updates multi
+            byte[] byteArray = cancelAccountUpdatesMultiProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANACCOUNTUPDATESMULTI, e.toString());
+            close();
         }
     }
 
     public synchronized void reqAccountUpdatesMulti( int reqId, String account, String modelCode, boolean ledgerAndNLV) {
+        if (useProtoBuf(REQ_ACCOUNT_UPDATES_MULTI)) {
+            reqAccountUpdatesMultiProtoBuf(EClientUtils.createAccountUpdatesMultiRequestProto(reqId, account, modelCode, ledgerAndNLV));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3807,7 +4073,7 @@ public abstract class EClient {
         }
 
         if (m_serverVersion < MIN_SERVER_VER_MODELS_SUPPORT) {
-            error(EClientErrors.NO_VALID_ID, EClientErrors.UPDATE_TWS,
+            error(reqId, EClientErrors.UPDATE_TWS,
             "  It does not support account updates multi requests.");
             return;
         }
@@ -3834,7 +4100,44 @@ public abstract class EClient {
         }
     }
     
+    public synchronized void reqAccountUpdatesMultiProtoBuf(AccountUpdatesMultiRequestProto.AccountUpdatesMultiRequest accountUpdatesMultiRequestProto) {
+        if (accountUpdatesMultiRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = accountUpdatesMultiRequestProto.hasReqId() ? accountUpdatesMultiRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send account updates multi request msg
+        try {
+            Builder b = prepareBuffer();
+            sendMsgId(b, REQ_ACCOUNT_UPDATES_MULTI + PROTOBUF_MSG_ID);
+
+            // send account updates multi request
+            byte[] byteArray = accountUpdatesMultiRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQACCOUNTUPDATESMULTI, e.toString());
+            close();
+        }
+    }
+    
     public synchronized void reqAccountSummary( int reqId, String group, String tags) {
+        if (useProtoBuf(REQ_ACCOUNT_SUMMARY)) {
+            reqAccountSummaryProtoBuf(EClientUtils.createAccountSummaryRequestProto(reqId, group, tags));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3842,7 +4145,7 @@ public abstract class EClient {
         }
 
         if (m_serverVersion < MIN_SERVER_VER_ACCT_SUMMARY) {
-            error(EClientErrors.NO_VALID_ID, EClientErrors.UPDATE_TWS,
+            error(reqId, EClientErrors.UPDATE_TWS,
             "  It does not support account summary requests.");
             return;
         }
@@ -3868,7 +4171,44 @@ public abstract class EClient {
         }
     }
 
-	public synchronized void cancelAccountSummary( int reqId) {
+    public synchronized void reqAccountSummaryProtoBuf(AccountSummaryRequestProto.AccountSummaryRequest accountSummaryRequestProto) {
+        if (accountSummaryRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = accountSummaryRequestProto.hasReqId() ? accountSummaryRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send account summary request msg
+        try {
+            Builder b = prepareBuffer();
+            sendMsgId(b, REQ_ACCOUNT_SUMMARY + PROTOBUF_MSG_ID);
+
+            // send account summary request
+            byte[] byteArray = accountSummaryRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQACCOUNTDATA, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void cancelAccountSummary( int reqId) {
+        if (useProtoBuf(CANCEL_ACCOUNT_SUMMARY)) {
+            cancelAccountSummaryProtoBuf(EClientUtils.createCancelAccountSummaryRequestProto(reqId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3876,7 +4216,7 @@ public abstract class EClient {
         }
 
         if (m_serverVersion < MIN_SERVER_VER_ACCT_SUMMARY) {
-            error(EClientErrors.NO_VALID_ID, EClientErrors.UPDATE_TWS,
+            error(reqId, EClientErrors.UPDATE_TWS,
             "  It does not support account summary cancellation.");
             return;
         }
@@ -3892,9 +4232,40 @@ public abstract class EClient {
             closeAndSend(b);
         }
         catch (IOException e) {
-            error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_CANACCOUNTDATA, e.toString());
+            error(reqId, EClientErrors.FAIL_SEND_CANACCOUNTDATA, e.toString());
+            close();
         }
     }
+
+    public synchronized void cancelAccountSummaryProtoBuf(CancelAccountSummaryProto.CancelAccountSummary cancelAccountSummaryProto) {
+        if (cancelAccountSummaryProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelAccountSummaryProto.hasReqId() ? cancelAccountSummaryProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel account summary msg
+        try {
+            Builder b = prepareBuffer();
+            sendMsgId(b, CANCEL_ACCOUNT_SUMMARY + PROTOBUF_MSG_ID);
+
+            // send cancel account summary
+            byte[] byteArray = cancelAccountSummaryProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANACCOUNTDATA, e.toString());
+            close();
+        }
+    }
+
     public synchronized void verifyRequest( String apiName, String apiVersion) {
         // not connected?
         if( !isConnected()) {
@@ -4063,6 +4434,7 @@ public abstract class EClient {
         }
         catch (IOException e) {
             error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_QUERYDISPLAYGROUPS, e.toString());
+            close();
         }
     }
 	
@@ -4092,6 +4464,7 @@ public abstract class EClient {
         }
         catch (IOException e) {
             error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_SUBSCRIBETOGROUPEVENTS, e.toString());
+            close();
         }
     }	
 
@@ -4153,6 +4526,7 @@ public abstract class EClient {
         }
         catch (IOException e) {
             error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_UNSUBSCRIBEFROMGROUPEVENTS, e.toString());
+            close();
         }
     }	
 
@@ -4207,6 +4581,7 @@ public abstract class EClient {
         }
         catch (IOException e) {
             error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQFAMILYCODES, e.toString());
+            close();
         }
     }
 
@@ -4231,6 +4606,7 @@ public abstract class EClient {
         }
         catch (IOException e) {
             error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQMKTDEPTHEXCHANGES, e.toString());
+            close();
         }
     }
     
@@ -4285,6 +4661,7 @@ public abstract class EClient {
         }
         catch (IOException e) {
             error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQNEWSPROVIDERS, e.toString());
+            close();
         }
     }
 
