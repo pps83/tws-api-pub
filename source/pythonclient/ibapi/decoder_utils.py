@@ -15,6 +15,7 @@ from ibapi.ineligibility_reason import IneligibilityReason
 from ibapi.utils import floatMaxString, getEnumTypeFromString, decimalMaxString, isValidIntValue
 from ibapi.contract import FundDistributionPolicyIndicator
 from ibapi.contract import FundAssetType
+from ibapi.common import BarData, HistogramData, TickAttribBidAsk, TickAttribLast, HistoricalTick, HistoricalTickBidAsk, HistoricalTickLast
 
 from ibapi.protobuf.Contract_pb2 import Contract as ContractProto
 from ibapi.protobuf.DeltaNeutralContract_pb2 import DeltaNeutralContract as DeltaNeutralContractProto
@@ -25,6 +26,11 @@ from ibapi.protobuf.OrderState_pb2 import OrderState as OrderStateProto
 from ibapi.protobuf.OrderAllocation_pb2 import OrderAllocation as OrderAllocatiionProto
 from ibapi.protobuf.SoftDollarTier_pb2 import SoftDollarTier as SoftDollarTierProto
 from ibapi.protobuf.ContractDetails_pb2 import ContractDetails as ContractDetailsProto
+from ibapi.protobuf.HistoricalTick_pb2 import HistoricalTick as HistoricalTickProto
+from ibapi.protobuf.HistoricalTickBidAsk_pb2 import HistoricalTickBidAsk as HistoricalTickBidAskProto
+from ibapi.protobuf.HistoricalTickLast_pb2 import HistoricalTickLast as HistoricalTickLastProto
+from ibapi.protobuf.HistogramDataEntry_pb2 import HistogramDataEntry as HistogramDataEntryProto
+from ibapi.protobuf.HistoricalDataBar_pb2 import HistoricalDataBar as HistoricalDataBarProto
 
 @staticmethod
 def decodeContract(contractProto: ContractProto) -> Contract:
@@ -544,3 +550,67 @@ def setLastTradeDate(lastTradeDateOrContractMonth: str, contract: ContractDetail
 
         if isBond and len(split) > 2:
             contract.timeZoneId = split[2]
+
+@staticmethod
+def decodeHistoricalTick(historicalTickProto: HistoricalTickProto) -> HistoricalTick:
+    historicalTick = HistoricalTick()
+    if historicalTickProto.HasField('time'): historicalTick.time = historicalTickProto.time
+    if historicalTickProto.HasField('price'): historicalTick.price = historicalTickProto.price
+    if historicalTickProto.HasField('size'): historicalTick.size = Decimal(historicalTickProto.size)
+    return historicalTick
+
+@staticmethod
+def decodeHistoricalTickBidAsk(historicalTickBidAskProto: HistoricalTickBidAskProto) -> HistoricalTickBidAsk:
+    historicalTickBidAsk = HistoricalTickBidAsk()
+    if historicalTickBidAskProto.HasField('time'): historicalTickBidAsk.time = historicalTickBidAskProto.time
+    
+    tickAttribBidAsk = TickAttribBidAsk()
+    if historicalTickBidAskProto.HasField('tickAttribBidAsk'):
+        tickAttribBidAskProto = historicalTickBidAskProto.tickAttribBidAsk
+        if tickAttribBidAskProto.HasField('bidPastLow'): tickAttribBidAsk.bidPastLow = tickAttribBidAskProto.bidPastLow
+        if tickAttribBidAskProto.HasField('askPastHigh'): tickAttribBidAsk.askPastHigh = tickAttribBidAskProto.askPastHigh
+    historicalTickBidAsk.tickAttribBidAsk = tickAttribBidAsk
+    
+    if historicalTickBidAskProto.HasField('priceBid'): historicalTickBidAsk.priceBid = historicalTickBidAskProto.priceBid
+    if historicalTickBidAskProto.HasField('priceAsk'): historicalTickBidAsk.priceAsk = historicalTickBidAskProto.priceAsk
+    if historicalTickBidAskProto.HasField('sizeBid'): historicalTickBidAsk.sizeBid = Decimal(historicalTickBidAskProto.sizeBid)
+    if historicalTickBidAskProto.HasField('sizeAsk'): historicalTickBidAsk.sizeAsk = Decimal(historicalTickBidAskProto.sizeAsk)
+    return historicalTickBidAsk
+
+@staticmethod
+def decodeHistoricalTickLast(historicalTickLastProto: HistoricalTickLastProto) -> HistoricalTickLast:
+    historicalTickLast = HistoricalTickLast()
+    if historicalTickLastProto.HasField('time'): historicalTickLast.time = historicalTickLastProto.time
+    
+    tickAttribLast = TickAttribLast()
+    if historicalTickLastProto.HasField('tickAttribLast'):
+        tickAttribLastProto = historicalTickLastProto.tickAttribLast
+        if tickAttribLastProto.HasField('pastLimit'): tickAttribLast.pastLimit = tickAttribLastProto.pastLimit
+        if tickAttribLastProto.HasField('unreported'): tickAttribLast.unreported = tickAttribLastProto.unreported
+    historicalTickLast.tickAttribLast = tickAttribLast
+    
+    if historicalTickLastProto.HasField('price'): historicalTickLast.price = historicalTickLastProto.price
+    if historicalTickLastProto.HasField('size'): historicalTickLast.size = Decimal(historicalTickLastProto.size)
+    if historicalTickLastProto.HasField('exchange'): historicalTickLast.exchange = historicalTickLastProto.exchange
+    if historicalTickLastProto.HasField('specialConditions'): historicalTickLast.specialConditions = historicalTickLastProto.specialConditions
+    return historicalTickLast
+
+@staticmethod
+def decodeHistogramDataEntry(histogramDataEntryProto: HistogramDataEntryProto) -> HistogramData:
+    histogramData = HistogramData()
+    if histogramDataEntryProto.HasField('price'): histogramData.price = histogramDataEntryProto.price
+    if histogramDataEntryProto.HasField('size'): histogramData.size = Decimal(histogramDataEntryProto.size)
+    return histogramData
+
+@staticmethod
+def decodeHistoricalDataBar(historicalDataBarProto: HistoricalDataBarProto) -> BarData:
+    bar = BarData()
+    if historicalDataBarProto.HasField('date'): bar.date = historicalDataBarProto.date
+    if historicalDataBarProto.HasField('open'): bar.open = historicalDataBarProto.open
+    if historicalDataBarProto.HasField('high'): bar.high = historicalDataBarProto.high
+    if historicalDataBarProto.HasField('low'): bar.low = historicalDataBarProto.low
+    if historicalDataBarProto.HasField('close'): bar.close = historicalDataBarProto.close
+    if historicalDataBarProto.HasField('volume'): bar.volume = Decimal(historicalDataBarProto.volume)
+    if historicalDataBarProto.HasField('WAP'): bar.wap = Decimal(historicalDataBarProto.WAP)
+    if historicalDataBarProto.HasField('barCount'): bar.barCount = historicalDataBarProto.barCount
+    return bar

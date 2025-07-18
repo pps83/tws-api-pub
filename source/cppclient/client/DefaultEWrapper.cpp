@@ -145,4 +145,14 @@ void DefaultEWrapper::positionMultiProtoBuf(const protobuf::PositionMulti& posit
 void DefaultEWrapper::positionMultiEndProtoBuf(const protobuf::PositionMultiEnd& positionMultiEndProto) { }
 void DefaultEWrapper::accountUpdateMultiProtoBuf(const protobuf::AccountUpdateMulti& accountUpdateMultiProto) { }
 void DefaultEWrapper::accountUpdateMultiEndProtoBuf(const protobuf::AccountUpdateMultiEnd& accountUpdateMultiEndProto) { }
+void DefaultEWrapper::historicalDataProtoBuf(const protobuf::HistoricalData& historicalDataProto) { }
+void DefaultEWrapper::historicalDataUpdateProtoBuf(const protobuf::HistoricalDataUpdate& historicalDataUpdateProto) { }
+void DefaultEWrapper::historicalDataEndProtoBuf(const protobuf::HistoricalDataEnd& historicalDataEndProto) { }
+void DefaultEWrapper::realTimeBarTickProtoBuf(const protobuf::RealTimeBarTick& realTimeBarTickProto) { }
+void DefaultEWrapper::headTimestampProtoBuf(const protobuf::HeadTimestamp& headTimestampProto) { }
+void DefaultEWrapper::histogramDataProtoBuf(const protobuf::HistogramData& histogramDataProto) { }
+void DefaultEWrapper::historicalTicksProtoBuf(const protobuf::HistoricalTicks& historicalTicksProto) { }
+void DefaultEWrapper::historicalTicksBidAskProtoBuf(const protobuf::HistoricalTicksBidAsk& historicalTicksBidAskProto) { }
+void DefaultEWrapper::historicalTicksLastProtoBuf(const protobuf::HistoricalTicksLast& historicalTicksLastProto) { }
+void DefaultEWrapper::tickByTickDataProtoBuf(const protobuf::TickByTickData& tickByTickDataProto) { }
 #endif

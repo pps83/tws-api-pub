@@ -645,5 +645,142 @@ namespace IBApi
             return cancelAccountUpdatesMultiProto;
         }
 
+        public static protobuf.HistoricalDataRequest createHistoricalDataRequestProto(int reqId, Contract contract, string endDateTime,
+            string duration, string barSizeSetting, string whatToShow, bool useRTH, int formatDate, bool keepUpToDate, List<TagValue> chartOptionsList)
+        {
+            protobuf.HistoricalDataRequest historicalDataRequestProto = new protobuf.HistoricalDataRequest();
+            if (Util.IsValidValue(reqId)) historicalDataRequestProto.ReqId = reqId;
+            protobuf.Contract contractProto = createContractProto(contract, null);
+            if (contractProto != null) historicalDataRequestProto.Contract = contractProto;
+
+            if (!Util.StringIsEmpty(endDateTime)) historicalDataRequestProto.EndDateTime = endDateTime;
+            if (!Util.StringIsEmpty(duration)) historicalDataRequestProto.Duration = duration;
+            if (!Util.StringIsEmpty(barSizeSetting)) historicalDataRequestProto.BarSizeSetting = barSizeSetting;
+            if (!Util.StringIsEmpty(whatToShow)) historicalDataRequestProto.WhatToShow = whatToShow;
+            if (useRTH) historicalDataRequestProto.UseRTH = useRTH;
+            if (Util.IsValidValue(formatDate)) historicalDataRequestProto.FormatDate = formatDate;
+            if (keepUpToDate) historicalDataRequestProto.KeepUpToDate = keepUpToDate;
+
+            if (chartOptionsList != null && chartOptionsList.Any())
+            {
+                Dictionary<string, string> chartOptions = chartOptionsList.ToDictionary(tagValue => tagValue.Tag, tagValue => tagValue.Value);
+                historicalDataRequestProto.ChartOptions.Add(chartOptions);
+            }
+
+            return historicalDataRequestProto;
+        }
+
+        public static protobuf.RealTimeBarsRequest createRealTimeBarsRequestProto(int reqId, Contract contract, int barSize, string whatToShow, bool useRTH, List<TagValue> realTimeBarsOptionsList)
+        {
+            protobuf.RealTimeBarsRequest realTimeBarsRequestProto = new protobuf.RealTimeBarsRequest();
+            if (Util.IsValidValue(reqId)) realTimeBarsRequestProto.ReqId = reqId;
+            protobuf.Contract contractProto = createContractProto(contract, null);
+            if (contractProto != null) realTimeBarsRequestProto.Contract = contractProto;
+
+            if (Util.IsValidValue(barSize)) realTimeBarsRequestProto.BarSize = barSize;
+            if (!Util.StringIsEmpty(whatToShow)) realTimeBarsRequestProto.WhatToShow = whatToShow;
+            if (useRTH) realTimeBarsRequestProto.UseRTH = useRTH;
+
+            if (realTimeBarsOptionsList != null && realTimeBarsOptionsList.Any())
+            {
+                Dictionary<string, string> realTimeBarsOptions = realTimeBarsOptionsList.ToDictionary(tagValue => tagValue.Tag, tagValue => tagValue.Value);
+                realTimeBarsRequestProto.RealTimeBarsOptions.Add(realTimeBarsOptions);
+            }
+
+            return realTimeBarsRequestProto;
+        }
+
+        public static protobuf.HeadTimestampRequest createHeadTimestampRequestProto(int reqId, Contract contract, string whatToShow, bool useRTH, int formatDate)
+        {
+            protobuf.HeadTimestampRequest headTimestampRequestProto = new protobuf.HeadTimestampRequest();
+            if (Util.IsValidValue(reqId)) headTimestampRequestProto.ReqId = reqId;
+            protobuf.Contract contractProto = createContractProto(contract, null);
+            if (contractProto != null) headTimestampRequestProto.Contract = contractProto;
+            if (!Util.StringIsEmpty(whatToShow)) headTimestampRequestProto.WhatToShow = whatToShow;
+            if (useRTH) headTimestampRequestProto.UseRTH = useRTH;
+            if (Util.IsValidValue(formatDate)) headTimestampRequestProto.FormatDate = formatDate;
+            return headTimestampRequestProto;
+        }
+
+        public static protobuf.HistogramDataRequest createHistogramDataRequestProto(int reqId, Contract contract, bool useRTH, string timePeriod)
+        {
+            protobuf.HistogramDataRequest histogramDataRequestProto = new protobuf.HistogramDataRequest();
+            if (Util.IsValidValue(reqId)) histogramDataRequestProto.ReqId = reqId;
+            protobuf.Contract contractProto = createContractProto(contract, null);
+            if (contractProto != null) histogramDataRequestProto.Contract = contractProto;
+            histogramDataRequestProto.UseRTH = useRTH;
+            if (!Util.StringIsEmpty(timePeriod)) histogramDataRequestProto.TimePeriod = timePeriod;
+            return histogramDataRequestProto;
+        }
+
+        public static protobuf.HistoricalTicksRequest createHistoricalTicksRequestProto(int reqId, Contract contract, string startDateTime, string endDateTime, 
+            int numberOfTicks, string whatToShow, bool useRTH, bool ignoreSize, List<TagValue> miscOptionsList)
+        {
+            protobuf.HistoricalTicksRequest historicalTicksRequestProto = new protobuf.HistoricalTicksRequest();
+            if (Util.IsValidValue(reqId)) historicalTicksRequestProto.ReqId = reqId;
+            protobuf.Contract contractProto = createContractProto(contract, null);
+            if (contractProto != null) historicalTicksRequestProto.Contract = contractProto;
+            if (!Util.StringIsEmpty(startDateTime)) historicalTicksRequestProto.StartDateTime = startDateTime;
+            if (!Util.StringIsEmpty(endDateTime)) historicalTicksRequestProto.EndDateTime = endDateTime;
+            if (Util.IsValidValue(numberOfTicks)) historicalTicksRequestProto.NumberOfTicks = numberOfTicks;
+            if (!Util.StringIsEmpty(whatToShow)) historicalTicksRequestProto.WhatToShow = whatToShow;
+            if (useRTH) historicalTicksRequestProto.UseRTH = useRTH;
+            if (ignoreSize) historicalTicksRequestProto.IgnoreSize = ignoreSize;
+
+            if (miscOptionsList != null && miscOptionsList.Any())
+            {
+                Dictionary<string, string> miscOptions = miscOptionsList.ToDictionary(tagValue => tagValue.Tag, tagValue => tagValue.Value);
+                historicalTicksRequestProto.MiscOptions.Add(miscOptions);
+            }
+
+            return historicalTicksRequestProto;
+        }
+
+        public static protobuf.TickByTickRequest createTickByTickRequestProto(int reqId, Contract contract, string tickType, int numberOfTicks, bool ignoreSize)
+        {
+            protobuf.TickByTickRequest tickByTickRequestProto = new protobuf.TickByTickRequest();
+            if (Util.IsValidValue(reqId)) tickByTickRequestProto.ReqId = reqId;
+            protobuf.Contract contractProto = createContractProto(contract, null);
+            if (contractProto != null) tickByTickRequestProto.Contract = contractProto;
+            if (!Util.StringIsEmpty(tickType)) tickByTickRequestProto.TickType = tickType;
+            if (Util.IsValidValue(numberOfTicks)) tickByTickRequestProto.NumberOfTicks = numberOfTicks;
+            if (ignoreSize) tickByTickRequestProto.IgnoreSize = ignoreSize;
+            return tickByTickRequestProto;
+        }
+
+        public static protobuf.CancelHistoricalData createCancelHistoricalDataProto(int reqId)
+        {
+            protobuf.CancelHistoricalData cancelHistoricalDataProto = new protobuf.CancelHistoricalData();
+            if (Util.IsValidValue(reqId)) cancelHistoricalDataProto.ReqId = reqId;
+            return cancelHistoricalDataProto;
+        }
+
+        public static protobuf.CancelRealTimeBars createCancelRealTimeBarsProto(int reqId)
+        {
+            protobuf.CancelRealTimeBars cancelRealTimeBarsProto = new protobuf.CancelRealTimeBars();
+            if (Util.IsValidValue(reqId)) cancelRealTimeBarsProto.ReqId = reqId;
+            return cancelRealTimeBarsProto;
+        }
+
+        public static protobuf.CancelHeadTimestamp createCancelHeadTimestampProto(int reqId)
+        {
+            protobuf.CancelHeadTimestamp cancelHeadTimestampProto = new protobuf.CancelHeadTimestamp();
+            if (Util.IsValidValue(reqId)) cancelHeadTimestampProto.ReqId = reqId;
+            return cancelHeadTimestampProto;
+        }
+
+        public static protobuf.CancelHistogramData createCancelHistogramDataProto(int reqId)
+        {
+            protobuf.CancelHistogramData cancelHistogramDataProto = new protobuf.CancelHistogramData();
+            if (Util.IsValidValue(reqId)) cancelHistogramDataProto.ReqId = reqId;
+            return cancelHistogramDataProto;
+        }
+
+        public static protobuf.CancelTickByTick createCancelTickByTickProto(int reqId)
+        {
+            protobuf.CancelTickByTick cancelTickByTickProto = new protobuf.CancelTickByTick();
+            if (Util.IsValidValue(reqId)) cancelTickByTickProto.ReqId = reqId;
+            return cancelTickByTickProto;
+        }
     }
 }

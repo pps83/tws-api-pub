@@ -655,6 +655,11 @@ void EClient::reqHistoricalData(TickerId tickerId, const Contract& contract,
                                 const std::string&  barSizeSetting, const std::string& whatToShow,
                                 int useRTH, int formatDate, bool keepUpToDate, const TagValueListSPtr& chartOptions)
 {
+    if (useProtoBuf(REQ_HISTORICAL_DATA)) {
+        reqHistoricalDataProtoBuf(EClientUtils::createHistoricalDataRequestProto(tickerId, contract, endDateTime, durationStr, barSizeSetting, whatToShow, useRTH, formatDate, keepUpToDate, chartOptions));
+        return;
+    }
+
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -753,8 +758,41 @@ void EClient::reqHistoricalData(TickerId tickerId, const Contract& contract,
     closeAndSend(msg.str());
 }
 
+void EClient::reqHistoricalDataProtoBuf(const protobuf::HistoricalDataRequest& historicalDataRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = historicalDataRequestProto.has_reqid() ? historicalDataRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send req historical data msg
+        ENCODE_MSG_ID(REQ_HISTORICAL_DATA + PROTOBUF_MSG_ID);
+        historicalDataRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::cancelHistoricalData(TickerId tickerId)
 {
+    if (useProtoBuf(CANCEL_HISTORICAL_DATA)) {
+        cancelHistoricalDataProtoBuf(EClientUtils::createCancelHistoricalDataProto(tickerId));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -773,10 +811,37 @@ void EClient::cancelHistoricalData(TickerId tickerId)
     closeAndSend( msg.str());
 }
 
+void EClient::cancelHistoricalDataProtoBuf(const protobuf::CancelHistoricalData& cancelHistoricalDataProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelHistoricalDataProto.has_reqid() ? cancelHistoricalDataProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    // send cancel historical data msg
+    ENCODE_MSG_ID(CANCEL_HISTORICAL_DATA + PROTOBUF_MSG_ID);
+    cancelHistoricalDataProto.SerializeToOstream(&msg);
+
+    closeAndSend(msg.str());
+}
+
 void EClient::reqRealTimeBars(TickerId tickerId, const Contract& contract,
                               int barSize, const std::string& whatToShow, bool useRTH,
                               const TagValueListSPtr& realTimeBarsOptions)
 {
+    if (useProtoBuf(REQ_REAL_TIME_BARS)) {
+        reqRealTimeBarsProtoBuf(EClientUtils::createRealTimeBarsRequestProto(tickerId, contract, barSize, whatToShow, useRTH, realTimeBarsOptions));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -835,9 +900,41 @@ void EClient::reqRealTimeBars(TickerId tickerId, const Contract& contract,
     closeAndSend( msg.str());
 }
 
+void EClient::reqRealTimeBarsProtoBuf(const protobuf::RealTimeBarsRequest& realTimeBarsRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = realTimeBarsRequestProto.has_reqid() ? realTimeBarsRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send req real-time bars msg
+        ENCODE_MSG_ID(REQ_REAL_TIME_BARS + PROTOBUF_MSG_ID);
+        realTimeBarsRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
 
 void EClient::cancelRealTimeBars(TickerId tickerId)
 {
+    if (useProtoBuf(CANCEL_REAL_TIME_BARS)) {
+        cancelRealTimeBarsProtoBuf(EClientUtils::createCancelRealTimeBarsProto(tickerId));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -856,6 +953,27 @@ void EClient::cancelRealTimeBars(TickerId tickerId)
     closeAndSend( msg.str());
 }
 
+void EClient::cancelRealTimeBarsProtoBuf(const protobuf::CancelRealTimeBars& cancelRealTimeBarsProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelRealTimeBarsProto.has_reqid() ? cancelRealTimeBarsProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    // send cancel real-time bars msg
+    ENCODE_MSG_ID(CANCEL_REAL_TIME_BARS + PROTOBUF_MSG_ID);
+    cancelRealTimeBarsProto.SerializeToOstream(&msg);
+
+    closeAndSend(msg.str());
+}
 
 void EClient::reqScannerParameters()
 {
@@ -4070,6 +4188,11 @@ void EClient::reqHistoricalNews(int requestId, int conId, const std::string& pro
 
 void EClient::reqHeadTimestamp(int tickerId, const Contract &contract, const std::string& whatToShow, int useRTH, int formatDate)
 {
+    if (useProtoBuf(REQ_HEAD_TIMESTAMP)) {
+        reqHeadTimestampProtoBuf(EClientUtils::createHeadTimestampRequestProto(tickerId, contract, whatToShow, useRTH != 0, formatDate));
+        return;
+    }
+
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
@@ -4112,7 +4235,40 @@ void EClient::reqHeadTimestamp(int tickerId, const Contract &contract, const std
     closeAndSend(msg.str());
 }
 
+void EClient::reqHeadTimestampProtoBuf(const protobuf::HeadTimestampRequest& headTimestampRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = headTimestampRequestProto.has_reqid() ? headTimestampRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send req head timestamp msg
+        ENCODE_MSG_ID(REQ_HEAD_TIMESTAMP + PROTOBUF_MSG_ID);
+        headTimestampRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::cancelHeadTimestamp(int tickerId) {
+    if (useProtoBuf(CANCEL_HEAD_TIMESTAMP)) {
+        cancelHeadTimestampProtoBuf(EClientUtils::createCancelHeadTimestampProto(tickerId));
+        return;
+    }
+
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
@@ -4133,7 +4289,34 @@ void EClient::cancelHeadTimestamp(int tickerId) {
     closeAndSend(msg.str());
 }
 
+void EClient::cancelHeadTimestampProtoBuf(const protobuf::CancelHeadTimestamp& cancelHeadTimestampProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelHeadTimestampProto.has_reqid() ? cancelHeadTimestampProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    // send cancel head timestamp msg
+    ENCODE_MSG_ID(CANCEL_HEAD_TIMESTAMP + PROTOBUF_MSG_ID);
+    cancelHeadTimestampProto.SerializeToOstream(&msg);
+
+    closeAndSend(msg.str());
+}
+
 void EClient::reqHistogramData(int reqId, const Contract &contract, bool useRTH, const std::string& timePeriod) {
+    if (useProtoBuf(REQ_HISTOGRAM_DATA)) {
+        reqHistogramDataProtoBuf(EClientUtils::createHistogramDataRequestProto(reqId, contract, useRTH, timePeriod));
+        return;
+    }
+
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
@@ -4163,7 +4346,40 @@ void EClient::reqHistogramData(int reqId, const Contract &contract, bool useRTH,
     closeAndSend(msg.str());
 }
 
+void EClient::reqHistogramDataProtoBuf(const protobuf::HistogramDataRequest& histogramDataRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = histogramDataRequestProto.has_reqid() ? histogramDataRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send req histogram data msg
+        ENCODE_MSG_ID(REQ_HISTOGRAM_DATA + PROTOBUF_MSG_ID);
+        histogramDataRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::cancelHistogramData(int reqId) {
+    if (useProtoBuf(CANCEL_HISTOGRAM_DATA)) {
+        cancelHistogramDataProtoBuf(EClientUtils::createCancelHistogramDataProto(reqId));
+        return;
+    }
+
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
@@ -4180,6 +4396,28 @@ void EClient::cancelHistogramData(int reqId) {
 
     ENCODE_MSG_ID(CANCEL_HISTOGRAM_DATA);
     ENCODE_FIELD(reqId);      
+
+    closeAndSend(msg.str());
+}
+
+void EClient::cancelHistogramDataProtoBuf(const protobuf::CancelHistogramData& cancelHistogramDataProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelHistogramDataProto.has_reqid() ? cancelHistogramDataProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    // send cancel histogram data msg
+    ENCODE_MSG_ID(CANCEL_HISTOGRAM_DATA + PROTOBUF_MSG_ID);
+    cancelHistogramDataProto.SerializeToOstream(&msg);
 
     closeAndSend(msg.str());
 }
@@ -4309,6 +4547,11 @@ void EClient::cancelPnLSingle(int reqId) {
 void EClient::reqHistoricalTicks(int reqId, const Contract &contract, const std::string& startDateTime,
                                  const std::string& endDateTime, int numberOfTicks, const std::string& whatToShow, int useRth, bool ignoreSize, const TagValueListSPtr& miscOptions) {
 
+    if (useProtoBuf(REQ_HISTORICAL_TICKS)) {
+        reqHistoricalTicksProtoBuf(EClientUtils::createHistoricalTicksRequestProto(reqId, contract, startDateTime, endDateTime, numberOfTicks, whatToShow, useRth != 0, ignoreSize, miscOptions));
+        return;
+    }
+
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
@@ -4343,7 +4586,40 @@ void EClient::reqHistoricalTicks(int reqId, const Contract &contract, const std:
     closeAndSend(msg.str());
 }
 
+void EClient::reqHistoricalTicksProtoBuf(const protobuf::HistoricalTicksRequest& historicalTicksRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = historicalTicksRequestProto.has_reqid() ? historicalTicksRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send req historical ticks msg
+        ENCODE_MSG_ID(REQ_HISTORICAL_TICKS + PROTOBUF_MSG_ID);
+        historicalTicksRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::reqTickByTickData(int reqId, const Contract &contract, const std::string& tickType, int numberOfTicks, bool ignoreSize) {
+    if (useProtoBuf(REQ_TICK_BY_TICK_DATA)) {
+        reqTickByTickDataProtoBuf(EClientUtils::createTickByTickRequestProto(reqId, contract, tickType, numberOfTicks, ignoreSize));
+        return;
+    }
+
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
@@ -4395,7 +4671,40 @@ void EClient::reqTickByTickData(int reqId, const Contract &contract, const std::
     closeAndSend(msg.str());    
 }
 
+void EClient::reqTickByTickDataProtoBuf(const protobuf::TickByTickRequest& tickByTickRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = tickByTickRequestProto.has_reqid() ? tickByTickRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send req tick-by-tick data msg
+        ENCODE_MSG_ID(REQ_TICK_BY_TICK_DATA + PROTOBUF_MSG_ID);
+        tickByTickRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::cancelTickByTickData(int reqId) {
+    if (useProtoBuf(CANCEL_TICK_BY_TICK_DATA)) {
+        cancelTickByTickDataProtoBuf(EClientUtils::createCancelTickByTickProto(reqId));
+        return;
+    }
+
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
@@ -4414,6 +4723,28 @@ void EClient::cancelTickByTickData(int reqId) {
     ENCODE_FIELD(reqId);
 
     closeAndSend(msg.str());    
+}
+
+void EClient::cancelTickByTickDataProtoBuf(const protobuf::CancelTickByTick& cancelTickByTickProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelTickByTickProto.has_reqid() ? cancelTickByTickProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    // send cancel tick-by-tick data msg
+    ENCODE_MSG_ID(CANCEL_TICK_BY_TICK_DATA + PROTOBUF_MSG_ID);
+    cancelTickByTickProto.SerializeToOstream(&msg);
+
+    closeAndSend(msg.str());
 }
 
 void EClient::reqCompletedOrdersProtoBuf(const protobuf::CompletedOrdersRequest& completedOrdersRequestProto) 

@@ -75,6 +75,16 @@ from ibapi.protobuf.PositionMulti_pb2 import PositionMulti as PositionMultiProto
 from ibapi.protobuf.PositionMultiEnd_pb2 import PositionMultiEnd as PositionMultiEndProto
 from ibapi.protobuf.AccountUpdateMulti_pb2 import AccountUpdateMulti as AccountUpdateMultiProto
 from ibapi.protobuf.AccountUpdateMultiEnd_pb2 import AccountUpdateMultiEnd as AccountUpdateMultiEndProto
+from ibapi.protobuf.HistoricalData_pb2 import HistoricalData as HistoricalDataProto
+from ibapi.protobuf.HistoricalDataUpdate_pb2 import HistoricalDataUpdate as HistoricalDataUpdateProto
+from ibapi.protobuf.HistoricalDataEnd_pb2 import HistoricalDataEnd as HistoricalDataEndProto
+from ibapi.protobuf.RealTimeBarTick_pb2 import RealTimeBarTick as RealTimeBarTickProto
+from ibapi.protobuf.HeadTimestamp_pb2 import HeadTimestamp as HeadTimestampProto
+from ibapi.protobuf.HistogramData_pb2 import HistogramData as HistogramDataProto
+from ibapi.protobuf.HistoricalTicks_pb2 import HistoricalTicks as HistoricalTicksProto
+from ibapi.protobuf.HistoricalTicksBidAsk_pb2 import HistoricalTicksBidAsk as HistoricalTicksBidAskProto
+from ibapi.protobuf.HistoricalTicksLast_pb2 import HistoricalTicksLast as HistoricalTicksLastProto
+from ibapi.protobuf.TickByTickData_pb2 import TickByTickData as TickByTickDataProto
 
 def SetupLogger():
     if not os.path.exists("log"):
@@ -2420,6 +2430,76 @@ class TestApp(TestWrapper, TestClient):
         super().accountUpdateMultiEndProtoBuf(accountUpdateMultiEndProto)
         print("AccountUpdateMultiEndProtoBuf")
     # ! [accountupdatemultiend_protobuf]
+
+    # ! [historicaldata_protobuf]
+    @iswrapper
+    def historicalDataProtoBuf(self, historicalDataProto: HistoricalDataProto):
+        super().historicalDataProtoBuf(historicalDataProto)
+        print("HistoricalDataProtoBuf")
+    # ! [historicaldata_protobuf]
+
+    # ! [historicaldataupdate_protobuf]
+    @iswrapper
+    def historicalDataUpdateProtoBuf(self, historicalDataUpdateProto: HistoricalDataUpdateProto):
+        super().historicalDataUpdateProtoBuf(historicalDataUpdateProto)
+        print("HistoricalDataUpdateProtoBuf")
+    # ! [historicaldataupdate_protobuf]
+
+    # ! [historicaldataend_protobuf]
+    @iswrapper
+    def historicalDataEndProtoBuf(self, historicalDataEndProto: HistoricalDataEndProto):
+        super().historicalDataEndProtoBuf(historicalDataEndProto)
+        print("HistoricalDataEndProtoBuf")
+    # ! [historicaldataend_protobuf]
+
+    # ! [realtimebartick_protobuf]
+    @iswrapper
+    def realTimeBarTickProtoBuf(self, realTimeBarTickProto: RealTimeBarTickProto):
+        super().realTimeBarTickProtoBuf(realTimeBarTickProto)
+        print("RealTimeBarTickProtoBuf")
+    # ! [realtimebartick_protobuf]
+
+    # ! [headtimestamp_protobuf]
+    @iswrapper
+    def headTimestampProtoBuf(self, headTimestampProto: HeadTimestampProto):
+        super().headTimestampProtoBuf(headTimestampProto)
+        print("HeadTimestampProtoBuf")
+    # ! [headtimestamp_protobuf]
+
+    # ! [histogramdata_protobuf]
+    @iswrapper
+    def histogramDataProtoBuf(self, histogramDataProto: HistogramDataProto):
+        super().histogramDataProtoBuf(histogramDataProto)
+        print("HistogramDataProtoBuf")
+    # ! [histogramdata_protobuf]
+
+    # ! [historicalticks_protobuf]
+    @iswrapper
+    def historicalTicksProtoBuf(self, historicalTicksProto: HistoricalTicksProto):
+        super().historicalTicksProtoBuf(historicalTicksProto)
+        print("HistoricalTicksProtoBuf")
+    # ! [historicalticks_protobuf]
+
+    # ! [historicalticksbidask_protobuf]
+    @iswrapper
+    def historicalTicksBidAskProtoBuf(self, historicalTicksBidAskProto: HistoricalTicksBidAskProto):
+        super().historicalTicksBidAskProtoBuf(historicalTicksBidAskProto)
+        print("HistoricalTicksBidAskProtoBuf")
+    # ! [historicalticksbidask_protobuf]
+
+    # ! [historicaltickslast_protobuf]
+    @iswrapper
+    def historicalTicksLastProtoBuf(self, historicalTicksLastProto: HistoricalTicksLastProto):
+        super().historicalTicksLastProtoBuf(historicalTicksLastProto)
+        print("HistoricalTicksLastProtoBuf")
+    # ! [historicaltickslast_protobuf]
+
+    # ! [tickbytickdata_protobuf]
+    @iswrapper
+    def tickByTickDataProtoBuf(self, tickByTickDataProto: TickByTickDataProto):
+        super().tickByTickDataProtoBuf(tickByTickDataProto)
+        print("TickByTickDatatProtoBuf")
+    # ! [tickbytickdata_protobuf]
 
 
 def main():

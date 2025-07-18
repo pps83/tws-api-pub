@@ -35,6 +35,17 @@
 #include "CancelPositionsMulti.pb.h"
 #include "AccountUpdatesMultiRequest.pb.h"
 #include "CancelAccountUpdatesMulti.pb.h"
+#include "HistoricalDataRequest.pb.h"
+#include "RealTimeBarsRequest.pb.h"
+#include "HeadTimestampRequest.pb.h"
+#include "HistogramDataRequest.pb.h"
+#include "HistoricalTicksRequest.pb.h"
+#include "TickByTickRequest.pb.h"
+#include "CancelHistoricalData.pb.h"
+#include "CancelRealTimeBars.pb.h"
+#include "CancelHeadTimestamp.pb.h"
+#include "CancelHistogramData.pb.h"
+#include "CancelTickByTick.pb.h"
 
 class EClientUtils {
 
@@ -81,6 +92,19 @@ public:
 	static protobuf::CancelPositionsMulti createCancelPositionsMultiRequestProto(int reqId);
 	static protobuf::AccountUpdatesMultiRequest createAccountUpdatesMultiRequestProto(int reqId, const std::string& account, const std::string& modelCode, bool ledgerAndNLV);
 	static protobuf::CancelAccountUpdatesMulti createCancelAccountUpdatesMultiRequestProto(int reqId);
+	static protobuf::HistoricalDataRequest createHistoricalDataRequestProto(int reqId, const Contract& contract, const std::string& endDateTime, const std::string& duration, 
+		const std::string& barSizeSetting, const std::string& whatToShow, bool useRTH, int formatDate, bool keepUpToDate, 	const TagValueListSPtr& chartOptionsList);
+	static protobuf::RealTimeBarsRequest createRealTimeBarsRequestProto(int reqId, const Contract& contract, int barSize, const std::string& whatToShow, bool useRTH, const TagValueListSPtr& realTimeBarsOptionsList);
+	static protobuf::HeadTimestampRequest createHeadTimestampRequestProto(int reqId, const Contract& contract, const std::string& whatToShow, bool useRTH, int formatDate);
+	static protobuf::HistogramDataRequest createHistogramDataRequestProto(int reqId, const Contract& contract, bool useRTH, const std::string& timePeriod);
+	static protobuf::HistoricalTicksRequest createHistoricalTicksRequestProto(int reqId, const Contract& contract, const std::string& startDateTime,
+		const std::string& endDateTime, int numberOfTicks, const std::string& whatToShow, bool useRTH, bool ignoreSize, const TagValueListSPtr& miscOptionsList);
+	static protobuf::TickByTickRequest createTickByTickRequestProto(int reqId, const Contract& contract, const std::string& tickType, int numberOfTicks, bool ignoreSize);
+	static protobuf::CancelHistoricalData createCancelHistoricalDataProto(int reqId);
+	static protobuf::CancelRealTimeBars createCancelRealTimeBarsProto(int reqId);
+	static protobuf::CancelHeadTimestamp createCancelHeadTimestampProto(int reqId);
+	static protobuf::CancelHistogramData createCancelHistogramDataProto(int reqId);
+	static protobuf::CancelTickByTick createCancelTickByTickProto(int reqId);
 };
 
 #endif

@@ -34,6 +34,19 @@ import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
+import com.ib.client.protobuf.HeadTimestampProto;
+import com.ib.client.protobuf.HistogramDataEntryProto;
+import com.ib.client.protobuf.HistogramDataProto;
+import com.ib.client.protobuf.HistoricalDataBarProto;
+import com.ib.client.protobuf.HistoricalDataEndProto;
+import com.ib.client.protobuf.HistoricalDataProto;
+import com.ib.client.protobuf.HistoricalDataUpdateProto;
+import com.ib.client.protobuf.HistoricalTickBidAskProto;
+import com.ib.client.protobuf.HistoricalTickLastProto;
+import com.ib.client.protobuf.HistoricalTickProto;
+import com.ib.client.protobuf.HistoricalTicksBidAskProto;
+import com.ib.client.protobuf.HistoricalTicksLastProto;
+import com.ib.client.protobuf.HistoricalTicksProto;
 import com.ib.client.protobuf.ManagedAccountsProto;
 import com.ib.client.protobuf.MarketDataTypeProto;
 import com.ib.client.protobuf.MarketDepthDataProto;
@@ -48,6 +61,8 @@ import com.ib.client.protobuf.PositionEndProto;
 import com.ib.client.protobuf.PositionMultiEndProto;
 import com.ib.client.protobuf.PositionMultiProto;
 import com.ib.client.protobuf.PositionProto;
+import com.ib.client.protobuf.RealTimeBarTickProto;
+import com.ib.client.protobuf.TickByTickDataProto;
 import com.ib.client.protobuf.TickGenericProto;
 import com.ib.client.protobuf.TickOptionComputationProto;
 import com.ib.client.protobuf.TickPriceProto;
@@ -313,6 +328,36 @@ class EDecoder implements ObjectInput {
                 case ACCOUNT_UPDATE_MULTI_END:
                     processAccountUpdateMultiEndMsgProtoBuf();
                     break;
+                case HISTORICAL_DATA:
+                    processHistoricalDataMsgProtoBuf();
+                    break;
+                case HISTORICAL_DATA_UPDATE:
+                    processHistoricalDataUpdateMsgProtoBuf();
+                    break;
+                case HISTORICAL_DATA_END:
+                    processHistoricalDataEndMsgProtoBuf();
+                    break;
+                case REAL_TIME_BARS:
+                    processRealTimeBarMsgProtoBuf();
+                    break;
+                case HEAD_TIMESTAMP:
+                    processHeadTimestampMsgProtoBuf();
+                    break;
+                case HISTOGRAM_DATA:
+                    processHistogramDataMsgProtoBuf();
+                    break;
+                case HISTORICAL_TICKS:
+                    processHistoricalTicksMsgProtoBuf();
+                    break;
+                case HISTORICAL_TICKS_BID_ASK:
+                    processHistoricalTicksBidAskMsgProtoBuf();
+                    break;
+                case HISTORICAL_TICKS_LAST:
+                    processHistoricalTicksLastMsgProtoBuf();
+                    break;
+                case TICK_BY_TICK:
+                    processTickByTickMsgProtoBuf();
+                    break;                    
                 default: {
                     m_EWrapper.error( EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.UNKNOWN_ID.code(), EClientErrors.UNKNOWN_ID.msg(), null);
                     return 0;
@@ -696,6 +741,25 @@ class EDecoder implements ObjectInput {
         m_EWrapper.historicalTicksLast(reqId, ticks, done);
     }
 
+    private void processHistoricalTicksLastMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        HistoricalTicksLastProto.HistoricalTicksLast historicalTicksLastProto = HistoricalTicksLastProto.HistoricalTicksLast.parseFrom(byteArray);
+        m_EWrapper.historicalTicksLastProtoBuf(historicalTicksLastProto);
+
+        int reqId = historicalTicksLastProto.hasReqId() ? historicalTicksLastProto.getReqId() : EClientErrors.NO_VALID_ID;
+        boolean done = historicalTicksLastProto.hasIsDone() ? historicalTicksLastProto.getIsDone() : false;
+
+        List<HistoricalTickLast> historicalTicksLast = new ArrayList<>();
+        if (historicalTicksLastProto.getHistoricalTicksLastCount() > 0) {
+            for (HistoricalTickLastProto.HistoricalTickLast historicalTickLast : historicalTicksLastProto.getHistoricalTicksLastList()) {
+                historicalTicksLast.add(EDecoderUtils.decodeHistoricalTickLast(historicalTickLast));
+            }
+        }
+
+        m_EWrapper.historicalTicksLast(reqId, historicalTicksLast, done);
+    }
+
     private void processHistoricalTicksBidAsk() throws IOException {
         int reqId = readInt(),
             tickCount = readInt();
@@ -721,6 +785,25 @@ class EDecoder implements ObjectInput {
 
         m_EWrapper.historicalTicksBidAsk(reqId, ticks, done);       
     }
+    
+    private void processHistoricalTicksBidAskMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        HistoricalTicksBidAskProto.HistoricalTicksBidAsk historicalTicksBidAskProto = HistoricalTicksBidAskProto.HistoricalTicksBidAsk.parseFrom(byteArray);
+        m_EWrapper.historicalTicksBidAskProtoBuf(historicalTicksBidAskProto);
+
+        int reqId = historicalTicksBidAskProto.hasReqId() ? historicalTicksBidAskProto.getReqId() : EClientErrors.NO_VALID_ID;
+        boolean done = historicalTicksBidAskProto.hasIsDone() ? historicalTicksBidAskProto.getIsDone() : false;
+
+        List<HistoricalTickBidAsk> historicalTicksBidAsk = new ArrayList<>();
+        if (historicalTicksBidAskProto.getHistoricalTicksBidAskCount() > 0) {
+            for (HistoricalTickBidAskProto.HistoricalTickBidAsk historicalTickBidAsk : historicalTicksBidAskProto.getHistoricalTicksBidAskList()) {
+                historicalTicksBidAsk.add(EDecoderUtils.decodeHistoricalTickBidAsk(historicalTickBidAsk));
+            }
+        }
+
+        m_EWrapper.historicalTicksBidAsk(reqId, historicalTicksBidAsk, done);
+    }
 
     private void processHistoricalTicks() throws IOException {
         int reqId = readInt(),
@@ -740,6 +823,25 @@ class EDecoder implements ObjectInput {
         boolean done = readBoolean();
 
         m_EWrapper.historicalTicks(reqId, ticks, done);       
+    }
+
+    private void processHistoricalTicksMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        HistoricalTicksProto.HistoricalTicks historicalTicksProto = HistoricalTicksProto.HistoricalTicks.parseFrom(byteArray);
+        m_EWrapper.historicalTicksProtoBuf(historicalTicksProto);
+
+        int reqId = historicalTicksProto.hasReqId() ? historicalTicksProto.getReqId() : EClientErrors.NO_VALID_ID;
+        boolean isDone = historicalTicksProto.hasIsDone() ? historicalTicksProto.getIsDone() : false;
+
+        List<HistoricalTick> historicalTicks = new ArrayList<>();
+        if (historicalTicksProto.getHistoricalTicksCount() > 0) {
+            for (HistoricalTickProto.HistoricalTick historicalTick : historicalTicksProto.getHistoricalTicksList()) {
+                historicalTicks.add(EDecoderUtils.decodeHistoricalTick(historicalTick));
+            }
+        }
+
+        m_EWrapper.historicalTicks(reqId, historicalTicks, isDone);
     }
 
     private void processMarketRuleMsg() throws IOException {
@@ -787,6 +889,22 @@ class EDecoder implements ObjectInput {
         Decimal volume = readDecimal();
 
         m_EWrapper.historicalDataUpdate(reqId, new Bar(date, open, high, low, close, volume, barCount, WAP));
+    }
+
+    private void processHistoricalDataUpdateMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        HistoricalDataUpdateProto.HistoricalDataUpdate historicalDataUpdateProto = HistoricalDataUpdateProto.HistoricalDataUpdate.parseFrom(byteArray);
+        m_EWrapper.historicalDataUpdateProtoBuf(historicalDataUpdateProto);
+
+        int reqId = historicalDataUpdateProto.hasReqId() ? historicalDataUpdateProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        if (!historicalDataUpdateProto.hasHistoricalDataBar()) {
+            return;
+        }
+        Bar bar = EDecoderUtils.decodeHistoricalDataBar(historicalDataUpdateProto.getHistoricalDataBar());
+
+        m_EWrapper.historicalDataUpdate(reqId, bar);
     }
 
     private void processPnLSingleMsg() throws IOException {
@@ -837,6 +955,24 @@ class EDecoder implements ObjectInput {
     	
     	m_EWrapper.histogramData(reqId, items);
 	}
+    
+    private void processHistogramDataMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        HistogramDataProto.HistogramData histogramDataProto = HistogramDataProto.HistogramData.parseFrom(byteArray);
+        m_EWrapper.histogramDataProtoBuf(histogramDataProto);
+
+        int reqId = histogramDataProto.hasReqId() ? histogramDataProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        List<HistogramEntry> histogramEntries = new ArrayList<>();
+        if (histogramDataProto.getHistogramDataEntriesCount() > 0) {
+            for (HistogramDataEntryProto.HistogramDataEntry histogramDataEntry : histogramDataProto.getHistogramDataEntriesList()) {
+                histogramEntries.add(EDecoderUtils.decodeHistogramDataEntry(histogramDataEntry));
+            }
+        }
+
+        m_EWrapper.histogramData(reqId, histogramEntries);
+    }
 
 	private void processHistoricalNewsEndMsg() throws IOException {
         int requestId = readInt();
@@ -896,6 +1032,18 @@ class EDecoder implements ObjectInput {
 		
 		m_EWrapper.headTimestamp(reqId, headTimestamp);
 	}
+
+    private void processHeadTimestampMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        HeadTimestampProto.HeadTimestamp headTimestampProto = HeadTimestampProto.HeadTimestamp.parseFrom(byteArray);
+        m_EWrapper.headTimestampProtoBuf(headTimestampProto);
+
+        int reqId = headTimestampProto.hasReqId() ? headTimestampProto.getReqId() : EClientErrors.NO_VALID_ID;
+        String headTimestamp = headTimestampProto.hasHeadTimestamp() ? headTimestampProto.getHeadTimestamp() : "";
+        
+        m_EWrapper.headTimestamp(reqId, headTimestamp);
+    }
 
     private void processMktDepthExchangesMsg() throws IOException {
         DepthMktDataDescription[] depthMktDataDescriptions = new DepthMktDataDescription[0];
@@ -1203,6 +1351,25 @@ class EDecoder implements ObjectInput {
 		int count = readInt();
 		m_EWrapper.realtimeBar(reqId, time, open, high, low, close, volume, wap, count);
 	}
+	
+    private void processRealTimeBarMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        RealTimeBarTickProto.RealTimeBarTick realTimeBarTickProto = RealTimeBarTickProto.RealTimeBarTick.parseFrom(byteArray);
+        m_EWrapper.realTimeBarTickProtoBuf(realTimeBarTickProto);
+
+        int reqId = realTimeBarTickProto.hasReqId() ? realTimeBarTickProto.getReqId() : EClientErrors.NO_VALID_ID;
+        long time = realTimeBarTickProto.hasTime() ? realTimeBarTickProto.getTime() : 0;
+        double open = realTimeBarTickProto.hasOpen() ? realTimeBarTickProto.getOpen() : 0;
+        double high = realTimeBarTickProto.hasHigh() ? realTimeBarTickProto.getHigh() : 0;
+        double low = realTimeBarTickProto.hasLow() ? realTimeBarTickProto.getLow() : 0;
+        double close = realTimeBarTickProto.hasClose() ? realTimeBarTickProto.getClose() : 0;
+        Decimal volume = realTimeBarTickProto.hasVolume() ? Util.stringToDecimal(realTimeBarTickProto.getVolume()) : Decimal.INVALID;
+        Decimal wap = realTimeBarTickProto.hasWAP() ? Util.stringToDecimal(realTimeBarTickProto.getWAP()) : Decimal.INVALID;
+        int count = realTimeBarTickProto.hasCount() ? realTimeBarTickProto.getCount() : 0;
+        
+        m_EWrapper.realtimeBar(reqId, time, open, high, low, close, volume, wap, count);
+    }
 
 	private void processCurrentTimeMsg() throws IOException {
 		/*int version =*/ readInt();
@@ -1258,11 +1425,39 @@ class EDecoder implements ObjectInput {
             m_EWrapper.historicalDataEnd(reqId, startDateStr, endDateStr);
         }
 	}
+	
+    private void processHistoricalDataMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        HistoricalDataProto.HistoricalData historicalDataProto = HistoricalDataProto.HistoricalData.parseFrom(byteArray);
+        m_EWrapper.historicalDataProtoBuf(historicalDataProto);
+
+        int reqId = historicalDataProto.hasReqId() ? historicalDataProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        if (historicalDataProto.getHistoricalDataBarsCount() > 0) {
+            for (HistoricalDataBarProto.HistoricalDataBar historicalDataBarProto : historicalDataProto.getHistoricalDataBarsList()) {
+                m_EWrapper.historicalData(reqId, EDecoderUtils.decodeHistoricalDataBar(historicalDataBarProto));
+            }
+        }
+    }
 
     private void processHistoricalDataEndMsg() throws IOException {
         int reqId = readInt();
         String startDateStr = readStr();
         String endDateStr = readStr();
+        m_EWrapper.historicalDataEnd(reqId, startDateStr, endDateStr);
+    }
+
+    private void processHistoricalDataEndMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        HistoricalDataEndProto.HistoricalDataEnd historicalDataEndProto = HistoricalDataEndProto.HistoricalDataEnd.parseFrom(byteArray);
+        m_EWrapper.historicalDataEndProtoBuf(historicalDataEndProto);
+
+        int reqId = historicalDataEndProto.hasReqId() ? historicalDataEndProto.getReqId() : EClientErrors.NO_VALID_ID;
+        String startDateStr = historicalDataEndProto.hasStartDateStr() ? historicalDataEndProto.getStartDateStr() : "";
+        String endDateStr = historicalDataEndProto.hasEndDateStr() ? historicalDataEndProto.getEndDateStr() : "";
+        
         m_EWrapper.historicalDataEnd(reqId, startDateStr, endDateStr);
     }
 
@@ -2676,6 +2871,46 @@ class EDecoder implements ObjectInput {
             case 4: // MidPoint
                 double midPoint = readDouble();
                 m_EWrapper.tickByTickMidPoint(reqId, time, midPoint);
+                break;
+        }
+    }
+
+    private void processTickByTickMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        TickByTickDataProto.TickByTickData tickByTickDataProto = TickByTickDataProto.TickByTickData.parseFrom(byteArray);
+        m_EWrapper.tickByTickDataProtoBuf(tickByTickDataProto);
+
+        int reqId = tickByTickDataProto.hasReqId() ? tickByTickDataProto.getReqId() : EClientErrors.NO_VALID_ID;
+        int tickType = tickByTickDataProto.hasTickType() ? tickByTickDataProto.getTickType() : 0;
+
+        switch (tickType) {
+            case 0: // None
+                break;
+            case 1: // Last
+            case 2: // AllLast
+                if (tickByTickDataProto.hasHistoricalTickLast()) {
+                    HistoricalTickLast historicalTickLast = EDecoderUtils.decodeHistoricalTickLast(tickByTickDataProto.getHistoricalTickLast());
+                    m_EWrapper.tickByTickAllLast(reqId, tickType, historicalTickLast.time(), historicalTickLast.price(), 
+                                                historicalTickLast.size(), historicalTickLast.tickAttribLast(), 
+                                                historicalTickLast.exchange(), historicalTickLast.specialConditions());
+                }
+                break;
+
+            case 3: // BidAsk
+                if (tickByTickDataProto.hasHistoricalTickBidAsk()) {
+                    HistoricalTickBidAsk historicalTickBidAsk = EDecoderUtils.decodeHistoricalTickBidAsk(tickByTickDataProto.getHistoricalTickBidAsk());
+                    m_EWrapper.tickByTickBidAsk(reqId, historicalTickBidAsk.time(), historicalTickBidAsk.priceBid(), 
+                                               historicalTickBidAsk.priceAsk(), historicalTickBidAsk.sizeBid(), 
+                                               historicalTickBidAsk.sizeAsk(), historicalTickBidAsk.tickAttribBidAsk());
+                }
+                break;
+
+            case 4: // MidPoint
+                if (tickByTickDataProto.hasHistoricalTickMidPoint()) {
+                    HistoricalTick historicalTick = EDecoderUtils.decodeHistoricalTick(tickByTickDataProto.getHistoricalTickMidPoint());
+                    m_EWrapper.tickByTickMidPoint(reqId, historicalTick.time(), historicalTick.price());
+                }
                 break;
         }
     }

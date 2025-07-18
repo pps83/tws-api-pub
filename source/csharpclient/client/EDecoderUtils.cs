@@ -589,6 +589,73 @@ namespace IBApi
                 if (isBond && split.Length > 2) contract.TimeZoneId = split[2];
             }
         }
+        public static HistoricalTick decodeHistoricalTick(protobuf.HistoricalTick historicalTickProto)
+        {
+            long time = historicalTickProto.HasTime ? historicalTickProto.Time : 0;
+            double price = historicalTickProto.HasPrice ? historicalTickProto.Price : 0;
+            decimal size = historicalTickProto.HasSize ? Util.StringToDecimal(historicalTickProto.Size) : decimal.MaxValue;
 
+            return new HistoricalTick(time, price, size);
+        }
+
+        public static HistoricalTickBidAsk decodeHistoricalTickBidAsk(protobuf.HistoricalTickBidAsk historicalTickBidAskProto)
+        {
+            long time = historicalTickBidAskProto.HasTime ? historicalTickBidAskProto.Time : 0;
+
+            TickAttribBidAsk tickAttribBidAsk = new TickAttribBidAsk();
+            if (historicalTickBidAskProto.TickAttribBidAsk != null)
+            {
+                tickAttribBidAsk.BidPastLow = historicalTickBidAskProto.TickAttribBidAsk.HasBidPastLow ? historicalTickBidAskProto.TickAttribBidAsk.BidPastLow : false;
+                tickAttribBidAsk.AskPastHigh = historicalTickBidAskProto.TickAttribBidAsk.HasAskPastHigh ? historicalTickBidAskProto.TickAttribBidAsk.AskPastHigh : false;
+            }
+
+            double bidPrice = historicalTickBidAskProto.HasPriceBid ? historicalTickBidAskProto.PriceBid : 0;
+            double askPrice = historicalTickBidAskProto.HasPriceAsk ? historicalTickBidAskProto.PriceAsk : 0;
+            decimal bidSize = historicalTickBidAskProto.HasSizeBid ? Util.StringToDecimal(historicalTickBidAskProto.SizeBid) : decimal.MaxValue;
+            decimal askSize = historicalTickBidAskProto.HasSizeAsk ? Util.StringToDecimal(historicalTickBidAskProto.SizeAsk) : decimal.MaxValue;
+
+            return new HistoricalTickBidAsk(time, tickAttribBidAsk, bidPrice, askPrice, bidSize, askSize);
+        }
+
+        public static HistoricalTickLast decodeHistoricalTickLast(protobuf.HistoricalTickLast historicalTickLastProto)
+        {
+            long time = historicalTickLastProto.HasTime ? historicalTickLastProto.Time : 0;
+
+            TickAttribLast tickAttribLast = new TickAttribLast();
+            if (historicalTickLastProto.TickAttribLast != null)
+            {
+                tickAttribLast.PastLimit = historicalTickLastProto.TickAttribLast.HasPastLimit ? historicalTickLastProto.TickAttribLast.PastLimit : false;
+                tickAttribLast.Unreported = historicalTickLastProto.TickAttribLast.Unreported ? historicalTickLastProto.TickAttribLast.Unreported : false;
+            }
+
+            double price = historicalTickLastProto.HasPrice ? historicalTickLastProto.Price : 0;
+            decimal size = historicalTickLastProto.HasSize ? Util.StringToDecimal(historicalTickLastProto.Size) : decimal.MaxValue;
+            string exchange = historicalTickLastProto.HasExchange ? historicalTickLastProto.Exchange : "";
+            string specialConditions = historicalTickLastProto.HasSpecialConditions ? historicalTickLastProto.SpecialConditions : "";
+
+            return new HistoricalTickLast(time, tickAttribLast, price, size, exchange, specialConditions);
+        }
+
+        public static HistogramEntry decodeHistogramDataEntry(protobuf.HistogramDataEntry histogramDataEntryProto)
+        {
+            double price = histogramDataEntryProto.HasPrice ? histogramDataEntryProto.Price : 0;
+            decimal size = histogramDataEntryProto.HasSize ? Util.StringToDecimal(histogramDataEntryProto.Size) : decimal.MaxValue;
+
+            return new HistogramEntry { Price = price, Size = size };
+        }
+
+        public static Bar decodeHistoricalDataBar(protobuf.HistoricalDataBar historicalDataBarProto)
+        {
+            string date = historicalDataBarProto.HasDate ? historicalDataBarProto.Date : "";
+            double open = historicalDataBarProto.HasOpen ? historicalDataBarProto.Open : 0;
+            double high = historicalDataBarProto.HasHigh ? historicalDataBarProto.High : 0;
+            double low = historicalDataBarProto.HasLow ? historicalDataBarProto.Low : 0;
+            double close = historicalDataBarProto.HasClose ? historicalDataBarProto.Close : 0;
+            decimal volume = historicalDataBarProto.HasVolume ? Util.StringToDecimal(historicalDataBarProto.Volume) : decimal.MaxValue;
+            decimal wap = historicalDataBarProto.HasWAP ? Util.StringToDecimal(historicalDataBarProto.WAP) : decimal.MaxValue;
+            int count = historicalDataBarProto.HasBarCount ? historicalDataBarProto.BarCount : -1;
+
+            return new Bar(date, open, high, low, close, volume, count, wap);
+        }
     }
 }

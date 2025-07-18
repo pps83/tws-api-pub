@@ -1096,5 +1096,15 @@ namespace Samples
         public virtual void positionMultiEndProtoBuf(IBApi.protobuf.PositionMultiEnd positionMultiEndProto) { }
         public virtual void accountUpdateMultiProtoBuf(IBApi.protobuf.AccountUpdateMulti accountUpdateMultiProto) { }
         public virtual void accountUpdateMultiEndProtoBuf(IBApi.protobuf.AccountUpdateMultiEnd accountUpdateMultiEndProto) { }
+        public virtual void historicalDataProtoBuf(IBApi.protobuf.HistoricalData historicalDataProto) { }
+        public virtual void historicalDataUpdateProtoBuf(IBApi.protobuf.HistoricalDataUpdate historicalDataUpdateProto) { }
+        public virtual void historicalDataEndProtoBuf(IBApi.protobuf.HistoricalDataEnd historicalDataEndProto) { }
+        public virtual void realTimeBarTickProtoBuf(IBApi.protobuf.RealTimeBarTick realTimeBarTickProto) { }
+        public virtual void headTimestampProtoBuf(IBApi.protobuf.HeadTimestamp headTimestampProto) { }
+        public virtual void histogramDataProtoBuf(IBApi.protobuf.HistogramData histogramDataProto) { }
+        public virtual void historicalTicksProtoBuf(IBApi.protobuf.HistoricalTicks historicalTicksProto) { }
+        public virtual void historicalTicksBidAskProtoBuf(IBApi.protobuf.HistoricalTicksBidAsk historicalTicksBidAskProto) { }
+        public virtual void historicalTicksLastProtoBuf(IBApi.protobuf.HistoricalTicksLast historicalTicksLastProto) { }
+        public virtual void tickByTickDataProtoBuf(IBApi.protobuf.TickByTickData tickByTickDataProto) { }
     }
 }

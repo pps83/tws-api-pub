@@ -29,6 +29,7 @@ from ibapi.contract import FundDistributionPolicyIndicator
 from ibapi.contract import FundAssetType
 from ibapi.ineligibility_reason import IneligibilityReason
 from ibapi.decoder_utils import decodeContract, decodeOrder, decodeExecution, decodeOrderState, decodeContractDetails, setLastTradeDate
+from ibapi.decoder_utils import decodeHistoricalDataBar, decodeHistogramDataEntry, decodeHistoricalTickLast, decodeHistoricalTickBidAsk, decodeHistoricalTick
 
 from ibapi.protobuf.OrderStatus_pb2 import OrderStatus as OrderStatusProto
 from ibapi.protobuf.OpenOrder_pb2 import OpenOrder as OpenOrderProto
@@ -69,6 +70,16 @@ from ibapi.protobuf.PositionMulti_pb2 import PositionMulti as PositionMultiProto
 from ibapi.protobuf.PositionMultiEnd_pb2 import PositionMultiEnd as PositionMultiEndProto
 from ibapi.protobuf.AccountUpdateMulti_pb2 import AccountUpdateMulti as AccountUpdateMultiProto
 from ibapi.protobuf.AccountUpdateMultiEnd_pb2 import AccountUpdateMultiEnd as AccountUpdateMultiEndProto
+from ibapi.protobuf.HistoricalData_pb2 import HistoricalData as HistoricalDataProto
+from ibapi.protobuf.HistoricalDataUpdate_pb2 import HistoricalDataUpdate as HistoricalDataUpdateProto
+from ibapi.protobuf.HistoricalDataEnd_pb2 import HistoricalDataEnd as HistoricalDataEndProto
+from ibapi.protobuf.RealTimeBarTick_pb2 import RealTimeBarTick as RealTimeBarTickProto
+from ibapi.protobuf.HeadTimestamp_pb2 import HeadTimestamp as HeadTimestampProto
+from ibapi.protobuf.HistogramData_pb2 import HistogramData as HistogramDataProto
+from ibapi.protobuf.HistoricalTicks_pb2 import HistoricalTicks as HistoricalTicksProto
+from ibapi.protobuf.HistoricalTicksBidAsk_pb2 import HistoricalTicksBidAsk as HistoricalTicksBidAskProto
+from ibapi.protobuf.HistoricalTicksLast_pb2 import HistoricalTicksLast as HistoricalTicksLastProto
+from ibapi.protobuf.TickByTickData_pb2 import TickByTickData as TickByTickDataProto
 
 logger = logging.getLogger(__name__)
 
@@ -844,12 +855,38 @@ class Decoder(Object):
             # send end of dataset marker
             self.wrapper.historicalDataEnd(reqId, startDateStr, endDateStr)
 
+    def processHistoricalDataMsgProtoBuf(self, protobuf):
+        historicalDataProto = HistoricalDataProto()
+        historicalDataProto.ParseFromString(protobuf)
+
+        self.wrapper.historicalDataProtoBuf(historicalDataProto)
+
+        reqId = historicalDataProto.reqId if historicalDataProto.HasField('reqId') else NO_VALID_ID
+
+        if not historicalDataProto.historicalDataBars:
+            return
+
+        for historicalDataBarProto in historicalDataProto.historicalDataBars:
+            bar = decodeHistoricalDataBar(historicalDataBarProto)
+            self.wrapper.historicalData(reqId, bar)
 
     def processHistoricalDataEndMsg(self, fields):
         reqId = decode(int, fields)
         startDateStr = decode(str, fields)
         endDateStr = decode(str, fields)
         
+        self.wrapper.historicalDataEnd(reqId, startDateStr, endDateStr)
+
+    def processHistoricalDataEndMsgProtoBuf(self, protobuf):
+        historicalDataEndProto = HistoricalDataEndProto()
+        historicalDataEndProto.ParseFromString(protobuf)
+
+        self.wrapper.historicalDataEndProtoBuf(historicalDataEndProto)
+
+        reqId = historicalDataEndProto.reqId if historicalDataEndProto.HasField('reqId') else NO_VALID_ID
+        startDateStr = historicalDataEndProto.startDateStr if historicalDataEndProto.HasField('startDateStr') else ""
+        endDateStr = historicalDataEndProto.endDateStr if historicalDataEndProto.HasField('endDateStr') else ""
+
         self.wrapper.historicalDataEnd(reqId, startDateStr, endDateStr)
 
     def processHistoricalDataUpdateMsg(self, fields):
@@ -863,6 +900,20 @@ class Decoder(Object):
         bar.low = decode(float, fields)
         bar.wap = decode(Decimal, fields)
         bar.volume = decode(Decimal, fields)
+        self.wrapper.historicalDataUpdate(reqId, bar)
+
+    def processHistoricalDataUpdateMsgProtoBuf(self, protobuf):
+        historicalDataUpdateProto = HistoricalDataUpdateProto()
+        historicalDataUpdateProto.ParseFromString(protobuf)
+
+        self.wrapper.historicalDataUpdateProtoBuf(historicalDataUpdateProto)
+
+        reqId = historicalDataUpdateProto.reqId if historicalDataUpdateProto.HasField('reqId') else NO_VALID_ID
+    
+        if not historicalDataUpdateProto.HasField('historicalDataBar'):
+            return
+        
+        bar = decodeHistoricalDataBar(historicalDataUpdateProto.historicalDataBar)
         self.wrapper.historicalDataUpdate(reqId, bar)
 
     def processRealTimeBarMsg(self, fields):
@@ -890,6 +941,24 @@ class Decoder(Object):
             bar.wap,
             bar.count,
         )
+
+    def processRealTimeBarMsgProtoBuf(self, protobuf):
+        realTimeBarTickProto = RealTimeBarTickProto()
+        realTimeBarTickProto.ParseFromString(protobuf)
+
+        self.wrapper.realTimeBarTickProtoBuf(realTimeBarTickProto)
+
+        reqId = realTimeBarTickProto.reqId if realTimeBarTickProto.HasField('reqId') else NO_VALID_ID
+        time = realTimeBarTickProto.time if realTimeBarTickProto.HasField('time') else 0
+        open_ = realTimeBarTickProto.open if realTimeBarTickProto.HasField('open') else 0.0
+        high = realTimeBarTickProto.high if realTimeBarTickProto.HasField('high') else 0.0
+        low = realTimeBarTickProto.low if realTimeBarTickProto.HasField('low') else 0.0
+        close = realTimeBarTickProto.close if realTimeBarTickProto.HasField('close') else 0.0
+        volume = Decimal(realTimeBarTickProto.volume) if realTimeBarTickProto.HasField('volume') else UNSET_DECIMAL
+        wap = Decimal(realTimeBarTickProto.WAP) if realTimeBarTickProto.HasField('WAP') else UNSET_DECIMAL
+        count = realTimeBarTickProto.count if realTimeBarTickProto.HasField('count') else 0
+
+        self.wrapper.realtimeBar(reqId, time, open_, high, low, close, volume, wap, count)
 
     def processTickOptionComputationMsg(self, fields):
         version = self.serverVersion
@@ -1271,6 +1340,17 @@ class Decoder(Object):
         headTimestamp = decode(str, fields)
         self.wrapper.headTimestamp(reqId, headTimestamp)
 
+    def processHeadTimestampMsgProtoBuf(self, protobuf):
+        headTimestampProto = HeadTimestampProto()
+        headTimestampProto.ParseFromString(protobuf)
+
+        self.wrapper.headTimestampProtoBuf(headTimestampProto)
+
+        reqId = headTimestampProto.reqId if headTimestampProto.HasField('reqId') else NO_VALID_ID
+        headTimestamp = headTimestampProto.headTimestamp if headTimestampProto.HasField('headTimestamp') else ""
+
+        self.wrapper.headTimestamp(reqId, headTimestamp)
+
     def processTickNews(self, fields):
         tickerId = decode(int, fields)
         timeStamp = decode(int, fields)
@@ -1323,6 +1403,22 @@ class Decoder(Object):
             dataPoint.price = decode(float, fields)
             dataPoint.size = decode(Decimal, fields)
             histogram.append(dataPoint)
+
+        self.wrapper.histogramData(reqId, histogram)
+
+    def processHistogramDataMsgProtoBuf(self, protobuf):
+        histogramDataProto = HistogramDataProto()
+        histogramDataProto.ParseFromString(protobuf)
+
+        self.wrapper.histogramDataProtoBuf(histogramDataProto)
+
+        reqId = histogramDataProto.reqId if histogramDataProto.HasField('reqId') else NO_VALID_ID
+    
+        histogram = []
+        if histogramDataProto.histogramDataEntries:
+            for histogramDataEntryProto in histogramDataProto.histogramDataEntries:
+                histogramEntry = decodeHistogramDataEntry(histogramDataEntryProto)
+                histogram.append(histogramEntry)
 
         self.wrapper.histogramData(reqId, histogram)
 
@@ -1404,6 +1500,23 @@ class Decoder(Object):
 
         self.wrapper.historicalTicks(reqId, ticks, done)
 
+    def processHistoricalTicksMsgProtoBuf(self, protobuf):
+        historicalTicksProto = HistoricalTicksProto()
+        historicalTicksProto.ParseFromString(protobuf)
+
+        self.wrapper.historicalTicksProtoBuf(historicalTicksProto)
+
+        reqId = historicalTicksProto.reqId if historicalTicksProto.HasField('reqId') else NO_VALID_ID
+        isDone = historicalTicksProto.isDone if historicalTicksProto.HasField('isDone') else False
+    
+        historicalTicks = []
+        if historicalTicksProto.historicalTicks:
+            for historicalTickProto in historicalTicksProto.historicalTicks:
+                historicalTick = decodeHistoricalTick(historicalTickProto)
+                historicalTicks.append(historicalTick)
+
+        self.wrapper.historicalTicks(reqId, historicalTicks, isDone)
+
     def processHistoricalTicksBidAsk(self, fields):
         reqId = decode(int, fields)
         tickCount = decode(int, fields)
@@ -1428,6 +1541,23 @@ class Decoder(Object):
 
         self.wrapper.historicalTicksBidAsk(reqId, ticks, done)
 
+    def processHistoricalTicksBidAskMsgProtoBuf(self, protobuf):
+        historicalTicksBidAskProto = HistoricalTicksBidAskProto()
+        historicalTicksBidAskProto.ParseFromString(protobuf)
+
+        self.wrapper.historicalTicksBidAskProtoBuf(historicalTicksBidAskProto)
+
+        reqId = historicalTicksBidAskProto.reqId if historicalTicksBidAskProto.HasField('reqId') else NO_VALID_ID
+        isDone = historicalTicksBidAskProto.isDone if historicalTicksBidAskProto.HasField('isDone') else False
+    
+        historicalTicksBidAsk = []
+        if historicalTicksBidAskProto.historicalTicksBidAsk:
+            for historicalTickBidAskProto in historicalTicksBidAskProto.historicalTicksBidAsk:
+                historicalTickBidAsk = decodeHistoricalTickBidAsk(historicalTickBidAskProto)
+                historicalTicksBidAsk.append(historicalTickBidAsk)
+
+        self.wrapper.historicalTicksBidAsk(reqId, historicalTicksBidAsk, isDone)
+
     def processHistoricalTicksLast(self, fields):
         reqId = decode(int, fields)
         tickCount = decode(int, fields)
@@ -1451,6 +1581,23 @@ class Decoder(Object):
         done = decode(bool, fields)
 
         self.wrapper.historicalTicksLast(reqId, ticks, done)
+
+    def processHistoricalTicksLastMsgProtoBuf(self, protobuf):
+        historicalTicksLastProto = HistoricalTicksLastProto()
+        historicalTicksLastProto.ParseFromString(protobuf)
+
+        self.wrapper.historicalTicksLastProtoBuf(historicalTicksLastProto)
+
+        reqId = historicalTicksLastProto.reqId if historicalTicksLastProto.HasField('reqId') else NO_VALID_ID
+        isDone = historicalTicksLastProto.isDone if historicalTicksLastProto.HasField('isDone') else False
+    
+        historicalTicksLast = []
+        if historicalTicksLastProto.historicalTicksLast:
+            for historicalTickLastProto in historicalTicksLastProto.historicalTicksLast:
+                historicalTickLast = decodeHistoricalTickLast(historicalTickLastProto)
+                historicalTicksLast.append(historicalTickLast)
+
+        self.wrapper.historicalTicksLast(reqId, historicalTicksLast, isDone)
 
     def processTickByTickMsg(self, fields):
         reqId = decode(int, fields)
@@ -1501,6 +1648,51 @@ class Decoder(Object):
             midPoint = decode(float, fields)
 
             self.wrapper.tickByTickMidPoint(reqId, time, midPoint)
+
+    def processTickByTickMsgProtoBuf(self, protobuf):
+        tickByTickDataProto = TickByTickDataProto()
+        tickByTickDataProto.ParseFromString(protobuf)
+
+        self.wrapper.tickByTickDataProtoBuf(tickByTickDataProto)
+
+        reqId = tickByTickDataProto.reqId if tickByTickDataProto.HasField('reqId') else NO_VALID_ID
+        tickType = tickByTickDataProto.tickType if tickByTickDataProto.HasField('tickType') else 0
+
+        if tickType == 0:
+            # None
+            pass
+        elif tickType == 1 or tickType == 2:
+            # Last or AllLast
+            if tickByTickDataProto.HasField('historicalTickLast'):
+                historicalTickLast = decodeHistoricalTickLast(tickByTickDataProto.historicalTickLast)
+                self.wrapper.tickByTickAllLast(
+                    reqId,
+                    tickType,
+                    historicalTickLast.time,
+                    historicalTickLast.price,
+                    historicalTickLast.size,
+                    historicalTickLast.tickAttribLast,
+                    historicalTickLast.exchange,
+                    historicalTickLast.specialConditions
+                )
+        elif tickType == 3:
+            # BidAsk
+            if tickByTickDataProto.HasField('historicalTickBidAsk'):
+                historicalTickBidAsk = decodeHistoricalTickBidAsk(tickByTickDataProto.historicalTickBidAsk)
+                self.wrapper.tickByTickBidAsk(
+                    reqId,
+                    historicalTickBidAsk.time,
+                    historicalTickBidAsk.priceBid,
+                    historicalTickBidAsk.priceAsk,
+                    historicalTickBidAsk.sizeBid,
+                    historicalTickBidAsk.sizeAsk,
+                    historicalTickBidAsk.tickAttribBidAsk
+                )
+        elif tickType == 4:
+            # MidPoint
+            if tickByTickDataProto.HasField('historicalTickMidPoint'):
+                historicalTick = decodeHistoricalTick(tickByTickDataProto.historicalTickMidPoint)
+                self.wrapper.tickByTickMidPoint(reqId, historicalTick.time, historicalTick.price)
 
     def processOrderBoundMsg(self, fields):
         permId = decode(int, fields)
@@ -2195,4 +2387,14 @@ class Decoder(Object):
         IN.POSITION_MULTI_END: HandleInfo(proc=processPositionMultiEndMsgProtoBuf),
         IN.ACCOUNT_UPDATE_MULTI: HandleInfo(proc=processAccountUpdateMultiMsgProtoBuf),
         IN.ACCOUNT_UPDATE_MULTI_END: HandleInfo(proc=processAccountUpdateMultiEndMsgProtoBuf),
+        IN.HISTORICAL_DATA: HandleInfo(proc=processHistoricalDataMsgProtoBuf),
+        IN.HISTORICAL_DATA_UPDATE: HandleInfo(proc=processHistoricalDataUpdateMsgProtoBuf),
+        IN.HISTORICAL_DATA_END: HandleInfo(proc=processHistoricalDataEndMsgProtoBuf),
+        IN.REAL_TIME_BARS: HandleInfo(proc=processRealTimeBarMsgProtoBuf),
+        IN.HEAD_TIMESTAMP: HandleInfo(proc=processHeadTimestampMsgProtoBuf),
+        IN.HISTOGRAM_DATA: HandleInfo(proc=processHistogramDataMsgProtoBuf),
+        IN.HISTORICAL_TICKS: HandleInfo(proc=processHistoricalTicksMsgProtoBuf),
+        IN.HISTORICAL_TICKS_BID_ASK: HandleInfo(proc=processHistoricalTicksBidAskMsgProtoBuf),
+        IN.HISTORICAL_TICKS_LAST: HandleInfo(proc=processHistoricalTicksLastMsgProtoBuf),
+        IN.TICK_BY_TICK: HandleInfo(proc=processTickByTickMsgProtoBuf),
     }

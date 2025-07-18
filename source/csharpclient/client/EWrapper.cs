@@ -1010,5 +1010,15 @@ namespace IBApi
         void positionMultiEndProtoBuf(protobuf.PositionMultiEnd positionMultiEndProto);
         void accountUpdateMultiProtoBuf(protobuf.AccountUpdateMulti accountUpdateMultiProto);
         void accountUpdateMultiEndProtoBuf(protobuf.AccountUpdateMultiEnd accountUpdateMultiEndProto);
+        void historicalDataProtoBuf(protobuf.HistoricalData historicalDataProto);
+        void historicalDataUpdateProtoBuf(protobuf.HistoricalDataUpdate historicalDataUpdateProto);
+        void historicalDataEndProtoBuf(protobuf.HistoricalDataEnd historicalDataEndProto);
+        void realTimeBarTickProtoBuf(protobuf.RealTimeBarTick realTimeBarTickProto);
+        void headTimestampProtoBuf(protobuf.HeadTimestamp headTimestampProto);
+        void histogramDataProtoBuf(protobuf.HistogramData histogramDataProto);
+        void historicalTicksProtoBuf(protobuf.HistoricalTicks historicalTicksProto);
+        void historicalTicksBidAskProtoBuf(protobuf.HistoricalTicksBidAsk historicalTicksBidAskProto);
+        void historicalTicksLastProtoBuf(protobuf.HistoricalTicksLast historicalTicksLastProto);
+        void tickByTickDataProtoBuf(protobuf.TickByTickData tickByTickDataProto);
     }
 }

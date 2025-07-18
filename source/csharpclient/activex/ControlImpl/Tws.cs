@@ -2300,6 +2300,17 @@ namespace TWSLib
         void EWrapper.positionMultiEndProtoBuf(IBApi.protobuf.PositionMultiEnd positionMultiEndProto) { }
         void EWrapper.accountUpdateMultiProtoBuf(IBApi.protobuf.AccountUpdateMulti accountUpdateMultiProto) { }
         void EWrapper.accountUpdateMultiEndProtoBuf(IBApi.protobuf.AccountUpdateMultiEnd accountUpdateMultiEndProto) { }
+        void EWrapper.historicalDataProtoBuf(IBApi.protobuf.HistoricalData historicalDataProto) { }
+        void EWrapper.historicalDataUpdateProtoBuf(IBApi.protobuf.HistoricalDataUpdate historicalDataUpdateProto) { }
+        void EWrapper.historicalDataEndProtoBuf(IBApi.protobuf.HistoricalDataEnd historicalDataEndProto) { }
+        void EWrapper.realTimeBarTickProtoBuf(IBApi.protobuf.RealTimeBarTick realTimeBarTickProto) { }
+        void EWrapper.headTimestampProtoBuf(IBApi.protobuf.HeadTimestamp headTimestampProto) { }
+        void EWrapper.histogramDataProtoBuf(IBApi.protobuf.HistogramData histogramDataProto) { }
+        void EWrapper.historicalTicksProtoBuf(IBApi.protobuf.HistoricalTicks historicalTicksProto) { }
+        void EWrapper.historicalTicksBidAskProtoBuf(IBApi.protobuf.HistoricalTicksBidAsk historicalTicksBidAskProto) { }
+        void EWrapper.historicalTicksLastProtoBuf(IBApi.protobuf.HistoricalTicksLast historicalTicksLastProto) { }
+        void EWrapper.tickByTickDataProtoBuf(IBApi.protobuf.TickByTickData tickByTickDataProto) { }
+
         #endregion
 
         List<ComboLeg> comboLegs = new List<ComboLeg>();

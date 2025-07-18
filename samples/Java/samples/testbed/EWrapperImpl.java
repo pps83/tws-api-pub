@@ -23,6 +23,14 @@ import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
+import com.ib.client.protobuf.HeadTimestampProto;
+import com.ib.client.protobuf.HistogramDataProto;
+import com.ib.client.protobuf.HistoricalDataEndProto;
+import com.ib.client.protobuf.HistoricalDataProto;
+import com.ib.client.protobuf.HistoricalDataUpdateProto;
+import com.ib.client.protobuf.HistoricalTicksBidAskProto;
+import com.ib.client.protobuf.HistoricalTicksLastProto;
+import com.ib.client.protobuf.HistoricalTicksProto;
 import com.ib.client.protobuf.ManagedAccountsProto;
 import com.ib.client.protobuf.MarketDataTypeProto;
 import com.ib.client.protobuf.MarketDepthL2Proto;
@@ -36,6 +44,8 @@ import com.ib.client.protobuf.PositionEndProto;
 import com.ib.client.protobuf.PositionMultiEndProto;
 import com.ib.client.protobuf.PositionMultiProto;
 import com.ib.client.protobuf.PositionProto;
+import com.ib.client.protobuf.RealTimeBarTickProto;
+import com.ib.client.protobuf.TickByTickDataProto;
 import com.ib.client.protobuf.TickGenericProto;
 import com.ib.client.protobuf.TickOptionComputationProto;
 import com.ib.client.protobuf.TickPriceProto;
@@ -840,4 +850,44 @@ public class EWrapperImpl implements EWrapper {
     //! [accountUpdateMultiEnd]
     @Override public void accountUpdateMultiEndProtoBuf(AccountUpdateMultiEndProto.AccountUpdateMultiEnd accountUpdateMultiEndProto) { }
     //! [accountUpdateMultiEnd]
+    
+    //! [historicalData]
+    @Override public void historicalDataProtoBuf(HistoricalDataProto.HistoricalData historicalDataProto) { }
+    //! [historicalData]
+
+    //! [historicalDataUpdate]
+    @Override public void historicalDataUpdateProtoBuf(HistoricalDataUpdateProto.HistoricalDataUpdate historicalDataUpdateProto) { }
+    //! [historicalDataUpdate]
+
+    //! [historicalDataEnd]
+    @Override public void historicalDataEndProtoBuf(HistoricalDataEndProto.HistoricalDataEnd historicalDataEndProto) { }
+    //! [historicalDataEnd]
+
+    //! [realTimeBarTick]
+    @Override public void realTimeBarTickProtoBuf(RealTimeBarTickProto.RealTimeBarTick realTimeBarTickProto) { }
+    //! [realTimeBarTick]
+
+    //! [headTimestamp]
+    @Override public void headTimestampProtoBuf(HeadTimestampProto.HeadTimestamp headTimestampProto) { }
+    //! [headTimestamp]
+
+    //! [histogramData]
+    @Override public void histogramDataProtoBuf(HistogramDataProto.HistogramData histogramDataProto) { }
+    //! [histogramData]
+
+    //! [historicalTicks]
+    @Override public void historicalTicksProtoBuf(HistoricalTicksProto.HistoricalTicks historicalTicksProto) { }
+    //! [historicalTicks]
+
+    //! [historicalTicksBidAsk]
+    @Override public void historicalTicksBidAskProtoBuf(HistoricalTicksBidAskProto.HistoricalTicksBidAsk historicalTicksBidAskProto) { }
+    //! [historicalTicksBidAsk]
+
+    //! [historicalTicksLast]
+    @Override public void historicalTicksLastProtoBuf(HistoricalTicksLastProto.HistoricalTicksLast historicalTicksLastProto) { }
+    //! [historicalTicksLast]
+
+    //! [tickByTickData]
+    @Override public void tickByTickDataProtoBuf(TickByTickDataProto.TickByTickData tickByTickDataProto) { }
+    //! [tickByTickData]
 }

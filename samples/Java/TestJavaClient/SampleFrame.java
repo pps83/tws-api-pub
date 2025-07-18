@@ -37,6 +37,14 @@ import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
+import com.ib.client.protobuf.HeadTimestampProto;
+import com.ib.client.protobuf.HistogramDataProto;
+import com.ib.client.protobuf.HistoricalDataEndProto;
+import com.ib.client.protobuf.HistoricalDataProto;
+import com.ib.client.protobuf.HistoricalDataUpdateProto;
+import com.ib.client.protobuf.HistoricalTicksBidAskProto;
+import com.ib.client.protobuf.HistoricalTicksLastProto;
+import com.ib.client.protobuf.HistoricalTicksProto;
 import com.ib.client.protobuf.ManagedAccountsProto;
 import com.ib.client.protobuf.MarketDataTypeProto;
 import com.ib.client.protobuf.MarketDepthL2Proto;
@@ -50,6 +58,8 @@ import com.ib.client.protobuf.PositionEndProto;
 import com.ib.client.protobuf.PositionMultiEndProto;
 import com.ib.client.protobuf.PositionMultiProto;
 import com.ib.client.protobuf.PositionProto;
+import com.ib.client.protobuf.RealTimeBarTickProto;
+import com.ib.client.protobuf.TickByTickDataProto;
 import com.ib.client.protobuf.TickGenericProto;
 import com.ib.client.protobuf.TickOptionComputationProto;
 import com.ib.client.protobuf.TickPriceProto;
@@ -273,6 +283,8 @@ class SampleFrame extends JFrame implements EWrapper {
         butReqHistoricalNews.addActionListener(e -> onReqHistoricalNews());
         JButton butHeadTimestamp = new JButton( "Req Head Time Stamp");
         butHeadTimestamp.addActionListener(e -> onHeadTimestamp());
+        JButton butHeadTimestampCancel = new JButton( "Cancel Head Time Stamp");
+        butHeadTimestampCancel.addActionListener(e -> onHeadTimestampCancel());
         JButton butHistogram = new JButton("Req Histogram");
         butHistogram.addActionListener(e -> onHistogram());
         JButton butHistogramCancel = new JButton("Cancel Histogram");
@@ -362,7 +374,7 @@ class SampleFrame extends JFrame implements EWrapper {
         buttonPanel.add(butRequestNewsProviders);
         buttonPanel.add(butReqNewsArticle);
         buttonPanel.add(butReqHistoricalNews);
-        buttonPanel.add(butHeadTimestamp);
+        pairSlot.add(butHeadTimestamp, butHeadTimestampCancel);
 
         pairSlot.add(butHistogram, butHistogramCancel);
         buttonPanel.add(butReqMarketRule);
@@ -687,6 +699,20 @@ class SampleFrame extends JFrame implements EWrapper {
         // req head timestamp
         m_client.reqHeadTimestamp(m_orderDlg.id(), m_orderDlg.contract(), m_orderDlg.whatToShow(),
                                     m_orderDlg.useRTH(), m_orderDlg.formatDate());
+    }
+
+    private void onHeadTimestampCancel() {
+
+        // run m_orderDlg
+        m_orderDlg.init("Chart Options", false);
+
+        m_orderDlg.setVisible(true);
+        if( !m_orderDlg.m_rc ) {
+            return;
+        }
+
+        // cancel head timestamp
+        m_client.cancelHeadTimestamp(m_orderDlg.id());
     }
 
     private void onHistoricalData() {
@@ -1985,4 +2011,14 @@ class SampleFrame extends JFrame implements EWrapper {
     @Override public void positionMultiEndProtoBuf(PositionMultiEndProto.PositionMultiEnd positionMultiEndProto) { }
     @Override public void accountUpdateMultiProtoBuf(AccountUpdateMultiProto.AccountUpdateMulti accountUpdateMultiProto) { }
     @Override public void accountUpdateMultiEndProtoBuf(AccountUpdateMultiEndProto.AccountUpdateMultiEnd accountUpdateMultiEndProto) { }
+    @Override public void historicalDataProtoBuf(HistoricalDataProto.HistoricalData historicalDataProto) { }
+    @Override public void historicalDataUpdateProtoBuf(HistoricalDataUpdateProto.HistoricalDataUpdate historicalDataUpdateProto) { }
+    @Override public void historicalDataEndProtoBuf(HistoricalDataEndProto.HistoricalDataEnd historicalDataEndProto) { }
+    @Override public void realTimeBarTickProtoBuf(RealTimeBarTickProto.RealTimeBarTick realTimeBarTickProto) { }
+    @Override public void headTimestampProtoBuf(HeadTimestampProto.HeadTimestamp headTimestampProto) { }
+    @Override public void histogramDataProtoBuf(HistogramDataProto.HistogramData histogramDataProto) { }
+    @Override public void historicalTicksProtoBuf(HistoricalTicksProto.HistoricalTicks historicalTicksProto) { }
+    @Override public void historicalTicksBidAskProtoBuf(HistoricalTicksBidAskProto.HistoricalTicksBidAsk historicalTicksBidAskProto) { }
+    @Override public void historicalTicksLastProtoBuf(HistoricalTicksLastProto.HistoricalTicksLast historicalTicksLastProto) { }
+    @Override public void tickByTickDataProtoBuf(TickByTickDataProto.TickByTickData tickByTickDataProto) { }
 }

@@ -272,6 +272,9 @@
     </ClCompile>
     <ClCompile Include="protobuf\CancelAccountSummary.pb.cc" />
     <ClCompile Include="protobuf\CancelAccountUpdatesMulti.pb.cc" />
+    <ClCompile Include="protobuf\CancelHeadTimestamp.pb.cc" />
+    <ClCompile Include="protobuf\CancelHistogramData.pb.cc" />
+    <ClCompile Include="protobuf\CancelHistoricalData.pb.cc" />
     <ClCompile Include="protobuf\CancelMarketData.pb.cc" />
     <ClCompile Include="protobuf\CancelMarketDepth.pb.cc" />
     <ClCompile Include="protobuf\CancelOrderRequest.pb.cc">
@@ -280,6 +283,8 @@
     </ClCompile>
     <ClCompile Include="protobuf\CancelPositions.pb.cc" />
     <ClCompile Include="protobuf\CancelPositionsMulti.pb.cc" />
+    <ClCompile Include="protobuf\CancelRealTimeBars.pb.cc" />
+    <ClCompile Include="protobuf\CancelTickByTick.pb.cc" />
     <ClCompile Include="protobuf\ComboLeg.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -348,6 +353,23 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\HeadTimestamp.pb.cc" />
+    <ClCompile Include="protobuf\HeadTimestampRequest.pb.cc" />
+    <ClCompile Include="protobuf\HistogramData.pb.cc" />
+    <ClCompile Include="protobuf\HistogramDataEntry.pb.cc" />
+    <ClCompile Include="protobuf\HistogramDataRequest.pb.cc" />
+    <ClCompile Include="protobuf\HistoricalData.pb.cc" />
+    <ClCompile Include="protobuf\HistoricalDataBar.pb.cc" />
+    <ClCompile Include="protobuf\HistoricalDataEnd.pb.cc" />
+    <ClCompile Include="protobuf\HistoricalDataRequest.pb.cc" />
+    <ClCompile Include="protobuf\HistoricalDataUpdate.pb.cc" />
+    <ClCompile Include="protobuf\HistoricalTick.pb.cc" />
+    <ClCompile Include="protobuf\HistoricalTickBidAsk.pb.cc" />
+    <ClCompile Include="protobuf\HistoricalTickLast.pb.cc" />
+    <ClCompile Include="protobuf\HistoricalTicks.pb.cc" />
+    <ClCompile Include="protobuf\HistoricalTicksBidAsk.pb.cc" />
+    <ClCompile Include="protobuf\HistoricalTicksLast.pb.cc" />
+    <ClCompile Include="protobuf\HistoricalTicksRequest.pb.cc" />
     <ClCompile Include="protobuf\IneligibilityReason.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
@@ -412,10 +434,16 @@
     <ClCompile Include="protobuf\PositionMultiEnd.pb.cc" />
     <ClCompile Include="protobuf\PositionsMultiRequest.pb.cc" />
     <ClCompile Include="protobuf\PositionsRequest.pb.cc" />
+    <ClCompile Include="protobuf\RealTimeBarsRequest.pb.cc" />
+    <ClCompile Include="protobuf\RealTimeBarTick.pb.cc" />
     <ClCompile Include="protobuf\SoftDollarTier.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\TickAttribBidAsk.pb.cc" />
+    <ClCompile Include="protobuf\TickAttribLast.pb.cc" />
+    <ClCompile Include="protobuf\TickByTickData.pb.cc" />
+    <ClCompile Include="protobuf\TickByTickRequest.pb.cc" />
     <ClCompile Include="protobuf\TickGeneric.pb.cc" />
     <ClCompile Include="protobuf\TickOptionComputation.pb.cc" />
     <ClCompile Include="protobuf\TickPrice.pb.cc" />
@@ -490,11 +518,16 @@
     <ClInclude Include="protobuf\AutoOpenOrdersRequest.pb.h" />
     <ClInclude Include="protobuf\CancelAccountSummary.pb.h" />
     <ClInclude Include="protobuf\CancelAccountUpdatesMulti.pb.h" />
+    <ClInclude Include="protobuf\CancelHeadTimestamp.pb.h" />
+    <ClInclude Include="protobuf\CancelHistogramData.pb.h" />
+    <ClInclude Include="protobuf\CancelHistoricalData.pb.h" />
     <ClInclude Include="protobuf\CancelMarketData.pb.h" />
     <ClInclude Include="protobuf\CancelMarketDepth.pb.h" />
     <ClInclude Include="protobuf\CancelOrderRequest.pb.h" />
     <ClInclude Include="protobuf\CancelPositions.pb.h" />
     <ClInclude Include="protobuf\CancelPositionsMulti.pb.h" />
+    <ClInclude Include="protobuf\CancelRealTimeBars.pb.h" />
+    <ClInclude Include="protobuf\CancelTickByTick.pb.h" />
     <ClInclude Include="protobuf\ComboLeg.pb.h" />
     <ClInclude Include="protobuf\CompletedOrder.pb.h" />
     <ClInclude Include="protobuf\CompletedOrdersEnd.pb.h" />
@@ -512,6 +545,23 @@
     <ClInclude Include="protobuf\ExecutionFilter.pb.h" />
     <ClInclude Include="protobuf\ExecutionRequest.pb.h" />
     <ClInclude Include="protobuf\GlobalCancelRequest.pb.h" />
+    <ClInclude Include="protobuf\HeadTimestamp.pb.h" />
+    <ClInclude Include="protobuf\HeadTimestampRequest.pb.h" />
+    <ClInclude Include="protobuf\HistogramData.pb.h" />
+    <ClInclude Include="protobuf\HistogramDataEntry.pb.h" />
+    <ClInclude Include="protobuf\HistogramDataRequest.pb.h" />
+    <ClInclude Include="protobuf\HistoricalData.pb.h" />
+    <ClInclude Include="protobuf\HistoricalDataBar.pb.h" />
+    <ClInclude Include="protobuf\HistoricalDataEnd.pb.h" />
+    <ClInclude Include="protobuf\HistoricalDataRequest.pb.h" />
+    <ClInclude Include="protobuf\HistoricalDataUpdate.pb.h" />
+    <ClInclude Include="protobuf\HistoricalTick.pb.h" />
+    <ClInclude Include="protobuf\HistoricalTickBidAsk.pb.h" />
+    <ClInclude Include="protobuf\HistoricalTickLast.pb.h" />
+    <ClInclude Include="protobuf\HistoricalTicks.pb.h" />
+    <ClInclude Include="protobuf\HistoricalTicksBidAsk.pb.h" />
+    <ClInclude Include="protobuf\HistoricalTicksLast.pb.h" />
+    <ClInclude Include="protobuf\HistoricalTicksRequest.pb.h" />
     <ClInclude Include="protobuf\IneligibilityReason.pb.h" />
     <ClInclude Include="protobuf\ManagedAccounts.pb.h" />
     <ClInclude Include="protobuf\ManagedAccountsRequest.pb.h" />
@@ -540,7 +590,13 @@
     <ClInclude Include="protobuf\PositionMultiEnd.pb.h" />
     <ClInclude Include="protobuf\PositionsMultiRequest.pb.h" />
     <ClInclude Include="protobuf\PositionsRequest.pb.h" />
+    <ClInclude Include="protobuf\RealTimeBarsRequest.pb.h" />
+    <ClInclude Include="protobuf\RealTimeBarTick.pb.h" />
     <ClInclude Include="protobuf\SoftDollarTier.pb.h" />
+    <ClInclude Include="protobuf\TickAttribBidAsk.pb.h" />
+    <ClInclude Include="protobuf\TickAttribLast.pb.h" />
+    <ClInclude Include="protobuf\TickByTickData.pb.h" />
+    <ClInclude Include="protobuf\TickByTickRequest.pb.h" />
     <ClInclude Include="protobuf\TickGeneric.pb.h" />
     <ClInclude Include="protobuf\TickOptionComputation.pb.h" />
     <ClInclude Include="protobuf\TickPrice.pb.h" />

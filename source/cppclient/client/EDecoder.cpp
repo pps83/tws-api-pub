@@ -1421,6 +1421,26 @@ const char* EDecoder::processHistoricalDataMsg(const char* ptr, const char* endP
 	return ptr;
 }
 
+const char* EDecoder::processHistoricalDataMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::HistoricalData historicalDataProto;
+	historicalDataProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->historicalDataProtoBuf(historicalDataProto);
+#endif
+
+	int reqId = historicalDataProto.has_reqid() ? historicalDataProto.reqid() : NO_VALID_ID;
+
+	for (int i = 0; i < historicalDataProto.historicaldatabars_size(); ++i) {
+		const protobuf::HistoricalDataBar& historicalDataBarProto = historicalDataProto.historicaldatabars(i);
+		Bar bar = EDecoderUtils::decodeHistoricalDataBar(historicalDataBarProto);
+		m_pEWrapper->historicalData(reqId, bar);
+	}
+
+	return ptr;
+}
+
 const char* EDecoder::processHistoricalDataEndMsg(const char* ptr, const char* endPtr) {
 	int reqId;
 	std::string startDateStr;
@@ -1431,6 +1451,24 @@ const char* EDecoder::processHistoricalDataEndMsg(const char* ptr, const char* e
 	DECODE_FIELD(endDateStr);
 
 	m_pEWrapper->historicalDataEnd(reqId, startDateStr, endDateStr);
+
+	return ptr;
+}
+
+const char* EDecoder::processHistoricalDataEndMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::HistoricalDataEnd historicalDataEndProto;
+	historicalDataEndProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->historicalDataEndProtoBuf(historicalDataEndProto);
+#endif
+
+	int reqId = historicalDataEndProto.has_reqid() ? historicalDataEndProto.reqid() : NO_VALID_ID;
+	std::string startDate = historicalDataEndProto.has_startdatestr() ? historicalDataEndProto.startdatestr() : "";
+	std::string endDate = historicalDataEndProto.has_enddatestr() ? historicalDataEndProto.enddatestr() : "";
+
+	m_pEWrapper->historicalDataEnd(reqId, startDate, endDate);
 
 	return ptr;
 }
@@ -1454,6 +1492,25 @@ const char* EDecoder::processHistoricalDataUpdateMsg(const char* ptr, const char
 	DECODE_FIELD(bar.volume);
 
 	m_pEWrapper->historicalDataUpdate( reqId, bar);
+
+	return ptr;
+}
+
+const char* EDecoder::processHistoricalDataUpdateMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::HistoricalDataUpdate historicalDataUpdateProto;
+	historicalDataUpdateProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->historicalDataUpdateProtoBuf(historicalDataUpdateProto);
+#endif
+
+	int reqId = historicalDataUpdateProto.has_reqid() ? historicalDataUpdateProto.reqid() : NO_VALID_ID;
+
+	if (historicalDataUpdateProto.has_historicaldatabar()) {
+		Bar bar = EDecoderUtils::decodeHistoricalDataBar(historicalDataUpdateProto.historicaldatabar());
+		m_pEWrapper->historicalDataUpdate(reqId, bar);
+	}
 
 	return ptr;
 }
@@ -1560,6 +1617,30 @@ const char* EDecoder::processRealTimeBarsMsg(const char* ptr, const char* endPtr
 
 	m_pEWrapper->realtimeBar( reqId, time, open, high, low, close,
 		volume, wap, count);
+
+	return ptr;
+}
+
+const char* EDecoder::processRealTimeBarsMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::RealTimeBarTick realTimeBarTickProto;
+	realTimeBarTickProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->realTimeBarTickProtoBuf(realTimeBarTickProto);
+#endif
+
+	int reqId = realTimeBarTickProto.has_reqid() ? realTimeBarTickProto.reqid() : NO_VALID_ID;
+	long long time = realTimeBarTickProto.has_time() ? realTimeBarTickProto.time() : 0;
+	double open = realTimeBarTickProto.has_open() ? realTimeBarTickProto.open() : 0.0;
+	double high = realTimeBarTickProto.has_high() ? realTimeBarTickProto.high() : 0.0;
+	double low = realTimeBarTickProto.has_low() ? realTimeBarTickProto.low() : 0.0;
+	double close = realTimeBarTickProto.has_close() ? realTimeBarTickProto.close() : 0.0;
+	Decimal volume = realTimeBarTickProto.has_volume() ? DecimalFunctions::stringToDecimal(realTimeBarTickProto.volume()) : UNSET_DECIMAL;
+	Decimal wap = realTimeBarTickProto.has_wap() ? DecimalFunctions::stringToDecimal(realTimeBarTickProto.wap()) : UNSET_DECIMAL;
+	int count = realTimeBarTickProto.has_count() ? realTimeBarTickProto.count() : 0;
+
+	m_pEWrapper->realtimeBar(reqId, time, open, high, low, close, volume, wap, count);
 
 	return ptr;
 }
@@ -2559,6 +2640,23 @@ const char* EDecoder::processHeadTimestampMsg(const char* ptr, const char* endPt
 	return ptr;
 }
 
+const char* EDecoder::processHeadTimestampMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::HeadTimestamp headTimestampProto;
+	headTimestampProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->headTimestampProtoBuf(headTimestampProto);
+#endif
+
+	int reqId = headTimestampProto.has_reqid() ? headTimestampProto.reqid() : NO_VALID_ID;
+	std::string headTimestamp = headTimestampProto.has_headtimestamp() ? headTimestampProto.headtimestamp() : "";
+
+	m_pEWrapper->headTimestamp(reqId, headTimestamp);
+
+	return ptr;
+}
+
 const char* EDecoder::processHistogramDataMsg(const char* ptr, const char* endPtr) {
 	int reqId;
 	int n;
@@ -2577,6 +2675,29 @@ const char* EDecoder::processHistogramDataMsg(const char* ptr, const char* endPt
 
 	m_pEWrapper->histogramData(reqId, data);
 	
+	return ptr;
+}
+
+const char* EDecoder::processHistogramDataMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::HistogramData histogramDataProto;
+	histogramDataProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->histogramDataProtoBuf(histogramDataProto);
+#endif
+
+	int reqId = histogramDataProto.has_reqid() ? histogramDataProto.reqid() : NO_VALID_ID;
+	HistogramDataVector histogramData;
+
+	for (int i = 0; i < histogramDataProto.histogramdataentries_size(); ++i) {
+		const protobuf::HistogramDataEntry& histogramDataEntryProto = histogramDataProto.histogramdataentries(i);
+		HistogramEntry histogramEntry = EDecoderUtils::decodeHistogramDataEntry(histogramDataEntryProto);
+		histogramData.push_back(histogramEntry);
+	}
+
+	m_pEWrapper->histogramData(reqId, histogramData);
+
 	return ptr;
 }
 
@@ -2681,6 +2802,77 @@ const char* EDecoder::processHistoricalTicks(const char* ptr, const char* endPtr
     return ptr;
 }
 
+const char* EDecoder::processHistoricalTicksMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::HistoricalTicks historicalTicksProto;
+	historicalTicksProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->historicalTicksProtoBuf(historicalTicksProto);
+#endif
+
+	int reqId = historicalTicksProto.has_reqid() ? historicalTicksProto.reqid() : NO_VALID_ID;
+	std::vector<HistoricalTick> historicalTicks;
+	bool isDone = historicalTicksProto.has_isdone() ? historicalTicksProto.isdone() : false;
+
+	for (int i = 0; i < historicalTicksProto.historicalticks_size(); ++i) {
+		const protobuf::HistoricalTick& historicalTickProto = historicalTicksProto.historicalticks(i);
+		HistoricalTick historicalTick = EDecoderUtils::decodeHistoricalTick(historicalTickProto);
+		historicalTicks.push_back(historicalTick);
+	}
+
+	m_pEWrapper->historicalTicks(reqId, historicalTicks, isDone);
+
+	return ptr;
+}
+
+const char* EDecoder::processHistoricalTicksBidAskMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::HistoricalTicksBidAsk historicalTicksBidAskProto;
+	historicalTicksBidAskProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->historicalTicksBidAskProtoBuf(historicalTicksBidAskProto);
+#endif
+
+	int reqId = historicalTicksBidAskProto.has_reqid() ? historicalTicksBidAskProto.reqid() : NO_VALID_ID;
+	std::vector<HistoricalTickBidAsk> historicalTicksBidAsk;
+	bool done = historicalTicksBidAskProto.has_isdone() ? historicalTicksBidAskProto.isdone() : false;
+
+	for (int i = 0; i < historicalTicksBidAskProto.historicalticksbidask_size(); ++i) {
+		const protobuf::HistoricalTickBidAsk& historicalTickBidAskProto = historicalTicksBidAskProto.historicalticksbidask(i);
+		HistoricalTickBidAsk historicalTickBidAsk = EDecoderUtils::decodeHistoricalTickBidAsk(historicalTickBidAskProto);
+		historicalTicksBidAsk.push_back(historicalTickBidAsk);
+	}
+
+	m_pEWrapper->historicalTicksBidAsk(reqId, historicalTicksBidAsk, done);
+
+	return ptr;
+}
+
+const char* EDecoder::processHistoricalTicksLastMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::HistoricalTicksLast historicalTicksLastProto;
+	historicalTicksLastProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->historicalTicksLastProtoBuf(historicalTicksLastProto);
+#endif
+
+	int reqId = historicalTicksLastProto.has_reqid() ? historicalTicksLastProto.reqid() : NO_VALID_ID;
+	std::vector<HistoricalTickLast> historicalTicksLast;
+	bool done = historicalTicksLastProto.has_isdone() ? historicalTicksLastProto.isdone() : false;
+
+	for (int i = 0; i < historicalTicksLastProto.historicaltickslast_size(); ++i) {
+		const protobuf::HistoricalTickLast& historicalTickLastProto = historicalTicksLastProto.historicaltickslast(i);
+		HistoricalTickLast historicalTickLast = EDecoderUtils::decodeHistoricalTickLast(historicalTickLastProto);
+		historicalTicksLast.push_back(historicalTickLast);
+	}
+
+	m_pEWrapper->historicalTicksLast(reqId, historicalTicksLast, done);
+
+	return ptr;
+}
 
 const char* EDecoder::decodeTick(HistoricalTick& tick, const char* ptr, const char* endPtr) {
     int nope;
@@ -2803,6 +2995,51 @@ const char* EDecoder::processTickByTickDataMsg(const char* ptr, const char* endP
     }
 
     return ptr;
+}
+
+const char* EDecoder::processTickByTickMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::TickByTickData tickByTickDataProto;
+	tickByTickDataProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->tickByTickDataProtoBuf(tickByTickDataProto);
+#endif
+
+	int reqId = tickByTickDataProto.has_reqid() ? tickByTickDataProto.reqid() : NO_VALID_ID;
+	int tickType = tickByTickDataProto.has_ticktype() ? tickByTickDataProto.ticktype() : 0;
+
+	switch (tickType) {
+	case 0: // None
+		break;
+	case 1: // Last
+	case 2: // AllLast
+		if (tickByTickDataProto.has_historicalticklast()) {
+			HistoricalTickLast historicalTickLast = EDecoderUtils::decodeHistoricalTickLast(tickByTickDataProto.historicalticklast());
+			m_pEWrapper->tickByTickAllLast(reqId, tickType, historicalTickLast.time, historicalTickLast.price,
+				historicalTickLast.size, historicalTickLast.tickAttribLast,
+				historicalTickLast.exchange, historicalTickLast.specialConditions);
+		}
+		break;
+
+	case 3: // BidAsk
+		if (tickByTickDataProto.has_historicaltickbidask()) {
+			HistoricalTickBidAsk historicalTickBidAsk = EDecoderUtils::decodeHistoricalTickBidAsk(tickByTickDataProto.historicaltickbidask());
+			m_pEWrapper->tickByTickBidAsk(reqId, historicalTickBidAsk.time, historicalTickBidAsk.priceBid,
+				historicalTickBidAsk.priceAsk, historicalTickBidAsk.sizeBid,
+				historicalTickBidAsk.sizeAsk, historicalTickBidAsk.tickAttribBidAsk);
+		}
+		break;
+
+	case 4: // MidPoint
+		if (tickByTickDataProto.has_historicaltickmidpoint()) {
+			HistoricalTick historicalTick = EDecoderUtils::decodeHistoricalTick(tickByTickDataProto.historicaltickmidpoint());
+			m_pEWrapper->tickByTickMidPoint(reqId, historicalTick.time, historicalTick.price);
+		}
+		break;
+	}
+
+	return ptr;
 }
 
 const char* EDecoder::processOrderBoundMsg(const char* ptr, const char* endPtr) {
@@ -3217,6 +3454,46 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 
 			case ACCOUNT_UPDATE_MULTI_END:
 				ptr = processAccountUpdateMultiEndMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case HISTORICAL_DATA:
+				ptr = processHistoricalDataMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case HISTORICAL_DATA_UPDATE:
+				ptr = processHistoricalDataUpdateMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case HISTORICAL_DATA_END:
+				ptr = processHistoricalDataEndMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case REAL_TIME_BARS:
+				ptr = processRealTimeBarsMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case HEAD_TIMESTAMP:
+				ptr = processHeadTimestampMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case HISTOGRAM_DATA:
+				ptr = processHistogramDataMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case HISTORICAL_TICKS:
+				ptr = processHistoricalTicksMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case HISTORICAL_TICKS_BID_ASK:
+				ptr = processHistoricalTicksBidAskMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case HISTORICAL_TICKS_LAST:
+				ptr = processHistoricalTicksLastMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case TICK_BY_TICK:
+				ptr = processTickByTickMsgProtoBuf(ptr, endPtr);
 				break;
 
 			default:

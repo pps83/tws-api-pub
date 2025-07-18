@@ -241,5 +241,15 @@ namespace IBApi
         public virtual void positionMultiEndProtoBuf(protobuf.PositionMultiEnd positionMultiEndProto) { }
         public virtual void accountUpdateMultiProtoBuf(protobuf.AccountUpdateMulti accountUpdateMultiProto) { }
         public virtual void accountUpdateMultiEndProtoBuf(protobuf.AccountUpdateMultiEnd accountUpdateMultiEndProto) { }
+        public virtual void historicalDataProtoBuf(protobuf.HistoricalData historicalDataProto) { }
+        public virtual void historicalDataUpdateProtoBuf(protobuf.HistoricalDataUpdate historicalDataUpdateProto) { }
+        public virtual void historicalDataEndProtoBuf(protobuf.HistoricalDataEnd historicalDataEndProto) { }
+        public virtual void realTimeBarTickProtoBuf(protobuf.RealTimeBarTick realTimeBarTickProto) { }
+        public virtual void headTimestampProtoBuf(protobuf.HeadTimestamp headTimestampProto) { }
+        public virtual void histogramDataProtoBuf(protobuf.HistogramData histogramDataProto) { }
+        public virtual void historicalTicksProtoBuf(protobuf.HistoricalTicks historicalTicksProto) { }
+        public virtual void historicalTicksBidAskProtoBuf(protobuf.HistoricalTicksBidAsk historicalTicksBidAskProto) { }
+        public virtual void historicalTicksLastProtoBuf(protobuf.HistoricalTicksLast historicalTicksLastProto) { }
+        public virtual void tickByTickDataProtoBuf(protobuf.TickByTickData tickByTickDataProto) { }
     }
 }

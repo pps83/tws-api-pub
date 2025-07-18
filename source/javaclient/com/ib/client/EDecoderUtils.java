@@ -15,6 +15,11 @@ import com.ib.client.protobuf.ContractDetailsProto;
 import com.ib.client.protobuf.ContractProto;
 import com.ib.client.protobuf.DeltaNeutralContractProto;
 import com.ib.client.protobuf.ExecutionProto;
+import com.ib.client.protobuf.HistogramDataEntryProto;
+import com.ib.client.protobuf.HistoricalDataBarProto;
+import com.ib.client.protobuf.HistoricalTickBidAskProto;
+import com.ib.client.protobuf.HistoricalTickLastProto;
+import com.ib.client.protobuf.HistoricalTickProto;
 import com.ib.client.protobuf.IneligibilityReasonProto;
 import com.ib.client.protobuf.OrderAllocationProto;
 import com.ib.client.protobuf.OrderConditionProto;
@@ -559,5 +564,65 @@ public class EDecoderUtils {
                 contract.timeZoneId(split[2]);
             }
         }
+    }
+    
+    public static HistoricalTick decodeHistoricalTick(HistoricalTickProto.HistoricalTick historicalTickProto) {
+        long time = historicalTickProto.hasTime() ? historicalTickProto.getTime() : 0;
+        double price = historicalTickProto.hasPrice() ? historicalTickProto.getPrice() : 0;
+        Decimal size = historicalTickProto.hasSize() ? Util.stringToDecimal(historicalTickProto.getSize()) : Decimal.INVALID;
+        return new HistoricalTick(time, price, size);
+    }
+
+    public static HistoricalTickBidAsk decodeHistoricalTickBidAsk(HistoricalTickBidAskProto.HistoricalTickBidAsk historicalTickBidAskProto) {
+        long time = historicalTickBidAskProto.hasTime() ? historicalTickBidAskProto.getTime() : 0;
+
+        TickAttribBidAsk tickAttribBidAsk = new TickAttribBidAsk();
+        if (historicalTickBidAskProto.hasTickAttribBidAsk()) {
+            tickAttribBidAsk.askPastHigh(historicalTickBidAskProto.getTickAttribBidAsk().hasAskPastHigh() ? historicalTickBidAskProto.getTickAttribBidAsk().getAskPastHigh() : false);
+            tickAttribBidAsk.bidPastLow(historicalTickBidAskProto.getTickAttribBidAsk().hasBidPastLow() ? historicalTickBidAskProto.getTickAttribBidAsk().getBidPastLow() : false);
+        }
+
+        double priceBid = historicalTickBidAskProto.hasPriceBid() ? historicalTickBidAskProto.getPriceBid() : 0;
+        double priceAsk = historicalTickBidAskProto.hasPriceAsk() ? historicalTickBidAskProto.getPriceAsk() : 0;
+        Decimal sizeBid = historicalTickBidAskProto.hasSizeBid() ? Util.stringToDecimal(historicalTickBidAskProto.getSizeBid()) : Decimal.INVALID;
+        Decimal sizeAsk = historicalTickBidAskProto.hasSizeAsk() ? Util.stringToDecimal(historicalTickBidAskProto.getSizeAsk()) : Decimal.INVALID;
+        
+        return new HistoricalTickBidAsk(time, tickAttribBidAsk, priceBid, priceAsk, sizeBid, sizeAsk);
+    }
+
+    public static HistoricalTickLast decodeHistoricalTickLast(HistoricalTickLastProto.HistoricalTickLast historicalTickLastProto) {
+        long time = historicalTickLastProto.hasTime() ? historicalTickLastProto.getTime() : 0;
+
+        TickAttribLast tickAttribLast = new TickAttribLast();
+        if (historicalTickLastProto.hasTickAttribLast()) {
+            tickAttribLast.pastLimit(historicalTickLastProto.getTickAttribLast().hasPastLimit() ? historicalTickLastProto.getTickAttribLast().getPastLimit() : false);
+            tickAttribLast.unreported(historicalTickLastProto.getTickAttribLast().hasUnreported() ? historicalTickLastProto.getTickAttribLast().getUnreported() : false);
+        }
+
+        double price = historicalTickLastProto.hasPrice() ? historicalTickLastProto.getPrice() : 0;
+        Decimal size = historicalTickLastProto.hasSize() ? Util.stringToDecimal(historicalTickLastProto.getSize()) : Decimal.INVALID;
+        String exchange = historicalTickLastProto.hasExchange() ? historicalTickLastProto.getExchange() : "";
+        String specialConditions = historicalTickLastProto.hasSpecialConditions() ? historicalTickLastProto.getSpecialConditions() : "";
+        
+        return new HistoricalTickLast(time, tickAttribLast, price, size, exchange, specialConditions);
+    }
+
+    public static HistogramEntry decodeHistogramDataEntry(HistogramDataEntryProto.HistogramDataEntry histogramDataEntryProto) {
+        double price = histogramDataEntryProto.hasPrice() ? histogramDataEntryProto.getPrice() : 0;
+        Decimal size = histogramDataEntryProto.hasSize() ? Util.stringToDecimal(histogramDataEntryProto.getSize()) : Decimal.INVALID;
+        return new HistogramEntry(price, size);
+    }
+
+    public static Bar decodeHistoricalDataBar(HistoricalDataBarProto.HistoricalDataBar historicalDataBarProto) {
+        String date = historicalDataBarProto.hasDate() ? historicalDataBarProto.getDate() : "";
+        double open = historicalDataBarProto.hasOpen() ? historicalDataBarProto.getOpen() : 0;
+        double high = historicalDataBarProto.hasHigh() ? historicalDataBarProto.getHigh() : 0;
+        double low = historicalDataBarProto.hasLow() ? historicalDataBarProto.getLow() : 0;
+        double close = historicalDataBarProto.hasClose() ? historicalDataBarProto.getClose() : 0;
+        Decimal volume = historicalDataBarProto.hasVolume() ? Util.stringToDecimal(historicalDataBarProto.getVolume()) : Decimal.INVALID;
+        int count = historicalDataBarProto.hasBarCount() ? historicalDataBarProto.getBarCount() : -1;
+        Decimal WAP = historicalDataBarProto.hasWAP() ? Util.stringToDecimal(historicalDataBarProto.getWAP()) : Decimal.INVALID;
+        
+        return new Bar(date, open, high, low, close, volume, count, WAP);
     }
 }

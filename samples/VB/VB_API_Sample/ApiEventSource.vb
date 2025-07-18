@@ -1180,6 +1180,86 @@ Friend Class ApiEventSource
                                                                      })
                          End Sub)
     End Sub
+
+    Public Sub EWrapper_historicalDataProtoBuf(historicalDataProto As IBApi.protobuf.HistoricalData) Implements IBApi.EWrapper.historicalDataProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent HistoricalDataProtoBuf(Me, New HistoricalDataProtoBufEventArgs With {
+                                                                     .historicalDataProto = historicalDataProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_historicalDataUpdateProtoBuf(historicalDataUpdateProto As IBApi.protobuf.HistoricalDataUpdate) Implements IBApi.EWrapper.historicalDataUpdateProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent HistoricalDataUpdateProtoBuf(Me, New HistoricalDataUpdateProtoBufEventArgs With {
+                                                                     .historicalDataUpdateProto = historicalDataUpdateProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_historicalDataEndProtoBuf(historicalDataEndProto As IBApi.protobuf.HistoricalDataEnd) Implements IBApi.EWrapper.historicalDataEndProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent HistoricalDataEndProtoBuf(Me, New HistoricalDataEndProtoBufEventArgs With {
+                                                                     .historicalDataEndProto = historicalDataEndProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_realTimeBarTickProtoBuf(realTimeBarTickProto As IBApi.protobuf.RealTimeBarTick) Implements IBApi.EWrapper.realTimeBarTickProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent RealTimeBarTickProtoBuf(Me, New RealTimeBarTickProtoBufEventArgs With {
+                                                                     .realTimeBarTickProto = realTimeBarTickProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_headTimestampProtoBuf(headTimestampProto As IBApi.protobuf.HeadTimestamp) Implements IBApi.EWrapper.headTimestampProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent HeadTimestampProtoBuf(Me, New HeadTimestampProtoBufEventArgs With {
+                                                                     .headTimestampProto = headTimestampProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_histogramDataProtoBuf(histogramDataProto As IBApi.protobuf.HistogramData) Implements IBApi.EWrapper.histogramDataProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent HistogramDataProtoBuf(Me, New HistogramDataProtoBufEventArgs With {
+                                                                     .histogramDataProto = histogramDataProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_historicalTicksProtoBuf(historicalTicksProto As IBApi.protobuf.HistoricalTicks) Implements IBApi.EWrapper.historicalTicksProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent HistoricalTicksProtoBuf(Me, New HistoricalTicksProtoBufEventArgs With {
+                                                                     .historicalTicksProto = historicalTicksProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_historicalTicksBidAskProtoBuf(historicalTicksBidAskProto As IBApi.protobuf.HistoricalTicksBidAsk) Implements IBApi.EWrapper.historicalTicksBidAskProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent HistoricalTicksBidAskProtoBuf(Me, New HistoricalTicksBidAskProtoBufEventArgs With {
+                                                                     .historicalTicksBidAskProto = historicalTicksBidAskProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_historicalTicksLastProtoBuf(historicalTicksLastProto As IBApi.protobuf.HistoricalTicksLast) Implements IBApi.EWrapper.historicalTicksLastProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent HistoricalTicksLastProtoBuf(Me, New HistoricalTicksLastProtoBufEventArgs With {
+                                                                     .historicalTicksLastProto = historicalTicksLastProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_tickByTickDataProtoBuf(tickByTickDataProto As IBApi.protobuf.TickByTickData) Implements IBApi.EWrapper.tickByTickDataProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent TickByTickDataProtoBuf(Me, New TickByTickDataProtoBufEventArgs With {
+                                                                     .tickByTickDataProto = tickByTickDataProto
+                                                                     })
+                         End Sub)
+    End Sub
     '! [protobuf]
 
 #End Region
@@ -1307,6 +1387,16 @@ Friend Class ApiEventSource
     Event PositionMultiEndProtoBuf(sender As Object, e As PositionMultiEndProtoBufEventArgs)
     Event AccountUpdateMultiProtoBuf(sender As Object, e As AccountUpdateMultiProtoBufEventArgs)
     Event AccountUpdateMultiEndProtoBuf(sender As Object, e As AccountUpdateMultiEndProtoBufEventArgs)
+    Event HistoricalDataProtoBuf(sender As Object, e As HistoricalDataProtoBufEventArgs)
+    Event HistoricalDataUpdateProtoBuf(sender As Object, e As HistoricalDataUpdateProtoBufEventArgs)
+    Event HistoricalDataEndProtoBuf(sender As Object, e As HistoricalDataEndProtoBufEventArgs)
+    Event RealTimeBarTickProtoBuf(sender As Object, e As RealTimeBarTickProtoBufEventArgs)
+    Event HeadTimestampProtoBuf(sender As Object, e As HeadTimestampProtoBufEventArgs)
+    Event HistogramDataProtoBuf(sender As Object, e As HistogramDataProtoBufEventArgs)
+    Event HistoricalTicksProtoBuf(sender As Object, e As HistoricalTicksProtoBufEventArgs)
+    Event HistoricalTicksBidAskProtoBuf(sender As Object, e As HistoricalTicksBidAskProtoBufEventArgs)
+    Event HistoricalTicksLastProtoBuf(sender As Object, e As HistoricalTicksLastProtoBufEventArgs)
+    Event TickByTickDataProtoBuf(sender As Object, e As TickByTickDataProtoBufEventArgs)
 #End Region
 
 End Class

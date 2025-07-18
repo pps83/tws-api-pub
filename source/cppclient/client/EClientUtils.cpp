@@ -618,3 +618,131 @@ protobuf::CancelAccountUpdatesMulti EClientUtils::createCancelAccountUpdatesMult
     if (Utils::isValidValue(reqId)) cancelAccountUpdatesMultiProto.set_reqid(reqId);
     return cancelAccountUpdatesMultiProto;
 }
+
+protobuf::HistoricalDataRequest EClientUtils::createHistoricalDataRequestProto(int reqId, const Contract& contract, const std::string& endDateTime, const std::string& duration, 
+    const std::string& barSizeSetting, const std::string& whatToShow, bool useRTH, int formatDate, bool keepUpToDate, const TagValueListSPtr& chartOptionsList) {
+
+    protobuf::HistoricalDataRequest historicalDataRequestProto;
+    if (Utils::isValidValue(reqId)) historicalDataRequestProto.set_reqid(reqId);
+    Order order;
+    historicalDataRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    if (!Utils::stringIsEmpty(endDateTime)) historicalDataRequestProto.set_enddatetime(endDateTime);
+    if (!Utils::stringIsEmpty(duration)) historicalDataRequestProto.set_duration(duration);
+    if (!Utils::stringIsEmpty(barSizeSetting)) historicalDataRequestProto.set_barsizesetting(barSizeSetting);
+    if (!Utils::stringIsEmpty(whatToShow)) historicalDataRequestProto.set_whattoshow(whatToShow);
+    if (useRTH) historicalDataRequestProto.set_userth(useRTH);
+    if (Utils::isValidValue(formatDate)) historicalDataRequestProto.set_formatdate(formatDate);
+    if (keepUpToDate) historicalDataRequestProto.set_keepuptodate(keepUpToDate);
+
+    std::map<std::string, std::string> chartOptionsMap = createStringStringMap(chartOptionsList);
+    for (std::pair<std::string, std::string> chartOption : chartOptionsMap) {
+        (*historicalDataRequestProto.mutable_chartoptions())[chartOption.first] = chartOption.second;
+    }
+
+    return historicalDataRequestProto;
+}
+
+protobuf::RealTimeBarsRequest EClientUtils::createRealTimeBarsRequestProto(int reqId, const Contract& contract, int barSize, const std::string& whatToShow, bool useRTH, 
+    const TagValueListSPtr& realTimeBarsOptionsList) {
+
+    protobuf::RealTimeBarsRequest realTimeBarsRequestProto;
+    if (Utils::isValidValue(reqId)) realTimeBarsRequestProto.set_reqid(reqId);
+    Order order;
+    realTimeBarsRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    if (Utils::isValidValue(barSize)) realTimeBarsRequestProto.set_barsize(barSize);
+    if (!Utils::stringIsEmpty(whatToShow)) realTimeBarsRequestProto.set_whattoshow(whatToShow);
+    if (useRTH) realTimeBarsRequestProto.set_userth(useRTH);
+
+    std::map<std::string, std::string> realTimeBarsOptionsMap = createStringStringMap(realTimeBarsOptionsList);
+    for (std::pair<std::string, std::string> realTimeBarsOption : realTimeBarsOptionsMap) {
+        (*realTimeBarsRequestProto.mutable_realtimebarsoptions())[realTimeBarsOption.first] = realTimeBarsOption.second;
+    }
+
+    return realTimeBarsRequestProto;
+}
+
+protobuf::HeadTimestampRequest EClientUtils::createHeadTimestampRequestProto(int reqId, const Contract& contract, const std::string& whatToShow, bool useRTH, int formatDate) {
+    protobuf::HeadTimestampRequest headTimestampRequestProto;
+    if (Utils::isValidValue(reqId)) headTimestampRequestProto.set_reqid(reqId);
+    Order order;
+    headTimestampRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    if (!Utils::stringIsEmpty(whatToShow)) headTimestampRequestProto.set_whattoshow(whatToShow);
+    if (useRTH) headTimestampRequestProto.set_userth(useRTH);
+    if (Utils::isValidValue(formatDate)) headTimestampRequestProto.set_formatdate(formatDate);
+    return headTimestampRequestProto;
+}
+
+protobuf::HistogramDataRequest EClientUtils::createHistogramDataRequestProto(int reqId, const Contract& contract, bool useRTH, const std::string& timePeriod) {
+    protobuf::HistogramDataRequest histogramDataRequestProto;
+    if (Utils::isValidValue(reqId)) histogramDataRequestProto.set_reqid(reqId);
+    Order order;
+    histogramDataRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+
+    if (useRTH) histogramDataRequestProto.set_userth(useRTH);
+    if (!Utils::stringIsEmpty(timePeriod)) histogramDataRequestProto.set_timeperiod(timePeriod);
+
+    return histogramDataRequestProto;
+}
+
+protobuf::HistoricalTicksRequest EClientUtils::createHistoricalTicksRequestProto(int reqId, const Contract& contract, const std::string& startDateTime, 
+    const std::string& endDateTime, int numberOfTicks, const std::string& whatToShow, bool useRTH, bool ignoreSize, const TagValueListSPtr& miscOptionsList) {
+
+    protobuf::HistoricalTicksRequest historicalTicksRequestProto;
+    if (Utils::isValidValue(reqId)) historicalTicksRequestProto.set_reqid(reqId);
+    Order order;
+    historicalTicksRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    if (!Utils::stringIsEmpty(startDateTime)) historicalTicksRequestProto.set_startdatetime(startDateTime);
+    if (!Utils::stringIsEmpty(endDateTime)) historicalTicksRequestProto.set_enddatetime(endDateTime);
+    if (Utils::isValidValue(numberOfTicks)) historicalTicksRequestProto.set_numberofticks(numberOfTicks);
+    if (!Utils::stringIsEmpty(whatToShow)) historicalTicksRequestProto.set_whattoshow(whatToShow);
+    if (useRTH) historicalTicksRequestProto.set_userth(useRTH);
+    if (ignoreSize) historicalTicksRequestProto.set_ignoresize(ignoreSize);
+
+    std::map<std::string, std::string> miscOptionsMap = createStringStringMap(miscOptionsList);
+    for (std::pair<std::string, std::string> miscOption : miscOptionsMap) {
+        (*historicalTicksRequestProto.mutable_miscoptions())[miscOption.first] = miscOption.second;
+    }
+
+    return historicalTicksRequestProto;
+}
+
+protobuf::TickByTickRequest EClientUtils::createTickByTickRequestProto(int reqId, const Contract& contract, const std::string& tickType, int numberOfTicks, bool ignoreSize) {
+    protobuf::TickByTickRequest tickByTickRequestProto;
+    if (Utils::isValidValue(reqId)) tickByTickRequestProto.set_reqid(reqId);
+    Order order;
+    tickByTickRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    if (!Utils::stringIsEmpty(tickType)) tickByTickRequestProto.set_ticktype(tickType);
+    if (Utils::isValidValue(numberOfTicks)) tickByTickRequestProto.set_numberofticks(numberOfTicks);
+    if (ignoreSize) tickByTickRequestProto.set_ignoresize(ignoreSize);
+    return tickByTickRequestProto;
+}
+
+protobuf::CancelHistoricalData EClientUtils::createCancelHistoricalDataProto(int reqId) {
+    protobuf::CancelHistoricalData cancelHistoricalDataProto;
+    if (Utils::isValidValue(reqId)) cancelHistoricalDataProto.set_reqid(reqId);
+    return cancelHistoricalDataProto;
+}
+
+protobuf::CancelRealTimeBars EClientUtils::createCancelRealTimeBarsProto(int reqId) {
+    protobuf::CancelRealTimeBars cancelRealTimeBarsProto;
+    if (Utils::isValidValue(reqId)) cancelRealTimeBarsProto.set_reqid(reqId);
+    return cancelRealTimeBarsProto;
+}
+
+protobuf::CancelHeadTimestamp EClientUtils::createCancelHeadTimestampProto(int reqId) {
+    protobuf::CancelHeadTimestamp cancelHeadTimestampProto;
+    if (Utils::isValidValue(reqId)) cancelHeadTimestampProto.set_reqid(reqId);
+    return cancelHeadTimestampProto;
+}
+
+protobuf::CancelHistogramData EClientUtils::createCancelHistogramDataProto(int reqId) {
+    protobuf::CancelHistogramData cancelHistogramDataProto;
+    if (Utils::isValidValue(reqId)) cancelHistogramDataProto.set_reqid(reqId);
+    return cancelHistogramDataProto;
+}
+
+protobuf::CancelTickByTick EClientUtils::createCancelTickByTickProto(int reqId) {
+    protobuf::CancelTickByTick cancelTickByTickProto;
+    if (Utils::isValidValue(reqId)) cancelTickByTickProto.set_reqid(reqId);
+    return cancelTickByTickProto;
+}

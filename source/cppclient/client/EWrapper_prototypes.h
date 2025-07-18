@@ -148,6 +148,16 @@ virtual void positionMultiProtoBuf(const protobuf::PositionMulti& positionMultiP
 virtual void positionMultiEndProtoBuf(const protobuf::PositionMultiEnd& positionMultiEndProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void accountUpdateMultiProtoBuf(const protobuf::AccountUpdateMulti& accountUpdateMultiProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void accountUpdateMultiEndProtoBuf(const protobuf::AccountUpdateMultiEnd& accountUpdateMultiEndProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void historicalDataProtoBuf(const protobuf::HistoricalData& historicalDataProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void historicalDataUpdateProtoBuf(const protobuf::HistoricalDataUpdate& historicalDataUpdateProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void historicalDataEndProtoBuf(const protobuf::HistoricalDataEnd& historicalDataEndProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void realTimeBarTickProtoBuf(const protobuf::RealTimeBarTick& realTimeBarTickProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void headTimestampProtoBuf(const protobuf::HeadTimestamp& headTimestampProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void histogramDataProtoBuf(const protobuf::HistogramData& histogramDataProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void historicalTicksProtoBuf(const protobuf::HistoricalTicks& historicalTicksProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void historicalTicksBidAskProtoBuf(const protobuf::HistoricalTicksBidAsk& historicalTicksBidAskProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void historicalTicksLastProtoBuf(const protobuf::HistoricalTicksLast& historicalTicksLastProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void tickByTickDataProtoBuf(const protobuf::TickByTickData& tickByTickDataProto) EWRAPPER_VIRTUAL_IMPL;
 #endif
 
 #undef EWRAPPER_VIRTUAL_IMPL

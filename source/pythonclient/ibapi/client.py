@@ -169,6 +169,9 @@ from ibapi.client_utils import createMarketDataRequestProto, createMarketDepthRe
 from ibapi.client_utils import createAccountSummaryRequestProto, createCancelAccountSummaryRequestProto, createManagedAccountsRequestProto
 from ibapi.client_utils import createAccountDataRequestProto, createPositionsRequestProto, createCancelPositionsRequestProto
 from ibapi.client_utils import createPositionsMultiRequestProto, createCancelPositionsMultiRequestProto, createAccountUpdatesMultiRequestProto, createCancelAccountUpdatesMultiRequestProto
+from ibapi.client_utils import createHistoricalDataRequestProto, createCancelHistoricalDataProto, createRealTimeBarsRequestProto, createCancelRealTimeBarsProto
+from ibapi.client_utils import createHeadTimestampRequestProto, createCancelHeadTimestampProto, createHistogramDataRequestProto, createCancelHistogramDataProto
+from ibapi.client_utils import createHistoricalTicksRequestProto, createTickByTickRequestProto, createCancelTickByTickProto
 
 from ibapi.protobuf.ComboLeg_pb2 import ComboLeg as ComboLegProto
 from ibapi.protobuf.ExecutionFilter_pb2 import ExecutionFilter as ExecutionFilterProto
@@ -196,6 +199,17 @@ from ibapi.protobuf.PositionsMultiRequest_pb2 import PositionsMultiRequest as Po
 from ibapi.protobuf.CancelPositionsMulti_pb2 import CancelPositionsMulti as CancelPositionsMultiProto
 from ibapi.protobuf.AccountUpdatesMultiRequest_pb2 import AccountUpdatesMultiRequest as AccountUpdatesMultiRequestProto
 from ibapi.protobuf.CancelAccountUpdatesMulti_pb2 import CancelAccountUpdatesMulti as CancelAccountUpdatesMultiProto
+from ibapi.protobuf.HistoricalDataRequest_pb2 import HistoricalDataRequest as HistoricalDataRequestProto
+from ibapi.protobuf.RealTimeBarsRequest_pb2 import RealTimeBarsRequest as RealTimeBarsRequestProto
+from ibapi.protobuf.HeadTimestampRequest_pb2 import HeadTimestampRequest as HeadTimestampRequestProto
+from ibapi.protobuf.HistogramDataRequest_pb2 import HistogramDataRequest as HistogramDataRequestProto
+from ibapi.protobuf.HistoricalTicksRequest_pb2 import HistoricalTicksRequest as HistoricalTicksRequestProto
+from ibapi.protobuf.TickByTickRequest_pb2 import TickByTickRequest as TickByTickRequestProto
+from ibapi.protobuf.CancelHistoricalData_pb2 import CancelHistoricalData as CancelHistoricalDataProto
+from ibapi.protobuf.CancelRealTimeBars_pb2 import CancelRealTimeBars as CancelRealTimeBarsProto
+from ibapi.protobuf.CancelHeadTimestamp_pb2 import CancelHeadTimestamp as CancelHeadTimestampProto
+from ibapi.protobuf.CancelHistogramData_pb2 import CancelHistogramData as CancelHistogramDataProto
+from ibapi.protobuf.CancelTickByTick_pb2 import CancelTickByTick as CancelTickByTickProto
 
 # TODO: use pylint
 
@@ -940,6 +954,11 @@ class EClient(object):
         numberOfTicks: int,
         ignoreSize: bool,
     ):
+        if self.useProtoBuf(OUT.REQ_TICK_BY_TICK_DATA):
+            tickByTickRequestProto = createTickByTickRequestProto(reqId, contract, tickType, numberOfTicks, ignoreSize)
+            self.reqTickByTickDataProtoBuf(tickByTickRequestProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -994,7 +1013,36 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQTICKBYTICKDATA.code(), FAIL_SEND_REQTICKBYTICKDATA.msg() + str(ex))
             return
 
+    def reqTickByTickDataProtoBuf(self, tickByTickRequestProto: TickByTickRequestProto):
+        if tickByTickRequestProto is None:
+            return
+        
+        self.logRequest(current_fn_name(), vars())
+    
+        reqId = tickByTickRequestProto.reqId if tickByTickRequestProto.HasField('reqId') else NO_VALID_ID
+    
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+        
+        try:
+            serializedString = tickByTickRequestProto.SerializeToString()
+        
+            self.sendMsgProtoBuf(OUT.REQ_TICK_BY_TICK_DATA + PROTOBUF_MSG_ID, serializedString)
+        
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQTICKBYTICKDATA.code(), FAIL_SEND_REQTICKBYTICKDATA.msg() + str(ex))
+            return
+
     def cancelTickByTickData(self, reqId: int):
+        if self.useProtoBuf(OUT.CANCEL_TICK_BY_TICK_DATA):
+            cancelTickByTickProto = createCancelTickByTickProto(reqId)
+            self.cancelTickByTickProtoBuf(cancelTickByTickProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -1013,6 +1061,27 @@ class EClient(object):
         try:
             msg = make_field(reqId)
             self.sendMsg(OUT.CANCEL_TICK_BY_TICK_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCELTICKBYTICKDATA.code(), FAIL_SEND_CANCELTICKBYTICKDATA.msg() + str(ex))
+            return
+
+    def cancelTickByTickProtoBuf(self, cancelTickByTickProto: CancelTickByTickProto):
+        if cancelTickByTickProto is None:
+            return
+        
+        self.logRequest(current_fn_name(), vars())
+    
+        reqId = cancelTickByTickProto.reqId if cancelTickByTickProto.HasField('reqId') else NO_VALID_ID
+    
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+        
+        try:
+            serializedString = cancelTickByTickProto.SerializeToString()
+        
+            self.sendMsgProtoBuf(OUT.CANCEL_TICK_BY_TICK_DATA + PROTOBUF_MSG_ID, serializedString)
+        
         except Exception as ex:
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCELTICKBYTICKDATA.code(), FAIL_SEND_CANCELTICKBYTICKDATA.msg() + str(ex))
             return
@@ -4194,6 +4263,11 @@ class EClient(object):
                 1/1/1970 GMT.
         chartOptions:TagValueList - For internal use only. Use default value XYZ."""
 
+        if self.useProtoBuf(OUT.REQ_HISTORICAL_DATA):
+            historicalDataRequestProto = createHistoricalDataRequestProto(reqId, contract, endDateTime, durationStr, barSizeSetting, whatToShow, useRTH != 0, formatDate, keepUpToDate, chartOptions)
+            self.reqHistoricalDataProtoBuf(historicalDataRequestProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -4306,12 +4380,41 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQHISTDATA.code(), FAIL_SEND_REQHISTDATA.msg() + str(ex))
             return
 
+    def reqHistoricalDataProtoBuf(self, historicalDataRequestProto: HistoricalDataRequestProto):
+        if historicalDataRequestProto is None:
+            return
+        
+        self.logRequest(current_fn_name(), vars())
+    
+        reqId = historicalDataRequestProto.reqId if historicalDataRequestProto.HasField('reqId') else NO_VALID_ID
+    
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+        
+        try:
+            serializedString = historicalDataRequestProto.SerializeToString()
+        
+            self.sendMsgProtoBuf(OUT.REQ_HISTORICAL_DATA + PROTOBUF_MSG_ID, serializedString)
+        
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQHISTDATA.code(), FAIL_SEND_REQHISTDATA.msg() + str(ex))
+            return
+
     def cancelHistoricalData(self, reqId: TickerId):
         """Used if an internet disconnect has occurred or the results of a query
         are otherwise delayed and the application is no longer interested in receiving
         the data.
 
         reqId:TickerId - The ticker ID. Must be a unique value."""
+
+        if self.useProtoBuf(OUT.CANCEL_HISTORICAL_DATA):
+            cancelHistoricalDataProto = createCancelHistoricalDataProto(reqId)
+            self.cancelHistoricalDataProtoBuf(cancelHistoricalDataProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -4331,6 +4434,27 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANHISTDATA.code(), FAIL_SEND_CANHISTDATA.msg() + str(ex))
             return
 
+    def cancelHistoricalDataProtoBuf(self, cancelHistoricalDataProto: CancelHistoricalDataProto):
+        if cancelHistoricalDataProto is None:
+            return
+        
+        self.logRequest(current_fn_name(), vars())
+    
+        reqId = cancelHistoricalDataProto.reqId if cancelHistoricalDataProto.HasField('reqId') else NO_VALID_ID
+    
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+        
+        try:
+            serializedString = cancelHistoricalDataProto.SerializeToString()
+        
+            self.sendMsgProtoBuf(OUT.CANCEL_HISTORICAL_DATA + PROTOBUF_MSG_ID, serializedString)
+        
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANHISTDATA.code(), FAIL_SEND_CANHISTDATA.msg() + str(ex))
+            return
+
     # Note that formatData parameter affects intraday bars only
     # 1-day bars always return with date in YYYYMMDD format
 
@@ -4342,6 +4466,11 @@ class EClient(object):
         useRTH: int,
         formatDate: int,
     ):
+        if self.useProtoBuf(OUT.REQ_HEAD_TIMESTAMP):
+            headTimestampRequestProto = createHeadTimestampRequestProto(reqId, contract, whatToShow, useRTH != 0, formatDate)
+            self.reqHeadTimestampProtoBuf(headTimestampRequestProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -4389,7 +4518,36 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQHEADTIMESTAMP.code(), FAIL_SEND_REQHEADTIMESTAMP.msg() + str(ex))
             return
 
+    def reqHeadTimestampProtoBuf(self, headTimestampRequestProto: HeadTimestampRequestProto):
+        if headTimestampRequestProto is None:
+            return
+        
+        self.logRequest(current_fn_name(), vars())
+    
+        reqId = headTimestampRequestProto.reqId if headTimestampRequestProto.HasField('reqId') else NO_VALID_ID
+    
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+        
+        try:
+            serializedString = headTimestampRequestProto.SerializeToString()
+        
+            self.sendMsgProtoBuf(OUT.REQ_HEAD_TIMESTAMP + PROTOBUF_MSG_ID, serializedString)
+        
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQHEADTIMESTAMP.code(), FAIL_SEND_REQHEADTIMESTAMP.msg() + str(ex))
+            return
+
     def cancelHeadTimeStamp(self, reqId: TickerId):
+        if self.useProtoBuf(OUT.CANCEL_HEAD_TIMESTAMP):
+            cancelHeadTimestampProto = createCancelHeadTimestampProto(reqId)
+            self.cancelHeadTimestampProtoBuf(cancelHeadTimestampProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -4415,9 +4573,35 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_CANCELHEADTIMESTAMP.code(), FAIL_SEND_CANCELHEADTIMESTAMP.msg() + str(ex))
             return
 
+    def cancelHeadTimestampProtoBuf(self, cancelHeadTimestampProto: CancelHeadTimestampProto):
+        if cancelHeadTimestampProto is None:
+            return
+        
+        self.logRequest(current_fn_name(), vars())
+    
+        reqId = cancelHeadTimestampProto.reqId if cancelHeadTimestampProto.HasField('reqId') else NO_VALID_ID
+    
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+        
+        try:
+            serializedString = cancelHeadTimestampProto.SerializeToString()
+        
+            self.sendMsgProtoBuf(OUT.CANCEL_HEAD_TIMESTAMP + PROTOBUF_MSG_ID, serializedString)
+        
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCELHEADTIMESTAMP.code(), FAIL_SEND_CANCELHEADTIMESTAMP.msg() + str(ex))
+            return
+
     def reqHistogramData(
         self, tickerId: int, contract: Contract, useRTH: bool, timePeriod: str
     ):
+        if self.useProtoBuf(OUT.REQ_HISTOGRAM_DATA):
+            histogramDataRequestProto = createHistogramDataRequestProto(tickerId, contract, useRTH, timePeriod)
+            self.reqHistogramDataProtoBuf(histogramDataRequestProto )
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -4464,7 +4648,36 @@ class EClient(object):
             self.wrapper.error(tickerId, currentTimeMillis(), FAIL_SEND_REQHISTOGRAMDATA.code(), FAIL_SEND_REQHISTOGRAMDATA.msg() + str(ex))
             return
 
+    def reqHistogramDataProtoBuf(self, histogramDataRequestProto: HistogramDataRequestProto):
+        if histogramDataRequestProto is None:
+            return
+        
+        self.logRequest(current_fn_name(), vars())
+    
+        reqId = histogramDataRequestProto.reqId if histogramDataRequestProto.HasField('reqId') else NO_VALID_ID
+    
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+        
+        try:
+            serializedString = histogramDataRequestProto.SerializeToString()
+        
+            self.sendMsgProtoBuf(OUT.REQ_HISTOGRAM_DATA + PROTOBUF_MSG_ID, serializedString)
+        
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQHISTOGRAMDATA.code(), FAIL_SEND_REQHISTOGRAMDATA.msg() + str(ex))
+            return
+
     def cancelHistogramData(self, tickerId: int):
+        if self.useProtoBuf(OUT.CANCEL_HISTOGRAM_DATA):
+            cancelHistogramDataProto = createCancelHistogramDataProto(tickerId)
+            self.cancelHistogramDataProtoBuf(cancelHistogramDataProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -4488,6 +4701,27 @@ class EClient(object):
             self.wrapper.error(tickerId, currentTimeMillis(), FAIL_SEND_CANCELHISTOGRAMDATA.code(), FAIL_SEND_CANCELHISTOGRAMDATA.msg() + str(ex))
             return
 
+    def cancelHistogramDataProtoBuf(self, cancelHistogramDataProto: CancelHistogramDataProto):
+        if cancelHistogramDataProto is None:
+            return
+        
+        self.logRequest(current_fn_name(), vars())
+    
+        reqId = cancelHistogramDataProto.reqId if cancelHistogramDataProto.HasField('reqId') else NO_VALID_ID
+    
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+        
+        try:
+            serializedString = cancelHistogramDataProto.SerializeToString()
+        
+            self.sendMsgProtoBuf(OUT.CANCEL_HISTOGRAM_DATA + PROTOBUF_MSG_ID, serializedString)
+        
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCELHISTOGRAMDATA.code(), FAIL_SEND_CANCELHISTOGRAMDATA.msg() + str(ex))
+            return
+
     def reqHistoricalTicks(
         self,
         reqId: int,
@@ -4500,6 +4734,11 @@ class EClient(object):
         ignoreSize: bool,
         miscOptions: TagValueList,
     ):
+        if self.useProtoBuf(OUT.REQ_HISTORICAL_TICKS):
+            historicalTicksRequestProto = createHistoricalTicksRequestProto(reqId, contract, startDateTime, endDateTime, numberOfTicks, whatToShow, useRth != 0, ignoreSize, miscOptions)
+            self.reqHistoricalTicksProtoBuf(historicalTicksRequestProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -4551,6 +4790,30 @@ class EClient(object):
             msg = "".join(flds)
             self.sendMsg(OUT.REQ_HISTORICAL_TICKS, msg)
 
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQHISTORICALTICKS.code(), FAIL_SEND_REQHISTORICALTICKS.msg() + str(ex))
+            return
+
+    def reqHistoricalTicksProtoBuf(self, historicalTicksRequestProto: HistoricalTicksRequestProto):
+        if historicalTicksRequestProto is None:
+            return
+        
+        self.logRequest(current_fn_name(), vars())
+    
+        reqId = historicalTicksRequestProto.reqId if historicalTicksRequestProto.HasField('reqId') else NO_VALID_ID
+    
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+        
+        try:
+            serializedString = historicalTicksRequestProto.SerializeToString()
+        
+            self.sendMsgProtoBuf(OUT.REQ_HISTORICAL_TICKS + PROTOBUF_MSG_ID, serializedString)
+        
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
             return
@@ -4736,6 +4999,10 @@ class EClient(object):
                 partially or completely outside.
         realTimeBarOptions:TagValueList - For internal use only. Use default value XYZ.
         """
+        if self.useProtoBuf(OUT.REQ_REAL_TIME_BARS):
+            realTimeBarsRequestProto = createRealTimeBarsRequestProto(reqId, contract, barSize, whatToShow, useRTH, realTimeBarsOptions)
+            self.reqRealTimeBarsProtoBuf(realTimeBarsRequestProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -4806,10 +5073,39 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQRTBARS.code(), FAIL_SEND_REQRTBARS.msg() + str(ex))
             return
 
+    def reqRealTimeBarsProtoBuf(self, realTimeBarsRequestProto: RealTimeBarsRequestProto):
+        if realTimeBarsRequestProto is None:
+            return
+        
+        self.logRequest(current_fn_name(), vars())
+    
+        reqId = realTimeBarsRequestProto.reqId if realTimeBarsRequestProto.HasField('reqId') else NO_VALID_ID
+    
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+        
+        try:
+            serializedString = realTimeBarsRequestProto.SerializeToString()
+        
+            self.sendMsgProtoBuf(OUT.REQ_REAL_TIME_BARS + PROTOBUF_MSG_ID, serializedString)
+        
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQRTBARS.code(), FAIL_SEND_REQRTBARS.msg() + str(ex))
+            return
+
     def cancelRealTimeBars(self, reqId: TickerId):
         """Call the cancelRealTimeBars() function to stop receiving real time bar results.
 
         reqId:TickerId - The id that was specified in the call to reqRealTimeBars()."""
+
+        if self.useProtoBuf(OUT.CANCEL_REAL_TIME_BARS):
+            cancelRealTimeBarsProto = createCancelRealTimeBarsProto(reqId)
+            self.cancelRealTimeBarsProtoBuf(cancelRealTimeBarsProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -4829,6 +5125,27 @@ class EClient(object):
 
             msg = "".join(flds)
             self.sendMsg(OUT.CANCEL_REAL_TIME_BARS, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANRTBARS.code(), FAIL_SEND_CANRTBARS.msg() + str(ex))
+            return
+
+    def cancelRealTimeBarsProtoBuf(self, cancelRealTimeBarsProto: CancelRealTimeBarsProto):
+        if cancelRealTimeBarsProto is None:
+            return
+        
+        self.logRequest(current_fn_name(), vars())
+    
+        reqId = cancelRealTimeBarsProto.reqId if cancelRealTimeBarsProto.HasField('reqId') else NO_VALID_ID
+    
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+        
+        try:
+            serializedString = cancelRealTimeBarsProto.SerializeToString()
+        
+            self.sendMsgProtoBuf(OUT.CANCEL_REAL_TIME_BARS + PROTOBUF_MSG_ID, serializedString)
+        
         except Exception as ex:
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANRTBARS.code(), FAIL_SEND_CANRTBARS.msg() + str(ex))
             return

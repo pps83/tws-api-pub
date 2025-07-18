@@ -2588,4 +2588,14 @@ void TestCppClient::positionMultiProtoBuf(const protobuf::PositionMulti& positio
 void TestCppClient::positionMultiEndProtoBuf(const protobuf::PositionMultiEnd& positionMultiEndProto) {}
 void TestCppClient::accountUpdateMultiProtoBuf(const protobuf::AccountUpdateMulti& accountUpdateMultiProto) {}
 void TestCppClient::accountUpdateMultiEndProtoBuf(const protobuf::AccountUpdateMultiEnd& accountUpdateMultiEndProto) {}
+void TestCppClient::historicalDataProtoBuf(const protobuf::HistoricalData& historicalDataProto) {}
+void TestCppClient::historicalDataUpdateProtoBuf(const protobuf::HistoricalDataUpdate& historicalDataUpdateProto) {}
+void TestCppClient::historicalDataEndProtoBuf(const protobuf::HistoricalDataEnd& historicalDataEndProto) {}
+void TestCppClient::realTimeBarTickProtoBuf(const protobuf::RealTimeBarTick& realTimeBarTickProto) {}
+void TestCppClient::headTimestampProtoBuf(const protobuf::HeadTimestamp& headTimestampProto) {}
+void TestCppClient::histogramDataProtoBuf(const protobuf::HistogramData& histogramDataProto) {}
+void TestCppClient::historicalTicksProtoBuf(const protobuf::HistoricalTicks& historicalTicksProto) {}
+void TestCppClient::historicalTicksBidAskProtoBuf(const protobuf::HistoricalTicksBidAsk& historicalTicksBidAskProto) {}
+void TestCppClient::historicalTicksLastProtoBuf(const protobuf::HistoricalTicksLast& historicalTicksLastProto) {}
+void TestCppClient::tickByTickDataProtoBuf(const protobuf::TickByTickData& tickByTickDataProto) {}
 #endif

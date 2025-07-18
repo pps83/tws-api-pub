@@ -569,3 +569,61 @@ void EDecoderUtils::setLastTradeDate(std::string lastTradeDateOrContractMonth, C
         }
     }
 }
+
+HistoricalTick EDecoderUtils::decodeHistoricalTick(const protobuf::HistoricalTick& historicalTickProto) {
+    HistoricalTick historicalTick;
+    if (historicalTickProto.has_time()) historicalTick.time = historicalTickProto.time();
+    if (historicalTickProto.has_price()) historicalTick.price = historicalTickProto.price();
+    if (historicalTickProto.has_size()) historicalTick.size = DecimalFunctions::stringToDecimal(historicalTickProto.size());
+    return historicalTick;
+}
+
+HistoricalTickBidAsk EDecoderUtils::decodeHistoricalTickBidAsk(const protobuf::HistoricalTickBidAsk& historicalTickBidAskProto) {
+    HistoricalTickBidAsk historicalTickBidAsk;
+    if (historicalTickBidAskProto.has_time()) historicalTickBidAsk.time = historicalTickBidAskProto.time();
+    if (historicalTickBidAskProto.has_tickattribbidask()) {
+        const protobuf::TickAttribBidAsk& tickAttribProto = historicalTickBidAskProto.tickattribbidask();
+        if (tickAttribProto.has_askpasthigh()) historicalTickBidAsk.tickAttribBidAsk.askPastHigh = tickAttribProto.askpasthigh();
+        if (tickAttribProto.has_bidpastlow()) historicalTickBidAsk.tickAttribBidAsk.bidPastLow = tickAttribProto.bidpastlow();
+    }
+    if (historicalTickBidAskProto.has_pricebid()) historicalTickBidAsk.priceBid = historicalTickBidAskProto.pricebid();
+    if (historicalTickBidAskProto.has_priceask()) historicalTickBidAsk.priceAsk = historicalTickBidAskProto.priceask();
+    if (historicalTickBidAskProto.has_sizebid()) historicalTickBidAsk.sizeBid = DecimalFunctions::stringToDecimal(historicalTickBidAskProto.sizebid());
+    if (historicalTickBidAskProto.has_sizeask()) historicalTickBidAsk.sizeAsk = DecimalFunctions::stringToDecimal(historicalTickBidAskProto.sizeask());
+    return historicalTickBidAsk;
+}
+
+HistoricalTickLast EDecoderUtils::decodeHistoricalTickLast(const protobuf::HistoricalTickLast& historicalTickLastProto) {
+    HistoricalTickLast historicalTickLast;
+    if (historicalTickLastProto.has_time()) historicalTickLast.time = historicalTickLastProto.time();
+    if (historicalTickLastProto.has_tickattriblast()) {
+        const protobuf::TickAttribLast& tickAttribProto = historicalTickLastProto.tickattriblast();
+        if (tickAttribProto.has_pastlimit()) historicalTickLast.tickAttribLast.pastLimit = tickAttribProto.pastlimit();
+        if (tickAttribProto.has_unreported()) historicalTickLast.tickAttribLast.unreported = tickAttribProto.unreported();
+    }
+    if (historicalTickLastProto.has_price()) historicalTickLast.price = historicalTickLastProto.price();
+    if (historicalTickLastProto.has_size()) historicalTickLast.size = DecimalFunctions::stringToDecimal(historicalTickLastProto.size());
+    if (historicalTickLastProto.has_exchange()) historicalTickLast.exchange = historicalTickLastProto.exchange();
+    if (historicalTickLastProto.has_specialconditions()) historicalTickLast.specialConditions = historicalTickLastProto.specialconditions();
+    return historicalTickLast;
+}
+
+HistogramEntry EDecoderUtils::decodeHistogramDataEntry(const protobuf::HistogramDataEntry& histogramDataEntryProto) {
+    HistogramEntry histogramEntry;
+    if (histogramDataEntryProto.has_price()) histogramEntry.price = histogramDataEntryProto.price();
+    if (histogramDataEntryProto.has_size()) histogramEntry.size = DecimalFunctions::stringToDecimal(histogramDataEntryProto.size());
+    return histogramEntry;
+}
+
+Bar EDecoderUtils::decodeHistoricalDataBar(const protobuf::HistoricalDataBar& historicalDataBarProto) {
+    Bar bar;
+    if (historicalDataBarProto.has_date()) bar.time = historicalDataBarProto.date() ;
+    if (historicalDataBarProto.has_open()) bar.open = historicalDataBarProto.open();
+    if (historicalDataBarProto.has_high()) bar.high = historicalDataBarProto.high();
+    if (historicalDataBarProto.has_low()) bar.low = historicalDataBarProto.low();
+    if (historicalDataBarProto.has_close()) bar.close = historicalDataBarProto.close();
+    if (historicalDataBarProto.has_volume()) bar.volume = DecimalFunctions::stringToDecimal(historicalDataBarProto.volume());
+    if (historicalDataBarProto.has_barcount()) bar.count = historicalDataBarProto.barcount();
+    if (historicalDataBarProto.has_wap()) bar .wap = DecimalFunctions::stringToDecimal(historicalDataBarProto.wap());
+    return bar;
+}

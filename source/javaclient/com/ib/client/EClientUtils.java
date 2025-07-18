@@ -16,11 +16,16 @@ import com.ib.client.protobuf.AllOpenOrdersRequestProto;
 import com.ib.client.protobuf.AutoOpenOrdersRequestProto;
 import com.ib.client.protobuf.CancelAccountSummaryProto;
 import com.ib.client.protobuf.CancelAccountUpdatesMultiProto;
+import com.ib.client.protobuf.CancelHeadTimestampProto;
+import com.ib.client.protobuf.CancelHistogramDataProto;
+import com.ib.client.protobuf.CancelHistoricalDataProto;
 import com.ib.client.protobuf.CancelMarketDataProto;
 import com.ib.client.protobuf.CancelMarketDepthProto;
 import com.ib.client.protobuf.CancelOrderRequestProto;
 import com.ib.client.protobuf.CancelPositionsMultiProto;
 import com.ib.client.protobuf.CancelPositionsProto;
+import com.ib.client.protobuf.CancelRealTimeBarsProto;
+import com.ib.client.protobuf.CancelTickByTickProto;
 import com.ib.client.protobuf.ComboLegProto;
 import com.ib.client.protobuf.CompletedOrdersRequestProto;
 import com.ib.client.protobuf.ContractDataRequestProto;
@@ -29,6 +34,10 @@ import com.ib.client.protobuf.DeltaNeutralContractProto;
 import com.ib.client.protobuf.ExecutionFilterProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
 import com.ib.client.protobuf.GlobalCancelRequestProto;
+import com.ib.client.protobuf.HeadTimestampRequestProto;
+import com.ib.client.protobuf.HistogramDataRequestProto;
+import com.ib.client.protobuf.HistoricalDataRequestProto;
+import com.ib.client.protobuf.HistoricalTicksRequestProto;
 import com.ib.client.protobuf.ManagedAccountsRequestProto;
 import com.ib.client.protobuf.MarketDataRequestProto;
 import com.ib.client.protobuf.MarketDataTypeRequestProto;
@@ -40,7 +49,9 @@ import com.ib.client.protobuf.OrderProto;
 import com.ib.client.protobuf.PlaceOrderRequestProto;
 import com.ib.client.protobuf.PositionsMultiRequestProto;
 import com.ib.client.protobuf.PositionsRequestProto;
+import com.ib.client.protobuf.RealTimeBarsRequestProto;
 import com.ib.client.protobuf.SoftDollarTierProto;
+import com.ib.client.protobuf.TickByTickRequestProto;
 
 public class EClientUtils {
 
@@ -626,4 +637,122 @@ public class EClientUtils {
         return cancelAccountUpdatesMultiBuilder.build();
     }
 
+    public static HistoricalDataRequestProto.HistoricalDataRequest createHistoricalDataRequestProto(int reqId, Contract contract, 
+            String endDateTime, String duration, String barSizeSetting, String whatToShow, boolean useRTH, int formatDate, boolean keepUpToDate, List<TagValue> chartOptionsList) {
+        HistoricalDataRequestProto.HistoricalDataRequest.Builder historicalDataRequestBuilder = HistoricalDataRequestProto.HistoricalDataRequest.newBuilder();
+        if (Util.isValidValue(reqId)) historicalDataRequestBuilder.setReqId(reqId);
+        ContractProto.Contract contractProto = createContractProto(contract, null);
+        if (contractProto != null) historicalDataRequestBuilder.setContract(contractProto);
+        if (!Util.StringIsEmpty(endDateTime)) historicalDataRequestBuilder.setEndDateTime(endDateTime);
+        if (!Util.StringIsEmpty(duration)) historicalDataRequestBuilder.setDuration(duration);
+        if (!Util.StringIsEmpty(barSizeSetting)) historicalDataRequestBuilder.setBarSizeSetting(barSizeSetting);
+        if (!Util.StringIsEmpty(whatToShow)) historicalDataRequestBuilder.setWhatToShow(whatToShow);
+        if (useRTH) historicalDataRequestBuilder.setUseRTH(useRTH);
+        if (Util.isValidValue(formatDate)) historicalDataRequestBuilder.setFormatDate(formatDate);
+        if (keepUpToDate) historicalDataRequestBuilder.setKeepUpToDate(keepUpToDate);
+        if (chartOptionsList != null && !chartOptionsList.isEmpty()) {
+            Map<String, String> chartOptionsMap = chartOptionsList.stream().collect(Collectors.toMap(e -> e.m_tag, e -> e.m_value));
+            historicalDataRequestBuilder.putAllChartOptions(chartOptionsMap);
+        }
+        return historicalDataRequestBuilder.build();
+    }
+
+    public static RealTimeBarsRequestProto.RealTimeBarsRequest createRealTimeBarsRequestProto(int reqId, Contract contract, int barSize, String whatToShow, boolean useRTH, List<TagValue> realTimeBarsOptionsList) {
+        RealTimeBarsRequestProto.RealTimeBarsRequest.Builder realTimeBarsRequestBuilder = RealTimeBarsRequestProto.RealTimeBarsRequest.newBuilder();
+        if (Util.isValidValue(reqId)) realTimeBarsRequestBuilder.setReqId(reqId);
+        ContractProto.Contract contractProto = createContractProto(contract, null);
+        if (contractProto != null) realTimeBarsRequestBuilder.setContract(contractProto);
+        if (Util.isValidValue(barSize)) realTimeBarsRequestBuilder.setBarSize(barSize);
+        if (!Util.StringIsEmpty(whatToShow)) realTimeBarsRequestBuilder.setWhatToShow(whatToShow);
+        if (useRTH) realTimeBarsRequestBuilder.setUseRTH(useRTH);
+        if (realTimeBarsOptionsList != null && !realTimeBarsOptionsList.isEmpty()) {
+            Map<String, String> realTimeBarsOptionsMap = realTimeBarsOptionsList.stream().collect(Collectors.toMap(e -> e.m_tag, e -> e.m_value));
+            realTimeBarsRequestBuilder.putAllRealTimeBarsOptions(realTimeBarsOptionsMap);
+        }
+        return realTimeBarsRequestBuilder.build();
+    }
+
+    public static HeadTimestampRequestProto.HeadTimestampRequest createHeadTimestampRequestProto(int reqId, Contract contract, String whatToShow, boolean useRTH, int formatDate) {
+        HeadTimestampRequestProto.HeadTimestampRequest.Builder headTimestampRequestBuilder = HeadTimestampRequestProto.HeadTimestampRequest.newBuilder();
+        if (Util.isValidValue(reqId)) headTimestampRequestBuilder.setReqId(reqId);
+        ContractProto.Contract contractProto = createContractProto(contract, null);
+        if (contractProto != null) headTimestampRequestBuilder.setContract(contractProto);
+        if (!Util.StringIsEmpty(whatToShow)) headTimestampRequestBuilder.setWhatToShow(whatToShow);
+        if (useRTH) headTimestampRequestBuilder.setUseRTH(useRTH);
+        if (Util.isValidValue(formatDate)) headTimestampRequestBuilder.setFormatDate(formatDate);
+        
+        return headTimestampRequestBuilder.build();
+    }
+
+    public static HistogramDataRequestProto.HistogramDataRequest createHistogramDataRequestProto(int reqId, Contract contract, boolean useRTH, String timePeriod) {
+        HistogramDataRequestProto.HistogramDataRequest.Builder histogramDataRequestBuilder = HistogramDataRequestProto.HistogramDataRequest.newBuilder();
+        if (Util.isValidValue(reqId)) histogramDataRequestBuilder.setReqId(reqId);
+        ContractProto.Contract contractProto = createContractProto(contract, null);
+        if (contractProto != null) histogramDataRequestBuilder.setContract(contractProto);
+        if (useRTH) histogramDataRequestBuilder.setUseRTH(useRTH);
+        if (!Util.StringIsEmpty(timePeriod)) histogramDataRequestBuilder.setTimePeriod(timePeriod);
+        return histogramDataRequestBuilder.build();
+    }
+
+    public static HistoricalTicksRequestProto.HistoricalTicksRequest createHistoricalTicksRequestProto(int reqId, Contract contract, String startDateTime, String endDateTime, 
+            int numberOfTicks, String whatToShow, boolean useRTH, boolean ignoreSize, List<TagValue> miscOptionsList) {
+        HistoricalTicksRequestProto.HistoricalTicksRequest.Builder historicalTicksRequestBuilder = HistoricalTicksRequestProto.HistoricalTicksRequest.newBuilder();
+        if (Util.isValidValue(reqId)) historicalTicksRequestBuilder.setReqId(reqId);
+        ContractProto.Contract contractProto = createContractProto(contract, null);
+        if (contractProto != null) historicalTicksRequestBuilder.setContract(contractProto);
+        if (!Util.StringIsEmpty(startDateTime)) historicalTicksRequestBuilder.setStartDateTime(startDateTime);
+        if (!Util.StringIsEmpty(endDateTime)) historicalTicksRequestBuilder.setEndDateTime(endDateTime);
+        if (Util.isValidValue(numberOfTicks)) historicalTicksRequestBuilder.setNumberOfTicks(numberOfTicks);
+        if (!Util.StringIsEmpty(whatToShow)) historicalTicksRequestBuilder.setWhatToShow(whatToShow);
+        if (useRTH) historicalTicksRequestBuilder.setUseRTH(useRTH);
+        if (ignoreSize) historicalTicksRequestBuilder.setIgnoreSize(ignoreSize);
+        
+        if (miscOptionsList != null && !miscOptionsList.isEmpty()) {
+            Map<String, String> miscOptionsMap = miscOptionsList.stream().collect(Collectors.toMap(e -> e.m_tag, e -> e.m_value));
+            historicalTicksRequestBuilder.putAllMiscOptions(miscOptionsMap);
+        }
+
+        return historicalTicksRequestBuilder.build();
+    }
+
+    public static TickByTickRequestProto.TickByTickRequest createTickByTickRequestProto(int reqId, Contract contract, String tickType, int numberOfTicks, boolean ignoreSize) {
+        TickByTickRequestProto.TickByTickRequest.Builder tickByTickRequestBuilder = TickByTickRequestProto.TickByTickRequest.newBuilder();
+        if (Util.isValidValue(reqId)) tickByTickRequestBuilder.setReqId(reqId);
+        ContractProto.Contract contractProto = createContractProto(contract, null);
+        if (contractProto != null) tickByTickRequestBuilder.setContract(contractProto);
+        if (!Util.StringIsEmpty(tickType)) tickByTickRequestBuilder.setTickType(tickType);
+        if (Util.isValidValue(numberOfTicks)) tickByTickRequestBuilder.setNumberOfTicks(numberOfTicks);
+        if (ignoreSize) tickByTickRequestBuilder.setIgnoreSize(ignoreSize);
+        return tickByTickRequestBuilder.build();
+    }
+    
+    public static CancelHistoricalDataProto.CancelHistoricalData createCancelHistoricalDataProto(int reqId) {
+        CancelHistoricalDataProto.CancelHistoricalData.Builder cancelHistoricalDataBuilder = CancelHistoricalDataProto.CancelHistoricalData.newBuilder();
+        if (Util.isValidValue(reqId)) cancelHistoricalDataBuilder.setReqId(reqId);
+        return cancelHistoricalDataBuilder.build();
+    }
+    
+    public static CancelRealTimeBarsProto.CancelRealTimeBars createCancelRealTimeBarsProto(int reqId) {
+        CancelRealTimeBarsProto.CancelRealTimeBars.Builder cancelRealTimeBarsBuilder = CancelRealTimeBarsProto.CancelRealTimeBars.newBuilder();
+        if (Util.isValidValue(reqId)) cancelRealTimeBarsBuilder.setReqId(reqId);
+        return cancelRealTimeBarsBuilder.build();
+    }
+    
+    public static CancelHeadTimestampProto.CancelHeadTimestamp createCancelHeadTimestampProto(int reqId) {
+        CancelHeadTimestampProto.CancelHeadTimestamp.Builder cancelHeadTimestampBuilder = CancelHeadTimestampProto.CancelHeadTimestamp.newBuilder();
+        if (Util.isValidValue(reqId)) cancelHeadTimestampBuilder.setReqId(reqId);
+        return cancelHeadTimestampBuilder.build();
+    }
+    
+    public static CancelHistogramDataProto.CancelHistogramData createCancelHistogramDataProto(int reqId) {
+        CancelHistogramDataProto.CancelHistogramData.Builder cancelHistogramDataBuilder = CancelHistogramDataProto.CancelHistogramData.newBuilder();
+        if (Util.isValidValue(reqId)) cancelHistogramDataBuilder.setReqId(reqId);
+        return cancelHistogramDataBuilder.build();
+    }
+    
+    public static CancelTickByTickProto.CancelTickByTick createCancelTickByTickProto(int reqId) {
+        CancelTickByTickProto.CancelTickByTick.Builder cancelTickByTickBuilder = CancelTickByTickProto.CancelTickByTick.newBuilder();
+        if (Util.isValidValue(reqId)) cancelTickByTickBuilder.setReqId(reqId);
+        return cancelTickByTickBuilder.build();
+    }
 }

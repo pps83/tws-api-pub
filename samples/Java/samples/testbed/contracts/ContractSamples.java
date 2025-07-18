@@ -268,7 +268,7 @@ public class ContractSamples {
 	}
 	
 	public static Contract optionSample() {
-		//! [optcontract]
+		//! [optcontract_localsymbol]
 		Contract contract = new Contract();
 		contract.conid(785790272);
 		contract.symbol("BMW");        // BMW AG
@@ -280,7 +280,6 @@ public class ContractSamples {
 		contract.right("P");           // Put option
 		contract.multiplier("100");    // Standard multiplier for German options
 		return contract;
-		//! [optcontract]
 	}
 	
 	public static Contract DutchWarrant() {

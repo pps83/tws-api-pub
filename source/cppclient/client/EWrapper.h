@@ -59,6 +59,17 @@
 #include "PositionMultiEnd.pb.h"
 #include "AccountUpdateMulti.pb.h"
 #include "AccountUpdateMultiEnd.pb.h"
+#include "HistoricalData.pb.h"
+#include "HistoricalDataUpdate.pb.h"
+#include "HistoricalDataEnd.pb.h"
+#include "RealTimeBarTick.pb.h"
+#include "HeadTimestamp.pb.h"
+#include "HistogramData.pb.h"
+#include "HistoricalTicks.pb.h"
+#include "HistoricalTicksBidAsk.pb.h"
+#include "HistoricalTicksLast.pb.h"
+#include "TickByTickData.pb.h"
+
 
 enum TickType { BID_SIZE, BID, ASK, ASK_SIZE, LAST, LAST_SIZE,
 				HIGH, LOW, VOLUME, CLOSE,

@@ -18,11 +18,21 @@
 #include "VolumeCondition.h"
 #include "PercentChangeCondition.h"
 #include "IneligibilityReason.h"
+#include "HistoricalTick.h"
+#include "HistoricalTickBidAsk.h"
+#include "HistoricalTickLast.h"
+#include "HistogramEntry.h"
+#include "bar.h"
 
 #include "ExecutionDetails.pb.h"
 #include "Order.pb.h"
 #include "OrderState.pb.h"
 #include "ContractDetails.pb.h"
+#include "HistoricalTick.pb.h"
+#include "HistoricalTickBidAsk.pb.h"
+#include "HistoricalTickLast.pb.h"
+#include "HistogramDataEntry.pb.h"
+#include "HistoricalDataBar.pb.h"
 
 class EDecoderUtils {
 
@@ -50,6 +60,11 @@ public:
     static ContractDetails decodeContractDetails(const protobuf::Contract& contractProto, const protobuf::ContractDetails& contractDetailsProto, bool isBond);
     static IneligibilityReasonListSPtr decodeIneligibilityReasonList(protobuf::ContractDetails contractDetailsProto);
     static void setLastTradeDate(std::string lastTradeDateOrContractMonth, ContractDetails& contract, bool isBond);
+    static HistoricalTick decodeHistoricalTick(const protobuf::HistoricalTick& historicalTickProto);
+    static HistoricalTickBidAsk decodeHistoricalTickBidAsk(const protobuf::HistoricalTickBidAsk& historicalTickBidAskProto);
+    static HistoricalTickLast decodeHistoricalTickLast(const protobuf::HistoricalTickLast& historicalTickLastProto);
+    static HistogramEntry decodeHistogramDataEntry(const protobuf::HistogramDataEntry& histogramDataEntryProto);
+    static Bar decodeHistoricalDataBar(const protobuf::HistoricalDataBar& historicalDataBarProto);
 };
 
 #endif

@@ -41,6 +41,17 @@
 #include "CancelPositionsMulti.pb.h"
 #include "AccountUpdatesMultiRequest.pb.h"
 #include "CancelAccountUpdatesMulti.pb.h"
+#include "HistoricalDataRequest.pb.h"
+#include "CancelHistoricalData.pb.h"
+#include "RealTimeBarsRequest.pb.h"
+#include "CancelRealTimeBars.pb.h"
+#include "HeadTimestampRequest.pb.h"
+#include "CancelHeadTimestamp.pb.h"
+#include "HistogramDataRequest.pb.h"
+#include "CancelHistogramData.pb.h"
+#include "HistoricalTicksRequest.pb.h"
+#include "TickByTickRequest.pb.h"
+#include "CancelTickByTick.pb.h"
 
 namespace ibapi {
 namespace client_constants {
@@ -249,7 +260,18 @@ const std::map<int, int> PROTOBUF_MSG_IDS = {
 	{REQ_POSITIONS_MULTI, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS},
 	{CANCEL_POSITIONS_MULTI, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS},
 	{REQ_ACCOUNT_UPDATES_MULTI, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS},
-	{CANCEL_ACCOUNT_UPDATES_MULTI, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS}
+	{CANCEL_ACCOUNT_UPDATES_MULTI, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS},
+	{REQ_HISTORICAL_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA},
+	{CANCEL_HISTORICAL_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA},
+	{REQ_REAL_TIME_BARS, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA},
+	{CANCEL_REAL_TIME_BARS, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA},
+	{REQ_HEAD_TIMESTAMP, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA},
+	{CANCEL_HEAD_TIMESTAMP, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA},
+	{REQ_HISTOGRAM_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA},
+	{CANCEL_HISTOGRAM_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA},
+	{REQ_HISTORICAL_TICKS, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA},
+	{REQ_TICK_BY_TICK_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA},
+	{CANCEL_TICK_BY_TICK_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA}
 };
 
 } // namespace client_constants
@@ -449,6 +471,17 @@ public:
     void cancelPositionsMultiProtoBuf(const protobuf::CancelPositionsMulti &cancelPositionsMultiProto);
     void reqAccountUpdatesMultiProtoBuf(const protobuf::AccountUpdatesMultiRequest &accountUpdatesMultiRequestProto);
     void cancelAccountUpdatesMultiProtoBuf(const protobuf::CancelAccountUpdatesMulti &cancelAccountUpdatesMultiProto);
+	void reqHistoricalDataProtoBuf(const protobuf::HistoricalDataRequest& historicalDataRequestProto);
+	void cancelHistoricalDataProtoBuf(const protobuf::CancelHistoricalData& cancelHistoricalDataProto);
+	void reqRealTimeBarsProtoBuf(const protobuf::RealTimeBarsRequest& realTimeBarsRequestProto);
+	void cancelRealTimeBarsProtoBuf(const protobuf::CancelRealTimeBars& cancelRealTimeBarsProto);
+	void reqHeadTimestampProtoBuf(const protobuf::HeadTimestampRequest& headTimestampRequestProto);
+	void cancelHeadTimestampProtoBuf(const protobuf::CancelHeadTimestamp& cancelHeadTimestampProto);
+	void reqHistogramDataProtoBuf(const protobuf::HistogramDataRequest& histogramDataRequestProto);
+	void cancelHistogramDataProtoBuf(const protobuf::CancelHistogramData& cancelHistogramDataProto);
+	void reqHistoricalTicksProtoBuf(const protobuf::HistoricalTicksRequest& historicalTicksRequestProto);
+	void reqTickByTickDataProtoBuf(const protobuf::TickByTickRequest& tickByTickRequestProto);
+	void cancelTickByTickDataProtoBuf(const protobuf::CancelTickByTick& cancelTickByTickProto);
 
 private:
 

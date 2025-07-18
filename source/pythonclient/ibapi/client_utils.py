@@ -47,6 +47,17 @@ from ibapi.protobuf.PositionsMultiRequest_pb2 import PositionsMultiRequest as Po
 from ibapi.protobuf.CancelPositionsMulti_pb2 import CancelPositionsMulti as CancelPositionsMultiProto
 from ibapi.protobuf.AccountUpdatesMultiRequest_pb2 import AccountUpdatesMultiRequest as AccountUpdatesMultiRequestProto
 from ibapi.protobuf.CancelAccountUpdatesMulti_pb2 import CancelAccountUpdatesMulti as CancelAccountUpdatesMultiProto
+from ibapi.protobuf.HistoricalDataRequest_pb2 import HistoricalDataRequest as HistoricalDataRequestProto
+from ibapi.protobuf.RealTimeBarsRequest_pb2 import RealTimeBarsRequest as RealTimeBarsRequestProto
+from ibapi.protobuf.HeadTimestampRequest_pb2 import HeadTimestampRequest as HeadTimestampRequestProto
+from ibapi.protobuf.HistogramDataRequest_pb2 import HistogramDataRequest as HistogramDataRequestProto
+from ibapi.protobuf.HistoricalTicksRequest_pb2 import HistoricalTicksRequest as HistoricalTicksRequestProto
+from ibapi.protobuf.TickByTickRequest_pb2 import TickByTickRequest as TickByTickRequestProto
+from ibapi.protobuf.CancelHistoricalData_pb2 import CancelHistoricalData as CancelHistoricalDataProto
+from ibapi.protobuf.CancelRealTimeBars_pb2 import CancelRealTimeBars as CancelRealTimeBarsProto
+from ibapi.protobuf.CancelHeadTimestamp_pb2 import CancelHeadTimestamp as CancelHeadTimestampProto
+from ibapi.protobuf.CancelHistogramData_pb2 import CancelHistogramData as CancelHistogramDataProto
+from ibapi.protobuf.CancelTickByTick_pb2 import CancelTickByTick as CancelTickByTickProto
 
 from ibapi.errors import (
     ERROR_ENCODING_PROTOBUF
@@ -580,3 +591,110 @@ def createCancelAccountUpdatesMultiRequestProto(reqId: int) -> CancelAccountUpda
     cancelAccountUpdatesMultiProto = CancelAccountUpdatesMultiProto()
     if isValidIntValue(reqId): cancelAccountUpdatesMultiProto.reqId = reqId
     return cancelAccountUpdatesMultiProto
+
+@staticmethod
+def createHistoricalDataRequestProto(reqId: int, contract: Contract, endDateTime: str, duration: str, barSizeSetting: str, whatToShow: str, useRTH: bool, formatDate: int,
+                                    keepUpToDate: bool, chartOptionsList: TagValueList) -> HistoricalDataRequestProto:
+    historicalDataRequestProto = HistoricalDataRequestProto()
+    if isValidIntValue(reqId): historicalDataRequestProto.reqId = reqId
+    contractProto = createContractProto(contract, None)
+    if contractProto is not None: historicalDataRequestProto.contract.CopyFrom(contractProto)
+    if endDateTime: historicalDataRequestProto.endDateTime = endDateTime
+    if duration: historicalDataRequestProto.duration = duration
+    if barSizeSetting: historicalDataRequestProto.barSizeSetting = barSizeSetting
+    if whatToShow: historicalDataRequestProto.whatToShow = whatToShow
+    if useRTH: historicalDataRequestProto.useRTH = useRTH
+    if isValidIntValue(formatDate): historicalDataRequestProto.formatDate = formatDate
+    if keepUpToDate: historicalDataRequestProto.keepUpToDate = keepUpToDate
+    fillTagValueList(chartOptionsList, historicalDataRequestProto.chartOptions)
+    return historicalDataRequestProto
+
+@staticmethod
+def createRealTimeBarsRequestProto(reqId: int, contract: Contract, barSize: int, whatToShow: str, useRTH: bool, realTimeBarsOptionsList: TagValueList) -> RealTimeBarsRequestProto:
+    realTimeBarsRequestProto = RealTimeBarsRequestProto()
+    if isValidIntValue(reqId): realTimeBarsRequestProto.reqId = reqId
+    contractProto = createContractProto(contract, None)
+    if contractProto is not None: realTimeBarsRequestProto.contract.CopyFrom(contractProto)
+    if isValidIntValue(barSize): realTimeBarsRequestProto.barSize = barSize
+    if whatToShow: realTimeBarsRequestProto.whatToShow = whatToShow
+    if useRTH: realTimeBarsRequestProto.useRTH = useRTH
+    fillTagValueList(realTimeBarsOptionsList, realTimeBarsRequestProto.realTimeBarsOptions)
+    return realTimeBarsRequestProto
+
+@staticmethod
+def createHeadTimestampRequestProto(reqId: int, contract: Contract, whatToShow: str, useRTH: bool, formatDate: int) -> HeadTimestampRequestProto:
+    headTimestampRequestProto = HeadTimestampRequestProto()
+    if isValidIntValue(reqId): headTimestampRequestProto.reqId = reqId
+    contractProto = createContractProto(contract, None)
+    if contractProto is not None: headTimestampRequestProto.contract.CopyFrom(contractProto)
+    if whatToShow: headTimestampRequestProto.whatToShow = whatToShow
+    if useRTH: headTimestampRequestProto.useRTH = useRTH
+    if isValidIntValue(formatDate): headTimestampRequestProto.formatDate = formatDate
+    return headTimestampRequestProto
+
+@staticmethod
+def createHistogramDataRequestProto(reqId: int, contract: Contract, useRTH: bool, timePeriod: str) -> HistogramDataRequestProto:
+    histogramDataRequestProto = HistogramDataRequestProto()
+    if isValidIntValue(reqId): histogramDataRequestProto.reqId = reqId
+    contractProto = createContractProto(contract, None)
+    if contractProto is not None: histogramDataRequestProto.contract.CopyFrom(contractProto)
+    if useRTH: histogramDataRequestProto.useRTH = useRTH
+    if timePeriod: histogramDataRequestProto.timePeriod = timePeriod
+    return histogramDataRequestProto
+
+@staticmethod
+def createHistoricalTicksRequestProto(reqId: int, contract: Contract, startDateTime: str, endDateTime: str, numberOfTicks: int, whatToShow: str, useRTH: bool, ignoreSize: bool,
+                                     miscOptionsList: TagValueList) -> HistoricalTicksRequestProto:
+    historicalTicksRequestProto = HistoricalTicksRequestProto()
+    if isValidIntValue(reqId): historicalTicksRequestProto.reqId = reqId
+    contractProto = createContractProto(contract, None)
+    if contractProto is not None: historicalTicksRequestProto.contract.CopyFrom(contractProto)
+    if startDateTime: historicalTicksRequestProto.startDateTime = startDateTime
+    if endDateTime: historicalTicksRequestProto.endDateTime = endDateTime
+    if isValidIntValue(numberOfTicks): historicalTicksRequestProto.numberOfTicks = numberOfTicks
+    if whatToShow: historicalTicksRequestProto.whatToShow = whatToShow
+    if useRTH: historicalTicksRequestProto.useRTH = useRTH
+    if ignoreSize: historicalTicksRequestProto.ignoreSize = ignoreSize
+    fillTagValueList(miscOptionsList, historicalTicksRequestProto.miscOptions)
+    return historicalTicksRequestProto
+
+@staticmethod
+def createTickByTickRequestProto(reqId: int, contract: Contract, tickType: str, numberOfTicks: int, ignoreSize: bool) -> TickByTickRequestProto:
+    tickByTickRequestProto = TickByTickRequestProto()
+    if isValidIntValue(reqId): tickByTickRequestProto.reqId = reqId
+    contractProto = createContractProto(contract, None)
+    if contractProto is not None: tickByTickRequestProto.contract.CopyFrom(contractProto)
+    if tickType: tickByTickRequestProto.tickType = tickType
+    if isValidIntValue(numberOfTicks): tickByTickRequestProto.numberOfTicks = numberOfTicks
+    if ignoreSize: tickByTickRequestProto.ignoreSize = ignoreSize
+    return tickByTickRequestProto
+
+@staticmethod
+def createCancelHistoricalDataProto(reqId: int) -> CancelHistoricalDataProto:
+    cancelHistoricalDataProto = CancelHistoricalDataProto()
+    if isValidIntValue(reqId): cancelHistoricalDataProto.reqId = reqId
+    return cancelHistoricalDataProto
+
+@staticmethod
+def createCancelRealTimeBarsProto(reqId: int) -> CancelRealTimeBarsProto:
+    cancelRealTimeBarsProto = CancelRealTimeBarsProto()
+    if isValidIntValue(reqId): cancelRealTimeBarsProto.reqId = reqId
+    return cancelRealTimeBarsProto
+
+@staticmethod
+def createCancelHeadTimestampProto(reqId: int) -> CancelHeadTimestampProto:
+    cancelHeadTimestampProto = CancelHeadTimestampProto()
+    if isValidIntValue(reqId): cancelHeadTimestampProto.reqId = reqId
+    return cancelHeadTimestampProto
+
+@staticmethod
+def createCancelHistogramDataProto(reqId: int) -> CancelHistogramDataProto:
+    cancelHistogramDataProto = CancelHistogramDataProto()
+    if isValidIntValue(reqId): cancelHistogramDataProto.reqId = reqId
+    return cancelHistogramDataProto
+
+@staticmethod
+def createCancelTickByTickProto(reqId: int) -> CancelTickByTickProto:
+    cancelTickByTickProto = CancelTickByTickProto()
+    if isValidIntValue(reqId): cancelTickByTickProto.reqId = reqId
+    return cancelTickByTickProto

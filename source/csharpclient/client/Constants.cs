@@ -15,7 +15,7 @@ namespace IBApi
         public const int FaGroups = 1;
         public const int FaAliases = 3;
         public const int MinVersion = 100;
-        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS;
+        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA;
         public const int MaxMsgSize = 0x00FFFFFF;
 
         public const int PROTOBUF_MSG_ID = 200;
@@ -44,7 +44,18 @@ namespace IBApi
             { OutgoingMessages.RequestPositionsMulti, MinServerVer.MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS },
             { OutgoingMessages.CancelPositionsMulti, MinServerVer.MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS },
             { OutgoingMessages.RequestAccountUpdatesMulti, MinServerVer.MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS },
-            { OutgoingMessages.CancelAccountUpdatesMulti, MinServerVer.MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS }
+            { OutgoingMessages.CancelAccountUpdatesMulti, MinServerVer.MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS },
+            { OutgoingMessages.RequestHistoricalData, MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA },
+            { OutgoingMessages.CancelHistoricalData, MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA },
+            { OutgoingMessages.RequestRealTimeBars, MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA },
+            { OutgoingMessages.CancelRealTimeBars, MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA },
+            { OutgoingMessages.RequestHeadTimestamp, MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA },
+            { OutgoingMessages.CancelHeadTimestamp, MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA },
+            { OutgoingMessages.RequestHistogramData, MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA },
+            { OutgoingMessages.CancelHistogramData, MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA },
+            { OutgoingMessages.ReqHistoricalTicks, MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA },
+            { OutgoingMessages.ReqTickByTickData, MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA },
+            { OutgoingMessages.CancelTickByTickData, MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA }
         };
     }
 }

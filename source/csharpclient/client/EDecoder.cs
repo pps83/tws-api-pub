@@ -183,6 +183,36 @@ namespace IBApi
                     case IncomingMessage.AccountUpdateMultiEnd:
                         AccountUpdateMultiEndEventProtoBuf(len);
                         break;
+                    case IncomingMessage.HistoricalData:
+                        HistoricalDataEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.HistoricalDataUpdate:
+                        HistoricalDataUpdateEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.HistoricalDataEnd:
+                        HistoricalDataEndEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.RealTimeBars:
+                        RealTimeBarEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.HeadTimestamp:
+                        HeadTimestampEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.HistogramData:
+                        HistogramDataEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.HistoricalTick:
+                        HistoricalTicksEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.HistoricalTickBidAsk:
+                        HistoricalTicksBidAskEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.HistoricalTickLast:
+                        HistoricalTicksLastEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.TickByTick:
+                        TickByTickEventProtoBuf(len);
+                        break;
 
                     default:
                         eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
@@ -644,6 +674,50 @@ namespace IBApi
             }
         }
 
+        private void TickByTickEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+
+            protobuf.TickByTickData tickByTickDataProto = protobuf.TickByTickData.Parser.ParseFrom(byteArray);
+            eWrapper.tickByTickDataProtoBuf(tickByTickDataProto);
+
+            int reqId = tickByTickDataProto.HasReqId ? tickByTickDataProto.ReqId : IncomingMessage.NotValid;
+            int tickType = tickByTickDataProto.HasTickType ? tickByTickDataProto.TickType : 0;
+
+            switch (tickType)
+            {
+                case 0: // None
+                    break;
+                case 1: // Last
+                case 2: // AllLast
+                    if (tickByTickDataProto.HistoricalTickLast != null)
+                    {
+                        HistoricalTickLast historicalTickLast = EDecoderUtils.decodeHistoricalTickLast(tickByTickDataProto.HistoricalTickLast);
+                        eWrapper.tickByTickAllLast(reqId, tickType, historicalTickLast.Time, historicalTickLast.Price,
+                                                    historicalTickLast.Size, historicalTickLast.TickAttribLast,
+                                                    historicalTickLast.Exchange, historicalTickLast.SpecialConditions);
+                    }
+                    break;
+
+                case 3: // BidAsk
+                    if (tickByTickDataProto.HistoricalTickBidAsk != null)
+                    {
+                        HistoricalTickBidAsk historicalTickBidAsk = EDecoderUtils.decodeHistoricalTickBidAsk(tickByTickDataProto.HistoricalTickBidAsk);
+                        eWrapper.tickByTickBidAsk(reqId, historicalTickBidAsk.Time, historicalTickBidAsk.PriceBid,
+                                                    historicalTickBidAsk.PriceAsk, historicalTickBidAsk.SizeBid,
+                                                    historicalTickBidAsk.SizeAsk, historicalTickBidAsk.TickAttribBidAsk);
+                    }
+                    break;
+
+                case 4: // MidPoint
+                    if (tickByTickDataProto.HistoricalTickMidPoint != null)
+                    {
+                        HistoricalTick historicalTick = EDecoderUtils.decodeHistoricalTick(tickByTickDataProto.HistoricalTickMidPoint);
+                        eWrapper.tickByTickMidPoint(reqId, historicalTick.Time, historicalTick.Price);
+                    }
+                    break;
+            }
+        }
         private void HistoricalTickLastEvent()
         {
             var reqId = ReadInt();
@@ -670,6 +744,26 @@ namespace IBApi
             var done = ReadBoolFromInt();
 
             eWrapper.historicalTicksLast(reqId, ticks, done);
+        }
+
+        private void HistoricalTicksLastEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.HistoricalTicksLast historicalTicksLastProto = protobuf.HistoricalTicksLast.Parser.ParseFrom(byteArray);
+
+            eWrapper.historicalTicksLastProtoBuf(historicalTicksLastProto);
+
+            int reqId = historicalTicksLastProto.HasReqId ? historicalTicksLastProto.ReqId : IncomingMessage.NotValid;
+
+            HistoricalTickLast[] historicalTicksLast = new HistoricalTickLast[historicalTicksLastProto.HistoricalTicksLast_.Count];
+            for (int i = 0; i < historicalTicksLastProto.HistoricalTicksLast_.Count; i++)
+            {
+                historicalTicksLast[i] = EDecoderUtils.decodeHistoricalTickLast(historicalTicksLastProto.HistoricalTicksLast_[i]);
+            }
+
+            bool done = historicalTicksLastProto.HasIsDone ? historicalTicksLastProto.IsDone : false;
+
+            eWrapper.historicalTicksLast(reqId, historicalTicksLast, done);
         }
 
         private void HistoricalTickBidAskEvent()
@@ -700,6 +794,26 @@ namespace IBApi
             eWrapper.historicalTicksBidAsk(reqId, ticks, done);
         }
 
+        private void HistoricalTicksBidAskEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.HistoricalTicksBidAsk historicalTicksBidAskProto = protobuf.HistoricalTicksBidAsk.Parser.ParseFrom(byteArray);
+
+            eWrapper.historicalTicksBidAskProtoBuf(historicalTicksBidAskProto);
+
+            int reqId = historicalTicksBidAskProto.HasReqId ? historicalTicksBidAskProto.ReqId : IncomingMessage.NotValid;
+
+            HistoricalTickBidAsk[] historicalTicksBidAsk = new HistoricalTickBidAsk[historicalTicksBidAskProto.HistoricalTicksBidAsk_.Count];
+            for (int i = 0; i < historicalTicksBidAskProto.HistoricalTicksBidAsk_.Count; i++)
+            {
+                historicalTicksBidAsk[i] = EDecoderUtils.decodeHistoricalTickBidAsk(historicalTicksBidAskProto.HistoricalTicksBidAsk_[i]);
+            }
+
+            bool isDone = historicalTicksBidAskProto.HasIsDone ? historicalTicksBidAskProto.IsDone : false;
+
+            eWrapper.historicalTicksBidAsk(reqId, historicalTicksBidAsk, isDone);
+        }
+
         private void HistoricalTickEvent()
         {
             var reqId = ReadInt();
@@ -719,6 +833,26 @@ namespace IBApi
             var done = ReadBoolFromInt();
 
             eWrapper.historicalTicks(reqId, ticks, done);
+        }
+
+        private void HistoricalTicksEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.HistoricalTicks historicalTicksProto = protobuf.HistoricalTicks.Parser.ParseFrom(byteArray);
+
+            eWrapper.historicalTicksProtoBuf(historicalTicksProto);
+
+            int reqId = historicalTicksProto.HasReqId ? historicalTicksProto.ReqId : IncomingMessage.NotValid;
+
+            HistoricalTick[] historicalTicks = new HistoricalTick[historicalTicksProto.HistoricalTicks_.Count];
+            for (int i = 0; i < historicalTicksProto.HistoricalTicks_.Count; i++)
+            {
+                historicalTicks[i] = EDecoderUtils.decodeHistoricalTick(historicalTicksProto.HistoricalTicks_[i]);
+            }
+
+            bool isDone = historicalTicksProto.HasIsDone ? historicalTicksProto.IsDone : false;
+
+            eWrapper.historicalTicks(reqId, historicalTicks, isDone);
         }
 
         private void MarketRuleEvent()
@@ -773,6 +907,21 @@ namespace IBApi
             eWrapper.historicalDataUpdate(requestId, new Bar(date, open, high, low, close, volume, barCount, WAP));
         }
 
+        private void HistoricalDataUpdateEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.HistoricalDataUpdate historicalDataUpdateProto = protobuf.HistoricalDataUpdate.Parser.ParseFrom(byteArray);
+
+            eWrapper.historicalDataUpdateProtoBuf(historicalDataUpdateProto);
+
+            int reqId = historicalDataUpdateProto.HasReqId ? historicalDataUpdateProto.ReqId : IncomingMessage.NotValid;
+
+            if (historicalDataUpdateProto.HistoricalDataBar != null)
+            {
+                Bar bar = EDecoderUtils.decodeHistoricalDataBar(historicalDataUpdateProto.HistoricalDataBar);
+                eWrapper.historicalDataUpdate(reqId, bar);
+            }
+        }
 
         private void PnLSingleEvent()
         {
@@ -820,10 +969,41 @@ namespace IBApi
             eWrapper.histogramData(reqId, data);
         }
 
+        private void HistogramDataEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.HistogramData histogramDataProto = protobuf.HistogramData.Parser.ParseFrom(byteArray);
+
+            eWrapper.histogramDataProtoBuf(histogramDataProto);
+
+            int reqId = histogramDataProto.HasReqId ? histogramDataProto.ReqId : IncomingMessage.NotValid;
+
+            HistogramEntry[] entries = new HistogramEntry[histogramDataProto.HistogramDataEntries.Count];
+            for (int i = 0; i < histogramDataProto.HistogramDataEntries.Count; i++)
+            {
+                entries[i] = EDecoderUtils.decodeHistogramDataEntry(histogramDataProto.HistogramDataEntries[i]);
+            }
+
+            eWrapper.histogramData(reqId, entries);
+        }
+
         private void HeadTimestampEvent()
         {
             var reqId = ReadInt();
             var headTimestamp = ReadString();
+
+            eWrapper.headTimestamp(reqId, headTimestamp);
+        }
+
+        private void HeadTimestampEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.HeadTimestamp headTimestampProto = protobuf.HeadTimestamp.Parser.ParseFrom(byteArray);
+
+            eWrapper.headTimestampProtoBuf(headTimestampProto);
+
+            int reqId = headTimestampProto.HasReqId ? headTimestampProto.ReqId : IncomingMessage.NotValid;
+            string headTimestamp = headTimestampProto.HasHeadTimestamp_ ? headTimestampProto.HeadTimestamp_ : "";
 
             eWrapper.headTimestamp(reqId, headTimestamp);
         }
@@ -2344,6 +2524,25 @@ namespace IBApi
             }
         }
 
+        private void HistoricalDataEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.HistoricalData historicalDataProto = protobuf.HistoricalData.Parser.ParseFrom(byteArray);
+
+            eWrapper.historicalDataProtoBuf(historicalDataProto);
+
+            int reqId = historicalDataProto.HasReqId ? historicalDataProto.ReqId : IncomingMessage.NotValid;
+
+            if (historicalDataProto.HistoricalDataBars != null && historicalDataProto.HistoricalDataBars.Count > 0)
+            {
+                foreach (var historicalDataBarProto in historicalDataProto.HistoricalDataBars)
+                {
+                    Bar bar = EDecoderUtils.decodeHistoricalDataBar(historicalDataBarProto);
+                    eWrapper.historicalData(reqId, bar);
+                }
+            }
+        }
+
         private void HistoricalDataEndEvent()
         {
             var requestId = ReadInt();
@@ -2351,6 +2550,20 @@ namespace IBApi
             var endDateStr = ReadString();
 
             eWrapper.historicalDataEnd(requestId, startDateStr, endDateStr);
+        }
+
+        private void HistoricalDataEndEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.HistoricalDataEnd historicalDataEndProto = protobuf.HistoricalDataEnd.Parser.ParseFrom(byteArray);
+
+            eWrapper.historicalDataEndProtoBuf(historicalDataEndProto);
+
+            int reqId = historicalDataEndProto.HasReqId ? historicalDataEndProto.ReqId : IncomingMessage.NotValid;
+            string startDateStr = historicalDataEndProto.HasStartDateStr ? historicalDataEndProto.StartDateStr : "";
+            string endDateStr = historicalDataEndProto.HasEndDateStr ? historicalDataEndProto.EndDateStr : "";
+
+            eWrapper.historicalDataEnd(reqId, startDateStr, endDateStr);
         }
 
         private void MarketDataTypeEvent()
@@ -2537,6 +2750,26 @@ namespace IBApi
             var wap = ReadDecimal();
             var count = ReadInt();
             eWrapper.realtimeBar(requestId, time, open, high, low, close, volume, wap, count);
+        }
+
+        private void RealTimeBarEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.RealTimeBarTick realTimeBarTickProto = protobuf.RealTimeBarTick.Parser.ParseFrom(byteArray);
+
+            eWrapper.realTimeBarTickProtoBuf(realTimeBarTickProto);
+
+            int reqId = realTimeBarTickProto.HasReqId ? realTimeBarTickProto.ReqId : IncomingMessage.NotValid;
+            long time = realTimeBarTickProto.HasTime ? realTimeBarTickProto.Time : 0;
+            double open = realTimeBarTickProto.HasOpen ? realTimeBarTickProto.Open : 0;
+            double high = realTimeBarTickProto.HasHigh ? realTimeBarTickProto.High : 0;
+            double low = realTimeBarTickProto.HasLow ? realTimeBarTickProto.Low : 0;
+            double close = realTimeBarTickProto.HasClose ? realTimeBarTickProto.Close : 0;
+            decimal volume = realTimeBarTickProto.HasVolume ? Util.StringToDecimal(realTimeBarTickProto.Volume) : decimal.MaxValue;
+            decimal wap = realTimeBarTickProto.HasWAP ? Util.StringToDecimal(realTimeBarTickProto.WAP) : decimal.MaxValue;
+            int count = realTimeBarTickProto.HasCount ? realTimeBarTickProto.Count : 0;
+
+            eWrapper.realtimeBar(reqId, time, open, high, low, close, volume, wap, count);
         }
 
         private void ScannerParametersEvent()

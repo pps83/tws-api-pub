@@ -1010,6 +1010,46 @@ Namespace Samples
         Public Sub accountUpdateMultiEndProtoBuf(accountUpdateMultiEndProto As IBApi.protobuf.AccountUpdateMultiEnd) Implements IBApi.EWrapper.accountUpdateMultiEndProtoBuf
 
         End Sub
+
+        Public Sub historicalDataProtoBuf(historicalDataProto As IBApi.protobuf.HistoricalData) Implements IBApi.EWrapper.historicalDataProtoBuf
+
+        End Sub
+
+        Public Sub historicalDataUpdateProtoBuf(historicalDataUpdateProto As IBApi.protobuf.HistoricalDataUpdate) Implements IBApi.EWrapper.historicalDataUpdateProtoBuf
+
+        End Sub
+
+        Public Sub historicalDataEndProtoBuf(historicalDataEndProto As IBApi.protobuf.HistoricalDataEnd) Implements IBApi.EWrapper.historicalDataEndProtoBuf
+
+        End Sub
+
+        Public Sub realTimeBarTickProtoBuf(realTimeBarTickProto As IBApi.protobuf.RealTimeBarTick) Implements IBApi.EWrapper.realTimeBarTickProtoBuf
+
+        End Sub
+
+        Public Sub headTimestampProtoBuf(headTimestampProto As IBApi.protobuf.HeadTimestamp) Implements IBApi.EWrapper.headTimestampProtoBuf
+
+        End Sub
+
+        Public Sub histogramDataProtoBuf(histogramDataProto As IBApi.protobuf.HistogramData) Implements IBApi.EWrapper.histogramDataProtoBuf
+
+        End Sub
+
+        Public Sub historicalTicksProtoBuf(historicalTicksProto As IBApi.protobuf.HistoricalTicks) Implements IBApi.EWrapper.historicalTicksProtoBuf
+
+        End Sub
+
+        Public Sub historicalTicksBidAskProtoBuf(historicalTicksBidAskProto As IBApi.protobuf.HistoricalTicksBidAsk) Implements IBApi.EWrapper.historicalTicksBidAskProtoBuf
+
+        End Sub
+
+        Public Sub historicalTicksLastProtoBuf(historicalTicksLastProto As IBApi.protobuf.HistoricalTicksLast) Implements IBApi.EWrapper.historicalTicksLastProtoBuf
+
+        End Sub
+
+        Public Sub tickByTickDataProtoBuf(tickByTickDataProto As IBApi.protobuf.TickByTickData) Implements IBApi.EWrapper.tickByTickDataProtoBuf
+
+        End Sub
         '! [protobuf]
 
     End Class

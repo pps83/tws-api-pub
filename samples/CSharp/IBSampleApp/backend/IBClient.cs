@@ -1296,5 +1296,85 @@ namespace IBSampleApp
             if (tmp != null)
                 sc.Post(t => tmp(accountUpdateMultiEndProto), null);
         }
+
+        public event Action<IBApi.protobuf.HistoricalData> HistoricalDataProtoBuf;
+        void EWrapper.historicalDataProtoBuf(IBApi.protobuf.HistoricalData historicalDataProto)
+        {
+            var tmp = HistoricalDataProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(historicalDataProto), null);
+        }
+
+        public event Action<IBApi.protobuf.HistoricalDataUpdate> HistoricalDataUpdateProtoBuf;
+        void EWrapper.historicalDataUpdateProtoBuf(IBApi.protobuf.HistoricalDataUpdate historicalDataUpdateProto)
+        {
+            var tmp = HistoricalDataUpdateProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(historicalDataUpdateProto), null);
+        }
+
+        public event Action<IBApi.protobuf.HistoricalDataEnd> HistoricalDataEndProtoBuf;
+        void EWrapper.historicalDataEndProtoBuf(IBApi.protobuf.HistoricalDataEnd historicalDataEndProto)
+        {
+            var tmp = HistoricalDataEndProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(historicalDataEndProto), null);
+        }
+
+        public event Action<IBApi.protobuf.RealTimeBarTick> RealTimeBarTickProtoBuf;
+        void EWrapper.realTimeBarTickProtoBuf(IBApi.protobuf.RealTimeBarTick realTimeBarTickProto)
+        {
+            var tmp = RealTimeBarTickProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(realTimeBarTickProto), null);
+        }
+
+        public event Action<IBApi.protobuf.HeadTimestamp> HeadTimestampProtoBuf;
+        void EWrapper.headTimestampProtoBuf(IBApi.protobuf.HeadTimestamp headTimestampProto)
+        {
+            var tmp = HeadTimestampProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(headTimestampProto), null);
+        }
+
+        public event Action<IBApi.protobuf.HistogramData> HistogramDataProtoBuf;
+        void EWrapper.histogramDataProtoBuf(IBApi.protobuf.HistogramData histogramDataProto)
+        {
+            var tmp = HistogramDataProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(histogramDataProto), null);
+        }
+
+        public event Action<IBApi.protobuf.HistoricalTicks> HistoricalTicksProtoBuf;
+        void EWrapper.historicalTicksProtoBuf(IBApi.protobuf.HistoricalTicks historicalTicksProto)
+        {
+            var tmp = HistoricalTicksProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(historicalTicksProto), null);
+        }
+
+        public event Action<IBApi.protobuf.HistoricalTicksBidAsk> HistoricalTicksBidAskProtoBuf;
+        void EWrapper.historicalTicksBidAskProtoBuf(IBApi.protobuf.HistoricalTicksBidAsk historicalTicksBidAskProto)
+        {
+            var tmp = HistoricalTicksBidAskProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(historicalTicksBidAskProto), null);
+        }
+
+        public event Action<IBApi.protobuf.HistoricalTicksLast> HistoricalTicksLastProtoBuf;
+        void EWrapper.historicalTicksLastProtoBuf(IBApi.protobuf.HistoricalTicksLast historicalTicksLastProto)
+        {
+            var tmp = HistoricalTicksLastProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(historicalTicksLastProto), null);
+        }
+
+        public event Action<IBApi.protobuf.TickByTickData> TickByTickDataProtoBuf;
+        void EWrapper.tickByTickDataProtoBuf(IBApi.protobuf.TickByTickData tickByTickDataProto)
+        {
+            var tmp = TickByTickDataProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(tickByTickDataProto), null);
+        }
     }
 }

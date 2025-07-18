@@ -18,15 +18,24 @@ import com.ib.client.protobuf.AllOpenOrdersRequestProto;
 import com.ib.client.protobuf.AutoOpenOrdersRequestProto;
 import com.ib.client.protobuf.CancelAccountSummaryProto;
 import com.ib.client.protobuf.CancelAccountUpdatesMultiProto;
+import com.ib.client.protobuf.CancelHeadTimestampProto;
+import com.ib.client.protobuf.CancelHistogramDataProto;
+import com.ib.client.protobuf.CancelHistoricalDataProto;
 import com.ib.client.protobuf.CancelMarketDataProto;
 import com.ib.client.protobuf.CancelMarketDepthProto;
 import com.ib.client.protobuf.CancelOrderRequestProto;
 import com.ib.client.protobuf.CancelPositionsMultiProto;
 import com.ib.client.protobuf.CancelPositionsProto;
+import com.ib.client.protobuf.CancelRealTimeBarsProto;
+import com.ib.client.protobuf.CancelTickByTickProto;
 import com.ib.client.protobuf.CompletedOrdersRequestProto;
 import com.ib.client.protobuf.ContractDataRequestProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
 import com.ib.client.protobuf.GlobalCancelRequestProto;
+import com.ib.client.protobuf.HeadTimestampRequestProto;
+import com.ib.client.protobuf.HistogramDataRequestProto;
+import com.ib.client.protobuf.HistoricalDataRequestProto;
+import com.ib.client.protobuf.HistoricalTicksRequestProto;
 import com.ib.client.protobuf.ManagedAccountsRequestProto;
 import com.ib.client.protobuf.MarketDataRequestProto;
 import com.ib.client.protobuf.MarketDataTypeRequestProto;
@@ -35,6 +44,8 @@ import com.ib.client.protobuf.OpenOrdersRequestProto;
 import com.ib.client.protobuf.PlaceOrderRequestProto;
 import com.ib.client.protobuf.PositionsMultiRequestProto;
 import com.ib.client.protobuf.PositionsRequestProto;
+import com.ib.client.protobuf.RealTimeBarsRequestProto;
+import com.ib.client.protobuf.TickByTickRequestProto;
 
 public abstract class EClient {
 
@@ -357,9 +368,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA = 205;
     protected static final int MIN_SERVER_VER_PROTOBUF_MARKET_DATA = 206;
     protected static final int MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS = 207;
+    protected static final int MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA = 208;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();
@@ -388,6 +400,17 @@ public abstract class EClient {
         PROTOBUF_MSG_IDS.put(CANCEL_POSITIONS_MULTI, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS);
         PROTOBUF_MSG_IDS.put(REQ_ACCOUNT_UPDATES_MULTI, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS);
         PROTOBUF_MSG_IDS.put(CANCEL_ACCOUNT_UPDATES_MULTI, MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS);
+        PROTOBUF_MSG_IDS.put(REQ_HISTORICAL_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA);
+        PROTOBUF_MSG_IDS.put(CANCEL_HISTORICAL_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_REAL_TIME_BARS, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA);
+        PROTOBUF_MSG_IDS.put(CANCEL_REAL_TIME_BARS, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_HEAD_TIMESTAMP, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA);
+        PROTOBUF_MSG_IDS.put(CANCEL_HEAD_TIMESTAMP, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_HISTOGRAM_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA);
+        PROTOBUF_MSG_IDS.put(CANCEL_HISTOGRAM_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_HISTORICAL_TICKS, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_TICK_BY_TICK_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA);
+        PROTOBUF_MSG_IDS.put(CANCEL_TICK_BY_TICK_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA);
     }
 
     protected EReaderSignal m_signal;
@@ -843,6 +866,11 @@ public abstract class EClient {
     }
 
     public synchronized void cancelHistoricalData( int tickerId ) {
+        if (useProtoBuf(CANCEL_HISTORICAL_DATA)) {
+            cancelHistoricalDataProtoBuf(EClientUtils.createCancelHistoricalDataProto(tickerId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -873,7 +901,41 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void cancelHistoricalDataProtoBuf(CancelHistoricalDataProto.CancelHistoricalData cancelHistoricalDataProto) {
+        if (cancelHistoricalDataProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelHistoricalDataProto.hasReqId() ? cancelHistoricalDataProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel historical data msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_HISTORICAL_DATA + PROTOBUF_MSG_ID);
+
+            // send cancel historical data
+            byte[] byteArray = cancelHistoricalDataProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANHISTDATA, e.toString());
+            close();
+        }
+    }
+
     public synchronized void cancelRealTimeBars(int tickerId) {
+        if (useProtoBuf(CANCEL_REAL_TIME_BARS)) {
+            cancelRealTimeBarsProtoBuf(EClientUtils.createCancelRealTimeBarsProto(tickerId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -903,12 +965,46 @@ public abstract class EClient {
             close();
         }
     }
+    
+    public synchronized void cancelRealTimeBarsProtoBuf(CancelRealTimeBarsProto.CancelRealTimeBars cancelRealTimeBarsProto) {
+        if (cancelRealTimeBarsProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelRealTimeBarsProto.hasReqId() ? cancelRealTimeBarsProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel real time bars msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_REAL_TIME_BARS + PROTOBUF_MSG_ID);
+
+            // send cancel real time bars
+            byte[] byteArray = cancelRealTimeBarsProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANRTBARS, e.toString());
+            close();
+        }
+    }
 
     /** Note that formatData parameter affects intra-day bars only; 1-day bars always return with date in YYYYMMDD format. */
     public synchronized void reqHistoricalData( int tickerId, Contract contract,
                                                 String endDateTime, String durationStr,
                                                 String barSizeSetting, String whatToShow,
                                                 int useRTH, int formatDate, boolean keepUpToDate, List<TagValue> chartOptions) {
+        if (useProtoBuf(REQ_HISTORICAL_DATA)) {
+            reqHistoricalDataProtoBuf(EClientUtils.createHistoricalDataRequestProto(tickerId, contract, endDateTime, durationStr, barSizeSetting, whatToShow, useRTH != 0, formatDate, keepUpToDate, chartOptions));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -1026,11 +1122,50 @@ public abstract class EClient {
             close();
         }
     }
+    
+
+    public synchronized void reqHistoricalDataProtoBuf(HistoricalDataRequestProto.HistoricalDataRequest historicalDataRequestProto) {
+        if (historicalDataRequestProto == null) {
+            return;
+        }
+    
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+    
+        int reqId = historicalDataRequestProto.hasReqId() ? historicalDataRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+    
+        // send req historical data msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_HISTORICAL_DATA + PROTOBUF_MSG_ID);
+    
+            // send historical data request
+            byte[] byteArray = historicalDataRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQHISTDATA, e.toString());
+            close();
+        }
+    }
 
     /** Note that formatData parameter affects intra-day bars only; 1-day bars always return with date in YYYYMMDD format. */
     public synchronized void reqHeadTimestamp(int tickerId, Contract contract,
                                                 String whatToShow, int useRTH, int formatDate) {
-    	// not connected?
+
+        if (useProtoBuf(REQ_HEAD_TIMESTAMP)) {
+            reqHeadTimestampProtoBuf(EClientUtils.createHeadTimestampRequestProto(tickerId, contract, whatToShow, useRTH != 0, formatDate));
+            return;
+        }
+
+        // not connected?
     	if( !isConnected()) {
     		notConnected();
     		return;
@@ -1062,9 +1197,46 @@ public abstract class EClient {
             close();
         }
     }
-    
+
+    public synchronized void reqHeadTimestampProtoBuf(HeadTimestampRequestProto.HeadTimestampRequest headTimestampRequestProto) {
+        if (headTimestampRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = headTimestampRequestProto.hasReqId() ? headTimestampRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req head timestamp msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_HEAD_TIMESTAMP + PROTOBUF_MSG_ID);
+
+            // send head timestamp request
+            byte[] byteArray = headTimestampRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQHEADTIMESTAMP, e.toString());
+            close();
+        }
+    }
+
     public synchronized void cancelHeadTimestamp(int tickerId) {
-    	// not connected?
+        if (useProtoBuf(CANCEL_HEAD_TIMESTAMP)) {
+            cancelHeadTimestampProtoBuf(EClientUtils.createCancelHeadTimestampProto(tickerId));
+            return;
+        }
+
+        // not connected?
     	if( !isConnected()) {
     		notConnected();
     		return;
@@ -1087,10 +1259,43 @@ public abstract class EClient {
     		error(tickerId, EClientErrors.FAIL_SEND_CANCELHEADTIMESTAMP, e.toString());
     		close();
         }
-   }
-    
-    
+    }
+
+    public synchronized void cancelHeadTimestampProtoBuf(CancelHeadTimestampProto.CancelHeadTimestamp cancelHeadTimestampProto) {
+        if (cancelHeadTimestampProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelHeadTimestampProto.hasReqId() ? cancelHeadTimestampProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel head timestamp msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_HEAD_TIMESTAMP + PROTOBUF_MSG_ID);
+
+            // send cancel head timestamp
+            byte[] byteArray = cancelHeadTimestampProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANCELHEADTIMESTAMP, e.toString());
+            close();
+        }
+    }
+
     public synchronized void reqRealTimeBars(int tickerId, Contract contract, int barSize, String whatToShow, boolean useRTH, List<TagValue> realTimeBarsOptions) {
+        if (useProtoBuf(REQ_REAL_TIME_BARS)) {
+            reqRealTimeBarsProtoBuf(EClientUtils.createRealTimeBarsRequestProto(tickerId, contract, barSize, whatToShow, useRTH, realTimeBarsOptions));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -1157,6 +1362,38 @@ public abstract class EClient {
         }
         catch(Exception e) {
             error(tickerId, EClientErrors.FAIL_SEND_REQRTBARS, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void reqRealTimeBarsProtoBuf(RealTimeBarsRequestProto.RealTimeBarsRequest realTimeBarsRequestProto) {
+        if (realTimeBarsRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = realTimeBarsRequestProto.hasReqId() ? realTimeBarsRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req real time bars msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_REAL_TIME_BARS + PROTOBUF_MSG_ID);
+
+            // send real time bars request
+            byte[] byteArray = realTimeBarsRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQRTBARS, e.toString());
             close();
         }
     }
@@ -4746,7 +4983,12 @@ public abstract class EClient {
 
     public synchronized void reqHistogramData(int tickerId, Contract contract,
     		boolean useRTH, String timePeriod) {
-    	// not connected?
+        if (useProtoBuf(REQ_HISTOGRAM_DATA)) {
+            reqHistogramDataProtoBuf(EClientUtils.createHistogramDataRequestProto(tickerId, contract, useRTH, timePeriod));
+            return;
+        }
+
+        // not connected?
     	if( !isConnected()) {
     		notConnected();
     		return;
@@ -4777,8 +5019,45 @@ public abstract class EClient {
             close();
         }
     }
-    
+
+    public synchronized void reqHistogramDataProtoBuf(HistogramDataRequestProto.HistogramDataRequest histogramDataRequestProto) {
+        if (histogramDataRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = histogramDataRequestProto.hasReqId() ? histogramDataRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req histogram data msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_HISTOGRAM_DATA + PROTOBUF_MSG_ID);
+
+            // send histogram data request
+            byte[] byteArray = histogramDataRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQHISTOGRAMDATA, e.toString());
+            close();
+        }
+    }
+
     public synchronized void cancelHistogramData( int tickerId ) {
+        if (useProtoBuf(CANCEL_HISTOGRAM_DATA)) {
+            cancelHistogramDataProtoBuf(EClientUtils.createCancelHistogramDataProto(tickerId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -4802,6 +5081,35 @@ public abstract class EClient {
         }
         catch( Exception e) {
             error( tickerId, EClientErrors.FAIL_SEND_CANCELHISTOGRAMDATA, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void cancelHistogramDataProtoBuf(CancelHistogramDataProto.CancelHistogramData cancelHistogramDataProto) {
+        if (cancelHistogramDataProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelHistogramDataProto.hasReqId() ? cancelHistogramDataProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel histogram data msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_HISTOGRAM_DATA + PROTOBUF_MSG_ID);
+
+            // send cancel histogram data
+            byte[] byteArray = cancelHistogramDataProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANCELHISTOGRAMDATA, e.toString());
             close();
         }
     }
@@ -4951,6 +5259,11 @@ public abstract class EClient {
     public synchronized void reqHistoricalTicks(int reqId, Contract contract, String startDateTime,
             String endDateTime, int numberOfTicks, String whatToShow, int useRth, boolean ignoreSize,
             List<TagValue> miscOptions) {
+        if (useProtoBuf(REQ_HISTORICAL_TICKS)) {
+            reqHistoricalTicksProtoBuf(EClientUtils.createHistoricalTicksRequestProto(reqId, contract, startDateTime, endDateTime, numberOfTicks, whatToShow, useRth != 0, ignoreSize, miscOptions));
+            return;
+        }
+
         if (!isConnected()) {
             notConnected();
             return;
@@ -4986,8 +5299,45 @@ public abstract class EClient {
             close();
         }        
     }
-  
+
+    public synchronized void reqHistoricalTicksProtoBuf(HistoricalTicksRequestProto.HistoricalTicksRequest historicalTicksRequestProto) {
+        if (historicalTicksRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = historicalTicksRequestProto.hasReqId() ? historicalTicksRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req historical ticks msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_HISTORICAL_TICKS + PROTOBUF_MSG_ID);
+
+            // send historical ticks request
+            byte[] byteArray = historicalTicksRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQHISTORICALTICKS, e.toString());
+            close();
+        }
+    }
+
     public synchronized void reqTickByTickData(int reqId, Contract contract, String tickType, int numberOfTicks, boolean ignoreSize) {
+        if (useProtoBuf(REQ_TICK_BY_TICK_DATA)) {
+            reqTickByTickDataProtoBuf(EClientUtils.createTickByTickRequestProto(reqId, contract, tickType, numberOfTicks, ignoreSize));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -5042,7 +5392,44 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void reqTickByTickDataProtoBuf(TickByTickRequestProto.TickByTickRequest tickByTickRequestProto) {
+        if (tickByTickRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = tickByTickRequestProto.hasReqId() ? tickByTickRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req tick-by-tick data msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_TICK_BY_TICK_DATA + PROTOBUF_MSG_ID);
+
+            // send tick-by-tick request
+            byte[] byteArray = tickByTickRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQTICKBYTICKDATA, e.toString());
+            close();
+        }
+    }
+
     public synchronized void cancelTickByTickData(int reqId) {
+        if (useProtoBuf(CANCEL_TICK_BY_TICK_DATA)) {
+            cancelTickByTickDataProtoBuf(EClientUtils.createCancelTickByTickProto(reqId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -5066,6 +5453,35 @@ public abstract class EClient {
         catch( Exception e) {
             error( EClientErrors.NO_VALID_ID,
                    EClientErrors.FAIL_SEND_CANCELTICKBYTICKDATA, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void cancelTickByTickDataProtoBuf(CancelTickByTickProto.CancelTickByTick cancelTickByTickProto) {
+        if (cancelTickByTickProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelTickByTickProto.hasReqId() ? cancelTickByTickProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel tick-by-tick data msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_TICK_BY_TICK_DATA + PROTOBUF_MSG_ID);
+
+            // send cancel tick-by-tick data
+            byte[] byteArray = cancelTickByTickProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANCELTICKBYTICKDATA, e.toString());
             close();
         }
     }

@@ -84,6 +84,16 @@ from ibapi.protobuf.PositionMulti_pb2 import PositionMulti as PositionMultiProto
 from ibapi.protobuf.PositionMultiEnd_pb2 import PositionMultiEnd as PositionMultiEndProto
 from ibapi.protobuf.AccountUpdateMulti_pb2 import AccountUpdateMulti as AccountUpdateMultiProto
 from ibapi.protobuf.AccountUpdateMultiEnd_pb2 import AccountUpdateMultiEnd as AccountUpdateMultiEndProto
+from ibapi.protobuf.HistoricalData_pb2 import HistoricalData as HistoricalDataProto
+from ibapi.protobuf.HistoricalDataUpdate_pb2 import HistoricalDataUpdate as HistoricalDataUpdateProto
+from ibapi.protobuf.HistoricalDataEnd_pb2 import HistoricalDataEnd as HistoricalDataEndProto
+from ibapi.protobuf.RealTimeBarTick_pb2 import RealTimeBarTick as RealTimeBarTickProto
+from ibapi.protobuf.HeadTimestamp_pb2 import HeadTimestamp as HeadTimestampProto
+from ibapi.protobuf.HistogramData_pb2 import HistogramData as HistogramDataProto
+from ibapi.protobuf.HistoricalTicks_pb2 import HistoricalTicks as HistoricalTicksProto
+from ibapi.protobuf.HistoricalTicksBidAsk_pb2 import HistoricalTicksBidAsk as HistoricalTicksBidAskProto
+from ibapi.protobuf.HistoricalTicksLast_pb2 import HistoricalTicksLast as HistoricalTicksLastProto
+from ibapi.protobuf.TickByTickData_pb2 import TickByTickData as TickByTickDataProto
 
 logger = logging.getLogger(__name__)
 
@@ -996,4 +1006,34 @@ class EWrapper:
         logAnswer(current_fn_name(), vars())
 
     def accountUpdateMultiEndProtoBuf(self, accountUpdateMultiEndProto: AccountUpdateMultiEndProto):
+        logAnswer(current_fn_name(), vars())
+
+    def historicalDataProtoBuf(self, historicalDataProto: HistoricalDataProto):
+        logAnswer(current_fn_name(), vars())
+
+    def historicalDataUpdateProtoBuf(self, historicalDataUpdateProto: HistoricalDataUpdateProto):
+        logAnswer(current_fn_name(), vars())
+
+    def historicalDataEndProtoBuf(self, historicalDataEndProto: HistoricalDataEndProto):
+        logAnswer(current_fn_name(), vars())
+
+    def realTimeBarTickProtoBuf(self, realTimeBarTickProto: RealTimeBarTickProto):
+        logAnswer(current_fn_name(), vars())
+
+    def headTimestampProtoBuf(self, headTimestampProto: HeadTimestampProto):
+        logAnswer(current_fn_name(), vars())
+
+    def histogramDataProtoBuf(self, histogramDataProto: HistogramDataProto):
+        logAnswer(current_fn_name(), vars())
+
+    def historicalTicksProtoBuf(self, historicalTicksProto: HistoricalTicksProto):
+        logAnswer(current_fn_name(), vars())
+
+    def historicalTicksBidAskProtoBuf(self, historicalTicksBidAskProto: HistoricalTicksBidAskProto):
+        logAnswer(current_fn_name(), vars())
+
+    def historicalTicksLastProtoBuf(self, historicalTicksLastProto: HistoricalTicksLastProto):
+        logAnswer(current_fn_name(), vars())
+
+    def tickByTickDataProtoBuf(self, tickByTickDataProto: TickByTickDataProto):
         logAnswer(current_fn_name(), vars())

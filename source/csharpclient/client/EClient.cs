@@ -259,6 +259,12 @@ namespace IBApi
          */
         public void cancelTickByTickData(int requestId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelTickByTickData))
+            {
+                cancelTickByTickDataProtoBuf(EClientUtils.createCancelTickByTickProto(requestId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.TICK_BY_TICK, " It does not support tick-by-tick cancels.")) return;
 
@@ -269,6 +275,30 @@ namespace IBApi
             paramsList.AddParameter(requestId);
 
             CloseAndSend(requestId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELTICKBYTICKDATA);
+        }
+
+        public void cancelTickByTickDataProtoBuf(protobuf.CancelTickByTick cancelTickByTickProto)
+        {
+            if (cancelTickByTickProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelTickByTickProto.HasReqId ? cancelTickByTickProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelTickByTickData, serverVersion);
+                paramsList.AddParameter(cancelTickByTickProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELTICKBYTICKDATA);
         }
 
         /**
@@ -282,6 +312,12 @@ namespace IBApi
          */
         public void reqTickByTickData(int requestId, Contract contract, string tickType, int numberOfTicks, bool ignoreSize)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.ReqTickByTickData))
+            {
+                reqTickByTickDataProtoBuf(EClientUtils.createTickByTickRequestProto(requestId, contract, tickType, numberOfTicks, ignoreSize));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.TICK_BY_TICK, " It does not support tick-by-tick requests.")) return;
             if ((numberOfTicks != 0 || ignoreSize) && !CheckServerVersion(MinServerVer.TICK_BY_TICK_IGNORE_SIZE, " It does not support ignoreSize and numberOfTicks parameters in tick-by-tick requests.")) return;
@@ -322,6 +358,30 @@ namespace IBApi
             CloseAndSend(requestId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQTICKBYTICKDATA);
         }
 
+        public void reqTickByTickDataProtoBuf(protobuf.TickByTickRequest tickByTickRequestProto)
+        {
+            if (tickByTickRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = tickByTickRequestProto.HasReqId ? tickByTickRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.ReqTickByTickData, serverVersion);
+                paramsList.AddParameter(tickByTickRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQTICKBYTICKDATA);
+        }
+
         /**
          * @brief Cancels a historical data request.
          * @param reqId the request's identifier.
@@ -329,11 +389,41 @@ namespace IBApi
          */
         public void cancelHistoricalData(int reqId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelHistoricalData))
+            {
+                cancelHistoricalDataProtoBuf(EClientUtils.createCancelHistoricalDataProto(reqId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(24, " It does not support historical data cancellations.")) return;
             const int VERSION = 1;
             //No server version validation takes place here since minimum is already higher
             SendCancelRequest(OutgoingMessages.CancelHistoricalData, VERSION, reqId, EClientErrors.FAIL_SEND_CANHISTDATA, serverVersion);
+        }
+
+        public void cancelHistoricalDataProtoBuf(protobuf.CancelHistoricalData cancelHistoricalDataProto)
+        {
+            if (cancelHistoricalDataProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelHistoricalDataProto.HasReqId ? cancelHistoricalDataProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelHistoricalData, serverVersion);
+                paramsList.AddParameter(cancelHistoricalDataProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANHISTDATA);
         }
 
         /**
@@ -753,9 +843,39 @@ namespace IBApi
          */
         public void cancelRealTimeBars(int tickerId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelRealTimeBars))
+            {
+                cancelRealTimeBarsProtoBuf(EClientUtils.createCancelRealTimeBarsProto(tickerId));
+                return;
+            }
+
             if (!CheckConnection()) return;
 
             SendCancelRequest(OutgoingMessages.CancelRealTimeBars, 1, tickerId, EClientErrors.FAIL_SEND_CANRTBARS, serverVersion);
+        }
+
+        public void cancelRealTimeBarsProtoBuf(protobuf.CancelRealTimeBars cancelRealTimeBarsProto)
+        {
+            if (cancelRealTimeBarsProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelRealTimeBarsProto.HasReqId ? cancelRealTimeBarsProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelRealTimeBars, serverVersion);
+                paramsList.AddParameter(cancelRealTimeBarsProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANRTBARS);
         }
 
         /**
@@ -1994,6 +2114,12 @@ namespace IBApi
         public void reqHistoricalData(int tickerId, Contract contract, string endDateTime,
             string durationStr, string barSizeSetting, string whatToShow, int useRTH, int formatDate, bool keepUpToDate, List<TagValue> chartOptions)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestHistoricalData))
+            {
+                reqHistoricalDataProtoBuf(EClientUtils.createHistoricalDataRequestProto(tickerId, contract, endDateTime, durationStr, barSizeSetting, whatToShow, useRTH != 0, formatDate, keepUpToDate, chartOptions));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(tickerId, 16)) return;
             if ((!IsEmpty(contract.TradingClass) || contract.ConId > 0) && !CheckServerVersion(tickerId, MinServerVer.TRADING_CLASS, " It does not support conId nor trading class parameters when requesting historical data.")) return;
@@ -2060,6 +2186,30 @@ namespace IBApi
             }
 
             CloseAndSend(tickerId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQHISTDATA);
+        }
+
+        public void reqHistoricalDataProtoBuf(protobuf.HistoricalDataRequest historicalDataRequestProto)
+        {
+            if (historicalDataRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = historicalDataRequestProto.HasReqId ? historicalDataRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestHistoricalData, serverVersion);
+                paramsList.AddParameter(historicalDataRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQHISTDATA);
         }
 
         /**
@@ -2507,6 +2657,12 @@ namespace IBApi
          */
         public void reqRealTimeBars(int tickerId, Contract contract, int barSize, string whatToShow, bool useRTH, List<TagValue> realTimeBarsOptions)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestRealTimeBars))
+            {
+                reqRealTimeBarsProtoBuf(EClientUtils.createRealTimeBarsRequestProto(tickerId, contract, barSize, whatToShow, useRTH, realTimeBarsOptions));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(tickerId, MinServerVer.REAL_TIME_BARS, " It does not support real time bars.")) return;
             if ((!IsEmpty(contract.TradingClass) || contract.ConId > 0) && !CheckServerVersion(tickerId, MinServerVer.TRADING_CLASS, " It does not support ConId nor TradingClass parameters in reqRealTimeBars.")) return;
@@ -2545,6 +2701,30 @@ namespace IBApi
             }
 
             CloseAndSend(tickerId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQRTBARS);
+        }
+
+        public void reqRealTimeBarsProtoBuf(protobuf.RealTimeBarsRequest realTimeBarsRequestProto)
+        {
+            if (realTimeBarsRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = realTimeBarsRequestProto.HasReqId ? realTimeBarsRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestRealTimeBars, serverVersion);
+                paramsList.AddParameter(realTimeBarsRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQRTBARS);
         }
 
         /**
@@ -3336,6 +3516,12 @@ namespace IBApi
          */
         public void reqHeadTimestamp(int tickerId, Contract contract, string whatToShow, int useRTH, int formatDate)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestHeadTimestamp))
+            {
+                reqHeadTimestampProtoBuf(EClientUtils.createHeadTimestampRequestProto(tickerId, contract, whatToShow, useRTH != 0, formatDate));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.REQ_HEAD_TIMESTAMP, " It does not support head time stamp requests.")) return;
 
@@ -3360,12 +3546,42 @@ namespace IBApi
             CloseAndSend(tickerId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQHEADTIMESTAMP);
         }
 
+        public void reqHeadTimestampProtoBuf(protobuf.HeadTimestampRequest headTimestampRequestProto)
+        {
+            if (headTimestampRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = headTimestampRequestProto.HasReqId ? headTimestampRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestHeadTimestamp, serverVersion);
+                paramsList.AddParameter(headTimestampRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQHEADTIMESTAMP);
+        }
+
         /**
          * @brief Cancels a pending reqHeadTimeStamp request\n
          * @param tickerId Id of the request
          */
         public void cancelHeadTimestamp(int tickerId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelHeadTimestamp))
+            {
+                cancelHeadTimestampProtoBuf(EClientUtils.createCancelHeadTimestampProto(tickerId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.CANCEL_HEADTIMESTAMP, " It does not support head time stamp requests canceling.")) return;
 
@@ -3377,6 +3593,29 @@ namespace IBApi
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELHEADTIMESTAMP);
         }
 
+        public void cancelHeadTimestampProtoBuf(protobuf.CancelHeadTimestamp cancelHeadTimestampProto)
+        {
+            if (cancelHeadTimestampProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelHeadTimestampProto.HasReqId ? cancelHeadTimestampProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelHeadTimestamp, serverVersion);
+                paramsList.AddParameter(cancelHeadTimestampProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELHEADTIMESTAMP);
+        }
 
         /**
          * @brief Returns data histogram of specified contract\n
@@ -3388,6 +3627,12 @@ namespace IBApi
          */
         public void reqHistogramData(int tickerId, Contract contract, bool useRTH, string period)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestHistogramData))
+            {
+                reqHistogramDataProtoBuf(EClientUtils.createHistogramDataRequestProto(tickerId, contract, useRTH, period));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.REQ_HISTOGRAM_DATA, " It does not support histogram data requests.")) return;
 
@@ -3411,6 +3656,30 @@ namespace IBApi
             CloseAndSend(tickerId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQHISTOGRAMDATA);
         }
 
+        public void reqHistogramDataProtoBuf(protobuf.HistogramDataRequest histogramDataRequestProto)
+        {
+            if (histogramDataRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = histogramDataRequestProto.HasReqId ? histogramDataRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestHistogramData, serverVersion);
+                paramsList.AddParameter(histogramDataRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQHISTOGRAMDATA);
+        }
+
         /**
          * @brief Cancels an active data histogram request
          * @param tickerId - identifier specified in reqHistogramData request
@@ -3418,6 +3687,12 @@ namespace IBApi
          */
         public void cancelHistogramData(int tickerId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelHistogramData))
+            {
+                cancelHistogramDataProtoBuf(EClientUtils.createCancelHistogramDataProto(tickerId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.REQ_HISTOGRAM_DATA, " It does not support histogram data requests.")) return;
 
@@ -3428,6 +3703,30 @@ namespace IBApi
             paramsList.AddParameter(tickerId);
 
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELHISTOGRAMDATA);
+        }
+
+        public void cancelHistogramDataProtoBuf(protobuf.CancelHistogramData cancelHistogramDataProto)
+        {
+            if (cancelHistogramDataProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelHistogramDataProto.HasReqId ? cancelHistogramDataProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelHistogramData, serverVersion);
+                paramsList.AddParameter(cancelHistogramDataProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELHISTOGRAMDATA);
         }
 
         /**
@@ -3565,6 +3864,12 @@ namespace IBApi
                                        string endDateTime, int numberOfTicks, string whatToShow, int useRth, bool ignoreSize,
                                        List<TagValue> miscOptions)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.ReqHistoricalTicks))
+            {
+                reqHistoricalTicksProtoBuf(EClientUtils.createHistoricalTicksRequestProto(reqId, contract, startDateTime, endDateTime, numberOfTicks, whatToShow, useRth != 0, ignoreSize, miscOptions));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.HISTORICAL_TICKS, "  It does not support historical ticks request.")) return;
 
@@ -3583,6 +3888,30 @@ namespace IBApi
                 paramsList.AddParameter(useRth);
                 paramsList.AddParameter(ignoreSize);
                 paramsList.AddParameter(miscOptions);
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQHISTORICALTICKS);
+        }
+
+        public void reqHistoricalTicksProtoBuf(protobuf.HistoricalTicksRequest historicalTicksRequestProto)
+        {
+            if (historicalTicksRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = historicalTicksRequestProto.HasReqId ? historicalTicksRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.ReqHistoricalTicks, serverVersion);
+                paramsList.AddParameter(historicalTicksRequestProto.ToByteArray());
             }
             catch (EClientException e)
             {
