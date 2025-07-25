@@ -2598,4 +2598,12 @@ void TestCppClient::historicalTicksProtoBuf(const protobuf::HistoricalTicks& his
 void TestCppClient::historicalTicksBidAskProtoBuf(const protobuf::HistoricalTicksBidAsk& historicalTicksBidAskProto) {}
 void TestCppClient::historicalTicksLastProtoBuf(const protobuf::HistoricalTicksLast& historicalTicksLastProto) {}
 void TestCppClient::tickByTickDataProtoBuf(const protobuf::TickByTickData& tickByTickDataProto) {}
+void TestCppClient::updateNewsBulletinProtoBuf(const protobuf::NewsBulletin& newsBulletinProto) {}
+void TestCppClient::newsArticleProtoBuf(const protobuf::NewsArticle& newsArticleProto) {}
+void TestCppClient::newsProvidersProtoBuf(const protobuf::NewsProviders& newsProvidersProto) {}
+void TestCppClient::historicalNewsProtoBuf(const protobuf::HistoricalNews& historicalNewsProto) {}
+void TestCppClient::historicalNewsEndProtoBuf(const protobuf::HistoricalNewsEnd& historicalNewsEndProto) {}
+void TestCppClient::wshMetaDataProtoBuf(const protobuf::WshMetaData& wshMetaDataProto) {}
+void TestCppClient::wshEventDataProtoBuf(const protobuf::WshEventData& wshEventDataProto) {}
+void TestCppClient::tickNewsProtoBuf(const protobuf::TickNews& tickNewsProto) {}
 #endif

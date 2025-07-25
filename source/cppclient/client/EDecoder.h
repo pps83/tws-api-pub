@@ -166,13 +166,14 @@ const int MIN_SERVER_VER_PROTOBUF_CONTRACT_DATA          = 205;
 const int MIN_SERVER_VER_PROTOBUF_MARKET_DATA            = 206;
 const int MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS     = 207;
 const int MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA        = 208;
+const int MIN_SERVER_VER_PROTOBUF_NEWS_DATA              = 209;
 
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_PROTOBUF_NEWS_DATA;
 
 
 // incoming msg id's
@@ -434,6 +435,14 @@ class TWSAPIDLLEXP EDecoder
     const char* processHistoricalTicksBidAskMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processHistoricalTicksLastMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processTickByTickMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processNewsBulletinMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processNewsArticleMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processNewsProvidersMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processHistoricalNewsMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processHistoricalNewsEndMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processWshMetaDataMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processWshEventDataMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processTickNewsMsgProtoBuf(const char* ptr, const char* endPtr);
 
     int processConnectAck(const char*& beginPtr, const char* endPtr);
 

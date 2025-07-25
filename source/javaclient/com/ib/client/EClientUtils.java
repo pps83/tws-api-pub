@@ -21,11 +21,14 @@ import com.ib.client.protobuf.CancelHistogramDataProto;
 import com.ib.client.protobuf.CancelHistoricalDataProto;
 import com.ib.client.protobuf.CancelMarketDataProto;
 import com.ib.client.protobuf.CancelMarketDepthProto;
+import com.ib.client.protobuf.CancelNewsBulletinsProto;
 import com.ib.client.protobuf.CancelOrderRequestProto;
 import com.ib.client.protobuf.CancelPositionsMultiProto;
 import com.ib.client.protobuf.CancelPositionsProto;
 import com.ib.client.protobuf.CancelRealTimeBarsProto;
 import com.ib.client.protobuf.CancelTickByTickProto;
+import com.ib.client.protobuf.CancelWshEventDataProto;
+import com.ib.client.protobuf.CancelWshMetaDataProto;
 import com.ib.client.protobuf.ComboLegProto;
 import com.ib.client.protobuf.CompletedOrdersRequestProto;
 import com.ib.client.protobuf.ContractDataRequestProto;
@@ -37,11 +40,15 @@ import com.ib.client.protobuf.GlobalCancelRequestProto;
 import com.ib.client.protobuf.HeadTimestampRequestProto;
 import com.ib.client.protobuf.HistogramDataRequestProto;
 import com.ib.client.protobuf.HistoricalDataRequestProto;
+import com.ib.client.protobuf.HistoricalNewsRequestProto;
 import com.ib.client.protobuf.HistoricalTicksRequestProto;
 import com.ib.client.protobuf.ManagedAccountsRequestProto;
 import com.ib.client.protobuf.MarketDataRequestProto;
 import com.ib.client.protobuf.MarketDataTypeRequestProto;
 import com.ib.client.protobuf.MarketDepthRequestProto;
+import com.ib.client.protobuf.NewsArticleRequestProto;
+import com.ib.client.protobuf.NewsBulletinsRequestProto;
+import com.ib.client.protobuf.NewsProvidersRequestProto;
 import com.ib.client.protobuf.OpenOrdersRequestProto;
 import com.ib.client.protobuf.OrderCancelProto;
 import com.ib.client.protobuf.OrderConditionProto;
@@ -52,6 +59,8 @@ import com.ib.client.protobuf.PositionsRequestProto;
 import com.ib.client.protobuf.RealTimeBarsRequestProto;
 import com.ib.client.protobuf.SoftDollarTierProto;
 import com.ib.client.protobuf.TickByTickRequestProto;
+import com.ib.client.protobuf.WshEventDataRequestProto;
+import com.ib.client.protobuf.WshMetaDataRequestProto;
 
 public class EClientUtils {
 
@@ -755,4 +764,90 @@ public class EClientUtils {
         if (Util.isValidValue(reqId)) cancelTickByTickBuilder.setReqId(reqId);
         return cancelTickByTickBuilder.build();
     }
+
+    public static NewsBulletinsRequestProto.NewsBulletinsRequest createNewsBulletinsRequestProto(boolean allMessages) {
+        NewsBulletinsRequestProto.NewsBulletinsRequest.Builder newsBulletinsRequestBuilder = NewsBulletinsRequestProto.NewsBulletinsRequest.newBuilder();
+        if (allMessages) newsBulletinsRequestBuilder.setAllMessages(allMessages);
+        return newsBulletinsRequestBuilder.build();
+    }
+
+    public static CancelNewsBulletinsProto.CancelNewsBulletins createCancelNewsBulletinsProto() {
+        CancelNewsBulletinsProto.CancelNewsBulletins.Builder cancelNewsBulletinsBuilder = CancelNewsBulletinsProto.CancelNewsBulletins.newBuilder();
+        return cancelNewsBulletinsBuilder.build();
+    }
+
+    public static NewsArticleRequestProto.NewsArticleRequest createNewsArticleRequestProto(int reqId, String providerCode, String articleId, List<TagValue> newsArticleOptionsList) {
+        NewsArticleRequestProto.NewsArticleRequest.Builder newsArticleRequestBuilder = NewsArticleRequestProto.NewsArticleRequest.newBuilder();
+        if (Util.isValidValue(reqId)) newsArticleRequestBuilder.setReqId(reqId);
+        if (!Util.StringIsEmpty(providerCode)) newsArticleRequestBuilder.setProviderCode(providerCode);
+        if (!Util.StringIsEmpty(articleId)) newsArticleRequestBuilder.setArticleId(articleId);
+
+        if (newsArticleOptionsList != null && !newsArticleOptionsList.isEmpty()) {
+            Map<String, String> newsArticleOptions = newsArticleOptionsList.stream().collect(Collectors.toMap(e -> e.m_tag, e -> e.m_value));
+            newsArticleRequestBuilder.putAllNewsArticleOptions(newsArticleOptions);
+        }
+
+        return newsArticleRequestBuilder.build();
+    }
+
+    public static NewsProvidersRequestProto.NewsProvidersRequest createNewsProvidersRequestProto() {
+        NewsProvidersRequestProto.NewsProvidersRequest.Builder newsProvidersRequestBuilder = NewsProvidersRequestProto.NewsProvidersRequest.newBuilder();
+        return newsProvidersRequestBuilder.build();
+    }
+
+    public static HistoricalNewsRequestProto.HistoricalNewsRequest createHistoricalNewsRequestProto(int reqId, int conId, String providerCodes, 
+            String startDateTime, String endDateTime, int totalResults, List<TagValue> historicalNewsOptionsList) {
+
+        HistoricalNewsRequestProto.HistoricalNewsRequest.Builder historicalNewsRequestBuilder = HistoricalNewsRequestProto.HistoricalNewsRequest.newBuilder();
+        if (Util.isValidValue(reqId)) historicalNewsRequestBuilder.setReqId(reqId);
+        if (Util.isValidValue(conId)) historicalNewsRequestBuilder.setConId(conId);
+        if (!Util.StringIsEmpty(providerCodes)) historicalNewsRequestBuilder.setProviderCodes(providerCodes);
+        if (!Util.StringIsEmpty(startDateTime)) historicalNewsRequestBuilder.setStartDateTime(startDateTime);
+        if (!Util.StringIsEmpty(endDateTime)) historicalNewsRequestBuilder.setEndDateTime(endDateTime);
+        if (Util.isValidValue(totalResults)) historicalNewsRequestBuilder.setTotalResults(totalResults);
+        
+        if (historicalNewsOptionsList != null && !historicalNewsOptionsList.isEmpty()) {
+            Map<String, String> historicalNewsOptions = historicalNewsOptionsList.stream().collect(Collectors.toMap(e -> e.m_tag, e -> e.m_value));
+            historicalNewsRequestBuilder.putAllHistoricalNewsOptions(historicalNewsOptions);
+        }
+
+        return historicalNewsRequestBuilder.build();
+    }
+
+    public static WshMetaDataRequestProto.WshMetaDataRequest createWshMetaDataRequestProto(int reqId) {
+        WshMetaDataRequestProto.WshMetaDataRequest.Builder wshMetaDataRequestBuilder = WshMetaDataRequestProto.WshMetaDataRequest.newBuilder();
+        if (Util.isValidValue(reqId)) wshMetaDataRequestBuilder.setReqId(reqId);
+        return wshMetaDataRequestBuilder.build();
+    }
+
+    public static CancelWshMetaDataProto.CancelWshMetaData createCancelWshMetaDataProto(int reqId) {
+        CancelWshMetaDataProto.CancelWshMetaData.Builder cancelWshMetaDataBuilder = CancelWshMetaDataProto.CancelWshMetaData.newBuilder();
+        if (Util.isValidValue(reqId)) cancelWshMetaDataBuilder.setReqId(reqId);
+        return cancelWshMetaDataBuilder.build();
+    }
+
+    public static WshEventDataRequestProto.WshEventDataRequest createWshEventDataRequestProto(int reqId, WshEventData wshEventData) {
+        WshEventDataRequestProto.WshEventDataRequest.Builder wshEventDataRequestBuilder = WshEventDataRequestProto.WshEventDataRequest.newBuilder();
+        if (Util.isValidValue(reqId)) wshEventDataRequestBuilder.setReqId(reqId);
+
+        if (wshEventData != null) {
+            if (Util.isValidValue(wshEventData.conId())) wshEventDataRequestBuilder.setConId(wshEventData.conId());
+            if (!Util.StringIsEmpty(wshEventData.filter())) wshEventDataRequestBuilder.setFilter(wshEventData.filter());
+            if (wshEventData.fillWatchlist()) wshEventDataRequestBuilder.setFillWatchlist(wshEventData.fillWatchlist());
+            if (wshEventData.fillPortfolio()) wshEventDataRequestBuilder.setFillPortfolio(wshEventData.fillPortfolio());
+            if (wshEventData.fillCompetitors()) wshEventDataRequestBuilder.setFillCompetitors(wshEventData.fillCompetitors());
+            if (!Util.StringIsEmpty(wshEventData.startDate())) wshEventDataRequestBuilder.setStartDate(wshEventData.startDate());
+            if (!Util.StringIsEmpty(wshEventData.endDate())) wshEventDataRequestBuilder.setEndDate(wshEventData.endDate());
+            if (Util.isValidValue(wshEventData.totalLimit())) wshEventDataRequestBuilder.setTotalLimit(wshEventData.totalLimit());
+        }
+
+        return wshEventDataRequestBuilder.build();
+    }
+
+    public static CancelWshEventDataProto.CancelWshEventData createCancelWshEventDataProto(int reqId) {
+        CancelWshEventDataProto.CancelWshEventData.Builder cancelWshEventDataBuilder = CancelWshEventDataProto.CancelWshEventData.newBuilder();
+        if (Util.isValidValue(reqId)) cancelWshEventDataBuilder.setReqId(reqId);
+        return cancelWshEventDataBuilder.build();
+    }
+
 }

@@ -1376,5 +1376,69 @@ namespace IBSampleApp
             if (tmp != null)
                 sc.Post(t => tmp(tickByTickDataProto), null);
         }
+
+        public event Action<IBApi.protobuf.NewsBulletin> UpdateNewsBulletinProtoBuf;
+        void EWrapper.updateNewsBulletinProtoBuf(IBApi.protobuf.NewsBulletin newsBulletinProto)
+        {
+            var tmp = UpdateNewsBulletinProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(newsBulletinProto), null);
+        }
+
+        public event Action<IBApi.protobuf.NewsArticle> NewsArticleProtoBuf;
+        void EWrapper.newsArticleProtoBuf(IBApi.protobuf.NewsArticle newsArticleProto)
+        {
+            var tmp = NewsArticleProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(newsArticleProto), null);
+        }
+
+        public event Action<IBApi.protobuf.NewsProviders> NewsProvidersProtoBuf;
+        void EWrapper.newsProvidersProtoBuf(IBApi.protobuf.NewsProviders newsProvidersProto)
+        {
+            var tmp = NewsProvidersProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(newsProvidersProto), null);
+        }
+
+        public event Action<IBApi.protobuf.HistoricalNews> HistoricalNewsProtoBuf;
+        void EWrapper.historicalNewsProtoBuf(IBApi.protobuf.HistoricalNews historicalNewsProto)
+        {
+            var tmp = HistoricalNewsProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(historicalNewsProto), null);
+        }
+
+        public event Action<IBApi.protobuf.HistoricalNewsEnd> HistoricalNewsEndProtoBuf;
+        void EWrapper.historicalNewsEndProtoBuf(IBApi.protobuf.HistoricalNewsEnd historicalNewsEndProto)
+        {
+            var tmp = HistoricalNewsEndProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(historicalNewsEndProto), null);
+        }
+
+        public event Action<IBApi.protobuf.WshMetaData> WshMetaDataProtoBuf;
+        void EWrapper.wshMetaDataProtoBuf(IBApi.protobuf.WshMetaData wshMetaDataProto)
+        {
+            var tmp = WshMetaDataProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(wshMetaDataProto), null);
+        }
+
+        public event Action<IBApi.protobuf.WshEventData> WshEventDataProtoBuf;
+        void EWrapper.wshEventDataProtoBuf(IBApi.protobuf.WshEventData wshEventDataProto)
+        {
+            var tmp = WshEventDataProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(wshEventDataProto), null);
+        }
+
+        public event Action<IBApi.protobuf.TickNews> TickNewsProtoBuf;
+        void EWrapper.tickNewsProtoBuf(IBApi.protobuf.TickNews tickNewsProto)
+        {
+            var tmp = TickNewsProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(tickNewsProto), null);
+        }
     }
 }

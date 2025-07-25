@@ -2767,6 +2767,11 @@ void EClient::reqIds( int numIds)
 
 void EClient::reqNewsBulletins(bool allMsgs)
 {
+    if (useProtoBuf(REQ_NEWS_BULLETINS)) {
+        reqNewsBulletinsProtoBuf(EClientUtils::createNewsBulletinsRequestProto(allMsgs));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -2786,8 +2791,33 @@ void EClient::reqNewsBulletins(bool allMsgs)
     closeAndSend( msg.str());
 }
 
+void EClient::reqNewsBulletinsProtoBuf(const protobuf::NewsBulletinsRequest& newsBulletinsRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    // send news bulletins request
+    ENCODE_MSG_ID(REQ_NEWS_BULLETINS + PROTOBUF_MSG_ID);
+    newsBulletinsRequestProto.SerializeToOstream(&msg);
+
+    closeAndSend(msg.str());
+}
+
 void EClient::cancelNewsBulletins()
 {
+    if (useProtoBuf(CANCEL_NEWS_BULLETINS)) {
+        cancelNewsBulletinsProtoBuf(EClientUtils::createCancelNewsBulletinsProto());
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -2804,6 +2834,26 @@ void EClient::cancelNewsBulletins()
     ENCODE_FIELD( VERSION);
 
     closeAndSend( msg.str());
+}
+
+void EClient::cancelNewsBulletinsProtoBuf(const protobuf::CancelNewsBulletins& cancelNewsBulletinsProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    // send cancel news bulletins
+    ENCODE_MSG_ID(CANCEL_NEWS_BULLETINS + PROTOBUF_MSG_ID);
+    cancelNewsBulletinsProto.SerializeToOstream(&msg);
+
+    closeAndSend(msg.str());
 }
 
 void EClient::setServerLogLevel(int logLevel)
@@ -4093,6 +4143,11 @@ void EClient::reqSmartComponents(int reqId, std::string bboExchange)
 
 void EClient::reqNewsProviders()
 {
+    if (useProtoBuf(REQ_NEWS_PROVIDERS)) {
+        reqNewsProvidersProtoBuf(EClientUtils::createNewsProvidersRequestProto());
+        return;
+    }
+
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
@@ -4112,8 +4167,33 @@ void EClient::reqNewsProviders()
     closeAndSend(msg.str());
 }
 
+void EClient::reqNewsProvidersProtoBuf(const protobuf::NewsProvidersRequest& newsProvidersRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    // send news providers request
+    ENCODE_MSG_ID(REQ_NEWS_PROVIDERS + PROTOBUF_MSG_ID);
+    newsProvidersRequestProto.SerializeToOstream(&msg);
+
+    closeAndSend(msg.str());
+}
+
 void EClient::reqNewsArticle(int requestId, const std::string& providerCode, const std::string& articleId, const TagValueListSPtr& newsArticleOptions)
 {
+    if (useProtoBuf(REQ_NEWS_ARTICLE)) {
+        reqNewsArticleProtoBuf(EClientUtils::createNewsArticleRequestProto(requestId, providerCode, articleId, newsArticleOptions));
+        return;
+    }
+
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
@@ -4147,9 +4227,43 @@ void EClient::reqNewsArticle(int requestId, const std::string& providerCode, con
     closeAndSend(msg.str());
 }
 
+void EClient::reqNewsArticleProtoBuf(const protobuf::NewsArticleRequest& newsArticleRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = newsArticleRequestProto.has_reqid() ? newsArticleRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send news article request
+        ENCODE_MSG_ID(REQ_NEWS_ARTICLE + PROTOBUF_MSG_ID);
+        newsArticleRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
+
 void EClient::reqHistoricalNews(int requestId, int conId, const std::string& providerCodes, const std::string& startDateTime, const std::string& endDateTime, int totalResults,
                                 const TagValueListSPtr& historicalNewsOptions)
 {
+    if (useProtoBuf(REQ_HISTORICAL_NEWS)) {
+        reqHistoricalNewsProtoBuf(EClientUtils::createHistoricalNewsRequestProto(requestId, conId, providerCodes, startDateTime, endDateTime, totalResults, historicalNewsOptions));
+        return;
+    }
+
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
@@ -4180,6 +4294,34 @@ void EClient::reqHistoricalNews(int requestId, int conId, const std::string& pro
     }
     catch (EClientException& ex) {
         m_pEWrapper->error(requestId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
+void EClient::reqHistoricalNewsProtoBuf(const protobuf::HistoricalNewsRequest& historicalNewsRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = historicalNewsRequestProto.has_reqid() ? historicalNewsRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send historical news request
+        ENCODE_MSG_ID(REQ_HISTORICAL_NEWS + PROTOBUF_MSG_ID);
+        historicalNewsRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
         return;
     }
 
@@ -4796,6 +4938,11 @@ void EClient::reqCompletedOrders(bool apiOnly)
 }
 
 void EClient::reqWshMetaData(int reqId) {
+    if (useProtoBuf(REQ_WSH_META_DATA)) {
+        reqWshMetaDataProtoBuf(EClientUtils::createWshMetaDataRequestProto(reqId));
+        return;
+    }
+
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
@@ -4816,7 +4963,34 @@ void EClient::reqWshMetaData(int reqId) {
     closeAndSend(msg.str());
 }
 
+void EClient::reqWshMetaDataProtoBuf(const protobuf::WshMetaDataRequest& wshMetaDataRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = wshMetaDataRequestProto.has_reqid() ? wshMetaDataRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    // send WSH meta data request
+    ENCODE_MSG_ID(REQ_WSH_META_DATA + PROTOBUF_MSG_ID);
+    wshMetaDataRequestProto.SerializeToOstream(&msg);
+
+    closeAndSend(msg.str());
+}
+
 void EClient::reqWshEventData(int reqId, const WshEventData &wshEventData) {
+    if (useProtoBuf(REQ_WSH_EVENT_DATA)) {
+        reqWshEventDataProtoBuf(EClientUtils::createWshEventDataRequestProto(reqId, wshEventData));
+        return;
+    }
+
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
@@ -4871,7 +5045,40 @@ void EClient::reqWshEventData(int reqId, const WshEventData &wshEventData) {
     closeAndSend(msg.str());
 }
 
+void EClient::reqWshEventDataProtoBuf(const protobuf::WshEventDataRequest& wshEventDataRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = wshEventDataRequestProto.has_reqid() ? wshEventDataRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send WSH event data request
+        ENCODE_MSG_ID(REQ_WSH_EVENT_DATA + PROTOBUF_MSG_ID);
+        wshEventDataRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::cancelWshMetaData(int reqId) {
+    if (useProtoBuf(CANCEL_WSH_META_DATA)) {
+        cancelWshMetaDataProtoBuf(EClientUtils::createCancelWshMetaDataProto(reqId));
+        return;
+    }
+
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
@@ -4892,7 +5099,34 @@ void EClient::cancelWshMetaData(int reqId) {
     closeAndSend(msg.str());
 }
 
+void EClient::cancelWshMetaDataProtoBuf(const protobuf::CancelWshMetaData& cancelWshMetaDataProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelWshMetaDataProto.has_reqid() ? cancelWshMetaDataProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    // send cancel WSH meta data
+    ENCODE_MSG_ID(CANCEL_WSH_META_DATA + PROTOBUF_MSG_ID);
+    cancelWshMetaDataProto.SerializeToOstream(&msg);
+
+    closeAndSend(msg.str());
+}
+
 void EClient::cancelWshEventData(int reqId) {
+    if (useProtoBuf(CANCEL_WSH_EVENT_DATA)) {
+        cancelWshEventDataProtoBuf(EClientUtils::createCancelWshEventDataProto(reqId));
+        return;
+    }
+
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
@@ -4909,6 +5143,28 @@ void EClient::cancelWshEventData(int reqId) {
 
     ENCODE_MSG_ID(CANCEL_WSH_EVENT_DATA)
     ENCODE_FIELD(reqId)
+
+    closeAndSend(msg.str());
+}
+
+void EClient::cancelWshEventDataProtoBuf(const protobuf::CancelWshEventData& cancelWshEventDataProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelWshEventDataProto.has_reqid() ? cancelWshEventDataProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    // send cancel WSH event data
+    ENCODE_MSG_ID(CANCEL_WSH_EVENT_DATA + PROTOBUF_MSG_ID);
+    cancelWshEventDataProto.SerializeToOstream(&msg);
 
     closeAndSend(msg.str());
 }

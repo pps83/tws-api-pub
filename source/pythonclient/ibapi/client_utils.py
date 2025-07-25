@@ -12,7 +12,7 @@ from ibapi.order_condition import OrderCondition, OperatorCondition, ContractCon
 from ibapi.tag_value import TagValue
 from ibapi.utils import isValidIntValue, isValidFloatValue, isValidLongValue, isValidDecimalValue, decimalMaxString
 from ibapi.order_condition import Create
-from ibapi.common import TagValueList
+from ibapi.common import TagValueList, WshEventData
 from ibapi.order_cancel import OrderCancel
 
 from ibapi.protobuf.ComboLeg_pb2 import ComboLeg as ComboLegProto
@@ -58,6 +58,15 @@ from ibapi.protobuf.CancelRealTimeBars_pb2 import CancelRealTimeBars as CancelRe
 from ibapi.protobuf.CancelHeadTimestamp_pb2 import CancelHeadTimestamp as CancelHeadTimestampProto
 from ibapi.protobuf.CancelHistogramData_pb2 import CancelHistogramData as CancelHistogramDataProto
 from ibapi.protobuf.CancelTickByTick_pb2 import CancelTickByTick as CancelTickByTickProto
+from ibapi.protobuf.NewsBulletinsRequest_pb2 import NewsBulletinsRequest as NewsBulletinsRequestProto
+from ibapi.protobuf.CancelNewsBulletins_pb2 import CancelNewsBulletins as CancelNewsBulletinsProto
+from ibapi.protobuf.NewsArticleRequest_pb2 import NewsArticleRequest as NewsArticleRequestProto
+from ibapi.protobuf.NewsProvidersRequest_pb2 import NewsProvidersRequest as NewsProvidersRequestProto
+from ibapi.protobuf.HistoricalNewsRequest_pb2 import HistoricalNewsRequest as HistoricalNewsRequestProto
+from ibapi.protobuf.WshMetaDataRequest_pb2 import WshMetaDataRequest as WshMetaDataRequestProto
+from ibapi.protobuf.CancelWshMetaData_pb2 import CancelWshMetaData as CancelWshMetaDataProto
+from ibapi.protobuf.WshEventDataRequest_pb2 import WshEventDataRequest as WshEventDataRequestProto
+from ibapi.protobuf.CancelWshEventData_pb2 import CancelWshEventData as CancelWshEventDataProto
 
 from ibapi.errors import (
     ERROR_ENCODING_PROTOBUF
@@ -698,3 +707,75 @@ def createCancelTickByTickProto(reqId: int) -> CancelTickByTickProto:
     cancelTickByTickProto = CancelTickByTickProto()
     if isValidIntValue(reqId): cancelTickByTickProto.reqId = reqId
     return cancelTickByTickProto
+
+@staticmethod
+def createNewsBulletinsRequestProto(allMessages: bool) -> NewsBulletinsRequestProto:
+    newsBulletinsRequestProto = NewsBulletinsRequestProto()
+    if (allMessages): newsBulletinsRequestProto.allMessages = allMessages
+    return newsBulletinsRequestProto
+
+@staticmethod
+def createCancelNewsBulletinsProto() -> CancelNewsBulletinsProto:
+    cancelNewsBulletinsProto = CancelNewsBulletinsProto()
+    return cancelNewsBulletinsProto
+
+@staticmethod
+def createNewsArticleRequestProto(reqId: int, providerCode: str, articleId: str, newsArticleOptionsList: TagValueList) -> NewsArticleRequestProto:
+    newsArticleRequestProto = NewsArticleRequestProto()
+    if isValidIntValue(reqId): newsArticleRequestProto.reqId = reqId
+    if providerCode: newsArticleRequestProto.providerCode = providerCode
+    if articleId: newsArticleRequestProto.articleId = articleId
+    fillTagValueList(newsArticleOptionsList, newsArticleRequestProto.newsArticleOptions)
+    return newsArticleRequestProto
+
+@staticmethod
+def createNewsProvidersRequestProto() -> NewsProvidersRequestProto:
+    newsProvidersRequestProto = NewsProvidersRequestProto()
+    return newsProvidersRequestProto
+
+@staticmethod
+def createHistoricalNewsRequestProto(reqId: int, conId: int, providerCodes: str, startDateTime: str, endDateTime: str, totalResults: int, historicalNewsOptionsList: TagValueList) -> HistoricalNewsRequestProto:
+    historicalNewsRequestProto = HistoricalNewsRequestProto()
+    if isValidIntValue(reqId): historicalNewsRequestProto.reqId = reqId
+    if isValidIntValue(conId): historicalNewsRequestProto.conId = conId
+    if providerCodes: historicalNewsRequestProto.providerCodes = providerCodes
+    if startDateTime: historicalNewsRequestProto.startDateTime = startDateTime
+    if endDateTime: historicalNewsRequestProto.endDateTime = endDateTime
+    if isValidIntValue(totalResults): historicalNewsRequestProto.totalResults = totalResults
+    fillTagValueList(historicalNewsOptionsList, historicalNewsRequestProto.historicalNewsOptions)
+    return historicalNewsRequestProto
+
+@staticmethod
+def createWshMetaDataRequestProto(reqId: int) -> WshMetaDataRequestProto:
+    wshMetaDataRequestProto = WshMetaDataRequestProto()
+    if isValidIntValue(reqId): wshMetaDataRequestProto.reqId = reqId
+    return wshMetaDataRequestProto
+
+@staticmethod
+def createCancelWshMetaDataProto(reqId: int) -> CancelWshMetaDataProto:
+    cancelWshMetaDataProto = CancelWshMetaDataProto()
+    if isValidIntValue(reqId): cancelWshMetaDataProto.reqId = reqId
+    return cancelWshMetaDataProto
+
+@staticmethod
+def createWshEventDataRequestProto(reqId: int, wshEventData: WshEventData) -> WshEventDataRequestProto:
+    wshEventDataRequestProto = WshEventDataRequestProto()
+    if isValidIntValue(reqId): wshEventDataRequestProto.reqId = reqId
+    
+    if wshEventData is not None:
+        if isValidIntValue(wshEventData.conId): wshEventDataRequestProto.conId = wshEventData.conId
+        if wshEventData.filter: wshEventDataRequestProto.filter = wshEventData.filter
+        if wshEventData.fillWatchlist: wshEventDataRequestProto.fillWatchlist = wshEventData.fillWatchlist
+        if wshEventData.fillPortfolio: wshEventDataRequestProto.fillPortfolio = wshEventData.fillPortfolio
+        if wshEventData.fillCompetitors: wshEventDataRequestProto.fillCompetitors = wshEventData.fillCompetitors
+        if wshEventData.startDate: wshEventDataRequestProto.startDate = wshEventData.startDate
+        if wshEventData.endDate: wshEventDataRequestProto.endDate = wshEventData.endDate
+        if isValidIntValue(wshEventData.totalLimit): wshEventDataRequestProto.totalLimit = wshEventData.totalLimit
+    
+    return wshEventDataRequestProto
+
+@staticmethod
+def createCancelWshEventDataProto(reqId: int) -> CancelWshEventDataProto:
+    cancelWshEventDataProto = CancelWshEventDataProto()
+    if isValidIntValue(reqId): cancelWshEventDataProto.reqId = reqId
+    return cancelWshEventDataProto

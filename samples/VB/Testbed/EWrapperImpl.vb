@@ -1050,6 +1050,38 @@ Namespace Samples
         Public Sub tickByTickDataProtoBuf(tickByTickDataProto As IBApi.protobuf.TickByTickData) Implements IBApi.EWrapper.tickByTickDataProtoBuf
 
         End Sub
+
+        Public Sub updateNewsBulletinProtoBuf(newsBulletinProto As IBApi.protobuf.NewsBulletin) Implements IBApi.EWrapper.updateNewsBulletinProtoBuf
+
+        End Sub
+
+        Public Sub newsArticleProtoBuf(newsArticleProto As IBApi.protobuf.NewsArticle) Implements IBApi.EWrapper.newsArticleProtoBuf
+
+        End Sub
+
+        Public Sub newsProvidersProtoBuf(newsProvidersProto As IBApi.protobuf.NewsProviders) Implements IBApi.EWrapper.newsProvidersProtoBuf
+
+        End Sub
+
+        Public Sub historicalNewsProtoBuf(historicalNewsProto As IBApi.protobuf.HistoricalNews) Implements IBApi.EWrapper.historicalNewsProtoBuf
+
+        End Sub
+
+        Public Sub historicalNewsEndProtoBuf(historicalNewsEndProto As IBApi.protobuf.HistoricalNewsEnd) Implements IBApi.EWrapper.historicalNewsEndProtoBuf
+
+        End Sub
+
+        Public Sub wshMetaDataProtoBuf(wshMetaDataProto As IBApi.protobuf.WshMetaData) Implements IBApi.EWrapper.wshMetaDataProtoBuf
+
+        End Sub
+
+        Public Sub wshEventDataProtoBuf(wshEventDataProto As IBApi.protobuf.WshEventData) Implements IBApi.EWrapper.wshEventDataProtoBuf
+
+        End Sub
+
+        Public Sub tickNewsProtoBuf(tickNewsProto As IBApi.protobuf.TickNews) Implements IBApi.EWrapper.tickNewsProtoBuf
+
+        End Sub
         '! [protobuf]
 
     End Class

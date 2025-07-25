@@ -396,6 +396,60 @@
     <ClCompile Include="protobuf\TickByTickRequest.pb.cc">
       <Filter>Source Files\protobuf</Filter>
     </ClCompile>
+    <ClCompile Include="protobuf\WshMetaData.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\WshMetaDataRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\CancelNewsBulletins.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\CancelWshEventData.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\CancelWshMetaData.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\HistoricalNews.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\HistoricalNewsEnd.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\HistoricalNewsRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\NewsArticle.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\NewsArticleRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\NewsBulletin.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\NewsBulletinsRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\NewsProvider.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\NewsProviders.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\NewsProvidersRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\TickNews.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\WshEventData.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\WshEventDataRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="TwsSocketClient.def">
@@ -886,6 +940,60 @@
       <Filter>Header Files\ptotobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\TickByTickRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\WshMetaData.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\WshMetaDataRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\CancelNewsBulletins.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\CancelWshEventData.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\CancelWshMetaData.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\HistoricalNews.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\HistoricalNewsEnd.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\HistoricalNewsRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\NewsArticle.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\NewsArticleRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\NewsBulletin.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\NewsBulletinsRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\NewsProvider.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\NewsProviders.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\NewsProvidersRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\TickNews.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\WshEventData.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\WshEventDataRequest.pb.h">
       <Filter>Header Files\ptotobuf</Filter>
     </ClInclude>
   </ItemGroup>

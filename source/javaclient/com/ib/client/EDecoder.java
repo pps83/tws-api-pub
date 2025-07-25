@@ -41,6 +41,8 @@ import com.ib.client.protobuf.HistoricalDataBarProto;
 import com.ib.client.protobuf.HistoricalDataEndProto;
 import com.ib.client.protobuf.HistoricalDataProto;
 import com.ib.client.protobuf.HistoricalDataUpdateProto;
+import com.ib.client.protobuf.HistoricalNewsEndProto;
+import com.ib.client.protobuf.HistoricalNewsProto;
 import com.ib.client.protobuf.HistoricalTickBidAskProto;
 import com.ib.client.protobuf.HistoricalTickLastProto;
 import com.ib.client.protobuf.HistoricalTickProto;
@@ -52,6 +54,10 @@ import com.ib.client.protobuf.MarketDataTypeProto;
 import com.ib.client.protobuf.MarketDepthDataProto;
 import com.ib.client.protobuf.MarketDepthL2Proto;
 import com.ib.client.protobuf.MarketDepthProto;
+import com.ib.client.protobuf.NewsArticleProto;
+import com.ib.client.protobuf.NewsBulletinProto;
+import com.ib.client.protobuf.NewsProviderProto;
+import com.ib.client.protobuf.NewsProvidersProto;
 import com.ib.client.protobuf.OpenOrderProto;
 import com.ib.client.protobuf.OpenOrdersEndProto;
 import com.ib.client.protobuf.OrderBoundProto;
@@ -64,12 +70,15 @@ import com.ib.client.protobuf.PositionProto;
 import com.ib.client.protobuf.RealTimeBarTickProto;
 import com.ib.client.protobuf.TickByTickDataProto;
 import com.ib.client.protobuf.TickGenericProto;
+import com.ib.client.protobuf.TickNewsProto;
 import com.ib.client.protobuf.TickOptionComputationProto;
 import com.ib.client.protobuf.TickPriceProto;
 import com.ib.client.protobuf.TickReqParamsProto;
 import com.ib.client.protobuf.TickSizeProto;
 import com.ib.client.protobuf.TickSnapshotEndProto;
 import com.ib.client.protobuf.TickStringProto;
+import com.ib.client.protobuf.WshEventDataProto;
+import com.ib.client.protobuf.WshMetaDataProto;
 
 class EDecoder implements ObjectInput {
     // incoming msg id's
@@ -357,7 +366,31 @@ class EDecoder implements ObjectInput {
                     break;
                 case TICK_BY_TICK:
                     processTickByTickMsgProtoBuf();
-                    break;                    
+                    break;
+                case NEWS_BULLETINS:
+                    processNewsBulletinMsgProtoBuf();
+                    break;
+                case NEWS_ARTICLE:
+                    processNewsArticleMsgProtoBuf();
+                    break;
+                case NEWS_PROVIDERS:
+                    processNewsProvidersMsgProtoBuf();
+                    break;
+                case HISTORICAL_NEWS:
+                    processHistoricalNewsMsgProtoBuf();
+                    break;
+                case HISTORICAL_NEWS_END:
+                    processHistoricalNewsEndMsgProtoBuf();
+                    break;
+                case WSH_META_DATA:
+                    processWshMetaDataMsgProtoBuf();
+                    break;
+                case WSH_EVENT_DATA:
+                    processWshEventDataMsgProtoBuf();
+                    break;
+                case TICK_NEWS:
+                    processTickNewsMsgProtoBuf();
+                    break;
                 default: {
                     m_EWrapper.error( EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.UNKNOWN_ID.code(), EClientErrors.UNKNOWN_ID.msg(), null);
                     return 0;
@@ -981,6 +1014,18 @@ class EDecoder implements ObjectInput {
         m_EWrapper.historicalNewsEnd(requestId, hasMore);
     }
 
+    private void processHistoricalNewsEndMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        HistoricalNewsEndProto.HistoricalNewsEnd historicalNewsEndProto = HistoricalNewsEndProto.HistoricalNewsEnd.parseFrom(byteArray);
+        m_EWrapper.historicalNewsEndProtoBuf(historicalNewsEndProto);
+
+        int requestId = historicalNewsEndProto.hasReqId() ? historicalNewsEndProto.getReqId() : EClientErrors.NO_VALID_ID;
+        boolean hasMore = historicalNewsEndProto.hasHasMore() ? historicalNewsEndProto.getHasMore() : false;
+
+        m_EWrapper.historicalNewsEnd(requestId, hasMore);
+    }
+
     private void processHistoricalNewsMsg() throws IOException {
         int requestId = readInt();
         String time = readStr();
@@ -991,10 +1036,38 @@ class EDecoder implements ObjectInput {
         m_EWrapper.historicalNews(requestId, time, providerCode, articleId, headline);
     }
 
+    private void processHistoricalNewsMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        HistoricalNewsProto.HistoricalNews historicalNewsProto = HistoricalNewsProto.HistoricalNews.parseFrom(byteArray);
+        m_EWrapper.historicalNewsProtoBuf(historicalNewsProto);
+
+        int requestId = historicalNewsProto.hasReqId() ? historicalNewsProto.getReqId() : EClientErrors.NO_VALID_ID;
+        String time = historicalNewsProto.hasTime() ? historicalNewsProto.getTime() : "";
+        String providerCode = historicalNewsProto.hasProviderCode() ? historicalNewsProto.getProviderCode() : "";
+        String articleId = historicalNewsProto.hasArticleId() ? historicalNewsProto.getArticleId() : "";
+        String headline = historicalNewsProto.hasHeadline() ? historicalNewsProto.getHeadline() : "";
+
+        m_EWrapper.historicalNews(requestId, time, providerCode, articleId, headline);
+    }
+
     private void processNewsArticleMsg() throws IOException {
         int requestId = readInt();
         int articleType = readInt();
         String articleText = readStr();
+
+        m_EWrapper.newsArticle(requestId, articleType, articleText);
+    }
+
+    private void processNewsArticleMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        NewsArticleProto.NewsArticle newsArticleProto = NewsArticleProto.NewsArticle.parseFrom(byteArray);
+        m_EWrapper.newsArticleProtoBuf(newsArticleProto);
+
+        int requestId = newsArticleProto.hasReqId() ? newsArticleProto.getReqId() : EClientErrors.NO_VALID_ID;
+        int articleType = newsArticleProto.hasArticleType() ? newsArticleProto.getArticleType() : 0;
+        String articleText = newsArticleProto.hasArticleText() ? newsArticleProto.getArticleText() : "";
 
         m_EWrapper.newsArticle(requestId, articleType, articleText);
     }
@@ -1015,6 +1088,26 @@ class EDecoder implements ObjectInput {
         m_EWrapper.newsProviders(newsProviders);
     }
 
+    private void processNewsProvidersMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        NewsProvidersProto.NewsProviders newsProvidersProto = NewsProvidersProto.NewsProviders.parseFrom(byteArray);
+        m_EWrapper.newsProvidersProtoBuf(newsProvidersProto);
+
+        NewsProvider[] newsProviders = new NewsProvider[0];
+        if (newsProvidersProto.getNewsProvidersCount() > 0) {
+            newsProviders = new NewsProvider[newsProvidersProto.getNewsProvidersCount()];
+            for (int i = 0; i < newsProvidersProto.getNewsProvidersCount(); i++) {
+                NewsProviderProto.NewsProvider providerProto = newsProvidersProto.getNewsProviders(i);
+                String code = providerProto.hasProviderCode() ? providerProto.getProviderCode() : "";
+                String name = providerProto.hasProviderName() ? providerProto.getProviderName() : "";
+                newsProviders[i] = new NewsProvider(code, name);
+            }
+        }
+
+        m_EWrapper.newsProviders(newsProviders);
+    }
+
     private void processTickNewsMsg() throws IOException {
         int tickerId = readInt();
         long timeStamp = readLong();
@@ -1024,6 +1117,22 @@ class EDecoder implements ObjectInput {
         String extraData = readStr();
 
         m_EWrapper.tickNews(tickerId, timeStamp, providerCode, articleId, headline, extraData);
+    }
+
+    private void processTickNewsMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        TickNewsProto.TickNews tickNewsProto = TickNewsProto.TickNews.parseFrom(byteArray);
+        m_EWrapper.tickNewsProtoBuf(tickNewsProto);
+
+        int reqId = tickNewsProto.hasReqId() ? tickNewsProto.getReqId() : EClientErrors.NO_VALID_ID;
+        long timestamp = tickNewsProto.hasTimestamp() ? tickNewsProto.getTimestamp() : 0;
+        String providerCode = tickNewsProto.hasProviderCode() ? tickNewsProto.getProviderCode() : "";
+        String articleId = tickNewsProto.hasArticleId() ? tickNewsProto.getArticleId() : "";
+        String headline = tickNewsProto.hasHeadline() ? tickNewsProto.getHeadline() : "";
+        String extraData = tickNewsProto.hasExtraData() ? tickNewsProto.getExtraData() : "";
+
+        m_EWrapper.tickNews(reqId, timestamp, providerCode, articleId, headline, extraData);
     }
 
     private void processHeadTimestampMsg() throws IOException {
@@ -1497,7 +1606,21 @@ class EDecoder implements ObjectInput {
 		m_EWrapper.updateNewsBulletin( newsMsgId, newsMsgType, newsMessage, originatingExch);
 	}
 
-	private void processMarketDepthL2Msg() throws IOException {
+    private void processNewsBulletinMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        NewsBulletinProto.NewsBulletin newsBulletinProto = NewsBulletinProto.NewsBulletin.parseFrom(byteArray);
+        m_EWrapper.updateNewsBulletinProtoBuf(newsBulletinProto);
+
+        int msgId = newsBulletinProto.hasNewsMsgId() ? newsBulletinProto.getNewsMsgId() : 0;
+        int msgType = newsBulletinProto.hasNewsMsgType() ? newsBulletinProto.getNewsMsgType() : 0;
+        String message = newsBulletinProto.hasNewsMessage() ? newsBulletinProto.getNewsMessage() : "";
+        String originExch = newsBulletinProto.hasOriginatingExch() ? newsBulletinProto.getOriginatingExch() : "";
+
+        m_EWrapper.updateNewsBulletin(msgId, msgType, message, originExch);
+    }
+
+    private void processMarketDepthL2Msg() throws IOException {
 		/*int version =*/ readInt();
 		int id = readInt();
 
@@ -3064,11 +3187,35 @@ class EDecoder implements ObjectInput {
     	m_EWrapper.wshMetaData(reqId, dataJson);
     }
     
+    private void processWshMetaDataMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        WshMetaDataProto.WshMetaData wshMetaDataProto = WshMetaDataProto.WshMetaData.parseFrom(byteArray);
+        m_EWrapper.wshMetaDataProtoBuf(wshMetaDataProto);
+
+        int reqId = wshMetaDataProto.hasReqId() ? wshMetaDataProto.getReqId() : EClientErrors.NO_VALID_ID;
+        String dataJson = wshMetaDataProto.hasDataJson() ? wshMetaDataProto.getDataJson() : "";
+
+        m_EWrapper.wshMetaData(reqId, dataJson);
+    }
+
     private void processWshEventData() throws IOException {
     	int reqId = readInt();    	
     	String dataJson = readStr();
     	
     	m_EWrapper.wshEventData(reqId, dataJson);
+    }
+
+    private void processWshEventDataMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        WshEventDataProto.WshEventData wshEventDataProto = WshEventDataProto.WshEventData.parseFrom(byteArray);
+        m_EWrapper.wshEventDataProtoBuf(wshEventDataProto);
+
+        int reqId = wshEventDataProto.hasReqId() ? wshEventDataProto.getReqId() : EClientErrors.NO_VALID_ID;
+        String dataJson = wshEventDataProto.hasDataJson() ? wshEventDataProto.getDataJson() : "";
+
+        m_EWrapper.wshEventData(reqId, dataJson);
     }
 
     private void processHistoricalSchedule() throws IOException {

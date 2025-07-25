@@ -94,6 +94,14 @@ from ibapi.protobuf.HistoricalTicks_pb2 import HistoricalTicks as HistoricalTick
 from ibapi.protobuf.HistoricalTicksBidAsk_pb2 import HistoricalTicksBidAsk as HistoricalTicksBidAskProto
 from ibapi.protobuf.HistoricalTicksLast_pb2 import HistoricalTicksLast as HistoricalTicksLastProto
 from ibapi.protobuf.TickByTickData_pb2 import TickByTickData as TickByTickDataProto
+from ibapi.protobuf.NewsBulletin_pb2 import NewsBulletin as NewsBulletinProto
+from ibapi.protobuf.NewsArticle_pb2 import NewsArticle as NewsArticleProto
+from ibapi.protobuf.NewsProviders_pb2 import NewsProviders as NewsProvidersProto
+from ibapi.protobuf.HistoricalNews_pb2 import HistoricalNews as HistoricalNewsProto
+from ibapi.protobuf.HistoricalNewsEnd_pb2 import HistoricalNewsEnd as HistoricalNewsEndProto
+from ibapi.protobuf.WshMetaData_pb2 import WshMetaData as WshMetaDataProto
+from ibapi.protobuf.WshEventData_pb2 import WshEventData as WshEventDataProto
+from ibapi.protobuf.TickNews_pb2 import TickNews as TickNewsProto
 
 logger = logging.getLogger(__name__)
 
@@ -1036,4 +1044,28 @@ class EWrapper:
         logAnswer(current_fn_name(), vars())
 
     def tickByTickDataProtoBuf(self, tickByTickDataProto: TickByTickDataProto):
+        logAnswer(current_fn_name(), vars())
+
+    def updateNewsBulletinProtoBuf(self, newsBulletinProto: NewsBulletinProto):
+        logAnswer(current_fn_name(), vars())
+
+    def newsArticleProtoBuf(self, newsArticleProto: NewsArticleProto):
+        logAnswer(current_fn_name(), vars())
+
+    def newsProvidersProtoBuf(self, newsProvidersProto: NewsProvidersProto):
+        logAnswer(current_fn_name(), vars())
+
+    def historicalNewsProtoBuf(self, historicalNewsProto: HistoricalNewsProto):
+        logAnswer(current_fn_name(), vars())
+
+    def historicalNewsEndProtoBuf(self, historicalNewsEndProto: HistoricalNewsEndProto):
+        logAnswer(current_fn_name(), vars())
+
+    def wshMetaDataProtoBuf(self, wshMetaDataProto: WshMetaDataProto):
+        logAnswer(current_fn_name(), vars())
+
+    def wshEventDataProtoBuf(self, wshEventDataProto: WshEventDataProto):
+        logAnswer(current_fn_name(), vars())
+
+    def tickNewsProtoBuf(self, tickNewsProto: TickNewsProto):
         logAnswer(current_fn_name(), vars())

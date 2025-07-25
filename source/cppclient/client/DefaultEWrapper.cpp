@@ -155,4 +155,12 @@ void DefaultEWrapper::historicalTicksProtoBuf(const protobuf::HistoricalTicks& h
 void DefaultEWrapper::historicalTicksBidAskProtoBuf(const protobuf::HistoricalTicksBidAsk& historicalTicksBidAskProto) { }
 void DefaultEWrapper::historicalTicksLastProtoBuf(const protobuf::HistoricalTicksLast& historicalTicksLastProto) { }
 void DefaultEWrapper::tickByTickDataProtoBuf(const protobuf::TickByTickData& tickByTickDataProto) { }
+void DefaultEWrapper::updateNewsBulletinProtoBuf(const protobuf::NewsBulletin& newsBulletinProto) { }
+void DefaultEWrapper::newsArticleProtoBuf(const protobuf::NewsArticle& newsArticleProto) { }
+void DefaultEWrapper::newsProvidersProtoBuf(const protobuf::NewsProviders& newsProvidersProto) { }
+void DefaultEWrapper::historicalNewsProtoBuf(const protobuf::HistoricalNews& historicalNewsProto) { }
+void DefaultEWrapper::historicalNewsEndProtoBuf(const protobuf::HistoricalNewsEnd& historicalNewsEndProto) { }
+void DefaultEWrapper::wshMetaDataProtoBuf(const protobuf::WshMetaData& wshMetaDataProto) { }
+void DefaultEWrapper::wshEventDataProtoBuf(const protobuf::WshEventData& wshEventDataProto) { }
+void DefaultEWrapper::tickNewsProtoBuf(const protobuf::TickNews& tickNewsProto) { }
 #endif

@@ -309,6 +309,9 @@
     <ClCompile Include="protobuf\CancelMarketDepth.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\CancelNewsBulletins.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="protobuf\CancelOrderRequest.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -322,6 +325,12 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\CancelTickByTick.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\CancelWshEventData.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\CancelWshMetaData.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\ComboLeg.pb.cc">
@@ -405,6 +414,15 @@
     <ClCompile Include="protobuf\HistoricalDataUpdate.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\HistoricalNews.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\HistoricalNewsEnd.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\HistoricalNewsRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="protobuf\HistoricalTick.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -454,6 +472,27 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\MarketDepthRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\NewsArticle.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\NewsArticleRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\NewsBulletin.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\NewsBulletinsRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\NewsProvider.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\NewsProviders.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\NewsProvidersRequest.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\OpenOrder.pb.cc">
@@ -534,6 +573,9 @@
     <ClCompile Include="protobuf\TickGeneric.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\TickNews.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="protobuf\TickOptionComputation.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -550,6 +592,18 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\TickString.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\WshEventData.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\WshEventDataRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\WshMetaData.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\WshMetaDataRequest.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SoftDollarTier.cpp" />
@@ -623,11 +677,14 @@
     <ClInclude Include="protobuf\CancelHistoricalData.pb.h" />
     <ClInclude Include="protobuf\CancelMarketData.pb.h" />
     <ClInclude Include="protobuf\CancelMarketDepth.pb.h" />
+    <ClInclude Include="protobuf\CancelNewsBulletins.pb.h" />
     <ClInclude Include="protobuf\CancelOrderRequest.pb.h" />
     <ClInclude Include="protobuf\CancelPositions.pb.h" />
     <ClInclude Include="protobuf\CancelPositionsMulti.pb.h" />
     <ClInclude Include="protobuf\CancelRealTimeBars.pb.h" />
     <ClInclude Include="protobuf\CancelTickByTick.pb.h" />
+    <ClInclude Include="protobuf\CancelWshEventData.pb.h" />
+    <ClInclude Include="protobuf\CancelWshMetaData.pb.h" />
     <ClInclude Include="protobuf\ComboLeg.pb.h" />
     <ClInclude Include="protobuf\CompletedOrder.pb.h" />
     <ClInclude Include="protobuf\CompletedOrdersEnd.pb.h" />
@@ -655,6 +712,9 @@
     <ClInclude Include="protobuf\HistoricalDataEnd.pb.h" />
     <ClInclude Include="protobuf\HistoricalDataRequest.pb.h" />
     <ClInclude Include="protobuf\HistoricalDataUpdate.pb.h" />
+    <ClInclude Include="protobuf\HistoricalNews.pb.h" />
+    <ClInclude Include="protobuf\HistoricalNewsEnd.pb.h" />
+    <ClInclude Include="protobuf\HistoricalNewsRequest.pb.h" />
     <ClInclude Include="protobuf\HistoricalTick.pb.h" />
     <ClInclude Include="protobuf\HistoricalTickBidAsk.pb.h" />
     <ClInclude Include="protobuf\HistoricalTickLast.pb.h" />
@@ -672,6 +732,13 @@
     <ClInclude Include="protobuf\MarketDepthData.pb.h" />
     <ClInclude Include="protobuf\MarketDepthL2.pb.h" />
     <ClInclude Include="protobuf\MarketDepthRequest.pb.h" />
+    <ClInclude Include="protobuf\NewsArticle.pb.h" />
+    <ClInclude Include="protobuf\NewsArticleRequest.pb.h" />
+    <ClInclude Include="protobuf\NewsBulletin.pb.h" />
+    <ClInclude Include="protobuf\NewsBulletinsRequest.pb.h" />
+    <ClInclude Include="protobuf\NewsProvider.pb.h" />
+    <ClInclude Include="protobuf\NewsProviders.pb.h" />
+    <ClInclude Include="protobuf\NewsProvidersRequest.pb.h" />
     <ClInclude Include="protobuf\OpenOrder.pb.h" />
     <ClInclude Include="protobuf\OpenOrdersEnd.pb.h" />
     <ClInclude Include="protobuf\OpenOrdersRequest.pb.h" />
@@ -698,12 +765,17 @@
     <ClInclude Include="protobuf\TickByTickData.pb.h" />
     <ClInclude Include="protobuf\TickByTickRequest.pb.h" />
     <ClInclude Include="protobuf\TickGeneric.pb.h" />
+    <ClInclude Include="protobuf\TickNews.pb.h" />
     <ClInclude Include="protobuf\TickOptionComputation.pb.h" />
     <ClInclude Include="protobuf\TickPrice.pb.h" />
     <ClInclude Include="protobuf\TickReqParams.pb.h" />
     <ClInclude Include="protobuf\TickSize.pb.h" />
     <ClInclude Include="protobuf\TickSnapshotEnd.pb.h" />
     <ClInclude Include="protobuf\TickString.pb.h" />
+    <ClInclude Include="protobuf\WshEventData.pb.h" />
+    <ClInclude Include="protobuf\WshEventDataRequest.pb.h" />
+    <ClInclude Include="protobuf\WshMetaData.pb.h" />
+    <ClInclude Include="protobuf\WshMetaDataRequest.pb.h" />
     <ClInclude Include="SoftDollarTier.h" />
     <ClInclude Include="StdAfx.h" />
     <ClInclude Include="CommissionReport.h" />
@@ -726,6 +798,7 @@
     <ClInclude Include="TwsSocketClientErrors.h" />
     <ClInclude Include="Utils.h" />
     <ClInclude Include="VolumeCondition.h" />
+    <ClInclude Include="WshEventData.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

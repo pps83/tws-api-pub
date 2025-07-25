@@ -708,8 +708,28 @@ namespace IBApi
          */
         public void cancelNewsBulletin()
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelNewsBulletin))
+            {
+                cancelNewsBulletinsProtoBuf(EClientUtils.createCancelNewsBulletinsProto());
+                return;
+            }
+
             if (!CheckConnection()) return;
             SendCancelRequest(OutgoingMessages.CancelNewsBulletin, 1, EClientErrors.FAIL_SEND_CORDER, serverVersion);
+        }
+
+        public void cancelNewsBulletinsProtoBuf(protobuf.CancelNewsBulletins cancelNewsBulletinsProto)
+        {
+            if (cancelNewsBulletinsProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            paramsList.AddParameter(OutgoingMessages.CancelNewsBulletin, serverVersion);
+            paramsList.AddParameter(cancelNewsBulletinsProto.ToByteArray());
+
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CORDER);
         }
 
         /**
@@ -2547,6 +2567,12 @@ namespace IBApi
          */
         public void reqNewsBulletins(bool allMessages)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestNewsBulletins))
+            {
+                reqNewsBulletinsProtoBuf(EClientUtils.createNewsBulletinsRequestProto(allMessages));
+                return;
+            }
+
             if (!CheckConnection()) return;
 
             const int VERSION = 1;
@@ -2556,6 +2582,20 @@ namespace IBApi
             paramsList.AddParameter(OutgoingMessages.RequestNewsBulletins, serverVersion);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(allMessages);
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_GENERIC);
+        }
+
+        public void reqNewsBulletinsProtoBuf(protobuf.NewsBulletinsRequest newsBulletinsRequestProto)
+        {
+            if (newsBulletinsRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            paramsList.AddParameter(OutgoingMessages.RequestNewsBulletins, serverVersion);
+            paramsList.AddParameter(newsBulletinsRequestProto.ToByteArray());
+
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_GENERIC);
         }
 
@@ -3423,6 +3463,12 @@ namespace IBApi
          */
         public void reqNewsProviders()
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestNewsProviders))
+            {
+                reqNewsProvidersProtoBuf(EClientUtils.createNewsProvidersRequestProto());
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.REQ_NEWS_PROVIDERS, " It does not support news providers requests.")) return;
 
@@ -3430,6 +3476,20 @@ namespace IBApi
             var lengthPos = prepareBuffer(paramsList);
 
             paramsList.AddParameter(OutgoingMessages.RequestNewsProviders, serverVersion);
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQNEWSPROVIDERS);
+        }
+
+        public void reqNewsProvidersProtoBuf(protobuf.NewsProvidersRequest newsProvidersRequestProto)
+        {
+            if (newsProvidersRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            paramsList.AddParameter(OutgoingMessages.RequestNewsProviders, serverVersion);
+            paramsList.AddParameter(newsProvidersRequestProto.ToByteArray());
+
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQNEWSPROVIDERS);
         }
 
@@ -3443,6 +3503,12 @@ namespace IBApi
          */
         public void reqNewsArticle(int requestId, string providerCode, string articleId, List<TagValue> newsArticleOptions)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestNewsArticle))
+            {
+                reqNewsArticleProtoBuf(EClientUtils.createNewsArticleRequestProto(requestId, providerCode, articleId, newsArticleOptions));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.REQ_NEWS_ARTICLE, " It does not support news article requests.")) return;
 
@@ -3466,6 +3532,30 @@ namespace IBApi
             CloseAndSend(requestId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQNEWSARTICLE);
         }
 
+        public void reqNewsArticleProtoBuf(protobuf.NewsArticleRequest newsArticleRequestProto)
+        {
+            if (newsArticleRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int requestId = newsArticleRequestProto.HasReqId ? newsArticleRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestNewsArticle, serverVersion);
+                paramsList.AddParameter(newsArticleRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(requestId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(requestId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQNEWSARTICLE);
+        }
+
         /**
          * @brief Requests historical news headlines
          * @param requestId
@@ -3479,6 +3569,12 @@ namespace IBApi
          */
         public void reqHistoricalNews(int requestId, int conId, string providerCodes, string startDateTime, string endDateTime, int totalResults, List<TagValue> historicalNewsOptions)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestHistoricalNews))
+            {
+                reqHistoricalNewsProtoBuf(EClientUtils.createHistoricalNewsRequestProto(requestId, conId, providerCodes, startDateTime, endDateTime, totalResults, historicalNewsOptions));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.REQ_HISTORICAL_NEWS, " It does not support historical news requests.")) return;
 
@@ -3495,6 +3591,30 @@ namespace IBApi
                 paramsList.AddParameter(endDateTime);
                 paramsList.AddParameter(totalResults);
                 if (serverVersion >= MinServerVer.NEWS_QUERY_ORIGINS) paramsList.AddParameter(historicalNewsOptions);
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(requestId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(requestId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQHISTORICALNEWS);
+        }
+
+        public void reqHistoricalNewsProtoBuf(protobuf.HistoricalNewsRequest historicalNewsRequestProto)
+        {
+            if (historicalNewsRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int requestId = historicalNewsRequestProto.HasReqId ? historicalNewsRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestHistoricalNews, serverVersion);
+                paramsList.AddParameter(historicalNewsRequestProto.ToByteArray());
             }
             catch (EClientException e)
             {
@@ -3928,6 +4048,12 @@ namespace IBApi
          */
         public void reqWshMetaData(int reqId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.ReqWshMetaData))
+            {
+                reqWshMetaDataProtoBuf(EClientUtils.createWshMetaDataRequestProto(reqId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.WSHE_CALENDAR, "  It does not support WSHE Calendar API.")) return;
 
@@ -3948,12 +4074,42 @@ namespace IBApi
             CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQ_WSH_META_DATA);
         }
 
+        public void reqWshMetaDataProtoBuf(protobuf.WshMetaDataRequest wshMetaDataRequestProto)
+        {
+            if (wshMetaDataRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = wshMetaDataRequestProto.HasReqId ? wshMetaDataRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.ReqWshMetaData, serverVersion);
+                paramsList.AddParameter(wshMetaDataRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQ_WSH_META_DATA);
+        }
+
         /**
          * @brief Cancels pending request for WSH metadata
          * @param reqId
          */
         public void cancelWshMetaData(int reqId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelWshMetaData))
+            {
+                cancelWshMetaDataProtoBuf(EClientUtils.createCancelWshMetaDataProto(reqId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.WSHE_CALENDAR, "  It does not support WSHE Calendar API.")) return;
 
@@ -3966,6 +4122,22 @@ namespace IBApi
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CAN_WSH_META_DATA);
         }
 
+        public void cancelWshMetaDataProtoBuf(protobuf.CancelWshMetaData cancelWshMetaDataProto)
+        {
+            if (cancelWshMetaDataProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelWshMetaDataProto.HasReqId ? cancelWshMetaDataProto.ReqId : IncomingMessage.NotValid;
+
+            paramsList.AddParameter(OutgoingMessages.CancelWshMetaData, serverVersion);
+            paramsList.AddParameter(cancelWshMetaDataProto.ToByteArray());
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CAN_WSH_META_DATA);
+        }
+
         /**
          * @brief Requests event data from the wSH calendar
          * @param reqId
@@ -3973,6 +4145,12 @@ namespace IBApi
          */
         public void reqWshEventData(int reqId, WshEventData wshEventData)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.ReqWshEventData))
+            {
+                reqWshEventDataProtoBuf(EClientUtils.createWshEventDataRequestProto(reqId, wshEventData));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.WSHE_CALENDAR, "  It does not support WSHE Calendar API.")) return;
 
@@ -4027,12 +4205,42 @@ namespace IBApi
             CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQ_WSH_EVENT_DATA);
         }
 
+        public void reqWshEventDataProtoBuf(protobuf.WshEventDataRequest wshEventDataRequestProto)
+        {
+            if (wshEventDataRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = wshEventDataRequestProto.HasReqId ? wshEventDataRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.ReqWshEventData, serverVersion);
+                paramsList.AddParameter(wshEventDataRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQ_WSH_EVENT_DATA);
+        }
+
         /**
          * @brief Cancels pending WSH event data request
          * @param reqId
          */
         public void cancelWshEventData(int reqId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelWshEventData))
+            {
+                cancelWshEventDataProtoBuf(EClientUtils.createCancelWshEventDataProto(reqId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.WSHE_CALENDAR, "  It does not support WSHE Calendar API.")) return;
 
@@ -4043,6 +4251,22 @@ namespace IBApi
             paramsList.AddParameter(reqId);
 
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CAN_WSH_EVENT_DATA);
+        }
+
+        public void cancelWshEventDataProtoBuf(protobuf.CancelWshEventData cancelWshEventDataProto)
+        {
+            if (cancelWshEventDataProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelWshEventDataProto.HasReqId ? cancelWshEventDataProto.ReqId : IncomingMessage.NotValid;
+
+            paramsList.AddParameter(OutgoingMessages.CancelWshEventData, serverVersion);
+            paramsList.AddParameter(cancelWshEventDataProto.ToByteArray());
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CAN_WSH_EVENT_DATA);
         }
 
         /**

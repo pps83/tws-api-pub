@@ -85,6 +85,14 @@ from ibapi.protobuf.HistoricalTicks_pb2 import HistoricalTicks as HistoricalTick
 from ibapi.protobuf.HistoricalTicksBidAsk_pb2 import HistoricalTicksBidAsk as HistoricalTicksBidAskProto
 from ibapi.protobuf.HistoricalTicksLast_pb2 import HistoricalTicksLast as HistoricalTicksLastProto
 from ibapi.protobuf.TickByTickData_pb2 import TickByTickData as TickByTickDataProto
+from ibapi.protobuf.NewsBulletin_pb2 import NewsBulletin as NewsBulletinProto
+from ibapi.protobuf.NewsArticle_pb2 import NewsArticle as NewsArticleProto
+from ibapi.protobuf.NewsProviders_pb2 import NewsProviders as NewsProvidersProto
+from ibapi.protobuf.HistoricalNews_pb2 import HistoricalNews as HistoricalNewsProto
+from ibapi.protobuf.HistoricalNewsEnd_pb2 import HistoricalNewsEnd as HistoricalNewsEndProto
+from ibapi.protobuf.WshMetaData_pb2 import WshMetaData as WshMetaDataProto
+from ibapi.protobuf.WshEventData_pb2 import WshEventData as WshEventDataProto
+from ibapi.protobuf.TickNews_pb2 import TickNews as TickNewsProto
 
 def SetupLogger():
     if not os.path.exists("log"):
@@ -2500,6 +2508,62 @@ class TestApp(TestWrapper, TestClient):
         super().tickByTickDataProtoBuf(tickByTickDataProto)
         print("TickByTickDatatProtoBuf")
     # ! [tickbytickdata_protobuf]
+
+    # ! [updatenewsbulletin_protobuf]
+    @iswrapper
+    def updateNewsBulletinProtoBuf(self, newsBulletinProto: NewsBulletinProto):
+        super().updateNewsBulletinProtoBuf(newsBulletinProto)
+        print("UpdateNewsBulletinProtoBuf")
+    # ! [updatenewsbulletin_protobuf]
+
+    # ! [newsarticle_protobuf]
+    @iswrapper
+    def newsArticleProtoBuf(self, newsArticleProto: NewsArticleProto):
+        super().newsArticleProtoBuf(newsArticleProto)
+        print("NewsArticleProtoBuf")
+    # ! [newsarticle_protobuf]
+
+    # ! [newsproviders_protobuf]
+    @iswrapper
+    def newsProvidersProtoBuf(self, newsProvidersProto: NewsProvidersProto):
+        super().newsProvidersProtoBuf(newsProvidersProto)
+        print("NewsProvidersProtoBuf")
+    # ! [newsproviders_protobuf]
+
+    # ! [historicalnews_protobuf]
+    @iswrapper
+    def historicalNewsProtoBuf(self, historicalNewsProto: HistoricalNewsProto):
+        super().historicalNewsProtoBuf(historicalNewsProto)
+        print("HistoricalNewsProtoBuf")
+    # ! [historicalnews_protobuf]
+
+    # ! [historicalnewsend_protobuf]
+    @iswrapper
+    def historicalNewsEndProtoBuf(self, historicalNewsEndProto: HistoricalNewsEndProto):
+        super().historicalNewsEndProtoBuf(historicalNewsEndProto)
+        print("HistoricalNewsEndProtoBuf")
+    # ! [historicalnewsend_protobuf]
+
+    # ! [wshmetadata_protobuf]
+    @iswrapper
+    def wshMetaDataProtoBuf(self, wshMetaDataProto: WshMetaDataProto):
+        super().wshMetaDataProtoBuf(wshMetaDataProto)
+        print("WshMetaDataProtoBuf")
+    # ! [wshmetadata_protobuf]
+
+    # ! [wsheventdata_protobuf]
+    @iswrapper
+    def wshEventDataProtoBuf(self, wshEventDataProto: WshEventDataProto):
+        super().wshEventDataProtoBuf(wshEventDataProto)
+        print("WshEventDataProtoBuf")
+    # ! [wsheventdata_protobuf]
+
+    # ! [ticknews_protobuf]
+    @iswrapper
+    def tickNewsProtoBuf(self, tickNewsProto: TickNewsProto):
+        super().tickNewsProtoBuf(tickNewsProto)
+        print("TickNewsProtoBuf")
+    # ! [ticknews_protobuf]
 
 
 def main():

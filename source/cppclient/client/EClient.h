@@ -52,6 +52,16 @@
 #include "HistoricalTicksRequest.pb.h"
 #include "TickByTickRequest.pb.h"
 #include "CancelTickByTick.pb.h"
+#include "NewsBulletinsRequest.pb.h"
+#include "CancelNewsBulletins.pb.h"
+#include "NewsArticleRequest.pb.h"
+#include "NewsProvidersRequest.pb.h"
+#include "HistoricalNewsRequest.pb.h"
+#include "WshMetaDataRequest.pb.h"
+#include "CancelWshMetaData.pb.h"
+#include "WshEventDataRequest.pb.h"
+#include "CancelWshEventData.pb.h"
+
 
 namespace ibapi {
 namespace client_constants {
@@ -271,7 +281,16 @@ const std::map<int, int> PROTOBUF_MSG_IDS = {
 	{CANCEL_HISTOGRAM_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA},
 	{REQ_HISTORICAL_TICKS, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA},
 	{REQ_TICK_BY_TICK_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA},
-	{CANCEL_TICK_BY_TICK_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA}
+	{CANCEL_TICK_BY_TICK_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA},
+	{REQ_NEWS_BULLETINS, MIN_SERVER_VER_PROTOBUF_NEWS_DATA},
+	{CANCEL_NEWS_BULLETINS, MIN_SERVER_VER_PROTOBUF_NEWS_DATA},
+	{REQ_NEWS_ARTICLE, MIN_SERVER_VER_PROTOBUF_NEWS_DATA},
+	{REQ_NEWS_PROVIDERS, MIN_SERVER_VER_PROTOBUF_NEWS_DATA},
+	{REQ_HISTORICAL_NEWS, MIN_SERVER_VER_PROTOBUF_NEWS_DATA},
+	{REQ_WSH_META_DATA, MIN_SERVER_VER_PROTOBUF_NEWS_DATA},
+	{CANCEL_WSH_META_DATA, MIN_SERVER_VER_PROTOBUF_NEWS_DATA},
+	{REQ_WSH_EVENT_DATA, MIN_SERVER_VER_PROTOBUF_NEWS_DATA},
+	{CANCEL_WSH_EVENT_DATA, MIN_SERVER_VER_PROTOBUF_NEWS_DATA}
 };
 
 } // namespace client_constants
@@ -482,6 +501,15 @@ public:
 	void reqHistoricalTicksProtoBuf(const protobuf::HistoricalTicksRequest& historicalTicksRequestProto);
 	void reqTickByTickDataProtoBuf(const protobuf::TickByTickRequest& tickByTickRequestProto);
 	void cancelTickByTickDataProtoBuf(const protobuf::CancelTickByTick& cancelTickByTickProto);
+	void reqNewsBulletinsProtoBuf(const protobuf::NewsBulletinsRequest& newsBulletinsRequestProto);
+	void cancelNewsBulletinsProtoBuf(const protobuf::CancelNewsBulletins& cancelNewsBulletinsProto);
+	void reqNewsArticleProtoBuf(const protobuf::NewsArticleRequest& newsArticleRequestProto);
+	void reqNewsProvidersProtoBuf(const protobuf::NewsProvidersRequest& newsProvidersRequestProto);
+	void reqHistoricalNewsProtoBuf(const protobuf::HistoricalNewsRequest& historicalNewsRequestProto);
+	void reqWshMetaDataProtoBuf(const protobuf::WshMetaDataRequest& wshMetaDataRequestProto);
+	void cancelWshMetaDataProtoBuf(const protobuf::CancelWshMetaData& cancelWshMetaDataProto);
+	void reqWshEventDataProtoBuf(const protobuf::WshEventDataRequest& wshEventDataRequestProto);
+	void cancelWshEventDataProtoBuf(const protobuf::CancelWshEventData& cancelWshEventDataProto);
 
 private:
 

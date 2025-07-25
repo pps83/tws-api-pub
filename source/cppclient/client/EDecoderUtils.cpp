@@ -571,7 +571,7 @@ void EDecoderUtils::setLastTradeDate(std::string lastTradeDateOrContractMonth, C
 }
 
 HistoricalTick EDecoderUtils::decodeHistoricalTick(const protobuf::HistoricalTick& historicalTickProto) {
-    HistoricalTick historicalTick;
+    HistoricalTick historicalTick{};
     if (historicalTickProto.has_time()) historicalTick.time = historicalTickProto.time();
     if (historicalTickProto.has_price()) historicalTick.price = historicalTickProto.price();
     if (historicalTickProto.has_size()) historicalTick.size = DecimalFunctions::stringToDecimal(historicalTickProto.size());
@@ -579,7 +579,7 @@ HistoricalTick EDecoderUtils::decodeHistoricalTick(const protobuf::HistoricalTic
 }
 
 HistoricalTickBidAsk EDecoderUtils::decodeHistoricalTickBidAsk(const protobuf::HistoricalTickBidAsk& historicalTickBidAskProto) {
-    HistoricalTickBidAsk historicalTickBidAsk;
+    HistoricalTickBidAsk historicalTickBidAsk{};
     if (historicalTickBidAskProto.has_time()) historicalTickBidAsk.time = historicalTickBidAskProto.time();
     if (historicalTickBidAskProto.has_tickattribbidask()) {
         const protobuf::TickAttribBidAsk& tickAttribProto = historicalTickBidAskProto.tickattribbidask();
@@ -594,7 +594,7 @@ HistoricalTickBidAsk EDecoderUtils::decodeHistoricalTickBidAsk(const protobuf::H
 }
 
 HistoricalTickLast EDecoderUtils::decodeHistoricalTickLast(const protobuf::HistoricalTickLast& historicalTickLastProto) {
-    HistoricalTickLast historicalTickLast;
+    HistoricalTickLast historicalTickLast{};
     if (historicalTickLastProto.has_time()) historicalTickLast.time = historicalTickLastProto.time();
     if (historicalTickLastProto.has_tickattriblast()) {
         const protobuf::TickAttribLast& tickAttribProto = historicalTickLastProto.tickattriblast();
@@ -609,7 +609,7 @@ HistoricalTickLast EDecoderUtils::decodeHistoricalTickLast(const protobuf::Histo
 }
 
 HistogramEntry EDecoderUtils::decodeHistogramDataEntry(const protobuf::HistogramDataEntry& histogramDataEntryProto) {
-    HistogramEntry histogramEntry;
+    HistogramEntry histogramEntry{};
     if (histogramDataEntryProto.has_price()) histogramEntry.price = histogramDataEntryProto.price();
     if (histogramDataEntryProto.has_size()) histogramEntry.size = DecimalFunctions::stringToDecimal(histogramDataEntryProto.size());
     return histogramEntry;

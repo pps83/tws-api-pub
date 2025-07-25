@@ -782,5 +782,101 @@ namespace IBApi
             if (Util.IsValidValue(reqId)) cancelTickByTickProto.ReqId = reqId;
             return cancelTickByTickProto;
         }
+
+        public static protobuf.NewsBulletinsRequest createNewsBulletinsRequestProto(bool allMessages)
+        {
+            protobuf.NewsBulletinsRequest newsBulletinsRequestProto = new protobuf.NewsBulletinsRequest();
+            if (allMessages) newsBulletinsRequestProto.AllMessages = allMessages;
+            return newsBulletinsRequestProto;
+        }
+
+        public static protobuf.CancelNewsBulletins createCancelNewsBulletinsProto()
+        {
+            protobuf.CancelNewsBulletins cancelNewsBulletinsProto = new protobuf.CancelNewsBulletins();
+            return cancelNewsBulletinsProto;
+        }
+
+        public static protobuf.NewsArticleRequest createNewsArticleRequestProto(int reqId, string providerCode, string articleId, List<TagValue> newsArticleOptionsList)
+        {
+            protobuf.NewsArticleRequest newsArticleRequestProto = new protobuf.NewsArticleRequest();
+            if (Util.IsValidValue(reqId)) newsArticleRequestProto.ReqId = reqId;
+            if (!Util.StringIsEmpty(providerCode)) newsArticleRequestProto.ProviderCode = providerCode;
+            if (!Util.StringIsEmpty(articleId)) newsArticleRequestProto.ArticleId = articleId;
+
+            if (newsArticleOptionsList != null && newsArticleOptionsList.Any())
+            {
+                Dictionary<string, string> newsArticleOptions = newsArticleOptionsList.ToDictionary(tagValue => tagValue.Tag, tagValue => tagValue.Value);
+                newsArticleRequestProto.NewsArticleOptions.Add(newsArticleOptions);
+            }
+
+            return newsArticleRequestProto;
+        }
+
+        public static protobuf.NewsProvidersRequest createNewsProvidersRequestProto()
+        {
+            protobuf.NewsProvidersRequest newsProvidersRequestProto = new protobuf.NewsProvidersRequest();
+            return newsProvidersRequestProto;
+        }
+
+        public static protobuf.HistoricalNewsRequest createHistoricalNewsRequestProto(int reqId, int conId, string providerCodes, string startDateTime, string endDateTime, int totalResults, List<TagValue> historicalNewsOptionsList)
+        {
+            protobuf.HistoricalNewsRequest historicalNewsRequestProto = new protobuf.HistoricalNewsRequest();
+            if (Util.IsValidValue(reqId)) historicalNewsRequestProto.ReqId = reqId;
+            if (Util.IsValidValue(conId)) historicalNewsRequestProto.ConId = conId;
+            if (!Util.StringIsEmpty(providerCodes)) historicalNewsRequestProto.ProviderCodes = providerCodes;
+            if (!Util.StringIsEmpty(startDateTime)) historicalNewsRequestProto.StartDateTime = startDateTime;
+            if (!Util.StringIsEmpty(endDateTime)) historicalNewsRequestProto.EndDateTime = endDateTime;
+            if (Util.IsValidValue(totalResults)) historicalNewsRequestProto.TotalResults = totalResults;
+
+            if (historicalNewsOptionsList != null && historicalNewsOptionsList.Any())
+            {
+                Dictionary<string, string> historicalNewsOptions = historicalNewsOptionsList.ToDictionary(tagValue => tagValue.Tag, tagValue => tagValue.Value);
+                historicalNewsRequestProto.HistoricalNewsOptions.Add(historicalNewsOptions);
+            }
+
+            return historicalNewsRequestProto;
+        }
+
+        public static protobuf.WshMetaDataRequest createWshMetaDataRequestProto(int reqId)
+        {
+            protobuf.WshMetaDataRequest wshMetaDataRequestProto = new protobuf.WshMetaDataRequest();
+            if (Util.IsValidValue(reqId)) wshMetaDataRequestProto.ReqId = reqId;
+            return wshMetaDataRequestProto;
+        }
+
+        public static protobuf.CancelWshMetaData createCancelWshMetaDataProto(int reqId)
+        {
+            protobuf.CancelWshMetaData cancelWshMetaDataProto = new protobuf.CancelWshMetaData();
+            if (Util.IsValidValue(reqId)) cancelWshMetaDataProto.ReqId = reqId;
+            return cancelWshMetaDataProto;
+        }
+
+        public static protobuf.WshEventDataRequest createWshEventDataRequestProto(int reqId, WshEventData wshEventData)
+        {
+            protobuf.WshEventDataRequest wshEventDataRequestProto = new protobuf.WshEventDataRequest();
+            if (Util.IsValidValue(reqId)) wshEventDataRequestProto.ReqId = reqId;
+
+            if (wshEventData != null)
+            {
+                if (Util.IsValidValue(wshEventData.ConId)) wshEventDataRequestProto.ConId = wshEventData.ConId;
+
+                if (!Util.StringIsEmpty(wshEventData.Filter)) wshEventDataRequestProto.Filter = wshEventData.Filter;
+                if (wshEventData.FillWatchlist) wshEventDataRequestProto.FillWatchlist = wshEventData.FillWatchlist;
+                if (wshEventData.FillPortfolio) wshEventDataRequestProto.FillPortfolio = wshEventData.FillPortfolio;
+                if (wshEventData.FillCompetitors) wshEventDataRequestProto.FillCompetitors = wshEventData.FillCompetitors;
+                if (!Util.StringIsEmpty(wshEventData.StartDate)) wshEventDataRequestProto.StartDate = wshEventData.StartDate;
+                if (!Util.StringIsEmpty(wshEventData.EndDate)) wshEventDataRequestProto.EndDate = wshEventData.EndDate;
+                if (Util.IsValidValue(wshEventData.TotalLimit)) wshEventDataRequestProto.TotalLimit = wshEventData.TotalLimit;
+            }
+
+            return wshEventDataRequestProto;
+        }
+
+        public static protobuf.CancelWshEventData createCancelWshEventDataProto(int reqId)
+        {
+            protobuf.CancelWshEventData cancelWshEventDataProto = new protobuf.CancelWshEventData();
+            if (Util.IsValidValue(reqId)) cancelWshEventDataProto.ReqId = reqId;
+            return cancelWshEventDataProto;
+        }
     }
 }

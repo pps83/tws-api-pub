@@ -213,6 +213,30 @@ namespace IBApi
                     case IncomingMessage.TickByTick:
                         TickByTickEventProtoBuf(len);
                         break;
+                    case IncomingMessage.NewsBulletins:
+                        NewsBulletinEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.NewsArticle:
+                        NewsArticleEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.NewsProviders:
+                        NewsProvidersEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.HistoricalNews:
+                        HistoricalNewsEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.HistoricalNewsEnd:
+                        HistoricalNewsEndEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.WshMetaData:
+                        WshMetaDataEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.WshEventData:
+                        WshEventDataEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.TickNews:
+                        TickNewsEventProtoBuf(len);
+                        break;
 
                     default:
                         eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
@@ -1019,12 +1043,41 @@ namespace IBApi
             eWrapper.historicalNews(requestId, time, providerCode, articleId, headline);
         }
 
+        private void HistoricalNewsEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.HistoricalNews historicalNewsProto = protobuf.HistoricalNews.Parser.ParseFrom(byteArray);
+
+            eWrapper.historicalNewsProtoBuf(historicalNewsProto);
+
+            int reqId = historicalNewsProto.HasReqId ? historicalNewsProto.ReqId : IncomingMessage.NotValid;
+            string time = historicalNewsProto.HasTime ? historicalNewsProto.Time : "";
+            string providerCode = historicalNewsProto.HasProviderCode ? historicalNewsProto.ProviderCode : "";
+            string articleId = historicalNewsProto.HasArticleId ? historicalNewsProto.ArticleId : "";
+            string headline = historicalNewsProto.HasHeadline ? historicalNewsProto.Headline : "";
+
+            eWrapper.historicalNews(reqId, time, providerCode, articleId, headline);
+        }
+
         private void HistoricalNewsEndEvent()
         {
             var requestId = ReadInt();
             var hasMore = ReadBoolFromInt();
 
             eWrapper.historicalNewsEnd(requestId, hasMore);
+        }
+
+        private void HistoricalNewsEndEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.HistoricalNewsEnd historicalNewsEndProto = protobuf.HistoricalNewsEnd.Parser.ParseFrom(byteArray);
+
+            eWrapper.historicalNewsEndProtoBuf(historicalNewsEndProto);
+
+            int reqId = historicalNewsEndProto.HasReqId ? historicalNewsEndProto.ReqId : IncomingMessage.NotValid;
+            bool hasMore = historicalNewsEndProto.HasHasMore ? historicalNewsEndProto.HasMore : false;
+
+            eWrapper.historicalNewsEnd(reqId, hasMore);
         }
 
         private void NewsArticleEvent()
@@ -1034,6 +1087,20 @@ namespace IBApi
             var articleText = ReadString();
 
             eWrapper.newsArticle(requestId, articleType, articleText);
+        }
+
+        private void NewsArticleEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.NewsArticle newsArticleProto = protobuf.NewsArticle.Parser.ParseFrom(byteArray);
+
+            eWrapper.newsArticleProtoBuf(newsArticleProto);
+
+            int reqId = newsArticleProto.HasReqId ? newsArticleProto.ReqId : IncomingMessage.NotValid;
+            int articleType = newsArticleProto.HasArticleType ? newsArticleProto.ArticleType : 0;
+            string articleText = newsArticleProto.HasArticleText ? newsArticleProto.ArticleText : "";
+
+            eWrapper.newsArticle(reqId, articleType, articleText);
         }
 
         private void NewsProvidersEvent()
@@ -1048,6 +1115,29 @@ namespace IBApi
                 for (var i = 0; i < nNewsProviders; ++i)
                 {
                     newsProviders[i] = new NewsProvider(ReadString(), ReadString());
+                }
+            }
+
+            eWrapper.newsProviders(newsProviders);
+        }
+
+        private void NewsProvidersEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.NewsProviders newsProvidersProto = protobuf.NewsProviders.Parser.ParseFrom(byteArray);
+
+            eWrapper.newsProvidersProtoBuf(newsProvidersProto);
+
+            NewsProvider[] newsProviders = new NewsProvider[0];
+
+            if (newsProvidersProto.NewsProviders_.Count > 0)
+            {
+                newsProviders = new NewsProvider[newsProvidersProto.NewsProviders_.Count];
+
+                for (int i = 0; i < newsProvidersProto.NewsProviders_.Count; i++)
+                {
+                    protobuf.NewsProvider newsProviderProto = newsProvidersProto.NewsProviders_[i];
+                    newsProviders[i] = new NewsProvider(newsProviderProto.HasProviderCode ? newsProviderProto.ProviderCode : "", newsProviderProto.HasProviderName ? newsProviderProto.ProviderName : "");
                 }
             }
 
@@ -1107,6 +1197,23 @@ namespace IBApi
             var extraData = ReadString();
 
             eWrapper.tickNews(tickerId, timeStamp, providerCode, articleId, headline, extraData);
+        }
+
+        private void TickNewsEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.TickNews tickNewsProto = protobuf.TickNews.Parser.ParseFrom(byteArray);
+
+            eWrapper.tickNewsProtoBuf(tickNewsProto);
+
+            int reqId = tickNewsProto.HasReqId ? tickNewsProto.ReqId : IncomingMessage.NotValid;
+            long timestamp = tickNewsProto.HasTimestamp ? tickNewsProto.Timestamp : 0;
+            string providerCode = tickNewsProto.HasProviderCode ? tickNewsProto.ProviderCode : "";
+            string articleId = tickNewsProto.HasArticleId ? tickNewsProto.ArticleId : "";
+            string headline = tickNewsProto.HasHeadline ? tickNewsProto.Headline : "";
+            string extraData = tickNewsProto.HasExtraData ? tickNewsProto.ExtraData : "";
+
+            eWrapper.tickNews(reqId, timestamp, providerCode, articleId, headline, extraData);
         }
 
         private void SymbolSamplesEvent()
@@ -2676,6 +2783,21 @@ namespace IBApi
             eWrapper.updateNewsBulletin(newsMsgId, newsMsgType, newsMessage, originatingExch);
         }
 
+        private void NewsBulletinEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.NewsBulletin newsBulletinProto = protobuf.NewsBulletin.Parser.ParseFrom(byteArray);
+
+            eWrapper.updateNewsBulletinProtoBuf(newsBulletinProto);
+
+            int msgId = newsBulletinProto.HasNewsMsgId ? newsBulletinProto.NewsMsgId : 0;
+            int msgType = newsBulletinProto.HasNewsMsgType ? newsBulletinProto.NewsMsgType : 0;
+            string message = newsBulletinProto.HasNewsMessage ? newsBulletinProto.NewsMessage : "";
+            string origExchange = newsBulletinProto.HasOriginatingExch ? newsBulletinProto.OriginatingExch : "";
+
+            eWrapper.updateNewsBulletin(msgId, msgType, message, origExchange);
+        }
+
         private void PositionEvent()
         {
             var msgVersion = ReadInt();
@@ -2947,10 +3069,36 @@ namespace IBApi
             eWrapper.wshMetaData(reqId, dataJson);
         }
 
+        private void WshMetaDataEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.WshMetaData wshMetaDataProto = protobuf.WshMetaData.Parser.ParseFrom(byteArray);
+
+            eWrapper.wshMetaDataProtoBuf(wshMetaDataProto);
+
+            int reqId = wshMetaDataProto.HasReqId ? wshMetaDataProto.ReqId : IncomingMessage.NotValid;
+            string dataJson = wshMetaDataProto.HasDataJson ? wshMetaDataProto.DataJson : "";
+
+            eWrapper.wshMetaData(reqId, dataJson);
+        }
+
         private void ProcessWshEventData()
         {
             var reqId = ReadInt();
             var dataJson = ReadString();
+            eWrapper.wshEventData(reqId, dataJson);
+        }
+
+        private void WshEventDataEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.WshEventData wshEventDataProto = protobuf.WshEventData.Parser.ParseFrom(byteArray);
+
+            eWrapper.wshEventDataProtoBuf(wshEventDataProto);
+
+            int reqId = wshEventDataProto.HasReqId ? wshEventDataProto.ReqId : IncomingMessage.NotValid;
+            string dataJson = wshEventDataProto.HasDataJson ? wshEventDataProto.DataJson : "";
+
             eWrapper.wshEventData(reqId, dataJson);
         }
 

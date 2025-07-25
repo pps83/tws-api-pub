@@ -15,7 +15,7 @@ namespace IBApi
         public const int FaGroups = 1;
         public const int FaAliases = 3;
         public const int MinVersion = 100;
-        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA;
+        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_NEWS_DATA;
         public const int MaxMsgSize = 0x00FFFFFF;
 
         public const int PROTOBUF_MSG_ID = 200;
@@ -55,7 +55,16 @@ namespace IBApi
             { OutgoingMessages.CancelHistogramData, MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA },
             { OutgoingMessages.ReqHistoricalTicks, MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA },
             { OutgoingMessages.ReqTickByTickData, MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA },
-            { OutgoingMessages.CancelTickByTickData, MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA }
+            { OutgoingMessages.CancelTickByTickData, MinServerVer.MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA },
+            { OutgoingMessages.RequestNewsBulletins, MinServerVer.MIN_SERVER_VER_PROTOBUF_NEWS_DATA },
+            { OutgoingMessages.CancelNewsBulletin, MinServerVer.MIN_SERVER_VER_PROTOBUF_NEWS_DATA },
+            { OutgoingMessages.RequestNewsArticle, MinServerVer.MIN_SERVER_VER_PROTOBUF_NEWS_DATA },
+            { OutgoingMessages.RequestNewsProviders, MinServerVer.MIN_SERVER_VER_PROTOBUF_NEWS_DATA },
+            { OutgoingMessages.RequestHistoricalNews, MinServerVer.MIN_SERVER_VER_PROTOBUF_NEWS_DATA },
+            { OutgoingMessages.ReqWshMetaData, MinServerVer.MIN_SERVER_VER_PROTOBUF_NEWS_DATA },
+            { OutgoingMessages.CancelWshMetaData, MinServerVer.MIN_SERVER_VER_PROTOBUF_NEWS_DATA },
+            { OutgoingMessages.ReqWshEventData, MinServerVer.MIN_SERVER_VER_PROTOBUF_NEWS_DATA },
+            { OutgoingMessages.CancelWshEventData, MinServerVer.MIN_SERVER_VER_PROTOBUF_NEWS_DATA }
         };
     }
 }

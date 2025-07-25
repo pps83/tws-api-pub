@@ -69,6 +69,14 @@
 #include "HistoricalTicksBidAsk.pb.h"
 #include "HistoricalTicksLast.pb.h"
 #include "TickByTickData.pb.h"
+#include "NewsBulletin.pb.h"
+#include "NewsArticle.pb.h"
+#include "NewsProviders.pb.h"
+#include "HistoricalNews.pb.h"
+#include "HistoricalNewsEnd.pb.h"
+#include "WshMetaData.pb.h"
+#include "WshEventData.pb.h"
+#include "TickNews.pb.h"
 
 
 enum TickType { BID_SIZE, BID, ASK, ASK_SIZE, LAST, LAST_SIZE,

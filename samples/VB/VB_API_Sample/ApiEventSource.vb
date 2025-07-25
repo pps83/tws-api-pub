@@ -1260,6 +1260,70 @@ Friend Class ApiEventSource
                                                                      })
                          End Sub)
     End Sub
+
+    Public Sub EWrapper_updateNewsBulletinProtoBuf(newsBulletinProto As IBApi.protobuf.NewsBulletin) Implements IBApi.EWrapper.updateNewsBulletinProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent UpdateNewsBulletinProtoBuf(Me, New UpdateNewsBulletinProtoBufEventArgs With {
+                                                                     .UpdateNewsBulletinProto = newsBulletinProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_newsArticleProtoBuf(newsArticleProto As IBApi.protobuf.NewsArticle) Implements IBApi.EWrapper.newsArticleProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent NewsArticleProtoBuf(Me, New NewsArticleProtoBufEventArgs With {
+                                                                     .newsArticleProto = newsArticleProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_newsProvidersProtoBuf(newsProvidersProto As IBApi.protobuf.NewsProviders) Implements IBApi.EWrapper.newsProvidersProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent NewsProvidersProtoBuf(Me, New NewsProvidersProtoBufEventArgs With {
+                                                                     .newsProvidersProto = newsProvidersProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_historicalNewsProtoBuf(historicalNewsProto As IBApi.protobuf.HistoricalNews) Implements IBApi.EWrapper.historicalNewsProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent HistoricalNewsProtoBuf(Me, New HistoricalNewsProtoBufEventArgs With {
+                                                                     .historicalNewsProto = historicalNewsProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_historicalNewsEndProtoBuf(historicalNewsEndProto As IBApi.protobuf.HistoricalNewsEnd) Implements IBApi.EWrapper.historicalNewsEndProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent HistoricalNewsEndProtoBuf(Me, New HistoricalNewsEndProtoBufEventArgs With {
+                                                                     .historicalNewsEndProto = historicalNewsEndProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_wshMetaDataProtoBuf(wshMetaDataProto As IBApi.protobuf.WshMetaData) Implements IBApi.EWrapper.wshMetaDataProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent WshMetaDataProtoBuf(Me, New WshMetaDataProtoBufEventArgs With {
+                                                                     .wshMetaDataProto = wshMetaDataProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_wshEventDataProtoBuf(wshEventDataProto As IBApi.protobuf.WshEventData) Implements IBApi.EWrapper.wshEventDataProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent WshEventDataProtoBuf(Me, New WshEventDataProtoBufEventArgs With {
+                                                                     .wshEventDataProto = wshEventDataProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_tickNewsProtoBuf(tickNewsProto As IBApi.protobuf.TickNews) Implements IBApi.EWrapper.tickNewsProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent TickNewsProtoBuf(Me, New TickNewsProtoBufEventArgs With {
+                                                                     .tickNewsProto = tickNewsProto
+                                                                     })
+                         End Sub)
+    End Sub
     '! [protobuf]
 
 #End Region
@@ -1397,6 +1461,14 @@ Friend Class ApiEventSource
     Event HistoricalTicksBidAskProtoBuf(sender As Object, e As HistoricalTicksBidAskProtoBufEventArgs)
     Event HistoricalTicksLastProtoBuf(sender As Object, e As HistoricalTicksLastProtoBufEventArgs)
     Event TickByTickDataProtoBuf(sender As Object, e As TickByTickDataProtoBufEventArgs)
+    Event UpdateNewsBulletinProtoBuf(sender As Object, e As UpdateNewsBulletinProtoBufEventArgs)
+    Event NewsArticleProtoBuf(sender As Object, e As NewsArticleProtoBufEventArgs)
+    Event NewsProvidersProtoBuf(sender As Object, e As NewsProvidersProtoBufEventArgs)
+    Event HistoricalNewsProtoBuf(sender As Object, e As HistoricalNewsProtoBufEventArgs)
+    Event HistoricalNewsEndProtoBuf(sender As Object, e As HistoricalNewsEndProtoBufEventArgs)
+    Event WshMetaDataProtoBuf(sender As Object, e As WshMetaDataProtoBufEventArgs)
+    Event WshEventDataProtoBuf(sender As Object, e As WshEventDataProtoBufEventArgs)
+    Event TickNewsProtoBuf(sender As Object, e As TickNewsProtoBufEventArgs)
 #End Region
 
 End Class

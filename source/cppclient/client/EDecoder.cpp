@@ -1316,6 +1316,25 @@ const char* EDecoder::processNewsBulletinsMsg(const char* ptr, const char* endPt
 	return ptr;
 }
 
+const char* EDecoder::processNewsBulletinMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::NewsBulletin newsBulletinProto;
+	newsBulletinProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->updateNewsBulletinProtoBuf(newsBulletinProto);
+#endif
+
+	int msgId = newsBulletinProto.has_newsmsgid() ? newsBulletinProto.newsmsgid() : NO_VALID_ID;
+	int msgType = newsBulletinProto.has_newsmsgtype() ? newsBulletinProto.newsmsgtype() : 0;
+	std::string newsMessage = newsBulletinProto.has_newsmessage() ? newsBulletinProto.newsmessage() : "";
+	std::string originExch = newsBulletinProto.has_originatingexch() ? newsBulletinProto.originatingexch() : "";
+
+	m_pEWrapper->updateNewsBulletin(msgId, msgType, newsMessage, originExch);
+
+	return ptr;
+}
+
 const char* EDecoder::processManagedAcctsMsg(const char* ptr, const char* endPtr) {
 	int version;
 	std::string accountsList;
@@ -2443,6 +2462,27 @@ const char* EDecoder::processTickNewsMsg(const char* ptr, const char* endPtr)
 	return ptr;
 }
 
+const char* EDecoder::processTickNewsMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::TickNews tickNewsProto;
+	tickNewsProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->tickNewsProtoBuf(tickNewsProto);
+#endif
+
+	int reqId = tickNewsProto.has_reqid() ? tickNewsProto.reqid() : NO_VALID_ID;
+	time_t timestamp = tickNewsProto.has_timestamp() ? tickNewsProto.timestamp() : 0;
+	std::string providerCode = tickNewsProto.has_providercode() ? tickNewsProto.providercode() : "";
+	std::string articleId = tickNewsProto.has_articleid() ? tickNewsProto.articleid() : "";
+	std::string headline = tickNewsProto.has_headline() ? tickNewsProto.headline() : "";
+	std::string extraData = tickNewsProto.has_extradata() ? tickNewsProto.extradata() : "";
+
+	m_pEWrapper->tickNews(reqId, timestamp, providerCode, articleId, headline, extraData);
+
+	return ptr;
+}
+
 const char* EDecoder::processNewsProvidersMsg(const char* ptr, const char* endPtr) 
 {
 	typedef std::vector<NewsProvider> NewsProviderList;
@@ -2463,6 +2503,30 @@ const char* EDecoder::processNewsProvidersMsg(const char* ptr, const char* endPt
 	return ptr;
 }
 
+const char* EDecoder::processNewsProvidersMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::NewsProviders newsProvidersProto;
+	newsProvidersProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->newsProvidersProtoBuf(newsProvidersProto);
+#endif
+
+	std::vector<NewsProvider> newsProviders;
+
+	for (int i = 0; i < newsProvidersProto.newsproviders_size(); ++i) {
+		const protobuf::NewsProvider& newsProviderProto = newsProvidersProto.newsproviders(i);
+		NewsProvider newsProvider;
+		newsProvider.providerCode = newsProviderProto.has_providercode() ? newsProviderProto.providercode() : "";
+		newsProvider.providerName = newsProviderProto.has_providername() ? newsProviderProto.providername() : "";
+		newsProviders.push_back(newsProvider);
+	}
+
+	m_pEWrapper->newsProviders(newsProviders);
+
+	return ptr;
+}
+
 const char* EDecoder::processNewsArticleMsg(const char* ptr, const char* endPtr) 
 {
 	int requestId;
@@ -2474,6 +2538,24 @@ const char* EDecoder::processNewsArticleMsg(const char* ptr, const char* endPtr)
 	DECODE_FIELD( articleText);
 
 	m_pEWrapper->newsArticle(requestId, articleType, articleText);
+
+	return ptr;
+}
+
+const char* EDecoder::processNewsArticleMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::NewsArticle newsArticleProto;
+	newsArticleProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->newsArticleProtoBuf(newsArticleProto);
+#endif
+
+	int reqId = newsArticleProto.has_reqid() ? newsArticleProto.reqid() : NO_VALID_ID;
+	int articleType = newsArticleProto.has_articletype() ? newsArticleProto.articletype() : 0;
+	std::string articleText = newsArticleProto.has_articletext() ? newsArticleProto.articletext() : "";
+
+	m_pEWrapper->newsArticle(reqId, articleType, articleText);
 
 	return ptr;
 }
@@ -2497,6 +2579,26 @@ const char* EDecoder::processHistoricalNewsMsg(const char* ptr, const char* endP
 	return ptr;
 }
 
+const char* EDecoder::processHistoricalNewsMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::HistoricalNews historicalNewsProto;
+	historicalNewsProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->historicalNewsProtoBuf(historicalNewsProto);
+#endif
+
+	int reqId = historicalNewsProto.has_reqid() ? historicalNewsProto.reqid() : NO_VALID_ID;
+	std::string time = historicalNewsProto.has_time() ? historicalNewsProto.time() : "";
+	std::string providerCode = historicalNewsProto.has_providercode() ? historicalNewsProto.providercode() : "";
+	std::string articleId = historicalNewsProto.has_articleid() ? historicalNewsProto.articleid() : "";
+	std::string headline = historicalNewsProto.has_headline() ? historicalNewsProto.headline() : "";
+
+	m_pEWrapper->historicalNews(reqId, time, providerCode, articleId, headline);
+
+	return ptr;
+}
+
 const char* EDecoder::processHistoricalNewsEndMsg(const char* ptr, const char* endPtr) 
 {
 	int requestId;
@@ -2506,6 +2608,23 @@ const char* EDecoder::processHistoricalNewsEndMsg(const char* ptr, const char* e
 	DECODE_FIELD( hasMore);
 
 	m_pEWrapper->historicalNewsEnd(requestId, hasMore);
+
+	return ptr;
+}
+
+const char* EDecoder::processHistoricalNewsEndMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::HistoricalNewsEnd historicalNewsEndProto;
+	historicalNewsEndProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->historicalNewsEndProtoBuf(historicalNewsEndProto);
+#endif
+
+	int reqId = historicalNewsEndProto.has_reqid() ? historicalNewsEndProto.reqid() : NO_VALID_ID;
+	bool hasMore = historicalNewsEndProto.has_hasmore() ? historicalNewsEndProto.hasmore() : false;
+
+	m_pEWrapper->historicalNewsEnd(reqId, hasMore);
 
 	return ptr;
 }
@@ -3227,12 +3346,46 @@ const char* EDecoder::processWshEventData(const char* ptr, const char* endPtr) {
 	return ptr;
 }
 
+const char* EDecoder::processWshEventDataMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::WshEventData wshEventDataProto;
+	wshEventDataProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->wshEventDataProtoBuf(wshEventDataProto);
+#endif
+
+	int reqId = wshEventDataProto.has_reqid() ? wshEventDataProto.reqid() : NO_VALID_ID;
+	std::string dataJson = wshEventDataProto.has_datajson() ? wshEventDataProto.datajson() : "";
+
+	m_pEWrapper->wshEventData(reqId, dataJson);
+
+	return ptr;
+}
+
 const char* EDecoder::processWshMetaData(const char* ptr, const char* endPtr) {
 	int reqId;
 	std::string dataJson;
 
 	DECODE_FIELD(reqId);
 	DECODE_FIELD(dataJson);
+
+	m_pEWrapper->wshMetaData(reqId, dataJson);
+
+	return ptr;
+}
+
+const char* EDecoder::processWshMetaDataMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::WshMetaData wshMetaDataProto;
+	wshMetaDataProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->wshMetaDataProtoBuf(wshMetaDataProto);
+#endif
+
+	int reqId = wshMetaDataProto.has_reqid() ? wshMetaDataProto.reqid() : NO_VALID_ID;
+	std::string dataJson = wshMetaDataProto.has_datajson() ? wshMetaDataProto.datajson() : "";
 
 	m_pEWrapper->wshMetaData(reqId, dataJson);
 
@@ -3494,6 +3647,38 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 
 			case TICK_BY_TICK:
 				ptr = processTickByTickMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case NEWS_BULLETINS:
+				ptr = processNewsBulletinMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case NEWS_ARTICLE:
+				ptr = processNewsArticleMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case NEWS_PROVIDERS:
+				ptr = processNewsProvidersMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case HISTORICAL_NEWS:
+				ptr = processHistoricalNewsMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case HISTORICAL_NEWS_END:
+				ptr = processHistoricalNewsEndMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case WSH_META_DATA:
+				ptr = processWshMetaDataMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case WSH_EVENT_DATA:
+				ptr = processWshEventDataMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case TICK_NEWS:
+				ptr = processTickNewsMsgProtoBuf(ptr, endPtr);
 				break;
 
 			default:

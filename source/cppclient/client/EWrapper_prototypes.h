@@ -158,6 +158,14 @@ virtual void historicalTicksProtoBuf(const protobuf::HistoricalTicks& historical
 virtual void historicalTicksBidAskProtoBuf(const protobuf::HistoricalTicksBidAsk& historicalTicksBidAskProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void historicalTicksLastProtoBuf(const protobuf::HistoricalTicksLast& historicalTicksLastProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void tickByTickDataProtoBuf(const protobuf::TickByTickData& tickByTickDataProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void updateNewsBulletinProtoBuf(const protobuf::NewsBulletin& newsBulletinProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void newsArticleProtoBuf(const protobuf::NewsArticle& newsArticleProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void newsProvidersProtoBuf(const protobuf::NewsProviders& newsProvidersProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void historicalNewsProtoBuf(const protobuf::HistoricalNews& historicalNewsProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void historicalNewsEndProtoBuf(const protobuf::HistoricalNewsEnd& historicalNewsEndProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void wshMetaDataProtoBuf(const protobuf::WshMetaData& wshMetaDataProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void wshEventDataProtoBuf(const protobuf::WshEventData& wshEventDataProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void tickNewsProtoBuf(const protobuf::TickNews& tickNewsProto) EWRAPPER_VIRTUAL_IMPL;
 #endif
 
 #undef EWRAPPER_VIRTUAL_IMPL

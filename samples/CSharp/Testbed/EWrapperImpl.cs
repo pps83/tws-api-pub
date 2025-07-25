@@ -1106,5 +1106,13 @@ namespace Samples
         public virtual void historicalTicksBidAskProtoBuf(IBApi.protobuf.HistoricalTicksBidAsk historicalTicksBidAskProto) { }
         public virtual void historicalTicksLastProtoBuf(IBApi.protobuf.HistoricalTicksLast historicalTicksLastProto) { }
         public virtual void tickByTickDataProtoBuf(IBApi.protobuf.TickByTickData tickByTickDataProto) { }
+        public virtual void updateNewsBulletinProtoBuf(IBApi.protobuf.NewsBulletin newsBulletinProto) { }
+        public virtual void newsArticleProtoBuf(IBApi.protobuf.NewsArticle newsArticleProto) { }
+        public virtual void newsProvidersProtoBuf(IBApi.protobuf.NewsProviders newsProvidersProto) { }
+        public virtual void historicalNewsProtoBuf(IBApi.protobuf.HistoricalNews historicalNewsProto) { }
+        public virtual void historicalNewsEndProtoBuf(IBApi.protobuf.HistoricalNewsEnd historicalNewsEndProto) { }
+        public virtual void wshMetaDataProtoBuf(IBApi.protobuf.WshMetaData wshMetaDataProto) { }
+        public virtual void wshEventDataProtoBuf(IBApi.protobuf.WshEventData wshEventDataProto) { }
+        public virtual void tickNewsProtoBuf(IBApi.protobuf.TickNews tickNewsProto) { }
     }
 }

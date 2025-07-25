@@ -251,5 +251,13 @@ namespace IBApi
         public virtual void historicalTicksBidAskProtoBuf(protobuf.HistoricalTicksBidAsk historicalTicksBidAskProto) { }
         public virtual void historicalTicksLastProtoBuf(protobuf.HistoricalTicksLast historicalTicksLastProto) { }
         public virtual void tickByTickDataProtoBuf(protobuf.TickByTickData tickByTickDataProto) { }
+        public virtual void updateNewsBulletinProtoBuf(protobuf.NewsBulletin newsBulletinProto) { }
+        public virtual void newsArticleProtoBuf(protobuf.NewsArticle newsArticleProto) { }
+        public virtual void newsProvidersProtoBuf(protobuf.NewsProviders newsProvidersProto) { }
+        public virtual void historicalNewsProtoBuf(protobuf.HistoricalNews historicalNewsProto) { }
+        public virtual void historicalNewsEndProtoBuf(protobuf.HistoricalNewsEnd historicalNewsEndProto) { }
+        public virtual void wshMetaDataProtoBuf(protobuf.WshMetaData wshMetaDataProto) { }
+        public virtual void wshEventDataProtoBuf(protobuf.WshEventData wshEventDataProto) { }
+        public virtual void tickNewsProtoBuf(protobuf.TickNews tickNewsProto) { }
     }
 }

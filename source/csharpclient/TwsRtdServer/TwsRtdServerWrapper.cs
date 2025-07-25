@@ -351,5 +351,13 @@ namespace TwsRtdServer
         public void historicalTicksBidAskProtoBuf(IBApi.protobuf.HistoricalTicksBidAsk historicalTicksBidAskProto) { }
         public void historicalTicksLastProtoBuf(IBApi.protobuf.HistoricalTicksLast historicalTicksLastProto) { }
         public void tickByTickDataProtoBuf(IBApi.protobuf.TickByTickData tickByTickDataProto) { }
+        public void updateNewsBulletinProtoBuf(IBApi.protobuf.NewsBulletin newsBulletinProto) { }
+        public void newsArticleProtoBuf(IBApi.protobuf.NewsArticle newsArticleProto) { }
+        public void newsProvidersProtoBuf(IBApi.protobuf.NewsProviders newsProvidersProto) { }
+        public void historicalNewsProtoBuf(IBApi.protobuf.HistoricalNews historicalNewsProto) { }
+        public void historicalNewsEndProtoBuf(IBApi.protobuf.HistoricalNewsEnd historicalNewsEndProto) { }
+        public void wshMetaDataProtoBuf(IBApi.protobuf.WshMetaData wshMetaDataProto) { }
+        public void wshEventDataProtoBuf(IBApi.protobuf.WshEventData wshEventDataProto) { }
+        public void tickNewsProtoBuf(IBApi.protobuf.TickNews tickNewsProto) { }
     }
 }

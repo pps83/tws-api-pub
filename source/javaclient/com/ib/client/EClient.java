@@ -23,11 +23,14 @@ import com.ib.client.protobuf.CancelHistogramDataProto;
 import com.ib.client.protobuf.CancelHistoricalDataProto;
 import com.ib.client.protobuf.CancelMarketDataProto;
 import com.ib.client.protobuf.CancelMarketDepthProto;
+import com.ib.client.protobuf.CancelNewsBulletinsProto;
 import com.ib.client.protobuf.CancelOrderRequestProto;
 import com.ib.client.protobuf.CancelPositionsMultiProto;
 import com.ib.client.protobuf.CancelPositionsProto;
 import com.ib.client.protobuf.CancelRealTimeBarsProto;
 import com.ib.client.protobuf.CancelTickByTickProto;
+import com.ib.client.protobuf.CancelWshEventDataProto;
+import com.ib.client.protobuf.CancelWshMetaDataProto;
 import com.ib.client.protobuf.CompletedOrdersRequestProto;
 import com.ib.client.protobuf.ContractDataRequestProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
@@ -35,17 +38,23 @@ import com.ib.client.protobuf.GlobalCancelRequestProto;
 import com.ib.client.protobuf.HeadTimestampRequestProto;
 import com.ib.client.protobuf.HistogramDataRequestProto;
 import com.ib.client.protobuf.HistoricalDataRequestProto;
+import com.ib.client.protobuf.HistoricalNewsRequestProto;
 import com.ib.client.protobuf.HistoricalTicksRequestProto;
 import com.ib.client.protobuf.ManagedAccountsRequestProto;
 import com.ib.client.protobuf.MarketDataRequestProto;
 import com.ib.client.protobuf.MarketDataTypeRequestProto;
 import com.ib.client.protobuf.MarketDepthRequestProto;
+import com.ib.client.protobuf.NewsArticleRequestProto;
+import com.ib.client.protobuf.NewsBulletinsRequestProto;
+import com.ib.client.protobuf.NewsProvidersRequestProto;
 import com.ib.client.protobuf.OpenOrdersRequestProto;
 import com.ib.client.protobuf.PlaceOrderRequestProto;
 import com.ib.client.protobuf.PositionsMultiRequestProto;
 import com.ib.client.protobuf.PositionsRequestProto;
 import com.ib.client.protobuf.RealTimeBarsRequestProto;
 import com.ib.client.protobuf.TickByTickRequestProto;
+import com.ib.client.protobuf.WshEventDataRequestProto;
+import com.ib.client.protobuf.WshMetaDataRequestProto;
 
 public abstract class EClient {
 
@@ -369,9 +378,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_PROTOBUF_MARKET_DATA = 206;
     protected static final int MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS = 207;
     protected static final int MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA = 208;
+    protected static final int MIN_SERVER_VER_PROTOBUF_NEWS_DATA = 209;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_NEWS_DATA; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();
@@ -411,6 +421,15 @@ public abstract class EClient {
         PROTOBUF_MSG_IDS.put(REQ_HISTORICAL_TICKS, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA);
         PROTOBUF_MSG_IDS.put(REQ_TICK_BY_TICK_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA);
         PROTOBUF_MSG_IDS.put(CANCEL_TICK_BY_TICK_DATA, MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_NEWS_BULLETINS, MIN_SERVER_VER_PROTOBUF_NEWS_DATA);
+        PROTOBUF_MSG_IDS.put(CANCEL_NEWS_BULLETINS, MIN_SERVER_VER_PROTOBUF_NEWS_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_NEWS_ARTICLE, MIN_SERVER_VER_PROTOBUF_NEWS_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_NEWS_PROVIDERS, MIN_SERVER_VER_PROTOBUF_NEWS_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_HISTORICAL_NEWS, MIN_SERVER_VER_PROTOBUF_NEWS_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_WSH_META_DATA, MIN_SERVER_VER_PROTOBUF_NEWS_DATA);
+        PROTOBUF_MSG_IDS.put(CANCEL_WSH_META_DATA, MIN_SERVER_VER_PROTOBUF_NEWS_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_WSH_EVENT_DATA, MIN_SERVER_VER_PROTOBUF_NEWS_DATA);
+        PROTOBUF_MSG_IDS.put(CANCEL_WSH_EVENT_DATA, MIN_SERVER_VER_PROTOBUF_NEWS_DATA);
     }
 
     protected EReaderSignal m_signal;
@@ -3148,6 +3167,11 @@ public abstract class EClient {
     }
 
     public synchronized void reqNewsBulletins( boolean allMsgs) {
+        if (useProtoBuf(REQ_NEWS_BULLETINS)) {
+            reqNewsBulletinsProtoBuf(EClientUtils.createNewsBulletinsRequestProto(allMsgs));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3171,7 +3195,39 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void reqNewsBulletinsProtoBuf(NewsBulletinsRequestProto.NewsBulletinsRequest newsBulletinsRequestProto) {
+        if (newsBulletinsRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send req news bulletins msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_NEWS_BULLETINS + PROTOBUF_MSG_ID);
+
+            // send news bulletins request
+            byte[] byteArray = newsBulletinsRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_CORDER, e.toString());
+            close();
+        }
+    }
+
     public synchronized void cancelNewsBulletins() {
+        if (useProtoBuf(CANCEL_NEWS_BULLETINS)) {
+            cancelNewsBulletinsProtoBuf(EClientUtils.createCancelNewsBulletinsProto());
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3191,6 +3247,33 @@ public abstract class EClient {
         }
         catch( Exception e) {
             error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_CORDER, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void cancelNewsBulletinsProtoBuf(CancelNewsBulletinsProto.CancelNewsBulletins cancelNewsBulletinsProto) {
+        if (cancelNewsBulletinsProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send cancel news bulletins msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_NEWS_BULLETINS + PROTOBUF_MSG_ID);
+
+            // send cancel news bulletins
+            byte[] byteArray = cancelNewsBulletinsProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_CORDER, e.toString());
             close();
         }
     }
@@ -4878,6 +4961,11 @@ public abstract class EClient {
     }
 
     public synchronized void reqNewsProviders() {
+        if (useProtoBuf(REQ_NEWS_PROVIDERS)) {
+            reqNewsProvidersProtoBuf(EClientUtils.createNewsProvidersRequestProto());
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -4902,7 +4990,39 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void reqNewsProvidersProtoBuf(NewsProvidersRequestProto.NewsProvidersRequest newsProvidersRequestProto) {
+        if (newsProvidersRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send req news providers msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_NEWS_PROVIDERS + PROTOBUF_MSG_ID);
+
+            // send news providers request
+            byte[] byteArray = newsProvidersRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQNEWSPROVIDERS, e.toString());
+            close();
+        }
+    }
+
     public synchronized void reqNewsArticle(int requestId, String providerCode, String articleId, List<TagValue> newsArticleOptions) {
+        if (useProtoBuf(REQ_NEWS_ARTICLE)) {
+            reqNewsArticleProtoBuf(EClientUtils.createNewsArticleRequestProto(requestId, providerCode, articleId, newsArticleOptions));
+            return;
+        }
+
         // not connected?
         if (!isConnected()) {
             notConnected();
@@ -4939,8 +5059,45 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void reqNewsArticleProtoBuf(NewsArticleRequestProto.NewsArticleRequest newsArticleRequestProto) {
+        if (newsArticleRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = newsArticleRequestProto.hasReqId() ? newsArticleRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req news article msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_NEWS_ARTICLE + PROTOBUF_MSG_ID);
+
+            // send news article request
+            byte[] byteArray = newsArticleRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQNEWSARTICLE, e.toString());
+            close();
+        }
+    }
+
     public synchronized void reqHistoricalNews( int requestId, int conId, String providerCodes, 
             String startDateTime, String endDateTime, int totalResults, List<TagValue> historicalNewsOptions) {
+
+        if (useProtoBuf(REQ_HISTORICAL_NEWS)) {
+            reqHistoricalNewsProtoBuf(EClientUtils.createHistoricalNewsRequestProto(requestId, conId, providerCodes, startDateTime, endDateTime, totalResults, historicalNewsOptions));
+            return;
+        }
 
         // not connected?
         if (!isConnected()) {
@@ -4977,6 +5134,38 @@ public abstract class EClient {
         }
         catch(IOException e) {
             error(requestId, EClientErrors.FAIL_SEND_REQHISTORICALNEWS, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void reqHistoricalNewsProtoBuf(HistoricalNewsRequestProto.HistoricalNewsRequest historicalNewsRequestProto) {
+        if (historicalNewsRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = historicalNewsRequestProto.hasReqId() ? historicalNewsRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req historical news msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_HISTORICAL_NEWS + PROTOBUF_MSG_ID);
+
+            // send historical news request
+            byte[] byteArray = historicalNewsRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQHISTORICALNEWS, e.toString());
             close();
         }
     }
@@ -5544,6 +5733,11 @@ public abstract class EClient {
     
     
     public synchronized void reqWshMetaData(int reqId) {
+        if (useProtoBuf(REQ_WSH_META_DATA)) {
+            reqWshMetaDataProtoBuf(EClientUtils.createWshMetaDataRequestProto(reqId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -5570,8 +5764,42 @@ public abstract class EClient {
             close();
         }   	
     }
-    
+
+    public synchronized void reqWshMetaDataProtoBuf(WshMetaDataRequestProto.WshMetaDataRequest wshMetaDataRequestProto) {
+        if (wshMetaDataRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = wshMetaDataRequestProto.hasReqId() ? wshMetaDataRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req WSH meta data msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_WSH_META_DATA + PROTOBUF_MSG_ID);
+
+            // send WSH meta data request
+            byte[] byteArray = wshMetaDataRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQ_WSH_META_DATA, e.toString());
+            close();
+        }
+    }
+
     public synchronized void cancelWshMetaData(int reqId) {
+        if (useProtoBuf(CANCEL_WSH_META_DATA)) {
+            cancelWshMetaDataProtoBuf(EClientUtils.createCancelWshMetaDataProto(reqId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -5598,8 +5826,42 @@ public abstract class EClient {
             close();
         }   	
     }
-    
+
+    public synchronized void cancelWshMetaDataProtoBuf(CancelWshMetaDataProto.CancelWshMetaData cancelWshMetaDataProto) {
+        if (cancelWshMetaDataProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelWshMetaDataProto.hasReqId() ? cancelWshMetaDataProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel WSH meta data msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_WSH_META_DATA + PROTOBUF_MSG_ID);
+
+            // send cancel WSH meta data
+            byte[] byteArray = cancelWshMetaDataProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CAN_WSH_META_DATA, e.toString());
+            close();
+        }
+    }
+
     public synchronized void reqWshEventData(int reqId, WshEventData wshEventData) {
+        if (useProtoBuf(REQ_WSH_EVENT_DATA)) {
+            reqWshEventDataProtoBuf(EClientUtils.createWshEventDataRequestProto(reqId, wshEventData));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -5657,8 +5919,42 @@ public abstract class EClient {
             close();
         }   	
     }
-    
+
+    public synchronized void reqWshEventDataProtoBuf(WshEventDataRequestProto.WshEventDataRequest wshEventDataRequestProto) {
+        if (wshEventDataRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = wshEventDataRequestProto.hasReqId() ? wshEventDataRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req WSH event data msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_WSH_EVENT_DATA + PROTOBUF_MSG_ID);
+
+            // send WSH event data request
+            byte[] byteArray = wshEventDataRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQ_WSH_EVENT_DATA, e.toString());
+            close();
+        }
+    }
+
     public synchronized void cancelWshEventData(int reqId) {
+        if (useProtoBuf(CANCEL_WSH_EVENT_DATA)) {
+            cancelWshEventDataProtoBuf(EClientUtils.createCancelWshEventDataProto(reqId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -5685,7 +5981,36 @@ public abstract class EClient {
             close();
         }   	
     }
-    
+
+    public synchronized void cancelWshEventDataProtoBuf(CancelWshEventDataProto.CancelWshEventData cancelWshEventDataProto) {
+        if (cancelWshEventDataProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelWshEventDataProto.hasReqId() ? cancelWshEventDataProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel WSH event data msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_WSH_EVENT_DATA + PROTOBUF_MSG_ID);
+
+            // send cancel WSH event data
+            byte[] byteArray = cancelWshEventDataProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CAN_WSH_EVENT_DATA, e.toString());
+            close();
+        }
+    }
+
     public synchronized void reqUserInfo(int reqId) {
 
         // not connected?

@@ -2310,7 +2310,14 @@ namespace TWSLib
         void EWrapper.historicalTicksBidAskProtoBuf(IBApi.protobuf.HistoricalTicksBidAsk historicalTicksBidAskProto) { }
         void EWrapper.historicalTicksLastProtoBuf(IBApi.protobuf.HistoricalTicksLast historicalTicksLastProto) { }
         void EWrapper.tickByTickDataProtoBuf(IBApi.protobuf.TickByTickData tickByTickDataProto) { }
-
+        void EWrapper.updateNewsBulletinProtoBuf(IBApi.protobuf.NewsBulletin newsBulletinProto) { }
+        void EWrapper.newsArticleProtoBuf(IBApi.protobuf.NewsArticle newsArticleProto) { }
+        void EWrapper.newsProvidersProtoBuf(IBApi.protobuf.NewsProviders newsProvidersProto) { }
+        void EWrapper.historicalNewsProtoBuf(IBApi.protobuf.HistoricalNews historicalNewsProto) { }
+        void EWrapper.historicalNewsEndProtoBuf(IBApi.protobuf.HistoricalNewsEnd historicalNewsEndProto) { }
+        void EWrapper.wshMetaDataProtoBuf(IBApi.protobuf.WshMetaData wshMetaDataProto) { }
+        void EWrapper.wshEventDataProtoBuf(IBApi.protobuf.WshEventData wshEventDataProto) { }
+        void EWrapper.tickNewsProtoBuf(IBApi.protobuf.TickNews tickNewsProto) { }
         #endregion
 
         List<ComboLeg> comboLegs = new List<ComboLeg>();

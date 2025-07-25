@@ -9,6 +9,7 @@
 #include "Execution.h"
 #include "Order.h"
 #include "OrderCancel.h"
+#include "WshEventData.h"
 #include "Order.pb.h"
 #include "CancelOrderRequest.pb.h"
 #include "GlobalCancelRequest.pb.h"
@@ -46,6 +47,16 @@
 #include "CancelHeadTimestamp.pb.h"
 #include "CancelHistogramData.pb.h"
 #include "CancelTickByTick.pb.h"
+#include "NewsBulletinsRequest.pb.h"
+#include "CancelNewsBulletins.pb.h"
+#include "NewsArticleRequest.pb.h"
+#include "NewsProvidersRequest.pb.h"
+#include "HistoricalNewsRequest.pb.h"
+#include "WshMetaDataRequest.pb.h"
+#include "CancelWshMetaData.pb.h"
+#include "WshEventDataRequest.pb.h"
+#include "CancelWshEventData.pb.h"
+
 
 class EClientUtils {
 
@@ -105,6 +116,15 @@ public:
 	static protobuf::CancelHeadTimestamp createCancelHeadTimestampProto(int reqId);
 	static protobuf::CancelHistogramData createCancelHistogramDataProto(int reqId);
 	static protobuf::CancelTickByTick createCancelTickByTickProto(int reqId);
+	static protobuf::NewsBulletinsRequest createNewsBulletinsRequestProto(bool allMessages);
+	static protobuf::CancelNewsBulletins createCancelNewsBulletinsProto();
+	static protobuf::NewsArticleRequest createNewsArticleRequestProto(int reqId, const std::string& providerCode, const std::string& articleId, const TagValueListSPtr newsArticleOptionsList);
+	static protobuf::NewsProvidersRequest createNewsProvidersRequestProto();
+	static protobuf::HistoricalNewsRequest createHistoricalNewsRequestProto(int reqId, int conId, const std::string& providerCodes, const std::string& startDateTime, const std::string& endDateTime, int totalResults, const TagValueListSPtr historicalNewsOptionsList);
+	static protobuf::WshMetaDataRequest createWshMetaDataRequestProto(int reqId);
+	static protobuf::CancelWshMetaData createCancelWshMetaDataProto(int reqId);
+	static protobuf::WshEventDataRequest createWshEventDataRequestProto(int reqId, const WshEventData& wshEventData);
+	static protobuf::CancelWshEventData createCancelWshEventDataProto(int reqId);
 };
 
 #endif

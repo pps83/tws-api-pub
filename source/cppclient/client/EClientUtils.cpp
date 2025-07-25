@@ -746,3 +746,82 @@ protobuf::CancelTickByTick EClientUtils::createCancelTickByTickProto(int reqId) 
     if (Utils::isValidValue(reqId)) cancelTickByTickProto.set_reqid(reqId);
     return cancelTickByTickProto;
 }
+
+protobuf::NewsBulletinsRequest EClientUtils::createNewsBulletinsRequestProto(bool allMessages) {
+    protobuf::NewsBulletinsRequest newsBulletinsRequestProto;
+    if (allMessages) newsBulletinsRequestProto.set_allmessages(allMessages);
+    return newsBulletinsRequestProto;
+}
+
+protobuf::CancelNewsBulletins EClientUtils::createCancelNewsBulletinsProto() {
+    protobuf::CancelNewsBulletins cancelNewsBulletinsProto;
+    return cancelNewsBulletinsProto;
+}
+
+protobuf::NewsArticleRequest EClientUtils::createNewsArticleRequestProto(int reqId, const std::string& providerCode, const std::string& articleId, const TagValueListSPtr newsArticleOptionsList) {
+    protobuf::NewsArticleRequest newsArticleRequestProto;
+    if (Utils::isValidValue(reqId)) newsArticleRequestProto.set_reqid(reqId);
+    if (!Utils::stringIsEmpty(providerCode)) newsArticleRequestProto.set_providercode(providerCode);
+    if (!Utils::stringIsEmpty(articleId)) newsArticleRequestProto.set_articleid(articleId);
+
+    std::map<std::string, std::string> newsArticleOptionsMap = createStringStringMap(newsArticleOptionsList);
+    for (std::pair<std::string, std::string> newsArticleOption : newsArticleOptionsMap) {
+        (*newsArticleRequestProto.mutable_newsarticleoptions())[newsArticleOption.first] = newsArticleOption.second;
+    }
+    return newsArticleRequestProto;
+}
+
+protobuf::NewsProvidersRequest EClientUtils::createNewsProvidersRequestProto() {
+    protobuf::NewsProvidersRequest newsProvidersRequestProto;
+    return newsProvidersRequestProto;
+}
+
+protobuf::HistoricalNewsRequest EClientUtils::createHistoricalNewsRequestProto(int reqId, int conId, const std::string& providerCodes, const std::string& startDateTime, const std::string& endDateTime, int totalResults, const TagValueListSPtr historicalNewsOptionsList) {
+    protobuf::HistoricalNewsRequest historicalNewsRequestProto;
+    if (Utils::isValidValue(reqId)) historicalNewsRequestProto.set_reqid(reqId);
+    if (Utils::isValidValue(conId)) historicalNewsRequestProto.set_conid(conId);
+    if (!Utils::stringIsEmpty(providerCodes)) historicalNewsRequestProto.set_providercodes(providerCodes);
+    if (!Utils::stringIsEmpty(startDateTime)) historicalNewsRequestProto.set_startdatetime(startDateTime);
+    if (!Utils::stringIsEmpty(endDateTime)) historicalNewsRequestProto.set_enddatetime(endDateTime);
+    if (Utils::isValidValue(totalResults)) historicalNewsRequestProto.set_totalresults(totalResults);
+
+    std::map<std::string, std::string> historicalNewsOptionsMap = createStringStringMap(historicalNewsOptionsList);
+    for (std::pair<std::string, std::string> historicalNewsOption : historicalNewsOptionsMap) {
+        (*historicalNewsRequestProto.mutable_historicalnewsoptions())[historicalNewsOption.first] = historicalNewsOption.second;
+    }
+    return historicalNewsRequestProto;
+}
+
+protobuf::WshMetaDataRequest EClientUtils::createWshMetaDataRequestProto(int reqId) {
+    protobuf::WshMetaDataRequest wshMetaDataRequestProto;
+    if (Utils::isValidValue(reqId)) wshMetaDataRequestProto.set_reqid(reqId);
+    return wshMetaDataRequestProto;
+}
+
+protobuf::CancelWshMetaData EClientUtils::createCancelWshMetaDataProto(int reqId) {
+    protobuf::CancelWshMetaData cancelWshMetaDataProto;
+    if (Utils::isValidValue(reqId)) cancelWshMetaDataProto.set_reqid(reqId);
+    return cancelWshMetaDataProto;
+}
+
+protobuf::WshEventDataRequest EClientUtils::createWshEventDataRequestProto(int reqId, const WshEventData& wshEventData) {
+    protobuf::WshEventDataRequest wshEventDataRequestProto;
+    if (Utils::isValidValue(reqId)) wshEventDataRequestProto.set_reqid(reqId);
+
+    if (Utils::isValidValue(wshEventData.conId)) wshEventDataRequestProto.set_conid(wshEventData.conId);
+    if (!Utils::stringIsEmpty(wshEventData.filter)) wshEventDataRequestProto.set_filter(wshEventData.filter);
+    if (wshEventData.fillWatchlist) wshEventDataRequestProto.set_fillwatchlist(wshEventData.fillWatchlist);
+    if (wshEventData.fillPortfolio) wshEventDataRequestProto.set_fillportfolio(wshEventData.fillPortfolio);
+    if (wshEventData.fillCompetitors) wshEventDataRequestProto.set_fillcompetitors(wshEventData.fillCompetitors);
+    if (!Utils::stringIsEmpty(wshEventData.startDate)) wshEventDataRequestProto.set_startdate(wshEventData.startDate);
+    if (!Utils::stringIsEmpty(wshEventData.endDate)) wshEventDataRequestProto.set_enddate(wshEventData.endDate);
+    if (Utils::isValidValue(wshEventData.totalLimit)) wshEventDataRequestProto.set_totallimit(wshEventData.totalLimit);
+    
+    return wshEventDataRequestProto;
+}
+
+protobuf::CancelWshEventData EClientUtils::createCancelWshEventDataProto(int reqId) {
+    protobuf::CancelWshEventData cancelWshEventDataProto;
+    if (Utils::isValidValue(reqId)) cancelWshEventDataProto.set_reqid(reqId);
+    return cancelWshEventDataProto;
+}

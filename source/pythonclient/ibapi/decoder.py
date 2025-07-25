@@ -80,6 +80,14 @@ from ibapi.protobuf.HistoricalTicks_pb2 import HistoricalTicks as HistoricalTick
 from ibapi.protobuf.HistoricalTicksBidAsk_pb2 import HistoricalTicksBidAsk as HistoricalTicksBidAskProto
 from ibapi.protobuf.HistoricalTicksLast_pb2 import HistoricalTicksLast as HistoricalTicksLastProto
 from ibapi.protobuf.TickByTickData_pb2 import TickByTickData as TickByTickDataProto
+from ibapi.protobuf.NewsBulletin_pb2 import NewsBulletin as NewsBulletinProto
+from ibapi.protobuf.NewsArticle_pb2 import NewsArticle as NewsArticleProto
+from ibapi.protobuf.NewsProviders_pb2 import NewsProviders as NewsProvidersProto
+from ibapi.protobuf.HistoricalNews_pb2 import HistoricalNews as HistoricalNewsProto
+from ibapi.protobuf.HistoricalNewsEnd_pb2 import HistoricalNewsEnd as HistoricalNewsEndProto
+from ibapi.protobuf.WshMetaData_pb2 import WshMetaData as WshMetaDataProto
+from ibapi.protobuf.WshEventData_pb2 import WshEventData as WshEventDataProto
+from ibapi.protobuf.TickNews_pb2 import TickNews as TickNewsProto
 
 logger = logging.getLogger(__name__)
 
@@ -1362,6 +1370,21 @@ class Decoder(Object):
             tickerId, timeStamp, providerCode, articleId, headline, extraData
         )
 
+    def processTickNewsMsgProtoBuf(self, protobuf):
+        tickNewsProto = TickNewsProto()
+        tickNewsProto.ParseFromString(protobuf)
+
+        self.wrapper.tickNewsProtoBuf(tickNewsProto)
+
+        reqId = tickNewsProto.reqId if tickNewsProto.HasField('reqId') else NO_VALID_ID
+        timestamp = tickNewsProto.timestamp if tickNewsProto.HasField('timestamp') else 0
+        providerCode = tickNewsProto.providerCode if tickNewsProto.HasField('providerCode') else ""
+        articleId = tickNewsProto.articleId if tickNewsProto.HasField('articleId') else ""
+        headline = tickNewsProto.headline if tickNewsProto.HasField('headline') else ""
+        extraData = tickNewsProto.extraData if tickNewsProto.HasField('extraData') else ""
+
+        self.wrapper.tickNews(reqId, timestamp, providerCode, articleId, headline, extraData)
+
     def processNewsProviders(self, fields):
         newsProviders = []
         nNewsProviders = decode(int, fields)
@@ -1374,10 +1397,38 @@ class Decoder(Object):
 
         self.wrapper.newsProviders(newsProviders)
 
+    def processNewsProvidersMsgProtoBuf(self, protobuf):
+        newsProvidersProto = NewsProvidersProto()
+        newsProvidersProto.ParseFromString(protobuf)
+
+        self.wrapper.newsProvidersProtoBuf(newsProvidersProto)
+
+        newsProviders = []
+        if newsProvidersProto.newsProviders:
+            for newsProviderProto in newsProvidersProto.newsProviders:
+                newsProvider = NewsProvider()
+                newsProvider.code = newsProviderProto.providerCode if newsProviderProto.HasField('providerCode') else ""
+                newsProvider.name = newsProviderProto.providerName if newsProviderProto.HasField('providerName') else ""
+                newsProviders.append(newsProvider)
+
+        self.wrapper.newsProviders(newsProviders)
+
     def processNewsArticle(self, fields):
         reqId = decode(int, fields)
         articleType = decode(int, fields)
         articleText = decode(str, fields)
+        self.wrapper.newsArticle(reqId, articleType, articleText)
+
+    def processNewsArticleMsgProtoBuf(self, protobuf):
+        newsArticleProto = NewsArticleProto()
+        newsArticleProto.ParseFromString(protobuf)
+
+        self.wrapper.newsArticleProtoBuf(newsArticleProto)
+
+        reqId = newsArticleProto.reqId if newsArticleProto.HasField('reqId') else NO_VALID_ID
+        articleType = newsArticleProto.articleType if newsArticleProto.HasField('articleType') else 0
+        articleText = newsArticleProto.articleText if newsArticleProto.HasField('articleText') else ""
+
         self.wrapper.newsArticle(reqId, articleType, articleText)
 
     def processHistoricalNews(self, fields):
@@ -1388,9 +1439,34 @@ class Decoder(Object):
         headline = decode(str, fields)
         self.wrapper.historicalNews(requestId, time, providerCode, articleId, headline)
 
+    def processHistoricalNewsMsgProtoBuf(self, protobuf):
+        historicalNewsProto = HistoricalNewsProto()
+        historicalNewsProto.ParseFromString(protobuf)
+
+        self.wrapper.historicalNewsProtoBuf(historicalNewsProto)
+
+        reqId = historicalNewsProto.reqId if historicalNewsProto.HasField('reqId') else NO_VALID_ID
+        time = historicalNewsProto.time if historicalNewsProto.HasField('time') else ""
+        providerCode = historicalNewsProto.providerCode if historicalNewsProto.HasField('providerCode') else ""
+        articleId = historicalNewsProto.articleId if historicalNewsProto.HasField('articleId') else ""
+        headline = historicalNewsProto.headline if historicalNewsProto.HasField('headline') else ""
+
+        self.wrapper.historicalNews(reqId, time, providerCode, articleId, headline)
+
     def processHistoricalNewsEnd(self, fields):
         reqId = decode(int, fields)
         hasMore = decode(bool, fields)
+        self.wrapper.historicalNewsEnd(reqId, hasMore)
+
+    def processHistoricalNewsEndMsgProtoBuf(self, protobuf):
+        historicalNewsEndProto = HistoricalNewsEndProto()
+        historicalNewsEndProto.ParseFromString(protobuf)
+
+        self.wrapper.historicalNewsEndProtoBuf(historicalNewsEndProto)
+
+        reqId = historicalNewsEndProto.reqId if historicalNewsEndProto.HasField('reqId') else NO_VALID_ID
+        hasMore = historicalNewsEndProto.hasMore if historicalNewsEndProto.HasField('hasMore') else False
+
         self.wrapper.historicalNewsEnd(reqId, hasMore)
 
     def processHistogramData(self, fields):
@@ -1914,9 +1990,31 @@ class Decoder(Object):
 
         self.wrapper.wshMetaData(reqId, dataJson)
 
+    def processWshMetaDataMsgProtoBuf(self, protobuf):
+        wshMetaDataProto = WshMetaDataProto()
+        wshMetaDataProto.ParseFromString(protobuf)
+
+        self.wrapper.wshMetaDataProtoBuf(wshMetaDataProto)
+
+        reqId = wshMetaDataProto.reqId if wshMetaDataProto.HasField('reqId') else NO_VALID_ID
+        dataJson = wshMetaDataProto.dataJson if wshMetaDataProto.HasField('dataJson') else ""
+
+        self.wrapper.wshMetaData(reqId, dataJson)
+
     def processWshEventDataMsg(self, fields):
         reqId = decode(int, fields)
         dataJson = decode(str, fields)
+
+        self.wrapper.wshEventData(reqId, dataJson)
+
+    def processWshEventDataMsgProtoBuf(self, protobuf):
+        wshEventDataProto = WshEventDataProto()
+        wshEventDataProto.ParseFromString(protobuf)
+
+        self.wrapper.wshEventDataProtoBuf(wshEventDataProto)
+
+        reqId = wshEventDataProto.reqId if wshEventDataProto.HasField('reqId') else NO_VALID_ID
+        dataJson = wshEventDataProto.dataJson if wshEventDataProto.HasField('dataJson') else ""
 
         self.wrapper.wshEventData(reqId, dataJson)
 
@@ -2127,6 +2225,19 @@ class Decoder(Object):
         reqId = accountUpdateMultiEndProto.reqId if accountUpdateMultiEndProto.HasField('reqId') else NO_VALID_ID
 
         self.wrapper.accountUpdateMultiEnd(reqId)
+
+    def processNewsBulletinMsgProtoBuf(self, protobuf):
+        newsBulletinProto = NewsBulletinProto()
+        newsBulletinProto.ParseFromString(protobuf)
+
+        self.wrapper.updateNewsBulletinProtoBuf(newsBulletinProto)
+
+        msgId = newsBulletinProto.newsMsgId if newsBulletinProto.HasField('newsMsgId') else 0
+        msgType = newsBulletinProto.newsMsgType if newsBulletinProto.HasField('newsMsgType') else 0
+        message = newsBulletinProto.newsMessage if newsBulletinProto.HasField('newsMessage') else ""
+        originExch = newsBulletinProto.originatingExch if newsBulletinProto.HasField('originatingExch') else ""
+
+        self.wrapper.updateNewsBulletin(msgId, msgType, message, originExch)
 
     ######################################################################
 
@@ -2397,4 +2508,12 @@ class Decoder(Object):
         IN.HISTORICAL_TICKS_BID_ASK: HandleInfo(proc=processHistoricalTicksBidAskMsgProtoBuf),
         IN.HISTORICAL_TICKS_LAST: HandleInfo(proc=processHistoricalTicksLastMsgProtoBuf),
         IN.TICK_BY_TICK: HandleInfo(proc=processTickByTickMsgProtoBuf),
+        IN.NEWS_BULLETINS: HandleInfo(proc=processNewsBulletinMsgProtoBuf),
+        IN.NEWS_ARTICLE: HandleInfo(proc=processNewsArticleMsgProtoBuf),
+        IN.NEWS_PROVIDERS: HandleInfo(proc=processNewsProvidersMsgProtoBuf),
+        IN.HISTORICAL_NEWS: HandleInfo(proc=processHistoricalNewsMsgProtoBuf),
+        IN.HISTORICAL_NEWS_END: HandleInfo(proc=processHistoricalNewsEndMsgProtoBuf),
+        IN.WSH_META_DATA: HandleInfo(proc=processWshMetaDataMsgProtoBuf),
+        IN.WSH_EVENT_DATA: HandleInfo(proc=processWshEventDataMsgProtoBuf),
+        IN.TICK_NEWS: HandleInfo(proc=processTickNewsMsgProtoBuf),
     }

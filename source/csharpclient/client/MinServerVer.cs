@@ -161,5 +161,6 @@ namespace IBApi
         public const int MIN_SERVER_VER_PROTOBUF_MARKET_DATA = 206;
         public const int MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS = 207;
         public const int MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA = 208;
+        public const int MIN_SERVER_VER_PROTOBUF_NEWS_DATA = 209;
     }
 }

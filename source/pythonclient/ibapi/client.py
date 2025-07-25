@@ -172,6 +172,8 @@ from ibapi.client_utils import createPositionsMultiRequestProto, createCancelPos
 from ibapi.client_utils import createHistoricalDataRequestProto, createCancelHistoricalDataProto, createRealTimeBarsRequestProto, createCancelRealTimeBarsProto
 from ibapi.client_utils import createHeadTimestampRequestProto, createCancelHeadTimestampProto, createHistogramDataRequestProto, createCancelHistogramDataProto
 from ibapi.client_utils import createHistoricalTicksRequestProto, createTickByTickRequestProto, createCancelTickByTickProto
+from ibapi.client_utils import createNewsBulletinsRequestProto, createCancelNewsBulletinsProto, createNewsArticleRequestProto, createNewsProvidersRequestProto
+from ibapi.client_utils import createHistoricalNewsRequestProto, createWshMetaDataRequestProto, createCancelWshMetaDataProto, createWshEventDataRequestProto, createCancelWshEventDataProto
 
 from ibapi.protobuf.ComboLeg_pb2 import ComboLeg as ComboLegProto
 from ibapi.protobuf.ExecutionFilter_pb2 import ExecutionFilter as ExecutionFilterProto
@@ -210,6 +212,15 @@ from ibapi.protobuf.CancelRealTimeBars_pb2 import CancelRealTimeBars as CancelRe
 from ibapi.protobuf.CancelHeadTimestamp_pb2 import CancelHeadTimestamp as CancelHeadTimestampProto
 from ibapi.protobuf.CancelHistogramData_pb2 import CancelHistogramData as CancelHistogramDataProto
 from ibapi.protobuf.CancelTickByTick_pb2 import CancelTickByTick as CancelTickByTickProto
+from ibapi.protobuf.NewsBulletinsRequest_pb2 import NewsBulletinsRequest as NewsBulletinsRequestProto
+from ibapi.protobuf.CancelNewsBulletins_pb2 import CancelNewsBulletins as CancelNewsBulletinsProto
+from ibapi.protobuf.NewsArticleRequest_pb2 import NewsArticleRequest as NewsArticleRequestProto
+from ibapi.protobuf.NewsProvidersRequest_pb2 import NewsProvidersRequest as NewsProvidersRequestProto
+from ibapi.protobuf.HistoricalNewsRequest_pb2 import HistoricalNewsRequest as HistoricalNewsRequestProto
+from ibapi.protobuf.WshMetaDataRequest_pb2 import WshMetaDataRequest as WshMetaDataRequestProto
+from ibapi.protobuf.CancelWshMetaData_pb2 import CancelWshMetaData as CancelWshMetaDataProto
+from ibapi.protobuf.WshEventDataRequest_pb2 import WshEventDataRequest as WshEventDataRequestProto
+from ibapi.protobuf.CancelWshEventData_pb2 import CancelWshEventData as CancelWshEventDataProto
 
 # TODO: use pylint
 
@@ -4029,6 +4040,10 @@ class EClient(object):
         the currencyent day and any new ones. If set to FALSE, will only
         return new bulletins."""
 
+        if self.useProtoBuf(OUT.REQ_NEWS_BULLETINS):
+            self.reqNewsBulletinsProtoBuf(createNewsBulletinsRequestProto(allMsgs))
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -4047,8 +4062,31 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_CORDER.code(), FAIL_SEND_CORDER.msg() + str(ex))
             return
 
+    def reqNewsBulletinsProtoBuf(self, newsBulletinsRequestProto: NewsBulletinsRequestProto):
+        if newsBulletinsRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = newsBulletinsRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_NEWS_BULLETINS + PROTOBUF_MSG_ID, serializedString)
+
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_CORDER.code(), FAIL_SEND_CORDER.msg() + str(ex))
+            return
+
     def cancelNewsBulletins(self):
         """Call this function to stop receiving news bulletins."""
+
+        if self.useProtoBuf(OUT.CANCEL_NEWS_BULLETINS):
+            self.cancelNewsBulletinsProtoBuf(createCancelNewsBulletinsProto())
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -4061,6 +4099,25 @@ class EClient(object):
 
             msg = make_field(VERSION)
             self.sendMsg(OUT.CANCEL_NEWS_BULLETINS, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_CORDER.code(), FAIL_SEND_CORDER.msg() + str(ex))
+            return
+
+    def cancelNewsBulletinsProtoBuf(self, cancelNewsBulletinsProto: CancelNewsBulletinsProto):
+        if cancelNewsBulletinsProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = cancelNewsBulletinsProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.CANCEL_NEWS_BULLETINS + PROTOBUF_MSG_ID, serializedString)
+
         except Exception as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_CORDER.code(), FAIL_SEND_CORDER.msg() + str(ex))
             return
@@ -5290,6 +5347,10 @@ class EClient(object):
     #########################################################################
 
     def reqNewsProviders(self):
+        if self.useProtoBuf(OUT.REQ_NEWS_PROVIDERS):
+            self.reqNewsProvidersProtoBuf(createNewsProvidersRequestProto())
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -5311,6 +5372,25 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQNEWSPROVIDERS.code(), FAIL_SEND_REQNEWSPROVIDERS.msg() + str(ex))
             return
 
+    def reqNewsProvidersProtoBuf(self, newsProvidersRequestProto: NewsProvidersRequestProto):
+        if newsProvidersRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = newsProvidersRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_NEWS_PROVIDERS + PROTOBUF_MSG_ID, serializedString)
+
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQNEWSPROVIDERS.code(), FAIL_SEND_REQNEWSPROVIDERS.msg() + str(ex))
+            return
+
     def reqNewsArticle(
         self,
         reqId: int,
@@ -5318,6 +5398,10 @@ class EClient(object):
         articleId: str,
         newsArticleOptions: TagValueList,
     ):
+        if self.useProtoBuf(OUT.REQ_NEWS_ARTICLE):
+            self.reqNewsArticleProtoBuf(createNewsArticleRequestProto(reqId, providerCode, articleId, newsArticleOptions))
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -5362,6 +5446,30 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQNEWSARTICLE.code(), FAIL_SEND_REQNEWSARTICLE.msg() + str(ex))
             return
 
+    def reqNewsArticleProtoBuf(self, newsArticleRequestProto: NewsArticleRequestProto):
+        if newsArticleRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = newsArticleRequestProto.reqId if newsArticleRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = newsArticleRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_NEWS_ARTICLE + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQNEWSARTICLE.code(), FAIL_SEND_REQNEWSARTICLE.msg() + str(ex))
+            return
+
     def reqHistoricalNews(
         self,
         reqId: int,
@@ -5372,6 +5480,10 @@ class EClient(object):
         totalResults: int,
         historicalNewsOptions: TagValueList,
     ):
+        if self.useProtoBuf(OUT.REQ_HISTORICAL_NEWS):
+            self.reqHistoricalNewsProtoBuf(createHistoricalNewsRequestProto(reqId, conId, providerCodes, startDateTime, endDateTime, totalResults, historicalNewsOptions))
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -5417,6 +5529,30 @@ class EClient(object):
             return
         except Exception as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQHISTORICALNEWS.code(), FAIL_SEND_REQHISTORICALNEWS.msg() + str(ex))
+            return
+
+    def reqHistoricalNewsProtoBuf(self, historicalNewsRequestProto: HistoricalNewsRequestProto):
+        if historicalNewsRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = historicalNewsRequestProto.reqId if historicalNewsRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = historicalNewsRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_HISTORICAL_NEWS + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQHISTORICALNEWS.code(), FAIL_SEND_REQHISTORICALNEWS.msg() + str(ex))
             return
 
     #########################################################################
@@ -5897,6 +6033,10 @@ class EClient(object):
             return
 
     def reqWshMetaData(self, reqId: int):
+        if self.useProtoBuf(OUT.REQ_WSH_META_DATA):
+            self.reqWshMetaDataProtoBuf(createWshMetaDataRequestProto(reqId))
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -5923,7 +6063,35 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQ_WSH_META_DATA.code(), FAIL_SEND_REQ_WSH_META_DATA.msg() + str(ex))
             return
 
+    def reqWshMetaDataProtoBuf(self, wshMetaDataRequestProto: WshMetaDataRequestProto):
+        if wshMetaDataRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = wshMetaDataRequestProto.reqId if wshMetaDataRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = wshMetaDataRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_WSH_META_DATA + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQ_WSH_META_DATA.code(), FAIL_SEND_REQ_WSH_META_DATA.msg() + str(ex))
+            return
+
     def cancelWshMetaData(self, reqId: int):
+        if self.useProtoBuf(OUT.CANCEL_WSH_META_DATA):
+            self.cancelWshMetaDataProtoBuf(createCancelWshMetaDataProto(reqId))
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -5946,11 +6114,36 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CAN_WSH_META_DATA.code(), FAIL_SEND_CAN_WSH_META_DATA.msg() + str(ex))
             return
 
+    def cancelWshMetaDataProtoBuf(self, cancelWshMetaDataProto: CancelWshMetaDataProto):
+        if cancelWshMetaDataProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = cancelWshMetaDataProto.reqId if cancelWshMetaDataProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = cancelWshMetaDataProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.CANCEL_WSH_META_DATA + PROTOBUF_MSG_ID, serializedString)
+
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CAN_WSH_META_DATA.code(), FAIL_SEND_CAN_WSH_META_DATA.msg() + str(ex))
+            return
+
     def reqWshEventData(
         self,
         reqId: int,
         wshEventData: WshEventData
     ):
+        if self.useProtoBuf(OUT.REQ_WSH_EVENT_DATA):
+            self.reqWshEventDataProtoBuf(createWshEventDataRequestProto(reqId, wshEventData))
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -6023,7 +6216,35 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQ_WSH_EVENT_DATA.code(), FAIL_SEND_REQ_WSH_EVENT_DATA.msg() + str(ex))
             return
 
+    def reqWshEventDataProtoBuf(self, wshEventDataRequestProto: WshEventDataRequestProto):
+        if wshEventDataRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = wshEventDataRequestProto.reqId if wshEventDataRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = wshEventDataRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_WSH_EVENT_DATA + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQ_WSH_EVENT_DATA.code(), FAIL_SEND_REQ_WSH_EVENT_DATA.msg() + str(ex))
+            return
+
     def cancelWshEventData(self, reqId: int):
+        if self.useProtoBuf(OUT.CANCEL_WSH_EVENT_DATA):
+            self.cancelWshEventDataProtoBuf(createCancelWshEventDataProto(reqId))
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -6042,6 +6263,27 @@ class EClient(object):
         try:
             msg = make_field(reqId)
             self.sendMsg(OUT.CANCEL_WSH_EVENT_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CAN_WSH_EVENT_DATA.code(), FAIL_SEND_CAN_WSH_EVENT_DATA.msg() + str(ex))
+            return
+
+    def cancelWshEventDataProtoBuf(self, cancelWshEventDataProto: CancelWshEventDataProto):
+        if cancelWshEventDataProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = cancelWshEventDataProto.reqId if cancelWshEventDataProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = cancelWshEventDataProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.CANCEL_WSH_EVENT_DATA + PROTOBUF_MSG_ID, serializedString)
+
         except Exception as ex:
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CAN_WSH_EVENT_DATA.code(), FAIL_SEND_CAN_WSH_EVENT_DATA.msg() + str(ex))
             return

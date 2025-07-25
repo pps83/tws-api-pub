@@ -1020,5 +1020,13 @@ namespace IBApi
         void historicalTicksBidAskProtoBuf(protobuf.HistoricalTicksBidAsk historicalTicksBidAskProto);
         void historicalTicksLastProtoBuf(protobuf.HistoricalTicksLast historicalTicksLastProto);
         void tickByTickDataProtoBuf(protobuf.TickByTickData tickByTickDataProto);
+        void updateNewsBulletinProtoBuf(protobuf.NewsBulletin newsBulletinProto);
+        void newsArticleProtoBuf(protobuf.NewsArticle newsArticleProto);
+        void newsProvidersProtoBuf(protobuf.NewsProviders newsProvidersProto);
+        void historicalNewsProtoBuf(protobuf.HistoricalNews historicalNewsProto);
+        void historicalNewsEndProtoBuf(protobuf.HistoricalNewsEnd historicalNewsEndProto);
+        void wshMetaDataProtoBuf(protobuf.WshMetaData wshMetaDataProto);
+        void wshEventDataProtoBuf(protobuf.WshEventData wshEventDataProto);
+        void tickNewsProtoBuf(protobuf.TickNews tickNewsProto);
     }
 }
