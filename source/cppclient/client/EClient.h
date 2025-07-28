@@ -61,6 +61,15 @@
 #include "CancelWshMetaData.pb.h"
 #include "WshEventDataRequest.pb.h"
 #include "CancelWshEventData.pb.h"
+#include "ScannerParametersRequest.pb.h"
+#include "ScannerSubscriptionRequest.pb.h"
+#include "CancelScannerSubscription.pb.h"
+#include "FundamentalsDataRequest.pb.h"
+#include "CancelFundamentalsData.pb.h"
+#include "PnLRequest.pb.h"
+#include "CancelPnL.pb.h"
+#include "PnLSingleRequest.pb.h"
+#include "CancelPnLSingle.pb.h"
 
 
 namespace ibapi {
@@ -290,7 +299,16 @@ const std::map<int, int> PROTOBUF_MSG_IDS = {
 	{REQ_WSH_META_DATA, MIN_SERVER_VER_PROTOBUF_NEWS_DATA},
 	{CANCEL_WSH_META_DATA, MIN_SERVER_VER_PROTOBUF_NEWS_DATA},
 	{REQ_WSH_EVENT_DATA, MIN_SERVER_VER_PROTOBUF_NEWS_DATA},
-	{CANCEL_WSH_EVENT_DATA, MIN_SERVER_VER_PROTOBUF_NEWS_DATA}
+	{CANCEL_WSH_EVENT_DATA, MIN_SERVER_VER_PROTOBUF_NEWS_DATA},
+    {REQ_SCANNER_PARAMETERS, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
+    {REQ_SCANNER_SUBSCRIPTION, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
+    {CANCEL_SCANNER_SUBSCRIPTION, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
+    {REQ_FUNDAMENTAL_DATA, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
+    {CANCEL_FUNDAMENTAL_DATA, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
+    {REQ_PNL, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
+    {CANCEL_PNL, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
+    {REQ_PNL_SINGLE, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
+    {CANCEL_PNL_SINGLE, MIN_SERVER_VER_PROTOBUF_SCAN_DATA}
 };
 
 } // namespace client_constants
@@ -510,6 +528,15 @@ public:
 	void cancelWshMetaDataProtoBuf(const protobuf::CancelWshMetaData& cancelWshMetaDataProto);
 	void reqWshEventDataProtoBuf(const protobuf::WshEventDataRequest& wshEventDataRequestProto);
 	void cancelWshEventDataProtoBuf(const protobuf::CancelWshEventData& cancelWshEventDataProto);
+	void reqScannerParametersProtoBuf(const protobuf::ScannerParametersRequest& scannerParametersRequestProto);
+	void reqScannerSubscriptionProtoBuf(const protobuf::ScannerSubscriptionRequest& scannerSubscriptionRequestProto);
+	void cancelScannerSubscriptionProtoBuf(const protobuf::CancelScannerSubscription& cancelScannerSubscriptionProto);
+	void reqFundamentalsDataProtoBuf(const protobuf::FundamentalsDataRequest& fundamentalsDataRequestProto);
+	void cancelFundamentalsDataProtoBuf(const protobuf::CancelFundamentalsData& cancelFundamentalsDataProto);
+	void reqPnLProtoBuf(const protobuf::PnLRequest& pnlRequestProto);
+	void cancelPnLProtoBuf(const protobuf::CancelPnL& cancelPnLProto);
+	void reqPnLSingleProtoBuf(const protobuf::PnLSingleRequest& pnlSingleRequestProto);
+	void cancelPnLSingleProtoBuf(const protobuf::CancelPnLSingle& cancelPnLSingleProto);
 
 private:
 

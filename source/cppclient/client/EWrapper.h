@@ -77,6 +77,11 @@
 #include "WshMetaData.pb.h"
 #include "WshEventData.pb.h"
 #include "TickNews.pb.h"
+#include "ScannerParameters.pb.h"
+#include "ScannerData.pb.h"
+#include "FundamentalsData.pb.h"
+#include "PnL.pb.h"
+#include "PnLSingle.pb.h"
 
 
 enum TickType { BID_SIZE, BID, ASK, ASK_SIZE, LAST, LAST_SIZE,

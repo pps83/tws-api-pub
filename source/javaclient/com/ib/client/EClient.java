@@ -18,6 +18,7 @@ import com.ib.client.protobuf.AllOpenOrdersRequestProto;
 import com.ib.client.protobuf.AutoOpenOrdersRequestProto;
 import com.ib.client.protobuf.CancelAccountSummaryProto;
 import com.ib.client.protobuf.CancelAccountUpdatesMultiProto;
+import com.ib.client.protobuf.CancelFundamentalsDataProto;
 import com.ib.client.protobuf.CancelHeadTimestampProto;
 import com.ib.client.protobuf.CancelHistogramDataProto;
 import com.ib.client.protobuf.CancelHistoricalDataProto;
@@ -25,15 +26,19 @@ import com.ib.client.protobuf.CancelMarketDataProto;
 import com.ib.client.protobuf.CancelMarketDepthProto;
 import com.ib.client.protobuf.CancelNewsBulletinsProto;
 import com.ib.client.protobuf.CancelOrderRequestProto;
+import com.ib.client.protobuf.CancelPnLProto;
+import com.ib.client.protobuf.CancelPnLSingleProto;
 import com.ib.client.protobuf.CancelPositionsMultiProto;
 import com.ib.client.protobuf.CancelPositionsProto;
 import com.ib.client.protobuf.CancelRealTimeBarsProto;
+import com.ib.client.protobuf.CancelScannerSubscriptionProto;
 import com.ib.client.protobuf.CancelTickByTickProto;
 import com.ib.client.protobuf.CancelWshEventDataProto;
 import com.ib.client.protobuf.CancelWshMetaDataProto;
 import com.ib.client.protobuf.CompletedOrdersRequestProto;
 import com.ib.client.protobuf.ContractDataRequestProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
+import com.ib.client.protobuf.FundamentalsDataRequestProto;
 import com.ib.client.protobuf.GlobalCancelRequestProto;
 import com.ib.client.protobuf.HeadTimestampRequestProto;
 import com.ib.client.protobuf.HistogramDataRequestProto;
@@ -49,9 +54,13 @@ import com.ib.client.protobuf.NewsBulletinsRequestProto;
 import com.ib.client.protobuf.NewsProvidersRequestProto;
 import com.ib.client.protobuf.OpenOrdersRequestProto;
 import com.ib.client.protobuf.PlaceOrderRequestProto;
+import com.ib.client.protobuf.PnLRequestProto;
+import com.ib.client.protobuf.PnLSingleRequestProto;
 import com.ib.client.protobuf.PositionsMultiRequestProto;
 import com.ib.client.protobuf.PositionsRequestProto;
 import com.ib.client.protobuf.RealTimeBarsRequestProto;
+import com.ib.client.protobuf.ScannerParametersRequestProto;
+import com.ib.client.protobuf.ScannerSubscriptionRequestProto;
 import com.ib.client.protobuf.TickByTickRequestProto;
 import com.ib.client.protobuf.WshEventDataRequestProto;
 import com.ib.client.protobuf.WshMetaDataRequestProto;
@@ -379,9 +388,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_PROTOBUF_ACCOUNTS_POSITIONS = 207;
     protected static final int MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA = 208;
     protected static final int MIN_SERVER_VER_PROTOBUF_NEWS_DATA = 209;
+    protected static final int MIN_SERVER_VER_PROTOBUF_SCAN_DATA = 210;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_NEWS_DATA; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_SCAN_DATA; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();
@@ -430,6 +440,15 @@ public abstract class EClient {
         PROTOBUF_MSG_IDS.put(CANCEL_WSH_META_DATA, MIN_SERVER_VER_PROTOBUF_NEWS_DATA);
         PROTOBUF_MSG_IDS.put(REQ_WSH_EVENT_DATA, MIN_SERVER_VER_PROTOBUF_NEWS_DATA);
         PROTOBUF_MSG_IDS.put(CANCEL_WSH_EVENT_DATA, MIN_SERVER_VER_PROTOBUF_NEWS_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_SCANNER_PARAMETERS, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_SCANNER_SUBSCRIPTION, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
+        PROTOBUF_MSG_IDS.put(CANCEL_SCANNER_SUBSCRIPTION, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_FUNDAMENTAL_DATA, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
+        PROTOBUF_MSG_IDS.put(CANCEL_FUNDAMENTAL_DATA, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_PNL, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
+        PROTOBUF_MSG_IDS.put(CANCEL_PNL, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_PNL_SINGLE, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
+        PROTOBUF_MSG_IDS.put(CANCEL_PNL_SINGLE, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
     }
 
     protected EReaderSignal m_signal;
@@ -556,6 +575,11 @@ public abstract class EClient {
     }
 
     public synchronized void cancelScannerSubscription( int tickerId) {
+        if (useProtoBuf(CANCEL_SCANNER_SUBSCRIPTION)) {
+            cancelScannerSubscriptionProtoBuf(EClientUtils.createCancelScannerSubscriptionProto(tickerId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -586,7 +610,41 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void cancelScannerSubscriptionProtoBuf(CancelScannerSubscriptionProto.CancelScannerSubscription cancelScannerSubscriptionProto) {
+        if (cancelScannerSubscriptionProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelScannerSubscriptionProto.hasReqId() ? cancelScannerSubscriptionProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel scanner subscription msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_SCANNER_SUBSCRIPTION + PROTOBUF_MSG_ID);
+
+            // send cancel scanner subscription
+            byte[] byteArray = cancelScannerSubscriptionProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANSCANNER, e.toString());
+            close();
+        }
+    }
+
     public synchronized void reqScannerParameters() {
+        if (useProtoBuf(REQ_SCANNER_PARAMETERS)) {
+            reqScannerParametersProtoBuf(EClientUtils.createScannerParametersRequestProto());
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -616,10 +674,43 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void reqScannerParametersProtoBuf(ScannerParametersRequestProto.ScannerParametersRequest scannerParametersRequestProto) {
+        if (scannerParametersRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send req scanner parameters msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_SCANNER_PARAMETERS + PROTOBUF_MSG_ID);
+
+            // send scanner parameters request
+            byte[] byteArray = scannerParametersRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQSCANNERPARAMETERS, e.toString());
+            close();
+        }
+    }
+
     public synchronized void reqScannerSubscription(int tickerId, 
             ScannerSubscription subscription, 
             List<TagValue> scannerSubscriptionOptions, 
             List<TagValue> scannerSubscriptionFilterOptions) {
+        
+        if (useProtoBuf(REQ_SCANNER_SUBSCRIPTION)) {
+            reqScannerSubscriptionProtoBuf(EClientUtils.createScannerSubscriptionRequestProto(tickerId, subscription, scannerSubscriptionOptions, scannerSubscriptionFilterOptions));
+            return;
+        }
+
         // not connected?
         if (!isConnected()) {
             notConnected();
@@ -697,6 +788,38 @@ public abstract class EClient {
         }
         catch(Exception e) {
             error(tickerId, EClientErrors.FAIL_SEND_REQSCANNER, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void reqScannerSubscriptionProtoBuf(ScannerSubscriptionRequestProto.ScannerSubscriptionRequest scannerSubscriptionRequestProto) {
+        if (scannerSubscriptionRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = scannerSubscriptionRequestProto.hasReqId() ? scannerSubscriptionRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req scanner subscription msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_SCANNER_SUBSCRIPTION + PROTOBUF_MSG_ID);
+
+            // send scanner subscription request
+            byte[] byteArray = scannerSubscriptionRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQSCANNER, e.toString());
             close();
         }
     }
@@ -3572,6 +3695,12 @@ public abstract class EClient {
     public synchronized void reqFundamentalData(int reqId, Contract contract, String reportType,
             //reserved for future use, must be blank
             List<TagValue> fundamentalDataOptions) {
+
+        if (useProtoBuf(REQ_FUNDAMENTAL_DATA)) {
+            reqFundamentalsDataProtoBuf(EClientUtils.createFundamentalsDataRequestProto(reqId, contract, reportType, fundamentalDataOptions));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3631,7 +3760,44 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void reqFundamentalsDataProtoBuf(FundamentalsDataRequestProto.FundamentalsDataRequest fundamentalsDataRequestProto) {
+        if (fundamentalsDataRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = fundamentalsDataRequestProto.hasReqId() ? fundamentalsDataRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req fundamental data msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_FUNDAMENTAL_DATA + PROTOBUF_MSG_ID);
+
+            // send fundamental data request
+            byte[] byteArray = fundamentalsDataRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQFUNDDATA, e.toString());
+            close();
+        }
+    }
+
     public synchronized void cancelFundamentalData(int reqId) {
+        if (useProtoBuf(CANCEL_FUNDAMENTAL_DATA)) {
+            cancelFundamentalsDataProtoBuf(EClientUtils.createCancelFundamentalsDataProto(reqId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3658,6 +3824,35 @@ public abstract class EClient {
        }
         catch( Exception e) {
             error( reqId, EClientErrors.FAIL_SEND_CANFUNDDATA, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void cancelFundamentalsDataProtoBuf(CancelFundamentalsDataProto.CancelFundamentalsData cancelFundamentalsDataProto) {
+        if (cancelFundamentalsDataProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelFundamentalsDataProto.hasReqId() ? cancelFundamentalsDataProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel fundamental data msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_FUNDAMENTAL_DATA + PROTOBUF_MSG_ID);
+
+            // send cancel fundamental data
+            byte[] byteArray = cancelFundamentalsDataProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANFUNDDATA, e.toString());
             close();
         }
     }
@@ -5332,6 +5527,11 @@ public abstract class EClient {
     }
     
     public synchronized void reqPnL(int reqId, String account, String modelCode) {
+        if (useProtoBuf(REQ_PNL)) {
+            reqPnLProtoBuf(EClientUtils.createPnLRequestProto(reqId, account, modelCode));
+            return;
+        }
+
         if( !isConnected()) {
             notConnected();
             return;
@@ -5361,8 +5561,45 @@ public abstract class EClient {
             close();
         }
     }
-    
+
+    public synchronized void reqPnLProtoBuf(PnLRequestProto.PnLRequest pnlRequestProto) {
+        if (pnlRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = pnlRequestProto.hasReqId() ? pnlRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req pnl msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_PNL + PROTOBUF_MSG_ID);
+
+            // send pnl request
+            byte[] byteArray = pnlRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQPNL, e.toString());
+            close();
+        }
+    }
+
     public synchronized void cancelPnL(int reqId) {
+        if (useProtoBuf(CANCEL_PNL)) {
+            cancelPnLProtoBuf(EClientUtils.createCancelPnLProto(reqId));
+            return;
+        }
+
         if( !isConnected()) {
             notConnected();
             return;
@@ -5388,7 +5625,41 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void cancelPnLProtoBuf(CancelPnLProto.CancelPnL cancelPnLProto) {
+        if (cancelPnLProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelPnLProto.hasReqId() ? cancelPnLProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel pnl msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_PNL + PROTOBUF_MSG_ID);
+
+            // send cancel pnl
+            byte[] byteArray = cancelPnLProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANCELPNL, e.toString());
+            close();
+        }
+    }
+
     public synchronized void reqPnLSingle(int reqId, String account, String modelCode, int conId) {
+        if (useProtoBuf(REQ_PNL_SINGLE)) {
+            reqPnLSingleProtoBuf(EClientUtils.createPnLSingleRequestProto(reqId, account, modelCode, conId));
+            return;
+        }
+
         if( !isConnected()) {
             notConnected();
             return;
@@ -5419,8 +5690,45 @@ public abstract class EClient {
             close();
         }
     }
-    
+
+    public synchronized void reqPnLSingleProtoBuf(PnLSingleRequestProto.PnLSingleRequest pnlSingleRequestProto) {
+        if (pnlSingleRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = pnlSingleRequestProto.hasReqId() ? pnlSingleRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req pnl single msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_PNL_SINGLE + PROTOBUF_MSG_ID);
+
+            // send pnl single request
+            byte[] byteArray = pnlSingleRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQPNLSINGLE, e.toString());
+            close();
+        }
+    }
+
     public synchronized void cancelPnLSingle(int reqId) {
+        if (useProtoBuf(CANCEL_PNL_SINGLE)) {
+            cancelPnLSingleProtoBuf(EClientUtils.createCancelPnLSingleProto(reqId));
+            return;
+        }
+
         if( !isConnected()) {
             notConnected();
             return;
@@ -5444,7 +5752,36 @@ public abstract class EClient {
             close();
         }
     }
-    
+
+    public synchronized void cancelPnLSingleProtoBuf(CancelPnLSingleProto.CancelPnLSingle cancelPnLSingleProto) {
+        if (cancelPnLSingleProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelPnLSingleProto.hasReqId() ? cancelPnLSingleProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel pnl single msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_PNL_SINGLE + PROTOBUF_MSG_ID);
+
+            // send cancel pnl single
+            byte[] byteArray = cancelPnLSingleProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANCELPNLSINGLE, e.toString());
+            close();
+        }
+    }
+
     public synchronized void reqHistoricalTicks(int reqId, Contract contract, String startDateTime,
             String endDateTime, int numberOfTicks, String whatToShow, int useRth, boolean ignoreSize,
             List<TagValue> miscOptions) {

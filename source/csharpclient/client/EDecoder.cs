@@ -237,6 +237,21 @@ namespace IBApi
                     case IncomingMessage.TickNews:
                         TickNewsEventProtoBuf(len);
                         break;
+                    case IncomingMessage.ScannerParameters:
+                        ScannerParametersEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.ScannerData:
+                        ScannerDataEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.FundamentalData:
+                        FundamentalsDataEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.PnL:
+                        PnLEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.PnLSingle:
+                        PnLSingleEventProtoBuf(len);
+                        break;
 
                     default:
                         eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
@@ -964,6 +979,24 @@ namespace IBApi
             eWrapper.pnlSingle(reqId, pos, dailyPnL, unrealizedPnL, realizedPnL, value);
         }
 
+        private void PnLSingleEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+
+            protobuf.PnLSingle pnlSingleProto = protobuf.PnLSingle.Parser.ParseFrom(byteArray);
+
+            eWrapper.pnlSingleProtoBuf(pnlSingleProto);
+
+            int reqId = pnlSingleProto.HasReqId ? pnlSingleProto.ReqId : IncomingMessage.NotValid;
+            decimal pos = pnlSingleProto.HasPosition ? Util.StringToDecimal(pnlSingleProto.Position) : decimal.MaxValue;
+            double dailyPnL = pnlSingleProto.HasDailyPnL ? pnlSingleProto.DailyPnL : double.MaxValue;
+            double unrealizedPnL = pnlSingleProto.HasUnrealizedPnL ? pnlSingleProto.UnrealizedPnL : double.MaxValue;
+            double realizedPnL = pnlSingleProto.HasRealizedPnL ? pnlSingleProto.RealizedPnL : double.MaxValue;
+            double value = pnlSingleProto.HasValue ? pnlSingleProto.Value : double.MaxValue;
+
+            eWrapper.pnlSingle(reqId, pos, dailyPnL, unrealizedPnL, realizedPnL, value);
+        }
+
         private void PnLEvent()
         {
             var reqId = ReadInt();
@@ -974,6 +1007,22 @@ namespace IBApi
             if (serverVersion >= MinServerVer.UNREALIZED_PNL) unrealizedPnL = ReadDouble();
 
             if (serverVersion >= MinServerVer.REALIZED_PNL) realizedPnL = ReadDouble();
+
+            eWrapper.pnl(reqId, dailyPnL, unrealizedPnL, realizedPnL);
+        }
+
+        private void PnLEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+
+            protobuf.PnL pnlProto = protobuf.PnL.Parser.ParseFrom(byteArray);
+
+            eWrapper.pnlProtoBuf(pnlProto);
+
+            int reqId = pnlProto.HasReqId ? pnlProto.ReqId : IncomingMessage.NotValid;
+            double dailyPnL = pnlProto.HasDailyPnL ? pnlProto.DailyPnL : double.MaxValue;
+            double unrealizedPnL = pnlProto.HasUnrealizedPnL ? pnlProto.UnrealizedPnL : double.MaxValue;
+            double realizedPnL = pnlProto.HasRealizedPnL ? pnlProto.RealizedPnL : double.MaxValue;
 
             eWrapper.pnl(reqId, dailyPnL, unrealizedPnL, realizedPnL);
         }
@@ -2583,6 +2632,20 @@ namespace IBApi
             eWrapper.fundamentalData(requestId, fundamentalData);
         }
 
+        private void FundamentalsDataEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+
+            protobuf.FundamentalsData fundamentalsDataProto = protobuf.FundamentalsData.Parser.ParseFrom(byteArray);
+
+            eWrapper.fundamentalsDataProtoBuf(fundamentalsDataProto);
+
+            int reqId = fundamentalsDataProto.HasReqId ? fundamentalsDataProto.ReqId : IncomingMessage.NotValid;
+            string data = fundamentalsDataProto.HasData ? fundamentalsDataProto.Data : "";
+
+            eWrapper.fundamentalData(reqId, data);
+        }
+
         private void HistoricalDataEvent()
         {
             var msgVersion = int.MaxValue;
@@ -2901,6 +2964,19 @@ namespace IBApi
             eWrapper.scannerParameters(xml);
         }
 
+        private void ScannerParametersEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+
+            protobuf.ScannerParameters scannerParametersProto = protobuf.ScannerParameters.Parser.ParseFrom(byteArray);
+
+            eWrapper.scannerParametersProtoBuf(scannerParametersProto);
+
+            string xml = scannerParametersProto.HasXml ? scannerParametersProto.Xml : "";
+
+            eWrapper.scannerParameters(xml);
+        }
+
         private void ScannerDataEvent()
         {
             var msgVersion = ReadInt();
@@ -2929,6 +3005,41 @@ namespace IBApi
                 eWrapper.scannerData(requestId, rank, conDet, distance, benchmark, projection, legsStr);
             }
             eWrapper.scannerDataEnd(requestId);
+        }
+
+        private void ScannerDataEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+
+            protobuf.ScannerData scannerDataProto = protobuf.ScannerData.Parser.ParseFrom(byteArray);
+
+            eWrapper.scannerDataProtoBuf(scannerDataProto);
+
+            int reqId = scannerDataProto.HasReqId ? scannerDataProto.ReqId : IncomingMessage.NotValid;
+
+            if (scannerDataProto.ScannerDataElement.Count > 0)
+            {
+                foreach (protobuf.ScannerDataElement element in scannerDataProto.ScannerDataElement)
+                {
+                    int rank = element.HasRank ? element.Rank : 0;
+
+                    // Set contract details
+                    if (element.Contract == null) continue;
+                    Contract contract = EDecoderUtils.decodeContract(element.Contract);
+                    ContractDetails contractDetails = new ContractDetails();
+                    if (contract != null) contractDetails.Contract = contract;
+                    contractDetails.MarketName = element.HasMarketName ? element.MarketName : "";
+
+                    string distance = element.HasDistance ? element.Distance : "";
+                    string benchmark = element.HasBenchmark ? element.Benchmark : "";
+                    string projection = element.HasProjection ? element.Projection : "";
+                    string comboKey = element.HasComboKey ? element.ComboKey : "";
+
+                    eWrapper.scannerData(reqId, rank, contractDetails, distance, benchmark, projection, comboKey);
+                }
+            }
+
+            eWrapper.scannerDataEnd(reqId);
         }
 
         private void ReceiveFAEvent()

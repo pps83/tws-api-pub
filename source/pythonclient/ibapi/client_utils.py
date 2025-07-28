@@ -14,6 +14,7 @@ from ibapi.utils import isValidIntValue, isValidFloatValue, isValidLongValue, is
 from ibapi.order_condition import Create
 from ibapi.common import TagValueList, WshEventData
 from ibapi.order_cancel import OrderCancel
+from ibapi.scanner import ScannerSubscription
 
 from ibapi.protobuf.ComboLeg_pb2 import ComboLeg as ComboLegProto
 from ibapi.protobuf.Contract_pb2 import Contract as ContractProto
@@ -67,6 +68,16 @@ from ibapi.protobuf.WshMetaDataRequest_pb2 import WshMetaDataRequest as WshMetaD
 from ibapi.protobuf.CancelWshMetaData_pb2 import CancelWshMetaData as CancelWshMetaDataProto
 from ibapi.protobuf.WshEventDataRequest_pb2 import WshEventDataRequest as WshEventDataRequestProto
 from ibapi.protobuf.CancelWshEventData_pb2 import CancelWshEventData as CancelWshEventDataProto
+from ibapi.protobuf.ScannerParametersRequest_pb2 import ScannerParametersRequest as ScannerParametersRequestProto
+from ibapi.protobuf.ScannerSubscriptionRequest_pb2 import ScannerSubscriptionRequest as ScannerSubscriptionRequestProto
+from ibapi.protobuf.ScannerSubscription_pb2 import ScannerSubscription as ScannerSubscriptionProto
+from ibapi.protobuf.FundamentalsDataRequest_pb2 import FundamentalsDataRequest as FundamentalsDataRequestProto
+from ibapi.protobuf.PnLRequest_pb2 import PnLRequest as PnLRequestProto
+from ibapi.protobuf.PnLSingleRequest_pb2 import PnLSingleRequest as PnLSingleRequestProto
+from ibapi.protobuf.CancelScannerSubscription_pb2 import CancelScannerSubscription as CancelScannerSubscriptionProto
+from ibapi.protobuf.CancelFundamentalsData_pb2 import CancelFundamentalsData as CancelFundamentalsDataProto
+from ibapi.protobuf.CancelPnL_pb2 import CancelPnL as CancelPnLProto
+from ibapi.protobuf.CancelPnLSingle_pb2 import CancelPnLSingle as CancelPnLSingleProto
 
 from ibapi.errors import (
     ERROR_ENCODING_PROTOBUF
@@ -779,3 +790,99 @@ def createCancelWshEventDataProto(reqId: int) -> CancelWshEventDataProto:
     cancelWshEventDataProto = CancelWshEventDataProto()
     if isValidIntValue(reqId): cancelWshEventDataProto.reqId = reqId
     return cancelWshEventDataProto
+
+@staticmethod
+def createScannerParametersRequestProto() -> ScannerParametersRequestProto:
+    scannerParametersRequestProto = ScannerParametersRequestProto()
+    return scannerParametersRequestProto
+
+@staticmethod
+def createScannerSubscriptionRequestProto(reqId: int, subscription: ScannerSubscription, 
+        scannerSubscriptionOptionsList: TagValueList, scannerSubscriptionFilterOptionsList: TagValueList) -> ScannerSubscriptionRequestProto:
+    scannerSubscriptionRequestProto = ScannerSubscriptionRequestProto()
+    if isValidIntValue(reqId): scannerSubscriptionRequestProto.reqId = reqId
+    scannerSubscriptionProto = createScannerSubscriptionProto(subscription, scannerSubscriptionOptionsList, scannerSubscriptionFilterOptionsList)
+    if scannerSubscriptionProto is not None: scannerSubscriptionRequestProto.scannerSubscription.CopyFrom(scannerSubscriptionProto)
+    return scannerSubscriptionRequestProto
+
+@staticmethod
+def createScannerSubscriptionProto(subscription: ScannerSubscription, 
+        scannerSubscriptionOptionsList: TagValueList, scannerSubscriptionFilterOptionsList: TagValueList) -> ScannerSubscriptionProto:
+    if subscription is None:
+        return None
+    scannerSubscriptionProto = ScannerSubscriptionProto()
+    if isValidIntValue(subscription.numberOfRows): scannerSubscriptionProto.numberOfRows = subscription.numberOfRows
+    if subscription.instrument: scannerSubscriptionProto.instrument = subscription.instrument
+    if subscription.locationCode: scannerSubscriptionProto.locationCode = subscription.locationCode
+    if subscription.scanCode: scannerSubscriptionProto.scanCode = subscription.scanCode
+    if isValidFloatValue(subscription.abovePrice): scannerSubscriptionProto.abovePrice = subscription.abovePrice
+    if isValidFloatValue(subscription.belowPrice): scannerSubscriptionProto.belowPrice = subscription.belowPrice
+    if isValidIntValue(subscription.aboveVolume): scannerSubscriptionProto.aboveVolume = subscription.aboveVolume
+    if isValidIntValue(subscription.averageOptionVolumeAbove): scannerSubscriptionProto.averageOptionVolumeAbove = subscription.averageOptionVolumeAbove
+    if isValidFloatValue(subscription.marketCapAbove): scannerSubscriptionProto.marketCapAbove = subscription.marketCapAbove
+    if isValidFloatValue(subscription.marketCapBelow): scannerSubscriptionProto.marketCapBelow = subscription.marketCapBelow
+    if subscription.moodyRatingAbove: scannerSubscriptionProto.moodyRatingAbove = subscription.moodyRatingAbove
+    if subscription.moodyRatingBelow: scannerSubscriptionProto.moodyRatingBelow = subscription.moodyRatingBelow
+    if subscription.spRatingAbove: scannerSubscriptionProto.spRatingAbove = subscription.spRatingAbove
+    if subscription.spRatingBelow: scannerSubscriptionProto.spRatingBelow = subscription.spRatingBelow
+    if subscription.maturityDateAbove: scannerSubscriptionProto.maturityDateAbove = subscription.maturityDateAbove
+    if subscription.maturityDateBelow: scannerSubscriptionProto.maturityDateBelow = subscription.maturityDateBelow
+    if isValidFloatValue(subscription.couponRateAbove): scannerSubscriptionProto.couponRateAbove = subscription.couponRateAbove
+    if isValidFloatValue(subscription.couponRateBelow): scannerSubscriptionProto.couponRateBelow = subscription.couponRateBelow
+    if subscription.excludeConvertible: scannerSubscriptionProto.excludeConvertible = subscription.excludeConvertible
+    if subscription.scannerSettingPairs: scannerSubscriptionProto.scannerSettingPairs = subscription.scannerSettingPairs
+    if subscription.stockTypeFilter: scannerSubscriptionProto.stockTypeFilter = subscription.stockTypeFilter
+    fillTagValueList(scannerSubscriptionOptionsList, scannerSubscriptionProto.scannerSubscriptionOptions)
+    fillTagValueList(scannerSubscriptionFilterOptionsList, scannerSubscriptionProto.scannerSubscriptionFilterOptions)
+    return scannerSubscriptionProto
+
+@staticmethod
+def createFundamentalsDataRequestProto(reqId: int, contract: Contract, reportType: str, fundamentalsDataOptionsList: TagValueList) -> FundamentalsDataRequestProto:
+    fundamentalsDataRequestProto = FundamentalsDataRequestProto()
+    if isValidIntValue(reqId): fundamentalsDataRequestProto.reqId = reqId
+    contractProto = createContractProto(contract, None)
+    if contractProto is not None: fundamentalsDataRequestProto.contract.CopyFrom(contractProto)
+    if reportType: fundamentalsDataRequestProto.reportType = reportType
+    fillTagValueList(fundamentalsDataOptionsList, fundamentalsDataRequestProto.fundamentalsDataOptions)
+    return fundamentalsDataRequestProto
+
+@staticmethod
+def createPnLRequestProto(reqId: int, account: str, modelCode: str) -> PnLRequestProto:
+    pnlRequestProto = PnLRequestProto()
+    if isValidIntValue(reqId): pnlRequestProto.reqId = reqId
+    if account: pnlRequestProto.account = account
+    if modelCode: pnlRequestProto.modelCode = modelCode
+    return pnlRequestProto
+
+@staticmethod
+def createPnLSingleRequestProto(reqId: int, account: str, modelCode: str, conId: int) -> PnLSingleRequestProto:
+    pnlSingleRequestProto = PnLSingleRequestProto()
+    if isValidIntValue(reqId): pnlSingleRequestProto.reqId = reqId
+    if account: pnlSingleRequestProto.account = account
+    if modelCode: pnlSingleRequestProto.modelCode = modelCode
+    if isValidIntValue(conId): pnlSingleRequestProto.conId = conId
+    return pnlSingleRequestProto
+
+@staticmethod
+def createCancelScannerSubscriptionProto(reqId: int) -> CancelScannerSubscriptionProto:
+    cancelScannerSubscriptionProto = CancelScannerSubscriptionProto()
+    if isValidIntValue(reqId): cancelScannerSubscriptionProto.reqId = reqId
+    return cancelScannerSubscriptionProto
+
+@staticmethod
+def createCancelFundamentalsDataProto(reqId: int) -> CancelFundamentalsDataProto:
+    cancelFundamentalsDataProto = CancelFundamentalsDataProto()
+    if isValidIntValue(reqId): cancelFundamentalsDataProto.reqId = reqId
+    return cancelFundamentalsDataProto
+
+@staticmethod
+def createCancelPnLProto(reqId: int) -> CancelPnLProto:
+    cancelPnLProto = CancelPnLProto()
+    if isValidIntValue(reqId): cancelPnLProto.reqId = reqId
+    return cancelPnLProto
+
+@staticmethod
+def createCancelPnLSingleProto(reqId: int) -> CancelPnLSingleProto:
+    cancelPnLSingleProto = CancelPnLSingleProto()
+    if isValidIntValue(reqId): cancelPnLSingleProto.reqId = reqId
+    return cancelPnLSingleProto

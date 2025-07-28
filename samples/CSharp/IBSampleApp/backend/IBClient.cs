@@ -1440,5 +1440,45 @@ namespace IBSampleApp
             if (tmp != null)
                 sc.Post(t => tmp(tickNewsProto), null);
         }
+
+        public event Action<IBApi.protobuf.ScannerParameters> ScannerParametersProtoBuf;
+        void EWrapper.scannerParametersProtoBuf(IBApi.protobuf.ScannerParameters scannerParametersProto)
+        {
+            var tmp = ScannerParametersProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(scannerParametersProto), null);
+        }
+
+        public event Action<IBApi.protobuf.ScannerData> ScannerDataProtoBuf;
+        void EWrapper.scannerDataProtoBuf(IBApi.protobuf.ScannerData scannerDataProto)
+        {
+            var tmp = ScannerDataProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(scannerDataProto), null);
+        }
+
+        public event Action<IBApi.protobuf.FundamentalsData> FundamentalsDataProtoBuf;
+        void EWrapper.fundamentalsDataProtoBuf(IBApi.protobuf.FundamentalsData fundamentalsDataProto)
+        {
+            var tmp = FundamentalsDataProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(fundamentalsDataProto), null);
+        }
+
+        public event Action<IBApi.protobuf.PnL> PnLProtoBuf;
+        void EWrapper.pnlProtoBuf(IBApi.protobuf.PnL pnlProto)
+        {
+            var tmp = PnLProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(pnlProto), null);
+        }
+
+        public event Action<IBApi.protobuf.PnLSingle> PnLSingleProtoBuf;
+        void EWrapper.pnlSingleProtoBuf(IBApi.protobuf.PnLSingle pnlSingleProto)
+        {
+            var tmp = PnLSingleProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(pnlSingleProto), null);
+        }
     }
 }

@@ -825,3 +825,106 @@ protobuf::CancelWshEventData EClientUtils::createCancelWshEventDataProto(int req
     if (Utils::isValidValue(reqId)) cancelWshEventDataProto.set_reqid(reqId);
     return cancelWshEventDataProto;
 }
+
+protobuf::ScannerParametersRequest EClientUtils::createScannerParametersRequestProto() {
+    protobuf::ScannerParametersRequest scannerParametersRequestProto;
+    return scannerParametersRequestProto;
+}
+
+protobuf::ScannerSubscriptionRequest EClientUtils::createScannerSubscriptionRequestProto(int reqId, const ScannerSubscription& subscription,
+        const TagValueListSPtr& scannerSubscriptionOptionsList, const TagValueListSPtr& scannerSubscriptionFilterOptionsList) {
+    protobuf::ScannerSubscriptionRequest scannerSubscriptionRequestProto;
+    if (Utils::isValidValue(reqId)) scannerSubscriptionRequestProto.set_reqid(reqId);
+    scannerSubscriptionRequestProto.mutable_scannersubscription()->CopyFrom(createScannerSubscriptionProto(subscription, scannerSubscriptionOptionsList, scannerSubscriptionFilterOptionsList));
+    return scannerSubscriptionRequestProto;
+}
+
+protobuf::ScannerSubscription EClientUtils::createScannerSubscriptionProto(const ScannerSubscription& subscription,
+        const TagValueListSPtr& scannerSubscriptionOptionsList, const TagValueListSPtr& scannerSubscriptionFilterOptionsList) {
+    protobuf::ScannerSubscription scannerSubscriptionProto;
+    if (Utils::isValidValue(subscription.numberOfRows)) scannerSubscriptionProto.set_numberofrows(subscription.numberOfRows);
+    if (!Utils::stringIsEmpty(subscription.instrument)) scannerSubscriptionProto.set_instrument(subscription.instrument);
+    if (!Utils::stringIsEmpty(subscription.locationCode)) scannerSubscriptionProto.set_locationcode(subscription.locationCode);
+    if (!Utils::stringIsEmpty(subscription.scanCode)) scannerSubscriptionProto.set_scancode(subscription.scanCode);
+    if (Utils::isValidValue(subscription.abovePrice)) scannerSubscriptionProto.set_aboveprice(subscription.abovePrice);
+    if (Utils::isValidValue(subscription.belowPrice)) scannerSubscriptionProto.set_belowprice(subscription.belowPrice);
+    if (Utils::isValidValue(subscription.aboveVolume)) scannerSubscriptionProto.set_abovevolume(subscription.aboveVolume);
+    if (Utils::isValidValue(subscription.averageOptionVolumeAbove)) scannerSubscriptionProto.set_averageoptionvolumeabove(subscription.averageOptionVolumeAbove);
+    if (Utils::isValidValue(subscription.marketCapAbove)) scannerSubscriptionProto.set_marketcapabove(subscription.marketCapAbove);
+    if (Utils::isValidValue(subscription.marketCapBelow)) scannerSubscriptionProto.set_marketcapbelow(subscription.marketCapBelow);
+    if (!Utils::stringIsEmpty(subscription.moodyRatingAbove)) scannerSubscriptionProto.set_moodyratingabove(subscription.moodyRatingAbove);
+    if (!Utils::stringIsEmpty(subscription.moodyRatingBelow)) scannerSubscriptionProto.set_moodyratingbelow(subscription.moodyRatingBelow);
+    if (!Utils::stringIsEmpty(subscription.spRatingAbove)) scannerSubscriptionProto.set_spratingabove(subscription.spRatingAbove);
+    if (!Utils::stringIsEmpty(subscription.spRatingBelow)) scannerSubscriptionProto.set_spratingbelow(subscription.spRatingBelow);
+    if (!Utils::stringIsEmpty(subscription.maturityDateAbove)) scannerSubscriptionProto.set_maturitydateabove(subscription.maturityDateAbove);
+    if (!Utils::stringIsEmpty(subscription.maturityDateBelow)) scannerSubscriptionProto.set_maturitydatebelow(subscription.maturityDateBelow);
+    if (Utils::isValidValue(subscription.couponRateAbove)) scannerSubscriptionProto.set_couponrateabove(subscription.couponRateAbove);
+    if (Utils::isValidValue(subscription.couponRateBelow)) scannerSubscriptionProto.set_couponratebelow(subscription.couponRateBelow);
+    if (Utils::isValidValue(subscription.excludeConvertible) && subscription.excludeConvertible != 0) scannerSubscriptionProto.set_excludeconvertible(subscription.excludeConvertible);
+    if (!Utils::stringIsEmpty(subscription.scannerSettingPairs)) scannerSubscriptionProto.set_scannersettingpairs(subscription.scannerSettingPairs);
+    if (!Utils::stringIsEmpty(subscription.stockTypeFilter)) scannerSubscriptionProto.set_stocktypefilter(subscription.stockTypeFilter);
+    std::map<std::string, std::string> scannerSubscriptionOptions = createStringStringMap(scannerSubscriptionOptionsList);
+    for (std::pair<std::string, std::string> scannerSubscriptionOption : scannerSubscriptionOptions) {
+        (*scannerSubscriptionProto.mutable_scannersubscriptionoptions())[scannerSubscriptionOption.first] = scannerSubscriptionOption.second;
+    }
+    std::map<std::string, std::string> scannerSubscriptionFilterOptions = createStringStringMap(scannerSubscriptionFilterOptionsList);
+    for (std::pair<std::string, std::string> scannerSubscriptionFilterOption : scannerSubscriptionFilterOptions) {
+        (*scannerSubscriptionProto.mutable_scannersubscriptionfilteroptions())[scannerSubscriptionFilterOption.first] = scannerSubscriptionFilterOption.second;
+    }
+    return scannerSubscriptionProto;
+}
+
+protobuf::FundamentalsDataRequest EClientUtils::createFundamentalsDataRequestProto(int reqId, const Contract& contract, const std::string& reportType, const TagValueListSPtr fundamentalsDataOptionsList) {
+    protobuf::FundamentalsDataRequest fundamentalsDataRequestProto;
+    if (Utils::isValidValue(reqId)) fundamentalsDataRequestProto.set_reqid(reqId);
+    Order order;
+    fundamentalsDataRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    if (!Utils::stringIsEmpty(reportType)) fundamentalsDataRequestProto.set_reporttype(reportType);
+
+    std::map<std::string, std::string> fundamentalsDataOptionsMap = createStringStringMap(fundamentalsDataOptionsList);
+    for (std::pair<std::string, std::string> fundamentalsDataOption : fundamentalsDataOptionsMap) {
+        (*fundamentalsDataRequestProto.mutable_fundamentalsdataoptions())[fundamentalsDataOption.first] = fundamentalsDataOption.second;
+    }
+    return fundamentalsDataRequestProto;
+}
+
+protobuf::PnLRequest EClientUtils::createPnLRequestProto(int reqId, const std::string& account, const std::string& modelCode) {
+    protobuf::PnLRequest pnlRequestProto;
+    if (Utils::isValidValue(reqId)) pnlRequestProto.set_reqid(reqId);
+    if (!Utils::stringIsEmpty(account)) pnlRequestProto.set_account(account);
+    if (!Utils::stringIsEmpty(modelCode)) pnlRequestProto.set_modelcode(modelCode);
+    return pnlRequestProto;
+}
+
+protobuf::PnLSingleRequest EClientUtils::createPnLSingleRequestProto(int reqId, const std::string& account, const std::string& modelCode, int conId) {
+    protobuf::PnLSingleRequest pnlSingleRequestProto;
+    if (Utils::isValidValue(reqId)) pnlSingleRequestProto.set_reqid(reqId);
+    if (!Utils::stringIsEmpty(account)) pnlSingleRequestProto.set_account(account);
+    if (!Utils::stringIsEmpty(modelCode)) pnlSingleRequestProto.set_modelcode(modelCode);
+    if (Utils::isValidValue(conId)) pnlSingleRequestProto.set_conid(conId);
+    return pnlSingleRequestProto;
+}
+
+protobuf::CancelScannerSubscription EClientUtils::createCancelScannerSubscriptionProto(int reqId) {
+    protobuf::CancelScannerSubscription cancelScannerSubscriptionProto;
+    if (Utils::isValidValue(reqId)) cancelScannerSubscriptionProto.set_reqid(reqId);
+    return cancelScannerSubscriptionProto;
+}
+
+protobuf::CancelFundamentalsData EClientUtils::createCancelFundamentalsDataProto(int reqId) {
+    protobuf::CancelFundamentalsData cancelFundamentalsDataProto;
+    if (Utils::isValidValue(reqId)) cancelFundamentalsDataProto.set_reqid(reqId);
+    return cancelFundamentalsDataProto;
+}
+
+protobuf::CancelPnL EClientUtils::createCancelPnLProto(int reqId) {
+    protobuf::CancelPnL cancelPnLProto;
+    if (Utils::isValidValue(reqId)) cancelPnLProto.set_reqid(reqId);
+    return cancelPnLProto;
+}
+
+protobuf::CancelPnLSingle EClientUtils::createCancelPnLSingleProto(int reqId) {
+    protobuf::CancelPnLSingle cancelPnLSingleProto;
+    if (Utils::isValidValue(reqId)) cancelPnLSingleProto.set_reqid(reqId);
+    return cancelPnLSingleProto;
+}

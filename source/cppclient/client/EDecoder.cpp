@@ -1587,6 +1587,44 @@ const char* EDecoder::processScannerDataMsg(const char* ptr, const char* endPtr)
 	return ptr;
 }
 
+const char* EDecoder::processScannerDataMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::ScannerData scannerDataProto;
+	scannerDataProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->scannerDataProtoBuf(scannerDataProto);
+#endif
+
+	int reqId = scannerDataProto.has_reqid() ? scannerDataProto.reqid() : NO_VALID_ID;
+
+	if (scannerDataProto.scannerdataelement_size() > 0) {
+		for (int i = 0; i < scannerDataProto.scannerdataelement_size(); i++) {
+			const protobuf::ScannerDataElement& element = scannerDataProto.scannerdataelement(i);
+			int rank = element.has_rank() ? element.rank() : 0;
+
+			// Set contract details
+			ContractDetails contractDetails;
+			if (element.has_contract()) {
+				Contract contract = EDecoderUtils::decodeContract(element.contract());
+				contractDetails.contract = contract;
+			}
+			contractDetails.marketName = element.has_marketname() ? element.marketname() : "";
+
+			std::string distance = element.has_distance() ? element.distance() : "";
+			std::string benchmark = element.has_benchmark() ? element.benchmark() : "";
+			std::string projection = element.has_projection() ? element.projection() : "";
+			std::string comboKey = element.has_combokey() ? element.combokey() : "";
+
+			m_pEWrapper->scannerData(reqId, rank, contractDetails, distance, benchmark, projection, comboKey);
+		}
+	}
+
+	m_pEWrapper->scannerDataEnd(reqId);
+
+	return ptr;
+}
+
 const char* EDecoder::processScannerParametersMsg(const char* ptr, const char* endPtr) {
 	int version;
 	std::string xml;
@@ -1595,6 +1633,22 @@ const char* EDecoder::processScannerParametersMsg(const char* ptr, const char* e
 	DECODE_FIELD( xml);
 
 	m_pEWrapper->scannerParameters( xml);
+
+	return ptr;
+}
+
+const char* EDecoder::processScannerParametersMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::ScannerParameters scannerParametersProto;
+	scannerParametersProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->scannerParametersProtoBuf(scannerParametersProto);
+#endif
+
+	std::string xml = scannerParametersProto.has_xml() ? scannerParametersProto.xml() : "";
+
+	m_pEWrapper->scannerParameters(xml);
 
 	return ptr;
 }
@@ -1674,6 +1728,23 @@ const char* EDecoder::processFundamentalDataMsg(const char* ptr, const char* end
 	DECODE_FIELD( data);
 
 	m_pEWrapper->fundamentalData( reqId, data);
+
+	return ptr;
+}
+
+const char* EDecoder::processFundamentalsDataMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::FundamentalsData fundamentalsDataProto;
+	fundamentalsDataProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->fundamentalsDataProtoBuf(fundamentalsDataProto);
+#endif
+
+	int reqId = fundamentalsDataProto.has_reqid() ? fundamentalsDataProto.reqid() : NO_VALID_ID;
+	std::string data = fundamentalsDataProto.has_data() ? fundamentalsDataProto.data() : "";
+
+	m_pEWrapper->fundamentalData(reqId, data);
 
 	return ptr;
 }
@@ -2870,6 +2941,25 @@ const char* EDecoder::processPnLMsg(const char* ptr, const char* endPtr) {
     return ptr;
 }
 
+const char* EDecoder::processPnLMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::PnL pnlProto;
+	pnlProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->pnlProtoBuf(pnlProto);
+#endif
+
+	int reqId = pnlProto.has_reqid() ? pnlProto.reqid() : NO_VALID_ID;
+	double dailyPnL = pnlProto.has_dailypnl() ? pnlProto.dailypnl() : UNSET_DOUBLE;
+	double unrealizedPnL = pnlProto.has_unrealizedpnl() ? pnlProto.unrealizedpnl() : UNSET_DOUBLE;
+	double realizedPnL = pnlProto.has_realizedpnl() ? pnlProto.realizedpnl() : UNSET_DOUBLE;
+
+	m_pEWrapper->pnl(reqId, dailyPnL, unrealizedPnL, realizedPnL);
+
+	return ptr;
+}
+
 const char* EDecoder::processPnLSingleMsg(const char* ptr, const char* endPtr) {
     int reqId;
     Decimal pos;
@@ -2896,6 +2986,27 @@ const char* EDecoder::processPnLSingleMsg(const char* ptr, const char* endPtr) {
     m_pEWrapper->pnlSingle(reqId, pos, dailyPnL, unrealizedPnL, realizedPnL, value);
 
     return ptr;
+}
+
+const char* EDecoder::processPnLSingleMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::PnLSingle pnlSingleProto;
+	pnlSingleProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->pnlSingleProtoBuf(pnlSingleProto);
+#endif
+
+	int reqId = pnlSingleProto.has_reqid() ? pnlSingleProto.reqid() : NO_VALID_ID;
+	Decimal pos = pnlSingleProto.has_position() ? DecimalFunctions::stringToDecimal(pnlSingleProto.position()) : UNSET_DECIMAL;
+	double dailyPnL = pnlSingleProto.has_dailypnl() ? pnlSingleProto.dailypnl() : UNSET_DOUBLE;
+	double unrealizedPnL = pnlSingleProto.has_unrealizedpnl() ? pnlSingleProto.unrealizedpnl() : UNSET_DOUBLE;
+	double realizedPnL = pnlSingleProto.has_realizedpnl() ? pnlSingleProto.realizedpnl() : UNSET_DOUBLE;
+	double value = pnlSingleProto.has_value() ? pnlSingleProto.value() : UNSET_DOUBLE;
+
+	m_pEWrapper->pnlSingle(reqId, pos, dailyPnL, unrealizedPnL, realizedPnL, value);
+
+	return ptr;
 }
 
 template<typename T>
@@ -3679,6 +3790,26 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 
 			case TICK_NEWS:
 				ptr = processTickNewsMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case SCANNER_PARAMETERS:
+				ptr = processScannerParametersMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case SCANNER_DATA:
+				ptr = processScannerDataMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case FUNDAMENTAL_DATA:
+				ptr = processFundamentalsDataMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case PNL:
+				ptr = processPnLMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case PNL_SINGLE:
+				ptr = processPnLSingleMsgProtoBuf(ptr, endPtr);
 				break;
 
 			default:

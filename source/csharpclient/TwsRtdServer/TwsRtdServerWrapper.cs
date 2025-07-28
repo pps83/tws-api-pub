@@ -359,5 +359,10 @@ namespace TwsRtdServer
         public void wshMetaDataProtoBuf(IBApi.protobuf.WshMetaData wshMetaDataProto) { }
         public void wshEventDataProtoBuf(IBApi.protobuf.WshEventData wshEventDataProto) { }
         public void tickNewsProtoBuf(IBApi.protobuf.TickNews tickNewsProto) { }
+        public virtual void scannerParametersProtoBuf(IBApi.protobuf.ScannerParameters scannerParametersProto) { }
+        public virtual void scannerDataProtoBuf(IBApi.protobuf.ScannerData scannerDataProto) { }
+        public virtual void fundamentalsDataProtoBuf(IBApi.protobuf.FundamentalsData fundamentalsDataProto) { }
+        public virtual void pnlProtoBuf(IBApi.protobuf.PnL pnlProto) { }
+        public virtual void pnlSingleProtoBuf(IBApi.protobuf.PnLSingle pnlSingleProto) { }
     }
 }

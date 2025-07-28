@@ -1324,6 +1324,47 @@ Friend Class ApiEventSource
                                                                      })
                          End Sub)
     End Sub
+
+    Public Sub EWrapper_scannerParametersProtoBuf(scannerParametersProto As IBApi.protobuf.ScannerParameters) Implements IBApi.EWrapper.scannerParametersProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent ScannerParametersProtoBuf(Me, New ScannerParametersProtoBufEventArgs With {
+                                                                     .scannerParametersProto = scannerParametersProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_scannerDataProtoBuf(scannerDataProto As IBApi.protobuf.ScannerData) Implements IBApi.EWrapper.scannerDataProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent ScannerDataProtoBuf(Me, New ScannerDataProtoBufEventArgs With {
+                                                                     .scannerDataProto = scannerDataProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_fundamentalsDataProtoBuf(fundamentalsDataProto As IBApi.protobuf.FundamentalsData) Implements IBApi.EWrapper.fundamentalsDataProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent FundamentalsDataProtoBuf(Me, New FundamentalsDataProtoBufEventArgs With {
+                                                                     .fundamentalsDataProto = fundamentalsDataProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_pnlProtoBuf(pnlProto As IBApi.protobuf.PnL) Implements IBApi.EWrapper.pnlProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent PnLProtoBuf(Me, New PnLProtoBufEventArgs With {
+                                                                     .pnlProto = pnlProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_pnlSingleProtoBuf(pnlSingleProto As IBApi.protobuf.PnLSingle) Implements IBApi.EWrapper.pnlSingleProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent PnLSingleProtoBuf(Me, New PnLSingleProtoBufEventArgs With {
+                                                                     .pnlSingleProto = pnlSingleProto
+                                                                     })
+                         End Sub)
+    End Sub
+
     '! [protobuf]
 
 #End Region
@@ -1469,6 +1510,11 @@ Friend Class ApiEventSource
     Event WshMetaDataProtoBuf(sender As Object, e As WshMetaDataProtoBufEventArgs)
     Event WshEventDataProtoBuf(sender As Object, e As WshEventDataProtoBufEventArgs)
     Event TickNewsProtoBuf(sender As Object, e As TickNewsProtoBufEventArgs)
+    Event ScannerParametersProtoBuf(sender As Object, e As ScannerParametersProtoBufEventArgs)
+    Event ScannerDataProtoBuf(sender As Object, e As ScannerDataProtoBufEventArgs)
+    Event FundamentalsDataProtoBuf(sender As Object, e As FundamentalsDataProtoBufEventArgs)
+    Event PnLProtoBuf(sender As Object, e As PnLProtoBufEventArgs)
+    Event PnLSingleProtoBuf(sender As Object, e As PnLSingleProtoBufEventArgs)
 #End Region
 
 End Class

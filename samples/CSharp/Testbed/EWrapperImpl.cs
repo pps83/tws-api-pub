@@ -612,8 +612,8 @@ namespace Samples
         //! [scannerdata]
         public virtual void scannerData(int reqId, int rank, ContractDetails contractDetails, string distance, string benchmark, string projection, string legsStr)
         {
-            Console.WriteLine("ScannerData. "+reqId+" - Rank: "+rank+", Symbol: "+contractDetails.Contract.Symbol+", SecType: "+contractDetails.Contract.SecType+", Currency: "+contractDetails.Contract.Currency
-                +", Distance: "+distance+", Benchmark: "+benchmark+", Projection: "+projection+", Legs String: "+legsStr);
+            Console.WriteLine("ScannerData. " + reqId + " - Rank: " + rank + ", Symbol: " + contractDetails.Contract.Symbol + ", SecType: " + contractDetails.Contract.SecType + ", Currency: "+contractDetails.Contract.Currency
+                + ", MarketName: " + contractDetails.MarketName + ", Distance: " + distance + ", Benchmark: " + benchmark + ", Projection: " + projection + ", Legs String: " + legsStr);
         }
         //! [scannerdata]
 
@@ -1114,5 +1114,10 @@ namespace Samples
         public virtual void wshMetaDataProtoBuf(IBApi.protobuf.WshMetaData wshMetaDataProto) { }
         public virtual void wshEventDataProtoBuf(IBApi.protobuf.WshEventData wshEventDataProto) { }
         public virtual void tickNewsProtoBuf(IBApi.protobuf.TickNews tickNewsProto) { }
+        public virtual void scannerParametersProtoBuf(IBApi.protobuf.ScannerParameters scannerParametersProto) { }
+        public virtual void scannerDataProtoBuf(IBApi.protobuf.ScannerData scannerDataProto) { }
+        public virtual void fundamentalsDataProtoBuf(IBApi.protobuf.FundamentalsData fundamentalsDataProto) { }
+        public virtual void pnlProtoBuf(IBApi.protobuf.PnL pnlProto) { }
+        public virtual void pnlSingleProtoBuf(IBApi.protobuf.PnLSingle pnlSingleProto) { }
     }
 }

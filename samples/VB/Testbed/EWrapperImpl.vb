@@ -1082,6 +1082,27 @@ Namespace Samples
         Public Sub tickNewsProtoBuf(tickNewsProto As IBApi.protobuf.TickNews) Implements IBApi.EWrapper.tickNewsProtoBuf
 
         End Sub
+
+        Public Sub scannerParametersProtoBuf(scannerParametersProto As IBApi.protobuf.ScannerParameters) Implements IBApi.EWrapper.scannerParametersProtoBuf
+
+        End Sub
+
+        Public Sub scannerDataProtoBuf(scannerDataProto As IBApi.protobuf.ScannerData) Implements IBApi.EWrapper.scannerDataProtoBuf
+
+        End Sub
+
+        Public Sub fundamentalsDataProtoBuf(fundamentalsDataProto As IBApi.protobuf.FundamentalsData) Implements IBApi.EWrapper.fundamentalsDataProtoBuf
+
+        End Sub
+
+        Public Sub pnlProtoBuf(pnlProto As IBApi.protobuf.PnL) Implements IBApi.EWrapper.pnlProtoBuf
+
+        End Sub
+
+        Public Sub pnlSingleProtoBuf(pnlSingleProto As IBApi.protobuf.PnLSingle) Implements IBApi.EWrapper.pnlSingleProtoBuf
+
+        End Sub
+
         '! [protobuf]
 
     End Class

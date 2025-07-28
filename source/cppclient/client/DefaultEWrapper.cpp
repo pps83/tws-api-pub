@@ -163,4 +163,9 @@ void DefaultEWrapper::historicalNewsEndProtoBuf(const protobuf::HistoricalNewsEn
 void DefaultEWrapper::wshMetaDataProtoBuf(const protobuf::WshMetaData& wshMetaDataProto) { }
 void DefaultEWrapper::wshEventDataProtoBuf(const protobuf::WshEventData& wshEventDataProto) { }
 void DefaultEWrapper::tickNewsProtoBuf(const protobuf::TickNews& tickNewsProto) { }
+void DefaultEWrapper::scannerParametersProtoBuf(const protobuf::ScannerParameters& scannerParametersProto) { }
+void DefaultEWrapper::scannerDataProtoBuf(const protobuf::ScannerData& scannerDataProto) { }
+void DefaultEWrapper::fundamentalsDataProtoBuf(const protobuf::FundamentalsData& fundamentalsDataProto) { }
+void DefaultEWrapper::pnlProtoBuf(const protobuf::PnL& pnlProto) { }
+void DefaultEWrapper::pnlSingleProtoBuf(const protobuf::PnLSingle& pnlSingleProto) { }
 #endif

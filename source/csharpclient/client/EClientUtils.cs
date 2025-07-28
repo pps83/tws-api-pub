@@ -878,5 +878,127 @@ namespace IBApi
             if (Util.IsValidValue(reqId)) cancelWshEventDataProto.ReqId = reqId;
             return cancelWshEventDataProto;
         }
+
+        public static protobuf.ScannerParametersRequest createScannerParametersRequestProto()
+        {
+            protobuf.ScannerParametersRequest scannerParametersRequestProto = new protobuf.ScannerParametersRequest();
+            return scannerParametersRequestProto;
+        }
+
+        public static protobuf.ScannerSubscriptionRequest createScannerSubscriptionRequestProto(int reqId, ScannerSubscription subscription, 
+            List<TagValue> scannerSubscriptionOptionsList, List<TagValue> scannerSubscriptionFilterOptionsList)
+        {
+            protobuf.ScannerSubscriptionRequest scannerSubscriptionRequestProto = new protobuf.ScannerSubscriptionRequest();
+            if (Util.IsValidValue(reqId)) scannerSubscriptionRequestProto.ReqId = reqId;
+            protobuf.ScannerSubscription scannerSubscriptionProto = createScannerSubscriptionProto(subscription, scannerSubscriptionOptionsList, scannerSubscriptionFilterOptionsList);
+            if (scannerSubscriptionProto != null) scannerSubscriptionRequestProto.ScannerSubscription = scannerSubscriptionProto;
+            return scannerSubscriptionRequestProto;
+        }
+
+        private static protobuf.ScannerSubscription createScannerSubscriptionProto(ScannerSubscription subscription, List<TagValue> scannerSubscriptionOptionsList, List<TagValue> scannerSubscriptionFilterOptionsList)
+        {
+            if (subscription == null)
+            {
+                return null;
+            }
+            protobuf.ScannerSubscription scannerSubscriptionProto = new protobuf.ScannerSubscription();
+            if (Util.IsValidValue(subscription.NumberOfRows)) scannerSubscriptionProto.NumberOfRows = subscription.NumberOfRows;
+            if (!Util.StringIsEmpty(subscription.Instrument)) scannerSubscriptionProto.Instrument = subscription.Instrument;
+            if (!Util.StringIsEmpty(subscription.LocationCode)) scannerSubscriptionProto.LocationCode = subscription.LocationCode;
+            if (!Util.StringIsEmpty(subscription.ScanCode)) scannerSubscriptionProto.ScanCode = subscription.ScanCode;
+            if (Util.IsValidValue(subscription.AbovePrice)) scannerSubscriptionProto.AbovePrice = subscription.AbovePrice;
+            if (Util.IsValidValue(subscription.BelowPrice)) scannerSubscriptionProto.BelowPrice = subscription.BelowPrice;
+            if (Util.IsValidValue(subscription.AboveVolume)) scannerSubscriptionProto.AboveVolume = subscription.AboveVolume;
+            if (Util.IsValidValue(subscription.AverageOptionVolumeAbove)) scannerSubscriptionProto.AverageOptionVolumeAbove = subscription.AverageOptionVolumeAbove;
+            if (Util.IsValidValue(subscription.MarketCapAbove)) scannerSubscriptionProto.MarketCapAbove = subscription.MarketCapAbove;
+            if (Util.IsValidValue(subscription.MarketCapBelow)) scannerSubscriptionProto.MarketCapBelow = subscription.MarketCapBelow;
+            if (!Util.StringIsEmpty(subscription.MoodyRatingAbove)) scannerSubscriptionProto.MoodyRatingAbove = subscription.MoodyRatingAbove;
+            if (!Util.StringIsEmpty(subscription.MoodyRatingBelow)) scannerSubscriptionProto.MoodyRatingBelow = subscription.MoodyRatingBelow;
+            if (!Util.StringIsEmpty(subscription.SpRatingAbove)) scannerSubscriptionProto.SpRatingAbove = subscription.SpRatingAbove;
+            if (!Util.StringIsEmpty(subscription.SpRatingBelow)) scannerSubscriptionProto.SpRatingBelow = subscription.SpRatingBelow;
+            if (!Util.StringIsEmpty(subscription.MaturityDateAbove)) scannerSubscriptionProto.MaturityDateAbove = subscription.MaturityDateAbove;
+            if (!Util.StringIsEmpty(subscription.MaturityDateBelow)) scannerSubscriptionProto.MaturityDateBelow = subscription.MaturityDateBelow;
+            if (Util.IsValidValue(subscription.CouponRateAbove)) scannerSubscriptionProto.CouponRateAbove = subscription.CouponRateAbove;
+            if (Util.IsValidValue(subscription.CouponRateBelow)) scannerSubscriptionProto.CouponRateBelow = subscription.CouponRateBelow;
+            if (subscription.ExcludeConvertible) scannerSubscriptionProto.ExcludeConvertible = subscription.ExcludeConvertible;
+            if (!Util.StringIsEmpty(subscription.ScannerSettingPairs)) scannerSubscriptionProto.ScannerSettingPairs = subscription.ScannerSettingPairs;
+            if (!Util.StringIsEmpty(subscription.StockTypeFilter)) scannerSubscriptionProto.StockTypeFilter = subscription.StockTypeFilter;
+
+            if (scannerSubscriptionOptionsList != null && scannerSubscriptionOptionsList.Any())
+            {
+                Dictionary<string, string> scannerSubscriptionOptions = scannerSubscriptionOptionsList.ToDictionary(tagValue => tagValue.Tag, tagValue => tagValue.Value);
+                scannerSubscriptionProto.ScannerSubscriptionOptions.Add(scannerSubscriptionOptions);
+            }
+
+            if (scannerSubscriptionFilterOptionsList != null && scannerSubscriptionFilterOptionsList.Any())
+            {
+                Dictionary<string, string> scannerSubscriptionFilterOptions = scannerSubscriptionFilterOptionsList.ToDictionary(tagValue => tagValue.Tag, tagValue => tagValue.Value);
+                scannerSubscriptionProto.ScannerSubscriptionFilterOptions.Add(scannerSubscriptionFilterOptions);
+            }
+
+            return scannerSubscriptionProto;
+        }
+
+        public static protobuf.FundamentalsDataRequest createFundamentalsDataRequestProto(int reqId, Contract contract, string reportType, List<TagValue> fundamentalsDataOptionsList)
+        {
+            protobuf.FundamentalsDataRequest fundamentalsDataRequestProto = new protobuf.FundamentalsDataRequest();
+            if (Util.IsValidValue(reqId)) fundamentalsDataRequestProto.ReqId = reqId;
+            protobuf.Contract contractProto = createContractProto(contract, null);
+            if (contractProto != null) fundamentalsDataRequestProto.Contract = contractProto;
+            if (!Util.StringIsEmpty(reportType)) fundamentalsDataRequestProto.ReportType = reportType;
+            if (fundamentalsDataOptionsList != null && fundamentalsDataOptionsList.Any())
+            {
+                Dictionary<string, string> fundamentalsDataOptions = fundamentalsDataOptionsList.ToDictionary(tagValue => tagValue.Tag, tagValue => tagValue.Value);
+                fundamentalsDataRequestProto.FundamentalsDataOptions.Add(fundamentalsDataOptions);
+            }
+            return fundamentalsDataRequestProto;
+        }
+
+        public static protobuf.PnLRequest createPnLRequestProto(int reqId, string account, string modelCode)
+        {
+            protobuf.PnLRequest pnlRequestProto = new protobuf.PnLRequest();
+            if (Util.IsValidValue(reqId)) pnlRequestProto.ReqId = reqId;
+            if (!Util.StringIsEmpty(account)) pnlRequestProto.Account = account;
+            if (!Util.StringIsEmpty(modelCode)) pnlRequestProto.ModelCode = modelCode;
+            return pnlRequestProto;
+        }
+
+        public static protobuf.PnLSingleRequest createPnLSingleRequestProto(int reqId, string account, string modelCode, int conId)
+        {
+            protobuf.PnLSingleRequest pnlSingleRequestProto = new protobuf.PnLSingleRequest();
+            if (Util.IsValidValue(reqId)) pnlSingleRequestProto.ReqId = reqId;
+            if (!Util.StringIsEmpty(account)) pnlSingleRequestProto.Account = account;
+            if (!Util.StringIsEmpty(modelCode)) pnlSingleRequestProto.ModelCode = modelCode;
+            if (Util.IsValidValue(conId)) pnlSingleRequestProto.ConId = conId;
+            return pnlSingleRequestProto;
+        }
+
+        public static protobuf.CancelScannerSubscription createCancelScannerSubscriptionProto(int reqId)
+        {
+            protobuf.CancelScannerSubscription cancelScannerSubscriptionProto = new protobuf.CancelScannerSubscription();
+            if (Util.IsValidValue(reqId)) cancelScannerSubscriptionProto.ReqId = reqId;
+            return cancelScannerSubscriptionProto;
+        }
+
+        public static protobuf.CancelFundamentalsData createCancelFundamentalsDataProto(int reqId)
+        {
+            protobuf.CancelFundamentalsData cancelFundamentalsDataProto = new protobuf.CancelFundamentalsData();
+            if (Util.IsValidValue(reqId)) cancelFundamentalsDataProto.ReqId = reqId;
+            return cancelFundamentalsDataProto;
+        }
+
+        public static protobuf.CancelPnL createCancelPnLProto(int reqId)
+        {
+            protobuf.CancelPnL cancelPnLProto = new protobuf.CancelPnL();
+            if (Util.IsValidValue(reqId)) cancelPnLProto.ReqId = reqId;
+            return cancelPnLProto;
+        }
+
+        public static protobuf.CancelPnLSingle createCancelPnLSingleProto(int reqId)
+        {
+            protobuf.CancelPnLSingle cancelPnLSingleProto = new protobuf.CancelPnLSingle();
+            if (Util.IsValidValue(reqId)) cancelPnLSingleProto.ReqId = reqId;
+            return cancelPnLSingleProto;
+        }
     }
 }

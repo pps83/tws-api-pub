@@ -16,6 +16,7 @@ import com.ib.client.protobuf.AllOpenOrdersRequestProto;
 import com.ib.client.protobuf.AutoOpenOrdersRequestProto;
 import com.ib.client.protobuf.CancelAccountSummaryProto;
 import com.ib.client.protobuf.CancelAccountUpdatesMultiProto;
+import com.ib.client.protobuf.CancelFundamentalsDataProto;
 import com.ib.client.protobuf.CancelHeadTimestampProto;
 import com.ib.client.protobuf.CancelHistogramDataProto;
 import com.ib.client.protobuf.CancelHistoricalDataProto;
@@ -23,9 +24,12 @@ import com.ib.client.protobuf.CancelMarketDataProto;
 import com.ib.client.protobuf.CancelMarketDepthProto;
 import com.ib.client.protobuf.CancelNewsBulletinsProto;
 import com.ib.client.protobuf.CancelOrderRequestProto;
+import com.ib.client.protobuf.CancelPnLProto;
+import com.ib.client.protobuf.CancelPnLSingleProto;
 import com.ib.client.protobuf.CancelPositionsMultiProto;
 import com.ib.client.protobuf.CancelPositionsProto;
 import com.ib.client.protobuf.CancelRealTimeBarsProto;
+import com.ib.client.protobuf.CancelScannerSubscriptionProto;
 import com.ib.client.protobuf.CancelTickByTickProto;
 import com.ib.client.protobuf.CancelWshEventDataProto;
 import com.ib.client.protobuf.CancelWshMetaDataProto;
@@ -36,6 +40,7 @@ import com.ib.client.protobuf.ContractProto;
 import com.ib.client.protobuf.DeltaNeutralContractProto;
 import com.ib.client.protobuf.ExecutionFilterProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
+import com.ib.client.protobuf.FundamentalsDataRequestProto;
 import com.ib.client.protobuf.GlobalCancelRequestProto;
 import com.ib.client.protobuf.HeadTimestampRequestProto;
 import com.ib.client.protobuf.HistogramDataRequestProto;
@@ -54,9 +59,14 @@ import com.ib.client.protobuf.OrderCancelProto;
 import com.ib.client.protobuf.OrderConditionProto;
 import com.ib.client.protobuf.OrderProto;
 import com.ib.client.protobuf.PlaceOrderRequestProto;
+import com.ib.client.protobuf.PnLRequestProto;
+import com.ib.client.protobuf.PnLSingleRequestProto;
 import com.ib.client.protobuf.PositionsMultiRequestProto;
 import com.ib.client.protobuf.PositionsRequestProto;
 import com.ib.client.protobuf.RealTimeBarsRequestProto;
+import com.ib.client.protobuf.ScannerParametersRequestProto;
+import com.ib.client.protobuf.ScannerSubscriptionProto;
+import com.ib.client.protobuf.ScannerSubscriptionRequestProto;
 import com.ib.client.protobuf.SoftDollarTierProto;
 import com.ib.client.protobuf.TickByTickRequestProto;
 import com.ib.client.protobuf.WshEventDataRequestProto;
@@ -848,6 +858,113 @@ public class EClientUtils {
         CancelWshEventDataProto.CancelWshEventData.Builder cancelWshEventDataBuilder = CancelWshEventDataProto.CancelWshEventData.newBuilder();
         if (Util.isValidValue(reqId)) cancelWshEventDataBuilder.setReqId(reqId);
         return cancelWshEventDataBuilder.build();
+    }
+
+    public static ScannerParametersRequestProto.ScannerParametersRequest createScannerParametersRequestProto() {
+        ScannerParametersRequestProto.ScannerParametersRequest.Builder scannerParametersRequestBuilder = ScannerParametersRequestProto.ScannerParametersRequest.newBuilder();
+        return scannerParametersRequestBuilder.build();
+    }
+
+    public static ScannerSubscriptionRequestProto.ScannerSubscriptionRequest createScannerSubscriptionRequestProto(int reqId, ScannerSubscription subscription, 
+            List<TagValue> scannerSubscriptionOptionsList, List<TagValue> scannerSubscriptionFilterOptionsList) {
+        ScannerSubscriptionRequestProto.ScannerSubscriptionRequest.Builder scannerSubscriptionRequestBuilder = ScannerSubscriptionRequestProto.ScannerSubscriptionRequest.newBuilder();
+        if (Util.isValidValue(reqId)) scannerSubscriptionRequestBuilder.setReqId(reqId);
+        ScannerSubscriptionProto.ScannerSubscription scannerSubscriptionProto = createScannerSubscriptionProto(subscription, scannerSubscriptionOptionsList, scannerSubscriptionFilterOptionsList);
+        if (scannerSubscriptionProto != null) scannerSubscriptionRequestBuilder.setScannerSubscription(scannerSubscriptionProto);
+        return scannerSubscriptionRequestBuilder.build();
+    }
+
+    private static ScannerSubscriptionProto.ScannerSubscription createScannerSubscriptionProto(ScannerSubscription subscription,
+            List<TagValue> scannerSubscriptionOptionsList, List<TagValue> scannerSubscriptionFilterOptionsList) {
+        if (subscription == null) {
+            return null;
+        }
+        ScannerSubscriptionProto.ScannerSubscription.Builder scannerSubscriptionBuilder = ScannerSubscriptionProto.ScannerSubscription.newBuilder();
+        if (Util.isValidValue(subscription.numberOfRows())) scannerSubscriptionBuilder.setNumberOfRows(subscription.numberOfRows());
+        if (!Util.StringIsEmpty(subscription.instrument())) scannerSubscriptionBuilder.setInstrument(subscription.instrument());
+        if (!Util.StringIsEmpty(subscription.locationCode())) scannerSubscriptionBuilder.setLocationCode(subscription.locationCode());
+        if (!Util.StringIsEmpty(subscription.scanCode())) scannerSubscriptionBuilder.setScanCode(subscription.scanCode());
+        if (Util.isValidValue(subscription.abovePrice())) scannerSubscriptionBuilder.setAbovePrice(subscription.abovePrice());
+        if (Util.isValidValue(subscription.belowPrice())) scannerSubscriptionBuilder.setBelowPrice(subscription.belowPrice());
+        if (Util.isValidValue(subscription.aboveVolume())) scannerSubscriptionBuilder.setAboveVolume(subscription.aboveVolume());
+        if (Util.isValidValue(subscription.averageOptionVolumeAbove())) scannerSubscriptionBuilder.setAverageOptionVolumeAbove(subscription.averageOptionVolumeAbove());
+        if (Util.isValidValue(subscription.marketCapAbove())) scannerSubscriptionBuilder.setMarketCapAbove(subscription.marketCapAbove());
+        if (Util.isValidValue(subscription.marketCapBelow())) scannerSubscriptionBuilder.setMarketCapBelow(subscription.marketCapBelow());
+        if (!Util.StringIsEmpty(subscription.moodyRatingAbove())) scannerSubscriptionBuilder.setMoodyRatingAbove(subscription.moodyRatingAbove());
+        if (!Util.StringIsEmpty(subscription.moodyRatingBelow())) scannerSubscriptionBuilder.setMoodyRatingBelow(subscription.moodyRatingBelow());
+        if (!Util.StringIsEmpty(subscription.spRatingAbove())) scannerSubscriptionBuilder.setSpRatingAbove(subscription.spRatingAbove());
+        if (!Util.StringIsEmpty(subscription.spRatingBelow())) scannerSubscriptionBuilder.setSpRatingBelow(subscription.spRatingBelow());
+        if (!Util.StringIsEmpty(subscription.maturityDateAbove())) scannerSubscriptionBuilder.setMaturityDateAbove(subscription.maturityDateAbove());
+        if (!Util.StringIsEmpty(subscription.maturityDateBelow())) scannerSubscriptionBuilder.setMaturityDateBelow(subscription.maturityDateBelow());
+        if (Util.isValidValue(subscription.couponRateAbove())) scannerSubscriptionBuilder.setCouponRateAbove(subscription.couponRateAbove());
+        if (Util.isValidValue(subscription.couponRateBelow())) scannerSubscriptionBuilder.setCouponRateBelow(subscription.couponRateBelow());
+        if (subscription.excludeConvertible()) scannerSubscriptionBuilder.setExcludeConvertible(subscription.excludeConvertible());
+        if (!Util.StringIsEmpty(subscription.scannerSettingPairs())) scannerSubscriptionBuilder.setScannerSettingPairs(subscription.scannerSettingPairs());
+        if (!Util.StringIsEmpty(subscription.stockTypeFilter())) scannerSubscriptionBuilder.setStockTypeFilter(subscription.stockTypeFilter());
+        
+        if (scannerSubscriptionOptionsList != null && !scannerSubscriptionOptionsList.isEmpty()) {
+            Map<String, String> scannerSubscriptionOptions = scannerSubscriptionOptionsList.stream().collect(Collectors.toMap(e -> e.m_tag, e -> e.m_value));
+            scannerSubscriptionBuilder.putAllScannerSubscriptionOptions(scannerSubscriptionOptions);
+        }
+        if (scannerSubscriptionFilterOptionsList != null && !scannerSubscriptionFilterOptionsList.isEmpty()) {
+            Map<String, String> scannerSubscriptionFilterOptions = scannerSubscriptionFilterOptionsList.stream().collect(Collectors.toMap(e -> e.m_tag, e -> e.m_value));
+            scannerSubscriptionBuilder.putAllScannerSubscriptionFilterOptions(scannerSubscriptionFilterOptions);
+        }
+        return scannerSubscriptionBuilder.build();
+    }
+    
+    public static FundamentalsDataRequestProto.FundamentalsDataRequest createFundamentalsDataRequestProto(int reqId, Contract contract, String reportType, List<TagValue> fundamentalsDataOptionsList) {
+        FundamentalsDataRequestProto.FundamentalsDataRequest.Builder fundamentalsDataRequestBuilder = FundamentalsDataRequestProto.FundamentalsDataRequest.newBuilder();
+        if (Util.isValidValue(reqId)) fundamentalsDataRequestBuilder.setReqId(reqId);
+        ContractProto.Contract contractProto = createContractProto(contract, null);
+        if (contractProto != null) fundamentalsDataRequestBuilder.setContract(contractProto);
+        if (!Util.StringIsEmpty(reportType)) fundamentalsDataRequestBuilder.setReportType(reportType);
+        if (fundamentalsDataOptionsList != null && !fundamentalsDataOptionsList.isEmpty()) {
+            Map<String, String> fundamentalsDataOptions = fundamentalsDataOptionsList.stream().collect(Collectors.toMap(e -> e.m_tag, e -> e.m_value));
+            fundamentalsDataRequestBuilder.putAllFundamentalsDataOptions(fundamentalsDataOptions);
+        }
+        return fundamentalsDataRequestBuilder.build();
+    }
+
+    public static PnLRequestProto.PnLRequest createPnLRequestProto(int reqId, String account, String modelCode) {
+        PnLRequestProto.PnLRequest.Builder pnlRequestBuilder = PnLRequestProto.PnLRequest.newBuilder();
+        if (Util.isValidValue(reqId)) pnlRequestBuilder.setReqId(reqId);
+        if (!Util.StringIsEmpty(account)) pnlRequestBuilder.setAccount(account);
+        if (!Util.StringIsEmpty(modelCode)) pnlRequestBuilder.setModelCode(modelCode);
+        return pnlRequestBuilder.build();
+    }
+
+    public static PnLSingleRequestProto.PnLSingleRequest createPnLSingleRequestProto(int reqId, String account, String modelCode, int conId) {
+        PnLSingleRequestProto.PnLSingleRequest.Builder pnlSingleRequestBuilder = PnLSingleRequestProto.PnLSingleRequest.newBuilder();
+        if (Util.isValidValue(reqId)) pnlSingleRequestBuilder.setReqId(reqId);
+        if (!Util.StringIsEmpty(account)) pnlSingleRequestBuilder.setAccount(account);
+        if (!Util.StringIsEmpty(modelCode)) pnlSingleRequestBuilder.setModelCode(modelCode);
+        if (Util.isValidValue(conId)) pnlSingleRequestBuilder.setConId(conId);
+        return pnlSingleRequestBuilder.build();
+    }
+
+    public static CancelScannerSubscriptionProto.CancelScannerSubscription createCancelScannerSubscriptionProto(int reqId) {
+        CancelScannerSubscriptionProto.CancelScannerSubscription.Builder cancelScannerSubscriptionBuilder = CancelScannerSubscriptionProto.CancelScannerSubscription.newBuilder();
+        if (Util.isValidValue(reqId)) cancelScannerSubscriptionBuilder.setReqId(reqId);
+        return cancelScannerSubscriptionBuilder.build();
+    }
+
+    public static CancelFundamentalsDataProto.CancelFundamentalsData createCancelFundamentalsDataProto(int reqId) {
+        CancelFundamentalsDataProto.CancelFundamentalsData.Builder cancelFundamentalsDataBuilder = CancelFundamentalsDataProto.CancelFundamentalsData.newBuilder();
+        if (Util.isValidValue(reqId)) cancelFundamentalsDataBuilder.setReqId(reqId);
+        return cancelFundamentalsDataBuilder.build();
+    }
+
+    public static CancelPnLProto.CancelPnL createCancelPnLProto(int reqId) {
+        CancelPnLProto.CancelPnL.Builder cancelPnLBuilder = CancelPnLProto.CancelPnL.newBuilder();
+        if (Util.isValidValue(reqId)) cancelPnLBuilder.setReqId(reqId);
+        return cancelPnLBuilder.build();
+    }
+
+    public static CancelPnLSingleProto.CancelPnLSingle createCancelPnLSingleProto(int reqId) {
+        CancelPnLSingleProto.CancelPnLSingle.Builder cancelPnLSingleBuilder = CancelPnLSingleProto.CancelPnLSingle.newBuilder();
+        if (Util.isValidValue(reqId)) cancelPnLSingleBuilder.setReqId(reqId);
+        return cancelPnLSingleBuilder.build();
     }
 
 }

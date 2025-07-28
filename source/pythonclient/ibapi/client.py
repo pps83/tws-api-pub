@@ -174,6 +174,8 @@ from ibapi.client_utils import createHeadTimestampRequestProto, createCancelHead
 from ibapi.client_utils import createHistoricalTicksRequestProto, createTickByTickRequestProto, createCancelTickByTickProto
 from ibapi.client_utils import createNewsBulletinsRequestProto, createCancelNewsBulletinsProto, createNewsArticleRequestProto, createNewsProvidersRequestProto
 from ibapi.client_utils import createHistoricalNewsRequestProto, createWshMetaDataRequestProto, createCancelWshMetaDataProto, createWshEventDataRequestProto, createCancelWshEventDataProto
+from ibapi.client_utils import createScannerParametersRequestProto, createScannerSubscriptionRequestProto, createCancelScannerSubscriptionProto
+from ibapi.client_utils import createFundamentalsDataRequestProto, createCancelFundamentalsDataProto, createPnLRequestProto, createCancelPnLProto, createPnLSingleRequestProto, createCancelPnLSingleProto
 
 from ibapi.protobuf.ComboLeg_pb2 import ComboLeg as ComboLegProto
 from ibapi.protobuf.ExecutionFilter_pb2 import ExecutionFilter as ExecutionFilterProto
@@ -221,6 +223,16 @@ from ibapi.protobuf.WshMetaDataRequest_pb2 import WshMetaDataRequest as WshMetaD
 from ibapi.protobuf.CancelWshMetaData_pb2 import CancelWshMetaData as CancelWshMetaDataProto
 from ibapi.protobuf.WshEventDataRequest_pb2 import WshEventDataRequest as WshEventDataRequestProto
 from ibapi.protobuf.CancelWshEventData_pb2 import CancelWshEventData as CancelWshEventDataProto
+from ibapi.protobuf.ScannerParametersRequest_pb2 import ScannerParametersRequest as ScannerParametersRequestProto
+from ibapi.protobuf.ScannerSubscriptionRequest_pb2 import ScannerSubscriptionRequest as ScannerSubscriptionRequestProto
+from ibapi.protobuf.ScannerSubscription_pb2 import ScannerSubscription as ScannerSubscriptionProto
+from ibapi.protobuf.FundamentalsDataRequest_pb2 import FundamentalsDataRequest as FundamentalsDataRequestProto
+from ibapi.protobuf.PnLRequest_pb2 import PnLRequest as PnLRequestProto
+from ibapi.protobuf.PnLSingleRequest_pb2 import PnLSingleRequest as PnLSingleRequestProto
+from ibapi.protobuf.CancelScannerSubscription_pb2 import CancelScannerSubscription as CancelScannerSubscriptionProto
+from ibapi.protobuf.CancelFundamentalsData_pb2 import CancelFundamentalsData as CancelFundamentalsDataProto
+from ibapi.protobuf.CancelPnL_pb2 import CancelPnL as CancelPnLProto
+from ibapi.protobuf.CancelPnLSingle_pb2 import CancelPnLSingle as CancelPnLSingleProto
 
 # TODO: use pylint
 
@@ -3387,6 +3399,10 @@ class EClient(object):
     #########################################################################
 
     def reqPnL(self, reqId: int, account: str, modelCode: str):
+        if self.useProtoBuf(OUT.REQ_PNL):
+            self.reqPnLProtoBuf(createPnLRequestProto(reqId, account, modelCode))
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -3417,8 +3433,34 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQPNL.code(), FAIL_SEND_REQPNL.msg() + str(ex))
             return
 
+    def reqPnLProtoBuf(self, pnlRequestProto: PnLRequestProto):
+        if pnlRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = pnlRequestProto.reqId if pnlRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = pnlRequestProto.SerializeToString()
+            self.sendMsgProtoBuf(OUT.REQ_PNL + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQPNL.code(), FAIL_SEND_REQPNL.msg() + str(ex))
+            return
 
     def cancelPnL(self, reqId: int):
+        if self.useProtoBuf(OUT.CANCEL_PNL):
+            self.cancelPnLProtoBuf(createCancelPnLProto(reqId))
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -3442,7 +3484,31 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCELPNL.code(), FAIL_SEND_CANCELPNL.msg() + str(ex))
             return
 
+    def cancelPnLProtoBuf(self, cancelPnLProto: CancelPnLProto):
+        if cancelPnLProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = cancelPnLProto.reqId if cancelPnLProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = cancelPnLProto.SerializeToString()
+            self.sendMsgProtoBuf(OUT.CANCEL_PNL + PROTOBUF_MSG_ID, serializedString)
+
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCELPNL.code(), FAIL_SEND_CANCELPNL.msg() + str(ex))
+            return
+
     def reqPnLSingle(self, reqId: int, account: str, modelCode: str, conid: int):
+        if self.useProtoBuf(OUT.REQ_PNL_SINGLE):
+            self.reqPnLSingleProtoBuf(createPnLSingleRequestProto(reqId, account, modelCode, conid))
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -3474,7 +3540,34 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQPNLSINGLE.code(), FAIL_SEND_REQPNLSINGLE.msg() + str(ex))
             return
 
+    def reqPnLSingleProtoBuf(self, pnlSingleRequestProto: PnLSingleRequestProto):
+        if pnlSingleRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = pnlSingleRequestProto.reqId if pnlSingleRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = pnlSingleRequestProto.SerializeToString()
+            self.sendMsgProtoBuf(OUT.REQ_PNL_SINGLE + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQPNLSINGLE.code(), FAIL_SEND_REQPNLSINGLE.msg() + str(ex))
+            return
+
     def cancelPnLSingle(self, reqId: int):
+        if self.useProtoBuf(OUT.CANCEL_PNL_SINGLE):
+            self.cancelPnLSingleProtoBuf(createCancelPnLSingleProto(reqId))
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -3493,6 +3586,26 @@ class EClient(object):
         try:
             msg = make_field(reqId)
             self.sendMsg(OUT.CANCEL_PNL_SINGLE, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCELPNLSINGLE.code(), FAIL_SEND_CANCELPNLSINGLE.msg() + str(ex))
+            return
+
+    def cancelPnLSingleProtoBuf(self, cancelPnLSingleProto: CancelPnLSingleProto):
+        if cancelPnLSingleProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = cancelPnLSingleProto.reqId if cancelPnLSingleProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = cancelPnLSingleProto.SerializeToString()
+            self.sendMsgProtoBuf(OUT.CANCEL_PNL_SINGLE + PROTOBUF_MSG_ID, serializedString)
+
         except Exception as ex:
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCELPNLSINGLE.code(), FAIL_SEND_CANCELPNLSINGLE.msg() + str(ex))
             return
@@ -4884,6 +4997,9 @@ class EClient(object):
 
     def reqScannerParameters(self):
         """Requests an XML string that describes all possible scanner queries."""
+        if self.useProtoBuf(OUT.REQ_SCANNER_PARAMETERS):
+            self.reqScannerParametersProtoBuf(createScannerParametersRequestProto())
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -4901,6 +5017,24 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQSCANNERPARAMETERS.code(), FAIL_SEND_REQSCANNERPARAMETERS.msg() + str(ex))
             return
 
+    def reqScannerParametersProtoBuf(self, scannerParametersRequestProto: ScannerParametersRequestProto):
+        if scannerParametersRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = scannerParametersRequestProto.SerializeToString()
+            self.sendMsgProtoBuf(OUT.REQ_SCANNER_PARAMETERS + PROTOBUF_MSG_ID, serializedString)
+
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQSCANNERPARAMETERS.code(), FAIL_SEND_REQSCANNERPARAMETERS.msg() + str(ex))
+            return
+
     def reqScannerSubscription(
         self,
         reqId: int,
@@ -4913,6 +5047,10 @@ class EClient(object):
             possible parameters used to filter results.
         scannerSubscriptionOptions:TagValueList - For internal use only.
             Use default value XYZ."""
+
+        if self.useProtoBuf(OUT.REQ_SCANNER_SUBSCRIPTION):
+            self.reqScannerSubscriptionProtoBuf(createScannerSubscriptionRequestProto(reqId, subscription, scannerSubscriptionOptions, scannerSubscriptionFilterOptions))
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -4996,8 +5134,35 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQSCANNER.code(), FAIL_SEND_REQSCANNER.msg() + str(ex))
             return
 
+    def reqScannerSubscriptionProtoBuf(self, scannerSubscriptionRequestProto: ScannerSubscriptionRequestProto):
+        if scannerSubscriptionRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = scannerSubscriptionRequestProto.reqId if scannerSubscriptionRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = scannerSubscriptionRequestProto.SerializeToString()
+            self.sendMsgProtoBuf(OUT.REQ_SCANNER_SUBSCRIPTION + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQSCANNER.code(), FAIL_SEND_REQSCANNER.msg() + str(ex))
+            return
+
     def cancelScannerSubscription(self, reqId: int):
         """reqId:int - The ticker ID. Must be a unique value."""
+
+        if self.useProtoBuf(OUT.CANCEL_SCANNER_SUBSCRIPTION):
+            self.cancelScannerSubscriptionProtoBuf(createCancelScannerSubscriptionProto(reqId))
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -5014,6 +5179,26 @@ class EClient(object):
             )
 
             self.sendMsg(OUT.CANCEL_SCANNER_SUBSCRIPTION, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANSCANNER.code(), FAIL_SEND_CANSCANNER.msg() + str(ex))
+            return
+
+    def cancelScannerSubscriptionProtoBuf(self, cancelScannerSubscriptionProto: CancelScannerSubscriptionProto):
+        if cancelScannerSubscriptionProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = cancelScannerSubscriptionProto.reqId if cancelScannerSubscriptionProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = cancelScannerSubscriptionProto.SerializeToString()
+            self.sendMsgProtoBuf(OUT.CANCEL_SCANNER_SUBSCRIPTION + PROTOBUF_MSG_ID, serializedString)
+
         except Exception as ex:
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANSCANNER.code(), FAIL_SEND_CANSCANNER.msg() + str(ex))
             return
@@ -5239,6 +5424,10 @@ class EClient(object):
             ReportsFinStatements (financial statements)
             RESC (analyst estimates)"""
 
+        if self.useProtoBuf(OUT.REQ_FUNDAMENTAL_DATA):
+            self.reqFundamentalsDataProtoBuf(createFundamentalsDataRequestProto(reqId, contract, reportType, fundamentalDataOptions))
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -5309,10 +5498,37 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQFUNDDATA.code(), FAIL_SEND_REQFUNDDATA.msg() + str(ex))
             return
 
+    def reqFundamentalsDataProtoBuf(self, fundamentalsDataRequestProto: FundamentalsDataRequestProto):
+        if fundamentalsDataRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = fundamentalsDataRequestProto.reqId if fundamentalsDataRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = fundamentalsDataRequestProto.SerializeToString()
+            self.sendMsgProtoBuf(OUT.REQ_FUNDAMENTAL_DATA + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQFUNDDATA.code(), FAIL_SEND_REQFUNDDATA.msg() + str(ex))
+            return
+
     def cancelFundamentalData(self, reqId: TickerId):
         """Call this function to stop receiving fundamental data.
 
         reqId:TickerId - The ID of the data request."""
+
+        if self.useProtoBuf(OUT.CANCEL_FUNDAMENTAL_DATA):
+            self.cancelFundamentalsDataProtoBuf(createCancelFundamentalsDataProto(reqId))
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -5338,6 +5554,26 @@ class EClient(object):
             )
 
             self.sendMsg(OUT.CANCEL_FUNDAMENTAL_DATA, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANFUNDDATA.code(), FAIL_SEND_CANFUNDDATA.msg() + str(ex))
+            return
+
+    def cancelFundamentalsDataProtoBuf(self, cancelFundamentalsDataProto: CancelFundamentalsDataProto):
+        if cancelFundamentalsDataProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = cancelFundamentalsDataProto.reqId if cancelFundamentalsDataProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = cancelFundamentalsDataProto.SerializeToString()
+            self.sendMsgProtoBuf(OUT.CANCEL_FUNDAMENTAL_DATA + PROTOBUF_MSG_ID, serializedString)
+
         except Exception as ex:
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANFUNDDATA.code(), FAIL_SEND_CANFUNDDATA.msg() + str(ex))
             return

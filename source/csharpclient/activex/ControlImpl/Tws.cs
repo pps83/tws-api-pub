@@ -814,8 +814,8 @@ namespace TWSLib
         {
             this.socket.reqScannerSubscription(tickerId,
                 (ScannerSubscription)(subscription as ComScannerSubscription),
-                options,
-                scannerSubscriptionFilterOptions);
+                Util.StringToTagValueList(options),
+                Util.StringToTagValueList(scannerSubscriptionFilterOptions));
         }
 
 
@@ -2318,6 +2318,11 @@ namespace TWSLib
         void EWrapper.wshMetaDataProtoBuf(IBApi.protobuf.WshMetaData wshMetaDataProto) { }
         void EWrapper.wshEventDataProtoBuf(IBApi.protobuf.WshEventData wshEventDataProto) { }
         void EWrapper.tickNewsProtoBuf(IBApi.protobuf.TickNews tickNewsProto) { }
+        void EWrapper.scannerParametersProtoBuf(IBApi.protobuf.ScannerParameters scannerParametersProto) { }
+        void EWrapper.scannerDataProtoBuf(IBApi.protobuf.ScannerData scannerDataProto) { }
+        void EWrapper.fundamentalsDataProtoBuf(IBApi.protobuf.FundamentalsData fundamentalsDataProto) { }
+        void EWrapper.pnlProtoBuf(IBApi.protobuf.PnL pnlProto) { }
+        void EWrapper.pnlSingleProtoBuf(IBApi.protobuf.PnLSingle pnlSingleProto) { }
         #endregion
 
         List<ComboLeg> comboLegs = new List<ComboLeg>();

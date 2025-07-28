@@ -93,6 +93,11 @@ from ibapi.protobuf.HistoricalNewsEnd_pb2 import HistoricalNewsEnd as Historical
 from ibapi.protobuf.WshMetaData_pb2 import WshMetaData as WshMetaDataProto
 from ibapi.protobuf.WshEventData_pb2 import WshEventData as WshEventDataProto
 from ibapi.protobuf.TickNews_pb2 import TickNews as TickNewsProto
+from ibapi.protobuf.ScannerParameters_pb2 import ScannerParameters as ScannerParametersProto
+from ibapi.protobuf.ScannerData_pb2 import ScannerData as ScannerDataProto
+from ibapi.protobuf.FundamentalsData_pb2 import FundamentalsData as FundamentalsDataProto
+from ibapi.protobuf.PnL_pb2 import PnL as PnLProto
+from ibapi.protobuf.PnLSingle_pb2 import PnLSingle as PnLSingleProto
 
 def SetupLogger():
     if not os.path.exists("log"):
@@ -1415,7 +1420,7 @@ class TestApp(TestWrapper, TestClient):
 #              "Currency:", contractDetails.contract.currency,
 #              "Distance:", distance, "Benchmark:", benchmark,
 #              "Projection:", projection, "Legs String:", legsStr)
-        print("ScannerData. ReqId:", reqId, ScanData(contractDetails.contract, rank, distance, benchmark, projection, legsStr))
+        print("ScannerData. ReqId:", reqId, ScanData(contractDetails.contract, rank, distance, benchmark, projection, legsStr, contractDetails.marketName))
     # ! [scannerdata]
 
     @iswrapper
@@ -2565,6 +2570,40 @@ class TestApp(TestWrapper, TestClient):
         print("TickNewsProtoBuf")
     # ! [ticknews_protobuf]
 
+    # ! [scannerparameters_protobuf]
+    @iswrapper
+    def scannerParametersProtoBuf(self, scannerParametersProto: ScannerParametersProto):
+        super().scannerParametersProtoBuf(scannerParametersProto)
+        print("ScannerParametersProtoBuf")
+    # ! [scannerparameters_protobuf]
+
+    # ! [scannerdata_protobuf]
+    @iswrapper
+    def scannerDataProtoBuf(self, scannerDataProto: ScannerDataProto):
+        super().scannerDataProtoBuf(scannerDataProto)
+        print("ScannerDataProtoBuf")
+    # ! [scannerdata_protobuf]
+
+    # ! [fundamentalsdata_protobuf]
+    @iswrapper
+    def fundamentalsDataProtoBuf(self, fundamentalsDataProto: FundamentalsDataProto):
+        super().fundamentalsDataProtoBuf(fundamentalsDataProto)
+        print("FundamentalsDataProtoBuf")
+    # ! [fundamentalsdata_protobuf]
+
+    # ! [pnl_protobuf]
+    @iswrapper
+    def pnlProtoBuf(self, pnlProto: PnLProto):
+        super().pnlProtoBuf(pnlProto)
+        print("PnLProtoBuf")
+    # ! [pnl_protobuf]
+
+    # ! [pnlsingle_protobuf]
+    @iswrapper
+    def pnlSingleProtoBuf(self, pnlSingleProto: PnLSingleProto):
+        super().pnlSingleProtoBuf(pnlSingleProto)
+        print("PnLSingleProtoBuf")
+    # ! [pnlsingle_protobuf]
 
 def main():
     SetupLogger()

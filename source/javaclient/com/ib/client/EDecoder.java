@@ -34,6 +34,7 @@ import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
+import com.ib.client.protobuf.FundamentalsDataProto;
 import com.ib.client.protobuf.HeadTimestampProto;
 import com.ib.client.protobuf.HistogramDataEntryProto;
 import com.ib.client.protobuf.HistogramDataProto;
@@ -62,12 +63,17 @@ import com.ib.client.protobuf.OpenOrderProto;
 import com.ib.client.protobuf.OpenOrdersEndProto;
 import com.ib.client.protobuf.OrderBoundProto;
 import com.ib.client.protobuf.OrderStatusProto;
+import com.ib.client.protobuf.PnLProto;
+import com.ib.client.protobuf.PnLSingleProto;
 import com.ib.client.protobuf.PortfolioValueProto;
 import com.ib.client.protobuf.PositionEndProto;
 import com.ib.client.protobuf.PositionMultiEndProto;
 import com.ib.client.protobuf.PositionMultiProto;
 import com.ib.client.protobuf.PositionProto;
 import com.ib.client.protobuf.RealTimeBarTickProto;
+import com.ib.client.protobuf.ScannerDataElementProto;
+import com.ib.client.protobuf.ScannerDataProto;
+import com.ib.client.protobuf.ScannerParametersProto;
 import com.ib.client.protobuf.TickByTickDataProto;
 import com.ib.client.protobuf.TickGenericProto;
 import com.ib.client.protobuf.TickNewsProto;
@@ -391,6 +397,22 @@ class EDecoder implements ObjectInput {
                 case TICK_NEWS:
                     processTickNewsMsgProtoBuf();
                     break;
+                case SCANNER_PARAMETERS:
+                    processScannerParametersMsgProtoBuf();
+                    break;
+                case SCANNER_DATA:
+                    processScannerDataMsgProtoBuf();
+                    break;
+                case FUNDAMENTAL_DATA:
+                    processFundamentalsDataMsgProtoBuf();
+                    break;
+                case PNL:
+                    processPnLMsgProtoBuf();
+                    break;
+                case PNL_SINGLE:
+                    processPnLSingleMsgProtoBuf();
+                    break;
+                    
                 default: {
                     m_EWrapper.error( EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.UNKNOWN_ID.code(), EClientErrors.UNKNOWN_ID.msg(), null);
                     return 0;
@@ -960,6 +982,23 @@ class EDecoder implements ObjectInput {
         m_EWrapper.pnlSingle(reqId, pos, dailyPnL, unrealizedPnL, realizedPnL, value);
 	}
 
+
+    private void processPnLSingleMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        PnLSingleProto.PnLSingle pnlSingleProto = PnLSingleProto.PnLSingle.parseFrom(byteArray);
+        m_EWrapper.pnlSingleProtoBuf(pnlSingleProto);
+
+        int reqId = pnlSingleProto.hasReqId() ? pnlSingleProto.getReqId() : EClientErrors.NO_VALID_ID;
+        Decimal pos = pnlSingleProto.hasPosition() ? Util.stringToDecimal(pnlSingleProto.getPosition()) : Decimal.INVALID;
+        double dailyPnL = pnlSingleProto.hasDailyPnL() ? pnlSingleProto.getDailyPnL() : Double.MAX_VALUE;
+        double unrealizedPnL = pnlSingleProto.hasUnrealizedPnL() ? pnlSingleProto.getUnrealizedPnL() : Double.MAX_VALUE;
+        double realizedPnL = pnlSingleProto.hasRealizedPnL() ? pnlSingleProto.getRealizedPnL() : Double.MAX_VALUE;
+        double value = pnlSingleProto.hasValue() ? pnlSingleProto.getValue() : Double.MAX_VALUE;
+
+        m_EWrapper.pnlSingle(reqId, pos, dailyPnL, unrealizedPnL, realizedPnL, value);
+    }
+
 	private void processPnLMsg() throws IOException {
 		int reqId = readInt();
 		double dailyPnL = readDouble();
@@ -976,6 +1015,21 @@ class EDecoder implements ObjectInput {
 		
 		m_EWrapper.pnl(reqId, dailyPnL, unrealizedPnL, realizedPnL);
 	}
+
+
+    private void processPnLMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        PnLProto.PnL pnlProto = PnLProto.PnL.parseFrom(byteArray);
+        m_EWrapper.pnlProtoBuf(pnlProto);
+
+        int reqId = pnlProto.hasReqId() ? pnlProto.getReqId() : EClientErrors.NO_VALID_ID;
+        double dailyPnL = pnlProto.hasDailyPnL() ? pnlProto.getDailyPnL() : Double.MAX_VALUE;
+        double unrealizedPnL = pnlProto.hasUnrealizedPnL() ? pnlProto.getUnrealizedPnL() : Double.MAX_VALUE;
+        double realizedPnL = pnlProto.hasRealizedPnL() ? pnlProto.getRealizedPnL() : Double.MAX_VALUE;
+
+        m_EWrapper.pnl(reqId, dailyPnL, unrealizedPnL, realizedPnL);
+    }
 
     private void processHistogramDataMsg() throws IOException {
     	int reqId = readInt();
@@ -1447,6 +1501,18 @@ class EDecoder implements ObjectInput {
 		m_EWrapper.fundamentalData(reqId, data);
 	}
 
+    private void processFundamentalsDataMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        FundamentalsDataProto.FundamentalsData fundamentalsDataProto = FundamentalsDataProto.FundamentalsData.parseFrom(byteArray);
+        m_EWrapper.fundamentalsDataProtoBuf(fundamentalsDataProto);
+
+        int reqId = fundamentalsDataProto.hasReqId() ? fundamentalsDataProto.getReqId() : EClientErrors.NO_VALID_ID;
+        String data = fundamentalsDataProto.hasData() ? fundamentalsDataProto.getData() : "";
+
+        m_EWrapper.fundamentalData(reqId, data);
+    }
+
 	private void processRealTimeBarsMsg() throws IOException {
 		/*int version =*/ readInt();
 		int reqId = readInt();
@@ -1491,6 +1557,17 @@ class EDecoder implements ObjectInput {
 		String xml = readStr();
 		m_EWrapper.scannerParameters(xml);
 	}
+
+    private void processScannerParametersMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        ScannerParametersProto.ScannerParameters scannerParametersProto = ScannerParametersProto.ScannerParameters.parseFrom(byteArray);
+        m_EWrapper.scannerParametersProtoBuf(scannerParametersProto);
+
+        String xml = scannerParametersProto.hasXml() ? scannerParametersProto.getXml() : "";
+
+        m_EWrapper.scannerParameters(xml);
+    }
 
 	private void processHistoricalDataMsg() throws IOException {
 	    int version = Integer.MAX_VALUE;
@@ -2079,6 +2156,38 @@ class EDecoder implements ObjectInput {
 		}
 		m_EWrapper.scannerDataEnd(tickerId);
 	}
+
+    private void processScannerDataMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        ScannerDataProto.ScannerData scannerDataProto = ScannerDataProto.ScannerData.parseFrom(byteArray);
+        m_EWrapper.scannerDataProtoBuf(scannerDataProto);
+
+        int reqId = scannerDataProto.hasReqId() ? scannerDataProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        if (scannerDataProto.getScannerDataElementCount() > 0) {
+            for (ScannerDataElementProto.ScannerDataElement element : scannerDataProto.getScannerDataElementList()) {
+                int rank = element.hasRank() ? element.getRank() : 0;
+
+                // Set contract details
+                ContractDetails contractDetails = new ContractDetails();
+                if (element.hasContract()) {
+                    Contract contract = EDecoderUtils.decodeContract(element.getContract());
+                    contractDetails.contract(contract);
+                    contractDetails.marketName(element.hasMarketName() ? element.getMarketName() : "");
+                }
+
+                String distance = element.hasDistance() ? element.getDistance() : "";
+                String benchmark = element.hasBenchmark() ? element.getBenchmark() : "";
+                String projection = element.hasProjection() ? element.getProjection() : "";
+                String comboKey = element.hasComboKey() ? element.getComboKey() : "";
+
+                m_EWrapper.scannerData(reqId, rank, contractDetails, distance, benchmark, projection, comboKey);
+            }
+        }
+
+        m_EWrapper.scannerDataEnd(reqId);
+    }
 
 	private void processNextValidIdMsg() throws IOException {
 		/*int version =*/ readInt();

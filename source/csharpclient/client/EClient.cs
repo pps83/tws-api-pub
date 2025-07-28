@@ -602,9 +602,39 @@ namespace IBApi
          */
         public void cancelFundamentalData(int reqId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelFundamentalData))
+            {
+                cancelFundamentalsDataProtoBuf(EClientUtils.createCancelFundamentalsDataProto(reqId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.FUNDAMENTAL_DATA, " It does not support fundamental data requests.")) return;
             SendCancelRequest(OutgoingMessages.CancelFundamentalData, 1, reqId, EClientErrors.FAIL_SEND_CANFUNDDATA, serverVersion);
+        }
+
+        public void cancelFundamentalsDataProtoBuf(protobuf.CancelFundamentalsData cancelFundamentalsDataProto)
+        {
+            if (cancelFundamentalsDataProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelFundamentalsDataProto.HasReqId ? cancelFundamentalsDataProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelFundamentalData, serverVersion);
+                paramsList.AddParameter(cancelFundamentalsDataProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANFUNDDATA);
         }
 
         /**
@@ -905,9 +935,39 @@ namespace IBApi
          */
         public void cancelScannerSubscription(int tickerId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelScannerSubscription))
+            {
+                cancelScannerSubscriptionProtoBuf(EClientUtils.createCancelScannerSubscriptionProto(tickerId));
+                return;
+            }
+
             if (!CheckConnection()) return;
 
             SendCancelRequest(OutgoingMessages.CancelScannerSubscription, 1, tickerId, EClientErrors.FAIL_SEND_CANSCANNER, serverVersion);
+        }
+
+        public void cancelScannerSubscriptionProtoBuf(protobuf.CancelScannerSubscription cancelScannerSubscriptionProto)
+        {
+            if (cancelScannerSubscriptionProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelScannerSubscriptionProto.HasReqId ? cancelScannerSubscriptionProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelScannerSubscription, serverVersion);
+                paramsList.AddParameter(cancelScannerSubscriptionProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANSCANNER);
         }
 
         /**
@@ -1987,6 +2047,12 @@ namespace IBApi
             //reserved for future use, must be blank
             List<TagValue> fundamentalDataOptions)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestFundamentalData))
+            {
+                reqFundamentalsDataProtoBuf(EClientUtils.createFundamentalsDataRequestProto(reqId, contract, reportType, fundamentalDataOptions));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(reqId, MinServerVer.FUNDAMENTAL_DATA, " It does not support Fundamental Data requests.")) return;
             if ((!IsEmpty(contract.TradingClass) || contract.ConId > 0 || !IsEmpty(contract.Multiplier)) && !CheckServerVersion(reqId, MinServerVer.TRADING_CLASS, "")) return;
@@ -2015,6 +2081,30 @@ namespace IBApi
                 paramsList.AddParameter(contract.LocalSymbol);
                 paramsList.AddParameter(reportType);
                 if (serverVersion >= MinServerVer.LINKING) paramsList.AddParameter(fundamentalDataOptions);
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQFUNDDATA);
+        }
+
+        public void reqFundamentalsDataProtoBuf(protobuf.FundamentalsDataRequest fundamentalsDataRequestProto)
+        {
+            if (fundamentalsDataRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = fundamentalsDataRequestProto.HasReqId ? fundamentalsDataRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestFundamentalData, serverVersion);
+                paramsList.AddParameter(fundamentalsDataRequestProto.ToByteArray());
             }
             catch (EClientException e)
             {
@@ -2774,6 +2864,12 @@ namespace IBApi
          */
         public void reqScannerParameters()
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestScannerParameters))
+            {
+                reqScannerParametersProtoBuf(EClientUtils.createScannerParametersRequestProto());
+                return;
+            }
+
             if (!CheckConnection()) return;
 
             const int VERSION = 1;
@@ -2785,13 +2881,36 @@ namespace IBApi
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQSCANNERPARAMETERS);
         }
 
+        public void reqScannerParametersProtoBuf(protobuf.ScannerParametersRequest scannerParametersRequestProto)
+        {
+            if (scannerParametersRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            paramsList.AddParameter(OutgoingMessages.RequestScannerParameters, serverVersion);
+            paramsList.AddParameter(scannerParametersRequestProto.ToByteArray());
+
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQSCANNERPARAMETERS);
+        }
+
         /**
          * @brief Starts a subscription to market scan results based on the provided parameters.
          * @param reqId the request's identifier
          * @param subscription summary of the scanner subscription including its filters.
          * @sa reqScannerParameters, ScannerSubscription, EWrapper::scannerData
          */
-        public void reqScannerSubscription(int reqId, ScannerSubscription subscription, List<TagValue> scannerSubscriptionOptions, List<TagValue> scannerSubscriptionFilterOptions) => reqScannerSubscription(reqId, subscription, Util.TagValueListToString(scannerSubscriptionOptions), Util.TagValueListToString(scannerSubscriptionFilterOptions));
+        public void reqScannerSubscription(int reqId, ScannerSubscription subscription, List<TagValue> scannerSubscriptionOptions, List<TagValue> scannerSubscriptionFilterOptions)
+        {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestScannerSubscription))
+            {
+                reqScannerSubscriptionProtoBuf(EClientUtils.createScannerSubscriptionRequestProto(reqId, subscription, scannerSubscriptionOptions, scannerSubscriptionFilterOptions));
+                return;
+            }
+
+            reqScannerSubscription(reqId, subscription, Util.TagValueListToString(scannerSubscriptionOptions), Util.TagValueListToString(scannerSubscriptionFilterOptions));
+        }
 
         public void reqScannerSubscription(int reqId, ScannerSubscription subscription, string scannerSubscriptionOptions, string scannerSubscriptionFilterOptions)
         {
@@ -2836,6 +2955,30 @@ namespace IBApi
                 if (serverVersion >= 27) paramsList.AddParameter(subscription.StockTypeFilter);
                 if (serverVersion >= MinServerVer.SCANNER_GENERIC_OPTS) paramsList.AddParameter(scannerSubscriptionFilterOptions);
                 if (serverVersion >= MinServerVer.LINKING) paramsList.AddParameter(scannerSubscriptionOptions);
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQSCANNER);
+        }
+
+        public void reqScannerSubscriptionProtoBuf(protobuf.ScannerSubscriptionRequest scannerSubscriptionRequestProto)
+        {
+            if (scannerSubscriptionRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = scannerSubscriptionRequestProto.HasReqId ? scannerSubscriptionRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestScannerSubscription, serverVersion);
+                paramsList.AddParameter(scannerSubscriptionRequestProto.ToByteArray());
             }
             catch (EClientException e)
             {
@@ -3877,6 +4020,12 @@ namespace IBApi
          */
         public void reqPnL(int reqId, string account, string modelCode)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.ReqPnL))
+            {
+                reqPnLProtoBuf(EClientUtils.createPnLRequestProto(reqId, account, modelCode));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.PNL, "  It does not support PnL requests.")) return;
 
@@ -3899,12 +4048,42 @@ namespace IBApi
             CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQPNL);
         }
 
+        public void reqPnLProtoBuf(protobuf.PnLRequest pnlRequestProto)
+        {
+            if (pnlRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = pnlRequestProto.HasReqId ? pnlRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.ReqPnL, serverVersion);
+                paramsList.AddParameter(pnlRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQPNL);
+        }
+
         /**
          * @brief cancels subscription for real time updated daily PnL
          * params reqId
          */
         public void cancelPnL(int reqId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelPnL))
+            {
+                cancelPnLProtoBuf(EClientUtils.createCancelPnLProto(reqId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.PNL, "  It does not support PnL requests.")) return;
 
@@ -3917,6 +4096,22 @@ namespace IBApi
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELPNL);
         }
 
+        public void cancelPnLProtoBuf(protobuf.CancelPnL cancelPnLProto)
+        {
+            if (cancelPnLProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelPnLProto.HasReqId ? cancelPnLProto.ReqId : IncomingMessage.NotValid;
+
+            paramsList.AddParameter(OutgoingMessages.CancelPnL, serverVersion);
+            paramsList.AddParameter(cancelPnLProto.ToByteArray());
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELPNL);
+        }
+
         /**
          * @brief Requests real time updates for daily PnL of individual positions
          * @param reqId
@@ -3927,6 +4122,12 @@ namespace IBApi
          */
         public void reqPnLSingle(int reqId, string account, string modelCode, int conId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.ReqPnLSingle))
+            {
+                reqPnLSingleProtoBuf(EClientUtils.createPnLSingleRequestProto(reqId, account, modelCode, conId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.PNL, "  It does not support PnL requests.")) return;
 
@@ -3950,12 +4151,42 @@ namespace IBApi
             CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQPNLSINGLE);
         }
 
+        public void reqPnLSingleProtoBuf(protobuf.PnLSingleRequest pnlSingleRequestProto)
+        {
+            if (pnlSingleRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = pnlSingleRequestProto.HasReqId ? pnlSingleRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.ReqPnLSingle, serverVersion);
+                paramsList.AddParameter(pnlSingleRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQPNLSINGLE);
+        }
+
         /**
          * @brief Cancels real time subscription for a positions daily PnL information
          * @param reqId
          */
         public void cancelPnLSingle(int reqId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelPnLSingle))
+            {
+                cancelPnLSingleProtoBuf(EClientUtils.createCancelPnLSingleProto(reqId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.PNL, "  It does not support PnL requests.")) return;
 
@@ -3966,6 +4197,22 @@ namespace IBApi
             paramsList.AddParameter(reqId);
 
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELPNLSINGLE);
+        }
+
+        public void cancelPnLSingleProtoBuf(protobuf.CancelPnLSingle cancelPnLSingleProto)
+        {
+            if (cancelPnLSingleProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelPnLSingleProto.HasReqId ? cancelPnLSingleProto.ReqId : IncomingMessage.NotValid;
+
+            paramsList.AddParameter(OutgoingMessages.CancelPnLSingle, serverVersion);
+            paramsList.AddParameter(cancelPnLSingleProto.ToByteArray());
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCELPNLSINGLE);
         }
 
         /**

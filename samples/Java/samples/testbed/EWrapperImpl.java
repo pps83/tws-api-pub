@@ -23,6 +23,7 @@ import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
+import com.ib.client.protobuf.FundamentalsDataProto;
 import com.ib.client.protobuf.HeadTimestampProto;
 import com.ib.client.protobuf.HistogramDataProto;
 import com.ib.client.protobuf.HistoricalDataEndProto;
@@ -44,12 +45,16 @@ import com.ib.client.protobuf.OpenOrderProto;
 import com.ib.client.protobuf.OpenOrdersEndProto;
 import com.ib.client.protobuf.OrderBoundProto;
 import com.ib.client.protobuf.OrderStatusProto;
+import com.ib.client.protobuf.PnLProto;
+import com.ib.client.protobuf.PnLSingleProto;
 import com.ib.client.protobuf.PortfolioValueProto;
 import com.ib.client.protobuf.PositionEndProto;
 import com.ib.client.protobuf.PositionMultiEndProto;
 import com.ib.client.protobuf.PositionMultiProto;
 import com.ib.client.protobuf.PositionProto;
 import com.ib.client.protobuf.RealTimeBarTickProto;
+import com.ib.client.protobuf.ScannerDataProto;
+import com.ib.client.protobuf.ScannerParametersProto;
 import com.ib.client.protobuf.TickByTickDataProto;
 import com.ib.client.protobuf.TickGenericProto;
 import com.ib.client.protobuf.TickNewsProto;
@@ -930,4 +935,24 @@ public class EWrapperImpl implements EWrapper {
     //! [tickNews]
     @Override public void tickNewsProtoBuf(TickNewsProto.TickNews tickNewsProto) { }
     //! [tickNews]
+
+  //! [scannerParameters]
+    @Override public void scannerParametersProtoBuf(ScannerParametersProto.ScannerParameters scannerParametersProto) { }
+    //! [scannerParameters]
+
+    //! [scannerData]
+    @Override public void scannerDataProtoBuf(ScannerDataProto.ScannerData scannerDataProto) { }
+    //! [scannerData]
+
+    //! [fundamentalsData]
+    @Override public void fundamentalsDataProtoBuf(FundamentalsDataProto.FundamentalsData fundamentalsDataProto) { }
+    //! [fundamentalsData]
+
+    //! [pnl]
+    @Override public void pnlProtoBuf(PnLProto.PnL pnlProto) { }
+    //! [pnl]
+
+    //! [pnlSingle]
+    @Override public void pnlSingleProtoBuf(PnLSingleProto.PnLSingle pnlSingleProto) { }
+    //! [pnlSingle]    
 }

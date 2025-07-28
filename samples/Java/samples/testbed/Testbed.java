@@ -69,7 +69,7 @@ public class Testbed {
 		//rerouteCFDOperations(wrapper.getClient());
 		//marketRuleOperations(wrapper.getClient());
 		//tickDataOperations(wrapper.getClient());
-		//pnlSingle(wrapper.getClient());
+		//pnl(wrapper.getClient());
 		//continuousFuturesOperations(wrapper.getClient());
 		//pnlSingle(wrapper.getClient());
 		//histogram(wrapper.getClient());

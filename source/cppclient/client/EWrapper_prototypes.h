@@ -166,6 +166,11 @@ virtual void historicalNewsEndProtoBuf(const protobuf::HistoricalNewsEnd& histor
 virtual void wshMetaDataProtoBuf(const protobuf::WshMetaData& wshMetaDataProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void wshEventDataProtoBuf(const protobuf::WshEventData& wshEventDataProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void tickNewsProtoBuf(const protobuf::TickNews& tickNewsProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void scannerParametersProtoBuf(const protobuf::ScannerParameters& scannerParametersProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void scannerDataProtoBuf(const protobuf::ScannerData& scannerDataProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void fundamentalsDataProtoBuf(const protobuf::FundamentalsData& fundamentalsDataProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void pnlProtoBuf(const protobuf::PnL& pnlProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void pnlSingleProtoBuf(const protobuf::PnLSingle& pnlSingleProto) EWRAPPER_VIRTUAL_IMPL;
 #endif
 
 #undef EWRAPPER_VIRTUAL_IMPL

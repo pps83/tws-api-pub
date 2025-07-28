@@ -15,7 +15,7 @@ namespace IBApi
         public const int FaGroups = 1;
         public const int FaAliases = 3;
         public const int MinVersion = 100;
-        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_NEWS_DATA;
+        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA;
         public const int MaxMsgSize = 0x00FFFFFF;
 
         public const int PROTOBUF_MSG_ID = 200;
@@ -64,7 +64,16 @@ namespace IBApi
             { OutgoingMessages.ReqWshMetaData, MinServerVer.MIN_SERVER_VER_PROTOBUF_NEWS_DATA },
             { OutgoingMessages.CancelWshMetaData, MinServerVer.MIN_SERVER_VER_PROTOBUF_NEWS_DATA },
             { OutgoingMessages.ReqWshEventData, MinServerVer.MIN_SERVER_VER_PROTOBUF_NEWS_DATA },
-            { OutgoingMessages.CancelWshEventData, MinServerVer.MIN_SERVER_VER_PROTOBUF_NEWS_DATA }
+            { OutgoingMessages.CancelWshEventData, MinServerVer.MIN_SERVER_VER_PROTOBUF_NEWS_DATA },
+            { OutgoingMessages.RequestScannerParameters, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
+            { OutgoingMessages.RequestScannerSubscription, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
+            { OutgoingMessages.CancelScannerSubscription, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
+            { OutgoingMessages.RequestFundamentalData, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
+            { OutgoingMessages.CancelFundamentalData, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
+            { OutgoingMessages.ReqPnL, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
+            { OutgoingMessages.CancelPnL, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
+            { OutgoingMessages.ReqPnLSingle, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
+            { OutgoingMessages.CancelPnLSingle, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA }
         };
     }
 }

@@ -2606,4 +2606,9 @@ void TestCppClient::historicalNewsEndProtoBuf(const protobuf::HistoricalNewsEnd&
 void TestCppClient::wshMetaDataProtoBuf(const protobuf::WshMetaData& wshMetaDataProto) {}
 void TestCppClient::wshEventDataProtoBuf(const protobuf::WshEventData& wshEventDataProto) {}
 void TestCppClient::tickNewsProtoBuf(const protobuf::TickNews& tickNewsProto) {}
+void TestCppClient::scannerParametersProtoBuf(const protobuf::ScannerParameters& scannerParametersProto) {}
+void TestCppClient::scannerDataProtoBuf(const protobuf::ScannerData& scannerDataProto) {}
+void TestCppClient::fundamentalsDataProtoBuf(const protobuf::FundamentalsData& fundamentalsDataProto) {}
+void TestCppClient::pnlProtoBuf(const protobuf::PnL& pnlProto) {}
+void TestCppClient::pnlSingleProtoBuf(const protobuf::PnLSingle& pnlSingleProto) {}
 #endif

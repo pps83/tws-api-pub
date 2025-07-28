@@ -140,6 +140,7 @@
     <Compile Include="EventArgs\protobuf\AccountUpdateMultiEndProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\AccountUpdateMultiProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\ContractDataEndProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\FundamentalsDataProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\HeadTimestampProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\HistogramDataProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\HistoricalDataEndProtoBufEventArgs.vb" />
@@ -153,11 +154,15 @@
     <Compile Include="EventArgs\protobuf\ManagedAccountsProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\NewsArticleProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\NewsProvidersProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\PnLProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\PnLSingleProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\PositionEndProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\PositionMultiEndProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\PositionMultiProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\PositionProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\RealTimeBarTickProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\ScannerDataProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\ScannerParametersProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\TickByTickDataProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\TickNewsProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\TickOptionComputationProtoBufEventArgs.vb" />

@@ -88,6 +88,11 @@ from ibapi.protobuf.HistoricalNewsEnd_pb2 import HistoricalNewsEnd as Historical
 from ibapi.protobuf.WshMetaData_pb2 import WshMetaData as WshMetaDataProto
 from ibapi.protobuf.WshEventData_pb2 import WshEventData as WshEventDataProto
 from ibapi.protobuf.TickNews_pb2 import TickNews as TickNewsProto
+from ibapi.protobuf.ScannerParameters_pb2 import ScannerParameters as ScannerParametersProto
+from ibapi.protobuf.ScannerData_pb2 import ScannerData as ScannerDataProto
+from ibapi.protobuf.FundamentalsData_pb2 import FundamentalsData as FundamentalsDataProto
+from ibapi.protobuf.PnL_pb2 import PnL as PnLProto
+from ibapi.protobuf.PnLSingle_pb2 import PnLSingle as PnLSingleProto
 
 logger = logging.getLogger(__name__)
 
@@ -734,6 +739,34 @@ class Decoder(Object):
                 data.projection,
                 data.legsStr,
             )
+
+        self.wrapper.scannerDataEnd(reqId)
+
+    def processScannerDataMsgProtoBuf(self, protobuf):
+        scannerDataProto = ScannerDataProto()
+        scannerDataProto.ParseFromString(protobuf)
+
+        self.wrapper.scannerDataProtoBuf(scannerDataProto)
+
+        reqId = scannerDataProto.reqId if scannerDataProto.HasField('reqId') else NO_VALID_ID
+
+        if scannerDataProto.scannerDataElement:
+            for element in scannerDataProto.scannerDataElement:
+                rank = element.rank if element.HasField('rank') else 0
+
+                # Set contract details
+                contractDetails = ContractDetails()
+                if element.HasField('contract'):
+                    contract = decodeContract(element.contract)
+                    contractDetails.contract = contract
+                    contractDetails.marketName = element.marketName if element.HasField('marketName') else ""
+
+                distance = element.distance if element.HasField('distance') else ""
+                benchmark = element.benchmark if element.HasField('benchmark') else ""
+                projection = element.projection if element.HasField('projection') else ""
+                comboKey = element.comboKey if element.HasField('comboKey') else ""
+
+                self.wrapper.scannerData(reqId, rank, contractDetails, distance, benchmark, projection, comboKey)
 
         self.wrapper.scannerDataEnd(reqId)
 
@@ -1541,6 +1574,19 @@ class Decoder(Object):
 
         self.wrapper.pnl(reqId, dailyPnL, unrealizedPnL, realizedPnL)
 
+    def processPnLMsgProtoBuf(self, protobuf):
+        pnlProto = PnLProto()
+        pnlProto.ParseFromString(protobuf)
+
+        self.wrapper.pnlProtoBuf(pnlProto)
+
+        reqId = pnlProto.reqId if pnlProto.HasField('reqId') else NO_VALID_ID
+        dailyPnL = pnlProto.dailyPnL if pnlProto.HasField('dailyPnL') else UNSET_DOUBLE
+        unrealizedPnL = pnlProto.unrealizedPnL if pnlProto.HasField('unrealizedPnL') else UNSET_DOUBLE
+        realizedPnL = pnlProto.realizedPnL if pnlProto.HasField('realizedPnL') else UNSET_DOUBLE
+
+        self.wrapper.pnl(reqId, dailyPnL, unrealizedPnL, realizedPnL)
+
     def processPnLSingleMsg(self, fields):
         reqId = decode(int, fields)
         pos = decode(Decimal, fields)
@@ -1555,6 +1601,21 @@ class Decoder(Object):
             realizedPnL = decode(float, fields)
 
         value = decode(float, fields)
+
+        self.wrapper.pnlSingle(reqId, pos, dailyPnL, unrealizedPnL, realizedPnL, value)
+
+    def processPnLSingleMsgProtoBuf(self, protobuf):
+        pnlSingleProto = PnLSingleProto()
+        pnlSingleProto.ParseFromString(protobuf)
+
+        self.wrapper.pnlSingleProtoBuf(pnlSingleProto)
+
+        reqId = pnlSingleProto.reqId if pnlSingleProto.HasField('reqId') else NO_VALID_ID
+        pos = Decimal(pnlSingleProto.position) if pnlSingleProto.HasField('position') else UNSET_DECIMAL
+        dailyPnL = pnlSingleProto.dailyPnL if pnlSingleProto.HasField('dailyPnL') else UNSET_DOUBLE
+        unrealizedPnL = pnlSingleProto.unrealizedPnL if pnlSingleProto.HasField('unrealizedPnL') else UNSET_DOUBLE
+        realizedPnL = pnlSingleProto.realizedPnL if pnlSingleProto.HasField('realizedPnL') else UNSET_DOUBLE
+        value = pnlSingleProto.value if pnlSingleProto.HasField('value') else UNSET_DOUBLE
 
         self.wrapper.pnlSingle(reqId, pos, dailyPnL, unrealizedPnL, realizedPnL, value)
 
@@ -2239,6 +2300,27 @@ class Decoder(Object):
 
         self.wrapper.updateNewsBulletin(msgId, msgType, message, originExch)
 
+    def processScannerParametersMsgProtoBuf(self, protobuf):
+        scannerParametersProto = ScannerParametersProto()
+        scannerParametersProto.ParseFromString(protobuf)
+
+        self.wrapper.scannerParametersProtoBuf(scannerParametersProto)
+
+        xml = scannerParametersProto.xml if scannerParametersProto.HasField('xml') else ""
+
+        self.wrapper.scannerParameters(xml)
+
+    def processFundamentalsDataMsgProtoBuf(self, protobuf):
+        fundamentalsDataProto = FundamentalsDataProto()
+        fundamentalsDataProto.ParseFromString(protobuf)
+
+        self.wrapper.fundamentalsDataProtoBuf(fundamentalsDataProto)
+
+        reqId = fundamentalsDataProto.reqId if fundamentalsDataProto.HasField('reqId') else NO_VALID_ID
+        data = fundamentalsDataProto.data if fundamentalsDataProto.HasField('data') else ""
+
+        self.wrapper.fundamentalData(reqId, data)
+
     ######################################################################
 
     def readLastTradeDate(self, fields, contract: ContractDetails, isBond: bool):
@@ -2516,4 +2598,9 @@ class Decoder(Object):
         IN.WSH_META_DATA: HandleInfo(proc=processWshMetaDataMsgProtoBuf),
         IN.WSH_EVENT_DATA: HandleInfo(proc=processWshEventDataMsgProtoBuf),
         IN.TICK_NEWS: HandleInfo(proc=processTickNewsMsgProtoBuf),
+        IN.SCANNER_PARAMETERS: HandleInfo(proc=processScannerParametersMsgProtoBuf),
+        IN.SCANNER_DATA: HandleInfo(proc=processScannerDataMsgProtoBuf),
+        IN.FUNDAMENTAL_DATA: HandleInfo(proc=processFundamentalsDataMsgProtoBuf),
+        IN.PNL: HandleInfo(proc=processPnLMsgProtoBuf),
+        IN.PNL_SINGLE: HandleInfo(proc=processPnLSingleMsgProtoBuf),
     }

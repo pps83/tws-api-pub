@@ -1028,5 +1028,10 @@ namespace IBApi
         void wshMetaDataProtoBuf(protobuf.WshMetaData wshMetaDataProto);
         void wshEventDataProtoBuf(protobuf.WshEventData wshEventDataProto);
         void tickNewsProtoBuf(protobuf.TickNews tickNewsProto);
+        void scannerParametersProtoBuf(protobuf.ScannerParameters scannerParametersProto);
+        void scannerDataProtoBuf(protobuf.ScannerData scannerDataProto);
+        void fundamentalsDataProtoBuf(protobuf.FundamentalsData fundamentalsDataProto);
+        void pnlProtoBuf(protobuf.PnL pnlProto);
+        void pnlSingleProtoBuf(protobuf.PnLSingle pnlSingleProto);
     }
 }

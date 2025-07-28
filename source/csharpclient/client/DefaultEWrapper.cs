@@ -259,5 +259,10 @@ namespace IBApi
         public virtual void wshMetaDataProtoBuf(protobuf.WshMetaData wshMetaDataProto) { }
         public virtual void wshEventDataProtoBuf(protobuf.WshEventData wshEventDataProto) { }
         public virtual void tickNewsProtoBuf(protobuf.TickNews tickNewsProto) { }
+        public virtual void scannerParametersProtoBuf(IBApi.protobuf.ScannerParameters scannerParametersProto) { }
+        public virtual void scannerDataProtoBuf(IBApi.protobuf.ScannerData scannerDataProto) { }
+        public virtual void fundamentalsDataProtoBuf(IBApi.protobuf.FundamentalsData fundamentalsDataProto) { }
+        public virtual void pnlProtoBuf(IBApi.protobuf.PnL pnlProto) { }
+        public virtual void pnlSingleProtoBuf(IBApi.protobuf.PnLSingle pnlSingleProto) { }
     }
 }

@@ -102,6 +102,11 @@ from ibapi.protobuf.HistoricalNewsEnd_pb2 import HistoricalNewsEnd as Historical
 from ibapi.protobuf.WshMetaData_pb2 import WshMetaData as WshMetaDataProto
 from ibapi.protobuf.WshEventData_pb2 import WshEventData as WshEventDataProto
 from ibapi.protobuf.TickNews_pb2 import TickNews as TickNewsProto
+from ibapi.protobuf.ScannerParameters_pb2 import ScannerParameters as ScannerParametersProto
+from ibapi.protobuf.ScannerData_pb2 import ScannerData as ScannerDataProto
+from ibapi.protobuf.FundamentalsData_pb2 import FundamentalsData as FundamentalsDataProto
+from ibapi.protobuf.PnL_pb2 import PnL as PnLProto
+from ibapi.protobuf.PnLSingle_pb2 import PnLSingle as PnLSingleProto
 
 logger = logging.getLogger(__name__)
 
@@ -1068,4 +1073,19 @@ class EWrapper:
         logAnswer(current_fn_name(), vars())
 
     def tickNewsProtoBuf(self, tickNewsProto: TickNewsProto):
+        logAnswer(current_fn_name(), vars())
+
+    def scannerParametersProtoBuf(self, scannerParametersProto: ScannerParametersProto):
+        logAnswer(current_fn_name(), vars())
+
+    def scannerDataProtoBuf(self, scannerDataProto: ScannerDataProto):
+        logAnswer(current_fn_name(), vars())
+
+    def fundamentalsDataProtoBuf(self, fundamentalsDataProto: FundamentalsDataProto):
+        logAnswer(current_fn_name(), vars())
+
+    def pnlProtoBuf(self, pnlProto: PnLProto):
+        logAnswer(current_fn_name(), vars())
+
+    def pnlSingleProtoBuf(self, pnlSingleProto: PnLSingleProto):
         logAnswer(current_fn_name(), vars())

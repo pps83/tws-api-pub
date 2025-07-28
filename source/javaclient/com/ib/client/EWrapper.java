@@ -21,6 +21,7 @@ import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
+import com.ib.client.protobuf.FundamentalsDataProto;
 import com.ib.client.protobuf.HeadTimestampProto;
 import com.ib.client.protobuf.HistogramDataProto;
 import com.ib.client.protobuf.HistoricalDataEndProto;
@@ -42,12 +43,16 @@ import com.ib.client.protobuf.OpenOrderProto;
 import com.ib.client.protobuf.OpenOrdersEndProto;
 import com.ib.client.protobuf.OrderBoundProto;
 import com.ib.client.protobuf.OrderStatusProto;
+import com.ib.client.protobuf.PnLProto;
+import com.ib.client.protobuf.PnLSingleProto;
 import com.ib.client.protobuf.PortfolioValueProto;
 import com.ib.client.protobuf.PositionEndProto;
 import com.ib.client.protobuf.PositionMultiEndProto;
 import com.ib.client.protobuf.PositionMultiProto;
 import com.ib.client.protobuf.PositionProto;
 import com.ib.client.protobuf.RealTimeBarTickProto;
+import com.ib.client.protobuf.ScannerDataProto;
+import com.ib.client.protobuf.ScannerParametersProto;
 import com.ib.client.protobuf.TickByTickDataProto;
 import com.ib.client.protobuf.TickGenericProto;
 import com.ib.client.protobuf.TickNewsProto;
@@ -220,6 +225,11 @@ public interface EWrapper {
     void historicalNewsEndProtoBuf(HistoricalNewsEndProto.HistoricalNewsEnd historicalNewsEndProto);
     void wshMetaDataProtoBuf(WshMetaDataProto.WshMetaData wshMetaDataProto);
     void wshEventDataProtoBuf(WshEventDataProto.WshEventData wshEventDataProto);
-    void tickNewsProtoBuf(TickNewsProto.TickNews tickNewsProto);    
+    void tickNewsProtoBuf(TickNewsProto.TickNews tickNewsProto);
+    void scannerParametersProtoBuf(ScannerParametersProto.ScannerParameters scannerParametersProto);
+    void scannerDataProtoBuf(ScannerDataProto.ScannerData scannerDataProto);
+    void fundamentalsDataProtoBuf(FundamentalsDataProto.FundamentalsData fundamentalsDataProto);
+    void pnlProtoBuf(PnLProto.PnL pnlProto);
+    void pnlSingleProtoBuf(PnLSingleProto.PnLSingle pnlSingleProto);
 }
 

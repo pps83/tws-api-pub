@@ -977,6 +977,11 @@ void EClient::cancelRealTimeBarsProtoBuf(const protobuf::CancelRealTimeBars& can
 
 void EClient::reqScannerParameters()
 {
+    if (useProtoBuf(REQ_SCANNER_PARAMETERS)) {
+        reqScannerParametersProtoBuf(EClientUtils::createScannerParametersRequestProto());
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -994,10 +999,35 @@ void EClient::reqScannerParameters()
     closeAndSend( msg.str());
 }
 
+void EClient::reqScannerParametersProtoBuf(const protobuf::ScannerParametersRequest& scannerParametersRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    // send req scanner parameters msg
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    ENCODE_MSG_ID(REQ_SCANNER_PARAMETERS + PROTOBUF_MSG_ID);
+
+    // send scanner parameters request
+    scannerParametersRequestProto.SerializeToOstream(&msg);
+    closeAndSend(msg.str());
+}
 
 void EClient::reqScannerSubscription(int tickerId,
                                      const ScannerSubscription& subscription, const TagValueListSPtr& scannerSubscriptionOptions, const TagValueListSPtr& scannerSubscriptionFilterOptions)
 {
+    if (useProtoBuf(REQ_SCANNER_SUBSCRIPTION)) {
+        reqScannerSubscriptionProtoBuf(EClientUtils::createScannerSubscriptionRequestProto(tickerId, subscription, scannerSubscriptionOptions, scannerSubscriptionFilterOptions));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -1056,8 +1086,42 @@ void EClient::reqScannerSubscription(int tickerId,
     closeAndSend( msg.str());
 }
 
+void EClient::reqScannerSubscriptionProtoBuf(const protobuf::ScannerSubscriptionRequest& scannerSubscriptionRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = scannerSubscriptionRequestProto.has_reqid() ? scannerSubscriptionRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    // send req scanner subscription msg
+    try {
+        std::stringstream msg;
+        prepareBuffer(msg);
+
+        ENCODE_MSG_ID(REQ_SCANNER_SUBSCRIPTION + PROTOBUF_MSG_ID);
+
+        // send scanner subscription request
+        scannerSubscriptionRequestProto.SerializeToOstream(&msg);
+        closeAndSend(msg.str());
+    }
+    catch (EClientException& e) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), e.error().code(), e.error().msg() + e.text(), "");
+        return;
+    }
+}
+
 void EClient::cancelScannerSubscription(int tickerId)
 {
+    if (useProtoBuf(CANCEL_SCANNER_SUBSCRIPTION)) {
+        cancelScannerSubscriptionProtoBuf(EClientUtils::createCancelScannerSubscriptionProto(tickerId));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -1076,11 +1140,39 @@ void EClient::cancelScannerSubscription(int tickerId)
     closeAndSend( msg.str());
 }
 
+void EClient::cancelScannerSubscriptionProtoBuf(const protobuf::CancelScannerSubscription& cancelScannerSubscriptionProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelScannerSubscriptionProto.has_reqid() ? cancelScannerSubscriptionProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    // send cancel scanner subscription msg
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    ENCODE_MSG_ID(CANCEL_SCANNER_SUBSCRIPTION + PROTOBUF_MSG_ID);
+
+    // send cancel scanner subscription
+    cancelScannerSubscriptionProto.SerializeToOstream(&msg);
+    closeAndSend(msg.str());
+}
+
 void EClient::reqFundamentalData(TickerId reqId, const Contract& contract, 
                                  const std::string& reportType,
                                  //reserved for future use, must be blank
                                  const TagValueListSPtr& fundamentalDataOptions)
 {
+    if (useProtoBuf(REQ_FUNDAMENTAL_DATA)) {
+        reqFundamentalsDataProtoBuf(EClientUtils::createFundamentalsDataRequestProto(reqId, contract, reportType, fundamentalDataOptions));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -1088,7 +1180,7 @@ void EClient::reqFundamentalData(TickerId reqId, const Contract& contract,
     }
 
     if( m_serverVersion < MIN_SERVER_VER_FUNDAMENTAL_DATA) {
-        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
             "  It does not support fundamental data requests.", "");
         return;
     }
@@ -1137,8 +1229,42 @@ void EClient::reqFundamentalData(TickerId reqId, const Contract& contract,
     closeAndSend(msg.str());
 }
 
+void EClient::reqFundamentalsDataProtoBuf(const protobuf::FundamentalsDataRequest& fundamentalsDataRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = fundamentalsDataRequestProto.has_reqid() ? fundamentalsDataRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    // send req fundamental data msg
+    try {
+        std::stringstream msg;
+        prepareBuffer(msg);
+
+        ENCODE_MSG_ID(REQ_FUNDAMENTAL_DATA + PROTOBUF_MSG_ID);
+
+        // send fundamental data request
+        fundamentalsDataRequestProto.SerializeToOstream(&msg);
+        closeAndSend(msg.str());
+    }
+    catch (EClientException& e) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), e.error().code(), e.error().msg() + e.text(), "");
+        return;
+    }
+}
+
 void EClient::cancelFundamentalData( TickerId reqId)
 {
+    if (useProtoBuf(CANCEL_FUNDAMENTAL_DATA)) {
+        cancelFundamentalsDataProtoBuf(EClientUtils::createCancelFundamentalsDataProto(reqId));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -1146,7 +1272,7 @@ void EClient::cancelFundamentalData( TickerId reqId)
     }
 
     if( m_serverVersion < MIN_SERVER_VER_FUNDAMENTAL_DATA) {
-        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
             "  It does not support fundamental data requests.", "");
         return;
     }
@@ -1161,6 +1287,29 @@ void EClient::cancelFundamentalData( TickerId reqId)
     ENCODE_FIELD( reqId);
 
     closeAndSend( msg.str());
+}
+
+void EClient::cancelFundamentalsDataProtoBuf(const protobuf::CancelFundamentalsData& cancelFundamentalsDataProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelFundamentalsDataProto.has_reqid() ? cancelFundamentalsDataProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    // send cancel fundamentals data msg
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    ENCODE_MSG_ID(CANCEL_FUNDAMENTAL_DATA + PROTOBUF_MSG_ID);
+
+    // send cancel fundamentals data
+    cancelFundamentalsDataProto.SerializeToOstream(&msg);
+    closeAndSend(msg.str());
 }
 
 void EClient::calculateImpliedVolatility(TickerId reqId, const Contract& contract, double optionPrice, double underPrice,
@@ -4585,14 +4734,20 @@ void EClient::reqMarketRule(int marketRuleId) {
     closeAndSend(msg.str());
 }
 
-void EClient::reqPnL(int reqId, const std::string& account, const std::string& modelCode) {
+void EClient::reqPnL(int reqId, const std::string& account, const std::string& modelCode) 
+{
+    if (useProtoBuf(REQ_PNL)) {
+        reqPnLProtoBuf(EClientUtils::createPnLRequestProto(reqId, account, modelCode));
+        return;
+    }
+
     if( !isConnected()) {
-        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
     }
 
     if( m_serverVersion < MIN_SERVER_VER_PNL) {
-        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
             "  It does not support PnL requests.", "");
         return;
     }
@@ -4614,14 +4769,48 @@ void EClient::reqPnL(int reqId, const std::string& account, const std::string& m
     closeAndSend(msg.str());
 }
 
-void EClient::cancelPnL(int reqId) {
+void EClient::reqPnLProtoBuf(const protobuf::PnLRequest& pnlRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = pnlRequestProto.has_reqid() ? pnlRequestProto.reqid() : NO_VALID_ID;
+
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    // send req pnl msg
+    try {
+        std::stringstream msg;
+        prepareBuffer(msg);
+
+        ENCODE_MSG_ID(REQ_PNL + PROTOBUF_MSG_ID);
+
+        // send pnl request
+        pnlRequestProto.SerializeToOstream(&msg);
+        closeAndSend(msg.str());
+    }
+    catch (EClientException& e) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), e.error().code(), e.error().msg() + e.text(), "");
+        return;
+    }
+}
+
+void EClient::cancelPnL(int reqId) 
+{
+    if (useProtoBuf(CANCEL_PNL)) {
+        cancelPnLProtoBuf(EClientUtils::createCancelPnLProto(reqId));
+        return;
+    }
+
     if( !isConnected()) {
-        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
     }
 
     if( m_serverVersion < MIN_SERVER_VER_PNL) {
-        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
             "  It does not support PnL requests.", "");
         return;
     }
@@ -4635,14 +4824,42 @@ void EClient::cancelPnL(int reqId) {
     closeAndSend(msg.str());
 }
 
-void EClient::reqPnLSingle(int reqId, const std::string& account, const std::string& modelCode, int conId) {
+void EClient::cancelPnLProtoBuf(const protobuf::CancelPnL& cancelPnLProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelPnLProto.has_reqid() ? cancelPnLProto.reqid() : NO_VALID_ID;
+
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    // send cancel pnl msg
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    ENCODE_MSG_ID(CANCEL_PNL + PROTOBUF_MSG_ID);
+
+    // send cancel pnl
+    cancelPnLProto.SerializeToOstream(&msg);
+    closeAndSend(msg.str());
+}
+
+void EClient::reqPnLSingle(int reqId, const std::string& account, const std::string& modelCode, int conId) 
+{
+    if (useProtoBuf(REQ_PNL_SINGLE)) {
+        reqPnLSingleProtoBuf(EClientUtils::createPnLSingleRequestProto(reqId, account, modelCode, conId));
+        return;
+    }
+
     if( !isConnected()) {
-        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
     }
 
     if( m_serverVersion < MIN_SERVER_VER_PNL) {
-        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
             "  It does not support PnL requests.", "");
         return;
     }
@@ -4665,14 +4882,48 @@ void EClient::reqPnLSingle(int reqId, const std::string& account, const std::str
     closeAndSend(msg.str());
 }
 
-void EClient::cancelPnLSingle(int reqId) {
+void EClient::reqPnLSingleProtoBuf(const protobuf::PnLSingleRequest& pnlSingleRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = pnlSingleRequestProto.has_reqid() ? pnlSingleRequestProto.reqid() : NO_VALID_ID;
+
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    // send req pnl single msg
+    try {
+        std::stringstream msg;
+        prepareBuffer(msg);
+
+        ENCODE_MSG_ID(REQ_PNL_SINGLE + PROTOBUF_MSG_ID);
+
+        // send pnl single request
+        pnlSingleRequestProto.SerializeToOstream(&msg);
+        closeAndSend(msg.str());
+    }
+    catch (EClientException& e) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), e.error().code(), e.error().msg() + e.text(), "");
+        return;
+    }
+}
+
+void EClient::cancelPnLSingle(int reqId) 
+{
+    if (useProtoBuf(CANCEL_PNL_SINGLE)) {
+        cancelPnLSingleProtoBuf(EClientUtils::createCancelPnLSingleProto(reqId));
+        return;
+    }
+
     if( !isConnected()) {
-        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
     }
 
     if( m_serverVersion < MIN_SERVER_VER_PNL) {
-        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
             "  It does not support PnL requests.", "");
         return;
     }
@@ -4683,6 +4934,28 @@ void EClient::cancelPnLSingle(int reqId) {
     ENCODE_MSG_ID(CANCEL_PNL_SINGLE);
     ENCODE_FIELD(reqId);
 
+    closeAndSend(msg.str());
+}
+
+void EClient::cancelPnLSingleProtoBuf(const protobuf::CancelPnLSingle& cancelPnLSingleProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelPnLSingleProto.has_reqid() ? cancelPnLSingleProto.reqid() : NO_VALID_ID;
+
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    // send cancel pnl single msg
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    ENCODE_MSG_ID(CANCEL_PNL_SINGLE + PROTOBUF_MSG_ID);
+
+    // send cancel pnl single
+    cancelPnLSingleProto.SerializeToOstream(&msg);
     closeAndSend(msg.str());
 }
 
