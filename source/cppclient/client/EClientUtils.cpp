@@ -928,3 +928,72 @@ protobuf::CancelPnLSingle EClientUtils::createCancelPnLSingleProto(int reqId) {
     if (Utils::isValidValue(reqId)) cancelPnLSingleProto.set_reqid(reqId);
     return cancelPnLSingleProto;
 }
+
+protobuf::FARequest EClientUtils::createFARequestProto(int faDataType) {
+    protobuf::FARequest faRequestProto;
+    if (Utils::isValidValue(faDataType)) faRequestProto.set_fadatatype(faDataType);
+    return faRequestProto;
+}
+
+protobuf::FAReplace EClientUtils::createFAReplaceProto(int reqId, int faDataType, const std::string& xml) {
+    protobuf::FAReplace faReplaceProto;
+    if (Utils::isValidValue(reqId)) faReplaceProto.set_reqid(reqId);
+    if (Utils::isValidValue(faDataType)) faReplaceProto.set_fadatatype(faDataType);
+    if (!Utils::stringIsEmpty(xml)) faReplaceProto.set_xml(xml);
+    return faReplaceProto;
+}
+
+protobuf::ExerciseOptionsRequest EClientUtils::createExerciseOptionsRequestProto(int orderId, const Contract& contract, int exerciseAction, int exerciseQuantity, const std::string& account, bool override, const std::string& manualOrderTime, const std::string& customerAccount, bool professionalCustomer) {
+    protobuf::ExerciseOptionsRequest exerciseOptionsRequestProto;
+    if (Utils::isValidValue(orderId)) exerciseOptionsRequestProto.set_orderid(orderId);
+    Order order;
+    exerciseOptionsRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    if (Utils::isValidValue(exerciseAction)) exerciseOptionsRequestProto.set_exerciseaction(exerciseAction);
+    if (Utils::isValidValue(exerciseQuantity)) exerciseOptionsRequestProto.set_exercisequantity(exerciseQuantity);
+    if (!Utils::stringIsEmpty(account)) exerciseOptionsRequestProto.set_account(account);
+    if (override) exerciseOptionsRequestProto.set_override(override);
+    if (!Utils::stringIsEmpty(manualOrderTime)) exerciseOptionsRequestProto.set_manualordertime(manualOrderTime);
+    if (!Utils::stringIsEmpty(customerAccount)) exerciseOptionsRequestProto.set_customeraccount(customerAccount);
+    if (professionalCustomer) exerciseOptionsRequestProto.set_professionalcustomer(professionalCustomer);
+    return exerciseOptionsRequestProto;
+}
+
+protobuf::CalculateImpliedVolatilityRequest EClientUtils::createCalculateImpliedVolatilityRequestProto(int reqId, const Contract& contract, double optionPrice, double underPrice, const TagValueListSPtr impliedVolatilityOptionsList) {
+    protobuf::CalculateImpliedVolatilityRequest calculateImpliedVolatilityRequestProto;
+    if (Utils::isValidValue(reqId)) calculateImpliedVolatilityRequestProto.set_reqid(reqId);
+    Order order;
+    calculateImpliedVolatilityRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    if (Utils::isValidValue(optionPrice)) calculateImpliedVolatilityRequestProto.set_optionprice(optionPrice);
+    if (Utils::isValidValue(underPrice)) calculateImpliedVolatilityRequestProto.set_underprice(underPrice);
+    std::map<std::string, std::string> implVolOptionsMap = createStringStringMap(impliedVolatilityOptionsList);
+    for (std::pair<std::string, std::string> implVolOption : implVolOptionsMap) {
+        (*calculateImpliedVolatilityRequestProto.mutable_impliedvolatilityoptions())[implVolOption.first] = implVolOption.second;
+    }
+    return calculateImpliedVolatilityRequestProto;
+}
+
+protobuf::CancelCalculateImpliedVolatility EClientUtils::createCancelCalculateImpliedVolatilityProto(int reqId) {
+    protobuf::CancelCalculateImpliedVolatility cancelCalculateImpliedVolatilityProto;
+    if (Utils::isValidValue(reqId)) cancelCalculateImpliedVolatilityProto.set_reqid(reqId);
+    return cancelCalculateImpliedVolatilityProto;
+}
+
+protobuf::CalculateOptionPriceRequest EClientUtils::createCalculateOptionPriceRequestProto(int reqId, const Contract& contract, double volatility, double underPrice, const TagValueListSPtr optionPriceOptionsList) {
+    protobuf::CalculateOptionPriceRequest calculateOptionPriceRequestProto;
+    if (Utils::isValidValue(reqId)) calculateOptionPriceRequestProto.set_reqid(reqId);
+    Order order;
+    calculateOptionPriceRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    if (Utils::isValidValue(volatility)) calculateOptionPriceRequestProto.set_volatility(volatility);
+    if (Utils::isValidValue(underPrice)) calculateOptionPriceRequestProto.set_underprice(underPrice);
+    std::map<std::string, std::string> optPrcOptionsMap = createStringStringMap(optionPriceOptionsList);
+    for (std::pair<std::string, std::string> optPrcOption : optPrcOptionsMap) {
+        (*calculateOptionPriceRequestProto.mutable_optionpriceoptions())[optPrcOption.first] = optPrcOption.second;
+    }
+    return calculateOptionPriceRequestProto;
+}
+
+protobuf::CancelCalculateOptionPrice EClientUtils::createCancelCalculateOptionPriceProto(int reqId) {
+    protobuf::CancelCalculateOptionPrice cancelCalculateOptionPriceProto;
+    if (Utils::isValidValue(reqId)) cancelCalculateOptionPriceProto.set_reqid(reqId);
+    return cancelCalculateOptionPriceProto;
+}

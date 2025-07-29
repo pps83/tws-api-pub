@@ -15,7 +15,7 @@ namespace IBApi
         public const int FaGroups = 1;
         public const int FaAliases = 3;
         public const int MinVersion = 100;
-        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA;
+        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1;
         public const int MaxMsgSize = 0x00FFFFFF;
 
         public const int PROTOBUF_MSG_ID = 200;
@@ -73,7 +73,14 @@ namespace IBApi
             { OutgoingMessages.ReqPnL, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
             { OutgoingMessages.CancelPnL, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
             { OutgoingMessages.ReqPnLSingle, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
-            { OutgoingMessages.CancelPnLSingle, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA }
+            { OutgoingMessages.CancelPnLSingle, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
+            { OutgoingMessages.RequestFA, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 },
+            { OutgoingMessages.ReplaceFA, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 },
+            { OutgoingMessages.ExerciseOptions, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 },
+            { OutgoingMessages.ReqCalcImpliedVolat, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 },
+            { OutgoingMessages.CancelImpliedVolatility, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 },
+            { OutgoingMessages.ReqCalcOptionPrice, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 },
+            { OutgoingMessages.CancelOptionPrice, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 }
         };
     }
 }

@@ -498,6 +498,48 @@
     <ClCompile Include="protobuf\ScannerSubscriptionRequest.pb.cc">
       <Filter>Source Files\protobuf</Filter>
     </ClCompile>
+    <ClCompile Include="protobuf\CalculateImpliedVolatilityRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\CalculateOptionPriceRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\CancelCalculateImpliedVolatility.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\CancelCalculateOptionPrice.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\CommissionAndFeesReport.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\ExerciseOptionsRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\FAReplace.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\FARequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\HistoricalSchedule.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\HistoricalSession.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\ReceiveFA.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\ReplaceFAEnd.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\RerouteMarketDataRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\RerouteMarketDepthRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="TwsSocketClient.def">
@@ -1090,6 +1132,48 @@
       <Filter>Header Files\ptotobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ScannerSubscriptionRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\CalculateImpliedVolatilityRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\CalculateOptionPriceRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\CancelCalculateImpliedVolatility.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\CancelCalculateOptionPrice.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\CommissionAndFeesReport.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\ExerciseOptionsRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\FAReplace.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\FARequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\HistoricalSchedule.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\HistoricalSession.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\ReceiveFA.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\ReplaceFAEnd.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\RerouteMarketDataRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\RerouteMarketDepthRequest.pb.h">
       <Filter>Header Files\ptotobuf</Filter>
     </ClInclude>
   </ItemGroup>

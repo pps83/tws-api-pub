@@ -14,8 +14,12 @@ import com.ib.client.protobuf.AccountSummaryRequestProto;
 import com.ib.client.protobuf.AccountUpdatesMultiRequestProto;
 import com.ib.client.protobuf.AllOpenOrdersRequestProto;
 import com.ib.client.protobuf.AutoOpenOrdersRequestProto;
+import com.ib.client.protobuf.CalculateImpliedVolatilityRequestProto;
+import com.ib.client.protobuf.CalculateOptionPriceRequestProto;
 import com.ib.client.protobuf.CancelAccountSummaryProto;
 import com.ib.client.protobuf.CancelAccountUpdatesMultiProto;
+import com.ib.client.protobuf.CancelCalculateImpliedVolatilityProto;
+import com.ib.client.protobuf.CancelCalculateOptionPriceProto;
 import com.ib.client.protobuf.CancelFundamentalsDataProto;
 import com.ib.client.protobuf.CancelHeadTimestampProto;
 import com.ib.client.protobuf.CancelHistogramDataProto;
@@ -40,6 +44,9 @@ import com.ib.client.protobuf.ContractProto;
 import com.ib.client.protobuf.DeltaNeutralContractProto;
 import com.ib.client.protobuf.ExecutionFilterProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
+import com.ib.client.protobuf.ExerciseOptionsRequestProto;
+import com.ib.client.protobuf.FAReplaceProto;
+import com.ib.client.protobuf.FARequestProto;
 import com.ib.client.protobuf.FundamentalsDataRequestProto;
 import com.ib.client.protobuf.GlobalCancelRequestProto;
 import com.ib.client.protobuf.HeadTimestampRequestProto;
@@ -965,6 +972,76 @@ public class EClientUtils {
         CancelPnLSingleProto.CancelPnLSingle.Builder cancelPnLSingleBuilder = CancelPnLSingleProto.CancelPnLSingle.newBuilder();
         if (Util.isValidValue(reqId)) cancelPnLSingleBuilder.setReqId(reqId);
         return cancelPnLSingleBuilder.build();
+    }
+
+    public static FARequestProto.FARequest createFARequestProto(int faDataType) {
+        FARequestProto.FARequest.Builder faRequestBuilder = FARequestProto.FARequest.newBuilder();
+        if (Util.isValidValue(faDataType)) faRequestBuilder.setFaDataType(faDataType);
+        return faRequestBuilder.build();
+    }
+
+    public static FAReplaceProto.FAReplace createFAReplaceProto(int reqId, int faDataType, String xml) {
+        FAReplaceProto.FAReplace.Builder faReplaceBuilder = FAReplaceProto.FAReplace.newBuilder();
+        if (Util.isValidValue(reqId)) faReplaceBuilder.setReqId(reqId);
+        if (Util.isValidValue(faDataType)) faReplaceBuilder.setFaDataType(faDataType);
+        if (!Util.StringIsEmpty(xml)) faReplaceBuilder.setXml(xml);
+        return faReplaceBuilder.build();
+    }
+
+    public static ExerciseOptionsRequestProto.ExerciseOptionsRequest createExerciseOptionsRequestProto(int orderId, Contract contract, int exerciseAction, int exerciseQuantity, 
+            String account, boolean override, String manualOrderTime, String customerAccount, boolean professionalCustomer) {
+        ExerciseOptionsRequestProto.ExerciseOptionsRequest.Builder exerciseOptionsRequestBuilder = ExerciseOptionsRequestProto.ExerciseOptionsRequest.newBuilder();
+        if (Util.isValidValue(orderId)) exerciseOptionsRequestBuilder.setOrderId(orderId);
+        ContractProto.Contract contractProto = createContractProto(contract, null);
+        if (contractProto != null) exerciseOptionsRequestBuilder.setContract(contractProto);
+        if (Util.isValidValue(exerciseAction)) exerciseOptionsRequestBuilder.setExerciseAction(exerciseAction);
+        if (Util.isValidValue(exerciseQuantity)) exerciseOptionsRequestBuilder.setExerciseQuantity(exerciseQuantity);
+        if (!Util.StringIsEmpty(account)) exerciseOptionsRequestBuilder.setAccount(account);
+        if (override) exerciseOptionsRequestBuilder.setOverride(override);
+        if (!Util.StringIsEmpty(manualOrderTime)) exerciseOptionsRequestBuilder.setManualOrderTime(manualOrderTime);
+        if (!Util.StringIsEmpty(customerAccount)) exerciseOptionsRequestBuilder.setCustomerAccount(customerAccount);
+        if (professionalCustomer) exerciseOptionsRequestBuilder.setProfessionalCustomer(professionalCustomer);
+        return exerciseOptionsRequestBuilder.build();
+    }
+
+    public static CalculateImpliedVolatilityRequestProto.CalculateImpliedVolatilityRequest createCalculateImpliedVolatilityRequestProto(int reqId, Contract contract, double optionPrice, double underPrice, List<TagValue> impliedVolatilityOptionsList) {
+        CalculateImpliedVolatilityRequestProto.CalculateImpliedVolatilityRequest.Builder calculateImpliedVolatilityRequestBuilder = CalculateImpliedVolatilityRequestProto.CalculateImpliedVolatilityRequest.newBuilder();
+        if (Util.isValidValue(reqId)) calculateImpliedVolatilityRequestBuilder.setReqId(reqId);
+        ContractProto.Contract contractProto = createContractProto(contract, null);
+        if (contractProto != null) calculateImpliedVolatilityRequestBuilder.setContract(contractProto);
+        if (Util.isValidValue(optionPrice)) calculateImpliedVolatilityRequestBuilder.setOptionPrice(optionPrice);
+        if (Util.isValidValue(underPrice)) calculateImpliedVolatilityRequestBuilder.setUnderPrice(underPrice);
+        if (impliedVolatilityOptionsList != null && !impliedVolatilityOptionsList.isEmpty()) {
+            Map<String, String> impliedVolatilityOptions = impliedVolatilityOptionsList.stream().collect(Collectors.toMap(e -> e.m_tag, e -> e.m_value));
+            calculateImpliedVolatilityRequestBuilder.putAllImpliedVolatilityOptions(impliedVolatilityOptions);
+        }
+        return calculateImpliedVolatilityRequestBuilder.build();
+    }
+
+    public static CancelCalculateImpliedVolatilityProto.CancelCalculateImpliedVolatility createCancelCalculateImpliedVolatilityProto(int reqId) {
+        CancelCalculateImpliedVolatilityProto.CancelCalculateImpliedVolatility.Builder cancelCalculateImpliedVolatilityBuilder = CancelCalculateImpliedVolatilityProto.CancelCalculateImpliedVolatility.newBuilder();
+        if (Util.isValidValue(reqId)) cancelCalculateImpliedVolatilityBuilder.setReqId(reqId);
+        return cancelCalculateImpliedVolatilityBuilder.build();
+    }
+
+    public static CalculateOptionPriceRequestProto.CalculateOptionPriceRequest createCalculateOptionPriceRequestProto(int reqId, Contract contract, double volatility, double underPrice, List<TagValue> optionPriceOptionsList) {
+        CalculateOptionPriceRequestProto.CalculateOptionPriceRequest.Builder calculateOptionPriceRequestBuilder = CalculateOptionPriceRequestProto.CalculateOptionPriceRequest.newBuilder();
+        if (Util.isValidValue(reqId)) calculateOptionPriceRequestBuilder.setReqId(reqId);
+        ContractProto.Contract contractProto = createContractProto(contract, null);
+        if (contractProto != null) calculateOptionPriceRequestBuilder.setContract(contractProto);
+        if (Util.isValidValue(volatility)) calculateOptionPriceRequestBuilder.setVolatility(volatility);
+        if (Util.isValidValue(underPrice)) calculateOptionPriceRequestBuilder.setUnderPrice(underPrice);
+        if (optionPriceOptionsList != null && !optionPriceOptionsList.isEmpty()) {
+            Map<String, String> optionPriceOptions = optionPriceOptionsList.stream().collect(Collectors.toMap(e -> e.m_tag, e -> e.m_value));
+            calculateOptionPriceRequestBuilder.putAllOptionPriceOptions(optionPriceOptions);
+        }
+        return calculateOptionPriceRequestBuilder.build();
+    }
+
+    public static CancelCalculateOptionPriceProto.CancelCalculateOptionPrice createCancelCalculateOptionPriceProto(int reqId) {
+        CancelCalculateOptionPriceProto.CancelCalculateOptionPrice.Builder cancelCalculateOptionPriceBuilder = CancelCalculateOptionPriceProto.CancelCalculateOptionPrice.newBuilder();
+        if (Util.isValidValue(reqId)) cancelCalculateOptionPriceBuilder.setReqId(reqId);
+        return cancelCalculateOptionPriceBuilder.build();
     }
 
 }

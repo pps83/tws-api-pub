@@ -30,6 +30,7 @@ import com.ib.client.protobuf.AccountUpdateMultiEndProto;
 import com.ib.client.protobuf.AccountUpdateMultiProto;
 import com.ib.client.protobuf.AccountUpdateTimeProto;
 import com.ib.client.protobuf.AccountValueProto;
+import com.ib.client.protobuf.CommissionAndFeesReportProto;
 import com.ib.client.protobuf.CompletedOrderProto;
 import com.ib.client.protobuf.CompletedOrdersEndProto;
 import com.ib.client.protobuf.ContractDataEndProto;
@@ -45,6 +46,7 @@ import com.ib.client.protobuf.HistoricalDataProto;
 import com.ib.client.protobuf.HistoricalDataUpdateProto;
 import com.ib.client.protobuf.HistoricalNewsEndProto;
 import com.ib.client.protobuf.HistoricalNewsProto;
+import com.ib.client.protobuf.HistoricalScheduleProto;
 import com.ib.client.protobuf.HistoricalTicksBidAskProto;
 import com.ib.client.protobuf.HistoricalTicksLastProto;
 import com.ib.client.protobuf.HistoricalTicksProto;
@@ -67,6 +69,10 @@ import com.ib.client.protobuf.PositionMultiEndProto;
 import com.ib.client.protobuf.PositionMultiProto;
 import com.ib.client.protobuf.PositionProto;
 import com.ib.client.protobuf.RealTimeBarTickProto;
+import com.ib.client.protobuf.ReceiveFAProto;
+import com.ib.client.protobuf.ReplaceFAEndProto;
+import com.ib.client.protobuf.RerouteMarketDataRequestProto;
+import com.ib.client.protobuf.RerouteMarketDepthRequestProto;
 import com.ib.client.protobuf.ScannerDataProto;
 import com.ib.client.protobuf.ScannerParametersProto;
 import com.ib.client.protobuf.TickByTickDataProto;
@@ -294,7 +300,9 @@ public class ApiController implements EWrapper {
 	}
 
 	@Override public void updatePortfolio(Contract contract, Decimal positionIn, double marketPrice, double marketValue, double averageCost, double unrealizedPNL, double realizedPNL, String account) {
-		contract.exchange( contract.primaryExch());
+		if (contract.exchange() == null && contract.primaryExch() != null) {
+			contract.exchange( contract.primaryExch());
+		}
 
 		Position position = new Position( contract, account, positionIn, marketPrice, marketValue, averageCost, unrealizedPNL, realizedPNL);
 		for( IAccountHandler handler : m_accountHandlers) {
@@ -2215,4 +2223,10 @@ public class ApiController implements EWrapper {
     @Override public void fundamentalsDataProtoBuf(FundamentalsDataProto.FundamentalsData fundamentalsDataProto) { }
     @Override public void pnlProtoBuf(PnLProto.PnL pnlProto) { }
     @Override public void pnlSingleProtoBuf(PnLSingleProto.PnLSingle pnlSingleProto) { }
+    @Override public void receiveFAProtoBuf(ReceiveFAProto.ReceiveFA receiveFAProto) { }
+    @Override public void replaceFAEndProtoBuf(ReplaceFAEndProto.ReplaceFAEnd replaceFAEndProto) { }
+    @Override public void commissionAndFeesReportProtoBuf(CommissionAndFeesReportProto.CommissionAndFeesReport commissionAndFeesReportProto) { }
+    @Override public void historicalScheduleProtoBuf(HistoricalScheduleProto.HistoricalSchedule historicalScheduleProto) { }
+    @Override public void rerouteMarketDataRequestProtoBuf(RerouteMarketDataRequestProto.RerouteMarketDataRequest rerouteMarketDataRequestProto) { }
+    @Override public void rerouteMarketDepthRequestProtoBuf(RerouteMarketDepthRequestProto.RerouteMarketDepthRequest rerouteMarketDepthRequestProto) { }
 }

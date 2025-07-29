@@ -1119,5 +1119,11 @@ namespace Samples
         public virtual void fundamentalsDataProtoBuf(IBApi.protobuf.FundamentalsData fundamentalsDataProto) { }
         public virtual void pnlProtoBuf(IBApi.protobuf.PnL pnlProto) { }
         public virtual void pnlSingleProtoBuf(IBApi.protobuf.PnLSingle pnlSingleProto) { }
+        public virtual void receiveFAProtoBuf(IBApi.protobuf.ReceiveFA receiveFAProto) { }
+        public virtual void replaceFAEndProtoBuf(IBApi.protobuf.ReplaceFAEnd replaceFAEndProto) { }
+        public virtual void commissionAndFeesReportProtoBuf(IBApi.protobuf.CommissionAndFeesReport commissionAndFeesReportProto) { }
+        public virtual void historicalScheduleProtoBuf(IBApi.protobuf.HistoricalSchedule historicalScheduleProto) { }
+        public virtual void rerouteMarketDataRequestProtoBuf(IBApi.protobuf.RerouteMarketDataRequest rerouteMarketDataRequestProto) { }
+        public virtual void rerouteMarketDepthRequestProtoBuf(IBApi.protobuf.RerouteMarketDepthRequest rerouteMarketDepthRequestProto) { }
     }
 }

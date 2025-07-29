@@ -439,6 +439,12 @@ namespace IBApi
             //reserved for future use, must be blank
             List<TagValue> impliedVolatilityOptions)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.ReqCalcImpliedVolat))
+            {
+                calculateImpliedVolatilityProtoBuf(EClientUtils.createCalculateImpliedVolatilityRequestProto(reqId, contract, optionPrice, underPrice, impliedVolatilityOptions));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.REQ_CALC_IMPLIED_VOLAT, " It does not support calculate implied volatility.")) return;
             if (!Util.StringIsEmpty(contract.TradingClass) && !CheckServerVersion(MinServerVer.TRADING_CLASS, "")) return;
@@ -477,6 +483,30 @@ namespace IBApi
             CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCALCIMPLIEDVOLAT);
         }
 
+        public void calculateImpliedVolatilityProtoBuf(protobuf.CalculateImpliedVolatilityRequest calculateImpliedVolatilityRequestProto)
+        {
+            if (calculateImpliedVolatilityRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = calculateImpliedVolatilityRequestProto.HasReqId ? calculateImpliedVolatilityRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.ReqCalcImpliedVolat, serverVersion);
+                paramsList.AddParameter(calculateImpliedVolatilityRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCALCIMPLIEDVOLAT);
+        }
+
         /**
          * @brief Calculates an option's price based on the provided volatility and its underlying's price. \n
          * The calculation will be return in EWrapper's tickOptionComputation callback.\n
@@ -490,6 +520,12 @@ namespace IBApi
             //reserved for future use, must be blank
             List<TagValue> optionPriceOptions)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.ReqCalcOptionPrice))
+            {
+                calculateOptionPriceProtoBuf(EClientUtils.createCalculateOptionPriceRequestProto(reqId, contract, volatility, underPrice, optionPriceOptions));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.REQ_CALC_OPTION_PRICE, " It does not support calculation price requests.")) return;
             if (!Util.StringIsEmpty(contract.TradingClass) && !CheckServerVersion(MinServerVer.REQ_CALC_OPTION_PRICE, " It does not support tradingClass parameter in calculateOptionPrice.")) return;
@@ -518,6 +554,30 @@ namespace IBApi
                 paramsList.AddParameter(volatility);
                 paramsList.AddParameter(underPrice);
                 if (serverVersion >= MinServerVer.LINKING) paramsList.AddParameter(optionPriceOptions);
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCALCOPTIONPRICE);
+        }
+
+        public void calculateOptionPriceProtoBuf(protobuf.CalculateOptionPriceRequest calculateOptionPriceRequestProto)
+        {
+            if (calculateOptionPriceRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = calculateOptionPriceRequestProto.HasReqId ? calculateOptionPriceRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.ReqCalcOptionPrice, serverVersion);
+                paramsList.AddParameter(calculateOptionPriceRequestProto.ToByteArray());
             }
             catch (EClientException e)
             {
@@ -578,9 +638,39 @@ namespace IBApi
          */
         public void cancelCalculateImpliedVolatility(int reqId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelImpliedVolatility))
+            {
+                cancelCalculateImpliedVolatilityProtoBuf(EClientUtils.createCancelCalculateImpliedVolatilityProto(reqId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.CANCEL_CALC_IMPLIED_VOLAT, " It does not support calculate implied volatility cancellation.")) return;
             SendCancelRequest(OutgoingMessages.CancelImpliedVolatility, 1, reqId, EClientErrors.FAIL_SEND_CANCALCIMPLIEDVOLAT, serverVersion);
+        }
+
+        public void cancelCalculateImpliedVolatilityProtoBuf(protobuf.CancelCalculateImpliedVolatility cancelCalculateImpliedVolatilityProto)
+        {
+            if (cancelCalculateImpliedVolatilityProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelCalculateImpliedVolatilityProto.HasReqId ? cancelCalculateImpliedVolatilityProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelImpliedVolatility, serverVersion);
+                paramsList.AddParameter(cancelCalculateImpliedVolatilityProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCALCIMPLIEDVOLAT);
         }
 
         /**
@@ -590,9 +680,39 @@ namespace IBApi
          */
         public void cancelCalculateOptionPrice(int reqId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.CancelOptionPrice))
+            {
+                cancelCalculateOptionPriceProtoBuf(EClientUtils.createCancelCalculateOptionPriceProto(reqId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.CANCEL_CALC_OPTION_PRICE, " It does not support calculate option price cancellation.")) return;
             SendCancelRequest(OutgoingMessages.CancelOptionPrice, 1, reqId, EClientErrors.FAIL_SEND_CANCALCOPTIONPRICE, serverVersion);
+        }
+
+        public void cancelCalculateOptionPriceProtoBuf(protobuf.CancelCalculateOptionPrice cancelCalculateOptionPriceProto)
+        {
+            if (cancelCalculateOptionPriceProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelCalculateOptionPriceProto.HasReqId ? cancelCalculateOptionPriceProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelOptionPrice, serverVersion);
+                paramsList.AddParameter(cancelCalculateOptionPriceProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCALCOPTIONPRICE);
         }
 
         /**
@@ -985,6 +1105,12 @@ namespace IBApi
          */
         public void exerciseOptions(int tickerId, Contract contract, int exerciseAction, int exerciseQuantity, string account, int ovrd, string manualOrderTime, string customerAccount, bool professionalCustomer)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.ExerciseOptions))
+            {
+                exerciseOptionsProtoBuf(EClientUtils.createExerciseOptionsRequestProto(tickerId, contract, exerciseAction, exerciseQuantity, account, ovrd != 0, manualOrderTime, customerAccount, professionalCustomer));
+                return;
+            }
+
             //WARN needs to be tested!
             if (!CheckConnection()) return;
             if (!CheckServerVersion(21, " It does not support options exercise from the API.")) return;
@@ -1048,6 +1174,30 @@ namespace IBApi
             }
 
             CloseAndSend(tickerId, paramsList, lengthPos, EClientErrors.FAIL_GENERIC);
+        }
+
+        public void exerciseOptionsProtoBuf(protobuf.ExerciseOptionsRequest exerciseOptionsRequestProto)
+        {
+            if (exerciseOptionsRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int orderId = exerciseOptionsRequestProto.HasOrderId ? exerciseOptionsRequestProto.OrderId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.ExerciseOptions, serverVersion);
+                paramsList.AddParameter(exerciseOptionsRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(orderId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(orderId, paramsList, lengthPos, EClientErrors.FAIL_GENERIC);
         }
 
         /**
@@ -1535,6 +1685,12 @@ namespace IBApi
          */
         public void replaceFA(int reqId, int faDataType, string xml)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.ReplaceFA))
+            {
+                replaceFAProtoBuf(EClientUtils.createFAReplaceProto(reqId, faDataType, xml));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (serverVersion >= MinServerVer.MIN_SERVER_VER_FA_PROFILE_DESUPPORT && faDataType == 2)
             {
@@ -1565,6 +1721,29 @@ namespace IBApi
             CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_FA_REPLACE);
         }
 
+        public void replaceFAProtoBuf(protobuf.FAReplace faReplaceProto)
+        {
+            if (faReplaceProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = faReplaceProto.HasReqId ? faReplaceProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.ReplaceFA, serverVersion);
+                paramsList.AddParameter(faReplaceProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_FA_REPLACE);
+        }
+
         /**
          * @brief Requests the FA configuration
          * A Financial Advisor can define three different configurations:
@@ -1576,6 +1755,12 @@ namespace IBApi
          */
         public void requestFA(int faDataType)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestFA))
+            {
+                reqFAProtoBuf(EClientUtils.createFARequestProto(faDataType));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (serverVersion >= MinServerVer.MIN_SERVER_VER_FA_PROFILE_DESUPPORT && faDataType == 2)
             {
@@ -1590,6 +1775,19 @@ namespace IBApi
             paramsList.AddParameter(OutgoingMessages.RequestFA, serverVersion);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(faDataType);
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_FA_REQUEST);
+        }
+
+        public void reqFAProtoBuf(protobuf.FARequest faRequestProto)
+        {
+            if (faRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            paramsList.AddParameter(OutgoingMessages.RequestFA, serverVersion);
+            paramsList.AddParameter(faRequestProto.ToByteArray());
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_FA_REQUEST);
         }
 

@@ -1000,5 +1000,83 @@ namespace IBApi
             if (Util.IsValidValue(reqId)) cancelPnLSingleProto.ReqId = reqId;
             return cancelPnLSingleProto;
         }
+
+        public static protobuf.FARequest createFARequestProto(int faDataType)
+        {
+            protobuf.FARequest faRequestProto = new protobuf.FARequest();
+            if (Util.IsValidValue(faDataType)) faRequestProto.FaDataType = faDataType;
+            return faRequestProto;
+        }
+
+        public static protobuf.FAReplace createFAReplaceProto(int reqId, int faDataType, string xml)
+        {
+            protobuf.FAReplace faReplaceProto = new protobuf.FAReplace();
+            if (Util.IsValidValue(reqId)) faReplaceProto.ReqId = reqId;
+            if (Util.IsValidValue(faDataType)) faReplaceProto.FaDataType = faDataType;
+            if (!Util.StringIsEmpty(xml)) faReplaceProto.Xml = xml;
+            return faReplaceProto;
+        }
+
+        public static protobuf.ExerciseOptionsRequest createExerciseOptionsRequestProto(int orderId, Contract contract, int exerciseAction, int exerciseQuantity, string account, bool ovrd, string manualOrderTime, string customerAccount, bool professionalCustomer)
+        {
+            protobuf.ExerciseOptionsRequest exerciseOptionsRequestProto = new protobuf.ExerciseOptionsRequest();
+            if (Util.IsValidValue(orderId)) exerciseOptionsRequestProto.OrderId = orderId;
+            protobuf.Contract contractProto = createContractProto(contract, null);
+            if (contractProto != null) exerciseOptionsRequestProto.Contract = contractProto;
+            if (Util.IsValidValue(exerciseAction)) exerciseOptionsRequestProto.ExerciseAction = exerciseAction;
+            if (Util.IsValidValue(exerciseQuantity)) exerciseOptionsRequestProto.ExerciseQuantity = exerciseQuantity;
+            if (!Util.StringIsEmpty(account)) exerciseOptionsRequestProto.Account = account;
+            if (ovrd) exerciseOptionsRequestProto.Override = ovrd;
+            if (!Util.StringIsEmpty(manualOrderTime)) exerciseOptionsRequestProto.ManualOrderTime = manualOrderTime;
+            if (!Util.StringIsEmpty(customerAccount)) exerciseOptionsRequestProto.CustomerAccount = customerAccount;
+            if (professionalCustomer) exerciseOptionsRequestProto.ProfessionalCustomer = professionalCustomer;
+            return exerciseOptionsRequestProto;
+        }
+
+        public static protobuf.CalculateImpliedVolatilityRequest createCalculateImpliedVolatilityRequestProto(int reqId, Contract contract, double optionPrice, double underPrice, List<TagValue> implVolOptionsList)
+        {
+            protobuf.CalculateImpliedVolatilityRequest calculateImpliedVolatilityRequestProto = new protobuf.CalculateImpliedVolatilityRequest();
+            if (Util.IsValidValue(reqId)) calculateImpliedVolatilityRequestProto.ReqId = reqId;
+            protobuf.Contract contractProto = createContractProto(contract, null);
+            if (contractProto != null) calculateImpliedVolatilityRequestProto.Contract = contractProto;
+            if (Util.IsValidValue(optionPrice)) calculateImpliedVolatilityRequestProto.OptionPrice = optionPrice;
+            if (Util.IsValidValue(underPrice)) calculateImpliedVolatilityRequestProto.UnderPrice = underPrice;
+            if (implVolOptionsList != null && implVolOptionsList.Any())
+            {
+                Dictionary<string, string> implVolOptions = implVolOptionsList.ToDictionary(tagValue => tagValue.Tag, tagValue => tagValue.Value);
+                calculateImpliedVolatilityRequestProto.ImpliedVolatilityOptions.Add(implVolOptions);
+            }
+            return calculateImpliedVolatilityRequestProto;
+        }
+
+        public static protobuf.CancelCalculateImpliedVolatility createCancelCalculateImpliedVolatilityProto(int reqId)
+        {
+            protobuf.CancelCalculateImpliedVolatility cancelCalculateImpliedVolatilityProto = new protobuf.CancelCalculateImpliedVolatility();
+            if (Util.IsValidValue(reqId)) cancelCalculateImpliedVolatilityProto.ReqId = reqId;
+            return cancelCalculateImpliedVolatilityProto;
+        }
+
+        public static protobuf.CalculateOptionPriceRequest createCalculateOptionPriceRequestProto(int reqId, Contract contract, double volatility, double underPrice, List<TagValue> optPrcOptionsList)
+        {
+            protobuf.CalculateOptionPriceRequest calculateOptionPriceRequestProto = new protobuf.CalculateOptionPriceRequest();
+            if (Util.IsValidValue(reqId)) calculateOptionPriceRequestProto.ReqId = reqId;
+            protobuf.Contract contractProto = createContractProto(contract, null);
+            if (contractProto != null) calculateOptionPriceRequestProto.Contract = contractProto;
+            if (Util.IsValidValue(volatility)) calculateOptionPriceRequestProto.Volatility = volatility;
+            if (Util.IsValidValue(underPrice)) calculateOptionPriceRequestProto.UnderPrice = underPrice;
+            if (optPrcOptionsList != null && optPrcOptionsList.Any())
+            {
+                Dictionary<string, string> optPrcOptions = optPrcOptionsList.ToDictionary(tagValue => tagValue.Tag, tagValue => tagValue.Value);
+                calculateOptionPriceRequestProto.OptionPriceOptions.Add(optPrcOptions);
+            }
+            return calculateOptionPriceRequestProto;
+        }
+
+        public static protobuf.CancelCalculateOptionPrice createCancelCalculateOptionPriceProto(int reqId)
+        {
+            protobuf.CancelCalculateOptionPrice cancelCalculateOptionPriceProto = new protobuf.CancelCalculateOptionPrice();
+            if (Util.IsValidValue(reqId)) cancelCalculateOptionPriceProto.ReqId = reqId;
+            return cancelCalculateOptionPriceProto;
+        }
     }
 }

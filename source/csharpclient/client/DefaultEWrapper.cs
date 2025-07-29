@@ -259,10 +259,16 @@ namespace IBApi
         public virtual void wshMetaDataProtoBuf(protobuf.WshMetaData wshMetaDataProto) { }
         public virtual void wshEventDataProtoBuf(protobuf.WshEventData wshEventDataProto) { }
         public virtual void tickNewsProtoBuf(protobuf.TickNews tickNewsProto) { }
-        public virtual void scannerParametersProtoBuf(IBApi.protobuf.ScannerParameters scannerParametersProto) { }
-        public virtual void scannerDataProtoBuf(IBApi.protobuf.ScannerData scannerDataProto) { }
-        public virtual void fundamentalsDataProtoBuf(IBApi.protobuf.FundamentalsData fundamentalsDataProto) { }
-        public virtual void pnlProtoBuf(IBApi.protobuf.PnL pnlProto) { }
-        public virtual void pnlSingleProtoBuf(IBApi.protobuf.PnLSingle pnlSingleProto) { }
+        public virtual void scannerParametersProtoBuf(protobuf.ScannerParameters scannerParametersProto) { }
+        public virtual void scannerDataProtoBuf(protobuf.ScannerData scannerDataProto) { }
+        public virtual void fundamentalsDataProtoBuf(protobuf.FundamentalsData fundamentalsDataProto) { }
+        public virtual void pnlProtoBuf(protobuf.PnL pnlProto) { }
+        public virtual void pnlSingleProtoBuf(protobuf.PnLSingle pnlSingleProto) { }
+        public virtual void receiveFAProtoBuf(protobuf.ReceiveFA receiveFAProto) { }
+        public virtual void replaceFAEndProtoBuf(protobuf.ReplaceFAEnd replaceFAEndProto) { }
+        public virtual void commissionAndFeesReportProtoBuf(protobuf.CommissionAndFeesReport commissionAndFeesReportProto) { }
+        public virtual void historicalScheduleProtoBuf(protobuf.HistoricalSchedule historicalScheduleProto) { }
+        public virtual void rerouteMarketDataRequestProtoBuf(protobuf.RerouteMarketDataRequest rerouteMarketDataRequestProto) { }
+        public virtual void rerouteMarketDepthRequestProtoBuf(protobuf.RerouteMarketDepthRequest rerouteMarketDepthRequestProto) { }
     }
 }

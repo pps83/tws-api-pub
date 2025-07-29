@@ -78,6 +78,13 @@ from ibapi.protobuf.CancelScannerSubscription_pb2 import CancelScannerSubscripti
 from ibapi.protobuf.CancelFundamentalsData_pb2 import CancelFundamentalsData as CancelFundamentalsDataProto
 from ibapi.protobuf.CancelPnL_pb2 import CancelPnL as CancelPnLProto
 from ibapi.protobuf.CancelPnLSingle_pb2 import CancelPnLSingle as CancelPnLSingleProto
+from ibapi.protobuf.FARequest_pb2 import FARequest as FARequestProto
+from ibapi.protobuf.FAReplace_pb2 import FAReplace as FAReplaceProto
+from ibapi.protobuf.ExerciseOptionsRequest_pb2 import ExerciseOptionsRequest as ExerciseOptionsRequestProto
+from ibapi.protobuf.CalculateImpliedVolatilityRequest_pb2 import CalculateImpliedVolatilityRequest as CalculateImpliedVolatilityRequestProto
+from ibapi.protobuf.CancelCalculateImpliedVolatility_pb2 import CancelCalculateImpliedVolatility as CancelCalculateImpliedVolatilityProto
+from ibapi.protobuf.CalculateOptionPriceRequest_pb2 import CalculateOptionPriceRequest as CalculateOptionPriceRequestProto
+from ibapi.protobuf.CancelCalculateOptionPrice_pb2 import CancelCalculateOptionPrice as CancelCalculateOptionPriceProto
 
 from ibapi.errors import (
     ERROR_ENCODING_PROTOBUF
@@ -886,3 +893,67 @@ def createCancelPnLSingleProto(reqId: int) -> CancelPnLSingleProto:
     cancelPnLSingleProto = CancelPnLSingleProto()
     if isValidIntValue(reqId): cancelPnLSingleProto.reqId = reqId
     return cancelPnLSingleProto
+
+@staticmethod
+def createFARequestProto(faDataType: int) -> FARequestProto:
+    faRequestProto = FARequestProto()
+    if isValidIntValue(faDataType): faRequestProto.faDataType = faDataType
+    return faRequestProto
+
+@staticmethod
+def createFAReplaceProto(reqId: int, faDataType: int, xml: str) -> FAReplaceProto:
+    faReplaceProto = FAReplaceProto()
+    if isValidIntValue(reqId): faReplaceProto.reqId = reqId
+    if isValidIntValue(faDataType): faReplaceProto.faDataType = faDataType
+    if xml: faReplaceProto.xml = xml
+    return faReplaceProto
+
+@staticmethod
+def createExerciseOptionsRequestProto(orderId: int, contract: Contract, exerciseAction: int, exerciseQuantity: int, account: str, override: bool,
+        manualOrderTime: str, customerAccount: str, professionalCustomer: bool) -> ExerciseOptionsRequestProto:
+    exerciseOptionsRequestProto = ExerciseOptionsRequestProto()
+    if isValidIntValue(orderId): exerciseOptionsRequestProto.orderId = orderId
+    contractProto = createContractProto(contract, None)
+    if contractProto is not None: exerciseOptionsRequestProto.contract.CopyFrom(contractProto)
+    if isValidIntValue(exerciseAction): exerciseOptionsRequestProto.exerciseAction = exerciseAction
+    if isValidIntValue(exerciseQuantity): exerciseOptionsRequestProto.exerciseQuantity = exerciseQuantity
+    if account: exerciseOptionsRequestProto.account = account
+    if override: exerciseOptionsRequestProto.override = override
+    if manualOrderTime: exerciseOptionsRequestProto.manualOrderTime = manualOrderTime
+    if customerAccount: exerciseOptionsRequestProto.customerAccount = customerAccount
+    if professionalCustomer: exerciseOptionsRequestProto.professionalCustomer = professionalCustomer
+    return exerciseOptionsRequestProto
+
+@staticmethod
+def createCalculateImpliedVolatilityRequestProto(reqId: int, contract: Contract, optionPrice: float, underPrice: float, impliedVolatilityOptionsList: TagValueList) -> CalculateImpliedVolatilityRequestProto:
+    calculateImpliedVolatilityRequestProto = CalculateImpliedVolatilityRequestProto()
+    if isValidIntValue(reqId): calculateImpliedVolatilityRequestProto.reqId = reqId
+    contractProto = createContractProto(contract, None)
+    if contractProto is not None: calculateImpliedVolatilityRequestProto.contract.CopyFrom(contractProto)
+    if isValidFloatValue(optionPrice): calculateImpliedVolatilityRequestProto.optionPrice = optionPrice
+    if isValidFloatValue(underPrice): calculateImpliedVolatilityRequestProto.underPrice = underPrice
+    fillTagValueList(impliedVolatilityOptionsList, calculateImpliedVolatilityRequestProto.impliedVolatilityOptions)
+    return calculateImpliedVolatilityRequestProto
+
+@staticmethod
+def createCancelCalculateImpliedVolatilityProto(reqId: int) -> CancelCalculateImpliedVolatilityProto:
+    cancelCalculateImpliedVolatilityProto = CancelCalculateImpliedVolatilityProto()
+    if isValidIntValue(reqId): cancelCalculateImpliedVolatilityProto.reqId = reqId
+    return cancelCalculateImpliedVolatilityProto
+
+@staticmethod
+def createCalculateOptionPriceRequestProto(reqId: int, contract: Contract, volatility: float, underPrice: float, optionPriceOptionsList: TagValueList) -> CalculateOptionPriceRequestProto:
+    calculateOptionPriceRequestProto = CalculateOptionPriceRequestProto()
+    if isValidIntValue(reqId): calculateOptionPriceRequestProto.reqId = reqId
+    contractProto = createContractProto(contract, None)
+    if contractProto is not None: calculateOptionPriceRequestProto.contract.CopyFrom(contractProto)
+    if isValidFloatValue(volatility): calculateOptionPriceRequestProto.volatility = volatility
+    if isValidFloatValue(underPrice): calculateOptionPriceRequestProto.underPrice = underPrice
+    fillTagValueList(optionPriceOptionsList, calculateOptionPriceRequestProto.optionPriceOptions)
+    return calculateOptionPriceRequestProto
+
+@staticmethod
+def createCancelCalculateOptionPriceProto(reqId: int) -> CancelCalculateOptionPriceProto:
+    cancelCalculateOptionPriceProto = CancelCalculateOptionPriceProto()
+    if isValidIntValue(reqId): cancelCalculateOptionPriceProto.reqId = reqId
+    return cancelCalculateOptionPriceProto

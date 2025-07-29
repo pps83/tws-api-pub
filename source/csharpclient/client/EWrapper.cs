@@ -1033,5 +1033,11 @@ namespace IBApi
         void fundamentalsDataProtoBuf(protobuf.FundamentalsData fundamentalsDataProto);
         void pnlProtoBuf(protobuf.PnL pnlProto);
         void pnlSingleProtoBuf(protobuf.PnLSingle pnlSingleProto);
+        void receiveFAProtoBuf(protobuf.ReceiveFA receiveFAProto);
+        void replaceFAEndProtoBuf(protobuf.ReplaceFAEnd replaceFAEndProto);
+        void commissionAndFeesReportProtoBuf(protobuf.CommissionAndFeesReport commissionAndFeesReportProto);
+        void historicalScheduleProtoBuf(protobuf.HistoricalSchedule historicalScheduleProto);
+        void rerouteMarketDataRequestProtoBuf(protobuf.RerouteMarketDataRequest rerouteMarketDataRequestProto);
+        void rerouteMarketDepthRequestProtoBuf(protobuf.RerouteMarketDepthRequest rerouteMarketDepthRequestProto);
     }
 }

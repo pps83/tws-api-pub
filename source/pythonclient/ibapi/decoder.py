@@ -93,6 +93,12 @@ from ibapi.protobuf.ScannerData_pb2 import ScannerData as ScannerDataProto
 from ibapi.protobuf.FundamentalsData_pb2 import FundamentalsData as FundamentalsDataProto
 from ibapi.protobuf.PnL_pb2 import PnL as PnLProto
 from ibapi.protobuf.PnLSingle_pb2 import PnLSingle as PnLSingleProto
+from ibapi.protobuf.ReceiveFA_pb2 import ReceiveFA as ReceiveFAProto
+from ibapi.protobuf.ReplaceFAEnd_pb2 import ReplaceFAEnd as ReplaceFAEndProto
+from ibapi.protobuf.CommissionAndFeesReport_pb2 import CommissionAndFeesReport as CommissionAndFeesReportProto
+from ibapi.protobuf.HistoricalSchedule_pb2 import HistoricalSchedule as HistoricalScheduleProto
+from ibapi.protobuf.RerouteMarketDataRequest_pb2 import RerouteMarketDataRequest as RerouteMarketDataRequestProto
+from ibapi.protobuf.RerouteMarketDepthRequest_pb2 import RerouteMarketDepthRequest as RerouteMarketDepthRequestProto
 
 logger = logging.getLogger(__name__)
 
@@ -1149,6 +1155,22 @@ class Decoder(Object):
 
         self.wrapper.commissionAndFeesReport(commissionAndFeesReport)
 
+    def processCommissionAndFeesReportMsgProtoBuf(self, protobuf):
+        commissionAndFeesReportProto = CommissionAndFeesReportProto()
+        commissionAndFeesReportProto.ParseFromString(protobuf)
+    
+        self.wrapper.commissionAndFeesReportProtoBuf(commissionAndFeesReportProto)
+    
+        commissionAndFeesReport = CommissionAndFeesReport()
+        commissionAndFeesReport.execId = commissionAndFeesReportProto.execId if commissionAndFeesReportProto.HasField('execId') else ""
+        commissionAndFeesReport.commissionAndFees = commissionAndFeesReportProto.commissionAndFees if commissionAndFeesReportProto.HasField('commissionAndFees') else 0.0
+        commissionAndFeesReport.currency = commissionAndFeesReportProto.currency if commissionAndFeesReportProto.HasField('currency') else ""
+        commissionAndFeesReport.realizedPNL = commissionAndFeesReportProto.realizedPNL if commissionAndFeesReportProto.HasField('realizedPNL') else 0.0
+        commissionAndFeesReport.yield_ = commissionAndFeesReportProto.bondYield if commissionAndFeesReportProto.HasField('bondYield') else 0.0
+        commissionAndFeesReport.yieldRedemptionDate = int(commissionAndFeesReportProto.yieldRedemptionDate) if commissionAndFeesReportProto.HasField('yieldRedemptionDate') else 0
+    
+        self.wrapper.commissionAndFeesReport(commissionAndFeesReport)
+
     def processPositionDataMsg(self, fields):
         version = decode(int, fields)
 
@@ -1538,11 +1560,35 @@ class Decoder(Object):
 
         self.wrapper.rerouteMktDataReq(reqId, conId, exchange)
 
+    def processRerouteMktDataReqMsgProtoBuf(self, protobuf):
+        rerouteMarketDataRequestProto = RerouteMarketDataRequestProto()
+        rerouteMarketDataRequestProto.ParseFromString(protobuf)
+    
+        self.wrapper.rerouteMarketDataRequestProtoBuf(rerouteMarketDataRequestProto)
+    
+        reqId = rerouteMarketDataRequestProto.reqId if rerouteMarketDataRequestProto.HasField('reqId') else NO_VALID_ID
+        conId = rerouteMarketDataRequestProto.conId if rerouteMarketDataRequestProto.HasField('conId') else 0
+        exchange = rerouteMarketDataRequestProto.exchange if rerouteMarketDataRequestProto.HasField('exchange') else ""
+    
+        self.wrapper.rerouteMktDataReq(reqId, conId, exchange)
+
     def processRerouteMktDepthReq(self, fields):
         reqId = decode(int, fields)
         conId = decode(int, fields)
         exchange = decode(str, fields)
 
+        self.wrapper.rerouteMktDepthReq(reqId, conId, exchange)
+
+    def processRerouteMktDepthReqMsgProtoBuf(self, protobuf):
+        rerouteMarketDepthRequestProto = RerouteMarketDepthRequestProto()
+        rerouteMarketDepthRequestProto.ParseFromString(protobuf)
+    
+        self.wrapper.rerouteMarketDepthRequestProtoBuf(rerouteMarketDepthRequestProto)
+    
+        reqId = rerouteMarketDepthRequestProto.reqId if rerouteMarketDepthRequestProto.HasField('reqId') else NO_VALID_ID
+        conId = rerouteMarketDepthRequestProto.conId if rerouteMarketDepthRequestProto.HasField('conId') else 0
+        exchange = rerouteMarketDepthRequestProto.exchange if rerouteMarketDepthRequestProto.HasField('exchange') else ""
+    
         self.wrapper.rerouteMktDepthReq(reqId, conId, exchange)
 
     def processMarketRuleMsg(self, fields):
@@ -2045,6 +2091,17 @@ class Decoder(Object):
 
         self.wrapper.replaceFAEnd(reqId, text)
 
+    def processReplaceFAEndMsgProtoBuf(self, protobuf):
+        replaceFAEndProto = ReplaceFAEndProto()
+        replaceFAEndProto.ParseFromString(protobuf)
+    
+        self.wrapper.replaceFAEndProtoBuf(replaceFAEndProto)
+    
+        reqId = replaceFAEndProto.reqId if replaceFAEndProto.HasField('reqId') else NO_VALID_ID
+        text = replaceFAEndProto.text if replaceFAEndProto.HasField('text') else ""
+    
+        self.wrapper.replaceFAEnd(reqId, text)
+
     def processWshMetaDataMsg(self, fields):
         reqId = decode(int, fields)
         dataJson = decode(str, fields)
@@ -2098,6 +2155,28 @@ class Decoder(Object):
         self.wrapper.historicalSchedule(
             reqId, startDateTime, endDateTime, timeZone, sessions
         )
+
+    def processHistoricalScheduleMsgProtoBuf(self, protobuf):
+        historicalScheduleProto = HistoricalScheduleProto()
+        historicalScheduleProto.ParseFromString(protobuf)
+    
+        self.wrapper.historicalScheduleProtoBuf(historicalScheduleProto)
+    
+        reqId = historicalScheduleProto.reqId if historicalScheduleProto.HasField('reqId') else NO_VALID_ID
+        startDateTime = historicalScheduleProto.startDateTime if historicalScheduleProto.HasField('startDateTime') else ""
+        endDateTime = historicalScheduleProto.endDateTime if historicalScheduleProto.HasField('endDateTime') else ""
+        timeZone = historicalScheduleProto.timeZone if historicalScheduleProto.HasField('timeZone') else ""
+    
+        sessions = []
+        if historicalScheduleProto.historicalSessions:
+            for historicalSessionProto in historicalScheduleProto.historicalSessions:
+                historicalSession = HistoricalSession()
+                historicalSession.startDateTime = historicalSessionProto.startDateTime if historicalSessionProto.HasField('startDateTime') else ""
+                historicalSession.endDateTime = historicalSessionProto.endDateTime if historicalSessionProto.HasField('endDateTime') else ""
+                historicalSession.refDate = historicalSessionProto.refDate if historicalSessionProto.HasField('refDate') else ""
+                sessions.append(historicalSession)
+    
+        self.wrapper.historicalSchedule(reqId, startDateTime, endDateTime, timeZone, sessions)
 
     def processUserInfo(self, fields):
         reqId = decode(int, fields)
@@ -2320,6 +2399,17 @@ class Decoder(Object):
         data = fundamentalsDataProto.data if fundamentalsDataProto.HasField('data') else ""
 
         self.wrapper.fundamentalData(reqId, data)
+
+    def processReceiveFAMsgProtoBuf(self, protobuf):
+        receiveFAProto = ReceiveFAProto()
+        receiveFAProto.ParseFromString(protobuf)
+    
+        self.wrapper.receiveFAProtoBuf(receiveFAProto)
+    
+        faDataType = receiveFAProto.faDataType if receiveFAProto.HasField('faDataType') else 0
+        xml = receiveFAProto.xml if receiveFAProto.HasField('xml') else ""
+    
+        self.wrapper.receiveFA(faDataType, xml)
 
     ######################################################################
 
@@ -2603,4 +2693,10 @@ class Decoder(Object):
         IN.FUNDAMENTAL_DATA: HandleInfo(proc=processFundamentalsDataMsgProtoBuf),
         IN.PNL: HandleInfo(proc=processPnLMsgProtoBuf),
         IN.PNL_SINGLE: HandleInfo(proc=processPnLSingleMsgProtoBuf),
+        IN.RECEIVE_FA: HandleInfo(proc=processReceiveFAMsgProtoBuf),
+        IN.REPLACE_FA_END: HandleInfo(proc=processReplaceFAEndMsgProtoBuf),
+        IN.COMMISSION_AND_FEES_REPORT: HandleInfo(proc=processCommissionAndFeesReportMsgProtoBuf),
+        IN.HISTORICAL_SCHEDULE: HandleInfo(proc=processHistoricalScheduleMsgProtoBuf),
+        IN.REROUTE_MKT_DATA_REQ: HandleInfo(proc=processRerouteMktDataReqMsgProtoBuf),
+        IN.REROUTE_MKT_DEPTH_REQ: HandleInfo(proc=processRerouteMktDepthReqMsgProtoBuf),
     }

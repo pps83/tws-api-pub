@@ -1103,6 +1103,29 @@ Namespace Samples
 
         End Sub
 
+        Public Sub receiveFAProtoBuf(receiveFAProto As IBApi.protobuf.ReceiveFA) Implements IBApi.EWrapper.receiveFAProtoBuf
+
+        End Sub
+
+        Public Sub replaceFAEndProtoBuf(replaceFAEndProto As IBApi.protobuf.ReplaceFAEnd) Implements IBApi.EWrapper.replaceFAEndProtoBuf
+
+        End Sub
+
+        Public Sub commissionAndFeesReportProtoBuf(commissionAndFeesReportProto As IBApi.protobuf.CommissionAndFeesReport) Implements IBApi.EWrapper.commissionAndFeesReportProtoBuf
+
+        End Sub
+
+        Public Sub historicalScheduleProtoBuf(historicalScheduleProto As IBApi.protobuf.HistoricalSchedule) Implements IBApi.EWrapper.historicalScheduleProtoBuf
+
+        End Sub
+
+        Public Sub rerouteMarketDataRequestProtoBuf(rerouteMarketDataRequestProto As IBApi.protobuf.RerouteMarketDataRequest) Implements IBApi.EWrapper.rerouteMarketDataRequestProtoBuf
+
+        End Sub
+
+        Public Sub rerouteMarketDepthRequestProtoBuf(rerouteMarketDepthRequestProto As IBApi.protobuf.RerouteMarketDepthRequest) Implements IBApi.EWrapper.rerouteMarketDepthRequestProtoBuf
+
+        End Sub
         '! [protobuf]
 
     End Class

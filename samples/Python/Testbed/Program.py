@@ -98,6 +98,12 @@ from ibapi.protobuf.ScannerData_pb2 import ScannerData as ScannerDataProto
 from ibapi.protobuf.FundamentalsData_pb2 import FundamentalsData as FundamentalsDataProto
 from ibapi.protobuf.PnL_pb2 import PnL as PnLProto
 from ibapi.protobuf.PnLSingle_pb2 import PnLSingle as PnLSingleProto
+from ibapi.protobuf.ReceiveFA_pb2 import ReceiveFA as ReceiveFAProto
+from ibapi.protobuf.ReplaceFAEnd_pb2 import ReplaceFAEnd as ReplaceFAEndProto
+from ibapi.protobuf.CommissionAndFeesReport_pb2 import CommissionAndFeesReport as CommissionAndFeesReportProto
+from ibapi.protobuf.HistoricalSchedule_pb2 import HistoricalSchedule as HistoricalScheduleProto
+from ibapi.protobuf.RerouteMarketDataRequest_pb2 import RerouteMarketDataRequest as RerouteMarketDataRequestProto
+from ibapi.protobuf.RerouteMarketDepthRequest_pb2 import RerouteMarketDepthRequest as RerouteMarketDepthRequestProto
 
 def SetupLogger():
     if not os.path.exists("log"):
@@ -2604,6 +2610,48 @@ class TestApp(TestWrapper, TestClient):
         super().pnlSingleProtoBuf(pnlSingleProto)
         print("PnLSingleProtoBuf")
     # ! [pnlsingle_protobuf]
+
+    # ! [receivefa_protobuf]
+    @iswrapper
+    def receiveFAProtoBuf(self, receiveFAProto: ReceiveFAProto):
+        super().receiveFAProtoBuf(receiveFAProto)
+        print("ReceiveFAProtoBuf")
+    # ! [receivefa_protobuf]
+
+    # ! [replacefaend_protobuf]
+    @iswrapper
+    def replaceFAEndProtoBuf(self, replaceFAEndProto: ReplaceFAEndProto):
+        super().replaceFAEndProtoBuf(replaceFAEndProto)
+        print("ReplaceFAEndProtoBuf")
+    # ! [replacefaend_protobuf]
+
+    # ! [commissionandfeesreport_protobuf]
+    @iswrapper
+    def commissionAndFeesReportProtoBuf(self, commissionAndFeesReportProto: CommissionAndFeesReportProto):
+        super().commissionAndFeesReportProtoBuf(commissionAndFeesReportProto)
+        print("CommissionAndFeesReportProtoBuf")
+    # ! [commissionandfeesreport_protobuf]
+
+    # ! [historicalschedule_protobuf]
+    @iswrapper
+    def historicalScheduleProtoBuf(self, historicalScheduleProto: HistoricalScheduleProto):
+        super().historicalScheduleProtoBuf(historicalScheduleProto)
+        print("HistoricalScheduleProtoBuf")
+    # ! [historicalschedule_protobuf]
+
+    # ! [reroutemarketdatarequest_protobuf]
+    @iswrapper
+    def rerouteMarketDataRequestProtoBuf(self, rerouteMarketDataRequestProto: RerouteMarketDataRequestProto):
+        super().rerouteMarketDataRequestProtoBuf(rerouteMarketDataRequestProto)
+        print("RerouteMarketDataRequestProtoBuf")
+    # ! [reroutemarketdatarequest_protobuf]
+
+    # ! [reroutemarketdepthrequest_protobuf]
+    @iswrapper
+    def rerouteMarketDepthRequestProtoBuf(self, rerouteMarketDepthRequestProto: RerouteMarketDepthRequestProto):
+        super().rerouteMarketDepthRequestProtoBuf(rerouteMarketDepthRequestProto)
+        print("RerouteMarketDepthRequestProtoBuf")
+    # ! [reroutemarketdepthrequest_protobuf]
 
 def main():
     SetupLogger()

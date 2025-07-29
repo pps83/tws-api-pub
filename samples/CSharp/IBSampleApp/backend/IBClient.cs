@@ -1480,5 +1480,54 @@ namespace IBSampleApp
             if (tmp != null)
                 sc.Post(t => tmp(pnlSingleProto), null);
         }
+
+        public event Action<IBApi.protobuf.ReceiveFA> ReceiveFAProtoBuf;
+        void EWrapper.receiveFAProtoBuf(IBApi.protobuf.ReceiveFA receiveFAProto)
+        {
+            var tmp = ReceiveFAProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(receiveFAProto), null);
+        }
+
+        public event Action<IBApi.protobuf.ReplaceFAEnd> ReplaceFAEndProtoBuf;
+        void EWrapper.replaceFAEndProtoBuf(IBApi.protobuf.ReplaceFAEnd replaceFAEndProto)
+        {
+            var tmp = ReplaceFAEndProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(replaceFAEndProto), null);
+        }
+
+        public event Action<IBApi.protobuf.CommissionAndFeesReport> CommissionAndFeesReportProtoBuf;
+        void EWrapper.commissionAndFeesReportProtoBuf(IBApi.protobuf.CommissionAndFeesReport commissionAndFeesReportProto)
+        {
+            var tmp = CommissionAndFeesReportProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(commissionAndFeesReportProto), null);
+        }
+
+        public event Action<IBApi.protobuf.HistoricalSchedule> HistoricalScheduleProtoBuf;
+        void EWrapper.historicalScheduleProtoBuf(IBApi.protobuf.HistoricalSchedule historicalScheduleProto)
+        {
+            var tmp = HistoricalScheduleProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(historicalScheduleProto), null);
+        }
+
+        public event Action<IBApi.protobuf.RerouteMarketDataRequest> RerouteMarketDataRequestProtoBuf;
+        void EWrapper.rerouteMarketDataRequestProtoBuf(IBApi.protobuf.RerouteMarketDataRequest rerouteMarketDataRequestProto)
+        {
+            var tmp = RerouteMarketDataRequestProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(rerouteMarketDataRequestProto), null);
+        }
+
+        public event Action<IBApi.protobuf.RerouteMarketDepthRequest> RerouteMarketDepthRequestProtoBuf;
+        void EWrapper.rerouteMarketDepthRequestProtoBuf(IBApi.protobuf.RerouteMarketDepthRequest rerouteMarketDepthRequestProto)
+        {
+            var tmp = RerouteMarketDepthRequestProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(rerouteMarketDepthRequestProto), null);
+        }
+
     }
 }

@@ -1377,6 +1377,23 @@ const char* EDecoder::processReceiveFaMsg(const char* ptr, const char* endPtr) {
 	return ptr;
 }
 
+const char* EDecoder::processReceiveFAMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::ReceiveFA receiveFAProto;
+	receiveFAProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->receiveFAProtoBuf(receiveFAProto);
+#endif
+
+	int faDataTypeInt = receiveFAProto.has_fadatatype() ? receiveFAProto.fadatatype() : 0;
+	std::string xml = receiveFAProto.has_xml() ? receiveFAProto.xml() : "";
+
+	m_pEWrapper->receiveFA((faDataType)faDataTypeInt, xml);
+
+	return ptr;
+}
+
 const char* EDecoder::processHistoricalDataMsg(const char* ptr, const char* endPtr) {
     int version = INT_MAX;
 	int reqId;
@@ -1947,6 +1964,28 @@ const char* EDecoder::processCommissionAndFeesReportMsg(const char* ptr, const c
 	DECODE_FIELD( commissionAndFeesReport.yieldRedemptionDate);
 
 	m_pEWrapper->commissionAndFeesReport( commissionAndFeesReport);
+
+	return ptr;
+}
+
+const char* EDecoder::processCommissionAndFeesReportMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::CommissionAndFeesReport commissionAndFeesReportProto;
+	commissionAndFeesReportProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->commissionAndFeesReportProtoBuf(commissionAndFeesReportProto);
+#endif
+
+	CommissionAndFeesReport commissionAndFeesReport;
+	commissionAndFeesReport.execId = commissionAndFeesReportProto.has_execid() ? commissionAndFeesReportProto.execid() : "";
+	commissionAndFeesReport.commissionAndFees = commissionAndFeesReportProto.has_commissionandfees() ? commissionAndFeesReportProto.commissionandfees() : 0;
+	commissionAndFeesReport.currency = commissionAndFeesReportProto.has_currency() ? commissionAndFeesReportProto.currency() : "";
+	commissionAndFeesReport.realizedPNL = commissionAndFeesReportProto.has_realizedpnl() ? commissionAndFeesReportProto.realizedpnl() : 0;
+	commissionAndFeesReport.yield = commissionAndFeesReportProto.has_bondyield() ? commissionAndFeesReportProto.bondyield() : 0;
+	commissionAndFeesReport.yieldRedemptionDate = commissionAndFeesReportProto.has_yieldredemptiondate() ? atoi(commissionAndFeesReportProto.yieldredemptiondate().c_str()) : 0;
+
+	m_pEWrapper->commissionAndFeesReport(commissionAndFeesReport);
 
 	return ptr;
 }
@@ -2905,6 +2944,24 @@ const char* EDecoder::processRerouteMktDataReqMsg(const char* ptr, const char* e
 	return ptr;
 }
 
+const char* EDecoder::processRerouteMktDataReqMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::RerouteMarketDataRequest rerouteMarketDataRequestProto;
+	rerouteMarketDataRequestProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->rerouteMarketDataRequestProtoBuf(rerouteMarketDataRequestProto);
+#endif
+
+	int reqId = rerouteMarketDataRequestProto.has_reqid() ? rerouteMarketDataRequestProto.reqid() : NO_VALID_ID;
+	int conId = rerouteMarketDataRequestProto.has_conid() ? rerouteMarketDataRequestProto.conid() : 0;
+	std::string exchange = rerouteMarketDataRequestProto.has_exchange() ? rerouteMarketDataRequestProto.exchange() : "";
+
+	m_pEWrapper->rerouteMktDataReq(reqId, conId, exchange);
+
+	return ptr;
+}
+
 const char* EDecoder::processRerouteMktDepthReqMsg(const char* ptr, const char* endPtr) {
 	int reqId;
 	int conId;
@@ -2916,6 +2973,24 @@ const char* EDecoder::processRerouteMktDepthReqMsg(const char* ptr, const char* 
 
 	m_pEWrapper->rerouteMktDepthReq(reqId, conId, exchange);
 	
+	return ptr;
+}
+
+const char* EDecoder::processRerouteMktDepthReqMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::RerouteMarketDepthRequest rerouteMarketDepthRequestProto;
+	rerouteMarketDepthRequestProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->rerouteMarketDepthRequestProtoBuf(rerouteMarketDepthRequestProto);
+#endif
+
+	int reqId = rerouteMarketDepthRequestProto.has_reqid() ? rerouteMarketDepthRequestProto.reqid() : NO_VALID_ID;
+	int conId = rerouteMarketDepthRequestProto.has_conid() ? rerouteMarketDepthRequestProto.conid() : 0;
+	std::string exchange = rerouteMarketDepthRequestProto.has_exchange() ? rerouteMarketDepthRequestProto.exchange() : "";
+
+	m_pEWrapper->rerouteMktDepthReq(reqId, conId, exchange);
+
 	return ptr;
 }
 
@@ -3445,6 +3520,23 @@ const char* EDecoder::processReplaceFAEndMsg(const char* ptr, const char* endPtr
 	return ptr;
 }
 
+const char* EDecoder::processReplaceFAEndMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::ReplaceFAEnd replaceFAEndProto;
+	replaceFAEndProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->replaceFAEndProtoBuf(replaceFAEndProto);
+#endif
+
+	int reqId = replaceFAEndProto.has_reqid() ? replaceFAEndProto.reqid() : NO_VALID_ID;
+	std::string text = replaceFAEndProto.has_text() ? replaceFAEndProto.text() : "";
+
+	m_pEWrapper->replaceFAEnd(reqId, text);
+
+	return ptr;
+}
+
 const char* EDecoder::processWshEventData(const char* ptr, const char* endPtr) {
 	int reqId;
 	std::string dataJson;
@@ -3528,6 +3620,36 @@ const char* EDecoder::processHistoricalSchedule(const char* ptr, const char* end
 
 	return ptr;
 }
+
+const char* EDecoder::processHistoricalScheduleMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::HistoricalSchedule historicalScheduleProto;
+	historicalScheduleProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->historicalScheduleProtoBuf(historicalScheduleProto);
+#endif
+
+	int reqId = historicalScheduleProto.has_reqid() ? historicalScheduleProto.reqid() : NO_VALID_ID;
+	std::string startDateTime = historicalScheduleProto.has_startdatetime() ? historicalScheduleProto.startdatetime() : "";
+	std::string endDateTime = historicalScheduleProto.has_enddatetime() ? historicalScheduleProto.enddatetime() : "";
+	std::string timeZone = historicalScheduleProto.has_timezone() ? historicalScheduleProto.timezone() : "";
+
+	std::vector<HistoricalSession> historicalSessions;
+	for (int i = 0; i < historicalScheduleProto.historicalsessions_size(); i++) {
+		HistoricalSession historicalSession;
+		const protobuf::HistoricalSession& sessionProto = historicalScheduleProto.historicalsessions(i);
+		historicalSession.startDateTime = sessionProto.has_startdatetime() ? sessionProto.startdatetime() : "";
+		historicalSession.endDateTime = sessionProto.has_enddatetime() ? sessionProto.enddatetime() : "";
+		historicalSession.refDate = sessionProto.has_refdate() ? sessionProto.refdate() : "";
+		historicalSessions.push_back(historicalSession);
+	}
+
+	m_pEWrapper->historicalSchedule(reqId, startDateTime, endDateTime, timeZone, historicalSessions);
+
+	return ptr;
+}
+
 
 const char* EDecoder::processUserInfo(const char* ptr, const char* endPtr) {
     int reqId;
@@ -3810,6 +3932,30 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 
 			case PNL_SINGLE:
 				ptr = processPnLSingleMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case RECEIVE_FA:
+				ptr = processReceiveFAMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case REPLACE_FA_END:
+				ptr = processReplaceFAEndMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case COMMISSION_AND_FEES_REPORT:
+				ptr = processCommissionAndFeesReportMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case HISTORICAL_SCHEDULE:
+				ptr = processHistoricalScheduleMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case REROUTE_MKT_DATA_REQ:
+				ptr = processRerouteMktDataReqMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case REROUTE_MKT_DEPTH_REQ:
+				ptr = processRerouteMktDepthReqMsgProtoBuf(ptr, endPtr);
 				break;
 
 			default:

@@ -288,10 +288,22 @@
     <ClCompile Include="protobuf\AutoOpenOrdersRequest.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\CalculateImpliedVolatilityRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\CalculateOptionPriceRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="protobuf\CancelAccountSummary.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\CancelAccountUpdatesMulti.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\CancelCalculateImpliedVolatility.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\CancelCalculateOptionPrice.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\CancelFundamentalsData.pb.cc">
@@ -348,6 +360,9 @@
     <ClCompile Include="protobuf\ComboLeg.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\CommissionAndFeesReport.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="protobuf\CompletedOrder.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -391,6 +406,15 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\ExecutionRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\ExerciseOptionsRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\FAReplace.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\FARequest.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\FundamentalsData.pb.cc">
@@ -439,6 +463,12 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\HistoricalNewsRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\HistoricalSchedule.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\HistoricalSession.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\HistoricalTick.pb.cc">
@@ -585,6 +615,18 @@
     <ClCompile Include="protobuf\RealTimeBarTick.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\ReceiveFA.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\ReplaceFAEnd.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\RerouteMarketDataRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\RerouteMarketDepthRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="protobuf\ScannerData.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -718,8 +760,12 @@
     <ClInclude Include="protobuf\AccountValue.pb.h" />
     <ClInclude Include="protobuf\AllOpenOrdersRequest.pb.h" />
     <ClInclude Include="protobuf\AutoOpenOrdersRequest.pb.h" />
+    <ClInclude Include="protobuf\CalculateImpliedVolatilityRequest.pb.h" />
+    <ClInclude Include="protobuf\CalculateOptionPriceRequest.pb.h" />
     <ClInclude Include="protobuf\CancelAccountSummary.pb.h" />
     <ClInclude Include="protobuf\CancelAccountUpdatesMulti.pb.h" />
+    <ClInclude Include="protobuf\CancelCalculateImpliedVolatility.pb.h" />
+    <ClInclude Include="protobuf\CancelCalculateOptionPrice.pb.h" />
     <ClInclude Include="protobuf\CancelFundamentalsData.pb.h" />
     <ClInclude Include="protobuf\CancelHeadTimestamp.pb.h" />
     <ClInclude Include="protobuf\CancelHistogramData.pb.h" />
@@ -738,6 +784,7 @@
     <ClInclude Include="protobuf\CancelWshEventData.pb.h" />
     <ClInclude Include="protobuf\CancelWshMetaData.pb.h" />
     <ClInclude Include="protobuf\ComboLeg.pb.h" />
+    <ClInclude Include="protobuf\CommissionAndFeesReport.pb.h" />
     <ClInclude Include="protobuf\CompletedOrder.pb.h" />
     <ClInclude Include="protobuf\CompletedOrdersEnd.pb.h" />
     <ClInclude Include="protobuf\CompletedOrdersRequest.pb.h" />
@@ -753,6 +800,9 @@
     <ClInclude Include="protobuf\ExecutionDetailsEnd.pb.h" />
     <ClInclude Include="protobuf\ExecutionFilter.pb.h" />
     <ClInclude Include="protobuf\ExecutionRequest.pb.h" />
+    <ClInclude Include="protobuf\ExerciseOptionsRequest.pb.h" />
+    <ClInclude Include="protobuf\FAReplace.pb.h" />
+    <ClInclude Include="protobuf\FARequest.pb.h" />
     <ClInclude Include="protobuf\FundamentalsData.pb.h" />
     <ClInclude Include="protobuf\FundamentalsDataRequest.pb.h" />
     <ClInclude Include="protobuf\GlobalCancelRequest.pb.h" />
@@ -769,6 +819,8 @@
     <ClInclude Include="protobuf\HistoricalNews.pb.h" />
     <ClInclude Include="protobuf\HistoricalNewsEnd.pb.h" />
     <ClInclude Include="protobuf\HistoricalNewsRequest.pb.h" />
+    <ClInclude Include="protobuf\HistoricalSchedule.pb.h" />
+    <ClInclude Include="protobuf\HistoricalSession.pb.h" />
     <ClInclude Include="protobuf\HistoricalTick.pb.h" />
     <ClInclude Include="protobuf\HistoricalTickBidAsk.pb.h" />
     <ClInclude Include="protobuf\HistoricalTickLast.pb.h" />
@@ -817,6 +869,10 @@
     <ClInclude Include="protobuf\PositionsRequest.pb.h" />
     <ClInclude Include="protobuf\RealTimeBarsRequest.pb.h" />
     <ClInclude Include="protobuf\RealTimeBarTick.pb.h" />
+    <ClInclude Include="protobuf\ReceiveFA.pb.h" />
+    <ClInclude Include="protobuf\ReplaceFAEnd.pb.h" />
+    <ClInclude Include="protobuf\RerouteMarketDataRequest.pb.h" />
+    <ClInclude Include="protobuf\RerouteMarketDepthRequest.pb.h" />
     <ClInclude Include="protobuf\ScannerData.pb.h" />
     <ClInclude Include="protobuf\ScannerDataElement.pb.h" />
     <ClInclude Include="protobuf\ScannerParameters.pb.h" />

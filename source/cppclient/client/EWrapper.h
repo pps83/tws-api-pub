@@ -82,6 +82,12 @@
 #include "FundamentalsData.pb.h"
 #include "PnL.pb.h"
 #include "PnLSingle.pb.h"
+#include "ReceiveFA.pb.h"
+#include "ReplaceFAEnd.pb.h"
+#include "CommissionAndFeesReport.pb.h"
+#include "HistoricalSchedule.pb.h"
+#include "RerouteMarketDataRequest.pb.h"
+#include "RerouteMarketDepthRequest.pb.h"
 
 
 enum TickType { BID_SIZE, BID, ASK, ASK_SIZE, LAST, LAST_SIZE,

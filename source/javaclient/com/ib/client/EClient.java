@@ -16,8 +16,12 @@ import com.ib.client.protobuf.AccountSummaryRequestProto;
 import com.ib.client.protobuf.AccountUpdatesMultiRequestProto;
 import com.ib.client.protobuf.AllOpenOrdersRequestProto;
 import com.ib.client.protobuf.AutoOpenOrdersRequestProto;
+import com.ib.client.protobuf.CalculateImpliedVolatilityRequestProto;
+import com.ib.client.protobuf.CalculateOptionPriceRequestProto;
 import com.ib.client.protobuf.CancelAccountSummaryProto;
 import com.ib.client.protobuf.CancelAccountUpdatesMultiProto;
+import com.ib.client.protobuf.CancelCalculateImpliedVolatilityProto;
+import com.ib.client.protobuf.CancelCalculateOptionPriceProto;
 import com.ib.client.protobuf.CancelFundamentalsDataProto;
 import com.ib.client.protobuf.CancelHeadTimestampProto;
 import com.ib.client.protobuf.CancelHistogramDataProto;
@@ -38,6 +42,9 @@ import com.ib.client.protobuf.CancelWshMetaDataProto;
 import com.ib.client.protobuf.CompletedOrdersRequestProto;
 import com.ib.client.protobuf.ContractDataRequestProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
+import com.ib.client.protobuf.ExerciseOptionsRequestProto;
+import com.ib.client.protobuf.FAReplaceProto;
+import com.ib.client.protobuf.FARequestProto;
 import com.ib.client.protobuf.FundamentalsDataRequestProto;
 import com.ib.client.protobuf.GlobalCancelRequestProto;
 import com.ib.client.protobuf.HeadTimestampRequestProto;
@@ -389,9 +396,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA = 208;
     protected static final int MIN_SERVER_VER_PROTOBUF_NEWS_DATA = 209;
     protected static final int MIN_SERVER_VER_PROTOBUF_SCAN_DATA = 210;
+    protected static final int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 = 211;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_SCAN_DATA; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();
@@ -449,6 +457,13 @@ public abstract class EClient {
         PROTOBUF_MSG_IDS.put(CANCEL_PNL, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
         PROTOBUF_MSG_IDS.put(REQ_PNL_SINGLE, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
         PROTOBUF_MSG_IDS.put(CANCEL_PNL_SINGLE, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
+        PROTOBUF_MSG_IDS.put(REQ_FA, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1);
+        PROTOBUF_MSG_IDS.put(REPLACE_FA, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1);
+        PROTOBUF_MSG_IDS.put(EXERCISE_OPTIONS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1);
+        PROTOBUF_MSG_IDS.put(REQ_CALC_IMPLIED_VOLAT, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1);
+        PROTOBUF_MSG_IDS.put(CANCEL_CALC_IMPLIED_VOLAT, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1);
+        PROTOBUF_MSG_IDS.put(REQ_CALC_OPTION_PRICE, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1);
+        PROTOBUF_MSG_IDS.put(CANCEL_CALC_OPTION_PRICE, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1);
     }
 
     protected EReaderSignal m_signal;
@@ -1963,6 +1978,11 @@ public abstract class EClient {
                                               int exerciseAction, int exerciseQuantity,
                                               String account, int override, String manualOrderTime, 
                                               String customerAccount, boolean professionalCustomer) {
+        if (useProtoBuf(EXERCISE_OPTIONS)) {
+            exerciseOptionsProtoBuf(EClientUtils.createExerciseOptionsRequestProto(tickerId, contract, exerciseAction, exerciseQuantity, account, override != 0, manualOrderTime, customerAccount, professionalCustomer));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -2048,6 +2068,38 @@ public abstract class EClient {
             error(tickerId, e.error(), e.text());
         }
         catch (Exception e) {
+            error(tickerId, EClientErrors.FAIL_SEND_REQMKT, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void exerciseOptionsProtoBuf(ExerciseOptionsRequestProto.ExerciseOptionsRequest exerciseOptionsRequestProto) {
+        if (exerciseOptionsRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int tickerId = exerciseOptionsRequestProto.hasOrderId() ? exerciseOptionsRequestProto.getOrderId() : EClientErrors.NO_VALID_ID;
+
+        // send exercise options msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, EXERCISE_OPTIONS + PROTOBUF_MSG_ID);
+
+            // send exercise options request
+            byte[] byteArray = exerciseOptionsRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(tickerId, e.error(), e.text());
+        }
+        catch(Exception e) {
             error(tickerId, EClientErrors.FAIL_SEND_REQMKT, e.toString());
             close();
         }
@@ -3592,6 +3644,11 @@ public abstract class EClient {
     }
 
     public synchronized void requestFA( int faDataType ) {
+        if (useProtoBuf(REQ_FA)) {
+            reqFAProtoBuf(EClientUtils.createFARequestProto(faDataType));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3616,7 +3673,34 @@ public abstract class EClient {
             closeAndSend(b);
         }
         catch(Exception e) {
-            error( faDataType, EClientErrors.FAIL_SEND_FA_REQUEST, e.toString());
+            error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_FA_REQUEST, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void reqFAProtoBuf(FARequestProto.FARequest faRequestProto) {
+        if (faRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send req FA msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_FA + PROTOBUF_MSG_ID);
+
+            // send FA request
+            byte[] byteArray = faRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_FA_REQUEST, e.toString());
             close();
         }
     }
@@ -3626,6 +3710,11 @@ public abstract class EClient {
     }
 
     public synchronized void replaceFA( int reqId, int faDataType, String xml ) {
+        if (useProtoBuf(REPLACE_FA)) {
+            replaceFAProtoBuf(EClientUtils.createFAReplaceProto(reqId, faDataType, xml));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3651,6 +3740,38 @@ public abstract class EClient {
                 b.send(reqId);
             }
 
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_FA_REPLACE, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void replaceFAProtoBuf(FAReplaceProto.FAReplace faReplaceProto) {
+        if (faReplaceProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = faReplaceProto.hasReqId() ? faReplaceProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send replace FA msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REPLACE_FA + PROTOBUF_MSG_ID);
+
+            // send FA replace
+            byte[] byteArray = faReplaceProto.toByteArray();
+            b.sendByteArray(byteArray);
             closeAndSend(b);
         }
         catch(EClientException e) {
@@ -3862,6 +3983,11 @@ public abstract class EClient {
             //reserved for future use, must be blank
             List<TagValue> impliedVolatilityOptions) {
 
+        if (useProtoBuf(REQ_CALC_IMPLIED_VOLAT)) {
+            calculateImpliedVolatilityProtoBuf(EClientUtils.createCalculateImpliedVolatilityRequestProto(reqId, contract, optionPrice, underPrice, impliedVolatilityOptions));
+            return;
+        }
+
         // not connected?
         if (!isConnected()) {
             notConnected();
@@ -3927,7 +4053,43 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void calculateImpliedVolatilityProtoBuf(CalculateImpliedVolatilityRequestProto.CalculateImpliedVolatilityRequest calculateImpliedVolatilityRequestProto) {
+        if (calculateImpliedVolatilityRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = calculateImpliedVolatilityRequestProto.hasReqId() ? calculateImpliedVolatilityRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send calculate implied volatility msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_CALC_IMPLIED_VOLAT + PROTOBUF_MSG_ID);
+
+            // send calculate implied volatility request
+            byte[] byteArray = calculateImpliedVolatilityRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQCALCIMPLIEDVOLAT, e.toString());
+            close();
+        }
+    }
+
     public synchronized void cancelCalculateImpliedVolatility(int reqId) {
+        if (useProtoBuf(CANCEL_CALC_IMPLIED_VOLAT)) {
+            cancelCalculateImpliedVolatilityProtoBuf(EClientUtils.createCancelCalculateImpliedVolatilityProto(reqId));
+            return;
+        }
 
         // not connected?
         if( !isConnected()) {
@@ -3959,10 +4121,44 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void cancelCalculateImpliedVolatilityProtoBuf(CancelCalculateImpliedVolatilityProto.CancelCalculateImpliedVolatility cancelCalculateImpliedVolatilityProto) {
+        if (cancelCalculateImpliedVolatilityProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelCalculateImpliedVolatilityProto.hasReqId() ? cancelCalculateImpliedVolatilityProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel calculate implied volatility msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_CALC_IMPLIED_VOLAT + PROTOBUF_MSG_ID);
+
+            // send cancel calculate implied volatility
+            byte[] byteArray = cancelCalculateImpliedVolatilityProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANCALCIMPLIEDVOLAT, e.toString());
+            close();
+        }
+    }
+
     public synchronized void calculateOptionPrice(int reqId, Contract contract,
             double volatility, double underPrice,
             //reserved for future use, must be blank
             List<TagValue> optionPriceOptions) {
+
+        if (useProtoBuf(REQ_CALC_OPTION_PRICE)) {
+            calculateOptionPriceProtoBuf(EClientUtils.createCalculateOptionPriceRequestProto(reqId, contract, volatility, underPrice, optionPriceOptions));
+            return;
+        }
 
         // not connected?
         if (!isConnected()) {
@@ -4029,7 +4225,43 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void calculateOptionPriceProtoBuf(CalculateOptionPriceRequestProto.CalculateOptionPriceRequest calculateOptionPriceRequestProto) {
+        if (calculateOptionPriceRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = calculateOptionPriceRequestProto.hasReqId() ? calculateOptionPriceRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send calculate option price msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_CALC_OPTION_PRICE + PROTOBUF_MSG_ID);
+
+            // send calculate option price request
+            byte[] byteArray = calculateOptionPriceRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQCALCOPTIONPRICE, e.toString());
+            close();
+        }
+    }
+
     public synchronized void cancelCalculateOptionPrice(int reqId) {
+        if (useProtoBuf(CANCEL_CALC_OPTION_PRICE)) {
+            cancelCalculateOptionPriceProtoBuf(EClientUtils.createCancelCalculateOptionPriceProto(reqId));
+            return;
+        }
 
         // not connected?
         if( !isConnected()) {
@@ -4057,6 +4289,35 @@ public abstract class EClient {
         }
         catch( Exception e) {
             error( reqId, EClientErrors.FAIL_SEND_CANCALCOPTIONPRICE, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void cancelCalculateOptionPriceProtoBuf(CancelCalculateOptionPriceProto.CancelCalculateOptionPrice cancelCalculateOptionPriceProto) {
+        if (cancelCalculateOptionPriceProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelCalculateOptionPriceProto.hasReqId() ? cancelCalculateOptionPriceProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send cancel calculate option price msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_CALC_OPTION_PRICE + PROTOBUF_MSG_ID);
+
+            // send cancel calculate option price
+            byte[] byteArray = cancelCalculateOptionPriceProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANCALCOPTIONPRICE, e.toString());
             close();
         }
     }

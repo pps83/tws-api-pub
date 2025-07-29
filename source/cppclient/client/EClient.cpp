@@ -1314,7 +1314,12 @@ void EClient::cancelFundamentalsDataProtoBuf(const protobuf::CancelFundamentalsD
 
 void EClient::calculateImpliedVolatility(TickerId reqId, const Contract& contract, double optionPrice, double underPrice,
                                         //reserved for future use, must be blank
-                                        const TagValueListSPtr& miscOptions) {
+                                        const TagValueListSPtr& miscOptions) 
+{
+    if (useProtoBuf(REQ_CALC_IMPLIED_VOLAT)) {
+        calculateImpliedVolatilityProtoBuf(EClientUtils::createCalculateImpliedVolatilityRequestProto(reqId, contract, optionPrice, underPrice, miscOptions));
+        return;
+    }
 
     // not connected?
     if (!isConnected()) {
@@ -1379,7 +1384,40 @@ void EClient::calculateImpliedVolatility(TickerId reqId, const Contract& contrac
     closeAndSend( msg.str());
 }
 
-void EClient::cancelCalculateImpliedVolatility(TickerId reqId) {
+void EClient::calculateImpliedVolatilityProtoBuf(const protobuf::CalculateImpliedVolatilityRequest& calculateImpliedVolatilityRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = calculateImpliedVolatilityRequestProto.has_reqid() ? calculateImpliedVolatilityRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send calculate implied volatility request
+        ENCODE_MSG_ID(REQ_CALC_IMPLIED_VOLAT + PROTOBUF_MSG_ID);
+        calculateImpliedVolatilityRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
+void EClient::cancelCalculateImpliedVolatility(TickerId reqId) 
+{
+    if (useProtoBuf(CANCEL_CALC_IMPLIED_VOLAT)) {
+        cancelCalculateImpliedVolatilityProtoBuf(EClientUtils::createCancelCalculateImpliedVolatilityProto(reqId));
+        return;
+    }
 
     // not connected?
     if( !isConnected()) {
@@ -1405,9 +1443,42 @@ void EClient::cancelCalculateImpliedVolatility(TickerId reqId) {
     closeAndSend( msg.str());
 }
 
+void EClient::cancelCalculateImpliedVolatilityProtoBuf(const protobuf::CancelCalculateImpliedVolatility& cancelCalculateImpliedVolatilityProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelCalculateImpliedVolatilityProto.has_reqid() ? cancelCalculateImpliedVolatilityProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send cancel calculate implied volatility request
+        ENCODE_MSG_ID(CANCEL_CALC_IMPLIED_VOLAT + PROTOBUF_MSG_ID);
+        cancelCalculateImpliedVolatilityProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::calculateOptionPrice(TickerId reqId, const Contract& contract, double volatility, double underPrice, 
                                    //reserved for future use, must be blank
-                                   const TagValueListSPtr& miscOptions) {
+                                   const TagValueListSPtr& miscOptions) 
+{
+    if (useProtoBuf(REQ_CALC_OPTION_PRICE)) {
+        calculateOptionPriceProtoBuf(EClientUtils::createCalculateOptionPriceRequestProto(reqId, contract, volatility, underPrice, miscOptions));
+        return;
+    }
 
     // not connected?
     if( !isConnected()) {
@@ -1472,7 +1543,40 @@ void EClient::calculateOptionPrice(TickerId reqId, const Contract& contract, dou
     closeAndSend( msg.str());
 }
 
-void EClient::cancelCalculateOptionPrice(TickerId reqId) {
+void EClient::calculateOptionPriceProtoBuf(const protobuf::CalculateOptionPriceRequest& calculateOptionPriceRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = calculateOptionPriceRequestProto.has_reqid() ? calculateOptionPriceRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send calculate option price request
+        ENCODE_MSG_ID(REQ_CALC_OPTION_PRICE + PROTOBUF_MSG_ID);
+        calculateOptionPriceRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
+void EClient::cancelCalculateOptionPrice(TickerId reqId) 
+{
+    if (useProtoBuf(CANCEL_CALC_OPTION_PRICE)) {
+        cancelCalculateOptionPriceProtoBuf(EClientUtils::createCancelCalculateOptionPriceProto(reqId));
+        return;
+    }
 
     // not connected?
     if( !isConnected()) {
@@ -1496,6 +1600,34 @@ void EClient::cancelCalculateOptionPrice(TickerId reqId) {
     ENCODE_FIELD( reqId);
 
     closeAndSend( msg.str());
+}
+
+void EClient::cancelCalculateOptionPriceProtoBuf(const protobuf::CancelCalculateOptionPrice& cancelCalculateOptionPriceProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelCalculateOptionPriceProto.has_reqid() ? cancelCalculateOptionPriceProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send cancel calculate option price request
+        ENCODE_MSG_ID(CANCEL_CALC_OPTION_PRICE + PROTOBUF_MSG_ID);
+        cancelCalculateOptionPriceProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
 }
 
 void EClient::reqContractDetails( int reqId, const Contract& contract)
@@ -3079,6 +3211,11 @@ void EClient::reqManagedAcctsProtoBuf(const protobuf::ManagedAccountsRequest& ma
 
 void EClient::requestFA(faDataType pFaDataType)
 {
+    if (useProtoBuf(REQ_FA)) {
+        reqFAProtoBuf(EClientUtils::createFARequestProto(pFaDataType));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3102,8 +3239,39 @@ void EClient::requestFA(faDataType pFaDataType)
     closeAndSend( msg.str());
 }
 
+void EClient::reqFAProtoBuf(const protobuf::FARequest& faRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send FA request
+        ENCODE_MSG_ID(REQ_FA + PROTOBUF_MSG_ID);
+        faRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::replaceFA(int reqId, faDataType pFaDataType, const std::string& cxml)
 {
+    if (useProtoBuf(REPLACE_FA)) {
+        replaceFAProtoBuf(EClientUtils::createFAReplaceProto(reqId, pFaDataType, cxml));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3137,12 +3305,43 @@ void EClient::replaceFA(int reqId, faDataType pFaDataType, const std::string& cx
     closeAndSend( msg.str());
 }
 
+void EClient::replaceFAProtoBuf(const protobuf::FAReplace& faReplaceProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
 
+    int reqId = faReplaceProto.has_reqid() ? faReplaceProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send FA replace request
+        ENCODE_MSG_ID(REPLACE_FA + PROTOBUF_MSG_ID);
+        faReplaceProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
 
 void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
                               int exerciseAction, int exerciseQuantity,
                               const std::string& account, int override, const std::string& manualOrderTime, const std::string& customerAccount, bool professionalCustomer)
 {
+    if (useProtoBuf(EXERCISE_OPTIONS)) {
+        exerciseOptionsProtoBuf(EClientUtils::createExerciseOptionsRequestProto(tickerId, contract, exerciseAction, exerciseQuantity, account, override != 0, manualOrderTime, customerAccount, professionalCustomer));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3223,6 +3422,33 @@ void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
     closeAndSend( msg.str());
 }
 
+void EClient::exerciseOptionsProtoBuf(const protobuf::ExerciseOptionsRequest& exerciseOptionsRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int orderId = exerciseOptionsRequestProto.has_orderid() ? exerciseOptionsRequestProto.orderid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(orderId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send exercise options request
+        ENCODE_MSG_ID(EXERCISE_OPTIONS + PROTOBUF_MSG_ID);
+        exerciseOptionsRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(orderId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
 
 void EClient::reqGlobalCancelProtoBuf(const protobuf::GlobalCancelRequest& globalCancelRequestProto)
 {

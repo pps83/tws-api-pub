@@ -27,7 +27,7 @@ public class PositionsUtils {
             }
             item.add(Utils.toString(positionData.contract().tradingClass()));
             if (isNew) {
-                item.add(Utils.toString(isPortfolio ? positionData.contract().primaryExch() : positionData.contract().exchange()));
+                item.add(Utils.toString(isPortfolio ? (positionData.contract().exchange() != null ? positionData.contract().exchange() : positionData.contract().primaryExch()) : positionData.contract().exchange()));
             }
             item.add(Utils.toString(positionData.contract().currency()));
             item.add(Utils.toString(positionData.contract().localSymbol()));

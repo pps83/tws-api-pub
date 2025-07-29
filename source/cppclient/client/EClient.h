@@ -70,6 +70,13 @@
 #include "CancelPnL.pb.h"
 #include "PnLSingleRequest.pb.h"
 #include "CancelPnLSingle.pb.h"
+#include "FARequest.pb.h"
+#include "FAReplace.pb.h"
+#include "ExerciseOptionsRequest.pb.h"
+#include "CalculateImpliedVolatilityRequest.pb.h"
+#include "CancelCalculateImpliedVolatility.pb.h"
+#include "CalculateOptionPriceRequest.pb.h"
+#include "CancelCalculateOptionPrice.pb.h"
 
 
 namespace ibapi {
@@ -308,7 +315,14 @@ const std::map<int, int> PROTOBUF_MSG_IDS = {
     {REQ_PNL, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
     {CANCEL_PNL, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
     {REQ_PNL_SINGLE, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
-    {CANCEL_PNL_SINGLE, MIN_SERVER_VER_PROTOBUF_SCAN_DATA}
+    {CANCEL_PNL_SINGLE, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
+	{REQ_FA, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1},
+	{REPLACE_FA, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1},
+	{EXERCISE_OPTIONS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1},
+	{REQ_CALC_IMPLIED_VOLAT, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1},
+	{CANCEL_CALC_IMPLIED_VOLAT, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1},
+	{REQ_CALC_OPTION_PRICE, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1},
+	{CANCEL_CALC_OPTION_PRICE, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1}
 };
 
 } // namespace client_constants
@@ -537,6 +551,13 @@ public:
 	void cancelPnLProtoBuf(const protobuf::CancelPnL& cancelPnLProto);
 	void reqPnLSingleProtoBuf(const protobuf::PnLSingleRequest& pnlSingleRequestProto);
 	void cancelPnLSingleProtoBuf(const protobuf::CancelPnLSingle& cancelPnLSingleProto);
+	void reqFAProtoBuf(const protobuf::FARequest& faRequestProto);
+	void replaceFAProtoBuf(const protobuf::FAReplace& faReplaceProto);
+	void exerciseOptionsProtoBuf(const protobuf::ExerciseOptionsRequest& exerciseOptionsRequestProto);
+	void calculateImpliedVolatilityProtoBuf(const protobuf::CalculateImpliedVolatilityRequest& calculateImpliedVolatilityRequestProto);
+	void cancelCalculateImpliedVolatilityProtoBuf(const protobuf::CancelCalculateImpliedVolatility& cancelCalculateImpliedVolatilityProto);
+	void calculateOptionPriceProtoBuf(const protobuf::CalculateOptionPriceRequest& calculateOptionPriceRequestProto);
+	void cancelCalculateOptionPriceProtoBuf(const protobuf::CancelCalculateOptionPrice& cancelCalculateOptionPriceProto);
 
 private:
 

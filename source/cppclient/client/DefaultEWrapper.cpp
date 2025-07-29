@@ -168,4 +168,10 @@ void DefaultEWrapper::scannerDataProtoBuf(const protobuf::ScannerData& scannerDa
 void DefaultEWrapper::fundamentalsDataProtoBuf(const protobuf::FundamentalsData& fundamentalsDataProto) { }
 void DefaultEWrapper::pnlProtoBuf(const protobuf::PnL& pnlProto) { }
 void DefaultEWrapper::pnlSingleProtoBuf(const protobuf::PnLSingle& pnlSingleProto) { }
+void DefaultEWrapper::receiveFAProtoBuf(const protobuf::ReceiveFA& receiveFAProto) { }
+void DefaultEWrapper::replaceFAEndProtoBuf(const protobuf::ReplaceFAEnd& replaceFAEndProto) { }
+void DefaultEWrapper::commissionAndFeesReportProtoBuf(const protobuf::CommissionAndFeesReport& commissionAndFeesReportProto) { }
+void DefaultEWrapper::historicalScheduleProtoBuf(const protobuf::HistoricalSchedule& historicalScheduleProto) { }
+void DefaultEWrapper::rerouteMarketDataRequestProtoBuf(const protobuf::RerouteMarketDataRequest& rerouteMarketDataRequestProto) { }
+void DefaultEWrapper::rerouteMarketDepthRequestProtoBuf(const protobuf::RerouteMarketDepthRequest& rerouteMarketDepthRequestProto) { }
 #endif

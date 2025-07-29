@@ -16,6 +16,7 @@ import com.ib.client.protobuf.AccountUpdateMultiEndProto;
 import com.ib.client.protobuf.AccountUpdateMultiProto;
 import com.ib.client.protobuf.AccountUpdateTimeProto;
 import com.ib.client.protobuf.AccountValueProto;
+import com.ib.client.protobuf.CommissionAndFeesReportProto;
 import com.ib.client.protobuf.CompletedOrderProto;
 import com.ib.client.protobuf.CompletedOrdersEndProto;
 import com.ib.client.protobuf.ContractDataEndProto;
@@ -31,6 +32,7 @@ import com.ib.client.protobuf.HistoricalDataProto;
 import com.ib.client.protobuf.HistoricalDataUpdateProto;
 import com.ib.client.protobuf.HistoricalNewsEndProto;
 import com.ib.client.protobuf.HistoricalNewsProto;
+import com.ib.client.protobuf.HistoricalScheduleProto;
 import com.ib.client.protobuf.HistoricalTicksBidAskProto;
 import com.ib.client.protobuf.HistoricalTicksLastProto;
 import com.ib.client.protobuf.HistoricalTicksProto;
@@ -53,6 +55,10 @@ import com.ib.client.protobuf.PositionMultiEndProto;
 import com.ib.client.protobuf.PositionMultiProto;
 import com.ib.client.protobuf.PositionProto;
 import com.ib.client.protobuf.RealTimeBarTickProto;
+import com.ib.client.protobuf.ReceiveFAProto;
+import com.ib.client.protobuf.ReplaceFAEndProto;
+import com.ib.client.protobuf.RerouteMarketDataRequestProto;
+import com.ib.client.protobuf.RerouteMarketDepthRequestProto;
 import com.ib.client.protobuf.ScannerDataProto;
 import com.ib.client.protobuf.ScannerParametersProto;
 import com.ib.client.protobuf.TickByTickDataProto;
@@ -954,5 +960,29 @@ public class EWrapperImpl implements EWrapper {
 
     //! [pnlSingle]
     @Override public void pnlSingleProtoBuf(PnLSingleProto.PnLSingle pnlSingleProto) { }
-    //! [pnlSingle]    
+    //! [pnlSingle]
+
+  //! [receiveFA]
+    @Override public void receiveFAProtoBuf(ReceiveFAProto.ReceiveFA receiveFAProto) { }
+    //! [receiveFA]
+
+    //! [replaceFAEnd]
+    @Override public void replaceFAEndProtoBuf(ReplaceFAEndProto.ReplaceFAEnd replaceFAEndProto) { }
+    //! [replaceFAEnd]
+
+    //! [commissionAndFeesReport]
+    @Override public void commissionAndFeesReportProtoBuf(CommissionAndFeesReportProto.CommissionAndFeesReport commissionAndFeesReportProto) { }
+    //! [commissionAndFeesReport]
+
+    //! [historicalSchedule]
+    @Override public void historicalScheduleProtoBuf(HistoricalScheduleProto.HistoricalSchedule historicalScheduleProto) { }
+    //! [historicalSchedule]
+
+    //! [rerouteMarketDataRequest]
+    @Override public void rerouteMarketDataRequestProtoBuf(RerouteMarketDataRequestProto.RerouteMarketDataRequest rerouteMarketDataRequestProto) { }
+    //! [rerouteMarketDataRequest]
+
+    //! [rerouteMarketDepthRequest]
+    @Override public void rerouteMarketDepthRequestProtoBuf(RerouteMarketDepthRequestProto.RerouteMarketDepthRequest rerouteMarketDepthRequestProto) { }
+    //! [rerouteMarketDepthRequest]
 }

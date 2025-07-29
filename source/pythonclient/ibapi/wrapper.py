@@ -107,6 +107,12 @@ from ibapi.protobuf.ScannerData_pb2 import ScannerData as ScannerDataProto
 from ibapi.protobuf.FundamentalsData_pb2 import FundamentalsData as FundamentalsDataProto
 from ibapi.protobuf.PnL_pb2 import PnL as PnLProto
 from ibapi.protobuf.PnLSingle_pb2 import PnLSingle as PnLSingleProto
+from ibapi.protobuf.ReceiveFA_pb2 import ReceiveFA as ReceiveFAProto
+from ibapi.protobuf.ReplaceFAEnd_pb2 import ReplaceFAEnd as ReplaceFAEndProto
+from ibapi.protobuf.CommissionAndFeesReport_pb2 import CommissionAndFeesReport as CommissionAndFeesReportProto
+from ibapi.protobuf.HistoricalSchedule_pb2 import HistoricalSchedule as HistoricalScheduleProto
+from ibapi.protobuf.RerouteMarketDataRequest_pb2 import RerouteMarketDataRequest as RerouteMarketDataRequestProto
+from ibapi.protobuf.RerouteMarketDepthRequest_pb2 import RerouteMarketDepthRequest as RerouteMarketDepthRequestProto
 
 logger = logging.getLogger(__name__)
 
@@ -1088,4 +1094,22 @@ class EWrapper:
         logAnswer(current_fn_name(), vars())
 
     def pnlSingleProtoBuf(self, pnlSingleProto: PnLSingleProto):
+        logAnswer(current_fn_name(), vars())
+
+    def receiveFAProtoBuf(self, receiveFAProto: ReceiveFAProto):
+        logAnswer(current_fn_name(), vars())
+
+    def replaceFAEndProtoBuf(self, replaceFAEndProto: ReplaceFAEndProto):
+        logAnswer(current_fn_name(), vars())
+
+    def commissionAndFeesReportProtoBuf(self, commissionAndFeesReportProto: CommissionAndFeesReportProto):
+        logAnswer(current_fn_name(), vars())
+
+    def historicalScheduleProtoBuf(self, historicalScheduleProto: HistoricalScheduleProto):
+        logAnswer(current_fn_name(), vars())
+
+    def rerouteMarketDataRequestProtoBuf(self, rerouteMarketDataRequestProto: RerouteMarketDataRequestProto):
+        logAnswer(current_fn_name(), vars())
+
+    def rerouteMarketDepthRequestProtoBuf(self, rerouteMarketDepthRequestProto: RerouteMarketDepthRequestProto):
         logAnswer(current_fn_name(), vars())

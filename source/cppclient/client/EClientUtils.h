@@ -66,6 +66,13 @@
 #include "CancelFundamentalsData.pb.h"
 #include "CancelPnL.pb.h"
 #include "CancelPnLSingle.pb.h"
+#include "FARequest.pb.h"
+#include "FAReplace.pb.h"
+#include "ExerciseOptionsRequest.pb.h"
+#include "CalculateImpliedVolatilityRequest.pb.h"
+#include "CancelCalculateImpliedVolatility.pb.h"
+#include "CalculateOptionPriceRequest.pb.h"
+#include "CancelCalculateOptionPrice.pb.h"
 
 
 class EClientUtils {
@@ -147,6 +154,13 @@ public:
 	static protobuf::CancelFundamentalsData createCancelFundamentalsDataProto(int reqId);
 	static protobuf::CancelPnL createCancelPnLProto(int reqId);
 	static protobuf::CancelPnLSingle createCancelPnLSingleProto(int reqId);
+	static protobuf::FARequest createFARequestProto(int faDataType);
+	static protobuf::FAReplace createFAReplaceProto(int reqId, int faDataType, const std::string& xml);
+	static protobuf::ExerciseOptionsRequest createExerciseOptionsRequestProto(int orderId, const Contract& contract, int exerciseAction, int exerciseQuantity, const std::string& account, bool override, const std::string& manualOrderTime, const std::string& customerAccount, bool professionalCustomer);
+	static protobuf::CalculateImpliedVolatilityRequest createCalculateImpliedVolatilityRequestProto(int reqId, const Contract& contract, double optionPrice, double underPrice, const TagValueListSPtr impliedVolatilityOptionsList);
+	static protobuf::CancelCalculateImpliedVolatility createCancelCalculateImpliedVolatilityProto(int reqId);
+	static protobuf::CalculateOptionPriceRequest createCalculateOptionPriceRequestProto(int reqId, const Contract& contract, double volatility, double underPrice, const TagValueListSPtr optionPriceOptionsList);
+	static protobuf::CancelCalculateOptionPrice createCancelCalculateOptionPriceProto(int reqId);
 };
 
 #endif

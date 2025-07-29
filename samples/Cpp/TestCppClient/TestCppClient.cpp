@@ -2611,4 +2611,10 @@ void TestCppClient::scannerDataProtoBuf(const protobuf::ScannerData& scannerData
 void TestCppClient::fundamentalsDataProtoBuf(const protobuf::FundamentalsData& fundamentalsDataProto) {}
 void TestCppClient::pnlProtoBuf(const protobuf::PnL& pnlProto) {}
 void TestCppClient::pnlSingleProtoBuf(const protobuf::PnLSingle& pnlSingleProto) {}
+void TestCppClient::receiveFAProtoBuf(const protobuf::ReceiveFA& receiveFAProto) {}
+void TestCppClient::replaceFAEndProtoBuf(const protobuf::ReplaceFAEnd& replaceFAEndProto) {}
+void TestCppClient::commissionAndFeesReportProtoBuf(const protobuf::CommissionAndFeesReport& commissionAndFeesReportProto) {}
+void TestCppClient::historicalScheduleProtoBuf(const protobuf::HistoricalSchedule& historicalScheduleProto) {}
+void TestCppClient::rerouteMarketDataRequestProtoBuf(const protobuf::RerouteMarketDataRequest& rerouteMarketDataRequestProto) {}
+void TestCppClient::rerouteMarketDepthRequestProtoBuf(const protobuf::RerouteMarketDepthRequest& rerouteMarketDepthRequestProto) {}
 #endif

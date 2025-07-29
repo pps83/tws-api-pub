@@ -27,6 +27,7 @@ import com.ib.client.protobuf.AccountUpdateMultiEndProto;
 import com.ib.client.protobuf.AccountUpdateMultiProto;
 import com.ib.client.protobuf.AccountUpdateTimeProto;
 import com.ib.client.protobuf.AccountValueProto;
+import com.ib.client.protobuf.CommissionAndFeesReportProto;
 import com.ib.client.protobuf.CompletedOrderProto;
 import com.ib.client.protobuf.CompletedOrdersEndProto;
 import com.ib.client.protobuf.ContractDataEndProto;
@@ -44,6 +45,8 @@ import com.ib.client.protobuf.HistoricalDataProto;
 import com.ib.client.protobuf.HistoricalDataUpdateProto;
 import com.ib.client.protobuf.HistoricalNewsEndProto;
 import com.ib.client.protobuf.HistoricalNewsProto;
+import com.ib.client.protobuf.HistoricalScheduleProto;
+import com.ib.client.protobuf.HistoricalSessionProto;
 import com.ib.client.protobuf.HistoricalTickBidAskProto;
 import com.ib.client.protobuf.HistoricalTickLastProto;
 import com.ib.client.protobuf.HistoricalTickProto;
@@ -71,6 +74,10 @@ import com.ib.client.protobuf.PositionMultiEndProto;
 import com.ib.client.protobuf.PositionMultiProto;
 import com.ib.client.protobuf.PositionProto;
 import com.ib.client.protobuf.RealTimeBarTickProto;
+import com.ib.client.protobuf.ReceiveFAProto;
+import com.ib.client.protobuf.ReplaceFAEndProto;
+import com.ib.client.protobuf.RerouteMarketDataRequestProto;
+import com.ib.client.protobuf.RerouteMarketDepthRequestProto;
 import com.ib.client.protobuf.ScannerDataElementProto;
 import com.ib.client.protobuf.ScannerDataProto;
 import com.ib.client.protobuf.ScannerParametersProto;
@@ -412,7 +419,25 @@ class EDecoder implements ObjectInput {
                 case PNL_SINGLE:
                     processPnLSingleMsgProtoBuf();
                     break;
-                    
+                case RECEIVE_FA:
+                    processReceiveFAMsgProtoBuf();
+                    break;
+                case REPLACE_FA_END:
+                    processReplaceFAEndMsgProtoBuf();
+                    break;
+                case COMMISSION_AND_FEES_REPORT:
+                    processCommissionAndFeesReportMsgProtoBuf();
+                    break;
+                case HISTORICAL_SCHEDULE:
+                    processHistoricalScheduleMsgProtoBuf();
+                    break;
+                case REROUTE_MKT_DATA_REQ:
+                    processRerouteMktDataReqMsgProtoBuf();
+                    break;
+                case REROUTE_MKT_DEPTH_REQ:
+                    processRerouteMktDepthReqMsgProtoBuf();
+                    break;
+
                 default: {
                     m_EWrapper.error( EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.UNKNOWN_ID.code(), EClientErrors.UNKNOWN_ID.msg(), null);
                     return 0;
@@ -923,7 +948,20 @@ class EDecoder implements ObjectInput {
 
         m_EWrapper.rerouteMktDepthReq(reqId, conId, exchange);
     }
-    
+
+    private void processRerouteMktDepthReqMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        RerouteMarketDepthRequestProto.RerouteMarketDepthRequest rerouteMarketDepthRequestProto = RerouteMarketDepthRequestProto.RerouteMarketDepthRequest.parseFrom(byteArray);
+
+        m_EWrapper.rerouteMarketDepthRequestProtoBuf(rerouteMarketDepthRequestProto);
+
+        int reqId = rerouteMarketDepthRequestProto.hasReqId() ? rerouteMarketDepthRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+        int conId = rerouteMarketDepthRequestProto.hasConId() ? rerouteMarketDepthRequestProto.getConId() : 0;
+        String exchange = rerouteMarketDepthRequestProto.hasExchange() ? rerouteMarketDepthRequestProto.getExchange() : "";
+
+        m_EWrapper.rerouteMktDepthReq(reqId, conId, exchange);
+    }
+
     private void processRerouteMktDataReq() throws IOException {
         int reqId = readInt();
         int conId = readInt();
@@ -931,7 +969,20 @@ class EDecoder implements ObjectInput {
 
         m_EWrapper.rerouteMktDataReq(reqId, conId, exchange);
     }
-    
+
+    private void processRerouteMktDataReqMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        RerouteMarketDataRequestProto.RerouteMarketDataRequest rerouteMarketDataRequestProto = RerouteMarketDataRequestProto.RerouteMarketDataRequest.parseFrom(byteArray);
+
+        m_EWrapper.rerouteMarketDataRequestProtoBuf(rerouteMarketDataRequestProto);
+
+        int reqId = rerouteMarketDataRequestProto.hasReqId() ? rerouteMarketDataRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+        int conId = rerouteMarketDataRequestProto.hasConId() ? rerouteMarketDataRequestProto.getConId() : 0;
+        String exchange = rerouteMarketDataRequestProto.hasExchange() ? rerouteMarketDataRequestProto.getExchange() : "";
+
+        m_EWrapper.rerouteMktDataReq(reqId, conId, exchange);
+    }
+
     private void processHistoricalDataUpdateMsg() throws IOException {
         int reqId = readInt();
         int barCount = readInt();
@@ -1391,6 +1442,22 @@ class EDecoder implements ObjectInput {
 		m_EWrapper.commissionAndFeesReport( commissionAndFeesReport);
 	}
 
+    private void processCommissionAndFeesReportMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        CommissionAndFeesReportProto.CommissionAndFeesReport commissionAndFeesReportProto = CommissionAndFeesReportProto.CommissionAndFeesReport.parseFrom(byteArray);
+
+        m_EWrapper.commissionAndFeesReportProtoBuf(commissionAndFeesReportProto);
+
+        CommissionAndFeesReport commissionAndFeesReport = new CommissionAndFeesReport();
+        commissionAndFeesReport.execId(commissionAndFeesReportProto.hasExecId() ? commissionAndFeesReportProto.getExecId() : "");
+        commissionAndFeesReport.commissionAndFees(commissionAndFeesReportProto.hasCommissionAndFees() ? commissionAndFeesReportProto.getCommissionAndFees() : 0.0);
+        commissionAndFeesReport.currency(commissionAndFeesReportProto.hasCurrency() ? commissionAndFeesReportProto.getCurrency() : "");
+        commissionAndFeesReport.realizedPNL(commissionAndFeesReportProto.hasRealizedPNL() ? commissionAndFeesReportProto.getRealizedPNL() : 0.0);
+        commissionAndFeesReport.yield(commissionAndFeesReportProto.hasBondYield() ? commissionAndFeesReportProto.getBondYield() : 0.0);
+        commissionAndFeesReport.yieldRedemptionDate(commissionAndFeesReportProto.hasYieldRedemptionDate() ? Integer.parseInt(commissionAndFeesReportProto.getYieldRedemptionDate()) : 0);
+        m_EWrapper.commissionAndFeesReport(commissionAndFeesReport);
+    }
+
 	private void processMarketDataTypeMsg() throws IOException {
 		/*int version =*/ readInt();
 		int reqId = readInt();
@@ -1654,6 +1721,18 @@ class EDecoder implements ObjectInput {
 
 	    m_EWrapper.receiveFA(faDataType, xml);
 	}
+	
+    private void processReceiveFAMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        ReceiveFAProto.ReceiveFA receiveFAProto = ReceiveFAProto.ReceiveFA.parseFrom(byteArray);
+        m_EWrapper.receiveFAProtoBuf(receiveFAProto);
+
+        int faDataType = receiveFAProto.hasFaDataType() ? receiveFAProto.getFaDataType() : 0;
+        String xml = receiveFAProto.hasXml() ? receiveFAProto.getXml() : "";
+
+        m_EWrapper.receiveFA(faDataType, xml);
+    }
 
 	private void processManagedAcctsMsg() throws IOException {
 		/*int version =*/ readInt();
@@ -3289,6 +3368,19 @@ class EDecoder implements ObjectInput {
         m_EWrapper.replaceFAEnd(reqId, text);
     }
     
+    private void processReplaceFAEndMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+
+        ReplaceFAEndProto.ReplaceFAEnd replaceFAEndProto = ReplaceFAEndProto.ReplaceFAEnd.parseFrom(byteArray);
+
+        m_EWrapper.replaceFAEndProtoBuf(replaceFAEndProto);
+
+        int reqId = replaceFAEndProto.hasReqId() ? replaceFAEndProto.getReqId() : EClientErrors.NO_VALID_ID;
+        String text = replaceFAEndProto.hasText() ? replaceFAEndProto.getText() : "";
+
+        m_EWrapper.replaceFAEnd(reqId, text);
+    }
+
     private void processWshMetaData() throws IOException {
     	int reqId = readInt();
     	String dataJson = readStr();
@@ -3344,7 +3436,31 @@ class EDecoder implements ObjectInput {
 
         m_EWrapper.historicalSchedule(reqId, startDateTime, endDateTime, timeZone, sessions);
     }
-    
+
+    private void processHistoricalScheduleMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        HistoricalScheduleProto.HistoricalSchedule historicalScheduleProto = HistoricalScheduleProto.HistoricalSchedule.parseFrom(byteArray);
+
+        m_EWrapper.historicalScheduleProtoBuf(historicalScheduleProto);
+
+        int reqId = historicalScheduleProto.hasReqId() ? historicalScheduleProto.getReqId() : EClientErrors.NO_VALID_ID;
+        String startDateTime = historicalScheduleProto.hasStartDateTime() ? historicalScheduleProto.getStartDateTime() : "";
+        String endDateTime = historicalScheduleProto.hasEndDateTime() ? historicalScheduleProto.getEndDateTime() : "";
+        String timeZone = historicalScheduleProto.hasTimeZone() ? historicalScheduleProto.getTimeZone() : "";
+
+        List<HistoricalSession> historicalSessions = new ArrayList<>();
+        if (historicalScheduleProto.getHistoricalSessionsCount() > 0) {
+            for (HistoricalSessionProto.HistoricalSession historicalSessionProto : historicalScheduleProto.getHistoricalSessionsList()) {
+                String sessionStartDateTime = historicalSessionProto.hasStartDateTime() ? historicalSessionProto.getStartDateTime() : "";
+                String sessionEndDateTime = historicalSessionProto.hasEndDateTime() ? historicalSessionProto.getEndDateTime() : "";
+                String sessionRefDate = historicalSessionProto.hasRefDate() ? historicalSessionProto.getRefDate() : "";
+                historicalSessions.add(new HistoricalSession(sessionStartDateTime, sessionEndDateTime, sessionRefDate));
+            }
+        }
+
+        m_EWrapper.historicalSchedule(reqId, startDateTime, endDateTime, timeZone, historicalSessions);
+    }
+
     private void processUserInfo() throws IOException {
         int reqId = readInt();
         String whiteBrandingId = readStr();

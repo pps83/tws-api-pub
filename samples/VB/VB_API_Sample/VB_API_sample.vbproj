@@ -139,6 +139,7 @@
     <Compile Include="EventArgs\protobuf\AccountSummaryProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\AccountUpdateMultiEndProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\AccountUpdateMultiProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\CommissionAndFeesReportProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\ContractDataEndProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\FundamentalsDataProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\HeadTimestampProtoBufEventArgs.vb" />
@@ -148,6 +149,7 @@
     <Compile Include="EventArgs\protobuf\HistoricalDataUpdateProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\HistoricalNewsEndProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\HistoricalNewsProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\HistoricalScheduleProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\HistoricalTicksBidAskProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\HistoricalTicksLastProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\HistoricalTicksProtoBufEventArgs.vb" />
@@ -161,6 +163,10 @@
     <Compile Include="EventArgs\protobuf\PositionMultiProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\PositionProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\RealTimeBarTickProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\ReceiveFAProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\ReplaceFAEndProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\RerouteMarketDataRequestProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\RerouteMarketDepthRequestProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\ScannerDataProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\ScannerParametersProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\TickByTickDataProtoBufEventArgs.vb" />

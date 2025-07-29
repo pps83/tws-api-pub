@@ -171,6 +171,12 @@ virtual void scannerDataProtoBuf(const protobuf::ScannerData& scannerDataProto) 
 virtual void fundamentalsDataProtoBuf(const protobuf::FundamentalsData& fundamentalsDataProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void pnlProtoBuf(const protobuf::PnL& pnlProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void pnlSingleProtoBuf(const protobuf::PnLSingle& pnlSingleProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void receiveFAProtoBuf(const protobuf::ReceiveFA& receiveFAProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void replaceFAEndProtoBuf(const protobuf::ReplaceFAEnd& replaceFAEndProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void commissionAndFeesReportProtoBuf(const protobuf::CommissionAndFeesReport& commissionAndFeesReportProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void historicalScheduleProtoBuf(const protobuf::HistoricalSchedule& historicalScheduleProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void rerouteMarketDataRequestProtoBuf(const protobuf::RerouteMarketDataRequest& rerouteMarketDataRequestProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void rerouteMarketDepthRequestProtoBuf(const protobuf::RerouteMarketDepthRequest& rerouteMarketDepthRequestProto) EWRAPPER_VIRTUAL_IMPL;
 #endif
 
 #undef EWRAPPER_VIRTUAL_IMPL

@@ -2323,6 +2323,12 @@ namespace TWSLib
         void EWrapper.fundamentalsDataProtoBuf(IBApi.protobuf.FundamentalsData fundamentalsDataProto) { }
         void EWrapper.pnlProtoBuf(IBApi.protobuf.PnL pnlProto) { }
         void EWrapper.pnlSingleProtoBuf(IBApi.protobuf.PnLSingle pnlSingleProto) { }
+        void EWrapper.receiveFAProtoBuf(IBApi.protobuf.ReceiveFA receiveFAProto) { }
+        void EWrapper.replaceFAEndProtoBuf(IBApi.protobuf.ReplaceFAEnd replaceFAEndProto) { }
+        void EWrapper.commissionAndFeesReportProtoBuf(IBApi.protobuf.CommissionAndFeesReport commissionAndFeesReportProto) { }
+        void EWrapper.historicalScheduleProtoBuf(IBApi.protobuf.HistoricalSchedule historicalScheduleProto) { }
+        void EWrapper.rerouteMarketDataRequestProtoBuf(IBApi.protobuf.RerouteMarketDataRequest rerouteMarketDataRequestProto) { }
+        void EWrapper.rerouteMarketDepthRequestProtoBuf(IBApi.protobuf.RerouteMarketDepthRequest rerouteMarketDepthRequestProto) { }
         #endregion
 
         List<ComboLeg> comboLegs = new List<ComboLeg>();

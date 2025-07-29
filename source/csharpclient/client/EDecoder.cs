@@ -252,6 +252,24 @@ namespace IBApi
                     case IncomingMessage.PnLSingle:
                         PnLSingleEventProtoBuf(len);
                         break;
+                    case IncomingMessage.ReceiveFA:
+                        ReceiveFAEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.ReplaceFAEnd:
+                        ReplaceFAEndEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.CommissionsAndFeesReport:
+                        CommissionAndFeesReportEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.HistoricalSchedule:
+                        HistoricalScheduleEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.RerouteMktDataReq:
+                        RerouteMktDataReqEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.RerouteMktDepthReq:
+                        RerouteMktDepthReqEventProtoBuf(len);
+                        break;
 
                     default:
                         eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
@@ -922,11 +940,39 @@ namespace IBApi
             eWrapper.rerouteMktDepthReq(reqId, conId, exchange);
         }
 
+        private void RerouteMktDepthReqEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.RerouteMarketDepthRequest rerouteMarketDepthRequestProto = protobuf.RerouteMarketDepthRequest.Parser.ParseFrom(byteArray);
+
+            eWrapper.rerouteMarketDepthRequestProtoBuf(rerouteMarketDepthRequestProto);
+
+            int reqId = rerouteMarketDepthRequestProto.HasReqId ? rerouteMarketDepthRequestProto.ReqId : IncomingMessage.NotValid;
+            int conId = rerouteMarketDepthRequestProto.HasConId ? rerouteMarketDepthRequestProto.ConId : 0;
+            string exchange = rerouteMarketDepthRequestProto.HasExchange ? rerouteMarketDepthRequestProto.Exchange : "";
+
+            eWrapper.rerouteMktDepthReq(reqId, conId, exchange);
+        }
+
         private void RerouteMktDataReqEvent()
         {
             var reqId = ReadInt();
             var conId = ReadInt();
             var exchange = ReadString();
+
+            eWrapper.rerouteMktDataReq(reqId, conId, exchange);
+        }
+
+        private void RerouteMktDataReqEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.RerouteMarketDataRequest rerouteMarketDataRequestProto = protobuf.RerouteMarketDataRequest.Parser.ParseFrom(byteArray);
+
+            eWrapper.rerouteMarketDataRequestProtoBuf(rerouteMarketDataRequestProto);
+
+            int reqId = rerouteMarketDataRequestProto.HasReqId ? rerouteMarketDataRequestProto.ReqId : IncomingMessage.NotValid;
+            int conId = rerouteMarketDataRequestProto.HasConId ? rerouteMarketDataRequestProto.ConId : 0;
+            string exchange = rerouteMarketDataRequestProto.HasExchange ? rerouteMarketDataRequestProto.Exchange : "";
 
             eWrapper.rerouteMktDataReq(reqId, conId, exchange);
         }
@@ -2624,6 +2670,24 @@ namespace IBApi
             eWrapper.commissionAndFeesReport(commissionAndFeesReport);
         }
 
+        private void CommissionAndFeesReportEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.CommissionAndFeesReport commissionAndFeesReportProto = protobuf.CommissionAndFeesReport.Parser.ParseFrom(byteArray);
+
+            eWrapper.commissionAndFeesReportProtoBuf(commissionAndFeesReportProto);
+
+            CommissionAndFeesReport commissionAndFeesReport = new CommissionAndFeesReport();
+            commissionAndFeesReport.ExecId = commissionAndFeesReportProto.HasExecId ? commissionAndFeesReportProto.ExecId : "";
+            commissionAndFeesReport.CommissionAndFees = commissionAndFeesReportProto.HasCommissionAndFees ? commissionAndFeesReportProto.CommissionAndFees : 0;
+            commissionAndFeesReport.Currency = commissionAndFeesReportProto.HasCurrency ? commissionAndFeesReportProto.Currency : "";
+            commissionAndFeesReport.RealizedPNL = commissionAndFeesReportProto.HasRealizedPNL ? commissionAndFeesReportProto.RealizedPNL : 0;
+            commissionAndFeesReport.Yield = commissionAndFeesReportProto.HasBondYield ? commissionAndFeesReportProto.BondYield : 0;
+            commissionAndFeesReport.YieldRedemptionDate = commissionAndFeesReportProto.HasYieldRedemptionDate ? Util.StringToIntMax(commissionAndFeesReportProto.YieldRedemptionDate) : 0;
+
+            eWrapper.commissionAndFeesReport(commissionAndFeesReport);
+        }
+
         private void FundamentalDataEvent()
         {
             _ = ReadInt(); //msgVersion
@@ -3050,6 +3114,19 @@ namespace IBApi
             eWrapper.receiveFA(faDataType, faData);
         }
 
+        private void ReceiveFAEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.ReceiveFA receiveFAProto = protobuf.ReceiveFA.Parser.ParseFrom(byteArray);
+
+            eWrapper.receiveFAProtoBuf(receiveFAProto);
+
+            int faDataType = receiveFAProto.HasFaDataType ? receiveFAProto.FaDataType : 0;
+            string xml = receiveFAProto.HasXml ? receiveFAProto.Xml : "";
+
+            eWrapper.receiveFA(faDataType, xml);
+        }
+
         private void PositionMultiEvent()
         {
             _ = ReadInt(); //msgVersion
@@ -3172,6 +3249,19 @@ namespace IBApi
             eWrapper.replaceFAEnd(reqId, text);
         }
 
+        private void ReplaceFAEndEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.ReplaceFAEnd replaceFAEndProto = protobuf.ReplaceFAEnd.Parser.ParseFrom(byteArray);
+
+            eWrapper.replaceFAEndProtoBuf(replaceFAEndProto);
+
+            int reqId = replaceFAEndProto.HasReqId ? replaceFAEndProto.ReqId : IncomingMessage.NotValid;
+            string text = replaceFAEndProto.HasText ? replaceFAEndProto.Text : "";
+
+            eWrapper.replaceFAEnd(reqId, text);
+        }
+
         private void ProcessWshMetaData()
         {
             var reqId = ReadInt();
@@ -3233,6 +3323,33 @@ namespace IBApi
             }
 
             eWrapper.historicalSchedule(reqId, startDateTime, endDateTime, timeZone, sessions);
+        }
+
+        private void HistoricalScheduleEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.HistoricalSchedule historicalScheduleProto = protobuf.HistoricalSchedule.Parser.ParseFrom(byteArray);
+
+            eWrapper.historicalScheduleProtoBuf(historicalScheduleProto);
+
+            int reqId = historicalScheduleProto.HasReqId ? historicalScheduleProto.ReqId : IncomingMessage.NotValid;
+            string startDateTime = historicalScheduleProto.HasStartDateTime ? historicalScheduleProto.StartDateTime : "";
+            string endDateTime = historicalScheduleProto.HasEndDateTime ? historicalScheduleProto.EndDateTime : "";
+            string timeZone = historicalScheduleProto.HasTimeZone ? historicalScheduleProto.TimeZone : "";
+
+            List<HistoricalSession> sessions = new List<HistoricalSession>();
+            if (historicalScheduleProto.HistoricalSessions != null && historicalScheduleProto.HistoricalSessions.Count > 0)
+            {
+                foreach (protobuf.HistoricalSession historicalSessionProto in historicalScheduleProto.HistoricalSessions)
+                {
+                    string sessionStartDateTime = historicalSessionProto.HasStartDateTime ? historicalSessionProto.StartDateTime : "";
+                    string sessionEndDateTime = historicalSessionProto.HasEndDateTime ? historicalSessionProto.EndDateTime : "";
+                    string sessionRefDate = historicalSessionProto.HasRefDate ? historicalSessionProto.RefDate : "";
+                    sessions.Add(new HistoricalSession(sessionStartDateTime, sessionEndDateTime, sessionRefDate));
+                }
+            }
+
+            eWrapper.historicalSchedule(reqId, startDateTime, endDateTime, timeZone, sessions.ToArray());
         }
 
         private void ProcessUserInfoEvent()

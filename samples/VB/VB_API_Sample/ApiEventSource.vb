@@ -1365,6 +1365,53 @@ Friend Class ApiEventSource
                          End Sub)
     End Sub
 
+    Private Sub EWrapper_receiveFAProtoBuf(receiveFAProto As IBApi.protobuf.ReceiveFA) Implements IBApi.EWrapper.receiveFAProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent ReceiveFAProtoBuf(Me, New ReceiveFAProtoBufEventArgs With {
+                                                                     .receiveFAProto = receiveFAProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Private Sub EWrapper_replaceFAEndProtoBuf(replaceFAEndProto As IBApi.protobuf.ReplaceFAEnd) Implements IBApi.EWrapper.replaceFAEndProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent ReplaceFAEndProtoBuf(Me, New ReplaceFAEndProtoBufEventArgs With {
+                                                                     .replaceFAEndProto = replaceFAEndProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Private Sub EWrapper_commissionAndFeesReportProtoBuf(commissionAndFeesReportProto As IBApi.protobuf.CommissionAndFeesReport) Implements IBApi.EWrapper.commissionAndFeesReportProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent CommissionAndFeesReportProtoBuf(Me, New CommissionAndFeesReportProtoBufEventArgs With {
+                                                                     .commissionAndFeesReportProto = commissionAndFeesReportProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Private Sub EWrapper_historicalScheduleProtoBuf(historicalScheduleProto As IBApi.protobuf.HistoricalSchedule) Implements IBApi.EWrapper.historicalScheduleProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent HistoricalScheduleProtoBuf(Me, New HistoricalScheduleProtoBufEventArgs With {
+                                                                     .historicalScheduleProto = historicalScheduleProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Private Sub EWrapper_rerouteMarketDataRequestProtoBuf(rerouteMarketDataRequestProto As IBApi.protobuf.RerouteMarketDataRequest) Implements IBApi.EWrapper.rerouteMarketDataRequestProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent RerouteMarketDataRequestProtoBuf(Me, New RerouteMarketDataRequestProtoBufEventArgs With {
+                                                                     .rerouteMarketDataRequestProto = rerouteMarketDataRequestProto
+                                                                     })
+                         End Sub)
+    End Sub
+
+    Private Sub EWrapper_rerouteMarketDepthRequestProtoBuf(rerouteMarketDepthRequestProto As IBApi.protobuf.RerouteMarketDepthRequest) Implements IBApi.EWrapper.rerouteMarketDepthRequestProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent RerouteMarketDepthRequestProtoBuf(Me, New RerouteMarketDepthRequestProtoBufEventArgs With {
+                                                                     .rerouteMarketDepthRequestProto = rerouteMarketDepthRequestProto
+                                                                     })
+                         End Sub)
+    End Sub
     '! [protobuf]
 
 #End Region
@@ -1515,6 +1562,12 @@ Friend Class ApiEventSource
     Event FundamentalsDataProtoBuf(sender As Object, e As FundamentalsDataProtoBufEventArgs)
     Event PnLProtoBuf(sender As Object, e As PnLProtoBufEventArgs)
     Event PnLSingleProtoBuf(sender As Object, e As PnLSingleProtoBufEventArgs)
+    Event ReceiveFAProtoBuf(sender As Object, e As ReceiveFAProtoBufEventArgs)
+    Event ReplaceFAEndProtoBuf(sender As Object, e As ReplaceFAEndProtoBufEventArgs)
+    Event CommissionAndFeesReportProtoBuf(sender As Object, e As CommissionAndFeesReportProtoBufEventArgs)
+    Event HistoricalScheduleProtoBuf(sender As Object, e As HistoricalScheduleProtoBufEventArgs)
+    Event RerouteMarketDataRequestProtoBuf(sender As Object, e As RerouteMarketDataRequestProtoBufEventArgs)
+    Event RerouteMarketDepthRequestProtoBuf(sender As Object, e As RerouteMarketDepthRequestProtoBufEventArgs)
 #End Region
 
 End Class

@@ -176,6 +176,8 @@ from ibapi.client_utils import createNewsBulletinsRequestProto, createCancelNews
 from ibapi.client_utils import createHistoricalNewsRequestProto, createWshMetaDataRequestProto, createCancelWshMetaDataProto, createWshEventDataRequestProto, createCancelWshEventDataProto
 from ibapi.client_utils import createScannerParametersRequestProto, createScannerSubscriptionRequestProto, createCancelScannerSubscriptionProto
 from ibapi.client_utils import createFundamentalsDataRequestProto, createCancelFundamentalsDataProto, createPnLRequestProto, createCancelPnLProto, createPnLSingleRequestProto, createCancelPnLSingleProto
+from ibapi.client_utils import createFARequestProto, createFAReplaceProto, createExerciseOptionsRequestProto
+from ibapi.client_utils import createCalculateImpliedVolatilityRequestProto, createCancelCalculateImpliedVolatilityProto, createCalculateOptionPriceRequestProto, createCancelCalculateOptionPriceProto
 
 from ibapi.protobuf.ComboLeg_pb2 import ComboLeg as ComboLegProto
 from ibapi.protobuf.ExecutionFilter_pb2 import ExecutionFilter as ExecutionFilterProto
@@ -233,6 +235,13 @@ from ibapi.protobuf.CancelScannerSubscription_pb2 import CancelScannerSubscripti
 from ibapi.protobuf.CancelFundamentalsData_pb2 import CancelFundamentalsData as CancelFundamentalsDataProto
 from ibapi.protobuf.CancelPnL_pb2 import CancelPnL as CancelPnLProto
 from ibapi.protobuf.CancelPnLSingle_pb2 import CancelPnLSingle as CancelPnLSingleProto
+from ibapi.protobuf.FARequest_pb2 import FARequest as FARequestProto
+from ibapi.protobuf.FAReplace_pb2 import FAReplace as FAReplaceProto
+from ibapi.protobuf.ExerciseOptionsRequest_pb2 import ExerciseOptionsRequest as ExerciseOptionsRequestProto
+from ibapi.protobuf.CalculateImpliedVolatilityRequest_pb2 import CalculateImpliedVolatilityRequest as CalculateImpliedVolatilityRequestProto
+from ibapi.protobuf.CancelCalculateImpliedVolatility_pb2 import CancelCalculateImpliedVolatility as CancelCalculateImpliedVolatilityProto
+from ibapi.protobuf.CalculateOptionPriceRequest_pb2 import CalculateOptionPriceRequest as CalculateOptionPriceRequestProto
+from ibapi.protobuf.CancelCalculateOptionPrice_pb2 import CancelCalculateOptionPrice as CancelCalculateOptionPriceProto
 
 # TODO: use pylint
 
@@ -1130,6 +1139,11 @@ class EClient(object):
         optionPrice:double - The price of the option.
         underPrice:double - Price of the underlying."""
 
+        if (self.useProtoBuf(OUT.REQ_CALC_IMPLIED_VOLAT)):
+            calculateImpliedVolatilityRequestProto = createCalculateImpliedVolatilityRequestProto(reqId, contract, optionPrice, underPrice, implVolOptions)
+            self.calculateImpliedVolatilityProtoBuf(calculateImpliedVolatilityRequestProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -1202,11 +1216,40 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQCALCIMPLIEDVOLAT.code(), FAIL_SEND_REQCALCIMPLIEDVOLAT.msg() + str(ex))
             return
 
+    def calculateImpliedVolatilityProtoBuf(self, calculateImpliedVolatilityRequestProto: CalculateImpliedVolatilityRequestProto):
+        if calculateImpliedVolatilityRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = calculateImpliedVolatilityRequestProto.reqId if calculateImpliedVolatilityRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = calculateImpliedVolatilityRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_CALC_IMPLIED_VOLAT + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQCALCIMPLIEDVOLAT.code(), FAIL_SEND_REQCALCIMPLIEDVOLAT.msg() + str(ex))
+            return
+
     def cancelCalculateImpliedVolatility(self, reqId: TickerId):
         """Call this function to cancel a request to calculate
         volatility for a supplied option price and underlying price.
 
         reqId:TickerId - The request ID."""
+
+        if (self.useProtoBuf(OUT.CANCEL_CALC_IMPLIED_VOLAT)):
+            cancelCalculateImpliedVolatilityProto = createCancelCalculateImpliedVolatilityProto(reqId)
+            self.cancelCalculateImpliedVolatilityProtoBuf(cancelCalculateImpliedVolatilityProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -1236,6 +1279,27 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCALCIMPLIEDVOLAT.code(), FAIL_SEND_CANCALCIMPLIEDVOLAT.msg() + str(ex))
             return
 
+    def cancelCalculateImpliedVolatilityProtoBuf(self, cancelCalculateImpliedVolatilityProto: CancelCalculateImpliedVolatilityProto):
+        if cancelCalculateImpliedVolatilityProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = cancelCalculateImpliedVolatilityProto.reqId if cancelCalculateImpliedVolatilityProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = cancelCalculateImpliedVolatilityProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.CANCEL_CALC_IMPLIED_VOLAT + PROTOBUF_MSG_ID, serializedString)
+
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCALCIMPLIEDVOLAT.code(), FAIL_SEND_CANCALCIMPLIEDVOLAT.msg() + str(ex))
+            return
+
     def calculateOptionPrice(
         self,
         reqId: TickerId,
@@ -1251,6 +1315,11 @@ class EClient(object):
         contract:Contract - Describes the contract.
         volatility:double - The volatility.
         underPrice:double - Price of the underlying."""
+
+        if (self.useProtoBuf(OUT.REQ_CALC_OPTION_PRICE)):
+            calculateOptionPriceRequestProto = createCalculateOptionPriceRequestProto(reqId, contract, volatility, underPrice, optPrcOptions)
+            self.calculateOptionPriceProtoBuf(calculateOptionPriceRequestProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -1324,11 +1393,40 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQCALCOPTIONPRICE.code(), FAIL_SEND_REQCALCOPTIONPRICE.msg() + str(ex))
             return
 
+    def calculateOptionPriceProtoBuf(self, calculateOptionPriceRequestProto: CalculateOptionPriceRequestProto):
+        if calculateOptionPriceRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = calculateOptionPriceRequestProto.reqId if calculateOptionPriceRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = calculateOptionPriceRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_CALC_OPTION_PRICE + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQCALCOPTIONPRICE.code(), FAIL_SEND_REQCALCOPTIONPRICE.msg() + str(ex))
+            return
+
     def cancelCalculateOptionPrice(self, reqId: TickerId):
         """Call this function to cancel a request to calculate the option
         price and greek values for a supplied volatility and underlying price.
 
         reqId:TickerId - The request ID."""
+
+        if (self.useProtoBuf(OUT.CANCEL_CALC_OPTION_PRICE)):
+            cancelCalculateOptionPriceProto = createCancelCalculateOptionPriceProto(reqId)
+            self.cancelCalculateOptionPriceProtoBuf(cancelCalculateOptionPriceProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -1354,6 +1452,27 @@ class EClient(object):
                 + make_field(reqId)
             )
             self.sendMsg(OUT.CANCEL_CALC_OPTION_PRICE, msg)
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCALCOPTIONPRICE.code(), FAIL_SEND_CANCALCOPTIONPRICE.msg() + str(ex))
+            return
+
+    def cancelCalculateOptionPriceProtoBuf(self, cancelCalculateOptionPriceProto: CancelCalculateOptionPriceProto):
+        if cancelCalculateOptionPriceProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = cancelCalculateOptionPriceProto.reqId if cancelCalculateOptionPriceProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = cancelCalculateOptionPriceProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.CANCEL_CALC_OPTION_PRICE + PROTOBUF_MSG_ID, serializedString)
+
         except Exception as ex:
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCALCOPTIONPRICE.code(), FAIL_SEND_CANCALCOPTIONPRICE.msg() + str(ex))
             return
@@ -1387,6 +1506,11 @@ class EClient(object):
         manualOrderTime:str - manual order time
         customerAccount:str - customer account
         professionalCustomer:bool - professional customer"""
+
+        if (self.useProtoBuf(OUT.EXERCISE_OPTIONS)):
+            exerciseOptionsRequestProto = createExerciseOptionsRequestProto(reqId, contract, exerciseAction, exerciseQuantity, account, override != 0, manualOrderTime, customerAccount, professionalCustomer)
+            self.exerciseOptionsProtoBuf(exerciseOptionsRequestProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -1495,6 +1619,30 @@ class EClient(object):
             return
         except Exception as ex:
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQMKT.code(), FAIL_SEND_REQMKT.msg() + str(ex))
+            return
+
+    def exerciseOptionsProtoBuf(self, exerciseOptionsRequestProto: ExerciseOptionsRequestProto):
+        if exerciseOptionsRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        orderId = exerciseOptionsRequestProto.orderId if exerciseOptionsRequestProto.HasField('orderId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(orderId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = exerciseOptionsRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.EXERCISE_OPTIONS + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(orderId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(orderId, currentTimeMillis(), FAIL_SEND_REQMKT.code(), FAIL_SEND_REQMKT.msg() + str(ex))
             return
 
     #########################################################################
@@ -4295,6 +4443,11 @@ class EClient(object):
             1 = GROUPS
             3 = ACCOUNT ALIASES"""
 
+        if (self.useProtoBuf(OUT.REQ_FA)):
+            faRequestProto = createFARequestProto(int(faData))
+            self.reqFAProtoBuf(faRequestProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -4319,6 +4472,25 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_FA_REQUEST.code(), FAIL_SEND_FA_REQUEST.msg() + str(ex))
             return
 
+    def reqFAProtoBuf(self, faRequestProto: FARequestProto):
+        if faRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = faRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_FA + PROTOBUF_MSG_ID, serializedString)
+
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_FA_REQUEST.code(), FAIL_SEND_FA_REQUEST.msg() + str(ex))
+            return
+
     def replaceFA(self, reqId: TickerId, faData: FaDataType, cxml: str):
         """Call this function to modify FA configuration information from the
         API. Note that this can also be done manually in TWS itself.
@@ -4330,6 +4502,11 @@ class EClient(object):
             3 = ACCOUNT ALIASES
         cxml: str - The XML string containing the new FA configuration
             information."""
+
+        if (self.useProtoBuf(OUT.REPLACE_FA)):
+            faReplaceProto = createFAReplaceProto(reqId, int(faData), cxml)
+            self.replaceFAProtoBuf(faReplaceProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -4359,6 +4536,30 @@ class EClient(object):
             return
         except Exception as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_FA_REPLACE.code(), FAIL_SEND_FA_REPLACE.msg() + str(ex))
+            return
+
+    def replaceFAProtoBuf(self, faReplaceProto: FAReplaceProto):
+        if faReplaceProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = faReplaceProto.reqId if faReplaceProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = faReplaceProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REPLACE_FA + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_FA_REPLACE.code(), FAIL_SEND_FA_REPLACE.msg() + str(ex))
             return
 
     #########################################################################

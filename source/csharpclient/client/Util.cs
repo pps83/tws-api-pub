@@ -145,5 +145,8 @@ namespace IBApi
         public static long CurrentTimeMillis() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 
         public static double StringToDoubleMax(string number) => string.IsNullOrEmpty(number) ? double.MaxValue : double.Parse(number);
+
+        public static int StringToIntMax(string number) => string.IsNullOrEmpty(number) ? int.MaxValue : int.Parse(number);
+
     }
 }
