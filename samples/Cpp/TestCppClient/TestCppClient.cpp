@@ -1743,7 +1743,7 @@ void TestCppClient::updatePortfolio(const Contract& contract, Decimal position,
                                     double marketPrice, double marketValue, double averageCost,
                                     double unrealizedPNL, double realizedPNL, const std::string& accountName){
     printf("UpdatePortfolio. %s, %s @ %s: Position: %s, MarketPrice: %s, MarketValue: %s, AverageCost: %s, UnrealizedPNL: %s, RealizedPNL: %s, AccountName: %s\n", 
-        (contract.symbol).c_str(), (contract.secType).c_str(), (contract.primaryExchange).c_str(), DecimalFunctions::decimalStringToDisplay(position).c_str(),
+        (contract.symbol).c_str(), (contract.secType).c_str(), (contract.exchange).c_str(), DecimalFunctions::decimalStringToDisplay(position).c_str(),
         Utils::doubleMaxString(marketPrice).c_str(), Utils::doubleMaxString(marketValue).c_str(), Utils::doubleMaxString(averageCost).c_str(), 
         Utils::doubleMaxString(unrealizedPNL).c_str(), Utils::doubleMaxString(realizedPNL).c_str(), accountName.c_str());
 }
@@ -2186,7 +2186,22 @@ void TestCppClient::accountUpdateMultiEnd( int reqId) {
 //! [securityDefinitionOptionParameter]
 void TestCppClient::securityDefinitionOptionalParameter(int reqId, const std::string& exchange, int underlyingConId, const std::string& tradingClass,
                                                         const std::string& multiplier, const std::set<std::string>& expirations, const std::set<double>& strikes) {
-	printf("Security Definition Optional Parameter. Request: %d, Trading Class: %s, Multiplier: %s\n", reqId, tradingClass.c_str(), multiplier.c_str());
+	printf("Security Definition Optional Parameter. Request: %d, Exchange: %s, UnderlyingConId: %d, Trading Class: %s, Multiplier: %s, Expirations (%zu): ", 
+		reqId, exchange.c_str(), underlyingConId, tradingClass.c_str(), multiplier.c_str(), expirations.size());
+	
+	bool first = true;
+	for (const auto& exp : expirations) {
+		printf("%s%s", first ? "" : ", ", exp.c_str());
+		first = false;
+	}
+	
+	printf(", Strikes (%zu): ", strikes.size());
+	first = true;
+	for (const auto& strike : strikes) {
+		printf("%s%.2f", first ? "" : ", ", strike);
+		first = false;
+	}
+	printf("\n");
 }
 //! [securityDefinitionOptionParameter]
 
@@ -2201,7 +2216,7 @@ void TestCppClient::softDollarTiers(int reqId, const std::vector<SoftDollarTier>
 	printf("Soft dollar tiers (%zu):", tiers.size());
 
 	for (unsigned int i = 0; i < tiers.size(); i++) {
-		printf("%s\n", tiers[i].displayName().c_str());
+		printSoftDollarTier(tiers[i]);
 	}
 }
 //! [softDollarTiers]
@@ -2617,4 +2632,12 @@ void TestCppClient::commissionAndFeesReportProtoBuf(const protobuf::CommissionAn
 void TestCppClient::historicalScheduleProtoBuf(const protobuf::HistoricalSchedule& historicalScheduleProto) {}
 void TestCppClient::rerouteMarketDataRequestProtoBuf(const protobuf::RerouteMarketDataRequest& rerouteMarketDataRequestProto) {}
 void TestCppClient::rerouteMarketDepthRequestProtoBuf(const protobuf::RerouteMarketDepthRequest& rerouteMarketDepthRequestProto) {}
+void TestCppClient::secDefOptParameterProtoBuf(const protobuf::SecDefOptParameter& secDefOptParameterProto) {}
+void TestCppClient::secDefOptParameterEndProtoBuf(const protobuf::SecDefOptParameterEnd& secDefOptParameterEndProto) {}
+void TestCppClient::softDollarTiersProtoBuf(const protobuf::SoftDollarTiers& softDollarTiersProto) {}
+void TestCppClient::familyCodesProtoBuf(const protobuf::FamilyCodes& familyCodesProto) {}
+void TestCppClient::symbolSamplesProtoBuf(const protobuf::SymbolSamples& symbolSamplesProto) {}
+void TestCppClient::smartComponentsProtoBuf(const protobuf::SmartComponents& smartComponentsProto) {}
+void TestCppClient::marketRuleProtoBuf(const protobuf::MarketRule& marketRuleProto) {}
+void TestCppClient::userInfoProtoBuf(const protobuf::UserInfo& userInfoProto) {}
 #endif

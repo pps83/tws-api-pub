@@ -178,6 +178,8 @@ from ibapi.client_utils import createScannerParametersRequestProto, createScanne
 from ibapi.client_utils import createFundamentalsDataRequestProto, createCancelFundamentalsDataProto, createPnLRequestProto, createCancelPnLProto, createPnLSingleRequestProto, createCancelPnLSingleProto
 from ibapi.client_utils import createFARequestProto, createFAReplaceProto, createExerciseOptionsRequestProto
 from ibapi.client_utils import createCalculateImpliedVolatilityRequestProto, createCancelCalculateImpliedVolatilityProto, createCalculateOptionPriceRequestProto, createCancelCalculateOptionPriceProto
+from ibapi.client_utils import createSecDefOptParamsRequestProto, createSoftDollarTiersRequestProto, createFamilyCodesRequestProto, createMatchingSymbolsRequestProto
+from ibapi.client_utils import createSmartComponentsRequestProto, createMarketRuleRequestProto, createUserInfoRequestProto
 
 from ibapi.protobuf.ComboLeg_pb2 import ComboLeg as ComboLegProto
 from ibapi.protobuf.ExecutionFilter_pb2 import ExecutionFilter as ExecutionFilterProto
@@ -242,6 +244,13 @@ from ibapi.protobuf.CalculateImpliedVolatilityRequest_pb2 import CalculateImplie
 from ibapi.protobuf.CancelCalculateImpliedVolatility_pb2 import CancelCalculateImpliedVolatility as CancelCalculateImpliedVolatilityProto
 from ibapi.protobuf.CalculateOptionPriceRequest_pb2 import CalculateOptionPriceRequest as CalculateOptionPriceRequestProto
 from ibapi.protobuf.CancelCalculateOptionPrice_pb2 import CancelCalculateOptionPrice as CancelCalculateOptionPriceProto
+from ibapi.protobuf.SecDefOptParamsRequest_pb2 import SecDefOptParamsRequest as SecDefOptParamsRequestProto
+from ibapi.protobuf.SoftDollarTiersRequest_pb2 import SoftDollarTiersRequest as SoftDollarTiersRequestProto
+from ibapi.protobuf.FamilyCodesRequest_pb2 import FamilyCodesRequest as FamilyCodesRequestProto
+from ibapi.protobuf.MatchingSymbolsRequest_pb2 import MatchingSymbolsRequest as MatchingSymbolsRequestProto
+from ibapi.protobuf.SmartComponentsRequest_pb2 import SmartComponentsRequest as SmartComponentsRequestProto
+from ibapi.protobuf.MarketRuleRequest_pb2 import MarketRuleRequest as MarketRuleRequestProto
+from ibapi.protobuf.UserInfoRequest_pb2 import UserInfoRequest as UserInfoRequestProto
 
 # TODO: use pylint
 
@@ -926,6 +935,10 @@ class EClient(object):
             return
 
     def reqSmartComponents(self, reqId: int, bboExchange: str):
+        if self.useProtoBuf(OUT.REQ_SMART_COMPONENTS):
+            self.reqSmartComponentsProtoBuf(createSmartComponentsRequestProto(reqId, bboExchange))
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -955,7 +968,35 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQSMARTCOMPONENTS.code(), FAIL_SEND_REQSMARTCOMPONENTS.msg() + str(ex))
             return
 
+    def reqSmartComponentsProtoBuf(self, smartComponentsRequestProto: SmartComponentsRequestProto):
+        if smartComponentsRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = smartComponentsRequestProto.reqId if smartComponentsRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = smartComponentsRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_SMART_COMPONENTS + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQSMARTCOMPONENTS.code(), FAIL_SEND_REQSMARTCOMPONENTS.msg() + str(ex))
+            return
+
     def reqMarketRule(self, marketRuleId: int):
+        if self.useProtoBuf(OUT.REQ_MARKET_RULE):
+            self.reqMarketRuleProtoBuf(createMarketRuleRequestProto(marketRuleId))
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -974,6 +1015,28 @@ class EClient(object):
         try:
             msg = make_field(marketRuleId)
             self.sendMsg(OUT.REQ_MARKET_RULE, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQMARKETRULE.code(), FAIL_SEND_REQMARKETRULE.msg() + str(ex))
+            return
+
+    def reqMarketRuleProtoBuf(self, marketRuleRequestProto: MarketRuleRequestProto):
+        if marketRuleRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = marketRuleRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_MARKET_RULE + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
         except Exception as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQMARKETRULE.code(), FAIL_SEND_REQMARKETRULE.msg() + str(ex))
             return
@@ -6320,6 +6383,10 @@ class EClient(object):
         i.e. STK underlyingConId the contract ID of the underlying security.
         Response comes via EWrapper.securityDefinitionOptionParameter()"""
 
+        if self.useProtoBuf(OUT.REQ_SEC_DEF_OPT_PARAMS):
+            self.reqSecDefOptParamsProtoBuf(createSecDefOptParamsRequestProto(reqId, underlyingSymbol, futFopExchange, underlyingSecType, underlyingConId))
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -6356,10 +6423,38 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQSECDEFOPTPARAMS.code(), FAIL_SEND_REQSECDEFOPTPARAMS.msg() + str(ex))
             return
 
+    def reqSecDefOptParamsProtoBuf(self, secDefOptParamsRequestProto: SecDefOptParamsRequestProto):
+        if secDefOptParamsRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = secDefOptParamsRequestProto.reqId if secDefOptParamsRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = secDefOptParamsRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_SEC_DEF_OPT_PARAMS + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQSECDEFOPTPARAMS.code(), FAIL_SEND_REQSECDEFOPTPARAMS.msg() + str(ex))
+            return
+
     def reqSoftDollarTiers(self, reqId: int):
         """Requests pre-defined Soft Dollar Tiers. This is only supported for
         registered professional advisors and hedge and mutual funds who have
         configured Soft Dollar Tiers in Account Management."""
+
+        if self.useProtoBuf(OUT.REQ_SOFT_DOLLAR_TIERS):
+            self.reqSoftDollarTiersProtoBuf(createSoftDollarTiersRequestProto(reqId))
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -6374,7 +6469,36 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQSOFTDOLLARTIERS.code(), FAIL_SEND_REQSOFTDOLLARTIERS.msg() + str(ex))
             return
 
+    def reqSoftDollarTiersProtoBuf(self, softDollarTiersRequestProto: SoftDollarTiersRequestProto):
+        if softDollarTiersRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = softDollarTiersRequestProto.reqId if softDollarTiersRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = softDollarTiersRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_SOFT_DOLLAR_TIERS + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQSOFTDOLLARTIERS.code(), FAIL_SEND_REQSOFTDOLLARTIERS.msg() + str(ex))
+            return
+
+
     def reqFamilyCodes(self):
+        if self.useProtoBuf(OUT.REQ_FAMILY_CODES):
+            self.reqFamilyCodesProtoBuf(createFamilyCodesRequestProto())
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -6396,7 +6520,33 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQFAMILYCODES.code(), FAIL_SEND_REQFAMILYCODES.msg() + str(ex))
             return
 
+    def reqFamilyCodesProtoBuf(self, familyCodesRequestProto: FamilyCodesRequestProto):
+        if familyCodesRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = familyCodesRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_FAMILY_CODES + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQFAMILYCODES.code(), FAIL_SEND_REQFAMILYCODES.msg() + str(ex))
+            return
+
     def reqMatchingSymbols(self, reqId: int, pattern: str):
+        if self.useProtoBuf(OUT.REQ_MATCHING_SYMBOLS):
+            self.reqMatchingSymbolsProtoBuf(createMatchingSymbolsRequestProto(reqId, pattern))
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -6418,6 +6568,30 @@ class EClient(object):
                 + make_field(pattern)
             )
             self.sendMsg(OUT.REQ_MATCHING_SYMBOLS, msg)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQMATCHINGSYMBOLS.code(), FAIL_SEND_REQMATCHINGSYMBOLS.msg() + str(ex))
+            return
+
+    def reqMatchingSymbolsProtoBuf(self, matchingSymbolsRequestProto: MatchingSymbolsRequestProto):
+        if matchingSymbolsRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = matchingSymbolsRequestProto.reqId if matchingSymbolsRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = matchingSymbolsRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_MATCHING_SYMBOLS + PROTOBUF_MSG_ID, serializedString)
 
         except ClientException as ex:
             self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
@@ -6726,6 +6900,10 @@ class EClient(object):
             return
 
     def reqUserInfo(self, reqId: int):
+        if self.useProtoBuf(OUT.REQ_USER_INFO):
+            self.reqUserInfoProtoBuf(createUserInfoRequestProto(reqId))
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -6748,6 +6926,30 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQ_USER_INFO.code(), FAIL_SEND_REQ_USER_INFO.msg() + str(ex))
             return
         
+    def reqUserInfoProtoBuf(self, userInfoRequestProto: UserInfoRequestProto):
+        if userInfoRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = userInfoRequestProto.reqId if userInfoRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = userInfoRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_USER_INFO + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_REQ_USER_INFO.code(), FAIL_SEND_REQ_USER_INFO.msg() + str(ex))
+            return
+
     def reqCurrentTimeInMillis(self):
         """Asks the current system time in milliseconds on the server side."""
 

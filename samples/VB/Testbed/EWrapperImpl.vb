@@ -570,13 +570,15 @@ Namespace Samples
 
         '! [securityDefinitionOptionParameter]
         Public Sub securityDefinitionOptionParameter(reqId As Integer, exchange As String, underlyingConId As Integer, tradingClass As String, multiplier As String, expirations As HashSet(Of String), strikes As HashSet(Of Double)) Implements EWrapper.securityDefinitionOptionParameter
-            Console.WriteLine("securityDefinitionOptionParameter: " & reqId & " tradingClass: " & tradingClass & " multiplier: ")
+            Console.WriteLine("SecDefOptParam: ReqId=" & reqId & " Exchange=" & exchange & " UnderlyingConId=" & underlyingConId & " TradingClass=" & tradingClass & " Multiplier=" & multiplier)
+            Console.WriteLine("  Expirations (" & expirations.Count & " items): " & String.Join(", ", expirations))
+            Console.WriteLine("  Strikes (" & strikes.Count & " items): " & String.Join(", ", strikes))
         End Sub
         '! [securityDefinitionOptionParameter]
 
         '! [securityDefinitionOptionParameterEnd]
         Public Sub securityDefinitionOptionParameterEnd(reqId As Integer) Implements EWrapper.securityDefinitionOptionParameterEnd
-            Console.WriteLine("Called securityDefinitionParameterEnd")
+            Console.WriteLine("SecDefOptParamEnd")
         End Sub
         '! [securityDefinitionOptionParameterEnd]
 
@@ -585,7 +587,7 @@ Namespace Samples
             Console.WriteLine("Soft Dollar Tiers:")
 
             For Each tier In tiers
-                Console.WriteLine(tier.DisplayName)
+                Console.WriteLine("Name: " & tier.Name & ", Value: " & tier.Value & ", DisplayName: " & tier.DisplayName)
             Next
         End Sub
         '! [softDollarTiers]
@@ -1124,6 +1126,38 @@ Namespace Samples
         End Sub
 
         Public Sub rerouteMarketDepthRequestProtoBuf(rerouteMarketDepthRequestProto As IBApi.protobuf.RerouteMarketDepthRequest) Implements IBApi.EWrapper.rerouteMarketDepthRequestProtoBuf
+
+        End Sub
+
+        Public Sub secDefOptParameterProtoBuf(secDefOptParameterProto As IBApi.protobuf.SecDefOptParameter) Implements IBApi.EWrapper.secDefOptParameterProtoBuf
+
+        End Sub
+
+        Public Sub secDefOptParameterEndProtoBuf(secDefOptParameterEndProto As IBApi.protobuf.SecDefOptParameterEnd) Implements IBApi.EWrapper.secDefOptParameterEndProtoBuf
+
+        End Sub
+
+        Public Sub softDollarTiersProtoBuf(softDollarTiersProto As IBApi.protobuf.SoftDollarTiers) Implements IBApi.EWrapper.softDollarTiersProtoBuf
+
+        End Sub
+
+        Public Sub familyCodesProtoBuf(familyCodesProto As IBApi.protobuf.FamilyCodes) Implements IBApi.EWrapper.familyCodesProtoBuf
+
+        End Sub
+
+        Public Sub symbolSamplesProtoBuf(symbolSamplesProto As IBApi.protobuf.SymbolSamples) Implements IBApi.EWrapper.symbolSamplesProtoBuf
+
+        End Sub
+
+        Public Sub smartComponentsProtoBuf(smartComponentsProto As IBApi.protobuf.SmartComponents) Implements IBApi.EWrapper.smartComponentsProtoBuf
+
+        End Sub
+
+        Public Sub marketRuleProtoBuf(marketRuleProto As IBApi.protobuf.MarketRule) Implements IBApi.EWrapper.marketRuleProtoBuf
+
+        End Sub
+
+        Public Sub userInfoProtoBuf(userInfoProto As IBApi.protobuf.UserInfo) Implements IBApi.EWrapper.userInfoProtoBuf
 
         End Sub
         '! [protobuf]

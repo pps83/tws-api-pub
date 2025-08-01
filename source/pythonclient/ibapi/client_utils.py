@@ -85,6 +85,13 @@ from ibapi.protobuf.CalculateImpliedVolatilityRequest_pb2 import CalculateImplie
 from ibapi.protobuf.CancelCalculateImpliedVolatility_pb2 import CancelCalculateImpliedVolatility as CancelCalculateImpliedVolatilityProto
 from ibapi.protobuf.CalculateOptionPriceRequest_pb2 import CalculateOptionPriceRequest as CalculateOptionPriceRequestProto
 from ibapi.protobuf.CancelCalculateOptionPrice_pb2 import CancelCalculateOptionPrice as CancelCalculateOptionPriceProto
+from ibapi.protobuf.SecDefOptParamsRequest_pb2 import SecDefOptParamsRequest as SecDefOptParamsRequestProto
+from ibapi.protobuf.SoftDollarTiersRequest_pb2 import SoftDollarTiersRequest as SoftDollarTiersRequestProto
+from ibapi.protobuf.FamilyCodesRequest_pb2 import FamilyCodesRequest as FamilyCodesRequestProto
+from ibapi.protobuf.MatchingSymbolsRequest_pb2 import MatchingSymbolsRequest as MatchingSymbolsRequestProto
+from ibapi.protobuf.SmartComponentsRequest_pb2 import SmartComponentsRequest as SmartComponentsRequestProto
+from ibapi.protobuf.MarketRuleRequest_pb2 import MarketRuleRequest as MarketRuleRequestProto
+from ibapi.protobuf.UserInfoRequest_pb2 import UserInfoRequest as UserInfoRequestProto
 
 from ibapi.errors import (
     ERROR_ENCODING_PROTOBUF
@@ -957,3 +964,50 @@ def createCancelCalculateOptionPriceProto(reqId: int) -> CancelCalculateOptionPr
     cancelCalculateOptionPriceProto = CancelCalculateOptionPriceProto()
     if isValidIntValue(reqId): cancelCalculateOptionPriceProto.reqId = reqId
     return cancelCalculateOptionPriceProto
+
+@staticmethod
+def createSecDefOptParamsRequestProto(reqId: int, underlyingSymbol: str, futFopExchange: str, underlyingSecType: str, underlyingConId: int) -> SecDefOptParamsRequestProto:
+    secDefOptParamsRequestProto = SecDefOptParamsRequestProto()
+    if isValidIntValue(reqId): secDefOptParamsRequestProto.reqId = reqId
+    if underlyingSymbol: secDefOptParamsRequestProto.underlyingSymbol = underlyingSymbol
+    if futFopExchange: secDefOptParamsRequestProto.futFopExchange = futFopExchange
+    if underlyingSecType: secDefOptParamsRequestProto.underlyingSecType = underlyingSecType
+    if isValidIntValue(underlyingConId): secDefOptParamsRequestProto.underlyingConId = underlyingConId
+    return secDefOptParamsRequestProto
+
+@staticmethod
+def createSoftDollarTiersRequestProto(reqId: int) -> SoftDollarTiersRequestProto:
+    softDollarTiersRequestProto = SoftDollarTiersRequestProto()
+    if isValidIntValue(reqId): softDollarTiersRequestProto.reqId = reqId
+    return softDollarTiersRequestProto
+
+@staticmethod
+def createFamilyCodesRequestProto() -> FamilyCodesRequestProto:
+    familyCodesRequestProto = FamilyCodesRequestProto()
+    return familyCodesRequestProto
+
+@staticmethod
+def createMatchingSymbolsRequestProto(reqId: int, pattern: str) -> MatchingSymbolsRequestProto:
+    matchingSymbolsRequestProto = MatchingSymbolsRequestProto()
+    if isValidIntValue(reqId): matchingSymbolsRequestProto.reqId = reqId
+    if pattern: matchingSymbolsRequestProto.pattern = pattern
+    return matchingSymbolsRequestProto
+
+@staticmethod
+def createSmartComponentsRequestProto(reqId: int, bboExchange: str) -> SmartComponentsRequestProto:
+    smartComponentsRequestProto = SmartComponentsRequestProto()
+    if isValidIntValue(reqId): smartComponentsRequestProto.reqId = reqId
+    if bboExchange: smartComponentsRequestProto.bboExchange = bboExchange
+    return smartComponentsRequestProto
+
+@staticmethod
+def createMarketRuleRequestProto(marketRuleId: int) -> MarketRuleRequestProto:
+    marketRuleRequestProto = MarketRuleRequestProto()
+    if isValidIntValue(marketRuleId): marketRuleRequestProto.marketRuleId = marketRuleId
+    return marketRuleRequestProto
+
+@staticmethod
+def createUserInfoRequestProto(reqId: int) -> UserInfoRequestProto:
+    userInfoRequestProto = UserInfoRequestProto()
+    if isValidIntValue(reqId): userInfoRequestProto.reqId = reqId
+    return userInfoRequestProto

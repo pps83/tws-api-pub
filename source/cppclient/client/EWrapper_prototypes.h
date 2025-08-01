@@ -177,6 +177,14 @@ virtual void commissionAndFeesReportProtoBuf(const protobuf::CommissionAndFeesRe
 virtual void historicalScheduleProtoBuf(const protobuf::HistoricalSchedule& historicalScheduleProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void rerouteMarketDataRequestProtoBuf(const protobuf::RerouteMarketDataRequest& rerouteMarketDataRequestProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void rerouteMarketDepthRequestProtoBuf(const protobuf::RerouteMarketDepthRequest& rerouteMarketDepthRequestProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void secDefOptParameterProtoBuf(const protobuf::SecDefOptParameter& secDefOptParameterProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void secDefOptParameterEndProtoBuf(const protobuf::SecDefOptParameterEnd& secDefOptParameterEndProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void softDollarTiersProtoBuf(const protobuf::SoftDollarTiers& softDollarTiersProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void familyCodesProtoBuf(const protobuf::FamilyCodes& familyCodesProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void symbolSamplesProtoBuf(const protobuf::SymbolSamples& symbolSamplesProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void smartComponentsProtoBuf(const protobuf::SmartComponents& smartComponentsProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void marketRuleProtoBuf(const protobuf::MarketRule& marketRuleProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void userInfoProtoBuf(const protobuf::UserInfo& userInfoProto) EWRAPPER_VIRTUAL_IMPL;
 #endif
 
 #undef EWRAPPER_VIRTUAL_IMPL

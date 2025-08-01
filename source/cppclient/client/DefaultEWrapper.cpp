@@ -174,4 +174,12 @@ void DefaultEWrapper::commissionAndFeesReportProtoBuf(const protobuf::Commission
 void DefaultEWrapper::historicalScheduleProtoBuf(const protobuf::HistoricalSchedule& historicalScheduleProto) { }
 void DefaultEWrapper::rerouteMarketDataRequestProtoBuf(const protobuf::RerouteMarketDataRequest& rerouteMarketDataRequestProto) { }
 void DefaultEWrapper::rerouteMarketDepthRequestProtoBuf(const protobuf::RerouteMarketDepthRequest& rerouteMarketDepthRequestProto) { }
+void DefaultEWrapper::secDefOptParameterProtoBuf(const protobuf::SecDefOptParameter& secDefOptParameterProto) { }
+void DefaultEWrapper::secDefOptParameterEndProtoBuf(const protobuf::SecDefOptParameterEnd& secDefOptParameterEndProto) { }
+void DefaultEWrapper::softDollarTiersProtoBuf(const protobuf::SoftDollarTiers& softDollarTiersProto) { }
+void DefaultEWrapper::familyCodesProtoBuf(const protobuf::FamilyCodes& familyCodesProto) { }
+void DefaultEWrapper::symbolSamplesProtoBuf(const protobuf::SymbolSamples& symbolSamplesProto) { }
+void DefaultEWrapper::smartComponentsProtoBuf(const protobuf::SmartComponents& smartComponentsProto) { }
+void DefaultEWrapper::marketRuleProtoBuf(const protobuf::MarketRule& marketRuleProto) { }
+void DefaultEWrapper::userInfoProtoBuf(const protobuf::UserInfo& userInfoProto) {}
 #endif

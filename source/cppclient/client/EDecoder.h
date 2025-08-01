@@ -169,13 +169,14 @@ const int MIN_SERVER_VER_PROTOBUF_HISTORICAL_DATA        = 208;
 const int MIN_SERVER_VER_PROTOBUF_NEWS_DATA              = 209;
 const int MIN_SERVER_VER_PROTOBUF_SCAN_DATA              = 210;
 const int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1        = 211;
+const int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2        = 212;
 
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2;
 
 
 // incoming msg id's
@@ -456,6 +457,14 @@ class TWSAPIDLLEXP EDecoder
     const char* processHistoricalScheduleMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processRerouteMktDataReqMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processRerouteMktDepthReqMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processSecurityDefinitionOptionParameterMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processSecurityDefinitionOptionParameterEndMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processSoftDollarTiersMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processFamilyCodesMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processSymbolSamplesMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processSmartComponentsMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processMarketRuleMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processUserInfoMsgProtoBuf(const char* ptr, const char* endPtr);
 
     int processConnectAck(const char*& beginPtr, const char* endPtr);
 

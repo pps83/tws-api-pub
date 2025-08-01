@@ -734,7 +734,7 @@ namespace Samples
 
             foreach (var tier in tiers)
             {
-                Console.WriteLine(tier.DisplayName);
+                printSoftDollarTier(tier);
             }
         }
         //! [softDollarTiers]
@@ -1125,5 +1125,13 @@ namespace Samples
         public virtual void historicalScheduleProtoBuf(IBApi.protobuf.HistoricalSchedule historicalScheduleProto) { }
         public virtual void rerouteMarketDataRequestProtoBuf(IBApi.protobuf.RerouteMarketDataRequest rerouteMarketDataRequestProto) { }
         public virtual void rerouteMarketDepthRequestProtoBuf(IBApi.protobuf.RerouteMarketDepthRequest rerouteMarketDepthRequestProto) { }
+        public virtual void secDefOptParameterProtoBuf(IBApi.protobuf.SecDefOptParameter secDefOptParameterProto) { }
+        public virtual void secDefOptParameterEndProtoBuf(IBApi.protobuf.SecDefOptParameterEnd secDefOptParameterEndProto) { }
+        public virtual void softDollarTiersProtoBuf(IBApi.protobuf.SoftDollarTiers softDollarTiersProto) { }
+        public virtual void familyCodesProtoBuf(IBApi.protobuf.FamilyCodes familyCodesProto) { }
+        public virtual void symbolSamplesProtoBuf(IBApi.protobuf.SymbolSamples symbolSamplesProto) { }
+        public virtual void smartComponentsProtoBuf(IBApi.protobuf.SmartComponents smartComponentsProto) { }
+        public virtual void marketRuleProtoBuf(IBApi.protobuf.MarketRule marketRuleProto) { }
+        public virtual void userInfoProtoBuf(IBApi.protobuf.UserInfo userInfoProto) { }
     }
 }

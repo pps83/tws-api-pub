@@ -1,4 +1,4 @@
-﻿/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
@@ -36,6 +36,8 @@ namespace IBApi
 
             if (contractProto.HasLastTradeDate) contract.LastTradeDate = contractProto.LastTradeDate;
             if (contractProto.HasPrimaryExch) contract.PrimaryExch = contractProto.PrimaryExch;
+            if (contractProto.HasIssuerId) contract.IssuerId = contractProto.IssuerId;
+            if (contractProto.HasDescription) contract.Description = contractProto.Description;
 
             return contract;
         }
@@ -391,15 +393,7 @@ namespace IBApi
 
         public static SoftDollarTier decodeSoftDollarTier(protobuf.Order order) {
             protobuf.SoftDollarTier softDollarTierProto = order.SoftDollarTier;
-            string name = "";
-            string value = "";
-            string displayName = "";
-            if (softDollarTierProto != null) {
-                if (softDollarTierProto.HasName) name = softDollarTierProto.Name;
-                if (softDollarTierProto.HasValue) value = softDollarTierProto.Value;
-                if (softDollarTierProto.HasDisplayName) displayName = softDollarTierProto.DisplayName;
-            }
-            return new SoftDollarTier(name, value, displayName);
+            return softDollarTierProto != null ? decodeSoftDollarTier(softDollarTierProto) : new SoftDollarTier("", "", "");
         }
 
         public static List<TagValue> decodeTagValueList(MapField<string, string> stringStringMap)
@@ -656,6 +650,49 @@ namespace IBApi
             int count = historicalDataBarProto.HasBarCount ? historicalDataBarProto.BarCount : -1;
 
             return new Bar(date, open, high, low, close, volume, count, wap);
+        }
+
+        public static SoftDollarTier decodeSoftDollarTier(protobuf.SoftDollarTier softDollarTierProto)
+        {
+            SoftDollarTier softDollarTier = null;
+            if (softDollarTierProto != null)
+            {
+                string name = softDollarTierProto.HasName ? softDollarTierProto.Name : null;
+                string value = softDollarTierProto.HasValue ? softDollarTierProto.Value : null;
+                string displayName = softDollarTierProto.HasDisplayName ? softDollarTierProto.DisplayName : null;
+                softDollarTier = new SoftDollarTier(name, value, displayName);
+            }
+            return softDollarTier;
+        }
+
+        public static FamilyCode decodeFamilyCode(protobuf.FamilyCode familyCodeProto)
+        {
+            string accountID = familyCodeProto != null && familyCodeProto.HasAccountId ? familyCodeProto.AccountId : "";
+            string familyCode = familyCodeProto != null && familyCodeProto.HasFamilyCode_ ? familyCodeProto.FamilyCode_ : "";
+            return new FamilyCode(accountID, familyCode);
+        }
+
+        public static Dictionary<int, KeyValuePair<string, char>> decodeSmartComponents(protobuf.SmartComponents smartComponentsProto)
+        {
+            Dictionary<int, KeyValuePair<string, char>> theMap = new Dictionary<int, KeyValuePair<string, char>>();
+            if (smartComponentsProto.SmartComponents_.Count > 0)
+            {
+                foreach (protobuf.SmartComponent smartComponentProto in smartComponentsProto.SmartComponents_)
+                {
+                    int bitNumber = smartComponentProto.HasBitNumber ? smartComponentProto.BitNumber : 0;
+                    string exchange = smartComponentProto.HasExchange ? smartComponentProto.Exchange : "";
+                    char exchangeLetter = smartComponentProto.HasExchangeLetter ? smartComponentProto.ExchangeLetter[0] : ' ';
+                    theMap[bitNumber] = new KeyValuePair<string, char>(exchange, exchangeLetter);
+                }
+            }
+            return theMap;
+        }
+
+        public static PriceIncrement decodePriceIncrement(protobuf.PriceIncrement priceIncrementProto)
+        {
+            double lowEdge = priceIncrementProto != null && priceIncrementProto.HasLowEdge ? priceIncrementProto.LowEdge : 0;
+            double increment = priceIncrementProto != null && priceIncrementProto.HasIncrement ? priceIncrementProto.Increment : 0;
+            return new PriceIncrement(lowEdge, increment);
         }
     }
 }

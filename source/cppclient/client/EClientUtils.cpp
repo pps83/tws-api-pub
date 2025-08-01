@@ -997,3 +997,50 @@ protobuf::CancelCalculateOptionPrice EClientUtils::createCancelCalculateOptionPr
     if (Utils::isValidValue(reqId)) cancelCalculateOptionPriceProto.set_reqid(reqId);
     return cancelCalculateOptionPriceProto;
 }
+
+protobuf::SecDefOptParamsRequest EClientUtils::createSecDefOptParamsRequestProto(int reqId, const std::string& underlyingSymbol, const std::string& futFopExchange, const std::string& underlyingSecType, int underlyingConId) {
+    protobuf::SecDefOptParamsRequest secDefOptParamsRequestProto;
+    if (Utils::isValidValue(reqId)) secDefOptParamsRequestProto.set_reqid(reqId);
+    if (!Utils::stringIsEmpty(underlyingSymbol)) secDefOptParamsRequestProto.set_underlyingsymbol(underlyingSymbol);
+    if (!Utils::stringIsEmpty(futFopExchange)) secDefOptParamsRequestProto.set_futfopexchange(futFopExchange);
+    if (!Utils::stringIsEmpty(underlyingSecType)) secDefOptParamsRequestProto.set_underlyingsectype(underlyingSecType);
+    if (Utils::isValidValue(underlyingConId)) secDefOptParamsRequestProto.set_underlyingconid(underlyingConId);
+    return secDefOptParamsRequestProto;
+}
+
+protobuf::SoftDollarTiersRequest EClientUtils::createSoftDollarTiersRequestProto(int reqId) {
+    protobuf::SoftDollarTiersRequest softDollarTiersRequestProto;
+    if (Utils::isValidValue(reqId)) softDollarTiersRequestProto.set_reqid(reqId);
+    return softDollarTiersRequestProto;
+}
+
+protobuf::FamilyCodesRequest EClientUtils::createFamilyCodesRequestProto() {
+    protobuf::FamilyCodesRequest familyCodesRequestProto;
+    return familyCodesRequestProto;
+}
+
+protobuf::MatchingSymbolsRequest EClientUtils::createMatchingSymbolsRequestProto(int reqId, const std::string& pattern) {
+    protobuf::MatchingSymbolsRequest matchingSymbolsRequestProto;
+    if (Utils::isValidValue(reqId)) matchingSymbolsRequestProto.set_reqid(reqId);
+    if (!Utils::stringIsEmpty(pattern)) matchingSymbolsRequestProto.set_pattern(pattern);
+    return matchingSymbolsRequestProto;
+}
+
+protobuf::SmartComponentsRequest EClientUtils::createSmartComponentsRequestProto(int reqId, const std::string& bboExchange) {
+    protobuf::SmartComponentsRequest smartComponentsRequestProto;
+    if (Utils::isValidValue(reqId)) smartComponentsRequestProto.set_reqid(reqId);
+    if (!Utils::stringIsEmpty(bboExchange)) smartComponentsRequestProto.set_bboexchange(bboExchange);
+    return smartComponentsRequestProto;
+}
+
+protobuf::MarketRuleRequest EClientUtils::createMarketRuleRequestProto(int marketRuleId) {
+    protobuf::MarketRuleRequest marketRuleRequestProto;
+    if (Utils::isValidValue(marketRuleId)) marketRuleRequestProto.set_marketruleid(marketRuleId);
+    return marketRuleRequestProto;
+}
+
+protobuf::UserInfoRequest EClientUtils::createUserInfoRequestProto(int reqId) {
+    protobuf::UserInfoRequest userInfoRequestProto;
+    if (Utils::isValidValue(reqId)) userInfoRequestProto.set_reqid(reqId);
+    return userInfoRequestProto;
+}

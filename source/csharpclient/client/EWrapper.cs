@@ -1039,5 +1039,13 @@ namespace IBApi
         void historicalScheduleProtoBuf(protobuf.HistoricalSchedule historicalScheduleProto);
         void rerouteMarketDataRequestProtoBuf(protobuf.RerouteMarketDataRequest rerouteMarketDataRequestProto);
         void rerouteMarketDepthRequestProtoBuf(protobuf.RerouteMarketDepthRequest rerouteMarketDepthRequestProto);
+        void secDefOptParameterProtoBuf(protobuf.SecDefOptParameter secDefOptParameterProto);
+        void secDefOptParameterEndProtoBuf(protobuf.SecDefOptParameterEnd secDefOptParameterEndProto);
+        void softDollarTiersProtoBuf(protobuf.SoftDollarTiers softDollarTiersProto);
+        void familyCodesProtoBuf(protobuf.FamilyCodes familyCodesProto);
+        void symbolSamplesProtoBuf(protobuf.SymbolSamples symbolSamplesProto);
+        void smartComponentsProtoBuf(protobuf.SmartComponents smartComponentsProto);
+        void marketRuleProtoBuf(protobuf.MarketRule marketRuleProto);
+        void userInfoProtoBuf(protobuf.UserInfo userInfoProto);
     }
 }

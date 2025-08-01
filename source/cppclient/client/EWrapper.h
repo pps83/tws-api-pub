@@ -88,6 +88,14 @@
 #include "HistoricalSchedule.pb.h"
 #include "RerouteMarketDataRequest.pb.h"
 #include "RerouteMarketDepthRequest.pb.h"
+#include "SecDefOptParameter.pb.h"
+#include "SecDefOptParameterEnd.pb.h"
+#include "SoftDollarTiers.pb.h"
+#include "FamilyCodes.pb.h"
+#include "SymbolSamples.pb.h"
+#include "SmartComponents.pb.h"
+#include "MarketRule.pb.h"
+#include "UserInfo.pb.h"
 
 
 enum TickType { BID_SIZE, BID, ASK, ASK_SIZE, LAST, LAST_SIZE,

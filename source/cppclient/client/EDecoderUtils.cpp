@@ -31,6 +31,8 @@ Contract EDecoderUtils::decodeContract(const protobuf::Contract& contractProto) 
 
     if (contractProto.has_lasttradedate()) contract.lastTradeDate = contractProto.lasttradedate();
     if (contractProto.has_primaryexch()) contract.primaryExchange = contractProto.primaryexch();
+    if (contractProto.has_issuerid()) contract.issuerId = contractProto.issuerid();
+    if (contractProto.has_description()) contract.description = contractProto.description();
 
     return contract;
 }
@@ -356,14 +358,18 @@ PercentChangeCondition* EDecoderUtils::createPercentChangeCondition(const protob
 }
 
 SoftDollarTier EDecoderUtils::decodeSoftDollarTier(const protobuf::Order& order) {
-    SoftDollarTier softDollarTier;
     if (order.has_softdollartier()) {
-        protobuf::SoftDollarTier softDollarTierProto =  order.softdollartier();
-        std::string name(softDollarTierProto.has_name() ? softDollarTierProto.name() : "");
-        std::string value = softDollarTierProto.has_value() ? softDollarTierProto.value() : "";
-        std::string displayName = softDollarTierProto.has_displayname() ? softDollarTierProto.displayname() : "";
-        softDollarTier = SoftDollarTier(name, value, displayName);
+        return decodeSoftDollarTier(order.softdollartier());
     }
+    return SoftDollarTier();
+}
+
+SoftDollarTier EDecoderUtils::decodeSoftDollarTier(const protobuf::SoftDollarTier& softDollarTierProto) {
+    SoftDollarTier softDollarTier;
+    std::string name = softDollarTierProto.has_name() ? softDollarTierProto.name() : "";
+    std::string value = softDollarTierProto.has_value() ? softDollarTierProto.value() : "";
+    std::string displayName = softDollarTierProto.has_displayname() ? softDollarTierProto.displayname() : "";
+    softDollarTier = SoftDollarTier(name, value, displayName);
     return softDollarTier;
 }
 
@@ -626,4 +632,33 @@ Bar EDecoderUtils::decodeHistoricalDataBar(const protobuf::HistoricalDataBar& hi
     if (historicalDataBarProto.has_barcount()) bar.count = historicalDataBarProto.barcount();
     if (historicalDataBarProto.has_wap()) bar .wap = DecimalFunctions::stringToDecimal(historicalDataBarProto.wap());
     return bar;
+}
+
+FamilyCode EDecoderUtils::decodeFamilyCode(const protobuf::FamilyCode& familyCodeProto) {
+    FamilyCode familyCode;
+    familyCode.accountID = familyCodeProto.has_accountid() ? familyCodeProto.accountid() : "";
+    familyCode.familyCodeStr = familyCodeProto.has_familycode() ? familyCodeProto.familycode() : "";
+    return familyCode;
+}
+
+SmartComponentsMap EDecoderUtils::decodeSmartComponents(const protobuf::SmartComponents& smartComponentsProto) {
+    SmartComponentsMap theMap;
+    int smartComponentsCount = smartComponentsProto.smartcomponents_size();
+    if (smartComponentsCount > 0) {
+        for (int i = 0; i < smartComponentsCount; ++i) {
+            const protobuf::SmartComponent& smartComponentProto = smartComponentsProto.smartcomponents(i);
+            int bitNumber = smartComponentProto.has_bitnumber() ? smartComponentProto.bitnumber() : 0;
+            std::string exchange = smartComponentProto.has_exchange() ? smartComponentProto.exchange() : "";
+            char exchangeLetter = smartComponentProto.has_exchangeletter() && !smartComponentProto.exchangeletter().empty() ? smartComponentProto.exchangeletter()[0] : ' ';
+            theMap[bitNumber] = std::make_tuple(exchange, exchangeLetter);
+        }
+    }
+    return theMap;
+}
+
+PriceIncrement EDecoderUtils::decodePriceIncrement(const protobuf::PriceIncrement& priceIncrementProto) {
+    PriceIncrement priceIncrement;
+    priceIncrement.lowEdge = priceIncrementProto.has_lowedge() ? priceIncrementProto.lowedge() : 0.0;
+    priceIncrement.increment = priceIncrementProto.has_increment() ? priceIncrementProto.increment() : 0.0;
+    return priceIncrement;
 }

@@ -3667,6 +3667,12 @@ namespace IBApi
          */
         public void reqSecDefOptParams(int reqId, string underlyingSymbol, string futFopExchange, string underlyingSecType, int underlyingConId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestSecurityDefinitionOptionalParameters))
+            {
+                reqSecDefOptParamsProtoBuf(EClientUtils.createSecDefOptParamsRequestProto(reqId, underlyingSymbol, futFopExchange, underlyingSecType, underlyingConId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.SEC_DEF_OPT_PARAMS_REQ, " It does not support security definition option parameters.")) return;
 
@@ -3691,12 +3697,42 @@ namespace IBApi
             CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQSECDEFOPTPARAMS);
         }
 
+        public void reqSecDefOptParamsProtoBuf(protobuf.SecDefOptParamsRequest secDefOptParamsRequestProto)
+        {
+            if (secDefOptParamsRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = secDefOptParamsRequestProto.HasReqId ? secDefOptParamsRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestSecurityDefinitionOptionalParameters, serverVersion);
+                paramsList.AddParameter(secDefOptParamsRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQSECDEFOPTPARAMS);
+        }
+
         /**
          * @brief Requests pre-defined Soft Dollar Tiers. This is only supported for registered professional advisors and hedge and mutual funds who have configured Soft Dollar Tiers in Account Management. Refer to: https://www.interactivebrokers.com/en/software/am/am/manageaccount/requestsoftdollars.htm?Highlight=soft%20dollar%20tier
          * @sa EWrapper::softDollarTiers
          */
         public void reqSoftDollarTiers(int reqId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestSoftDollarTiers))
+            {
+                reqSoftDollarTiersProtoBuf(EClientUtils.createSoftDollarTiersRequestProto(reqId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.SOFT_DOLLAR_TIER, " It does not support soft dollar tier.")) return;
 
@@ -3708,12 +3744,42 @@ namespace IBApi
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQSOFTDOLLARTIERS);
         }
 
+        public void reqSoftDollarTiersProtoBuf(protobuf.SoftDollarTiersRequest softDollarTiersRequestProto)
+        {
+            if (softDollarTiersRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = softDollarTiersRequestProto.HasReqId ? softDollarTiersRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestSoftDollarTiers, serverVersion);
+                paramsList.AddParameter(softDollarTiersRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQSOFTDOLLARTIERS);
+        }
+
         /**
          * @brief Requests family codes for an account, for instance if it is a FA, IBroker, or associated account.
          * @sa EWrapper::familyCodes
          */
         public void reqFamilyCodes()
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestFamilyCodes))
+            {
+                reqFamilyCodesProtoBuf(EClientUtils.createFamilyCodesRequestProto());
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.REQ_FAMILY_CODES, " It does not support family codes requests.")) return;
 
@@ -3721,6 +3787,28 @@ namespace IBApi
             var lengthPos = prepareBuffer(paramsList);
 
             paramsList.AddParameter(OutgoingMessages.RequestFamilyCodes, serverVersion);
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQFAMILYCODES);
+        }
+
+        public void reqFamilyCodesProtoBuf(protobuf.FamilyCodesRequest familyCodesRequestProto)
+        {
+            if (familyCodesRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestFamilyCodes, serverVersion);
+                paramsList.AddParameter(familyCodesRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQFAMILYCODES);
         }
 
@@ -3732,6 +3820,12 @@ namespace IBApi
          */
         public void reqMatchingSymbols(int reqId, string pattern)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestMatchingSymbols))
+            {
+                reqMatchingSymbolsProtoBuf(EClientUtils.createMatchingSymbolsRequestProto(reqId, pattern));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.REQ_MATCHING_SYMBOLS, " It does not support matching symbols requests.")) return;
 
@@ -3743,6 +3837,29 @@ namespace IBApi
                 paramsList.AddParameter(OutgoingMessages.RequestMatchingSymbols, serverVersion);
                 paramsList.AddParameter(reqId);
                 paramsList.AddParameter(pattern);
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQMATCHINGSYMBOLS);
+        }
+        public void reqMatchingSymbolsProtoBuf(protobuf.MatchingSymbolsRequest matchingSymbolsRequestProto)
+        {
+            if (matchingSymbolsRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = matchingSymbolsRequestProto.HasReqId ? matchingSymbolsRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestMatchingSymbols, serverVersion);
+                paramsList.AddParameter(matchingSymbolsRequestProto.ToByteArray());
             }
             catch (EClientException e)
             {
@@ -3777,6 +3894,12 @@ namespace IBApi
          */
         public void reqSmartComponents(int reqId, string bboExchange)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestSmartComponents))
+            {
+                reqSmartComponentsProtoBuf(EClientUtils.createSmartComponentsRequestProto(reqId, bboExchange));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.REQ_MKT_DEPTH_EXCHANGES, " It does not support smart components request.")) return;
 
@@ -3788,6 +3911,29 @@ namespace IBApi
                 paramsList.AddParameter(OutgoingMessages.RequestSmartComponents, serverVersion);
                 paramsList.AddParameter(reqId);
                 paramsList.AddParameter(bboExchange);
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQSMARTCOMPONENTS);
+        }
+        public void reqSmartComponentsProtoBuf(protobuf.SmartComponentsRequest smartComponentsRequestProto)
+        {
+            if (smartComponentsRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = smartComponentsRequestProto.HasReqId ? smartComponentsRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestSmartComponents, serverVersion);
+                paramsList.AddParameter(smartComponentsRequestProto.ToByteArray());
             }
             catch (EClientException e)
             {
@@ -4199,6 +4345,12 @@ namespace IBApi
          */
         public void reqMarketRule(int marketRuleId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestMarketRule))
+            {
+                reqMarketRuleProtoBuf(EClientUtils.createMarketRuleRequestProto(marketRuleId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.MARKET_RULES, " It does not support market rule requests.")) return;
 
@@ -4207,6 +4359,28 @@ namespace IBApi
 
             paramsList.AddParameter(OutgoingMessages.RequestMarketRule, serverVersion);
             paramsList.AddParameter(marketRuleId);
+
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQMARKETRULE);
+        }
+
+        public void reqMarketRuleProtoBuf(protobuf.MarketRuleRequest marketRuleRequestProto)
+        {
+            if (marketRuleRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestMarketRule, serverVersion);
+                paramsList.AddParameter(marketRuleRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
 
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQMARKETRULE);
         }
@@ -4720,6 +4894,12 @@ namespace IBApi
          */
         public void reqUserInfo(int reqId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.ReqUserInfo))
+            {
+                reqUserInfoProtoBuf(EClientUtils.createUserInfoRequestProto(reqId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.USER_INFO, " It does not support user info requests.")) return;
 
@@ -4730,6 +4910,30 @@ namespace IBApi
             {
                 paramsList.AddParameter(OutgoingMessages.ReqUserInfo, serverVersion);
                 paramsList.AddParameter(reqId);
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQ_USER_INFO);
+        }
+
+        public void reqUserInfoProtoBuf(protobuf.UserInfoRequest userInfoRequestProto)
+        {
+            if (userInfoRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = userInfoRequestProto.HasReqId ? userInfoRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.ReqUserInfo, serverVersion);
+                paramsList.AddParameter(userInfoRequestProto.ToByteArray());
             }
             catch (EClientException e)
             {

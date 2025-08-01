@@ -1412,6 +1412,70 @@ Friend Class ApiEventSource
                                                                      })
                          End Sub)
     End Sub
+
+    Public Sub EWrapper_secDefOptParameterProtoBuf(secDefOptParameterProto As IBApi.protobuf.SecDefOptParameter) Implements IBApi.EWrapper.secDefOptParameterProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent SecDefOptParameterProtoBuf(Me, New SecDefOptParameterProtoBufEventArgs With {
+                                                                  .secDefOptParameterProto = secDefOptParameterProto
+                                                              })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_secDefOptParameterEndProtoBuf(secDefOptParameterEndProto As IBApi.protobuf.SecDefOptParameterEnd) Implements IBApi.EWrapper.secDefOptParameterEndProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent SecDefOptParameterEndProtoBuf(Me, New SecDefOptParameterEndProtoBufEventArgs With {
+                                                                     .secDefOptParameterEndProto = secDefOptParameterEndProto
+                                                                 })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_softDollarTiersProtoBuf(softDollarTiersProto As IBApi.protobuf.SoftDollarTiers) Implements IBApi.EWrapper.softDollarTiersProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent SoftDollarTiersProtoBuf(Me, New SoftDollarTiersProtoBufEventArgs With {
+                                                               .softDollarTiersProto = softDollarTiersProto
+                                                           })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_familyCodesProtoBuf(familyCodesProto As IBApi.protobuf.FamilyCodes) Implements IBApi.EWrapper.familyCodesProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent FamilyCodesProtoBuf(Me, New FamilyCodesProtoBufEventArgs With {
+                                                           .familyCodesProto = familyCodesProto
+                                                       })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_symbolSamplesProtoBuf(symbolSamplesProto As IBApi.protobuf.SymbolSamples) Implements IBApi.EWrapper.symbolSamplesProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent SymbolSamplesProtoBuf(Me, New SymbolSamplesProtoBufEventArgs With {
+                                                             .symbolSamplesProto = symbolSamplesProto
+                                                         })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_smartComponentsProtoBuf(smartComponentsProto As IBApi.protobuf.SmartComponents) Implements IBApi.EWrapper.smartComponentsProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent SmartComponentsProtoBuf(Me, New SmartComponentsProtoBufEventArgs With {
+                                                               .smartComponentsProto = smartComponentsProto
+                                                           })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_marketRuleProtoBuf(marketRuleProto As IBApi.protobuf.MarketRule) Implements IBApi.EWrapper.marketRuleProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent MarketRuleProtoBuf(Me, New MarketRuleProtoBufEventArgs With {
+                                                          .marketRuleProto = marketRuleProto
+                                                      })
+                         End Sub)
+    End Sub
+
+    Public Sub EWrapper_userInfoProtoBuf(userInfoProto As IBApi.protobuf.UserInfo) Implements IBApi.EWrapper.userInfoProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent UserInfoProtoBuf(Me, New UserInfoProtoBufEventArgs With {
+                                                        .userInfoProto = userInfoProto
+                                                    })
+                         End Sub)
+    End Sub
     '! [protobuf]
 
 #End Region
@@ -1568,6 +1632,14 @@ Friend Class ApiEventSource
     Event HistoricalScheduleProtoBuf(sender As Object, e As HistoricalScheduleProtoBufEventArgs)
     Event RerouteMarketDataRequestProtoBuf(sender As Object, e As RerouteMarketDataRequestProtoBufEventArgs)
     Event RerouteMarketDepthRequestProtoBuf(sender As Object, e As RerouteMarketDepthRequestProtoBufEventArgs)
+    Event SecDefOptParameterProtoBuf(sender As Object, e As SecDefOptParameterProtoBufEventArgs)
+    Event SecDefOptParameterEndProtoBuf(sender As Object, e As SecDefOptParameterEndProtoBufEventArgs)
+    Event SoftDollarTiersProtoBuf(sender As Object, e As SoftDollarTiersProtoBufEventArgs)
+    Event FamilyCodesProtoBuf(sender As Object, e As FamilyCodesProtoBufEventArgs)
+    Event SymbolSamplesProtoBuf(sender As Object, e As SymbolSamplesProtoBufEventArgs)
+    Event SmartComponentsProtoBuf(sender As Object, e As SmartComponentsProtoBufEventArgs)
+    Event MarketRuleProtoBuf(sender As Object, e As MarketRuleProtoBufEventArgs)
+    Event UserInfoProtoBuf(sender As Object, e As UserInfoProtoBufEventArgs)
 #End Region
 
 End Class

@@ -5,7 +5,11 @@ package com.ib.client;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.AbstractMap.SimpleEntry;
+import java.util.Map.Entry;
 
 import com.google.protobuf.InvalidProtocolBufferException;
 import com.ib.client.Types.FundAssetType;
@@ -15,6 +19,7 @@ import com.ib.client.protobuf.ContractDetailsProto;
 import com.ib.client.protobuf.ContractProto;
 import com.ib.client.protobuf.DeltaNeutralContractProto;
 import com.ib.client.protobuf.ExecutionProto;
+import com.ib.client.protobuf.FamilyCodeProto;
 import com.ib.client.protobuf.HistogramDataEntryProto;
 import com.ib.client.protobuf.HistoricalDataBarProto;
 import com.ib.client.protobuf.HistoricalTickBidAskProto;
@@ -25,6 +30,9 @@ import com.ib.client.protobuf.OrderAllocationProto;
 import com.ib.client.protobuf.OrderConditionProto;
 import com.ib.client.protobuf.OrderProto;
 import com.ib.client.protobuf.OrderStateProto;
+import com.ib.client.protobuf.PriceIncrementProto;
+import com.ib.client.protobuf.SmartComponentProto;
+import com.ib.client.protobuf.SmartComponentsProto;
 import com.ib.client.protobuf.SoftDollarTierProto;
 
 public class EDecoderUtils {
@@ -49,6 +57,8 @@ public class EDecoderUtils {
         if (deltaNeutralContract != null) contract.deltaNeutralContract(deltaNeutralContract);
         if (contractProto.hasLastTradeDate()) contract.lastTradeDate(contractProto.getLastTradeDate());
         if (contractProto.hasPrimaryExch()) contract.primaryExch(contractProto.getPrimaryExch());
+        if (contractProto.hasIssuerId()) contract.issuerId(contractProto.getIssuerId());
+        if (contractProto.hasDescription()) contract.description(contractProto.getDescription());
         return contract;
     }
 
@@ -478,8 +488,12 @@ public class EDecoderUtils {
     }
 
     public static SoftDollarTier decodeSoftDollarTier(OrderProto.Order order) {
-        SoftDollarTier softDollarTier = null;
         SoftDollarTierProto.SoftDollarTier softDollarTierProto = order.hasSoftDollarTier() ? order.getSoftDollarTier() : null;
+        return softDollarTierProto != null ? decodeSoftDollarTier(softDollarTierProto) : null;
+    }
+
+    public static SoftDollarTier decodeSoftDollarTier(SoftDollarTierProto.SoftDollarTier softDollarTierProto) {
+        SoftDollarTier softDollarTier = null;
         if (softDollarTierProto != null) {
             String name = softDollarTierProto.hasName() ? softDollarTierProto.getName() : null;
             String value = softDollarTierProto.hasValue() ? softDollarTierProto.getValue() : null;
@@ -624,5 +638,30 @@ public class EDecoderUtils {
         Decimal WAP = historicalDataBarProto.hasWAP() ? Util.stringToDecimal(historicalDataBarProto.getWAP()) : Decimal.INVALID;
         
         return new Bar(date, open, high, low, close, volume, count, WAP);
+    }
+
+    public static FamilyCode decodeFamilyCode(FamilyCodeProto.FamilyCode familyCodeProto) {
+        String accountID = familyCodeProto != null && familyCodeProto.hasAccountId() ? familyCodeProto.getAccountId() : "";
+        String familyCode = familyCodeProto != null && familyCodeProto.hasFamilyCode() ? familyCodeProto.getFamilyCode() : "";
+        return new FamilyCode(accountID, familyCode);
+    }
+    
+    public static Map<Integer, Entry<String, Character>> decodeSmartComponents(SmartComponentsProto.SmartComponents smartComponentsProto) {
+        Map<Integer, Entry<String, Character>> theMap = new HashMap<>();
+        if (smartComponentsProto.getSmartComponentsCount() > 0) {
+            for (SmartComponentProto.SmartComponent smartComponentProto : smartComponentsProto.getSmartComponentsList()) {
+                int bitNumber = smartComponentProto.hasBitNumber() ? smartComponentProto.getBitNumber() : 0;
+                String exchange = smartComponentProto.hasExchange() ? smartComponentProto.getExchange() : "";
+                char exchangeLetter = smartComponentProto.hasExchangeLetter() ? smartComponentProto.getExchangeLetter().charAt(0) : ' ';
+                theMap.put(bitNumber, new SimpleEntry<>(exchange, exchangeLetter));
+            }
+        }
+        return theMap;
+    }
+
+    public static PriceIncrement decodePriceIncrement(PriceIncrementProto.PriceIncrement priceIncrementProto) {
+        double lowEdge = priceIncrementProto != null && priceIncrementProto.hasLowEdge() ? priceIncrementProto.getLowEdge() : 0;
+        double increment = priceIncrementProto != null && priceIncrementProto.hasIncrement() ? priceIncrementProto.getIncrement() : 0;
+        return new PriceIncrement(lowEdge, increment);
     }
 }

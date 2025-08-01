@@ -77,6 +77,13 @@
 #include "CancelCalculateImpliedVolatility.pb.h"
 #include "CalculateOptionPriceRequest.pb.h"
 #include "CancelCalculateOptionPrice.pb.h"
+#include "SecDefOptParamsRequest.pb.h"
+#include "SoftDollarTiersRequest.pb.h"
+#include "FamilyCodesRequest.pb.h"
+#include "MatchingSymbolsRequest.pb.h"
+#include "SmartComponentsRequest.pb.h"
+#include "MarketRuleRequest.pb.h"
+#include "UserInfoRequest.pb.h"
 
 
 namespace ibapi {
@@ -322,7 +329,14 @@ const std::map<int, int> PROTOBUF_MSG_IDS = {
 	{REQ_CALC_IMPLIED_VOLAT, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1},
 	{CANCEL_CALC_IMPLIED_VOLAT, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1},
 	{REQ_CALC_OPTION_PRICE, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1},
-	{CANCEL_CALC_OPTION_PRICE, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1}
+	{CANCEL_CALC_OPTION_PRICE, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1},
+	{REQ_SEC_DEF_OPT_PARAMS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2},
+	{REQ_SOFT_DOLLAR_TIERS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2},
+	{REQ_FAMILY_CODES, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2},
+	{REQ_MATCHING_SYMBOLS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2},
+	{REQ_SMART_COMPONENTS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2},
+	{REQ_MARKET_RULE, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2},
+	{REQ_USER_INFO, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2}
 };
 
 } // namespace client_constants
@@ -558,6 +572,13 @@ public:
 	void cancelCalculateImpliedVolatilityProtoBuf(const protobuf::CancelCalculateImpliedVolatility& cancelCalculateImpliedVolatilityProto);
 	void calculateOptionPriceProtoBuf(const protobuf::CalculateOptionPriceRequest& calculateOptionPriceRequestProto);
 	void cancelCalculateOptionPriceProtoBuf(const protobuf::CancelCalculateOptionPrice& cancelCalculateOptionPriceProto);
+	void reqSecDefOptParamsProtoBuf(const protobuf::SecDefOptParamsRequest& secDefOptParamsRequestProto);
+	void reqSoftDollarTiersProtoBuf(const protobuf::SoftDollarTiersRequest& softDollarTiersRequestProto);
+	void reqFamilyCodesProtoBuf(const protobuf::FamilyCodesRequest& familyCodesRequestProto);
+	void reqMatchingSymbolsProtoBuf(const protobuf::MatchingSymbolsRequest& matchingSymbolsRequestProto);
+	void reqSmartComponentsProtoBuf(const protobuf::SmartComponentsRequest& smartComponentsRequestProto);
+	void reqMarketRuleProtoBuf(const protobuf::MarketRuleRequest& marketRuleRequestProto);
+	void reqUserInfoProtoBuf(const protobuf::UserInfoRequest& userInfoRequestProto);
 
 private:
 

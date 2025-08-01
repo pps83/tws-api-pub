@@ -73,7 +73,13 @@
 #include "CancelCalculateImpliedVolatility.pb.h"
 #include "CalculateOptionPriceRequest.pb.h"
 #include "CancelCalculateOptionPrice.pb.h"
-
+#include "SecDefOptParamsRequest.pb.h"
+#include "SoftDollarTiersRequest.pb.h"
+#include "FamilyCodesRequest.pb.h"
+#include "MatchingSymbolsRequest.pb.h"
+#include "SmartComponentsRequest.pb.h"
+#include "MarketRuleRequest.pb.h"
+#include "UserInfoRequest.pb.h"
 
 class EClientUtils {
 
@@ -161,6 +167,13 @@ public:
 	static protobuf::CancelCalculateImpliedVolatility createCancelCalculateImpliedVolatilityProto(int reqId);
 	static protobuf::CalculateOptionPriceRequest createCalculateOptionPriceRequestProto(int reqId, const Contract& contract, double volatility, double underPrice, const TagValueListSPtr optionPriceOptionsList);
 	static protobuf::CancelCalculateOptionPrice createCancelCalculateOptionPriceProto(int reqId);
+	static protobuf::SecDefOptParamsRequest createSecDefOptParamsRequestProto(int reqId, const std::string& underlyingSymbol, const std::string& futFopExchange, const std::string& underlyingSecType, int underlyingConId);
+	static protobuf::SoftDollarTiersRequest createSoftDollarTiersRequestProto(int reqId);
+	static protobuf::FamilyCodesRequest createFamilyCodesRequestProto();
+	static protobuf::MatchingSymbolsRequest createMatchingSymbolsRequestProto(int reqId, const std::string& pattern);
+	static protobuf::SmartComponentsRequest createSmartComponentsRequestProto(int reqId, const std::string& bboExchange);
+	static protobuf::MarketRuleRequest createMarketRuleRequestProto(int marketRuleId);
+	static protobuf::UserInfoRequest createUserInfoRequestProto(int reqId);
 };
 
 #endif

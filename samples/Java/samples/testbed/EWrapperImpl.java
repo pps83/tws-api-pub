@@ -24,6 +24,7 @@ import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
+import com.ib.client.protobuf.FamilyCodesProto;
 import com.ib.client.protobuf.FundamentalsDataProto;
 import com.ib.client.protobuf.HeadTimestampProto;
 import com.ib.client.protobuf.HistogramDataProto;
@@ -40,6 +41,7 @@ import com.ib.client.protobuf.ManagedAccountsProto;
 import com.ib.client.protobuf.MarketDataTypeProto;
 import com.ib.client.protobuf.MarketDepthL2Proto;
 import com.ib.client.protobuf.MarketDepthProto;
+import com.ib.client.protobuf.MarketRuleProto;
 import com.ib.client.protobuf.NewsArticleProto;
 import com.ib.client.protobuf.NewsBulletinProto;
 import com.ib.client.protobuf.NewsProvidersProto;
@@ -61,6 +63,11 @@ import com.ib.client.protobuf.RerouteMarketDataRequestProto;
 import com.ib.client.protobuf.RerouteMarketDepthRequestProto;
 import com.ib.client.protobuf.ScannerDataProto;
 import com.ib.client.protobuf.ScannerParametersProto;
+import com.ib.client.protobuf.SecDefOptParameterEndProto;
+import com.ib.client.protobuf.SecDefOptParameterProto;
+import com.ib.client.protobuf.SmartComponentsProto;
+import com.ib.client.protobuf.SoftDollarTiersProto;
+import com.ib.client.protobuf.SymbolSamplesProto;
 import com.ib.client.protobuf.TickByTickDataProto;
 import com.ib.client.protobuf.TickGenericProto;
 import com.ib.client.protobuf.TickNewsProto;
@@ -70,6 +77,7 @@ import com.ib.client.protobuf.TickReqParamsProto;
 import com.ib.client.protobuf.TickSizeProto;
 import com.ib.client.protobuf.TickSnapshotEndProto;
 import com.ib.client.protobuf.TickStringProto;
+import com.ib.client.protobuf.UserInfoProto;
 import com.ib.client.protobuf.WshEventDataProto;
 import com.ib.client.protobuf.WshMetaDataProto;
 
@@ -985,4 +993,36 @@ public class EWrapperImpl implements EWrapper {
     //! [rerouteMarketDepthRequest]
     @Override public void rerouteMarketDepthRequestProtoBuf(RerouteMarketDepthRequestProto.RerouteMarketDepthRequest rerouteMarketDepthRequestProto) { }
     //! [rerouteMarketDepthRequest]
+
+  //! [secDefOptParameter]
+    @Override public void secDefOptParameterProtoBuf(SecDefOptParameterProto.SecDefOptParameter secDefOptParameterProto) { }
+    //! [secDefOptParameter]
+
+    //! [secDefOptParameterEnd]
+    @Override public void secDefOptParameterEndProtoBuf(SecDefOptParameterEndProto.SecDefOptParameterEnd secDefOptParameterEndProto) { }
+    //! [secDefOptParameterEnd]
+
+    //! [softDollarTiers]
+    @Override public void softDollarTiersProtoBuf(SoftDollarTiersProto.SoftDollarTiers softDollarTiersProto) { }
+    //! [softDollarTiers]
+
+    //! [familyCodes]
+    @Override public void familyCodesProtoBuf(FamilyCodesProto.FamilyCodes familyCodesProto) { }
+    //! [familyCodes]
+
+    //! [symbolSamples]
+    @Override public void symbolSamplesProtoBuf(SymbolSamplesProto.SymbolSamples symbolSamplesProto) { }
+    //! [symbolSamples]
+
+    //! [smartComponents]
+    @Override public void smartComponentsProtoBuf(SmartComponentsProto.SmartComponents smartComponentsProto) { }
+    //! [smartComponents]
+
+    //! [marketRule]
+    @Override public void marketRuleProtoBuf(MarketRuleProto.MarketRule marketRuleProto) { }
+    //! [marketRule]
+
+    //! [userInfo]
+    @Override public void userInfoProtoBuf(UserInfoProto.UserInfo userInfoProto) { }
+    //! [userInfo]    
 }

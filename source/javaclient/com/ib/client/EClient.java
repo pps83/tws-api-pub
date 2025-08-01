@@ -45,6 +45,7 @@ import com.ib.client.protobuf.ExecutionRequestProto;
 import com.ib.client.protobuf.ExerciseOptionsRequestProto;
 import com.ib.client.protobuf.FAReplaceProto;
 import com.ib.client.protobuf.FARequestProto;
+import com.ib.client.protobuf.FamilyCodesRequestProto;
 import com.ib.client.protobuf.FundamentalsDataRequestProto;
 import com.ib.client.protobuf.GlobalCancelRequestProto;
 import com.ib.client.protobuf.HeadTimestampRequestProto;
@@ -56,6 +57,8 @@ import com.ib.client.protobuf.ManagedAccountsRequestProto;
 import com.ib.client.protobuf.MarketDataRequestProto;
 import com.ib.client.protobuf.MarketDataTypeRequestProto;
 import com.ib.client.protobuf.MarketDepthRequestProto;
+import com.ib.client.protobuf.MarketRuleRequestProto;
+import com.ib.client.protobuf.MatchingSymbolsRequestProto;
 import com.ib.client.protobuf.NewsArticleRequestProto;
 import com.ib.client.protobuf.NewsBulletinsRequestProto;
 import com.ib.client.protobuf.NewsProvidersRequestProto;
@@ -68,7 +71,11 @@ import com.ib.client.protobuf.PositionsRequestProto;
 import com.ib.client.protobuf.RealTimeBarsRequestProto;
 import com.ib.client.protobuf.ScannerParametersRequestProto;
 import com.ib.client.protobuf.ScannerSubscriptionRequestProto;
+import com.ib.client.protobuf.SecDefOptParamsRequestProto;
+import com.ib.client.protobuf.SmartComponentsRequestProto;
+import com.ib.client.protobuf.SoftDollarTiersRequestProto;
 import com.ib.client.protobuf.TickByTickRequestProto;
+import com.ib.client.protobuf.UserInfoRequestProto;
 import com.ib.client.protobuf.WshEventDataRequestProto;
 import com.ib.client.protobuf.WshMetaDataRequestProto;
 
@@ -397,9 +404,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_PROTOBUF_NEWS_DATA = 209;
     protected static final int MIN_SERVER_VER_PROTOBUF_SCAN_DATA = 210;
     protected static final int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 = 211;
+    protected static final int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2 = 212;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();
@@ -464,6 +472,13 @@ public abstract class EClient {
         PROTOBUF_MSG_IDS.put(CANCEL_CALC_IMPLIED_VOLAT, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1);
         PROTOBUF_MSG_IDS.put(REQ_CALC_OPTION_PRICE, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1);
         PROTOBUF_MSG_IDS.put(CANCEL_CALC_OPTION_PRICE, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1);
+        PROTOBUF_MSG_IDS.put(REQ_SEC_DEF_OPT_PARAMS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2);
+        PROTOBUF_MSG_IDS.put(REQ_SOFT_DOLLAR_TIERS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2);
+        PROTOBUF_MSG_IDS.put(REQ_FAMILY_CODES, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2);
+        PROTOBUF_MSG_IDS.put(REQ_MATCHING_SYMBOLS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2);
+        PROTOBUF_MSG_IDS.put(REQ_SMART_COMPONENTS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2);
+        PROTOBUF_MSG_IDS.put(REQ_MARKET_RULE, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2);
+        PROTOBUF_MSG_IDS.put(REQ_USER_INFO, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2);
     }
 
     protected EReaderSignal m_signal;
@@ -4522,6 +4537,11 @@ public abstract class EClient {
     }
 
 	public synchronized void reqSecDefOptParams(int reqId, String underlyingSymbol, String futFopExchange, String underlyingSecType, int underlyingConId) {
+        if (useProtoBuf(REQ_SEC_DEF_OPT_PARAMS)) {
+            reqSecDefOptParamsProtoBuf(EClientUtils.createSecDefOptParamsRequestProto(reqId, underlyingSymbol, futFopExchange, underlyingSecType, underlyingConId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -4554,7 +4574,44 @@ public abstract class EClient {
         }
 	}
 	
+    public synchronized void reqSecDefOptParamsProtoBuf(SecDefOptParamsRequestProto.SecDefOptParamsRequest secDefOptParamsRequestProto) {
+        if (secDefOptParamsRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = secDefOptParamsRequestProto.hasReqId() ? secDefOptParamsRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req security definition option parameters msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_SEC_DEF_OPT_PARAMS + PROTOBUF_MSG_ID);
+
+            // send security definition option parameters request
+            byte[] byteArray = secDefOptParamsRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQSECDEFOPTPARAMS, e.toString());
+            close();
+        }
+    }
+
 	public synchronized void reqSoftDollarTiers(int reqId) {
+        if (useProtoBuf(REQ_SOFT_DOLLAR_TIERS)) {
+            reqSoftDollarTiersProtoBuf(EClientUtils.createSoftDollarTiersRequestProto(reqId));
+            return;
+        }
+
 		if (!isConnected()) {
 			notConnected();
 			return;
@@ -4578,6 +4635,38 @@ public abstract class EClient {
             close();
         }
 	}
+
+    public synchronized void reqSoftDollarTiersProtoBuf(SoftDollarTiersRequestProto.SoftDollarTiersRequest softDollarTiersRequestProto) {
+        if (softDollarTiersRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = softDollarTiersRequestProto.hasReqId() ? softDollarTiersRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req soft dollar tiers msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_SOFT_DOLLAR_TIERS + PROTOBUF_MSG_ID);
+
+            // send soft dollar tiers request
+            byte[] byteArray = softDollarTiersRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQSOFTDOLLARTIERS, e.toString());
+            close();
+        }
+    }
 
     public synchronized void cancelPositions() {
         if (useProtoBuf(CANCEL_POSITIONS)) {
@@ -5307,6 +5396,11 @@ public abstract class EClient {
     }	
 
     public synchronized void reqMatchingSymbols( int reqId, String pattern) {
+        if (useProtoBuf(REQ_MATCHING_SYMBOLS)) {
+            reqMatchingSymbolsProtoBuf(EClientUtils.createMatchingSymbolsRequestProto(reqId, pattern));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -5336,7 +5430,44 @@ public abstract class EClient {
         }
     }	
 
+    public synchronized void reqMatchingSymbolsProtoBuf(MatchingSymbolsRequestProto.MatchingSymbolsRequest matchingSymbolsRequestProto) {
+        if (matchingSymbolsRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = matchingSymbolsRequestProto.hasReqId() ? matchingSymbolsRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req matching symbols msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_MATCHING_SYMBOLS + PROTOBUF_MSG_ID);
+
+            // send matching symbols request
+            byte[] byteArray = matchingSymbolsRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQMATCHINGSYMBOLS, e.toString());
+            close();
+        }
+    }
+
     public synchronized void reqFamilyCodes() {
+        if (useProtoBuf(REQ_FAMILY_CODES)) {
+            reqFamilyCodesProtoBuf(EClientUtils.createFamilyCodesRequestProto());
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -5357,6 +5488,33 @@ public abstract class EClient {
         }
         catch (IOException e) {
             error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQFAMILYCODES, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void reqFamilyCodesProtoBuf(FamilyCodesRequestProto.FamilyCodesRequest familyCodesRequestProto) {
+        if (familyCodesRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send req family codes msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_FAMILY_CODES + PROTOBUF_MSG_ID);
+
+            // send family codes request
+            byte[] byteArray = familyCodesRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQFAMILYCODES, e.toString());
             close();
         }
     }
@@ -5387,6 +5545,11 @@ public abstract class EClient {
     }
     
     public synchronized void reqSmartComponents(int reqId, String bboExchange) {
+        if (useProtoBuf(REQ_SMART_COMPONENTS)) {
+            reqSmartComponentsProtoBuf(EClientUtils.createSmartComponentsRequestProto(reqId, bboExchange));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -5411,6 +5574,38 @@ public abstract class EClient {
             error(reqId, e.error(), e.text());
         }
         catch (IOException e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQSMARTCOMPONENTS, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void reqSmartComponentsProtoBuf(SmartComponentsRequestProto.SmartComponentsRequest smartComponentsRequestProto) {
+        if (smartComponentsRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = smartComponentsRequestProto.hasReqId() ? smartComponentsRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req smart components msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_SMART_COMPONENTS + PROTOBUF_MSG_ID);
+
+            // send smart components request
+            byte[] byteArray = smartComponentsRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(EClientException e) {
+            error(reqId, e.error(), e.text());
+        }
+        catch(Exception e) {
             error(reqId, EClientErrors.FAIL_SEND_REQSMARTCOMPONENTS, e.toString());
             close();
         }
@@ -5760,6 +5955,11 @@ public abstract class EClient {
     }
 
     public synchronized void reqMarketRule( int marketRuleId) {
+        if (useProtoBuf(REQ_MARKET_RULE)) {
+            reqMarketRuleProtoBuf(EClientUtils.createMarketRuleRequestProto(marketRuleId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -5786,7 +5986,34 @@ public abstract class EClient {
             close();
         }
     }
-    
+
+    public synchronized void reqMarketRuleProtoBuf(MarketRuleRequestProto.MarketRuleRequest marketRuleRequestProto) {
+        if (marketRuleRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send req market rule msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_MARKET_RULE + PROTOBUF_MSG_ID);
+
+            // send market rule request
+            byte[] byteArray = marketRuleRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQMARKETRULE, e.toString());
+            close();
+        }
+    }
+
     public synchronized void reqPnL(int reqId, String account, String modelCode) {
         if (useProtoBuf(REQ_PNL)) {
             reqPnLProtoBuf(EClientUtils.createPnLRequestProto(reqId, account, modelCode));
@@ -6610,6 +6837,10 @@ public abstract class EClient {
     }
 
     public synchronized void reqUserInfo(int reqId) {
+        if (useProtoBuf(REQ_USER_INFO)) {
+            reqUserInfoProtoBuf(EClientUtils.createUserInfoRequestProto(reqId));
+            return;
+        }
 
         // not connected?
         if( !isConnected()) {
@@ -6635,7 +6866,36 @@ public abstract class EClient {
             close();
         }
     }    
-    
+
+    public synchronized void reqUserInfoProtoBuf(UserInfoRequestProto.UserInfoRequest userInfoRequestProto) {
+        if (userInfoRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = userInfoRequestProto.hasReqId() ? userInfoRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send req user info msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_USER_INFO + PROTOBUF_MSG_ID);
+
+            // send user info request
+            byte[] byteArray = userInfoRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_REQ_USER_INFO, e.toString());
+            close();
+        }
+    }
+
     public synchronized void reqCurrentTimeInMillis() {
         // not connected?
         if( !isConnected()) {

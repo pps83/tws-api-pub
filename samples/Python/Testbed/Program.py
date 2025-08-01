@@ -104,6 +104,14 @@ from ibapi.protobuf.CommissionAndFeesReport_pb2 import CommissionAndFeesReport a
 from ibapi.protobuf.HistoricalSchedule_pb2 import HistoricalSchedule as HistoricalScheduleProto
 from ibapi.protobuf.RerouteMarketDataRequest_pb2 import RerouteMarketDataRequest as RerouteMarketDataRequestProto
 from ibapi.protobuf.RerouteMarketDepthRequest_pb2 import RerouteMarketDepthRequest as RerouteMarketDepthRequestProto
+from ibapi.protobuf.SecDefOptParameter_pb2 import SecDefOptParameter as SecDefOptParameterProto
+from ibapi.protobuf.SecDefOptParameterEnd_pb2 import SecDefOptParameterEnd as SecDefOptParameterEndProto
+from ibapi.protobuf.SoftDollarTiers_pb2 import SoftDollarTiers as SoftDollarTiersProto
+from ibapi.protobuf.FamilyCodes_pb2 import FamilyCodes as FamilyCodesProto
+from ibapi.protobuf.SymbolSamples_pb2 import SymbolSamples as SymbolSamplesProto
+from ibapi.protobuf.SmartComponents_pb2 import SmartComponents as SmartComponentsProto
+from ibapi.protobuf.MarketRule_pb2 import MarketRule as MarketRuleProto
+from ibapi.protobuf.UserInfo_pb2 import UserInfo as UserInfoProto
 
 def SetupLogger():
     if not os.path.exists("log"):
@@ -1360,7 +1368,7 @@ class TestApp(TestWrapper, TestClient):
             for derivSecType in contractDescription.derivativeSecTypes:
                 derivSecTypes += " "
                 derivSecTypes += derivSecType
-            print("Contract: conId:%s, symbol:%s, secType:%s primExchange:%s, "
+            print("Contract: conId:%s, symbol:%s, secType:%s, primExchange:%s, "
                   "currency:%s, derivativeSecTypes:%s, description:%s, issuerId:%s" % (
                 contractDescription.contract.conId,
                 contractDescription.contract.symbol,
@@ -1440,9 +1448,9 @@ class TestApp(TestWrapper, TestClient):
     # ! [smartcomponents]
     def smartComponents(self, reqId:int, smartComponentMap:SmartComponentMap):
         super().smartComponents(reqId, smartComponentMap)
-        print("SmartComponents:")
-        for smartComponent in smartComponentMap:
-            print("SmartComponent.", smartComponent)
+        print(f"SmartComponents - ReqId: {reqId}")
+        for bitNumber, (exchange, exchangeLetter) in smartComponentMap.items():
+            print(f"  BitNumber: {bitNumber}, Exchange: '{exchange}', ExchangeLetter: '{exchangeLetter}'")
     # ! [smartcomponents]
 
     @iswrapper
@@ -2652,6 +2660,62 @@ class TestApp(TestWrapper, TestClient):
         super().rerouteMarketDepthRequestProtoBuf(rerouteMarketDepthRequestProto)
         print("RerouteMarketDepthRequestProtoBuf")
     # ! [reroutemarketdepthrequest_protobuf]
+
+    # ! [secdefoptparameter_protobuf]
+    @iswrapper
+    def secDefOptParameterProtoBuf(self, secDefOptParameterProto: SecDefOptParameterProto):
+        super().secDefOptParameterProtoBuf(secDefOptParameterProto)
+        print("SecDefOptParameterProtoBuf")
+    # ! [secdefoptparameter_protobuf]
+
+    # ! [secdefoptparameterend_protobuf]
+    @iswrapper
+    def secDefOptParameterEndProtoBuf(self, secDefOptParameterEndProto: SecDefOptParameterEndProto):
+        super().secDefOptParameterEndProtoBuf(secDefOptParameterEndProto)
+        print("SecDefOptParameterEndProtoBuf")
+    # ! [secdefoptparameterend_protobuf]
+
+    # ! [softdollartiers_protobuf]
+    @iswrapper
+    def softDollarTiersProtoBuf(self, softDollarTiersProto: SoftDollarTiersProto):
+        super().softDollarTiersProtoBuf(softDollarTiersProto)
+        print("SoftDollarTiersProtoBuf")
+    # ! [softdollartiers_protobuf]
+
+    # ! [familycodes_protobuf]
+    @iswrapper
+    def familyCodesProtoBuf(self, familyCodesProto: FamilyCodesProto):
+        super().familyCodesProtoBuf(familyCodesProto)
+        print("FamilyCodesProtoBuf")
+    # ! [familycodes_protobuf]
+
+    # ! [symbolsamples_protobuf]
+    @iswrapper
+    def symbolSamplesProtoBuf(self, symbolSamplesProto: SymbolSamplesProto):
+        super().symbolSamplesProtoBuf(symbolSamplesProto)
+        print("SymbolSamplesProtoBuf")
+    # ! [symbolsamples_protobuf]
+
+    # ! [smartcomponents_protobuf]
+    @iswrapper
+    def smartComponentsProtoBuf(self, smartComponentsProto: SmartComponentsProto):
+        super().smartComponentsProtoBuf(smartComponentsProto)
+        print("SmartComponentsProtoBuf")
+    # ! [smartcomponents_protobuf]
+
+    # ! [marketrule_protobuf]
+    @iswrapper
+    def marketRuleProtoBuf(self, marketRuleProto: MarketRuleProto):
+        super().marketRuleProtoBuf(marketRuleProto)
+        print("MarketRuleProtoBuf")
+    # ! [marketrule_protobuf]
+
+    # ! [userinfo_protobuf]
+    @iswrapper
+    def userInfoProtoBuf(self, userInfoProto: UserInfoProto):
+        super().userInfoProtoBuf(userInfoProto)
+        print("UserInfoProtoBuf")
+    # ! [userinfo_protobuf]
 
 def main():
     SetupLogger()

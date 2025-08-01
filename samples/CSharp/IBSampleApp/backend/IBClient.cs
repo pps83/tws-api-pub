@@ -1529,5 +1529,69 @@ namespace IBSampleApp
                 sc.Post(t => tmp(rerouteMarketDepthRequestProto), null);
         }
 
+        public event Action<IBApi.protobuf.SecDefOptParameter> SecDefOptParameterProtoBuf;
+        void EWrapper.secDefOptParameterProtoBuf(IBApi.protobuf.SecDefOptParameter secDefOptParameterProto)
+        {
+            var tmp = SecDefOptParameterProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(secDefOptParameterProto), null);
+        }
+
+        public event Action<IBApi.protobuf.SecDefOptParameterEnd> SecDefOptParameterEndProtoBuf;
+        void EWrapper.secDefOptParameterEndProtoBuf(IBApi.protobuf.SecDefOptParameterEnd secDefOptParameterEndProto)
+        {
+            var tmp = SecDefOptParameterEndProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(secDefOptParameterEndProto), null);
+        }
+
+        public event Action<IBApi.protobuf.SoftDollarTiers> SoftDollarTiersProtoBuf;
+        void EWrapper.softDollarTiersProtoBuf(IBApi.protobuf.SoftDollarTiers softDollarTiersProto)
+        {
+            var tmp = SoftDollarTiersProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(softDollarTiersProto), null);
+        }
+
+        public event Action<IBApi.protobuf.FamilyCodes> FamilyCodesProtoBuf;
+        void EWrapper.familyCodesProtoBuf(IBApi.protobuf.FamilyCodes familyCodesProto)
+        {
+            var tmp = FamilyCodesProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(familyCodesProto), null);
+        }
+
+        public event Action<IBApi.protobuf.SymbolSamples> SymbolSamplesProtoBuf;
+        void EWrapper.symbolSamplesProtoBuf(IBApi.protobuf.SymbolSamples symbolSamplesProto)
+        {
+            var tmp = SymbolSamplesProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(symbolSamplesProto), null);
+        }
+
+        public event Action<IBApi.protobuf.SmartComponents> SmartComponentsProtoBuf;
+        void EWrapper.smartComponentsProtoBuf(IBApi.protobuf.SmartComponents smartComponentsProto)
+        {
+            var tmp = SmartComponentsProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(smartComponentsProto), null);
+        }
+
+        public event Action<IBApi.protobuf.MarketRule> MarketRuleProtoBuf;
+        void EWrapper.marketRuleProtoBuf(IBApi.protobuf.MarketRule marketRuleProto)
+        {
+            var tmp = MarketRuleProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(marketRuleProto), null);
+        }
+
+        public event Action<IBApi.protobuf.UserInfo> UserInfoProtoBuf;
+        void EWrapper.userInfoProtoBuf(IBApi.protobuf.UserInfo userInfoProto)
+        {
+            var tmp = UserInfoProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(userInfoProto), null);
+        }
+
     }
 }

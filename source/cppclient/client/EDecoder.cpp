@@ -2424,10 +2424,57 @@ const char* EDecoder::processSecurityDefinitionOptionalParameterMsg(const char* 
 	return ptr;
 }
 
+const char* EDecoder::processSecurityDefinitionOptionParameterMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::SecDefOptParameter secDefOptParameterProto;
+	secDefOptParameterProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->secDefOptParameterProtoBuf(secDefOptParameterProto);
+#endif
+
+	int reqId = secDefOptParameterProto.has_reqid() ? secDefOptParameterProto.reqid() : NO_VALID_ID;
+	std::string exchange = secDefOptParameterProto.has_exchange() ? secDefOptParameterProto.exchange() : "";
+	int underlyingConId = secDefOptParameterProto.has_underlyingconid() ? secDefOptParameterProto.underlyingconid() : 0;
+	std::string tradingClass = secDefOptParameterProto.has_tradingclass() ? secDefOptParameterProto.tradingclass() : "";
+	std::string multiplier = secDefOptParameterProto.has_multiplier() ? secDefOptParameterProto.multiplier() : "";
+
+	std::set<std::string> expirations;
+	std::set<double> strikes;
+
+	for (int i = 0; i < secDefOptParameterProto.expirations_size(); i++) {
+		expirations.insert(secDefOptParameterProto.expirations(i));
+	}
+
+	for (int i = 0; i < secDefOptParameterProto.strikes_size(); i++) {
+		strikes.insert(secDefOptParameterProto.strikes(i));
+	}
+
+	m_pEWrapper->securityDefinitionOptionalParameter(reqId, exchange, underlyingConId, tradingClass, multiplier, expirations, strikes);
+
+	return ptr;
+}
+
 const char* EDecoder::processSecurityDefinitionOptionalParameterEndMsg(const char* ptr, const char* endPtr) {
 	int reqId;
 
 	DECODE_FIELD(reqId);
+
+	m_pEWrapper->securityDefinitionOptionalParameterEnd(reqId);
+
+	return ptr;
+}
+
+const char* EDecoder::processSecurityDefinitionOptionParameterEndMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::SecDefOptParameterEnd secDefOptParameterEndProto;
+	secDefOptParameterEndProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->secDefOptParameterEndProtoBuf(secDefOptParameterEndProto);
+#endif
+
+	int reqId = secDefOptParameterEndProto.has_reqid() ? secDefOptParameterEndProto.reqid() : NO_VALID_ID;
 
 	m_pEWrapper->securityDefinitionOptionalParameterEnd(reqId);
 
@@ -2459,6 +2506,28 @@ const char* EDecoder::processSoftDollarTiersMsg(const char* ptr, const char* end
 	return ptr;
 }
 
+const char* EDecoder::processSoftDollarTiersMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::SoftDollarTiers softDollarTiersProto;
+	softDollarTiersProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->softDollarTiersProtoBuf(softDollarTiersProto);
+#endif
+
+	int reqId = softDollarTiersProto.has_reqid() ? softDollarTiersProto.reqid() : NO_VALID_ID;
+
+	std::vector<SoftDollarTier> tiers;
+	for (int i = 0; i < softDollarTiersProto.softdollartiers_size(); i++) {
+		protobuf::SoftDollarTier softDollarTierProto = softDollarTiersProto.softdollartiers(i);
+		tiers.push_back(EDecoderUtils::decodeSoftDollarTier(softDollarTierProto));
+	}
+
+	m_pEWrapper->softDollarTiers(reqId, tiers);
+
+	return ptr;
+}
+
 const char* EDecoder::processFamilyCodesMsg(const char* ptr, const char* endPtr) 
 {
 	typedef std::vector<FamilyCode> FamilyCodeList;
@@ -2472,6 +2541,28 @@ const char* EDecoder::processFamilyCodesMsg(const char* ptr, const char* endPtr)
 			DECODE_FIELD( familyCodes[i].accountID);
 			DECODE_FIELD( familyCodes[i].familyCodeStr);
 		}
+	}
+
+	m_pEWrapper->familyCodes(familyCodes);
+
+	return ptr;
+}
+
+const char* EDecoder::processFamilyCodesMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::FamilyCodes familyCodesProto;
+	familyCodesProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->familyCodesProtoBuf(familyCodesProto);
+#endif
+
+	typedef std::vector<FamilyCode> FamilyCodeList;
+	FamilyCodeList familyCodes;
+
+	for (int i = 0; i < familyCodesProto.familycodes_size(); i++) {
+		protobuf::FamilyCode familyCodeProto = familyCodesProto.familycodes(i);
+		familyCodes.push_back(EDecoderUtils::decodeFamilyCode(familyCodeProto));
 	}
 
 	m_pEWrapper->familyCodes(familyCodes);
@@ -2513,6 +2604,44 @@ const char* EDecoder::processSymbolSamplesMsg(const char* ptr, const char* endPt
 				DECODE_FIELD( contract.issuerId);
 			}
 		}
+	}
+
+	m_pEWrapper->symbolSamples(reqId, contractDescriptions);
+
+	return ptr;
+}
+
+const char* EDecoder::processSymbolSamplesMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::SymbolSamples symbolSamplesProto;
+	symbolSamplesProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->symbolSamplesProtoBuf(symbolSamplesProto);
+#endif
+
+	int reqId = symbolSamplesProto.has_reqid() ? symbolSamplesProto.reqid() : NO_VALID_ID;
+
+	typedef std::vector<ContractDescription> ContractDescriptionList;
+	ContractDescriptionList contractDescriptions;
+
+	for (int i = 0; i < symbolSamplesProto.contractdescriptions_size(); i++) {
+		const auto& desc = symbolSamplesProto.contractdescriptions(i);
+		Contract contract;
+
+		if (desc.has_contract()) {
+			contract = EDecoderUtils::decodeContract(desc.contract());
+		}
+
+		ContractDescription::DerivativeSecTypesList derivativeSecTypes;
+		for (int j = 0; j < desc.derivativesectypes_size(); j++) {
+			derivativeSecTypes.push_back(desc.derivativesectypes(j));
+		}
+		ContractDescription contractDescription;
+		contractDescription.contract = contract;
+		contractDescription.derivativeSecTypes = derivativeSecTypes;
+
+		contractDescriptions.push_back(contractDescription);
 	}
 
 	m_pEWrapper->symbolSamples(reqId, contractDescriptions);
@@ -2762,6 +2891,29 @@ const char* EDecoder::processMarketRuleMsg(const char* ptr, const char* endPtr)
 	return ptr;
 }
 
+const char* EDecoder::processMarketRuleMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::MarketRule marketRuleProto;
+	marketRuleProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->marketRuleProtoBuf(marketRuleProto);
+#endif
+
+	int marketRuleId = marketRuleProto.has_marketruleid() ? marketRuleProto.marketruleid() : 0;
+
+	std::vector<PriceIncrement> priceIncrements;
+
+	for (int i = 0; i < marketRuleProto.priceincrements_size(); i++) {
+		protobuf::PriceIncrement priceIncrement = marketRuleProto.priceincrements(i);
+		priceIncrements.push_back(EDecoderUtils::decodePriceIncrement(priceIncrement));
+	}
+
+	m_pEWrapper->marketRule(marketRuleId, priceIncrements);
+
+	return ptr;
+}
+
 int EDecoder::processConnectAck(const char*& beginPtr, const char* endPtr)
 {
 	// process a connect Ack message from the buffer;
@@ -2819,6 +2971,23 @@ const char* EDecoder::processSmartComponentsMsg(const char* ptr, const char* end
 
 	m_pEWrapper->smartComponents(reqId, theMap);
 	
+	return ptr;
+}
+
+const char* EDecoder::processSmartComponentsMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::SmartComponents smartComponentsProto;
+	smartComponentsProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->smartComponentsProtoBuf(smartComponentsProto);
+#endif
+
+	int reqId = smartComponentsProto.has_reqid() ? smartComponentsProto.reqid() : NO_VALID_ID;
+	SmartComponentsMap theMap = EDecoderUtils::decodeSmartComponents(smartComponentsProto);
+
+	m_pEWrapper->smartComponents(reqId, theMap);
+
 	return ptr;
 }
 
@@ -3663,6 +3832,23 @@ const char* EDecoder::processUserInfo(const char* ptr, const char* endPtr) {
     return ptr;
 }
 
+const char* EDecoder::processUserInfoMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::UserInfo userInfoProto;
+	userInfoProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->userInfoProtoBuf(userInfoProto);
+#endif
+
+	int reqId = userInfoProto.has_reqid() ? userInfoProto.reqid() : NO_VALID_ID;
+	std::string whiteBrandingId = userInfoProto.has_whitebrandingid() ? userInfoProto.whitebrandingid() : "";
+
+	m_pEWrapper->userInfo(reqId, whiteBrandingId);
+
+	return ptr;
+}
+
 const char* EDecoder::processCurrentTimeInMillisMsg(const char* ptr, const char* endPtr) {
 	time_t timeInMillis;
 
@@ -3956,6 +4142,38 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 
 			case REROUTE_MKT_DEPTH_REQ:
 				ptr = processRerouteMktDepthReqMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case SECURITY_DEFINITION_OPTION_PARAMETER:
+				ptr = processSecurityDefinitionOptionParameterMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case SECURITY_DEFINITION_OPTION_PARAMETER_END:
+				ptr = processSecurityDefinitionOptionParameterEndMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case SOFT_DOLLAR_TIERS:
+				ptr = processSoftDollarTiersMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case FAMILY_CODES:
+				ptr = processFamilyCodesMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case SYMBOL_SAMPLES:
+				ptr = processSymbolSamplesMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case SMART_COMPONENTS:
+				ptr = processSmartComponentsMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case MARKET_RULE:
+				ptr = processMarketRuleMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case USER_INFO:
+				ptr = processUserInfoMsgProtoBuf(ptr, endPtr);
 				break;
 
 			default:

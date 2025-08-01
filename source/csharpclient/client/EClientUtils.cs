@@ -1078,5 +1078,59 @@ namespace IBApi
             if (Util.IsValidValue(reqId)) cancelCalculateOptionPriceProto.ReqId = reqId;
             return cancelCalculateOptionPriceProto;
         }
+
+        public static protobuf.SecDefOptParamsRequest createSecDefOptParamsRequestProto(int reqId, string underlyingSymbol, string futFopExchange, string underlyingSecType, int underlyingConId)
+        {
+            protobuf.SecDefOptParamsRequest secDefOptParamsRequestProto = new protobuf.SecDefOptParamsRequest();
+            if (Util.IsValidValue(reqId)) secDefOptParamsRequestProto.ReqId = reqId;
+            if (!Util.StringIsEmpty(underlyingSymbol)) secDefOptParamsRequestProto.UnderlyingSymbol = underlyingSymbol;
+            if (!Util.StringIsEmpty(futFopExchange)) secDefOptParamsRequestProto.FutFopExchange = futFopExchange;
+            if (!Util.StringIsEmpty(underlyingSecType)) secDefOptParamsRequestProto.UnderlyingSecType = underlyingSecType;
+            if (Util.IsValidValue(underlyingConId)) secDefOptParamsRequestProto.UnderlyingConId = underlyingConId;
+            return secDefOptParamsRequestProto;
+        }
+
+        public static protobuf.SoftDollarTiersRequest createSoftDollarTiersRequestProto(int reqId)
+        {
+            protobuf.SoftDollarTiersRequest softDollarTiersRequestProto = new protobuf.SoftDollarTiersRequest();
+            if (Util.IsValidValue(reqId)) softDollarTiersRequestProto.ReqId = reqId;
+            return softDollarTiersRequestProto;
+        }
+
+        public static protobuf.FamilyCodesRequest createFamilyCodesRequestProto()
+        {
+            protobuf.FamilyCodesRequest familyCodesRequestProto = new protobuf.FamilyCodesRequest();
+            return familyCodesRequestProto;
+        }
+
+        public static protobuf.MatchingSymbolsRequest createMatchingSymbolsRequestProto(int reqId, string pattern)
+        {
+            protobuf.MatchingSymbolsRequest matchingSymbolsRequestProto = new protobuf.MatchingSymbolsRequest();
+            if (Util.IsValidValue(reqId)) matchingSymbolsRequestProto.ReqId = reqId;
+            if (!Util.StringIsEmpty(pattern)) matchingSymbolsRequestProto.Pattern = pattern;
+            return matchingSymbolsRequestProto;
+        }
+
+        public static protobuf.SmartComponentsRequest createSmartComponentsRequestProto(int reqId, string bboExchange)
+        {
+            protobuf.SmartComponentsRequest smartComponentsRequestProto = new protobuf.SmartComponentsRequest();
+            if (Util.IsValidValue(reqId)) smartComponentsRequestProto.ReqId = reqId;
+            if (!Util.StringIsEmpty(bboExchange)) smartComponentsRequestProto.BboExchange = bboExchange;
+            return smartComponentsRequestProto;
+        }
+
+        public static protobuf.MarketRuleRequest createMarketRuleRequestProto(int marketRuleId)
+        {
+            protobuf.MarketRuleRequest marketRuleRequestProto = new protobuf.MarketRuleRequest();
+            if (Util.IsValidValue(marketRuleId)) marketRuleRequestProto.MarketRuleId = marketRuleId;
+            return marketRuleRequestProto;
+        }
+
+        public static protobuf.UserInfoRequest createUserInfoRequestProto(int reqId)
+        {
+            protobuf.UserInfoRequest userInfoRequestProto = new protobuf.UserInfoRequest();
+            if (Util.IsValidValue(reqId)) userInfoRequestProto.ReqId = reqId;
+            return userInfoRequestProto;
+        }
     }
 }

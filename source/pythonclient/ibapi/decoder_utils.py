@@ -15,7 +15,7 @@ from ibapi.ineligibility_reason import IneligibilityReason
 from ibapi.utils import floatMaxString, getEnumTypeFromString, decimalMaxString, isValidIntValue
 from ibapi.contract import FundDistributionPolicyIndicator
 from ibapi.contract import FundAssetType
-from ibapi.common import BarData, HistogramData, TickAttribBidAsk, TickAttribLast, HistoricalTick, HistoricalTickBidAsk, HistoricalTickLast
+from ibapi.common import BarData, HistogramData, TickAttribBidAsk, TickAttribLast, HistoricalTick, HistoricalTickBidAsk, HistoricalTickLast, FamilyCode, PriceIncrement, SmartComponent, SmartComponentMap
 
 from ibapi.protobuf.Contract_pb2 import Contract as ContractProto
 from ibapi.protobuf.DeltaNeutralContract_pb2 import DeltaNeutralContract as DeltaNeutralContractProto
@@ -31,6 +31,10 @@ from ibapi.protobuf.HistoricalTickBidAsk_pb2 import HistoricalTickBidAsk as Hist
 from ibapi.protobuf.HistoricalTickLast_pb2 import HistoricalTickLast as HistoricalTickLastProto
 from ibapi.protobuf.HistogramDataEntry_pb2 import HistogramDataEntry as HistogramDataEntryProto
 from ibapi.protobuf.HistoricalDataBar_pb2 import HistoricalDataBar as HistoricalDataBarProto
+from ibapi.protobuf.FamilyCode_pb2 import FamilyCode as FamilyCodeProto
+from ibapi.protobuf.SmartComponents_pb2 import SmartComponents as SmartComponentsProto
+from ibapi.protobuf.SmartComponent_pb2 import SmartComponent as SmartComponentProto
+from ibapi.protobuf.PriceIncrement_pb2 import PriceIncrement as PriceIncrementProto
 
 @staticmethod
 def decodeContract(contractProto: ContractProto) -> Contract:
@@ -55,7 +59,9 @@ def decodeContract(contractProto: ContractProto) -> Contract:
     if deltaNeutralContract is not None: contract.deltaNeutralContract = deltaNeutralContract
 
     if contractProto.HasField('lastTradeDate'): contract.lastTradeDate = contractProto.lastTradeDate
-    if contractProto.HasField('primaryExch'): contract.primaryExch = contractProto.primaryExch
+    if contractProto.HasField('primaryExch'): contract.primaryExchange = contractProto.primaryExch
+    if contractProto.HasField('issuerId'): contract.issuerId = contractProto.issuerId
+    if contractProto.HasField('description'): contract.description = contractProto.description
 
     return contract
 
@@ -363,15 +369,21 @@ def createPercentChangeCondition(orderConditionProto: OrderConditionProto) -> Pe
 
 @staticmethod
 def decodeSoftDollarTier(orderProto: OrderProto) -> SoftDollarTier:
+    softDollarTierProto = None
+    if orderProto.softDollarTier is not None: softDollarTierProto = orderProto.softDollarTier
+    return decodeSoftDollarTier(softDollarTierProto) if softDollarTierProto is not None else None
+
+@staticmethod
+def decodeSoftDollarTier(softDollarTierProto: SoftDollarTierProto) -> SoftDollarTier:
     name = ""
     value = ""
     displayName = ""
-    softDollarTierProto = SoftDollarTierProto()
-    if orderProto.softDollarTier is not None: softDollarTierProto = orderProto.softDollarTier
-    if softDollarTierProto.HasField('name'): name = softDollarTierProto.name
-    if softDollarTierProto.HasField('value'): value = softDollarTierProto.value
-    if softDollarTierProto.HasField('displayName'): displayName = softDollarTierProto.displayName
-    softDollarTier = SoftDollarTier(name, value, displayName)
+    softDollarTier = None
+    if softDollarTierProto is not None: 
+        if softDollarTierProto.HasField('name'): name = softDollarTierProto.name
+        if softDollarTierProto.HasField('value'): value = softDollarTierProto.value
+        if softDollarTierProto.HasField('displayName'): displayName = softDollarTierProto.displayName
+        softDollarTier = SoftDollarTier(name, value, displayName)
 
     return softDollarTier
 
@@ -614,3 +626,28 @@ def decodeHistoricalDataBar(historicalDataBarProto: HistoricalDataBarProto) -> B
     if historicalDataBarProto.HasField('WAP'): bar.wap = Decimal(historicalDataBarProto.WAP)
     if historicalDataBarProto.HasField('barCount'): bar.barCount = historicalDataBarProto.barCount
     return bar
+
+@staticmethod
+def decodeFamilyCode(familyCodeProto: FamilyCodeProto) -> FamilyCode:
+    familyCode = FamilyCode()
+    if familyCodeProto and familyCodeProto.HasField('accountId'): familyCode.accountID = familyCodeProto.accountId
+    if familyCodeProto and familyCodeProto.HasField('familyCode'): familyCode.familyCodeStr = familyCodeProto.familyCode
+    return familyCode
+
+@staticmethod
+def decodeSmartComponents(smartComponentsProto: SmartComponentsProto) -> SmartComponentMap:
+    smartComponentMap = {}
+    if smartComponentsProto and smartComponentsProto.smartComponents:
+        for smartComponentProto in smartComponentsProto.smartComponents:
+            bitNumber = smartComponentProto.bitNumber if smartComponentProto.HasField('bitNumber') else 0
+            exchange = smartComponentProto.exchange if smartComponentProto.HasField('exchange') else ""
+            exchangeLetter = smartComponentProto.exchangeLetter if smartComponentProto.HasField('exchangeLetter') else " "
+            smartComponentMap[bitNumber] = (exchange, exchangeLetter)
+    return smartComponentMap
+
+@staticmethod
+def decodePriceIncrement(priceIncrementProto: PriceIncrementProto) -> PriceIncrement:
+    priceIncrement = PriceIncrement()
+    if priceIncrementProto and priceIncrementProto.HasField('lowEdge'): priceIncrement.lowEdge = priceIncrementProto.lowEdge
+    if priceIncrementProto and priceIncrementProto.HasField('increment'): priceIncrement.increment = priceIncrementProto.increment
+    return priceIncrement

@@ -47,6 +47,7 @@ import com.ib.client.protobuf.ExecutionRequestProto;
 import com.ib.client.protobuf.ExerciseOptionsRequestProto;
 import com.ib.client.protobuf.FAReplaceProto;
 import com.ib.client.protobuf.FARequestProto;
+import com.ib.client.protobuf.FamilyCodesRequestProto;
 import com.ib.client.protobuf.FundamentalsDataRequestProto;
 import com.ib.client.protobuf.GlobalCancelRequestProto;
 import com.ib.client.protobuf.HeadTimestampRequestProto;
@@ -58,6 +59,8 @@ import com.ib.client.protobuf.ManagedAccountsRequestProto;
 import com.ib.client.protobuf.MarketDataRequestProto;
 import com.ib.client.protobuf.MarketDataTypeRequestProto;
 import com.ib.client.protobuf.MarketDepthRequestProto;
+import com.ib.client.protobuf.MarketRuleRequestProto;
+import com.ib.client.protobuf.MatchingSymbolsRequestProto;
 import com.ib.client.protobuf.NewsArticleRequestProto;
 import com.ib.client.protobuf.NewsBulletinsRequestProto;
 import com.ib.client.protobuf.NewsProvidersRequestProto;
@@ -74,8 +77,12 @@ import com.ib.client.protobuf.RealTimeBarsRequestProto;
 import com.ib.client.protobuf.ScannerParametersRequestProto;
 import com.ib.client.protobuf.ScannerSubscriptionProto;
 import com.ib.client.protobuf.ScannerSubscriptionRequestProto;
+import com.ib.client.protobuf.SecDefOptParamsRequestProto;
+import com.ib.client.protobuf.SmartComponentsRequestProto;
 import com.ib.client.protobuf.SoftDollarTierProto;
+import com.ib.client.protobuf.SoftDollarTiersRequestProto;
 import com.ib.client.protobuf.TickByTickRequestProto;
+import com.ib.client.protobuf.UserInfoRequestProto;
 import com.ib.client.protobuf.WshEventDataRequestProto;
 import com.ib.client.protobuf.WshMetaDataRequestProto;
 
@@ -1042,6 +1049,53 @@ public class EClientUtils {
         CancelCalculateOptionPriceProto.CancelCalculateOptionPrice.Builder cancelCalculateOptionPriceBuilder = CancelCalculateOptionPriceProto.CancelCalculateOptionPrice.newBuilder();
         if (Util.isValidValue(reqId)) cancelCalculateOptionPriceBuilder.setReqId(reqId);
         return cancelCalculateOptionPriceBuilder.build();
+    }
+
+    public static SecDefOptParamsRequestProto.SecDefOptParamsRequest createSecDefOptParamsRequestProto(int reqId, String underlyingSymbol, String futFopExchange, String underlyingSecType, int underlyingConId) {
+        SecDefOptParamsRequestProto.SecDefOptParamsRequest.Builder secDefOptParamsRequestBuilder = SecDefOptParamsRequestProto.SecDefOptParamsRequest.newBuilder();
+        if (Util.isValidValue(reqId)) secDefOptParamsRequestBuilder.setReqId(reqId);
+        if (!Util.StringIsEmpty(underlyingSymbol)) secDefOptParamsRequestBuilder.setUnderlyingSymbol(underlyingSymbol);
+        if (!Util.StringIsEmpty(futFopExchange)) secDefOptParamsRequestBuilder.setFutFopExchange(futFopExchange);
+        if (!Util.StringIsEmpty(underlyingSecType)) secDefOptParamsRequestBuilder.setUnderlyingSecType(underlyingSecType);
+        if (Util.isValidValue(underlyingConId)) secDefOptParamsRequestBuilder.setUnderlyingConId(underlyingConId);
+        return secDefOptParamsRequestBuilder.build();
+    }
+
+    public static SoftDollarTiersRequestProto.SoftDollarTiersRequest createSoftDollarTiersRequestProto(int reqId) {
+        SoftDollarTiersRequestProto.SoftDollarTiersRequest.Builder softDollarTiersRequestBuilder = SoftDollarTiersRequestProto.SoftDollarTiersRequest.newBuilder();
+        if (Util.isValidValue(reqId)) softDollarTiersRequestBuilder.setReqId(reqId);
+        return softDollarTiersRequestBuilder.build();
+    }
+
+    public static FamilyCodesRequestProto.FamilyCodesRequest createFamilyCodesRequestProto() {
+        FamilyCodesRequestProto.FamilyCodesRequest.Builder familyCodesRequestBuilder = FamilyCodesRequestProto.FamilyCodesRequest.newBuilder();
+        return familyCodesRequestBuilder.build();
+    }
+
+    public static MatchingSymbolsRequestProto.MatchingSymbolsRequest createMatchingSymbolsRequestProto(int reqId, String pattern) {
+        MatchingSymbolsRequestProto.MatchingSymbolsRequest.Builder matchingSymbolsRequestBuilder = MatchingSymbolsRequestProto.MatchingSymbolsRequest.newBuilder();
+        if (Util.isValidValue(reqId)) matchingSymbolsRequestBuilder.setReqId(reqId);
+        if (!Util.StringIsEmpty(pattern)) matchingSymbolsRequestBuilder.setPattern(pattern);
+        return matchingSymbolsRequestBuilder.build();
+    }
+
+    public static SmartComponentsRequestProto.SmartComponentsRequest createSmartComponentsRequestProto(int reqId, String bboExchange) {
+        SmartComponentsRequestProto.SmartComponentsRequest.Builder smartComponentsRequestBuilder = SmartComponentsRequestProto.SmartComponentsRequest.newBuilder();
+        if (Util.isValidValue(reqId)) smartComponentsRequestBuilder.setReqId(reqId);
+        if (!Util.StringIsEmpty(bboExchange)) smartComponentsRequestBuilder.setBboExchange(bboExchange);
+        return smartComponentsRequestBuilder.build();
+    }
+
+    public static MarketRuleRequestProto.MarketRuleRequest createMarketRuleRequestProto(int marketRuleId) {
+        MarketRuleRequestProto.MarketRuleRequest.Builder marketRuleRequestBuilder = MarketRuleRequestProto.MarketRuleRequest.newBuilder();
+        if (Util.isValidValue(marketRuleId)) marketRuleRequestBuilder.setMarketRuleId(marketRuleId);
+        return marketRuleRequestBuilder.build();
+    }
+
+    public static UserInfoRequestProto.UserInfoRequest createUserInfoRequestProto(int reqId) {
+        UserInfoRequestProto.UserInfoRequest.Builder userInfoRequestBuilder = UserInfoRequestProto.UserInfoRequest.newBuilder();
+        if (Util.isValidValue(reqId)) userInfoRequestBuilder.setReqId(reqId);
+        return userInfoRequestBuilder.build();
     }
 
 }

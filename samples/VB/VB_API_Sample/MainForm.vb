@@ -3003,7 +3003,7 @@ Friend Class MainForm
     ' Security Definition Option Parameter
     '--------------------------------------------------------------------------------
     Private Sub Api_SecurityDefinitionOptionParameter(sender As Object, e As SecurityDefinitionOptionParameterEventArgs) Handles m_apiEvents.SecurityDefinitionOptionParameter
-        Dim displayString = String.Format("reqId: {0}, exchange {1}, underlyingConId: {2}, tradingClass: {3}, multiplier: {4}, expirations: {5}, strikes: {6}",
+        Dim displayString = String.Format("SecDefOptParam - reqId: {0}, exchange {1}, underlyingConId: {2}, tradingClass: {3}, multiplier: {4}, expirations: {5}, strikes: {6}",
             e.reqId,
             e.exchange,
             Util.IntMaxString(e.underlyingConId),
@@ -3011,6 +3011,15 @@ Friend Class MainForm
             e.multiplier,
             String.Join(",", e.expirations),
             String.Join(", ", e.strikes))
+
+        m_utils.addListItem(Utils.ListType.ServerResponses, displayString)
+
+        ' move into view
+        lstServerResponses.TopIndex = lstServerResponses.Items.Count - 1
+    End Sub
+
+    Private Sub Api_SecurityDefinitionOptionParameterEnd(sender As Object, e As SecurityDefinitionOptionParameterEndEventArgs) Handles m_apiEvents.SecurityDefinitionOptionParameterEnd
+        Dim displayString = String.Format("SecDefOptParamEnd - reqId: {0}", e.reqId)
 
         m_utils.addListItem(Utils.ListType.ServerResponses, displayString)
 

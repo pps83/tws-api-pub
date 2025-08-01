@@ -2329,6 +2329,14 @@ namespace TWSLib
         void EWrapper.historicalScheduleProtoBuf(IBApi.protobuf.HistoricalSchedule historicalScheduleProto) { }
         void EWrapper.rerouteMarketDataRequestProtoBuf(IBApi.protobuf.RerouteMarketDataRequest rerouteMarketDataRequestProto) { }
         void EWrapper.rerouteMarketDepthRequestProtoBuf(IBApi.protobuf.RerouteMarketDepthRequest rerouteMarketDepthRequestProto) { }
+        void EWrapper.secDefOptParameterProtoBuf(IBApi.protobuf.SecDefOptParameter secDefOptParameterProto) { }
+        void EWrapper.secDefOptParameterEndProtoBuf(IBApi.protobuf.SecDefOptParameterEnd secDefOptParameterEndProto) { }
+        void EWrapper.softDollarTiersProtoBuf(IBApi.protobuf.SoftDollarTiers softDollarTiersProto) { }
+        void EWrapper.familyCodesProtoBuf(IBApi.protobuf.FamilyCodes familyCodesProto) { }
+        void EWrapper.symbolSamplesProtoBuf(IBApi.protobuf.SymbolSamples symbolSamplesProto) { }
+        void EWrapper.smartComponentsProtoBuf(IBApi.protobuf.SmartComponents smartComponentsProto) { }
+        void EWrapper.marketRuleProtoBuf(IBApi.protobuf.MarketRule marketRuleProto) { }
+        void EWrapper.userInfoProtoBuf(IBApi.protobuf.UserInfo userInfoProto) { }
         #endregion
 
         List<ComboLeg> comboLegs = new List<ComboLeg>();

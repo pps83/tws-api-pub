@@ -7,6 +7,7 @@
 
 #include "Contract.h"
 #include "Execution.h"
+#include "FamilyCode.h"
 #include "Order.h"
 #include "OrderState.h"
 #include "OperatorCondition.h"
@@ -23,6 +24,8 @@
 #include "HistoricalTickLast.h"
 #include "HistogramEntry.h"
 #include "bar.h"
+#include "PriceIncrement.h"
+#include "EWrapper.h"
 
 #include "ExecutionDetails.pb.h"
 #include "Order.pb.h"
@@ -33,6 +36,9 @@
 #include "HistoricalTickLast.pb.h"
 #include "HistogramDataEntry.pb.h"
 #include "HistoricalDataBar.pb.h"
+#include "FamilyCode.pb.h"
+#include "SmartComponents.pb.h"
+#include "PriceIncrement.pb.h"
 
 class EDecoderUtils {
 
@@ -54,6 +60,7 @@ public:
     static VolumeCondition* createVolumeCondition(const protobuf::OrderCondition& orderConditionProto);
     static PercentChangeCondition* createPercentChangeCondition(const protobuf::OrderCondition& orderConditionProto);
     static SoftDollarTier decodeSoftDollarTier(const protobuf::Order& order);
+    static SoftDollarTier decodeSoftDollarTier(const protobuf::SoftDollarTier& softDollarTierProto);
     static TagValueListSPtr decodeTagValueList(google::protobuf::Map<std::string, std::string> stringStringMap);
     static OrderState decodeOrderState(const protobuf::OrderState& orderStateProto);
     static OrderAllocationListSPtr decodeOrderAllocations(const protobuf::OrderState& orderStateProto);
@@ -65,6 +72,9 @@ public:
     static HistoricalTickLast decodeHistoricalTickLast(const protobuf::HistoricalTickLast& historicalTickLastProto);
     static HistogramEntry decodeHistogramDataEntry(const protobuf::HistogramDataEntry& histogramDataEntryProto);
     static Bar decodeHistoricalDataBar(const protobuf::HistoricalDataBar& historicalDataBarProto);
+    static FamilyCode decodeFamilyCode(const protobuf::FamilyCode& familyCodeProto);
+    static SmartComponentsMap decodeSmartComponents(const protobuf::SmartComponents& smartComponentsProto);
+    static PriceIncrement decodePriceIncrement(const protobuf::PriceIncrement& priceIncrementProto);
 };
 
 #endif

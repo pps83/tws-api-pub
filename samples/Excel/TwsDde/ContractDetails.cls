@@ -24,7 +24,7 @@ Const STR_ID = "id"
 
 ' cells
 Const CELL_SERVER_NAME = "B5" ' cell with server name
-Const CELL_MARKET_RULE_ID = "W5" ' cell with market rule id
+Const CELL_MARKET_RULE_ID = "X5" ' cell with market rule id
 Const CELL_MARKET_RULE_CONTROL = "V9" ' cell with market rule control
 Const CELL_MARKET_RULE_ERROR = "W9" ' cell with market rule error
 

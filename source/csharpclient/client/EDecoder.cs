@@ -270,6 +270,30 @@ namespace IBApi
                     case IncomingMessage.RerouteMktDepthReq:
                         RerouteMktDepthReqEventProtoBuf(len);
                         break;
+                    case IncomingMessage.SecurityDefinitionOptionParameter:
+                        SecurityDefinitionOptionParameterEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.SecurityDefinitionOptionParameterEnd:
+                        SecurityDefinitionOptionParameterEndEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.SoftDollarTier:
+                        SoftDollarTiersEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.FamilyCodes:
+                        FamilyCodesEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.SymbolSamples:
+                        SymbolSamplesEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.SmartComponents:
+                        SmartComponentsEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.MarketRule:
+                        MarketRuleEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.UserInfo:
+                        UserInfoEventProtoBuf(len);
+                        break;
 
                     default:
                         eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
@@ -931,6 +955,28 @@ namespace IBApi
             eWrapper.marketRule(marketRuleId, priceIncrements);
         }
 
+        private void MarketRuleEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.MarketRule marketRuleProto = protobuf.MarketRule.Parser.ParseFrom(byteArray);
+
+            eWrapper.marketRuleProtoBuf(marketRuleProto);
+
+            int marketRuleId = marketRuleProto.HasMarketRuleId ? marketRuleProto.MarketRuleId : 0;
+
+            PriceIncrement[] priceIncrements = new PriceIncrement[0];
+            if (marketRuleProto.PriceIncrements.Count > 0)
+            {
+                priceIncrements = new PriceIncrement[marketRuleProto.PriceIncrements.Count];
+                for (int i = 0; i < marketRuleProto.PriceIncrements.Count; i++)
+                {
+                    priceIncrements[i] = EDecoderUtils.decodePriceIncrement(marketRuleProto.PriceIncrements[i]);
+                }
+            }
+
+            eWrapper.marketRule(marketRuleId, priceIncrements);
+        }
+
         private void RerouteMktDepthReqEvent()
         {
             var reqId = ReadInt();
@@ -1257,6 +1303,19 @@ namespace IBApi
             eWrapper.smartComponents(reqId, theMap);
         }
 
+        private void SmartComponentsEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.SmartComponents smartComponentsProto = protobuf.SmartComponents.Parser.ParseFrom(byteArray);
+
+            eWrapper.smartComponentsProtoBuf(smartComponentsProto);
+
+            int reqId = smartComponentsProto.HasReqId ? smartComponentsProto.ReqId : IncomingMessage.NotValid;
+            Dictionary<int, KeyValuePair<string, char>> theMap = EDecoderUtils.decodeSmartComponents(smartComponentsProto);
+
+            eWrapper.smartComponents(reqId, theMap);
+        }
+
         private void TickReqParamsEvent()
         {
             var tickerId = ReadInt();
@@ -1358,6 +1417,45 @@ namespace IBApi
             eWrapper.symbolSamples(reqId, contractDescriptions);
         }
 
+        private void SymbolSamplesEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.SymbolSamples symbolSamplesProto = protobuf.SymbolSamples.Parser.ParseFrom(byteArray);
+
+            eWrapper.symbolSamplesProtoBuf(symbolSamplesProto);
+
+            int reqId = symbolSamplesProto.HasReqId ? symbolSamplesProto.ReqId : IncomingMessage.NotValid;
+
+            ContractDescription[] contractDescriptions = new ContractDescription[0];
+            if (symbolSamplesProto.ContractDescriptions.Count > 0)
+            {
+                contractDescriptions = new ContractDescription[symbolSamplesProto.ContractDescriptions.Count];
+                for (int i = 0; i < symbolSamplesProto.ContractDescriptions.Count; i++)
+                {
+                    protobuf.ContractDescription contractDescriptionProto = symbolSamplesProto.ContractDescriptions[i];
+                    if (contractDescriptionProto.Contract is null)
+                    {
+                        continue;
+                    }
+                    Contract contract = EDecoderUtils.decodeContract(contractDescriptionProto.Contract);
+
+                    string[] derivativeSecTypes = new string[0];
+                    if (contractDescriptionProto.DerivativeSecTypes.Count > 0)
+                    {
+                        derivativeSecTypes = new string[contractDescriptionProto.DerivativeSecTypes.Count];
+                        for (int j = 0; j < contractDescriptionProto.DerivativeSecTypes.Count; j++)
+                        {
+                            derivativeSecTypes[j] = contractDescriptionProto.DerivativeSecTypes[j];
+                        }
+                    }
+
+                    contractDescriptions[i] = new ContractDescription(contract, derivativeSecTypes);
+                }
+            }
+
+            eWrapper.symbolSamples(reqId, contractDescriptions);
+        }
+
         private void FamilyCodesEvent()
         {
             var familyCodes = Array.Empty<FamilyCode>();
@@ -1370,6 +1468,25 @@ namespace IBApi
                 for (var i = 0; i < nFamilyCodes; ++i)
                 {
                     familyCodes[i] = new FamilyCode(ReadString(), ReadString());
+                }
+            }
+
+            eWrapper.familyCodes(familyCodes);
+        }
+        private void FamilyCodesEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.FamilyCodes familyCodesProto = protobuf.FamilyCodes.Parser.ParseFrom(byteArray);
+
+            eWrapper.familyCodesProtoBuf(familyCodesProto);
+
+            FamilyCode[] familyCodes = new FamilyCode[0];
+            if (familyCodesProto.FamilyCodes_.Count > 0)
+            {
+                familyCodes = new FamilyCode[familyCodesProto.FamilyCodes_.Count];
+                for (int i = 0; i < familyCodesProto.FamilyCodes_.Count; i++)
+                {
+                    familyCodes[i] = EDecoderUtils.decodeFamilyCode(familyCodesProto.FamilyCodes_[i]);
                 }
             }
 
@@ -1415,9 +1532,44 @@ namespace IBApi
             eWrapper.softDollarTiers(reqId, tiers);
         }
 
+        private void SoftDollarTiersEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.SoftDollarTiers softDollarTiersProto = protobuf.SoftDollarTiers.Parser.ParseFrom(byteArray);
+
+            eWrapper.softDollarTiersProtoBuf(softDollarTiersProto);
+
+            int reqId = softDollarTiersProto.HasReqId ? softDollarTiersProto.ReqId : IncomingMessage.NotValid;
+
+            SoftDollarTier[] tiers = new SoftDollarTier[0];
+            if (softDollarTiersProto.SoftDollarTiers_.Count > 0)
+            {
+                tiers = new SoftDollarTier[softDollarTiersProto.SoftDollarTiers_.Count];
+                for (int i = 0; i < softDollarTiersProto.SoftDollarTiers_.Count; i++)
+                {
+                    SoftDollarTier tier = EDecoderUtils.decodeSoftDollarTier(softDollarTiersProto.SoftDollarTiers_[i]);
+                    tiers[i] = tier != null ? tier : new SoftDollarTier("", "", "");
+                }
+            }
+
+            eWrapper.softDollarTiers(reqId, tiers);
+        }
+
         private void SecurityDefinitionOptionParameterEndEvent()
         {
             var reqId = ReadInt();
+
+            eWrapper.securityDefinitionOptionParameterEnd(reqId);
+        }
+
+        private void SecurityDefinitionOptionParameterEndEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.SecDefOptParameterEnd secDefOptParameterEndProto = protobuf.SecDefOptParameterEnd.Parser.ParseFrom(byteArray);
+
+            eWrapper.secDefOptParameterEndProtoBuf(secDefOptParameterEndProto);
+
+            int reqId = secDefOptParameterEndProto.HasReqId ? secDefOptParameterEndProto.ReqId : IncomingMessage.NotValid;
 
             eWrapper.securityDefinitionOptionParameterEnd(reqId);
         }
@@ -1443,6 +1595,41 @@ namespace IBApi
             for (var i = 0; i < strikesSize; i++)
             {
                 strikes.Add(ReadDouble());
+            }
+
+            eWrapper.securityDefinitionOptionParameter(reqId, exchange, underlyingConId, tradingClass, multiplier, expirations, strikes);
+        }
+
+        private void SecurityDefinitionOptionParameterEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.SecDefOptParameter secDefOptParameterProto = protobuf.SecDefOptParameter.Parser.ParseFrom(byteArray);
+
+            eWrapper.secDefOptParameterProtoBuf(secDefOptParameterProto);
+
+            int reqId = secDefOptParameterProto.HasReqId ? secDefOptParameterProto.ReqId : IncomingMessage.NotValid;
+            string exchange = secDefOptParameterProto.HasExchange ? secDefOptParameterProto.Exchange : "";
+            int underlyingConId = secDefOptParameterProto.HasUnderlyingConId ? secDefOptParameterProto.UnderlyingConId : 0;
+            string tradingClass = secDefOptParameterProto.HasTradingClass ? secDefOptParameterProto.TradingClass : "";
+            string multiplier = secDefOptParameterProto.HasMultiplier ? secDefOptParameterProto.Multiplier : "";
+
+            HashSet<string> expirations = new HashSet<string>();
+            HashSet<double> strikes = new HashSet<double>();
+
+            if (secDefOptParameterProto.Expirations.Count > 0)
+            {
+                foreach (string expiration in secDefOptParameterProto.Expirations)
+                {
+                    expirations.Add(expiration);
+                }
+            }
+
+            if (secDefOptParameterProto.Strikes.Count > 0)
+            {
+                foreach (double strike in secDefOptParameterProto.Strikes)
+                {
+                    strikes.Add(strike);
+                }
             }
 
             eWrapper.securityDefinitionOptionParameter(reqId, exchange, underlyingConId, tradingClass, multiplier, expirations, strikes);
@@ -3356,6 +3543,19 @@ namespace IBApi
         {
             var reqId = ReadInt();
             var whiteBrandingId = ReadString();
+
+            eWrapper.userInfo(reqId, whiteBrandingId);
+        }
+
+        private void UserInfoEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.UserInfo userInfoProto = protobuf.UserInfo.Parser.ParseFrom(byteArray);
+
+            eWrapper.userInfoProtoBuf(userInfoProto);
+
+            int reqId = userInfoProto.HasReqId ? userInfoProto.ReqId : IncomingMessage.NotValid;
+            string whiteBrandingId = userInfoProto.HasWhiteBrandingId ? userInfoProto.WhiteBrandingId : "";
 
             eWrapper.userInfo(reqId, whiteBrandingId);
         }

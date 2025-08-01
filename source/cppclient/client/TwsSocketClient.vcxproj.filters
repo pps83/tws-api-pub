@@ -540,6 +540,63 @@
     <ClCompile Include="protobuf\RerouteMarketDepthRequest.pb.cc">
       <Filter>Source Files\protobuf</Filter>
     </ClCompile>
+    <ClCompile Include="protobuf\ContractDescription.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\FamilyCode.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\FamilyCodes.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\FamilyCodesRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\MarketRule.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\MarketRuleRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\MatchingSymbolsRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\PriceIncrement.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\SecDefOptParameter.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\SecDefOptParameterEnd.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\SecDefOptParamsRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\SmartComponent.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\SmartComponents.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\SmartComponentsRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\SoftDollarTiers.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\SoftDollarTiersRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\SymbolSamples.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\UserInfo.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\UserInfoRequest.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="TwsSocketClient.def">
@@ -1174,6 +1231,63 @@
       <Filter>Header Files\ptotobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\RerouteMarketDepthRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\ContractDescription.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\FamilyCode.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\FamilyCodes.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\FamilyCodesRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\MarketRule.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\MarketRuleRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\MatchingSymbolsRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\PriceIncrement.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\SecDefOptParameter.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\SecDefOptParameterEnd.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\SecDefOptParamsRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\SmartComponent.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\SmartComponents.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\SmartComponentsRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\SoftDollarTiers.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\SoftDollarTiersRequest.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\SymbolSamples.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\UserInfo.pb.h">
+      <Filter>Header Files\ptotobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\UserInfoRequest.pb.h">
       <Filter>Header Files\ptotobuf</Filter>
     </ClInclude>
   </ItemGroup>

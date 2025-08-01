@@ -30,6 +30,7 @@ from ibapi.contract import FundAssetType
 from ibapi.ineligibility_reason import IneligibilityReason
 from ibapi.decoder_utils import decodeContract, decodeOrder, decodeExecution, decodeOrderState, decodeContractDetails, setLastTradeDate
 from ibapi.decoder_utils import decodeHistoricalDataBar, decodeHistogramDataEntry, decodeHistoricalTickLast, decodeHistoricalTickBidAsk, decodeHistoricalTick
+from ibapi.decoder_utils import decodeSoftDollarTier, decodeFamilyCode, decodeSmartComponents, decodePriceIncrement
 
 from ibapi.protobuf.OrderStatus_pb2 import OrderStatus as OrderStatusProto
 from ibapi.protobuf.OpenOrder_pb2 import OpenOrder as OpenOrderProto
@@ -99,6 +100,14 @@ from ibapi.protobuf.CommissionAndFeesReport_pb2 import CommissionAndFeesReport a
 from ibapi.protobuf.HistoricalSchedule_pb2 import HistoricalSchedule as HistoricalScheduleProto
 from ibapi.protobuf.RerouteMarketDataRequest_pb2 import RerouteMarketDataRequest as RerouteMarketDataRequestProto
 from ibapi.protobuf.RerouteMarketDepthRequest_pb2 import RerouteMarketDepthRequest as RerouteMarketDepthRequestProto
+from ibapi.protobuf.SecDefOptParameter_pb2 import SecDefOptParameter as SecDefOptParameterProto
+from ibapi.protobuf.SecDefOptParameterEnd_pb2 import SecDefOptParameterEnd as SecDefOptParameterEndProto
+from ibapi.protobuf.SoftDollarTiers_pb2 import SoftDollarTiers as SoftDollarTiersProto
+from ibapi.protobuf.FamilyCodes_pb2 import FamilyCodes as FamilyCodesProto
+from ibapi.protobuf.SymbolSamples_pb2 import SymbolSamples as SymbolSamplesProto
+from ibapi.protobuf.SmartComponents_pb2 import SmartComponents as SmartComponentsProto
+from ibapi.protobuf.MarketRule_pb2 import MarketRule as MarketRuleProto
+from ibapi.protobuf.UserInfo_pb2 import UserInfo as UserInfoProto
 
 logger = logging.getLogger(__name__)
 
@@ -1291,8 +1300,42 @@ class Decoder(Object):
             strikes,
         )
 
+    def processSecurityDefinitionOptionParameterMsgProtoBuf(self, protobuf):
+        secDefOptParameterProto = SecDefOptParameterProto()
+        secDefOptParameterProto.ParseFromString(protobuf)
+    
+        self.wrapper.secDefOptParameterProtoBuf(secDefOptParameterProto)
+    
+        reqId = secDefOptParameterProto.reqId if secDefOptParameterProto.HasField('reqId') else NO_VALID_ID
+        exchange = secDefOptParameterProto.exchange if secDefOptParameterProto.HasField('exchange') else ""
+        underlyingConId = secDefOptParameterProto.underlyingConId if secDefOptParameterProto.HasField('underlyingConId') else 0
+        tradingClass = secDefOptParameterProto.tradingClass if secDefOptParameterProto.HasField('tradingClass') else ""
+        multiplier = secDefOptParameterProto.multiplier if secDefOptParameterProto.HasField('multiplier') else ""
+    
+        expirations = set()
+        if secDefOptParameterProto.expirations:
+            for expiration in secDefOptParameterProto.expirations:
+                expirations.add(expiration)
+    
+        strikes = set()
+        if secDefOptParameterProto.strikes:
+            for strike in secDefOptParameterProto.strikes:
+                strikes.add(strike)
+    
+        self.wrapper.securityDefinitionOptionParameter(reqId, exchange, underlyingConId, tradingClass, multiplier, expirations, strikes)
+
     def processSecurityDefinitionOptionParameterEndMsg(self, fields):
         reqId = decode(int, fields)
+        self.wrapper.securityDefinitionOptionParameterEnd(reqId)
+
+    def processSecurityDefinitionOptionParameterEndMsgProtoBuf(self, protobuf):
+        secDefOptParameterEndProto = SecDefOptParameterEndProto()
+        secDefOptParameterEndProto.ParseFromString(protobuf)
+    
+        self.wrapper.secDefOptParameterEndProtoBuf(secDefOptParameterEndProto)
+    
+        reqId = secDefOptParameterEndProto.reqId if secDefOptParameterEndProto.HasField('reqId') else NO_VALID_ID
+    
         self.wrapper.securityDefinitionOptionParameterEnd(reqId)
 
     def processSoftDollarTiersMsg(self, fields):
@@ -1309,6 +1352,22 @@ class Decoder(Object):
 
         self.wrapper.softDollarTiers(reqId, tiers)
 
+    def processSoftDollarTiersMsgProtoBuf(self, protobuf):
+        softDollarTiersProto = SoftDollarTiersProto()
+        softDollarTiersProto.ParseFromString(protobuf)
+    
+        self.wrapper.softDollarTiersProtoBuf(softDollarTiersProto)
+    
+        reqId = softDollarTiersProto.reqId if softDollarTiersProto.HasField('reqId') else NO_VALID_ID
+    
+        tiers = []
+        if softDollarTiersProto.softDollarTiers:
+            for softDollarTierProto in softDollarTiersProto.softDollarTiers:
+                tier = decodeSoftDollarTier(softDollarTierProto)
+                if tier is not None: tiers.append(tier);
+    
+        self.wrapper.softDollarTiers(reqId, tiers)
+
     def processFamilyCodesMsg(self, fields):
         nFamilyCodes = decode(int, fields)
         familyCodes = []
@@ -1318,6 +1377,20 @@ class Decoder(Object):
             famCode.familyCodeStr = decode(str, fields)
             familyCodes.append(famCode)
 
+        self.wrapper.familyCodes(familyCodes)
+
+    def processFamilyCodesMsgProtoBuf(self, protobuf):
+        familyCodesProto = FamilyCodesProto()
+        familyCodesProto.ParseFromString(protobuf)
+    
+        self.wrapper.familyCodesProtoBuf(familyCodesProto)
+    
+        familyCodes = []
+        if familyCodesProto.familyCodes:
+            for familCodeProto in familyCodesProto.familyCodes:
+                familyCode = decodeFamilyCode(familCodeProto)
+                familyCodes.append(familyCode)
+    
         self.wrapper.familyCodes(familyCodes)
 
     def processSymbolSamplesMsg(self, fields):
@@ -1345,6 +1418,35 @@ class Decoder(Object):
 
         self.wrapper.symbolSamples(reqId, contractDescriptions)
 
+
+    def processSymbolSamplesMsgProtoBuf(self, protobuf):
+        symbolSamplesProto = SymbolSamplesProto()
+        symbolSamplesProto.ParseFromString(protobuf)
+    
+        self.wrapper.symbolSamplesProtoBuf(symbolSamplesProto)
+    
+        reqId = symbolSamplesProto.reqId if symbolSamplesProto.HasField('reqId') else NO_VALID_ID
+    
+        contractDescriptions = []
+        if symbolSamplesProto.contractDescriptions:
+            for contractDescriptionProto in symbolSamplesProto.contractDescriptions:
+                contract = Contract()
+                if contractDescriptionProto.HasField('contract'):
+                    contract = decodeContract(contractDescriptionProto.contract)
+            
+                derivativeSecTypes = []
+                if contractDescriptionProto.derivativeSecTypes:
+                    for secType in contractDescriptionProto.derivativeSecTypes:
+                        derivativeSecTypes.append(secType)
+            
+                contracrDescription = ContractDescription()
+                contracrDescription.contract = contract
+                contracrDescription.derivativeSecTypes = derivativeSecTypes
+
+                contractDescriptions.append(contracrDescription)
+    
+        self.wrapper.symbolSamples(reqId, contractDescriptions)
+
     def processSmartComponents(self, fields):
         reqId = decode(int, fields)
         n = decode(int, fields)
@@ -1358,6 +1460,20 @@ class Decoder(Object):
             smartComponentMap.append(smartComponent)
 
         self.wrapper.smartComponents(reqId, smartComponentMap)
+
+    def processSmartComponentsMsgProtoBuf(self, protobuf):
+        smartComponentsProto = SmartComponentsProto()
+        smartComponentsProto.ParseFromString(protobuf)
+    
+        self.wrapper.smartComponentsProtoBuf(smartComponentsProto)
+    
+        reqId = smartComponentsProto.reqId if smartComponentsProto.HasField('reqId') else NO_VALID_ID
+    
+        smartComponentsMap = []
+
+        smartComponentsMap = decodeSmartComponents(smartComponentsProto)
+    
+        self.wrapper.smartComponents(reqId, smartComponentsMap)
 
     def processTickReqParams(self, fields):
         tickerId = decode(int, fields)
@@ -1604,6 +1720,22 @@ class Decoder(Object):
                 prcInc.increment = decode(float, fields)
                 priceIncrements.append(prcInc)
 
+        self.wrapper.marketRule(marketRuleId, priceIncrements)
+
+    def processMarketRuleMsgProtoBuf(self, protobuf):
+        marketRuleProto = MarketRuleProto()
+        marketRuleProto.ParseFromString(protobuf)
+    
+        self.wrapper.marketRuleProtoBuf(marketRuleProto)
+    
+        marketRuleId = marketRuleProto.marketRuleId if marketRuleProto.HasField('marketRuleId') else 0
+    
+        priceIncrements = []
+        if marketRuleProto.priceIncrements:
+            for priceIncrementProto in marketRuleProto.priceIncrements:
+                priceIncrement = decodePriceIncrement(priceIncrementProto)
+                priceIncrements.append(priceIncrement)
+    
         self.wrapper.marketRule(marketRuleId, priceIncrements)
 
     def processPnLMsg(self, fields):
@@ -2184,6 +2316,17 @@ class Decoder(Object):
 
         self.wrapper.userInfo(reqId, whiteBrandingId)
 
+    def processUserInfoMsgProtoBuf(self, protobuf):
+        userInfoProto = UserInfoProto()
+        userInfoProto.ParseFromString(protobuf)
+    
+        self.wrapper.userInfoProtoBuf(userInfoProto)
+    
+        reqId = userInfoProto.reqId if userInfoProto.HasField('reqId') else NO_VALID_ID
+        whiteBrandingId = userInfoProto.whiteBrandingId if userInfoProto.HasField('whiteBrandingId') else ""
+    
+        self.wrapper.userInfo(reqId, whiteBrandingId)
+
     def processCurrentTimeInMillis(self, fields):
         timeInMillis = decode(int, fields)
 
@@ -2699,4 +2842,12 @@ class Decoder(Object):
         IN.HISTORICAL_SCHEDULE: HandleInfo(proc=processHistoricalScheduleMsgProtoBuf),
         IN.REROUTE_MKT_DATA_REQ: HandleInfo(proc=processRerouteMktDataReqMsgProtoBuf),
         IN.REROUTE_MKT_DEPTH_REQ: HandleInfo(proc=processRerouteMktDepthReqMsgProtoBuf),
+        IN.SECURITY_DEFINITION_OPTION_PARAMETER: HandleInfo(proc=processSecurityDefinitionOptionParameterMsgProtoBuf),
+        IN.SECURITY_DEFINITION_OPTION_PARAMETER_END: HandleInfo(proc=processSecurityDefinitionOptionParameterEndMsgProtoBuf),
+        IN.SOFT_DOLLAR_TIERS: HandleInfo(proc=processSoftDollarTiersMsgProtoBuf),
+        IN.FAMILY_CODES: HandleInfo(proc=processFamilyCodesMsgProtoBuf),
+        IN.SYMBOL_SAMPLES: HandleInfo(proc=processSymbolSamplesMsgProtoBuf),
+        IN.SMART_COMPONENTS: HandleInfo(proc=processSmartComponentsMsgProtoBuf),
+        IN.MARKET_RULE: HandleInfo(proc=processMarketRuleMsgProtoBuf),
+        IN.USER_INFO: HandleInfo(proc=processUserInfoMsgProtoBuf)
     }

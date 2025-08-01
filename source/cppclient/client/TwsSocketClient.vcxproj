@@ -329,6 +329,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\ContractDescription.pb.cc" />
     <ClCompile Include="protobuf\ContractDetails.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
@@ -362,6 +363,9 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\ExerciseOptionsRequest.pb.cc" />
+    <ClCompile Include="protobuf\FamilyCode.pb.cc" />
+    <ClCompile Include="protobuf\FamilyCodes.pb.cc" />
+    <ClCompile Include="protobuf\FamilyCodesRequest.pb.cc" />
     <ClCompile Include="protobuf\FAReplace.pb.cc" />
     <ClCompile Include="protobuf\FARequest.pb.cc" />
     <ClCompile Include="protobuf\FundamentalsData.pb.cc" />
@@ -405,6 +409,9 @@
     <ClCompile Include="protobuf\MarketDepthData.pb.cc" />
     <ClCompile Include="protobuf\MarketDepthL2.pb.cc" />
     <ClCompile Include="protobuf\MarketDepthRequest.pb.cc" />
+    <ClCompile Include="protobuf\MarketRule.pb.cc" />
+    <ClCompile Include="protobuf\MarketRuleRequest.pb.cc" />
+    <ClCompile Include="protobuf\MatchingSymbolsRequest.pb.cc" />
     <ClCompile Include="protobuf\NewsArticle.pb.cc" />
     <ClCompile Include="protobuf\NewsArticleRequest.pb.cc" />
     <ClCompile Include="protobuf\NewsBulletin.pb.cc" />
@@ -467,6 +474,7 @@
     <ClCompile Include="protobuf\PositionMultiEnd.pb.cc" />
     <ClCompile Include="protobuf\PositionsMultiRequest.pb.cc" />
     <ClCompile Include="protobuf\PositionsRequest.pb.cc" />
+    <ClCompile Include="protobuf\PriceIncrement.pb.cc" />
     <ClCompile Include="protobuf\RealTimeBarsRequest.pb.cc" />
     <ClCompile Include="protobuf\RealTimeBarTick.pb.cc" />
     <ClCompile Include="protobuf\ReceiveFA.pb.cc" />
@@ -479,10 +487,19 @@
     <ClCompile Include="protobuf\ScannerParametersRequest.pb.cc" />
     <ClCompile Include="protobuf\ScannerSubscription.pb.cc" />
     <ClCompile Include="protobuf\ScannerSubscriptionRequest.pb.cc" />
+    <ClCompile Include="protobuf\SecDefOptParameter.pb.cc" />
+    <ClCompile Include="protobuf\SecDefOptParameterEnd.pb.cc" />
+    <ClCompile Include="protobuf\SecDefOptParamsRequest.pb.cc" />
+    <ClCompile Include="protobuf\SmartComponent.pb.cc" />
+    <ClCompile Include="protobuf\SmartComponents.pb.cc" />
+    <ClCompile Include="protobuf\SmartComponentsRequest.pb.cc" />
     <ClCompile Include="protobuf\SoftDollarTier.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\SoftDollarTiers.pb.cc" />
+    <ClCompile Include="protobuf\SoftDollarTiersRequest.pb.cc" />
+    <ClCompile Include="protobuf\SymbolSamples.pb.cc" />
     <ClCompile Include="protobuf\TickAttribBidAsk.pb.cc" />
     <ClCompile Include="protobuf\TickAttribLast.pb.cc" />
     <ClCompile Include="protobuf\TickByTickData.pb.cc" />
@@ -495,6 +512,8 @@
     <ClCompile Include="protobuf\TickSize.pb.cc" />
     <ClCompile Include="protobuf\TickSnapshotEnd.pb.cc" />
     <ClCompile Include="protobuf\TickString.pb.cc" />
+    <ClCompile Include="protobuf\UserInfo.pb.cc" />
+    <ClCompile Include="protobuf\UserInfoRequest.pb.cc" />
     <ClCompile Include="protobuf\WshEventData.pb.cc" />
     <ClCompile Include="protobuf\WshEventDataRequest.pb.cc" />
     <ClCompile Include="protobuf\WshMetaData.pb.cc" />
@@ -596,6 +615,7 @@
     <ClInclude Include="protobuf\ContractData.pb.h" />
     <ClInclude Include="protobuf\ContractDataEnd.pb.h" />
     <ClInclude Include="protobuf\ContractDataRequest.pb.h" />
+    <ClInclude Include="protobuf\ContractDescription.pb.h" />
     <ClInclude Include="protobuf\ContractDetails.pb.h" />
     <ClInclude Include="protobuf\DeltaNeutralContract.pb.h" />
     <ClInclude Include="protobuf\ErrorMessage.pb.h" />
@@ -605,6 +625,9 @@
     <ClInclude Include="protobuf\ExecutionFilter.pb.h" />
     <ClInclude Include="protobuf\ExecutionRequest.pb.h" />
     <ClInclude Include="protobuf\ExerciseOptionsRequest.pb.h" />
+    <ClInclude Include="protobuf\FamilyCode.pb.h" />
+    <ClInclude Include="protobuf\FamilyCodes.pb.h" />
+    <ClInclude Include="protobuf\FamilyCodesRequest.pb.h" />
     <ClInclude Include="protobuf\FAReplace.pb.h" />
     <ClInclude Include="protobuf\FARequest.pb.h" />
     <ClInclude Include="protobuf\FundamentalsData.pb.h" />
@@ -642,6 +665,9 @@
     <ClInclude Include="protobuf\MarketDepthData.pb.h" />
     <ClInclude Include="protobuf\MarketDepthL2.pb.h" />
     <ClInclude Include="protobuf\MarketDepthRequest.pb.h" />
+    <ClInclude Include="protobuf\MarketRule.pb.h" />
+    <ClInclude Include="protobuf\MarketRuleRequest.pb.h" />
+    <ClInclude Include="protobuf\MatchingSymbolsRequest.pb.h" />
     <ClInclude Include="protobuf\NewsArticle.pb.h" />
     <ClInclude Include="protobuf\NewsArticleRequest.pb.h" />
     <ClInclude Include="protobuf\NewsBulletin.pb.h" />
@@ -671,6 +697,7 @@
     <ClInclude Include="protobuf\PositionMultiEnd.pb.h" />
     <ClInclude Include="protobuf\PositionsMultiRequest.pb.h" />
     <ClInclude Include="protobuf\PositionsRequest.pb.h" />
+    <ClInclude Include="protobuf\PriceIncrement.pb.h" />
     <ClInclude Include="protobuf\RealTimeBarsRequest.pb.h" />
     <ClInclude Include="protobuf\RealTimeBarTick.pb.h" />
     <ClInclude Include="protobuf\ReceiveFA.pb.h" />
@@ -683,7 +710,16 @@
     <ClInclude Include="protobuf\ScannerParametersRequest.pb.h" />
     <ClInclude Include="protobuf\ScannerSubscription.pb.h" />
     <ClInclude Include="protobuf\ScannerSubscriptionRequest.pb.h" />
+    <ClInclude Include="protobuf\SecDefOptParameter.pb.h" />
+    <ClInclude Include="protobuf\SecDefOptParameterEnd.pb.h" />
+    <ClInclude Include="protobuf\SecDefOptParamsRequest.pb.h" />
+    <ClInclude Include="protobuf\SmartComponent.pb.h" />
+    <ClInclude Include="protobuf\SmartComponents.pb.h" />
+    <ClInclude Include="protobuf\SmartComponentsRequest.pb.h" />
     <ClInclude Include="protobuf\SoftDollarTier.pb.h" />
+    <ClInclude Include="protobuf\SoftDollarTiers.pb.h" />
+    <ClInclude Include="protobuf\SoftDollarTiersRequest.pb.h" />
+    <ClInclude Include="protobuf\SymbolSamples.pb.h" />
     <ClInclude Include="protobuf\TickAttribBidAsk.pb.h" />
     <ClInclude Include="protobuf\TickAttribLast.pb.h" />
     <ClInclude Include="protobuf\TickByTickData.pb.h" />
@@ -696,6 +732,8 @@
     <ClInclude Include="protobuf\TickSize.pb.h" />
     <ClInclude Include="protobuf\TickSnapshotEnd.pb.h" />
     <ClInclude Include="protobuf\TickString.pb.h" />
+    <ClInclude Include="protobuf\UserInfo.pb.h" />
+    <ClInclude Include="protobuf\UserInfoRequest.pb.h" />
     <ClInclude Include="protobuf\WshEventData.pb.h" />
     <ClInclude Include="protobuf\WshEventDataRequest.pb.h" />
     <ClInclude Include="protobuf\WshMetaData.pb.h" />

@@ -113,6 +113,14 @@ from ibapi.protobuf.CommissionAndFeesReport_pb2 import CommissionAndFeesReport a
 from ibapi.protobuf.HistoricalSchedule_pb2 import HistoricalSchedule as HistoricalScheduleProto
 from ibapi.protobuf.RerouteMarketDataRequest_pb2 import RerouteMarketDataRequest as RerouteMarketDataRequestProto
 from ibapi.protobuf.RerouteMarketDepthRequest_pb2 import RerouteMarketDepthRequest as RerouteMarketDepthRequestProto
+from ibapi.protobuf.SecDefOptParameter_pb2 import SecDefOptParameter as SecDefOptParameterProto
+from ibapi.protobuf.SecDefOptParameterEnd_pb2 import SecDefOptParameterEnd as SecDefOptParameterEndProto
+from ibapi.protobuf.SoftDollarTiers_pb2 import SoftDollarTiers as SoftDollarTiersProto
+from ibapi.protobuf.FamilyCodes_pb2 import FamilyCodes as FamilyCodesProto
+from ibapi.protobuf.SymbolSamples_pb2 import SymbolSamples as SymbolSamplesProto
+from ibapi.protobuf.SmartComponents_pb2 import SmartComponents as SmartComponentsProto
+from ibapi.protobuf.MarketRule_pb2 import MarketRule as MarketRuleProto
+from ibapi.protobuf.UserInfo_pb2 import UserInfo as UserInfoProto
 
 logger = logging.getLogger(__name__)
 
@@ -1112,4 +1120,28 @@ class EWrapper:
         logAnswer(current_fn_name(), vars())
 
     def rerouteMarketDepthRequestProtoBuf(self, rerouteMarketDepthRequestProto: RerouteMarketDepthRequestProto):
+        logAnswer(current_fn_name(), vars())
+
+    def secDefOptParameterProtoBuf(self, secDefOptParameterProto: SecDefOptParameterProto):
+        logAnswer(current_fn_name(), vars())
+
+    def secDefOptParameterEndProtoBuf(self, secDefOptParameterEndProto: SecDefOptParameterEndProto):
+        logAnswer(current_fn_name(), vars())
+
+    def softDollarTiersProtoBuf(self, softDollarTiersProto: SoftDollarTiersProto):
+        logAnswer(current_fn_name(), vars())
+
+    def familyCodesProtoBuf(self, familyCodesProto: FamilyCodesProto):
+        logAnswer(current_fn_name(), vars())
+
+    def symbolSamplesProtoBuf(self, symbolSamplesProto: SymbolSamplesProto):
+        logAnswer(current_fn_name(), vars())
+
+    def smartComponentsProtoBuf(self, smartComponentsProto: SmartComponentsProto):
+        logAnswer(current_fn_name(), vars())
+
+    def marketRuleProtoBuf(self, marketRuleProto: MarketRuleProto):
+        logAnswer(current_fn_name(), vars())
+
+    def userInfoProtoBuf(self, userInfoProto: UserInfoProto):
         logAnswer(current_fn_name(), vars())

@@ -270,5 +270,13 @@ namespace IBApi
         public virtual void historicalScheduleProtoBuf(protobuf.HistoricalSchedule historicalScheduleProto) { }
         public virtual void rerouteMarketDataRequestProtoBuf(protobuf.RerouteMarketDataRequest rerouteMarketDataRequestProto) { }
         public virtual void rerouteMarketDepthRequestProtoBuf(protobuf.RerouteMarketDepthRequest rerouteMarketDepthRequestProto) { }
+        public virtual void secDefOptParameterProtoBuf(protobuf.SecDefOptParameter secDefOptParameterProto) { }
+        public virtual void secDefOptParameterEndProtoBuf(protobuf.SecDefOptParameterEnd secDefOptParameterEndProto) { }
+        public virtual void softDollarTiersProtoBuf(protobuf.SoftDollarTiers softDollarTiersProto) { }
+        public virtual void familyCodesProtoBuf(protobuf.FamilyCodes familyCodesProto) { }
+        public virtual void symbolSamplesProtoBuf(protobuf.SymbolSamples symbolSamplesProto) { }
+        public virtual void smartComponentsProtoBuf(protobuf.SmartComponents smartComponentsProto) { }
+        public virtual void marketRuleProtoBuf(protobuf.MarketRule marketRuleProto) { }
+        public virtual void userInfoProtoBuf(protobuf.UserInfo userInfoProto) { }
     }
 }

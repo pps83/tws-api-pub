@@ -164,5 +164,6 @@ namespace IBApi
         public const int MIN_SERVER_VER_PROTOBUF_NEWS_DATA = 209;
         public const int MIN_SERVER_VER_PROTOBUF_SCAN_DATA = 210;
         public const int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 = 211;
+        public const int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2 = 212;
     }
 }

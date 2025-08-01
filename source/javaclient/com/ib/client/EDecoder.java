@@ -32,9 +32,11 @@ import com.ib.client.protobuf.CompletedOrderProto;
 import com.ib.client.protobuf.CompletedOrdersEndProto;
 import com.ib.client.protobuf.ContractDataEndProto;
 import com.ib.client.protobuf.ContractDataProto;
+import com.ib.client.protobuf.ContractDescriptionProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
+import com.ib.client.protobuf.FamilyCodesProto;
 import com.ib.client.protobuf.FundamentalsDataProto;
 import com.ib.client.protobuf.HeadTimestampProto;
 import com.ib.client.protobuf.HistogramDataEntryProto;
@@ -58,6 +60,7 @@ import com.ib.client.protobuf.MarketDataTypeProto;
 import com.ib.client.protobuf.MarketDepthDataProto;
 import com.ib.client.protobuf.MarketDepthL2Proto;
 import com.ib.client.protobuf.MarketDepthProto;
+import com.ib.client.protobuf.MarketRuleProto;
 import com.ib.client.protobuf.NewsArticleProto;
 import com.ib.client.protobuf.NewsBulletinProto;
 import com.ib.client.protobuf.NewsProviderProto;
@@ -81,6 +84,12 @@ import com.ib.client.protobuf.RerouteMarketDepthRequestProto;
 import com.ib.client.protobuf.ScannerDataElementProto;
 import com.ib.client.protobuf.ScannerDataProto;
 import com.ib.client.protobuf.ScannerParametersProto;
+import com.ib.client.protobuf.SecDefOptParameterEndProto;
+import com.ib.client.protobuf.SecDefOptParameterProto;
+import com.ib.client.protobuf.SmartComponentsProto;
+import com.ib.client.protobuf.SoftDollarTierProto;
+import com.ib.client.protobuf.SoftDollarTiersProto;
+import com.ib.client.protobuf.SymbolSamplesProto;
 import com.ib.client.protobuf.TickByTickDataProto;
 import com.ib.client.protobuf.TickGenericProto;
 import com.ib.client.protobuf.TickNewsProto;
@@ -90,6 +99,7 @@ import com.ib.client.protobuf.TickReqParamsProto;
 import com.ib.client.protobuf.TickSizeProto;
 import com.ib.client.protobuf.TickSnapshotEndProto;
 import com.ib.client.protobuf.TickStringProto;
+import com.ib.client.protobuf.UserInfoProto;
 import com.ib.client.protobuf.WshEventDataProto;
 import com.ib.client.protobuf.WshMetaDataProto;
 
@@ -436,6 +446,30 @@ class EDecoder implements ObjectInput {
                     break;
                 case REROUTE_MKT_DEPTH_REQ:
                     processRerouteMktDepthReqMsgProtoBuf();
+                    break;
+                case SECURITY_DEFINITION_OPTION_PARAMETER:
+                    processSecurityDefinitionOptionParameterMsgProtoBuf();
+                    break;
+                case SECURITY_DEFINITION_OPTION_PARAMETER_END:
+                    processSecurityDefinitionOptionParameterEndMsgProtoBuf();
+                    break;
+                case SOFT_DOLLAR_TIERS:
+                    processSoftDollarTiersMsgProtoBuf();
+                    break;
+                case FAMILY_CODES:
+                    processFamilyCodesMsgProtoBuf();
+                    break;
+                case SYMBOL_SAMPLES:
+                    processSymbolSamplesMsgProtoBuf();
+                    break;
+                case SMART_COMPONENTS:
+                    processSmartComponentsMsgProtoBuf();
+                    break;
+                case MARKET_RULE:
+                    processMarketRuleMsgProtoBuf();
+                    break;
+                case USER_INFO:
+                    processUserInfoMsgProtoBuf();
                     break;
 
                 default: {
@@ -941,6 +975,25 @@ class EDecoder implements ObjectInput {
         m_EWrapper.marketRule(marketRuleId, priceIncrements);
     }
 
+    private void processMarketRuleMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        MarketRuleProto.MarketRule marketRuleProto = MarketRuleProto.MarketRule.parseFrom(byteArray);
+
+        m_EWrapper.marketRuleProtoBuf(marketRuleProto);
+
+        int marketRuleId = marketRuleProto.hasMarketRuleId() ? marketRuleProto.getMarketRuleId() : 0;
+
+        PriceIncrement[] priceIncrements = new PriceIncrement[0];
+        if (marketRuleProto.getPriceIncrementsCount() > 0) {
+            priceIncrements = new PriceIncrement[marketRuleProto.getPriceIncrementsCount()];
+            for (int i = 0; i < marketRuleProto.getPriceIncrementsCount(); i++) {
+                priceIncrements[i] = EDecoderUtils.decodePriceIncrement(marketRuleProto.getPriceIncrements(i));
+            }
+        }
+
+        m_EWrapper.marketRule(marketRuleId, priceIncrements);
+    }
+
     private void processRerouteMktDepthReq() throws IOException {
         int reqId = readInt();
         int conId = readInt();
@@ -1322,6 +1375,37 @@ class EDecoder implements ObjectInput {
         m_EWrapper.symbolSamples(reqId, contractDescriptions);
     }
 
+    private void processSymbolSamplesMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        SymbolSamplesProto.SymbolSamples symbolSamplesProto = SymbolSamplesProto.SymbolSamples.parseFrom(byteArray);
+
+        m_EWrapper.symbolSamplesProtoBuf(symbolSamplesProto);
+
+        int reqId = symbolSamplesProto.hasReqId() ? symbolSamplesProto.getReqId() : EClientErrors.NO_VALID_ID;
+        
+        ContractDescription[] contractDescriptions = new ContractDescription[0];
+        if (symbolSamplesProto.getContractDescriptionsCount() > 0) {
+            contractDescriptions = new ContractDescription[symbolSamplesProto.getContractDescriptionsCount()];
+            for (int i = 0; i < symbolSamplesProto.getContractDescriptionsCount(); i++) {
+                ContractDescriptionProto.ContractDescription contractDescriptionProto = symbolSamplesProto.getContractDescriptions(i);
+
+                if (!contractDescriptionProto.hasContract()) {
+                    continue;
+                }
+                Contract contract = EDecoderUtils.decodeContract(contractDescriptionProto.getContract());
+
+                String[] derivativeSecTypes = new String[0];
+                if (contractDescriptionProto.getDerivativeSecTypesCount() > 0) {
+                    derivativeSecTypes = contractDescriptionProto.getDerivativeSecTypesList().toArray(new String[0]);
+                }
+
+                contractDescriptions[i] = new ContractDescription(contract, derivativeSecTypes);
+            }
+        }
+
+        m_EWrapper.symbolSamples(reqId, contractDescriptions);
+    }
+
     private void processFamilyCodesMsg() throws IOException {
         FamilyCode[] familyCodes = new FamilyCode[0];
         int nFamilyCodes = readInt();
@@ -1332,6 +1416,23 @@ class EDecoder implements ObjectInput {
             for (int i = 0; i < nFamilyCodes; i++)
             {
                 familyCodes[i] = new FamilyCode(readStr(), readStr());
+            }
+        }
+
+        m_EWrapper.familyCodes(familyCodes);
+    }
+
+    private void processFamilyCodesMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        FamilyCodesProto.FamilyCodes familyCodesProto = FamilyCodesProto.FamilyCodes.parseFrom(byteArray);
+
+        m_EWrapper.familyCodesProtoBuf(familyCodesProto);
+
+        FamilyCode[] familyCodes = new FamilyCode[0];
+        if (familyCodesProto.getFamilyCodesCount() > 0) {
+            familyCodes = new FamilyCode[familyCodesProto.getFamilyCodesCount()];
+            for (int i = 0; i < familyCodesProto.getFamilyCodesCount(); i++) {
+                familyCodes[i] = EDecoderUtils.decodeFamilyCode(familyCodesProto.getFamilyCodes(i));
             }
         }
 
@@ -1350,11 +1451,42 @@ class EDecoder implements ObjectInput {
 		m_EWrapper.softDollarTiers(reqId, tiers);
 	}
 
+    private void processSoftDollarTiersMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        SoftDollarTiersProto.SoftDollarTiers softDollarTiersProto = SoftDollarTiersProto.SoftDollarTiers.parseFrom(byteArray);
+
+        m_EWrapper.softDollarTiersProtoBuf(softDollarTiersProto);
+
+        int reqId = softDollarTiersProto.hasReqId() ? softDollarTiersProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        SoftDollarTier[] tiers = new SoftDollarTier[0];
+        if (softDollarTiersProto.getSoftDollarTiersCount() > 0) {
+            tiers = new SoftDollarTier[softDollarTiersProto.getSoftDollarTiersCount()];
+            for (int i = 0; i < softDollarTiersProto.getSoftDollarTiersCount(); i++) {
+                SoftDollarTierProto.SoftDollarTier softDollarTierProto = softDollarTiersProto.getSoftDollarTiers(i);
+                if (softDollarTierProto != null) tiers[i] = EDecoderUtils.decodeSoftDollarTier(softDollarTierProto);
+            }
+        }
+
+        m_EWrapper.softDollarTiers(reqId, tiers);
+    }
+
 	private void processSecurityDefinitionOptionalParameterEndMsg() throws IOException {
 		int reqId = readInt();
 		
 		m_EWrapper.securityDefinitionOptionalParameterEnd(reqId);
 	}
+
+    private void processSecurityDefinitionOptionParameterEndMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        SecDefOptParameterEndProto.SecDefOptParameterEnd secDefOptParameterEndProto = SecDefOptParameterEndProto.SecDefOptParameterEnd.parseFrom(byteArray);
+
+        m_EWrapper.secDefOptParameterEndProtoBuf(secDefOptParameterEndProto);
+
+        int reqId = secDefOptParameterEndProto.hasReqId() ? secDefOptParameterEndProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        m_EWrapper.securityDefinitionOptionalParameterEnd(reqId);
+    }
 
 	private void processSecurityDefinitionOptionalParameterMsg() throws IOException {
 		int reqId = readInt();	
@@ -1378,6 +1510,35 @@ class EDecoder implements ObjectInput {
 		
 		m_EWrapper.securityDefinitionOptionalParameter(reqId, exchange, underlyingConId, tradingClass, multiplier, expirations, strikes);
 	}
+
+    private void processSecurityDefinitionOptionParameterMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        SecDefOptParameterProto.SecDefOptParameter secDefOptParameterProto = SecDefOptParameterProto.SecDefOptParameter.parseFrom(byteArray);
+
+        m_EWrapper.secDefOptParameterProtoBuf(secDefOptParameterProto);
+
+        int reqId = secDefOptParameterProto.hasReqId() ? secDefOptParameterProto.getReqId() : EClientErrors.NO_VALID_ID;
+        String exchange = secDefOptParameterProto.hasExchange() ? secDefOptParameterProto.getExchange() : "";
+        int underlyingConId = secDefOptParameterProto.hasUnderlyingConId() ? secDefOptParameterProto.getUnderlyingConId() : 0;
+        String tradingClass = secDefOptParameterProto.hasTradingClass() ? secDefOptParameterProto.getTradingClass() : "";
+        String multiplier = secDefOptParameterProto.hasMultiplier() ? secDefOptParameterProto.getMultiplier() : "";
+
+        Set<String> expirations = new HashSet<>();
+        if (secDefOptParameterProto.getExpirationsCount() > 0) {
+            for (String expiration : secDefOptParameterProto.getExpirationsList()) {
+                expirations.add(expiration);
+            }
+        }
+
+        Set<Double> strikes = new HashSet<>();
+        if (secDefOptParameterProto.getStrikesCount() > 0) {
+            for (double strike : secDefOptParameterProto.getStrikesList()) {
+                strikes.add(strike);
+            }
+        }
+
+        m_EWrapper.securityDefinitionOptionalParameter(reqId, exchange, underlyingConId, tradingClass, multiplier, expirations, strikes);
+    }
 
 	private void processVerifyAndAuthCompletedMsg() throws IOException {
 		/*int version =*/ readInt();
@@ -3123,7 +3284,19 @@ class EDecoder implements ObjectInput {
     
     	m_EWrapper.smartComponents(reqId, theMap);
     }
-    
+
+    private void processSmartComponentsMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        SmartComponentsProto.SmartComponents smartComponentsProto = SmartComponentsProto.SmartComponents.parseFrom(byteArray);
+
+        m_EWrapper.smartComponentsProtoBuf(smartComponentsProto);
+
+        int reqId = smartComponentsProto.hasReqId() ? smartComponentsProto.getReqId() : EClientErrors.NO_VALID_ID;
+        Map<Integer, Entry<String, Character>> theMap = EDecoderUtils.decodeSmartComponents(smartComponentsProto); 
+
+        m_EWrapper.smartComponents(reqId, theMap);
+    }
+
     private void processTickReqParamsMsg() throws IOException {
     	int tickerId = readInt();
     	double minTick = readDouble();
@@ -3464,6 +3637,18 @@ class EDecoder implements ObjectInput {
     private void processUserInfo() throws IOException {
         int reqId = readInt();
         String whiteBrandingId = readStr();
+
+        m_EWrapper.userInfo(reqId, whiteBrandingId);
+    }
+
+    private void processUserInfoMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        UserInfoProto.UserInfo userInfoProto = UserInfoProto.UserInfo.parseFrom(byteArray);
+
+        m_EWrapper.userInfoProtoBuf(userInfoProto);
+
+        int reqId = userInfoProto.hasReqId() ? userInfoProto.getReqId() : EClientErrors.NO_VALID_ID;
+        String whiteBrandingId = userInfoProto.hasWhiteBrandingId() ? userInfoProto.getWhiteBrandingId() : "";
 
         m_EWrapper.userInfo(reqId, whiteBrandingId);
     }

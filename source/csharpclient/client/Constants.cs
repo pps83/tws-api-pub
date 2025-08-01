@@ -15,7 +15,7 @@ namespace IBApi
         public const int FaGroups = 1;
         public const int FaAliases = 3;
         public const int MinVersion = 100;
-        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1;
+        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2;
         public const int MaxMsgSize = 0x00FFFFFF;
 
         public const int PROTOBUF_MSG_ID = 200;
@@ -80,7 +80,14 @@ namespace IBApi
             { OutgoingMessages.ReqCalcImpliedVolat, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 },
             { OutgoingMessages.CancelImpliedVolatility, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 },
             { OutgoingMessages.ReqCalcOptionPrice, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 },
-            { OutgoingMessages.CancelOptionPrice, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 }
+            { OutgoingMessages.CancelOptionPrice, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 },
+            { OutgoingMessages.RequestSecurityDefinitionOptionalParameters, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2 },
+            { OutgoingMessages.RequestSoftDollarTiers, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2 },
+            { OutgoingMessages.RequestFamilyCodes, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2 },
+            { OutgoingMessages.RequestMatchingSymbols, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2 },
+            { OutgoingMessages.RequestSmartComponents, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2 },
+            { OutgoingMessages.RequestMarketRule, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2 },
+            { OutgoingMessages.ReqUserInfo, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2 }
         };
     }
 }
