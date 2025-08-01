@@ -1132,5 +1132,90 @@ namespace IBApi
             if (Util.IsValidValue(reqId)) userInfoRequestProto.ReqId = reqId;
             return userInfoRequestProto;
         }
+
+        public static protobuf.IdsRequest createIdsRequestProto(int numIds)
+        {
+            protobuf.IdsRequest idsRequestProto = new protobuf.IdsRequest();
+            if (Util.IsValidValue(numIds)) idsRequestProto.NumIds = numIds;
+            return idsRequestProto;
+        }
+
+        public static protobuf.CurrentTimeRequest createCurrentTimeRequestProto()
+        {
+            protobuf.CurrentTimeRequest currentTimeRequestProto = new protobuf.CurrentTimeRequest();
+            return currentTimeRequestProto;
+        }
+
+        public static protobuf.CurrentTimeInMillisRequest createCurrentTimeInMillisRequestProto()
+        {
+            protobuf.CurrentTimeInMillisRequest currentTimeInMillisRequestProto = new protobuf.CurrentTimeInMillisRequest();
+            return currentTimeInMillisRequestProto;
+        }
+
+        public static protobuf.StartApiRequest createStartApiRequestProto(int clientId, string optionalCapabilities)
+        {
+            protobuf.StartApiRequest startApiRequestProto = new protobuf.StartApiRequest();
+            if (Util.IsValidValue(clientId)) startApiRequestProto.ClientId = clientId;
+            if (!Util.StringIsEmpty(optionalCapabilities)) startApiRequestProto.OptionalCapabilities = optionalCapabilities;
+            return startApiRequestProto;
+        }
+
+        public static protobuf.SetServerLogLevelRequest createSetServerLogLevelRequestProto(int logLevel)
+        {
+            protobuf.SetServerLogLevelRequest setServerLogLevelRequestProto = new protobuf.SetServerLogLevelRequest();
+            if (Util.IsValidValue(logLevel)) setServerLogLevelRequestProto.LogLevel = logLevel;
+            return setServerLogLevelRequestProto;
+        }
+
+        public static protobuf.VerifyRequest createVerifyRequestProto(string apiName, string apiVersion)
+        {
+            protobuf.VerifyRequest verifyRequestProto = new protobuf.VerifyRequest();
+            if (!Util.StringIsEmpty(apiName)) verifyRequestProto.ApiName = apiName;
+            if (!Util.StringIsEmpty(apiVersion)) verifyRequestProto.ApiVersion = apiVersion;
+            return verifyRequestProto;
+        }
+
+        public static protobuf.VerifyMessageRequest createVerifyMessageRequestProto(string apiData)
+        {
+            protobuf.VerifyMessageRequest verifyMessageRequestProto = new protobuf.VerifyMessageRequest();
+            if (!Util.StringIsEmpty(apiData)) verifyMessageRequestProto.ApiData = apiData;
+            return verifyMessageRequestProto;
+        }
+
+        public static protobuf.QueryDisplayGroupsRequest createQueryDisplayGroupsRequestProto(int reqId)
+        {
+            protobuf.QueryDisplayGroupsRequest queryDisplayGroupsRequestProto = new protobuf.QueryDisplayGroupsRequest();
+            if (Util.IsValidValue(reqId)) queryDisplayGroupsRequestProto.ReqId = reqId;
+            return queryDisplayGroupsRequestProto;
+        }
+
+        public static protobuf.SubscribeToGroupEventsRequest createSubscribeToGroupEventsRequestProto(int reqId, int groupId)
+        {
+            protobuf.SubscribeToGroupEventsRequest subscribeToGroupEventsRequestProto = new protobuf.SubscribeToGroupEventsRequest();
+            if (Util.IsValidValue(reqId)) subscribeToGroupEventsRequestProto.ReqId = reqId;
+            if (Util.IsValidValue(groupId)) subscribeToGroupEventsRequestProto.GroupId = groupId;
+            return subscribeToGroupEventsRequestProto;
+        }
+
+        public static protobuf.UpdateDisplayGroupRequest createUpdateDisplayGroupRequestProto(int reqId, string contractInfo)
+        {
+            protobuf.UpdateDisplayGroupRequest updateDisplayGroupRequestProto = new protobuf.UpdateDisplayGroupRequest();
+            if (Util.IsValidValue(reqId)) updateDisplayGroupRequestProto.ReqId = reqId;
+            if (!Util.StringIsEmpty(contractInfo)) updateDisplayGroupRequestProto.ContractInfo = contractInfo;
+            return updateDisplayGroupRequestProto;
+        }
+
+        public static protobuf.UnsubscribeFromGroupEventsRequest createUnsubscribeFromGroupEventsRequestProto(int reqId)
+        {
+            protobuf.UnsubscribeFromGroupEventsRequest unsubscribeFromGroupEventsRequestProto = new protobuf.UnsubscribeFromGroupEventsRequest();
+            if (Util.IsValidValue(reqId)) unsubscribeFromGroupEventsRequestProto.ReqId = reqId;
+            return unsubscribeFromGroupEventsRequestProto;
+        }
+
+        public static protobuf.MarketDepthExchangesRequest createMarketDepthExchangesRequestProto()
+        {
+            protobuf.MarketDepthExchangesRequest marketDepthExchangesRequestProto = new protobuf.MarketDepthExchangesRequest();
+            return marketDepthExchangesRequestProto;
+        }
     }
 }

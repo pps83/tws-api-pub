@@ -180,6 +180,9 @@ from ibapi.client_utils import createFARequestProto, createFAReplaceProto, creat
 from ibapi.client_utils import createCalculateImpliedVolatilityRequestProto, createCancelCalculateImpliedVolatilityProto, createCalculateOptionPriceRequestProto, createCancelCalculateOptionPriceProto
 from ibapi.client_utils import createSecDefOptParamsRequestProto, createSoftDollarTiersRequestProto, createFamilyCodesRequestProto, createMatchingSymbolsRequestProto
 from ibapi.client_utils import createSmartComponentsRequestProto, createMarketRuleRequestProto, createUserInfoRequestProto
+from ibapi.client_utils import createIdsRequestProto, createCurrentTimeRequestProto, createCurrentTimeInMillisRequestProto, createStartApiRequestProto
+from ibapi.client_utils import createSetServerLogLevelRequestProto, createVerifyRequestProto, createVerifyMessageRequestProto, createQueryDisplayGroupsRequestProto
+from ibapi.client_utils import createSubscribeToGroupEventsRequestProto, createUpdateDisplayGroupRequestProto, createUnsubscribeFromGroupEventsRequestProto, createMarketDepthExchangesRequestProto
 
 from ibapi.protobuf.ComboLeg_pb2 import ComboLeg as ComboLegProto
 from ibapi.protobuf.ExecutionFilter_pb2 import ExecutionFilter as ExecutionFilterProto
@@ -251,6 +254,18 @@ from ibapi.protobuf.MatchingSymbolsRequest_pb2 import MatchingSymbolsRequest as 
 from ibapi.protobuf.SmartComponentsRequest_pb2 import SmartComponentsRequest as SmartComponentsRequestProto
 from ibapi.protobuf.MarketRuleRequest_pb2 import MarketRuleRequest as MarketRuleRequestProto
 from ibapi.protobuf.UserInfoRequest_pb2 import UserInfoRequest as UserInfoRequestProto
+from ibapi.protobuf.IdsRequest_pb2 import IdsRequest as IdsRequestProto
+from ibapi.protobuf.CurrentTimeRequest_pb2 import CurrentTimeRequest as CurrentTimeRequestProto
+from ibapi.protobuf.CurrentTimeInMillisRequest_pb2 import CurrentTimeInMillisRequest as CurrentTimeInMillisRequestProto
+from ibapi.protobuf.StartApiRequest_pb2 import StartApiRequest as StartApiRequestProto
+from ibapi.protobuf.SetServerLogLevelRequest_pb2 import SetServerLogLevelRequest as SetServerLogLevelRequestProto
+from ibapi.protobuf.VerifyRequest_pb2 import VerifyRequest as VerifyRequestProto
+from ibapi.protobuf.VerifyMessageRequest_pb2 import VerifyMessageRequest as VerifyMessageRequestProto
+from ibapi.protobuf.QueryDisplayGroupsRequest_pb2 import QueryDisplayGroupsRequest as QueryDisplayGroupsRequestProto
+from ibapi.protobuf.SubscribeToGroupEventsRequest_pb2 import SubscribeToGroupEventsRequest as SubscribeToGroupEventsRequestProto
+from ibapi.protobuf.UpdateDisplayGroupRequest_pb2 import UpdateDisplayGroupRequest as UpdateDisplayGroupRequestProto
+from ibapi.protobuf.UnsubscribeFromGroupEventsRequest_pb2 import UnsubscribeFromGroupEventsRequest as UnsubscribeFromGroupEventsRequestProto
+from ibapi.protobuf.MarketDepthExchangesRequest_pb2 import MarketDepthExchangesRequest as MarketDepthExchangesRequestProto
 
 # TODO: use pylint
 
@@ -354,6 +369,10 @@ class EClient(object):
     def startApi(self):
         """Initiates the message exchange between the client application and
         the TWS/IB Gateway."""
+        if (self.useProtoBuf(OUT.START_API)):
+            startApiRequestProto = createStartApiRequestProto(self.clientId, self.optCapab)
+            self.startApiProtoBuf(startApiRequestProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -370,6 +389,28 @@ class EClient(object):
                 msg += make_field(self.optCapab if self.optCapab is not None else "")
 
             self.sendMsg(OUT.START_API, msg)
+
+        except ClientException as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_STARTAPI.code(), FAIL_SEND_STARTAPI.msg() + str(ex))
+            return
+
+    def startApiProtoBuf(self, startApiRequestProto: StartApiRequestProto):
+        if startApiRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = startApiRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.START_API + PROTOBUF_MSG_ID, serializedString)
 
         except ClientException as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
@@ -575,6 +616,11 @@ class EClient(object):
     def reqCurrentTime(self):
         """Asks the current system time on the server side."""
 
+        if (self.useProtoBuf(OUT.REQ_CURRENT_TIME)):
+            currentTimeRequestProto = createCurrentTimeRequestProto()
+            self.reqCurrentTimeProtoBuf(currentTimeRequestProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -591,6 +637,28 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQCURRTIME.code(), FAIL_SEND_REQCURRTIME.msg() + str(ex))
             return
 
+    def reqCurrentTimeProtoBuf(self, currentTimeRequestProto: CurrentTimeRequestProto):
+        if currentTimeRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = currentTimeRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_CURRENT_TIME + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQCURRTIME.code(), FAIL_SEND_REQCURRTIME.msg() + str(ex))
+            return
+
     def serverVersion(self):
         """Returns the version of the TWS instance to which the API application is connected."""
 
@@ -599,6 +667,10 @@ class EClient(object):
     def setServerLogLevel(self, logLevel: int):
         """The default detail level is ERROR. For more details, see API
         Logging."""
+        if (self.useProtoBuf(OUT.SET_SERVER_LOGLEVEL)):
+            setServerLogLevelRequestProto = createSetServerLogLevelRequestProto(logLevel)
+            self.setServerLogLevelProtoBuf(setServerLogLevelRequestProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -611,6 +683,28 @@ class EClient(object):
 
             msg = f"{make_field(VERSION)}{make_field(logLevel)}"
             self.sendMsg(OUT.SET_SERVER_LOGLEVEL, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_SERVER_LOG_LEVEL.code(), FAIL_SEND_SERVER_LOG_LEVEL.msg() + str(ex))
+            return
+
+    def setServerLogLevelProtoBuf(self, setServerLogLevelRequestProto: SetServerLogLevelRequestProto):
+        if setServerLogLevelRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = setServerLogLevelRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.SET_SERVER_LOGLEVEL + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
         except Exception as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_SERVER_LOG_LEVEL.code(), FAIL_SEND_SERVER_LOG_LEVEL.msg() + str(ex))
             return
@@ -3009,6 +3103,11 @@ class EClient(object):
 
         numIds:int - deprecated"""
 
+        if (self.useProtoBuf(OUT.REQ_IDS)):
+            idsRequestProto = createIdsRequestProto(numIds)
+            self.reqIdsProtoBuf(idsRequestProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -3020,6 +3119,28 @@ class EClient(object):
 
             msg = make_field(VERSION) + make_field(numIds)
             self.sendMsg(OUT.REQ_IDS, msg)
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_CORDER.code(), FAIL_SEND_CORDER.msg() + str(ex))
+            return
+
+    def reqIdsProtoBuf(self, idsRequestProto: IdsRequestProto):
+        if idsRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = idsRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_IDS + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
         except Exception as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_CORDER.code(), FAIL_SEND_CORDER.msg() + str(ex))
             return
@@ -4104,6 +4225,11 @@ class EClient(object):
     #########################################################################
 
     def reqMktDepthExchanges(self):
+        if (self.useProtoBuf(OUT.REQ_MKT_DEPTH_EXCHANGES)):
+            marketDepthExchangesRequestProto = createMarketDepthExchangesRequestProto()
+            self.reqMarketDepthExchangesProtoBuf(marketDepthExchangesRequestProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -4122,6 +4248,28 @@ class EClient(object):
 
         try:
             self.sendMsg(OUT.REQ_MKT_DEPTH_EXCHANGES, "")
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQMKTDEPTHEXCHANGES.code(), FAIL_SEND_REQMKTDEPTHEXCHANGES.msg() + str(ex))
+            return
+
+    def reqMarketDepthExchangesProtoBuf(self, marketDepthExchangesRequestProto: MarketDepthExchangesRequestProto):
+        if marketDepthExchangesRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = marketDepthExchangesRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_MKT_DEPTH_EXCHANGES + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
         except Exception as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQMKTDEPTHEXCHANGES.code(), FAIL_SEND_REQMKTDEPTHEXCHANGES.msg() + str(ex))
             return
@@ -6067,6 +6215,10 @@ class EClient(object):
 
         reqId:int - The unique number that will be associated with the
             response"""
+        if (self.useProtoBuf(OUT.QUERY_DISPLAY_GROUPS)):
+            queryDisplayGroupsRequestProto = createQueryDisplayGroupsRequestProto(reqId)
+            self.queryDisplayGroupsProtoBuf(queryDisplayGroupsRequestProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -6095,10 +6247,39 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_QUERYDISPLAYGROUPS.code(), FAIL_SEND_QUERYDISPLAYGROUPS.msg() + str(ex))
             return
 
+    def queryDisplayGroupsProtoBuf(self, queryDisplayGroupsRequestProto: QueryDisplayGroupsRequestProto):
+        if queryDisplayGroupsRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = queryDisplayGroupsRequestProto.reqId if queryDisplayGroupsRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = queryDisplayGroupsRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.QUERY_DISPLAY_GROUPS + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_QUERYDISPLAYGROUPS.code(), FAIL_SEND_QUERYDISPLAYGROUPS.msg() + str(ex))
+            return
+
     def subscribeToGroupEvents(self, reqId: int, groupId: int):
         """reqId:int - The unique number associated with the notification.
         groupId:int - The ID of the group, currently it is a number from 1 to 7.
             This is the display group subscription request sent by the API to TWS."""
+
+        if (self.useProtoBuf(OUT.SUBSCRIBE_TO_GROUP_EVENTS)):
+            subscribeToGroupEventsRequestProto = createSubscribeToGroupEventsRequestProto(reqId, groupId)
+            self.subscribeToGroupEventsProtoBuf(subscribeToGroupEventsRequestProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -6129,6 +6310,30 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_SUBSCRIBETOGROUPEVENTS.code(), FAIL_SEND_SUBSCRIBETOGROUPEVENTS.msg() + str(ex))
             return
 
+    def subscribeToGroupEventsProtoBuf(self, subscribeToGroupEventsRequestProto: SubscribeToGroupEventsRequestProto):
+        if subscribeToGroupEventsRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = subscribeToGroupEventsRequestProto.reqId if subscribeToGroupEventsRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = subscribeToGroupEventsRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.SUBSCRIBE_TO_GROUP_EVENTS + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_SUBSCRIBETOGROUPEVENTS.code(), FAIL_SEND_SUBSCRIBETOGROUPEVENTS.msg() + str(ex))
+            return
+
     def updateDisplayGroup(self, reqId: int, contractInfo: str):
         """reqId:int - The requestId specified in subscribeToGroupEvents().
         contractInfo:str - The encoded value that uniquely represents the
@@ -6138,6 +6343,11 @@ class EClient(object):
             contractID@exchange - any non-combination contract.
                 Examples: 8314@SMART for IBM SMART; 8314@ARCA for IBM @ARCA.
             combo = if any combo is selected."""
+
+        if (self.useProtoBuf(OUT.UPDATE_DISPLAY_GROUP)):
+            updateDisplayGroupRequestProto = createUpdateDisplayGroupRequestProto(reqId, contractInfo)
+            self.updateDisplayGroupProtoBuf(updateDisplayGroupRequestProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -6171,8 +6381,37 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_UPDATEDISPLAYGROUP.code(), FAIL_SEND_UPDATEDISPLAYGROUP.msg() + str(ex))
             return
 
+    def updateDisplayGroupProtoBuf(self, updateDisplayGroupRequestProto: UpdateDisplayGroupRequestProto):
+        if updateDisplayGroupRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = updateDisplayGroupRequestProto.reqId if updateDisplayGroupRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = updateDisplayGroupRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.UPDATE_DISPLAY_GROUP + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_UPDATEDISPLAYGROUP.code(), FAIL_SEND_UPDATEDISPLAYGROUP.msg() + str(ex))
+            return
+
     def unsubscribeFromGroupEvents(self, reqId: int):
         """reqId:int - The requestId specified in subscribeToGroupEvents()."""
+
+        if (self.useProtoBuf(OUT.UNSUBSCRIBE_FROM_GROUP_EVENTS)):
+            unsubscribeFromGroupEventsRequestProto = createUnsubscribeFromGroupEventsRequestProto(reqId)
+            self.unsubscribeFromGroupEventsProtoBuf(unsubscribeFromGroupEventsRequestProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -6202,9 +6441,37 @@ class EClient(object):
             self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_UNSUBSCRIBEFROMGROUPEVENTS.code(), FAIL_SEND_UNSUBSCRIBEFROMGROUPEVENTS.msg() + str(ex))
             return
 
+    def unsubscribeFromGroupEventsProtoBuf(self, unsubscribeFromGroupEventsRequestProto: UnsubscribeFromGroupEventsRequestProto):
+        if unsubscribeFromGroupEventsRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        reqId = unsubscribeFromGroupEventsRequestProto.reqId if unsubscribeFromGroupEventsRequestProto.HasField('reqId') else NO_VALID_ID
+
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = unsubscribeFromGroupEventsRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.UNSUBSCRIBE_FROM_GROUP_EVENTS + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_UNSUBSCRIBEFROMGROUPEVENTS.code(), FAIL_SEND_UNSUBSCRIBEFROMGROUPEVENTS.msg() + str(ex))
+            return
+
     def verifyRequest(self, apiName: str, apiVersion: str):
         """For IB's internal purpose. Allows to provide means of verification
         between the TWS and third party programs."""
+        if (self.useProtoBuf(OUT.VERIFY_REQUEST)):
+            verifyRequestProto = createVerifyRequestProto(apiName, apiVersion)
+            self.verifyRequestProtoBuf(verifyRequestProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -6248,9 +6515,39 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_VERIFYREQUEST.code(), FAIL_SEND_VERIFYREQUEST.msg() + str(ex))
             return
 
+    def verifyRequestProtoBuf(self, verifyRequestProto: VerifyRequestProto):
+        if verifyRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        if not self.extraAuth:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_VERIFYREQUEST.code(), FAIL_SEND_VERIFYREQUEST.msg() + "  Intent to authenticate needs to be expressed during initial connect request.")
+            return
+
+        try:
+            serializedString = verifyRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.VERIFY_REQUEST + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_VERIFYREQUEST.code(), FAIL_SEND_VERIFYREQUEST.msg() + str(ex))
+            return
+
     def verifyMessage(self, apiData: str):
         """For IB's internal purpose. Allows to provide means of verification
         between the TWS and third party programs."""
+        if (self.useProtoBuf(OUT.VERIFY_MESSAGE)):
+            verifyMessageRequestProto = createVerifyMessageRequestProto(apiData)
+            self.verifyMessageProtoBuf(verifyMessageRequestProto)
+            return
 
         self.logRequest(current_fn_name(), vars())
 
@@ -6283,6 +6580,27 @@ class EClient(object):
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_VERIFYMESSAGE.code(), FAIL_SEND_VERIFYMESSAGE.msg() + str(ex))
             return
 
+    def verifyMessageProtoBuf(self, verifyMessageRequestProto: VerifyMessageRequestProto):
+        if verifyMessageRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = verifyMessageRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.VERIFY_MESSAGE + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_VERIFYMESSAGE.code(), FAIL_SEND_VERIFYMESSAGE.msg() + str(ex))
+            return
 
     def verifyAndAuthRequest(self, apiName: str, apiVersion: str, opaqueIsvKey: str):
         """For IB's internal purpose. Allows to provide means of verification
@@ -6953,6 +7271,11 @@ class EClient(object):
     def reqCurrentTimeInMillis(self):
         """Asks the current system time in milliseconds on the server side."""
 
+        if (self.useProtoBuf(OUT.REQ_CURRENT_TIME_IN_MILLIS)):
+            currentTimeInMillisRequestProto = createCurrentTimeInMillisRequestProto()
+            self.reqCurrentTimeInMillisProtoBuf(currentTimeInMillisRequestProto)
+            return
+
         self.logRequest(current_fn_name(), vars())
 
         if not self.isConnected():
@@ -6970,6 +7293,28 @@ class EClient(object):
 
         try:
             self.sendMsg(OUT.REQ_CURRENT_TIME_IN_MILLIS, "")
+        except Exception as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQCURRTIMEINMILLIS.code(), FAIL_SEND_REQCURRTIMEINMILLIS.msg() + str(ex))
+            return
+
+    def reqCurrentTimeInMillisProtoBuf(self, currentTimeInMillisRequestProto: CurrentTimeInMillisRequestProto):
+        if currentTimeInMillisRequestProto is None:
+            return
+
+        self.logRequest(current_fn_name(), vars())
+
+        if not self.isConnected():
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        try:
+            serializedString = currentTimeInMillisRequestProto.SerializeToString()
+
+            self.sendMsgProtoBuf(OUT.REQ_CURRENT_TIME_IN_MILLIS + PROTOBUF_MSG_ID, serializedString)
+
+        except ClientException as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
         except Exception as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQCURRTIMEINMILLIS.code(), FAIL_SEND_REQCURRTIMEINMILLIS.msg() + str(ex))
             return

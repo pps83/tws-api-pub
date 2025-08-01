@@ -1476,6 +1476,70 @@ Friend Class ApiEventSource
                                                     })
                          End Sub)
     End Sub
+
+    Private Sub EWrapper_nextValidIdProtoBuf(nextValidIdProto As IBApi.protobuf.NextValidId) Implements IBApi.EWrapper.nextValidIdProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent NextValidIdProtoBuf(Me, New NextValidIdProtoBufEventArgs With {
+                                                                 .nextValidIdProto = nextValidIdProto
+                                                                 })
+                         End Sub)
+    End Sub
+
+    Private Sub EWrapper_currentTimeProtoBuf(currentTimeProto As IBApi.protobuf.CurrentTime) Implements IBApi.EWrapper.currentTimeProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent CurrentTimeProtoBuf(Me, New CurrentTimeProtoBufEventArgs With {
+                                                                 .currentTimeProto = currentTimeProto
+                                                                 })
+                         End Sub)
+    End Sub
+
+    Private Sub EWrapper_currentTimeInMillisProtoBuf(currentTimeInMillisProto As IBApi.protobuf.CurrentTimeInMillis) Implements IBApi.EWrapper.currentTimeInMillisProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent CurrentTimeInMillisProtoBuf(Me, New CurrentTimeInMillisProtoBufEventArgs With {
+                                                                 .currentTimeInMillisProto = currentTimeInMillisProto
+                                                                 })
+                         End Sub)
+    End Sub
+
+    Private Sub EWrapper_verifyMessageApiProtoBuf(verifyMessageApiProto As IBApi.protobuf.VerifyMessageApi) Implements IBApi.EWrapper.verifyMessageApiProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent VerifyMessageApiProtoBuf(Me, New VerifyMessageApiProtoBufEventArgs With {
+                                                                 .verifyMessageApiProto = verifyMessageApiProto
+                                                                 })
+                         End Sub)
+    End Sub
+
+    Private Sub EWrapper_verifyCompletedProtoBuf(verifyCompletedProto As IBApi.protobuf.VerifyCompleted) Implements IBApi.EWrapper.verifyCompletedProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent VerifyCompletedProtoBuf(Me, New VerifyCompletedProtoBufEventArgs With {
+                                                                 .verifyCompletedProto = verifyCompletedProto
+                                                                 })
+                         End Sub)
+    End Sub
+
+    Private Sub EWrapper_displayGroupListProtoBuf(displayGroupListProto As IBApi.protobuf.DisplayGroupList) Implements IBApi.EWrapper.displayGroupListProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent DisplayGroupListProtoBuf(Me, New DisplayGroupListProtoBufEventArgs With {
+                                                                 .displayGroupListProto = displayGroupListProto
+                                                                 })
+                         End Sub)
+    End Sub
+
+    Private Sub EWrapper_displayGroupUpdatedProtoBuf(displayGroupUpdatedProto As IBApi.protobuf.DisplayGroupUpdated) Implements IBApi.EWrapper.displayGroupUpdatedProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent DisplayGroupUpdatedProtoBuf(Me, New DisplayGroupUpdatedProtoBufEventArgs With {
+                                                                 .displayGroupUpdatedProto = displayGroupUpdatedProto
+                                                                 })
+                         End Sub)
+    End Sub
+
+    Private Sub EWrapper_marketDepthExchangesProtoBuf(marketDepthExchangesProto As IBApi.protobuf.MarketDepthExchanges) Implements IBApi.EWrapper.marketDepthExchangesProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent MarketDepthExchangesProtoBuf(Me, New MarketDepthExchangesProtoBufEventArgs With {
+                                                                 .marketDepthExchangesProto = marketDepthExchangesProto
+                                                                 })
+                         End Sub)
+    End Sub
     '! [protobuf]
 
 #End Region
@@ -1640,6 +1704,14 @@ Friend Class ApiEventSource
     Event SmartComponentsProtoBuf(sender As Object, e As SmartComponentsProtoBufEventArgs)
     Event MarketRuleProtoBuf(sender As Object, e As MarketRuleProtoBufEventArgs)
     Event UserInfoProtoBuf(sender As Object, e As UserInfoProtoBufEventArgs)
+    Event NextValidIdProtoBuf(sender As Object, e As NextValidIdProtoBufEventArgs)
+    Event CurrentTimeProtoBuf(sender As Object, e As CurrentTimeProtoBufEventArgs)
+    Event CurrentTimeInMillisProtoBuf(sender As Object, e As CurrentTimeInMillisProtoBufEventArgs)
+    Event VerifyMessageApiProtoBuf(sender As Object, e As VerifyMessageApiProtoBufEventArgs)
+    Event VerifyCompletedProtoBuf(sender As Object, e As VerifyCompletedProtoBufEventArgs)
+    Event DisplayGroupListProtoBuf(sender As Object, e As DisplayGroupListProtoBufEventArgs)
+    Event DisplayGroupUpdatedProtoBuf(sender As Object, e As DisplayGroupUpdatedProtoBufEventArgs)
+    Event MarketDepthExchangesProtoBuf(sender As Object, e As MarketDepthExchangesProtoBufEventArgs)
 #End Region
 
 End Class

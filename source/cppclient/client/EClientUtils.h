@@ -80,6 +80,18 @@
 #include "SmartComponentsRequest.pb.h"
 #include "MarketRuleRequest.pb.h"
 #include "UserInfoRequest.pb.h"
+#include "IdsRequest.pb.h"
+#include "CurrentTimeRequest.pb.h"
+#include "CurrentTimeInMillisRequest.pb.h"
+#include "StartApiRequest.pb.h"
+#include "SetServerLogLevelRequest.pb.h"
+#include "VerifyRequest.pb.h"
+#include "VerifyMessageRequest.pb.h"
+#include "QueryDisplayGroupsRequest.pb.h"
+#include "SubscribeToGroupEventsRequest.pb.h"
+#include "UpdateDisplayGroupRequest.pb.h"
+#include "UnsubscribeFromGroupEventsRequest.pb.h"
+#include "MarketDepthExchangesRequest.pb.h"
 
 class EClientUtils {
 
@@ -174,6 +186,18 @@ public:
 	static protobuf::SmartComponentsRequest createSmartComponentsRequestProto(int reqId, const std::string& bboExchange);
 	static protobuf::MarketRuleRequest createMarketRuleRequestProto(int marketRuleId);
 	static protobuf::UserInfoRequest createUserInfoRequestProto(int reqId);
+	static protobuf::IdsRequest createIdsRequestProto(int numIds);
+	static protobuf::CurrentTimeRequest createCurrentTimeRequestProto();
+	static protobuf::CurrentTimeInMillisRequest createCurrentTimeInMillisRequestProto();
+	static protobuf::StartApiRequest createStartApiRequestProto(int clientId, const std::string& optionalCapabilities);
+	static protobuf::SetServerLogLevelRequest createSetServerLogLevelRequestProto(int logLevel);
+	static protobuf::VerifyRequest createVerifyRequestProto(const std::string& apiName, const std::string& apiVersion);
+	static protobuf::VerifyMessageRequest createVerifyMessageRequestProto(const std::string& apiData);
+	static protobuf::QueryDisplayGroupsRequest createQueryDisplayGroupsRequestProto(int reqId);
+	static protobuf::SubscribeToGroupEventsRequest createSubscribeToGroupEventsRequestProto(int reqId, int groupId);
+	static protobuf::UpdateDisplayGroupRequest createUpdateDisplayGroupRequestProto(int reqId, const std::string& contractInfo);
+	static protobuf::UnsubscribeFromGroupEventsRequest createUnsubscribeFromGroupEventsRequestProto(int reqId);
+	static protobuf::MarketDepthExchangesRequest createMarketDepthExchangesRequestProto();
 };
 
 #endif

@@ -19,6 +19,10 @@ import com.ib.client.protobuf.CompletedOrderProto;
 import com.ib.client.protobuf.CompletedOrdersEndProto;
 import com.ib.client.protobuf.ContractDataEndProto;
 import com.ib.client.protobuf.ContractDataProto;
+import com.ib.client.protobuf.CurrentTimeInMillisProto;
+import com.ib.client.protobuf.CurrentTimeProto;
+import com.ib.client.protobuf.DisplayGroupListProto;
+import com.ib.client.protobuf.DisplayGroupUpdatedProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
@@ -37,12 +41,14 @@ import com.ib.client.protobuf.HistoricalTicksLastProto;
 import com.ib.client.protobuf.HistoricalTicksProto;
 import com.ib.client.protobuf.ManagedAccountsProto;
 import com.ib.client.protobuf.MarketDataTypeProto;
+import com.ib.client.protobuf.MarketDepthExchangesProto;
 import com.ib.client.protobuf.MarketDepthL2Proto;
 import com.ib.client.protobuf.MarketDepthProto;
 import com.ib.client.protobuf.MarketRuleProto;
 import com.ib.client.protobuf.NewsArticleProto;
 import com.ib.client.protobuf.NewsBulletinProto;
 import com.ib.client.protobuf.NewsProvidersProto;
+import com.ib.client.protobuf.NextValidIdProto;
 import com.ib.client.protobuf.OpenOrderProto;
 import com.ib.client.protobuf.OpenOrdersEndProto;
 import com.ib.client.protobuf.OrderBoundProto;
@@ -76,6 +82,8 @@ import com.ib.client.protobuf.TickSizeProto;
 import com.ib.client.protobuf.TickSnapshotEndProto;
 import com.ib.client.protobuf.TickStringProto;
 import com.ib.client.protobuf.UserInfoProto;
+import com.ib.client.protobuf.VerifyCompletedProto;
+import com.ib.client.protobuf.VerifyMessageApiProto;
 import com.ib.client.protobuf.WshEventDataProto;
 import com.ib.client.protobuf.WshMetaDataProto;
 
@@ -259,5 +267,13 @@ public interface EWrapper {
     void smartComponentsProtoBuf(SmartComponentsProto.SmartComponents smartComponentsProto);
     void marketRuleProtoBuf(MarketRuleProto.MarketRule marketRuleProto);
     void userInfoProtoBuf(UserInfoProto.UserInfo userInfoProto);
+    void nextValidIdProtoBuf(NextValidIdProto.NextValidId nextValidIdProto);
+    void currentTimeProtoBuf(CurrentTimeProto.CurrentTime currentTimeProto);
+    void currentTimeInMillisProtoBuf(CurrentTimeInMillisProto.CurrentTimeInMillis currentTimeInMillisProto);
+    void verifyMessageApiProtoBuf(VerifyMessageApiProto.VerifyMessageApi verifyMessageApiProto);
+    void verifyCompletedProtoBuf(VerifyCompletedProto.VerifyCompleted verifyCompletedProto);
+    void displayGroupListProtoBuf(DisplayGroupListProto.DisplayGroupList displayGroupListProto);
+    void displayGroupUpdatedProtoBuf(DisplayGroupUpdatedProto.DisplayGroupUpdated displayGroupUpdatedProto);
+    void marketDepthExchangesProtoBuf(MarketDepthExchangesProto.MarketDepthExchanges marketDepthExchangesProto);
 }
 

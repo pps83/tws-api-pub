@@ -39,6 +39,7 @@
 #include "FamilyCode.pb.h"
 #include "SmartComponents.pb.h"
 #include "PriceIncrement.pb.h"
+#include "DepthMarketDataDescription.pb.h"
 
 class EDecoderUtils {
 
@@ -75,6 +76,7 @@ public:
     static FamilyCode decodeFamilyCode(const protobuf::FamilyCode& familyCodeProto);
     static SmartComponentsMap decodeSmartComponents(const protobuf::SmartComponents& smartComponentsProto);
     static PriceIncrement decodePriceIncrement(const protobuf::PriceIncrement& priceIncrementProto);
+    static DepthMktDataDescription decodeDepthMarketDataDescription(const protobuf::DepthMarketDataDescription& depthMarketDataDescriptionProto);
 };
 
 #endif

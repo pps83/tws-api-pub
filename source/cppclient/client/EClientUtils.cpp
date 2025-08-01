@@ -1044,3 +1044,76 @@ protobuf::UserInfoRequest EClientUtils::createUserInfoRequestProto(int reqId) {
     if (Utils::isValidValue(reqId)) userInfoRequestProto.set_reqid(reqId);
     return userInfoRequestProto;
 }
+
+protobuf::IdsRequest EClientUtils::createIdsRequestProto(int numIds) {
+    protobuf::IdsRequest idsRequestProto;
+    if (Utils::isValidValue(numIds)) idsRequestProto.set_numids(numIds);
+    return idsRequestProto;
+}
+
+protobuf::CurrentTimeRequest EClientUtils::createCurrentTimeRequestProto() {
+    protobuf::CurrentTimeRequest currentTimeRequestProto;
+    return currentTimeRequestProto;
+}
+
+protobuf::CurrentTimeInMillisRequest EClientUtils::createCurrentTimeInMillisRequestProto() {
+    protobuf::CurrentTimeInMillisRequest currentTimeInMillisRequestProto;
+    return currentTimeInMillisRequestProto;
+}
+
+protobuf::StartApiRequest EClientUtils::createStartApiRequestProto(int clientId, const std::string& optionalCapabilities) {
+    protobuf::StartApiRequest startApiRequestProto;
+    if (Utils::isValidValue(clientId)) startApiRequestProto.set_clientid(clientId);
+    if (!Utils::stringIsEmpty(optionalCapabilities)) startApiRequestProto.set_optionalcapabilities(optionalCapabilities);
+    return startApiRequestProto;
+}
+
+protobuf::SetServerLogLevelRequest EClientUtils::createSetServerLogLevelRequestProto(int logLevel) {
+    protobuf::SetServerLogLevelRequest setServerLogLevelRequestProto;
+    if (Utils::isValidValue(logLevel)) setServerLogLevelRequestProto.set_loglevel(logLevel);
+    return setServerLogLevelRequestProto;
+}
+
+protobuf::VerifyRequest EClientUtils::createVerifyRequestProto(const std::string& apiName, const std::string& apiVersion) {
+    protobuf::VerifyRequest verifyRequestProto;
+    if (!Utils::stringIsEmpty(apiName)) verifyRequestProto.set_apiname(apiName);
+    if (!Utils::stringIsEmpty(apiVersion)) verifyRequestProto.set_apiversion(apiVersion);
+    return verifyRequestProto;
+}
+
+protobuf::VerifyMessageRequest EClientUtils::createVerifyMessageRequestProto(const std::string& apiData) {
+    protobuf::VerifyMessageRequest verifyMessageRequestProto;
+    if (!Utils::stringIsEmpty(apiData)) verifyMessageRequestProto.set_apidata(apiData);
+    return verifyMessageRequestProto;
+}
+
+protobuf::QueryDisplayGroupsRequest EClientUtils::createQueryDisplayGroupsRequestProto(int reqId) {
+    protobuf::QueryDisplayGroupsRequest queryDisplayGroupsRequestProto;
+    if (Utils::isValidValue(reqId)) queryDisplayGroupsRequestProto.set_reqid(reqId);
+    return queryDisplayGroupsRequestProto;
+}
+
+protobuf::SubscribeToGroupEventsRequest EClientUtils::createSubscribeToGroupEventsRequestProto(int reqId, int groupId) {
+    protobuf::SubscribeToGroupEventsRequest subscribeToGroupEventsRequestProto;
+    if (Utils::isValidValue(reqId)) subscribeToGroupEventsRequestProto.set_reqid(reqId);
+    if (Utils::isValidValue(groupId)) subscribeToGroupEventsRequestProto.set_groupid(groupId);
+    return subscribeToGroupEventsRequestProto;
+}
+
+protobuf::UpdateDisplayGroupRequest EClientUtils::createUpdateDisplayGroupRequestProto(int reqId, const std::string& contractInfo) {
+    protobuf::UpdateDisplayGroupRequest updateDisplayGroupRequestProto;
+    if (Utils::isValidValue(reqId)) updateDisplayGroupRequestProto.set_reqid(reqId);
+    if (!Utils::stringIsEmpty(contractInfo)) updateDisplayGroupRequestProto.set_contractinfo(contractInfo);
+    return updateDisplayGroupRequestProto;
+}
+
+protobuf::UnsubscribeFromGroupEventsRequest EClientUtils::createUnsubscribeFromGroupEventsRequestProto(int reqId) {
+    protobuf::UnsubscribeFromGroupEventsRequest unsubscribeFromGroupEventsRequestProto;
+    if (Utils::isValidValue(reqId)) unsubscribeFromGroupEventsRequestProto.set_reqid(reqId);
+    return unsubscribeFromGroupEventsRequestProto;
+}
+
+protobuf::MarketDepthExchangesRequest EClientUtils::createMarketDepthExchangesRequestProto() {
+    protobuf::MarketDepthExchangesRequest marketDepthExchangesRequestProto;
+    return marketDepthExchangesRequestProto;
+}

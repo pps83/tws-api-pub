@@ -2130,11 +2130,11 @@ void TestCppClient::accountSummaryEnd( int reqId) {
 //! [accountsummaryend]
 
 void TestCppClient::verifyMessageAPI( const std::string& apiData) {
-	printf("verifyMessageAPI: %s\b", apiData.c_str());
+	printf("verifyMessageAPI: %s\n", apiData.c_str());
 }
 
 void TestCppClient::verifyCompleted( bool isSuccessful, const std::string& errorText) {
-	printf("verifyCompleted. IsSuccessfule: %d - Error: %s\n", isSuccessful, errorText.c_str());
+	printf("verifyCompleted. IsSuccessful: %d - Error: %s\n", isSuccessful, errorText.c_str());
 }
 
 void TestCppClient::verifyAndAuthMessageAPI( const std::string& apiDatai, const std::string& xyzChallenge) {
@@ -2640,4 +2640,12 @@ void TestCppClient::symbolSamplesProtoBuf(const protobuf::SymbolSamples& symbolS
 void TestCppClient::smartComponentsProtoBuf(const protobuf::SmartComponents& smartComponentsProto) {}
 void TestCppClient::marketRuleProtoBuf(const protobuf::MarketRule& marketRuleProto) {}
 void TestCppClient::userInfoProtoBuf(const protobuf::UserInfo& userInfoProto) {}
+void TestCppClient::nextValidIdProtoBuf(const protobuf::NextValidId& nextValidIdProto) {}
+void TestCppClient::currentTimeProtoBuf(const protobuf::CurrentTime& currentTimeProto) {}
+void TestCppClient::currentTimeInMillisProtoBuf(const protobuf::CurrentTimeInMillis& currentTimeInMillisProto) {}
+void TestCppClient::verifyMessageApiProtoBuf(const protobuf::VerifyMessageApi& verifyMessageApiProto) {}
+void TestCppClient::verifyCompletedProtoBuf(const protobuf::VerifyCompleted& verifyCompletedProto) {}
+void TestCppClient::displayGroupListProtoBuf(const protobuf::DisplayGroupList& displayGroupListProto) {}
+void TestCppClient::displayGroupUpdatedProtoBuf(const protobuf::DisplayGroupUpdated& displayGroupUpdatedProto) {}
+void TestCppClient::marketDepthExchangesProtoBuf(const protobuf::MarketDepthExchanges& marketDepthExchangesProto) {}
 #endif

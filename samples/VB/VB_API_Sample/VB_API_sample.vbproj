@@ -141,6 +141,10 @@
     <Compile Include="EventArgs\protobuf\AccountUpdateMultiProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\CommissionAndFeesReportProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\ContractDataEndProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\CurrentTimeInMillisProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\CurrentTimeProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\DisplayGroupListProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\DisplayGroupUpdatedProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\FamilyCodesProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\FundamentalsDataProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\HeadTimestampProtoBufEventArgs.vb" />
@@ -155,9 +159,11 @@
     <Compile Include="EventArgs\protobuf\HistoricalTicksLastProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\HistoricalTicksProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\ManagedAccountsProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\MarketDepthExchangesProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\MarketRuleProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\NewsArticleProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\NewsProvidersProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\NextValidIdProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\PnLProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\PnLSingleProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\PositionEndProtoBufEventArgs.vb" />
@@ -203,6 +209,8 @@
     <Compile Include="EventArgs\protobuf\UpdateNewsBulletinProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\UpdatePortfolioProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\UserInfoProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\VerifyCompletedProtoBufEventArgs.vb" />
+    <Compile Include="EventArgs\protobuf\VerifyMessageApiProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\WshEventDataProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\WshMetaDataProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\UserInfoEventArgs.vb" />

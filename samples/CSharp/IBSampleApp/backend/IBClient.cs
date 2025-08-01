@@ -1593,5 +1593,68 @@ namespace IBSampleApp
                 sc.Post(t => tmp(userInfoProto), null);
         }
 
+        public event Action<IBApi.protobuf.NextValidId> NextValidIdProtoBuf;
+        void EWrapper.nextValidIdProtoBuf(IBApi.protobuf.NextValidId nextValidIdProto)
+        {
+            var tmp = NextValidIdProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(nextValidIdProto), null);
+        }
+
+        public event Action<IBApi.protobuf.CurrentTime> CurrentTimeProtoBuf;
+        void EWrapper.currentTimeProtoBuf(IBApi.protobuf.CurrentTime currentTimeProto)
+        {
+            var tmp = CurrentTimeProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(currentTimeProto), null);
+        }
+
+        public event Action<IBApi.protobuf.CurrentTimeInMillis> CurrentTimeInMillisProtoBuf;
+        void EWrapper.currentTimeInMillisProtoBuf(IBApi.protobuf.CurrentTimeInMillis currentTimeInMillisProto)
+        {
+            var tmp = CurrentTimeInMillisProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(currentTimeInMillisProto), null);
+        }
+
+        public event Action<IBApi.protobuf.VerifyMessageApi> VerifyMessageApiProtoBuf;
+        void EWrapper.verifyMessageApiProtoBuf(IBApi.protobuf.VerifyMessageApi verifyMessageApiProto)
+        {
+            var tmp = VerifyMessageApiProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(verifyMessageApiProto), null);
+        }
+
+        public event Action<IBApi.protobuf.VerifyCompleted> VerifyCompletedProtoBuf;
+        void EWrapper.verifyCompletedProtoBuf(IBApi.protobuf.VerifyCompleted verifyCompletedProto)
+        {
+            var tmp = VerifyCompletedProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(verifyCompletedProto), null);
+        }
+
+        public event Action<IBApi.protobuf.DisplayGroupList> DisplayGroupListProtoBuf;
+        void EWrapper.displayGroupListProtoBuf(IBApi.protobuf.DisplayGroupList displayGroupListProto)
+        {
+            var tmp = DisplayGroupListProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(displayGroupListProto), null);
+        }
+
+        public event Action<IBApi.protobuf.DisplayGroupUpdated> DisplayGroupUpdatedProtoBuf;
+        void EWrapper.displayGroupUpdatedProtoBuf(IBApi.protobuf.DisplayGroupUpdated displayGroupUpdatedProto)
+        {
+            var tmp = DisplayGroupUpdatedProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(displayGroupUpdatedProto), null);
+        }
+
+        public event Action<IBApi.protobuf.MarketDepthExchanges> MarketDepthExchangesProtoBuf;
+        void EWrapper.marketDepthExchangesProtoBuf(IBApi.protobuf.MarketDepthExchanges marketDepthExchangesProto)
+        {
+            var tmp = MarketDepthExchangesProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(marketDepthExchangesProto), null);
+        }
     }
 }

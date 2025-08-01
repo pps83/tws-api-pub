@@ -15,7 +15,7 @@ from ibapi.ineligibility_reason import IneligibilityReason
 from ibapi.utils import floatMaxString, getEnumTypeFromString, decimalMaxString, isValidIntValue
 from ibapi.contract import FundDistributionPolicyIndicator
 from ibapi.contract import FundAssetType
-from ibapi.common import BarData, HistogramData, TickAttribBidAsk, TickAttribLast, HistoricalTick, HistoricalTickBidAsk, HistoricalTickLast, FamilyCode, PriceIncrement, SmartComponent, SmartComponentMap
+from ibapi.common import BarData, HistogramData, TickAttribBidAsk, TickAttribLast, HistoricalTick, HistoricalTickBidAsk, HistoricalTickLast, FamilyCode, PriceIncrement, SmartComponent, SmartComponentMap, DepthMktDataDescription
 
 from ibapi.protobuf.Contract_pb2 import Contract as ContractProto
 from ibapi.protobuf.DeltaNeutralContract_pb2 import DeltaNeutralContract as DeltaNeutralContractProto
@@ -35,6 +35,7 @@ from ibapi.protobuf.FamilyCode_pb2 import FamilyCode as FamilyCodeProto
 from ibapi.protobuf.SmartComponents_pb2 import SmartComponents as SmartComponentsProto
 from ibapi.protobuf.SmartComponent_pb2 import SmartComponent as SmartComponentProto
 from ibapi.protobuf.PriceIncrement_pb2 import PriceIncrement as PriceIncrementProto
+from ibapi.protobuf.DepthMarketDataDescription_pb2 import DepthMarketDataDescription as DepthMarketDataDescriptionProto
 
 @staticmethod
 def decodeContract(contractProto: ContractProto) -> Contract:
@@ -651,3 +652,13 @@ def decodePriceIncrement(priceIncrementProto: PriceIncrementProto) -> PriceIncre
     if priceIncrementProto and priceIncrementProto.HasField('lowEdge'): priceIncrement.lowEdge = priceIncrementProto.lowEdge
     if priceIncrementProto and priceIncrementProto.HasField('increment'): priceIncrement.increment = priceIncrementProto.increment
     return priceIncrement
+
+@staticmethod
+def decodeDepthMarketDataDescription(depthMarketDataDescriptionProto: DepthMarketDataDescriptionProto) -> DepthMktDataDescription:
+    description = DepthMktDataDescription()
+    if depthMarketDataDescriptionProto.HasField('exchange'): description.exchange = depthMarketDataDescriptionProto.exchange
+    if depthMarketDataDescriptionProto.HasField('secType'): description.secType = depthMarketDataDescriptionProto.secType
+    if depthMarketDataDescriptionProto.HasField('listingExch'): description.listingExch = depthMarketDataDescriptionProto.listingExch
+    if depthMarketDataDescriptionProto.HasField('serviceDataType'): description.serviceDataType = depthMarketDataDescriptionProto.serviceDataType
+    if depthMarketDataDescriptionProto.HasField('aggGroup'): description.aggGroup = depthMarketDataDescriptionProto.aggGroup
+    return description

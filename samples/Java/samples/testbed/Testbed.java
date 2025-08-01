@@ -79,6 +79,7 @@ public class Testbed {
 		//realTimeBars(wrapper.getClient());    
 		//wshCalendarOperations(wrapper.getClient());
 		//miscellaneous(wrapper.getClient());
+		linkingOperations(wrapper.getClient());
 
 		Thread.sleep(100000);
 		m_client.eDisconnect();
@@ -1079,5 +1080,29 @@ public class Testbed {
         //! [reqcurrenttimeinmillis]
         client.reqCurrentTimeInMillis();
         //! [reqcurrenttimeinmillis]
+    }
+    
+    private static void linkingOperations(EClientSocket client) throws InterruptedException {
+        //! [querydisplaygroups]
+        client.queryDisplayGroups(9001);
+        //! [querydisplaygroups]
+
+        Thread.sleep(1000);
+
+        //! [subscribetogroupevents]
+        client.subscribeToGroupEvents(9002, 1);
+        //! [subscribetogroupevents]
+
+        Thread.sleep(1000);
+
+        //! [updatedisplaygroup]
+        client.updateDisplayGroup(9002, "8314@SMART");
+        //! [updatedisplaygroup]
+
+        Thread.sleep(1000);
+
+        //! [subscribefromgroupevents]
+        client.unsubscribeFromGroupEvents(9002);
+        //! [subscribefromgroupevents]
     }
 }

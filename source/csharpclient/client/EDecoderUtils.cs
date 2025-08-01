@@ -694,5 +694,16 @@ namespace IBApi
             double increment = priceIncrementProto != null && priceIncrementProto.HasIncrement ? priceIncrementProto.Increment : 0;
             return new PriceIncrement(lowEdge, increment);
         }
+
+        public static DepthMktDataDescription decodeDepthMarketDataDescription(protobuf.DepthMarketDataDescription depthMarketDataDescriptionProto)
+        {
+            DepthMktDataDescription depthMktDataDescription = new DepthMktDataDescription();
+            if (depthMarketDataDescriptionProto.HasExchange) depthMktDataDescription.Exchange = depthMarketDataDescriptionProto.Exchange;
+            if (depthMarketDataDescriptionProto.HasSecType) depthMktDataDescription.SecType = depthMarketDataDescriptionProto.SecType;
+            if (depthMarketDataDescriptionProto.HasListingExch) depthMktDataDescription.ListingExch = depthMarketDataDescriptionProto.ListingExch;
+            if (depthMarketDataDescriptionProto.HasServiceDataType) depthMktDataDescription.ServiceDataType = depthMarketDataDescriptionProto.ServiceDataType;
+            if (depthMarketDataDescriptionProto.HasAggGroup) depthMktDataDescription.AggGroup = depthMarketDataDescriptionProto.AggGroup;
+            return depthMktDataDescription;
+        }
     }
 }

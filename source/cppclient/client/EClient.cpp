@@ -1766,6 +1766,11 @@ void EClient::reqContractDataProtoBuf(const protobuf::ContractDataRequest& contr
 
 void EClient::reqCurrentTime()
 {
+    if (useProtoBuf(REQ_CURRENT_TIME)) {
+        reqCurrentTimeProtoBuf(EClientUtils::createCurrentTimeRequestProto());
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -1782,6 +1787,32 @@ void EClient::reqCurrentTime()
     ENCODE_FIELD( VERSION);
 
     closeAndSend( msg.str());
+}
+
+void EClient::reqCurrentTimeProtoBuf(const protobuf::CurrentTimeRequest& currentTimeRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send current time req
+        ENCODE_MSG_ID(REQ_CURRENT_TIME + PROTOBUF_MSG_ID);
+        currentTimeRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
 }
 
 void EClient::placeOrderProtoBuf(const protobuf::PlaceOrderRequest& placeOrderRequestProto)
@@ -3027,6 +3058,11 @@ void EClient::reqExecutions(int reqId, const ExecutionFilter& filter)
 
 void EClient::reqIds( int numIds)
 {
+    if (useProtoBuf(REQ_IDS)) {
+        reqIdsProtoBuf(EClientUtils::createIdsRequestProto(numIds));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3044,6 +3080,32 @@ void EClient::reqIds( int numIds)
     ENCODE_FIELD( numIds);
 
     closeAndSend( msg.str());
+}
+
+void EClient::reqIdsProtoBuf(const protobuf::IdsRequest& idsRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send req ids request
+        ENCODE_MSG_ID(REQ_IDS + PROTOBUF_MSG_ID);
+        idsRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
 }
 
 void EClient::reqNewsBulletins(bool allMsgs)
@@ -3139,6 +3201,11 @@ void EClient::cancelNewsBulletinsProtoBuf(const protobuf::CancelNewsBulletins& c
 
 void EClient::setServerLogLevel(int logLevel)
 {
+    if (useProtoBuf(SET_SERVER_LOGLEVEL)) {
+        setServerLogLevelProtoBuf(EClientUtils::createSetServerLogLevelRequestProto(logLevel));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3156,6 +3223,32 @@ void EClient::setServerLogLevel(int logLevel)
     ENCODE_FIELD( logLevel);
 
     closeAndSend( msg.str());
+}
+
+void EClient::setServerLogLevelProtoBuf(const protobuf::SetServerLogLevelRequest& setServerLogLevelRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send set server log level message
+        ENCODE_MSG_ID(SET_SERVER_LOGLEVEL + PROTOBUF_MSG_ID);
+        setServerLogLevelRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
 }
 
 void EClient::reqManagedAccts()
@@ -3819,6 +3912,11 @@ void EClient::cancelAccountSummaryProtoBuf(const protobuf::CancelAccountSummary&
 
 void EClient::verifyRequest(const std::string& apiName, const std::string& apiVersion)
 {
+    if (useProtoBuf(VERIFY_REQUEST)) {
+        verifyRequestProtoBuf(EClientUtils::createVerifyRequestProto(apiName, apiVersion));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3856,8 +3954,45 @@ void EClient::verifyRequest(const std::string& apiName, const std::string& apiVe
     closeAndSend( msg.str());
 }
 
+void EClient::verifyRequestProtoBuf(const protobuf::VerifyRequest& verifyRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    if (!m_extraAuth) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+            "  Intent to authenticate needs to be expressed during initial connect request.", "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send verify request
+        ENCODE_MSG_ID(VERIFY_REQUEST + PROTOBUF_MSG_ID);
+        verifyRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::verifyMessage(const std::string& apiData)
 {
+    if (useProtoBuf(VERIFY_MESSAGE)) {
+        verifyMessageProtoBuf(EClientUtils::createVerifyMessageRequestProto(apiData));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3886,6 +4021,32 @@ void EClient::verifyMessage(const std::string& apiData)
     }
 
     closeAndSend( msg.str());
+}
+
+void EClient::verifyMessageProtoBuf(const protobuf::VerifyMessageRequest& verifyMessageRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send verify message
+        ENCODE_MSG_ID(VERIFY_MESSAGE + PROTOBUF_MSG_ID);
+        verifyMessageRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
 }
 
 void EClient::verifyAndAuthRequest(const std::string& apiName, const std::string& apiVersion, const std::string& opaqueIsvKey)
@@ -3963,6 +4124,11 @@ void EClient::verifyAndAuthMessage(const std::string& apiData, const std::string
 
 void EClient::queryDisplayGroups( int reqId)
 {
+    if (useProtoBuf(QUERY_DISPLAY_GROUPS)) {
+        queryDisplayGroupsProtoBuf(EClientUtils::createQueryDisplayGroupsRequestProto(reqId));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3987,8 +4153,41 @@ void EClient::queryDisplayGroups( int reqId)
     closeAndSend( msg.str());
 }
 
+void EClient::queryDisplayGroupsProtoBuf(const protobuf::QueryDisplayGroupsRequest& queryDisplayGroupsRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = queryDisplayGroupsRequestProto.has_reqid() ? queryDisplayGroupsRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send query display groups request
+        ENCODE_MSG_ID(QUERY_DISPLAY_GROUPS + PROTOBUF_MSG_ID);
+        queryDisplayGroupsRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::subscribeToGroupEvents( int reqId, int groupId)
 {
+    if (useProtoBuf(SUBSCRIBE_TO_GROUP_EVENTS)) {
+        subscribeToGroupEventsProtoBuf(EClientUtils::createSubscribeToGroupEventsRequestProto(reqId, groupId));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -4014,8 +4213,41 @@ void EClient::subscribeToGroupEvents( int reqId, int groupId)
     closeAndSend( msg.str());
 }
 
+void EClient::subscribeToGroupEventsProtoBuf(const protobuf::SubscribeToGroupEventsRequest& subscribeToGroupEventsRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = subscribeToGroupEventsRequestProto.has_reqid() ? subscribeToGroupEventsRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send subscribe to group events request
+        ENCODE_MSG_ID(SUBSCRIBE_TO_GROUP_EVENTS + PROTOBUF_MSG_ID);
+        subscribeToGroupEventsRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::updateDisplayGroup( int reqId, const std::string& contractInfo)
 {
+    if (useProtoBuf(UPDATE_DISPLAY_GROUP)) {
+        updateDisplayGroupProtoBuf(EClientUtils::createUpdateDisplayGroupRequestProto(reqId, contractInfo));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -4047,8 +4279,41 @@ void EClient::updateDisplayGroup( int reqId, const std::string& contractInfo)
     closeAndSend( msg.str());
 }
 
+void EClient::updateDisplayGroupProtoBuf(const protobuf::UpdateDisplayGroupRequest& updateDisplayGroupRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = updateDisplayGroupRequestProto.has_reqid() ? updateDisplayGroupRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send update display group request
+        ENCODE_MSG_ID(UPDATE_DISPLAY_GROUP + PROTOBUF_MSG_ID);
+        updateDisplayGroupRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::startApi()
 {
+    if (useProtoBuf(START_API)) {
+        startApiProtoBuf(EClientUtils::createStartApiRequestProto(m_clientId, m_optionalCapabilities));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -4086,8 +4351,39 @@ void EClient::startApi()
     }
 }
 
+void EClient::startApiProtoBuf(const protobuf::StartApiRequest& startApiRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send start api request
+        ENCODE_MSG_ID(START_API + PROTOBUF_MSG_ID);
+        startApiRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::unsubscribeFromGroupEvents( int reqId)
 {
+    if (useProtoBuf(UNSUBSCRIBE_FROM_GROUP_EVENTS)) {
+        unsubscribeFromGroupEventsProtoBuf(EClientUtils::createUnsubscribeFromGroupEventsRequestProto(reqId));
+        return;
+    }
+
     // not connected?
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -4110,6 +4406,34 @@ void EClient::unsubscribeFromGroupEvents( int reqId)
     ENCODE_FIELD( reqId);
 
     closeAndSend( msg.str());
+}
+
+void EClient::unsubscribeFromGroupEventsProtoBuf(const protobuf::UnsubscribeFromGroupEventsRequest& unsubscribeFromGroupEventsRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = unsubscribeFromGroupEventsRequestProto.has_reqid() ? unsubscribeFromGroupEventsRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send unsubscribe from group events request
+        ENCODE_MSG_ID(UNSUBSCRIBE_FROM_GROUP_EVENTS + PROTOBUF_MSG_ID);
+        unsubscribeFromGroupEventsRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
 }
 
 void EClient::reqPositionsMulti( int reqId, const std::string& account, const std::string& modelCode)
@@ -4597,6 +4921,11 @@ void EClient::reqMatchingSymbolsProtoBuf(const protobuf::MatchingSymbolsRequest&
 
 void EClient::reqMktDepthExchanges()
 {
+    if (useProtoBuf(REQ_MKT_DEPTH_EXCHANGES)) {
+        reqMarketDepthExchangesProtoBuf(EClientUtils::createMarketDepthExchangesRequestProto());
+        return;
+    }
+
     if( !isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
@@ -4613,6 +4942,32 @@ void EClient::reqMktDepthExchanges()
     prepareBuffer(msg);
 
     ENCODE_MSG_ID(REQ_MKT_DEPTH_EXCHANGES);
+
+    closeAndSend(msg.str());
+}
+
+void EClient::reqMarketDepthExchangesProtoBuf(const protobuf::MarketDepthExchangesRequest& marketDepthExchangesRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send market depth exchanges request
+        ENCODE_MSG_ID(REQ_MKT_DEPTH_EXCHANGES + PROTOBUF_MSG_ID);
+        marketDepthExchangesRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
 
     closeAndSend(msg.str());
 }
@@ -5919,6 +6274,11 @@ void EClient::reqUserInfoProtoBuf(const protobuf::UserInfoRequest& userInfoReque
 
 void EClient::reqCurrentTimeInMillis()
 {
+    if (useProtoBuf(REQ_CURRENT_TIME_IN_MILLIS)) {
+        reqCurrentTimeInMillisProtoBuf(EClientUtils::createCurrentTimeInMillisRequestProto());
+        return;
+    }
+
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -5935,6 +6295,32 @@ void EClient::reqCurrentTimeInMillis()
 
     // send current time in millis req
     ENCODE_MSG_ID(REQ_CURRENT_TIME_IN_MILLIS);
+
+    closeAndSend(msg.str());
+}
+
+void EClient::reqCurrentTimeInMillisProtoBuf(const protobuf::CurrentTimeInMillisRequest& currentTimeInMillisRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send current time in millis req
+        ENCODE_MSG_ID(REQ_CURRENT_TIME_IN_MILLIS + PROTOBUF_MSG_ID);
+        currentTimeInMillisRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
 
     closeAndSend(msg.str());
 }

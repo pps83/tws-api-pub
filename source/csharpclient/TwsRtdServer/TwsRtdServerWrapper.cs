@@ -378,5 +378,13 @@ namespace TwsRtdServer
         public virtual void smartComponentsProtoBuf(IBApi.protobuf.SmartComponents smartComponentsProto) { }
         public virtual void marketRuleProtoBuf(IBApi.protobuf.MarketRule marketRuleProto) { }
         public virtual void userInfoProtoBuf(IBApi.protobuf.UserInfo userInfoProto) { }
+        public virtual void nextValidIdProtoBuf(IBApi.protobuf.NextValidId nextValidIdProto) { }
+        public virtual void currentTimeProtoBuf(IBApi.protobuf.CurrentTime currentTimeProto) { }
+        public virtual void currentTimeInMillisProtoBuf(IBApi.protobuf.CurrentTimeInMillis currentTimeInMillisProto) { }
+        public virtual void verifyMessageApiProtoBuf(IBApi.protobuf.VerifyMessageApi verifyMessageApiProto) { }
+        public virtual void verifyCompletedProtoBuf(IBApi.protobuf.VerifyCompleted verifyCompletedProto) { }
+        public virtual void displayGroupListProtoBuf(IBApi.protobuf.DisplayGroupList displayGroupListProto) { }
+        public virtual void displayGroupUpdatedProtoBuf(IBApi.protobuf.DisplayGroupUpdated displayGroupUpdatedProto) { }
+        public virtual void marketDepthExchangesProtoBuf(IBApi.protobuf.MarketDepthExchanges marketDepthExchangesProto) { }
     }
 }

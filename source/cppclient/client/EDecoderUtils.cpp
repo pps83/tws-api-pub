@@ -662,3 +662,13 @@ PriceIncrement EDecoderUtils::decodePriceIncrement(const protobuf::PriceIncremen
     priceIncrement.increment = priceIncrementProto.has_increment() ? priceIncrementProto.increment() : 0.0;
     return priceIncrement;
 }
+
+DepthMktDataDescription EDecoderUtils::decodeDepthMarketDataDescription(const protobuf::DepthMarketDataDescription& depthMarketDataDescriptionProto) {
+    DepthMktDataDescription depthMktDataDescription;
+    if (depthMarketDataDescriptionProto.has_exchange()) depthMktDataDescription.exchange = depthMarketDataDescriptionProto.exchange();
+    if (depthMarketDataDescriptionProto.has_sectype()) depthMktDataDescription.secType = depthMarketDataDescriptionProto.sectype();
+    if (depthMarketDataDescriptionProto.has_listingexch()) depthMktDataDescription.listingExch = depthMarketDataDescriptionProto.listingexch();
+    if (depthMarketDataDescriptionProto.has_servicedatatype()) depthMktDataDescription.serviceDataType = depthMarketDataDescriptionProto.servicedatatype();
+    if (depthMarketDataDescriptionProto.has_agggroup()) depthMktDataDescription.aggGroup = depthMarketDataDescriptionProto.agggroup();
+    return depthMktDataDescription;
+}

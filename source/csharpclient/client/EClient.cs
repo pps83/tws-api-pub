@@ -161,6 +161,12 @@ namespace IBApi
          */
         public void startApi()
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.StartApi))
+            {
+                startApiProtoBuf(EClientUtils.createStartApiRequestProto(clientId, optionalCapabilities));
+                return;
+            }
+
             if (!CheckConnection()) return;
 
             const int VERSION = 2;
@@ -184,6 +190,27 @@ namespace IBApi
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_STARTAPI);
         }
 
+        public void startApiProtoBuf(protobuf.StartApiRequest startApiRequestProto)
+        {
+            if (startApiRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.StartApi, serverVersion);
+                paramsList.AddParameter(startApiRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_STARTAPI);
+        }
 
         public string optionalCapabilities { get; set; }
 
@@ -2128,6 +2155,12 @@ namespace IBApi
          */
         public void reqCurrentTime()
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestCurrentTime))
+            {
+                reqCurrentTimeProtoBuf(EClientUtils.createCurrentTimeRequestProto());
+                return;
+            }
+
             var VERSION = 1;
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.CURRENT_TIME, " It does not support current time requests.")) return;
@@ -2137,6 +2170,28 @@ namespace IBApi
 
             paramsList.AddParameter(OutgoingMessages.RequestCurrentTime, serverVersion);
             paramsList.AddParameter(VERSION); //version
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCURRTIME);
+        }
+
+        public void reqCurrentTimeProtoBuf(protobuf.CurrentTimeRequest currentTimeRequestProto)
+        {
+            if (currentTimeRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestCurrentTime, serverVersion);
+                paramsList.AddParameter(currentTimeRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCURRTIME);
         }
 
@@ -2527,6 +2582,12 @@ namespace IBApi
          */
         public void reqIds(int numIds)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestIds))
+            {
+                reqIdsProtoBuf(EClientUtils.createIdsRequestProto(numIds));
+                return;
+            }
+
             if (!CheckConnection()) return;
             const int VERSION = 1;
 
@@ -2536,6 +2597,28 @@ namespace IBApi
             paramsList.AddParameter(OutgoingMessages.RequestIds, serverVersion);
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(numIds);
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_GENERIC);
+        }
+
+        public void reqIdsProtoBuf(protobuf.IdsRequest idsRequestProto)
+        {
+            if (idsRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestIds, serverVersion);
+                paramsList.AddParameter(idsRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_GENERIC);
         }
 
@@ -3200,6 +3283,12 @@ namespace IBApi
          */
         public void setServerLogLevel(int logLevel)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.ChangeServerLog))
+            {
+                setServerLogLevelProtoBuf(EClientUtils.createSetServerLogLevelRequestProto(logLevel));
+                return;
+            }
+
             if (!CheckConnection()) return;
 
             const int VERSION = 1;
@@ -3214,11 +3303,39 @@ namespace IBApi
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_SERVER_LOG_LEVEL);
         }
 
+        public void setServerLogLevelProtoBuf(protobuf.SetServerLogLevelRequest setServerLogLevelRequestProto)
+        {
+            if (setServerLogLevelRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.ChangeServerLog, serverVersion);
+                paramsList.AddParameter(setServerLogLevelRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_SERVER_LOG_LEVEL);
+        }
+
         /**
          * @brief For IB's internal purpose. Allows to provide means of verification between the TWS and third party programs.
          */
         public void verifyRequest(string apiName, string apiVersion)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.VerifyRequest))
+            {
+                verifyRequestProtoBuf(EClientUtils.createVerifyRequestProto(apiName, apiVersion));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.LINKING, " It does not support verification request.")) return;
             if (!extraAuth)
@@ -3247,11 +3364,44 @@ namespace IBApi
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_VERIFYREQUEST);
         }
 
+        public void verifyRequestProtoBuf(protobuf.VerifyRequest verifyRequestProto)
+        {
+            if (verifyRequestProto == null) return;
+            if (!CheckConnection()) return;
+            if (!extraAuth)
+            {
+                ReportError(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.FAIL_SEND_VERIFYMESSAGE, " Intent to authenticate needs to be expressed during initial connect request.");
+                return;
+            }
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.VerifyRequest, serverVersion);
+                paramsList.AddParameter(verifyRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_VERIFYREQUEST);
+        }
+
         /**
          * @brief For IB's internal purpose. Allows to provide means of verification between the TWS and third party programs.
          */
         public void verifyMessage(string apiData)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.VerifyMessage))
+            {
+                verifyMessageProtoBuf(EClientUtils.createVerifyMessageRequestProto(apiData));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.LINKING, " It does not support verification message sending.")) return;
 
@@ -3264,6 +3414,28 @@ namespace IBApi
                 paramsList.AddParameter(OutgoingMessages.VerifyMessage, serverVersion);
                 paramsList.AddParameter(VERSION);
                 paramsList.AddParameter(apiData);
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_VERIFYMESSAGE);
+        }
+
+        public void verifyMessageProtoBuf(protobuf.VerifyMessageRequest verifyMessageRequestProto)
+        {
+            if (verifyMessageRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.VerifyMessage, serverVersion);
+                paramsList.AddParameter(verifyMessageRequestProto.ToByteArray());
             }
             catch (EClientException e)
             {
@@ -3342,6 +3514,12 @@ namespace IBApi
          */
         public void queryDisplayGroups(int requestId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.QueryDisplayGroups))
+            {
+                queryDisplayGroupsProtoBuf(EClientUtils.createQueryDisplayGroupsRequestProto(requestId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.LINKING, " It does not support queryDisplayGroups request.")) return;
 
@@ -3355,6 +3533,30 @@ namespace IBApi
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_QUERYDISPLAYGROUPS);
         }
 
+        public void queryDisplayGroupsProtoBuf(protobuf.QueryDisplayGroupsRequest queryDisplayGroupsRequestProto)
+        {
+            if (queryDisplayGroupsRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int requestId = queryDisplayGroupsRequestProto.HasReqId ? queryDisplayGroupsRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.QueryDisplayGroups, serverVersion);
+                paramsList.AddParameter(queryDisplayGroupsRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(requestId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(requestId, paramsList, lengthPos, EClientErrors.FAIL_SEND_QUERYDISPLAYGROUPS);
+        }
+
         /**
          * @brief Integrates API client and TWS window grouping.
          * @param requestId is the Id chosen for this subscription request
@@ -3362,6 +3564,12 @@ namespace IBApi
          */
         public void subscribeToGroupEvents(int requestId, int groupId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.SubscribeToGroupEvents))
+            {
+                subscribeToGroupEventsProtoBuf(EClientUtils.createSubscribeToGroupEventsRequestProto(requestId, groupId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.LINKING, " It does not support subscribeToGroupEvents request.")) return;
 
@@ -3376,6 +3584,30 @@ namespace IBApi
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_SUBSCRIBETOGROUPEVENTS);
         }
 
+        public void subscribeToGroupEventsProtoBuf(protobuf.SubscribeToGroupEventsRequest subscribeToGroupEventsRequestProto)
+        {
+            if (subscribeToGroupEventsRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int requestId = subscribeToGroupEventsRequestProto.HasReqId ? subscribeToGroupEventsRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.SubscribeToGroupEvents, serverVersion);
+                paramsList.AddParameter(subscribeToGroupEventsRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(requestId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(requestId, paramsList, lengthPos, EClientErrors.FAIL_SEND_SUBSCRIBETOGROUPEVENTS);
+        }
+
         /**
          * @brief Updates the contract displayed in a TWS Window Group
          * @param requestId is the ID chosen for this request
@@ -3387,6 +3619,12 @@ namespace IBApi
          */
         public void updateDisplayGroup(int requestId, string contractInfo)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.UpdateDisplayGroup))
+            {
+                updateDisplayGroupProtoBuf(EClientUtils.createUpdateDisplayGroupRequestProto(requestId, contractInfo));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.LINKING, " It does not support updateDisplayGroup request.")) return;
 
@@ -3410,11 +3648,41 @@ namespace IBApi
             CloseAndSend(requestId, paramsList, lengthPos, EClientErrors.FAIL_SEND_UPDATEDISPLAYGROUP);
         }
 
+        public void updateDisplayGroupProtoBuf(protobuf.UpdateDisplayGroupRequest updateDisplayGroupRequestProto)
+        {
+            if (updateDisplayGroupRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int requestId = updateDisplayGroupRequestProto.HasReqId ? updateDisplayGroupRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.UpdateDisplayGroup, serverVersion);
+                paramsList.AddParameter(updateDisplayGroupRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(requestId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(requestId, paramsList, lengthPos, EClientErrors.FAIL_SEND_UPDATEDISPLAYGROUP);
+        }
+
         /**
          * @brief Cancels a TWS Window Group subscription
          */
         public void unsubscribeFromGroupEvents(int requestId)
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.UnsubscribeFromGroupEvents))
+            {
+                unsubscribeFromGroupEventsProtoBuf(EClientUtils.createUnsubscribeFromGroupEventsRequestProto(requestId));
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.LINKING, " It does not support unsubscribeFromGroupEvents request.")) return;
 
@@ -3426,6 +3694,30 @@ namespace IBApi
             paramsList.AddParameter(VERSION);
             paramsList.AddParameter(requestId);
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_UNSUBSCRIBEFROMGROUPEVENTS);
+        }
+
+        public void unsubscribeFromGroupEventsProtoBuf(protobuf.UnsubscribeFromGroupEventsRequest unsubscribeFromGroupEventsRequestProto)
+        {
+            if (unsubscribeFromGroupEventsRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int requestId = unsubscribeFromGroupEventsRequestProto.HasReqId ? unsubscribeFromGroupEventsRequestProto.ReqId : IncomingMessage.NotValid;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.UnsubscribeFromGroupEvents, serverVersion);
+                paramsList.AddParameter(unsubscribeFromGroupEventsRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(requestId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(requestId, paramsList, lengthPos, EClientErrors.FAIL_SEND_UNSUBSCRIBEFROMGROUPEVENTS);
         }
 
         /**
@@ -3876,6 +4168,12 @@ namespace IBApi
          */
         public void reqMktDepthExchanges()
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestMktDepthExchanges))
+            {
+                reqMarketDepthExchangesProtoBuf(EClientUtils.createMarketDepthExchangesRequestProto());
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.REQ_MKT_DEPTH_EXCHANGES, " It does not support market depth exchanges requests.")) return;
 
@@ -3883,6 +4181,28 @@ namespace IBApi
             var lengthPos = prepareBuffer(paramsList);
 
             paramsList.AddParameter(OutgoingMessages.RequestMktDepthExchanges, serverVersion);
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQMKTDEPTHEXCHANGES);
+        }
+
+        public void reqMarketDepthExchangesProtoBuf(protobuf.MarketDepthExchangesRequest marketDepthExchangesRequestProto)
+        {
+            if (marketDepthExchangesRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestMktDepthExchanges, serverVersion);
+                paramsList.AddParameter(marketDepthExchangesRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQMKTDEPTHEXCHANGES);
         }
 
@@ -4950,6 +5270,12 @@ namespace IBApi
          */
         public void reqCurrentTimeInMillis()
         {
+            if (useProtoBuf(serverVersion, OutgoingMessages.RequestCurrentTimeInMillis))
+            {
+                reqCurrentTimeInMillisProtoBuf(EClientUtils.createCurrentTimeInMillisRequestProto());
+                return;
+            }
+
             if (!CheckConnection()) return;
             if (!CheckServerVersion(MinServerVer.MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS, " It does not support current time in millis requests.")) return;
 
@@ -4957,6 +5283,28 @@ namespace IBApi
             var lengthPos = prepareBuffer(paramsList);
 
             paramsList.AddParameter(OutgoingMessages.RequestCurrentTimeInMillis, serverVersion);
+            CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCURRTIMEINMILLIS);
+        }
+
+        public void reqCurrentTimeInMillisProtoBuf(protobuf.CurrentTimeInMillisRequest currentTimeInMillisRequestProto)
+        {
+            if (currentTimeInMillisRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.RequestCurrentTimeInMillis, serverVersion);
+                paramsList.AddParameter(currentTimeInMillisRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCURRTIMEINMILLIS);
         }
 

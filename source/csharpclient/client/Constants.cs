@@ -15,7 +15,7 @@ namespace IBApi
         public const int FaGroups = 1;
         public const int FaAliases = 3;
         public const int MinVersion = 100;
-        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2;
+        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3;
         public const int MaxMsgSize = 0x00FFFFFF;
 
         public const int PROTOBUF_MSG_ID = 200;
@@ -87,7 +87,19 @@ namespace IBApi
             { OutgoingMessages.RequestMatchingSymbols, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2 },
             { OutgoingMessages.RequestSmartComponents, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2 },
             { OutgoingMessages.RequestMarketRule, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2 },
-            { OutgoingMessages.ReqUserInfo, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2 }
+            { OutgoingMessages.ReqUserInfo, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2 },
+            { OutgoingMessages.RequestIds, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3 },
+            { OutgoingMessages.RequestCurrentTime, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3 },
+            { OutgoingMessages.RequestCurrentTimeInMillis, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3 },
+            { OutgoingMessages.StartApi, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3 },
+            { OutgoingMessages.ChangeServerLog, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3 },
+            { OutgoingMessages.VerifyRequest, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3 },
+            { OutgoingMessages.VerifyMessage, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3 },
+            { OutgoingMessages.QueryDisplayGroups, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3 },
+            { OutgoingMessages.SubscribeToGroupEvents, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3 },
+            { OutgoingMessages.UpdateDisplayGroup, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3 },
+            { OutgoingMessages.UnsubscribeFromGroupEvents, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3 },
+            { OutgoingMessages.RequestMktDepthExchanges, MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3 }
         };
     }
 }

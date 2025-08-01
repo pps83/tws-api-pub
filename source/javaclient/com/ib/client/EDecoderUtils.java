@@ -18,6 +18,7 @@ import com.ib.client.protobuf.ComboLegProto;
 import com.ib.client.protobuf.ContractDetailsProto;
 import com.ib.client.protobuf.ContractProto;
 import com.ib.client.protobuf.DeltaNeutralContractProto;
+import com.ib.client.protobuf.DepthMarketDataDescriptionProto;
 import com.ib.client.protobuf.ExecutionProto;
 import com.ib.client.protobuf.FamilyCodeProto;
 import com.ib.client.protobuf.HistogramDataEntryProto;
@@ -663,5 +664,14 @@ public class EDecoderUtils {
         double lowEdge = priceIncrementProto != null && priceIncrementProto.hasLowEdge() ? priceIncrementProto.getLowEdge() : 0;
         double increment = priceIncrementProto != null && priceIncrementProto.hasIncrement() ? priceIncrementProto.getIncrement() : 0;
         return new PriceIncrement(lowEdge, increment);
+    }
+
+    public static DepthMktDataDescription decodeDepthMarketDataDescription(DepthMarketDataDescriptionProto.DepthMarketDataDescription depthMarketDataDescription) {
+        String exchange = depthMarketDataDescription.hasExchange() ? depthMarketDataDescription.getExchange() : "";
+        String secType = depthMarketDataDescription.hasSecType() ? depthMarketDataDescription.getSecType() : "";
+        String listingExch = depthMarketDataDescription.hasListingExch() ? depthMarketDataDescription.getListingExch() : "";
+        String serviceDataType = depthMarketDataDescription.hasServiceDataType() ? depthMarketDataDescription.getServiceDataType() : "";
+        int aggGroup = depthMarketDataDescription.hasAggGroup() ? depthMarketDataDescription.getAggGroup() : Integer.MAX_VALUE;
+        return new DepthMktDataDescription(exchange, secType, listingExch, serviceDataType, aggGroup);
     }
 }

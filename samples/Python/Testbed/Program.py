@@ -112,6 +112,14 @@ from ibapi.protobuf.SymbolSamples_pb2 import SymbolSamples as SymbolSamplesProto
 from ibapi.protobuf.SmartComponents_pb2 import SmartComponents as SmartComponentsProto
 from ibapi.protobuf.MarketRule_pb2 import MarketRule as MarketRuleProto
 from ibapi.protobuf.UserInfo_pb2 import UserInfo as UserInfoProto
+from ibapi.protobuf.NextValidId_pb2 import NextValidId as NextValidIdProto
+from ibapi.protobuf.CurrentTime_pb2 import CurrentTime as CurrentTimeProto
+from ibapi.protobuf.CurrentTimeInMillis_pb2 import CurrentTimeInMillis as CurrentTimeInMillisProto
+from ibapi.protobuf.VerifyMessageApi_pb2 import VerifyMessageApi as VerifyMessageApiProto
+from ibapi.protobuf.VerifyCompleted_pb2 import VerifyCompleted as VerifyCompletedProto
+from ibapi.protobuf.DisplayGroupList_pb2 import DisplayGroupList as DisplayGroupListProto
+from ibapi.protobuf.DisplayGroupUpdated_pb2 import DisplayGroupUpdated as DisplayGroupUpdatedProto
+from ibapi.protobuf.MarketDepthExchanges_pb2 import MarketDepthExchanges as MarketDepthExchangesProto
 
 def SetupLogger():
     if not os.path.exists("log"):
@@ -2716,6 +2724,62 @@ class TestApp(TestWrapper, TestClient):
         super().userInfoProtoBuf(userInfoProto)
         print("UserInfoProtoBuf")
     # ! [userinfo_protobuf]
+
+    # ! [nextvalidid_protobuf]
+    @iswrapper
+    def nextValidIdProtoBuf(self, nextValidIdProto: NextValidIdProto):
+        super().nextValidIdProtoBuf(nextValidIdProto)
+        print("NextValidIdProtoBuf")
+    # ! [nextvalidid_protobuf]
+
+    # ! [currenttime_protobuf]
+    @iswrapper
+    def currentTimeProtoBuf(self, currentTimeProto: CurrentTimeProto):
+        super().currentTimeProtoBuf(currentTimeProto)
+        print("CurrentTimeProtoBuf")
+    # ! [currenttime_protobuf]
+
+    # ! [currenttimeinmillis_protobuf]
+    @iswrapper
+    def currentTimeInMillisProtoBuf(self, currentTimeInMillisProto: CurrentTimeInMillisProto):
+        super().currentTimeInMillisProtoBuf(currentTimeInMillisProto)
+        print("CurrentTimeInMillisProtoBuf")
+    # ! [currenttimeinmillis_protobuf]
+
+    # ! [verifymessageapi_protobuf]
+    @iswrapper
+    def verifyMessageApiProtoBuf(self, verifyMessageApiProto: VerifyMessageApiProto):
+        super().verifyMessageApiProtoBuf(verifyMessageApiProto)
+        print("VerifyMessageApiProtoBuf")
+    # ! [verifymessageapi_protobuf]
+
+    # ! [verifycompleted_protobuf]
+    @iswrapper
+    def verifyCompletedProtoBuf(self, verifyCompletedProto: VerifyCompletedProto):
+        super().verifyCompletedProtoBuf(verifyCompletedProto)
+        print("VerifyCompletedProtoBuf")
+    # ! [verifycompleted_protobuf]
+
+    # ! [displaygrouplist_protobuf]
+    @iswrapper
+    def displayGroupListProtoBuf(self, displayGroupListProto: DisplayGroupListProto):
+        super().displayGroupListProtoBuf(displayGroupListProto)
+        print("DisplayGroupListProtoBuf")
+    # ! [displaygrouplist_protobuf]
+
+    # ! [displaygroupupdated_protobuf]
+    @iswrapper
+    def displayGroupUpdatedProtoBuf(self, displayGroupUpdatedProto: DisplayGroupUpdatedProto):
+        super().displayGroupUpdatedProtoBuf(displayGroupUpdatedProto)
+        print("DisplayGroupUpdatedProtoBuf")
+    # ! [displaygroupupdated_protobuf]
+
+    # ! [marketdepthexchanges_protobuf]
+    @iswrapper
+    def marketDepthExchangesProtoBuf(self, marketDepthExchangesProto: MarketDepthExchangesProto):
+        super().marketDepthExchangesProtoBuf(marketDepthExchangesProto)
+        print("MarketDepthExchangesProtoBuf")
+    # ! [marketdepthexchanges_protobuf]
 
 def main():
     SetupLogger()

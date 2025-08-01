@@ -92,6 +92,18 @@ from ibapi.protobuf.MatchingSymbolsRequest_pb2 import MatchingSymbolsRequest as 
 from ibapi.protobuf.SmartComponentsRequest_pb2 import SmartComponentsRequest as SmartComponentsRequestProto
 from ibapi.protobuf.MarketRuleRequest_pb2 import MarketRuleRequest as MarketRuleRequestProto
 from ibapi.protobuf.UserInfoRequest_pb2 import UserInfoRequest as UserInfoRequestProto
+from ibapi.protobuf.IdsRequest_pb2 import IdsRequest as IdsRequestProto
+from ibapi.protobuf.CurrentTimeRequest_pb2 import CurrentTimeRequest as CurrentTimeRequestProto
+from ibapi.protobuf.CurrentTimeInMillisRequest_pb2 import CurrentTimeInMillisRequest as CurrentTimeInMillisRequestProto
+from ibapi.protobuf.StartApiRequest_pb2 import StartApiRequest as StartApiRequestProto
+from ibapi.protobuf.SetServerLogLevelRequest_pb2 import SetServerLogLevelRequest as SetServerLogLevelRequestProto
+from ibapi.protobuf.VerifyRequest_pb2 import VerifyRequest as VerifyRequestProto
+from ibapi.protobuf.VerifyMessageRequest_pb2 import VerifyMessageRequest as VerifyMessageRequestProto
+from ibapi.protobuf.QueryDisplayGroupsRequest_pb2 import QueryDisplayGroupsRequest as QueryDisplayGroupsRequestProto
+from ibapi.protobuf.SubscribeToGroupEventsRequest_pb2 import SubscribeToGroupEventsRequest as SubscribeToGroupEventsRequestProto
+from ibapi.protobuf.UpdateDisplayGroupRequest_pb2 import UpdateDisplayGroupRequest as UpdateDisplayGroupRequestProto
+from ibapi.protobuf.UnsubscribeFromGroupEventsRequest_pb2 import UnsubscribeFromGroupEventsRequest as UnsubscribeFromGroupEventsRequestProto
+from ibapi.protobuf.MarketDepthExchangesRequest_pb2 import MarketDepthExchangesRequest as MarketDepthExchangesRequestProto
 
 from ibapi.errors import (
     ERROR_ENCODING_PROTOBUF
@@ -1011,3 +1023,76 @@ def createUserInfoRequestProto(reqId: int) -> UserInfoRequestProto:
     userInfoRequestProto = UserInfoRequestProto()
     if isValidIntValue(reqId): userInfoRequestProto.reqId = reqId
     return userInfoRequestProto
+
+@staticmethod
+def createIdsRequestProto(numIds: int) -> IdsRequestProto:
+    idsRequestProto = IdsRequestProto()
+    if isValidIntValue(numIds): idsRequestProto.numIds = numIds
+    return idsRequestProto
+
+@staticmethod
+def createCurrentTimeRequestProto() -> CurrentTimeRequestProto:
+    currentTimeRequestProto = CurrentTimeRequestProto()
+    return currentTimeRequestProto
+
+@staticmethod
+def createCurrentTimeInMillisRequestProto() -> CurrentTimeInMillisRequestProto:
+    currentTimeInMillisRequestProto = CurrentTimeInMillisRequestProto()
+    return currentTimeInMillisRequestProto
+
+@staticmethod
+def createStartApiRequestProto(clientId: int, optionalCapabilities: str) -> StartApiRequestProto:
+    startApiRequestProto = StartApiRequestProto()
+    if isValidIntValue(clientId): startApiRequestProto.clientId = clientId
+    if optionalCapabilities: startApiRequestProto.optionalCapabilities = optionalCapabilities
+    return startApiRequestProto
+
+@staticmethod
+def createSetServerLogLevelRequestProto(logLevel: int) -> SetServerLogLevelRequestProto:
+    setServerLogLevelRequestProto = SetServerLogLevelRequestProto()
+    if isValidIntValue(logLevel): setServerLogLevelRequestProto.logLevel = logLevel
+    return setServerLogLevelRequestProto
+
+@staticmethod
+def createVerifyRequestProto(apiName: str, apiVersion: str) -> VerifyRequestProto:
+    verifyRequestProto = VerifyRequestProto()
+    if apiName: verifyRequestProto.apiName = apiName
+    if apiVersion: verifyRequestProto.apiVersion = apiVersion
+    return verifyRequestProto
+
+@staticmethod
+def createVerifyMessageRequestProto(apiData: str) -> VerifyMessageRequestProto:
+    verifyMessageRequestProto = VerifyMessageRequestProto()
+    if apiData: verifyMessageRequestProto.apiData = apiData
+    return verifyMessageRequestProto
+
+@staticmethod
+def createQueryDisplayGroupsRequestProto(reqId: int) -> QueryDisplayGroupsRequestProto:
+    queryDisplayGroupsRequestProto = QueryDisplayGroupsRequestProto()
+    if isValidIntValue(reqId): queryDisplayGroupsRequestProto.reqId = reqId
+    return queryDisplayGroupsRequestProto
+
+@staticmethod
+def createSubscribeToGroupEventsRequestProto(reqId: int, groupId: int) -> SubscribeToGroupEventsRequestProto:
+    subscribeToGroupEventsRequestProto = SubscribeToGroupEventsRequestProto()
+    if isValidIntValue(reqId): subscribeToGroupEventsRequestProto.reqId = reqId
+    if isValidIntValue(groupId): subscribeToGroupEventsRequestProto.groupId = groupId
+    return subscribeToGroupEventsRequestProto
+
+@staticmethod
+def createUpdateDisplayGroupRequestProto(reqId: int, contractInfo: str) -> UpdateDisplayGroupRequestProto:
+    updateDisplayGroupRequestProto = UpdateDisplayGroupRequestProto()
+    if isValidIntValue(reqId): updateDisplayGroupRequestProto.reqId = reqId
+    if contractInfo: updateDisplayGroupRequestProto.contractInfo = contractInfo
+    return updateDisplayGroupRequestProto
+
+@staticmethod
+def createUnsubscribeFromGroupEventsRequestProto(reqId: int) -> UnsubscribeFromGroupEventsRequestProto:
+    unsubscribeFromGroupEventsRequestProto = UnsubscribeFromGroupEventsRequestProto()
+    if isValidIntValue(reqId): unsubscribeFromGroupEventsRequestProto.reqId = reqId
+    return unsubscribeFromGroupEventsRequestProto
+
+@staticmethod
+def createMarketDepthExchangesRequestProto() -> MarketDepthExchangesRequestProto:
+    marketDepthExchangesRequestProto = MarketDepthExchangesRequestProto()
+    return marketDepthExchangesRequestProto

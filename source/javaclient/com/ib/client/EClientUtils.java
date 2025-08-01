@@ -41,6 +41,8 @@ import com.ib.client.protobuf.ComboLegProto;
 import com.ib.client.protobuf.CompletedOrdersRequestProto;
 import com.ib.client.protobuf.ContractDataRequestProto;
 import com.ib.client.protobuf.ContractProto;
+import com.ib.client.protobuf.CurrentTimeInMillisRequestProto;
+import com.ib.client.protobuf.CurrentTimeRequestProto;
 import com.ib.client.protobuf.DeltaNeutralContractProto;
 import com.ib.client.protobuf.ExecutionFilterProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
@@ -55,9 +57,11 @@ import com.ib.client.protobuf.HistogramDataRequestProto;
 import com.ib.client.protobuf.HistoricalDataRequestProto;
 import com.ib.client.protobuf.HistoricalNewsRequestProto;
 import com.ib.client.protobuf.HistoricalTicksRequestProto;
+import com.ib.client.protobuf.IdsRequestProto;
 import com.ib.client.protobuf.ManagedAccountsRequestProto;
 import com.ib.client.protobuf.MarketDataRequestProto;
 import com.ib.client.protobuf.MarketDataTypeRequestProto;
+import com.ib.client.protobuf.MarketDepthExchangesRequestProto;
 import com.ib.client.protobuf.MarketDepthRequestProto;
 import com.ib.client.protobuf.MarketRuleRequestProto;
 import com.ib.client.protobuf.MatchingSymbolsRequestProto;
@@ -73,16 +77,24 @@ import com.ib.client.protobuf.PnLRequestProto;
 import com.ib.client.protobuf.PnLSingleRequestProto;
 import com.ib.client.protobuf.PositionsMultiRequestProto;
 import com.ib.client.protobuf.PositionsRequestProto;
+import com.ib.client.protobuf.QueryDisplayGroupsRequestProto;
 import com.ib.client.protobuf.RealTimeBarsRequestProto;
 import com.ib.client.protobuf.ScannerParametersRequestProto;
 import com.ib.client.protobuf.ScannerSubscriptionProto;
 import com.ib.client.protobuf.ScannerSubscriptionRequestProto;
 import com.ib.client.protobuf.SecDefOptParamsRequestProto;
+import com.ib.client.protobuf.SetServerLogLevelRequestProto;
 import com.ib.client.protobuf.SmartComponentsRequestProto;
 import com.ib.client.protobuf.SoftDollarTierProto;
 import com.ib.client.protobuf.SoftDollarTiersRequestProto;
+import com.ib.client.protobuf.StartApiRequestProto;
+import com.ib.client.protobuf.SubscribeToGroupEventsRequestProto;
 import com.ib.client.protobuf.TickByTickRequestProto;
+import com.ib.client.protobuf.UnsubscribeFromGroupEventsRequestProto;
+import com.ib.client.protobuf.UpdateDisplayGroupRequestProto;
 import com.ib.client.protobuf.UserInfoRequestProto;
+import com.ib.client.protobuf.VerifyMessageRequestProto;
+import com.ib.client.protobuf.VerifyRequestProto;
 import com.ib.client.protobuf.WshEventDataRequestProto;
 import com.ib.client.protobuf.WshMetaDataRequestProto;
 
@@ -1098,4 +1110,76 @@ public class EClientUtils {
         return userInfoRequestBuilder.build();
     }
 
+    public static IdsRequestProto.IdsRequest createIdsRequestProto(int numIds) {
+        IdsRequestProto.IdsRequest.Builder idsRequestBuilder = IdsRequestProto.IdsRequest.newBuilder();
+        if (Util.isValidValue(numIds)) idsRequestBuilder.setNumIds(numIds);
+        return idsRequestBuilder.build();
+    }
+
+    public static CurrentTimeRequestProto.CurrentTimeRequest createCurrentTimeRequestProto() {
+        CurrentTimeRequestProto.CurrentTimeRequest.Builder currentTimeRequestBuilder = CurrentTimeRequestProto.CurrentTimeRequest.newBuilder();
+        return currentTimeRequestBuilder.build();
+    }
+
+    public static CurrentTimeInMillisRequestProto.CurrentTimeInMillisRequest createCurrentTimeInMillisRequestProto() {
+        CurrentTimeInMillisRequestProto.CurrentTimeInMillisRequest.Builder currentTimeInMillisRequestBuilder = CurrentTimeInMillisRequestProto.CurrentTimeInMillisRequest.newBuilder();
+        return currentTimeInMillisRequestBuilder.build();
+    }
+
+    public static StartApiRequestProto.StartApiRequest createStartApiRequestProto(int clientId, String optionalCapabilities) {
+        StartApiRequestProto.StartApiRequest.Builder startApiRequestBuilder = StartApiRequestProto.StartApiRequest.newBuilder();
+        if (Util.isValidValue(clientId)) startApiRequestBuilder.setClientId(clientId);
+        if (!Util.StringIsEmpty(optionalCapabilities)) startApiRequestBuilder.setOptionalCapabilities(optionalCapabilities);
+        return startApiRequestBuilder.build();
+    }
+
+    public static SetServerLogLevelRequestProto.SetServerLogLevelRequest createSetServerLogLevelRequestProto(int logLevel) {
+        SetServerLogLevelRequestProto.SetServerLogLevelRequest.Builder setServerLogLevelRequestBuilder = SetServerLogLevelRequestProto.SetServerLogLevelRequest.newBuilder();
+        if (Util.isValidValue(logLevel)) setServerLogLevelRequestBuilder.setLogLevel(logLevel);
+        return setServerLogLevelRequestBuilder.build();
+    }
+
+    public static VerifyRequestProto.VerifyRequest createVerifyRequestProto(String apiName, String apiVersion) {
+        VerifyRequestProto.VerifyRequest.Builder verifyRequestBuilder = VerifyRequestProto.VerifyRequest.newBuilder();
+        if (!Util.StringIsEmpty(apiName)) verifyRequestBuilder.setApiName(apiName);
+        if (!Util.StringIsEmpty(apiVersion)) verifyRequestBuilder.setApiVersion(apiVersion);
+        return verifyRequestBuilder.build();
+    }
+
+    public static VerifyMessageRequestProto.VerifyMessageRequest createVerifyMessageRequestProto(String apiData) {
+        VerifyMessageRequestProto.VerifyMessageRequest.Builder verifyMessageRequestBuilder = VerifyMessageRequestProto.VerifyMessageRequest.newBuilder();
+        if (!Util.StringIsEmpty(apiData)) verifyMessageRequestBuilder.setApiData(apiData);
+        return verifyMessageRequestBuilder.build();
+    }
+
+    public static QueryDisplayGroupsRequestProto.QueryDisplayGroupsRequest createQueryDisplayGroupsRequestProto(int reqId) {
+        QueryDisplayGroupsRequestProto.QueryDisplayGroupsRequest.Builder queryDisplayGroupsRequestBuilder = QueryDisplayGroupsRequestProto.QueryDisplayGroupsRequest.newBuilder();
+        if (Util.isValidValue(reqId)) queryDisplayGroupsRequestBuilder.setReqId(reqId);
+        return queryDisplayGroupsRequestBuilder.build();
+    }
+
+    public static SubscribeToGroupEventsRequestProto.SubscribeToGroupEventsRequest createSubscribeToGroupEventsRequestProto(int reqId, int groupId) {
+        SubscribeToGroupEventsRequestProto.SubscribeToGroupEventsRequest.Builder subscribeToGroupEventsRequestBuilder = SubscribeToGroupEventsRequestProto.SubscribeToGroupEventsRequest.newBuilder();
+        if (Util.isValidValue(reqId)) subscribeToGroupEventsRequestBuilder.setReqId(reqId);
+        if (Util.isValidValue(groupId)) subscribeToGroupEventsRequestBuilder.setGroupId(groupId);
+        return subscribeToGroupEventsRequestBuilder.build();
+    }
+
+    public static UpdateDisplayGroupRequestProto.UpdateDisplayGroupRequest createUpdateDisplayGroupRequestProto(int reqId, String contractInfo) {
+        UpdateDisplayGroupRequestProto.UpdateDisplayGroupRequest.Builder updateDisplayGroupRequestBuilder = UpdateDisplayGroupRequestProto.UpdateDisplayGroupRequest.newBuilder();
+        if (Util.isValidValue(reqId)) updateDisplayGroupRequestBuilder.setReqId(reqId);
+        if (!Util.StringIsEmpty(contractInfo)) updateDisplayGroupRequestBuilder.setContractInfo(contractInfo);
+        return updateDisplayGroupRequestBuilder.build();
+    }
+
+    public static UnsubscribeFromGroupEventsRequestProto.UnsubscribeFromGroupEventsRequest createUnsubscribeFromGroupEventsRequestProto(int reqId) {
+        UnsubscribeFromGroupEventsRequestProto.UnsubscribeFromGroupEventsRequest.Builder unsubscribeFromGroupEventsRequestBuilder = UnsubscribeFromGroupEventsRequestProto.UnsubscribeFromGroupEventsRequest.newBuilder();
+        if (Util.isValidValue(reqId)) unsubscribeFromGroupEventsRequestBuilder.setReqId(reqId);
+        return unsubscribeFromGroupEventsRequestBuilder.build();
+    }
+
+    public static MarketDepthExchangesRequestProto.MarketDepthExchangesRequest createMarketDepthExchangesRequestProto() {
+        MarketDepthExchangesRequestProto.MarketDepthExchangesRequest.Builder marketDepthExchangesRequestBuilder = MarketDepthExchangesRequestProto.MarketDepthExchangesRequest.newBuilder();
+        return marketDepthExchangesRequestBuilder.build();
+    }
 }

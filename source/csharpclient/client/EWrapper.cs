@@ -1047,5 +1047,13 @@ namespace IBApi
         void smartComponentsProtoBuf(protobuf.SmartComponents smartComponentsProto);
         void marketRuleProtoBuf(protobuf.MarketRule marketRuleProto);
         void userInfoProtoBuf(protobuf.UserInfo userInfoProto);
+        void nextValidIdProtoBuf(protobuf.NextValidId nextValidIdProto);
+        void currentTimeProtoBuf(protobuf.CurrentTime currentTimeProto);
+        void currentTimeInMillisProtoBuf(protobuf.CurrentTimeInMillis currentTimeInMillisProto);
+        void verifyMessageApiProtoBuf(protobuf.VerifyMessageApi verifyMessageApiProto);
+        void verifyCompletedProtoBuf(protobuf.VerifyCompleted verifyCompletedProto);
+        void displayGroupListProtoBuf(protobuf.DisplayGroupList displayGroupListProto);
+        void displayGroupUpdatedProtoBuf(protobuf.DisplayGroupUpdated displayGroupUpdatedProto);
+        void marketDepthExchangesProtoBuf(protobuf.MarketDepthExchanges marketDepthExchangesProto);
     }
 }

@@ -121,6 +121,14 @@ from ibapi.protobuf.SymbolSamples_pb2 import SymbolSamples as SymbolSamplesProto
 from ibapi.protobuf.SmartComponents_pb2 import SmartComponents as SmartComponentsProto
 from ibapi.protobuf.MarketRule_pb2 import MarketRule as MarketRuleProto
 from ibapi.protobuf.UserInfo_pb2 import UserInfo as UserInfoProto
+from ibapi.protobuf.NextValidId_pb2 import NextValidId as NextValidIdProto
+from ibapi.protobuf.CurrentTime_pb2 import CurrentTime as CurrentTimeProto
+from ibapi.protobuf.CurrentTimeInMillis_pb2 import CurrentTimeInMillis as CurrentTimeInMillisProto
+from ibapi.protobuf.VerifyMessageApi_pb2 import VerifyMessageApi as VerifyMessageApiProto
+from ibapi.protobuf.VerifyCompleted_pb2 import VerifyCompleted as VerifyCompletedProto
+from ibapi.protobuf.DisplayGroupList_pb2 import DisplayGroupList as DisplayGroupListProto
+from ibapi.protobuf.DisplayGroupUpdated_pb2 import DisplayGroupUpdated as DisplayGroupUpdatedProto
+from ibapi.protobuf.MarketDepthExchanges_pb2 import MarketDepthExchanges as MarketDepthExchangesProto
 
 logger = logging.getLogger(__name__)
 
@@ -1144,4 +1152,28 @@ class EWrapper:
         logAnswer(current_fn_name(), vars())
 
     def userInfoProtoBuf(self, userInfoProto: UserInfoProto):
+        logAnswer(current_fn_name(), vars())
+
+    def nextValidIdProtoBuf(self, nextValidIdProto: NextValidIdProto):
+        logAnswer(current_fn_name(), vars())
+
+    def currentTimeProtoBuf(self, currentTimeProto: CurrentTimeProto):
+        logAnswer(current_fn_name(), vars())
+
+    def currentTimeInMillisProtoBuf(self, currentTimeInMillisProto: CurrentTimeInMillisProto):
+        logAnswer(current_fn_name(), vars())
+
+    def verifyMessageApiProtoBuf(self, verifyMessageApiProto: VerifyMessageApiProto):
+        logAnswer(current_fn_name(), vars())
+
+    def verifyCompletedProtoBuf(self, verifyCompletedProto: VerifyCompletedProto):
+        logAnswer(current_fn_name(), vars())
+
+    def displayGroupListProtoBuf(self, displayGroupListProto: DisplayGroupListProto):
+        logAnswer(current_fn_name(), vars())
+
+    def displayGroupUpdatedProtoBuf(self, displayGroupUpdatedProto: DisplayGroupUpdatedProto):
+        logAnswer(current_fn_name(), vars())
+
+    def marketDepthExchangesProtoBuf(self, marketDepthExchangesProto: MarketDepthExchangesProto):
         logAnswer(current_fn_name(), vars())

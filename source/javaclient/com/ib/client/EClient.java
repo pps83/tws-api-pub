@@ -41,6 +41,8 @@ import com.ib.client.protobuf.CancelWshEventDataProto;
 import com.ib.client.protobuf.CancelWshMetaDataProto;
 import com.ib.client.protobuf.CompletedOrdersRequestProto;
 import com.ib.client.protobuf.ContractDataRequestProto;
+import com.ib.client.protobuf.CurrentTimeInMillisRequestProto;
+import com.ib.client.protobuf.CurrentTimeRequestProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
 import com.ib.client.protobuf.ExerciseOptionsRequestProto;
 import com.ib.client.protobuf.FAReplaceProto;
@@ -53,9 +55,11 @@ import com.ib.client.protobuf.HistogramDataRequestProto;
 import com.ib.client.protobuf.HistoricalDataRequestProto;
 import com.ib.client.protobuf.HistoricalNewsRequestProto;
 import com.ib.client.protobuf.HistoricalTicksRequestProto;
+import com.ib.client.protobuf.IdsRequestProto;
 import com.ib.client.protobuf.ManagedAccountsRequestProto;
 import com.ib.client.protobuf.MarketDataRequestProto;
 import com.ib.client.protobuf.MarketDataTypeRequestProto;
+import com.ib.client.protobuf.MarketDepthExchangesRequestProto;
 import com.ib.client.protobuf.MarketDepthRequestProto;
 import com.ib.client.protobuf.MarketRuleRequestProto;
 import com.ib.client.protobuf.MatchingSymbolsRequestProto;
@@ -68,14 +72,22 @@ import com.ib.client.protobuf.PnLRequestProto;
 import com.ib.client.protobuf.PnLSingleRequestProto;
 import com.ib.client.protobuf.PositionsMultiRequestProto;
 import com.ib.client.protobuf.PositionsRequestProto;
+import com.ib.client.protobuf.QueryDisplayGroupsRequestProto;
 import com.ib.client.protobuf.RealTimeBarsRequestProto;
 import com.ib.client.protobuf.ScannerParametersRequestProto;
 import com.ib.client.protobuf.ScannerSubscriptionRequestProto;
 import com.ib.client.protobuf.SecDefOptParamsRequestProto;
+import com.ib.client.protobuf.SetServerLogLevelRequestProto;
 import com.ib.client.protobuf.SmartComponentsRequestProto;
 import com.ib.client.protobuf.SoftDollarTiersRequestProto;
+import com.ib.client.protobuf.StartApiRequestProto;
+import com.ib.client.protobuf.SubscribeToGroupEventsRequestProto;
 import com.ib.client.protobuf.TickByTickRequestProto;
+import com.ib.client.protobuf.UnsubscribeFromGroupEventsRequestProto;
+import com.ib.client.protobuf.UpdateDisplayGroupRequestProto;
 import com.ib.client.protobuf.UserInfoRequestProto;
+import com.ib.client.protobuf.VerifyMessageRequestProto;
+import com.ib.client.protobuf.VerifyRequestProto;
 import com.ib.client.protobuf.WshEventDataRequestProto;
 import com.ib.client.protobuf.WshMetaDataRequestProto;
 
@@ -405,9 +417,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_PROTOBUF_SCAN_DATA = 210;
     protected static final int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 = 211;
     protected static final int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2 = 212;
+    protected static final int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3 = 213;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();
@@ -479,6 +492,18 @@ public abstract class EClient {
         PROTOBUF_MSG_IDS.put(REQ_SMART_COMPONENTS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2);
         PROTOBUF_MSG_IDS.put(REQ_MARKET_RULE, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2);
         PROTOBUF_MSG_IDS.put(REQ_USER_INFO, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2);
+        PROTOBUF_MSG_IDS.put(REQ_IDS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3);
+        PROTOBUF_MSG_IDS.put(REQ_CURRENT_TIME, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3);
+        PROTOBUF_MSG_IDS.put(REQ_CURRENT_TIME_IN_MILLIS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3);
+        PROTOBUF_MSG_IDS.put(START_API, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3);
+        PROTOBUF_MSG_IDS.put(SET_SERVER_LOGLEVEL, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3);
+        PROTOBUF_MSG_IDS.put(VERIFY_REQUEST, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3);
+        PROTOBUF_MSG_IDS.put(VERIFY_MESSAGE, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3);
+        PROTOBUF_MSG_IDS.put(QUERY_DISPLAY_GROUPS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3);
+        PROTOBUF_MSG_IDS.put(SUBSCRIBE_TO_GROUP_EVENTS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3);
+        PROTOBUF_MSG_IDS.put(UPDATE_DISPLAY_GROUP, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3);
+        PROTOBUF_MSG_IDS.put(UNSUBSCRIBE_FROM_GROUP_EVENTS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3);
+        PROTOBUF_MSG_IDS.put(REQ_MKT_DEPTH_EXCHANGES, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3);
     }
 
     protected EReaderSignal m_signal;
@@ -575,6 +600,11 @@ public abstract class EClient {
     public abstract void eDisconnect();
     
     public synchronized void startAPI() {
+        if (useProtoBuf(START_API)) {
+            startAPIProtoBuf(EClientUtils.createStartApiRequestProto(m_clientId, m_optionalCapabilities));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -597,6 +627,33 @@ public abstract class EClient {
         }
         catch(EClientException e) {
             error(EClientErrors.NO_VALID_ID, e.error(), e.text());
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_STARTAPI, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void startAPIProtoBuf(StartApiRequestProto.StartApiRequest startApiRequestProto) {
+        if (startApiRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send start api msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, START_API + PROTOBUF_MSG_ID);
+
+            // send start api request
+            byte[] byteArray = startApiRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
         }
         catch(Exception e) {
             error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_STARTAPI, e.toString());
@@ -3333,6 +3390,11 @@ public abstract class EClient {
     }
 
     public synchronized void reqIds( int numIds) {
+        if (useProtoBuf(REQ_IDS)) {
+            reqIdsProtoBuf(EClientUtils.createIdsRequestProto(numIds));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3352,6 +3414,33 @@ public abstract class EClient {
        }
         catch( Exception e) {
             error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_CORDER, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void reqIdsProtoBuf(IdsRequestProto.IdsRequest idsRequestProto) {
+        if (idsRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send req ids msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_IDS + PROTOBUF_MSG_ID);
+
+            // send ids request
+            byte[] byteArray = idsRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_CORDER, e.toString());
             close();
         }
     }
@@ -3469,6 +3558,11 @@ public abstract class EClient {
     }
 
     public synchronized void setServerLogLevel(int logLevel) {
+        if (useProtoBuf(SET_SERVER_LOGLEVEL)) {
+            setServerLogLevelProtoBuf(EClientUtils.createSetServerLogLevelRequestProto(logLevel));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3489,6 +3583,33 @@ public abstract class EClient {
                }
         catch( Exception e) {
             error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_SERVER_LOG_LEVEL, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void setServerLogLevelProtoBuf(SetServerLogLevelRequestProto.SetServerLogLevelRequest setServerLogLevelRequestProto) {
+        if (setServerLogLevelRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send set server log level msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, SET_SERVER_LOGLEVEL + PROTOBUF_MSG_ID);
+
+            // send set server log level request
+            byte[] byteArray = setServerLogLevelRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_SERVER_LOG_LEVEL, e.toString());
             close();
         }
     }
@@ -3799,6 +3920,11 @@ public abstract class EClient {
     }
 
     public synchronized void reqCurrentTime() {
+        if (useProtoBuf(REQ_CURRENT_TIME)) {
+            reqCurrentTimeProtoBuf(EClientUtils.createCurrentTimeRequestProto());
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -3824,6 +3950,33 @@ public abstract class EClient {
         }
         catch( Exception e) {
             error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQCURRTIME, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void reqCurrentTimeProtoBuf(CurrentTimeRequestProto.CurrentTimeRequest currentTimeRequestProto) {
+        if (currentTimeRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send req current time msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_CURRENT_TIME + PROTOBUF_MSG_ID);
+
+            // send current time request
+            byte[] byteArray = currentTimeRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQCURRTIME, e.toString());
             close();
         }
     }
@@ -5132,6 +5285,11 @@ public abstract class EClient {
     }
 
     public synchronized void verifyRequest( String apiName, String apiVersion) {
+        if (useProtoBuf(VERIFY_REQUEST)) {
+            verifyRequestProtoBuf(EClientUtils.createVerifyRequestProto(apiName, apiVersion));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -5169,7 +5327,44 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void verifyRequestProtoBuf(VerifyRequestProto.VerifyRequest verifyRequestProto) {
+        if (verifyRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        if (!m_extraAuth) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_VERIFYMESSAGE, "  Intent to authenticate needs to be expressed during initial connect request.");
+            return;
+        }
+
+        // send verify request msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, VERIFY_REQUEST + PROTOBUF_MSG_ID);
+
+            // send verify request
+            byte[] byteArray = verifyRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_VERIFYREQUEST, e.toString());
+            close();
+        }
+    }
+
     public synchronized void verifyMessage( String apiData) {
+        if (useProtoBuf(VERIFY_MESSAGE)) {
+            verifyMessageProtoBuf(EClientUtils.createVerifyMessageRequestProto(apiData));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -5196,6 +5391,33 @@ public abstract class EClient {
             error(EClientErrors.NO_VALID_ID, e.error(), e.text());
         }
         catch (IOException e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_VERIFYMESSAGE, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void verifyMessageProtoBuf(VerifyMessageRequestProto.VerifyMessageRequest verifyMessageRequestProto) {
+        if (verifyMessageRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send verify message msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, VERIFY_MESSAGE + PROTOBUF_MSG_ID);
+
+            // send verify message request
+            byte[] byteArray = verifyMessageRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
             error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_VERIFYMESSAGE, e.toString());
             close();
         }
@@ -5274,7 +5496,12 @@ public abstract class EClient {
         }
     }
 
-	public synchronized void queryDisplayGroups( int reqId) {
+    public synchronized void queryDisplayGroups( int reqId) {
+        if (useProtoBuf(QUERY_DISPLAY_GROUPS)) {
+            queryDisplayGroupsProtoBuf(EClientUtils.createQueryDisplayGroupsRequestProto(reqId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -5282,7 +5509,7 @@ public abstract class EClient {
         }
 
         if (m_serverVersion < MIN_SERVER_VER_LINKING) {
-            error(EClientErrors.NO_VALID_ID, EClientErrors.UPDATE_TWS,
+            error(reqId, EClientErrors.UPDATE_TWS,
             "  It does not support queryDisplayGroups request.");
             return;
         }
@@ -5298,12 +5525,47 @@ public abstract class EClient {
             closeAndSend(b);
         }
         catch (IOException e) {
-            error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_QUERYDISPLAYGROUPS, e.toString());
+            error(reqId, EClientErrors.FAIL_SEND_QUERYDISPLAYGROUPS, e.toString());
             close();
         }
     }
-	
-	public synchronized void subscribeToGroupEvents( int reqId, int groupId) {
+
+    public synchronized void queryDisplayGroupsProtoBuf(QueryDisplayGroupsRequestProto.QueryDisplayGroupsRequest queryDisplayGroupsRequestProto) {
+        if (queryDisplayGroupsRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+
+        int reqId = queryDisplayGroupsRequestProto.hasReqId() ? queryDisplayGroupsRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send query display groups msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, QUERY_DISPLAY_GROUPS + PROTOBUF_MSG_ID);
+
+            // send query display groups request
+            byte[] byteArray = queryDisplayGroupsRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_QUERYDISPLAYGROUPS, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void subscribeToGroupEvents( int reqId, int groupId) {
+        if (useProtoBuf(SUBSCRIBE_TO_GROUP_EVENTS)) {
+            subscribeToGroupEventsProtoBuf(EClientUtils.createSubscribeToGroupEventsRequestProto(reqId, groupId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -5311,7 +5573,7 @@ public abstract class EClient {
         }
 
         if (m_serverVersion < MIN_SERVER_VER_LINKING) {
-            error(EClientErrors.NO_VALID_ID, EClientErrors.UPDATE_TWS,
+            error(reqId, EClientErrors.UPDATE_TWS,
             "  It does not support subscribeToGroupEvents request.");
             return;
         }
@@ -5328,12 +5590,46 @@ public abstract class EClient {
             closeAndSend(b);
         }
         catch (IOException e) {
-            error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_SUBSCRIBETOGROUPEVENTS, e.toString());
+            error( reqId, EClientErrors.FAIL_SEND_SUBSCRIBETOGROUPEVENTS, e.toString());
             close();
         }
     }	
 
-	public synchronized void updateDisplayGroup( int reqId, String contractInfo) {
+    public synchronized void subscribeToGroupEventsProtoBuf(SubscribeToGroupEventsRequestProto.SubscribeToGroupEventsRequest subscribeToGroupEventsRequestProto) {
+        if (subscribeToGroupEventsRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = subscribeToGroupEventsRequestProto.hasReqId() ? subscribeToGroupEventsRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send subscribe to group events msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, SUBSCRIBE_TO_GROUP_EVENTS + PROTOBUF_MSG_ID);
+
+            // send subscribe to group events request
+            byte[] byteArray = subscribeToGroupEventsRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_SUBSCRIBETOGROUPEVENTS, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void updateDisplayGroup( int reqId, String contractInfo) {
+        if (useProtoBuf(UPDATE_DISPLAY_GROUP)) {
+            updateDisplayGroupProtoBuf(EClientUtils.createUpdateDisplayGroupRequestProto(reqId, contractInfo));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -5366,7 +5662,41 @@ public abstract class EClient {
         }
     }	
 
-	public synchronized void unsubscribeFromGroupEvents( int reqId) {
+    public synchronized void updateDisplayGroupProtoBuf(UpdateDisplayGroupRequestProto.UpdateDisplayGroupRequest updateDisplayGroupRequestProto) {
+        if (updateDisplayGroupRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = updateDisplayGroupRequestProto.hasReqId() ? updateDisplayGroupRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send update display group msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, UPDATE_DISPLAY_GROUP + PROTOBUF_MSG_ID);
+
+            // send update display group request
+            byte[] byteArray = updateDisplayGroupRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_UPDATEDISPLAYGROUP, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void unsubscribeFromGroupEvents( int reqId) {
+        if (useProtoBuf(UNSUBSCRIBE_FROM_GROUP_EVENTS)) {
+            unsubscribeFromGroupEventsProtoBuf(EClientUtils.createUnsubscribeFromGroupEventsRequestProto(reqId));
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -5374,7 +5704,7 @@ public abstract class EClient {
         }
 
         if (m_serverVersion < MIN_SERVER_VER_LINKING) {
-            error(EClientErrors.NO_VALID_ID, EClientErrors.UPDATE_TWS,
+            error(reqId, EClientErrors.UPDATE_TWS,
             "  It does not support unsubscribeFromGroupEvents request.");
             return;
         }
@@ -5390,10 +5720,39 @@ public abstract class EClient {
             closeAndSend(b);
         }
         catch (IOException e) {
-            error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_UNSUBSCRIBEFROMGROUPEVENTS, e.toString());
+            error(reqId, EClientErrors.FAIL_SEND_UNSUBSCRIBEFROMGROUPEVENTS, e.toString());
             close();
         }
     }	
+
+    public synchronized void unsubscribeFromGroupEventsProtoBuf(UnsubscribeFromGroupEventsRequestProto.UnsubscribeFromGroupEventsRequest unsubscribeFromGroupEventsRequestProto) {
+        if (unsubscribeFromGroupEventsRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = unsubscribeFromGroupEventsRequestProto.hasReqId() ? unsubscribeFromGroupEventsRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        // send unsubscribe from group events msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, UNSUBSCRIBE_FROM_GROUP_EVENTS + PROTOBUF_MSG_ID);
+
+            // send unsubscribe from group events request
+            byte[] byteArray = unsubscribeFromGroupEventsRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_UNSUBSCRIBEFROMGROUPEVENTS, e.toString());
+            close();
+        }
+    }
 
     public synchronized void reqMatchingSymbols( int reqId, String pattern) {
         if (useProtoBuf(REQ_MATCHING_SYMBOLS)) {
@@ -5520,6 +5879,11 @@ public abstract class EClient {
     }
 
     public synchronized void reqMktDepthExchanges() {
+        if (useProtoBuf(REQ_MKT_DEPTH_EXCHANGES)) {
+            reqMarketDepthExchangesProtoBuf(EClientUtils.createMarketDepthExchangesRequestProto());
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -5543,7 +5907,34 @@ public abstract class EClient {
             close();
         }
     }
-    
+
+    public synchronized void reqMarketDepthExchangesProtoBuf(MarketDepthExchangesRequestProto.MarketDepthExchangesRequest marketDepthExchangesRequestProto) {
+        if (marketDepthExchangesRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send req market depth exchanges msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_MKT_DEPTH_EXCHANGES + PROTOBUF_MSG_ID);
+
+            // send market depth exchanges request
+            byte[] byteArray = marketDepthExchangesRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQMKTDEPTHEXCHANGES, e.toString());
+            close();
+        }
+    }
+
     public synchronized void reqSmartComponents(int reqId, String bboExchange) {
         if (useProtoBuf(REQ_SMART_COMPONENTS)) {
             reqSmartComponentsProtoBuf(EClientUtils.createSmartComponentsRequestProto(reqId, bboExchange));
@@ -6897,6 +7288,11 @@ public abstract class EClient {
     }
 
     public synchronized void reqCurrentTimeInMillis() {
+        if (useProtoBuf(REQ_CURRENT_TIME_IN_MILLIS)) {
+            reqCurrentTimeInMillisProtoBuf(EClientUtils.createCurrentTimeInMillisRequestProto());
+            return;
+        }
+
         // not connected?
         if( !isConnected()) {
             notConnected();
@@ -6917,7 +7313,35 @@ public abstract class EClient {
             error( EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQCURRTIMEINMILLIS, e.toString());
             close();
         }
-    }    
+    }
+
+    public synchronized void reqCurrentTimeInMillisProtoBuf(CurrentTimeInMillisRequestProto.CurrentTimeInMillisRequest currentTimeInMillisRequestProto) {
+        if (currentTimeInMillisRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        // send req current time in millis msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, REQ_CURRENT_TIME_IN_MILLIS + PROTOBUF_MSG_ID);
+
+            // send current time in millis request
+            byte[] byteArray = currentTimeInMillisRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch(Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQCURRTIMEINMILLIS, e.toString());
+            close();
+        }
+    }
+
     /**
      * @deprecated This method is never called.
      */

@@ -182,4 +182,12 @@ void DefaultEWrapper::symbolSamplesProtoBuf(const protobuf::SymbolSamples& symbo
 void DefaultEWrapper::smartComponentsProtoBuf(const protobuf::SmartComponents& smartComponentsProto) { }
 void DefaultEWrapper::marketRuleProtoBuf(const protobuf::MarketRule& marketRuleProto) { }
 void DefaultEWrapper::userInfoProtoBuf(const protobuf::UserInfo& userInfoProto) {}
+void DefaultEWrapper::nextValidIdProtoBuf(const protobuf::NextValidId& nextValidIdProto) {}
+void DefaultEWrapper::currentTimeProtoBuf(const protobuf::CurrentTime& currentTimeProto) {}
+void DefaultEWrapper::currentTimeInMillisProtoBuf(const protobuf::CurrentTimeInMillis& currentTimeInMillisProto) {}
+void DefaultEWrapper::verifyMessageApiProtoBuf(const protobuf::VerifyMessageApi& verifyMessageApiProto) {}
+void DefaultEWrapper::verifyCompletedProtoBuf(const protobuf::VerifyCompleted& verifyCompletedProto) {}
+void DefaultEWrapper::displayGroupListProtoBuf(const protobuf::DisplayGroupList& displayGroupListProto) {}
+void DefaultEWrapper::displayGroupUpdatedProtoBuf(const protobuf::DisplayGroupUpdated& displayGroupUpdatedProto) {}
+void DefaultEWrapper::marketDepthExchangesProtoBuf(const protobuf::MarketDepthExchanges& marketDepthExchangesProto) {}
 #endif

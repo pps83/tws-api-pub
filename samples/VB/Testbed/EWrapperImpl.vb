@@ -561,7 +561,7 @@ Namespace Samples
         End Sub
 
         Public Sub verifyCompleted(isSuccessful As Boolean, errorText As String) Implements IBApi.EWrapper.verifyCompleted
-            Console.WriteLine("verifyCompleted. IsSuccessfule: " & isSuccessful & " - Error: " & errorText)
+            Console.WriteLine("verifyCompleted. IsSuccessful: " & isSuccessful & " - Error: " & errorText)
         End Sub
 
         Public Sub verifyMessageAPI(apiData As String) Implements IBApi.EWrapper.verifyMessageAPI
@@ -1158,6 +1158,38 @@ Namespace Samples
         End Sub
 
         Public Sub userInfoProtoBuf(userInfoProto As IBApi.protobuf.UserInfo) Implements IBApi.EWrapper.userInfoProtoBuf
+
+        End Sub
+
+        Public Sub nextValidIdProtoBuf(nextValidIdProto As IBApi.protobuf.NextValidId) Implements IBApi.EWrapper.nextValidIdProtoBuf
+
+        End Sub
+
+        Public Sub currentTimeProtoBuf(currentTimeProto As IBApi.protobuf.CurrentTime) Implements IBApi.EWrapper.currentTimeProtoBuf
+
+        End Sub
+
+        Public Sub currentTimeInMillisProtoBuf(currentTimeInMillisProto As IBApi.protobuf.CurrentTimeInMillis) Implements IBApi.EWrapper.currentTimeInMillisProtoBuf
+
+        End Sub
+
+        Public Sub verifyMessageApiProtoBuf(verifyMessageApiProto As IBApi.protobuf.VerifyMessageApi) Implements IBApi.EWrapper.verifyMessageApiProtoBuf
+
+        End Sub
+
+        Public Sub verifyCompletedProtoBuf(verifyCompletedProto As IBApi.protobuf.VerifyCompleted) Implements IBApi.EWrapper.verifyCompletedProtoBuf
+
+        End Sub
+
+        Public Sub displayGroupListProtoBuf(displayGroupListProto As IBApi.protobuf.DisplayGroupList) Implements IBApi.EWrapper.displayGroupListProtoBuf
+
+        End Sub
+
+        Public Sub displayGroupUpdatedProtoBuf(displayGroupUpdatedProto As IBApi.protobuf.DisplayGroupUpdated) Implements IBApi.EWrapper.displayGroupUpdatedProtoBuf
+
+        End Sub
+
+        Public Sub marketDepthExchangesProtoBuf(marketDepthExchangesProto As IBApi.protobuf.MarketDepthExchanges) Implements IBApi.EWrapper.marketDepthExchangesProtoBuf
 
         End Sub
         '! [protobuf]

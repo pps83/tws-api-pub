@@ -84,6 +84,18 @@
 #include "SmartComponentsRequest.pb.h"
 #include "MarketRuleRequest.pb.h"
 #include "UserInfoRequest.pb.h"
+#include "IdsRequest.pb.h"
+#include "CurrentTimeRequest.pb.h"
+#include "CurrentTimeInMillisRequest.pb.h"
+#include "StartApiRequest.pb.h"
+#include "SetServerLogLevelRequest.pb.h"
+#include "VerifyRequest.pb.h"
+#include "VerifyMessageRequest.pb.h"
+#include "QueryDisplayGroupsRequest.pb.h"
+#include "SubscribeToGroupEventsRequest.pb.h"
+#include "UpdateDisplayGroupRequest.pb.h"
+#include "UnsubscribeFromGroupEventsRequest.pb.h"
+#include "MarketDepthExchangesRequest.pb.h"
 
 
 namespace ibapi {
@@ -336,7 +348,19 @@ const std::map<int, int> PROTOBUF_MSG_IDS = {
 	{REQ_MATCHING_SYMBOLS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2},
 	{REQ_SMART_COMPONENTS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2},
 	{REQ_MARKET_RULE, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2},
-	{REQ_USER_INFO, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2}
+	{REQ_USER_INFO, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2},
+	{REQ_IDS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3},
+	{REQ_CURRENT_TIME, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3},
+	{REQ_CURRENT_TIME_IN_MILLIS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3},
+	{START_API, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3},
+	{SET_SERVER_LOGLEVEL, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3},
+	{VERIFY_REQUEST, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3},
+	{VERIFY_MESSAGE, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3},
+	{QUERY_DISPLAY_GROUPS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3},
+	{SUBSCRIBE_TO_GROUP_EVENTS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3},
+	{UPDATE_DISPLAY_GROUP, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3},
+	{UNSUBSCRIBE_FROM_GROUP_EVENTS, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3},
+	{REQ_MKT_DEPTH_EXCHANGES, MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3}
 };
 
 } // namespace client_constants
@@ -579,6 +603,18 @@ public:
 	void reqSmartComponentsProtoBuf(const protobuf::SmartComponentsRequest& smartComponentsRequestProto);
 	void reqMarketRuleProtoBuf(const protobuf::MarketRuleRequest& marketRuleRequestProto);
 	void reqUserInfoProtoBuf(const protobuf::UserInfoRequest& userInfoRequestProto);
+	void reqIdsProtoBuf(const protobuf::IdsRequest& idsRequestProto);
+	void reqCurrentTimeProtoBuf(const protobuf::CurrentTimeRequest& currentTimeRequestProto);
+	void reqCurrentTimeInMillisProtoBuf(const protobuf::CurrentTimeInMillisRequest& currentTimeInMillisRequestProto);
+	void startApiProtoBuf(const protobuf::StartApiRequest& startApiRequestProto);
+	void setServerLogLevelProtoBuf(const protobuf::SetServerLogLevelRequest& setServerLogLevelRequestProto);
+	void verifyRequestProtoBuf(const protobuf::VerifyRequest& verifyRequestProto);
+	void verifyMessageProtoBuf(const protobuf::VerifyMessageRequest& verifyMessageRequestProto);
+	void queryDisplayGroupsProtoBuf(const protobuf::QueryDisplayGroupsRequest& queryDisplayGroupsRequestProto);
+	void subscribeToGroupEventsProtoBuf(const protobuf::SubscribeToGroupEventsRequest& subscribeToGroupEventsRequestProto);
+	void updateDisplayGroupProtoBuf(const protobuf::UpdateDisplayGroupRequest& updateDisplayGroupRequestProto);
+	void unsubscribeFromGroupEventsProtoBuf(const protobuf::UnsubscribeFromGroupEventsRequest& unsubscribeFromGroupEventsRequestProto);
+	void reqMarketDepthExchangesProtoBuf(const protobuf::MarketDepthExchangesRequest& marketDepthExchangesRequestProto);
 
 private:
 

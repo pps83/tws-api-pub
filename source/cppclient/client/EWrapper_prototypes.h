@@ -185,6 +185,14 @@ virtual void symbolSamplesProtoBuf(const protobuf::SymbolSamples& symbolSamplesP
 virtual void smartComponentsProtoBuf(const protobuf::SmartComponents& smartComponentsProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void marketRuleProtoBuf(const protobuf::MarketRule& marketRuleProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void userInfoProtoBuf(const protobuf::UserInfo& userInfoProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void nextValidIdProtoBuf(const protobuf::NextValidId& nextValidIdProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void currentTimeProtoBuf(const protobuf::CurrentTime& currentTimeProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void currentTimeInMillisProtoBuf(const protobuf::CurrentTimeInMillis& currentTimeInMillisProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void verifyMessageApiProtoBuf(const protobuf::VerifyMessageApi& verifyMessageApiProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void verifyCompletedProtoBuf(const protobuf::VerifyCompleted& verifyCompletedProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void displayGroupListProtoBuf(const protobuf::DisplayGroupList& displayGroupListProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void displayGroupUpdatedProtoBuf(const protobuf::DisplayGroupUpdated& displayGroupUpdatedProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void marketDepthExchangesProtoBuf(const protobuf::MarketDepthExchanges& marketDepthExchangesProto) EWRAPPER_VIRTUAL_IMPL;
 #endif
 
 #undef EWRAPPER_VIRTUAL_IMPL

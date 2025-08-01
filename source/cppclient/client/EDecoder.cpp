@@ -824,6 +824,22 @@ const char* EDecoder::processNextValidIdMsg(const char* ptr, const char* endPtr)
 	return ptr;
 }
 
+const char* EDecoder::processNextValidIdMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::NextValidId nextValidIdProto;
+	nextValidIdProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->nextValidIdProtoBuf(nextValidIdProto);
+#endif
+
+	int orderId = nextValidIdProto.has_orderid() ? nextValidIdProto.orderid() : 0;
+
+	m_pEWrapper->nextValidId(orderId);
+
+	return ptr;
+}
+
 const char* EDecoder::processContractDataMsg(const char* ptr, const char* endPtr) {
 	int version = 8;
 	if (m_serverVersion < MIN_SERVER_VER_SIZE_RULES) {
@@ -1682,6 +1698,22 @@ const char* EDecoder::processCurrentTimeMsg(const char* ptr, const char* endPtr)
 	return ptr;
 }
 
+const char* EDecoder::processCurrentTimeMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::CurrentTime currentTimeProto;
+	currentTimeProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->currentTimeProtoBuf(currentTimeProto);
+#endif
+
+	long time = currentTimeProto.has_currenttime() ? currentTimeProto.currenttime() : 0;
+
+	m_pEWrapper->currentTime(time);
+
+	return ptr;
+}
+
 const char* EDecoder::processRealTimeBarsMsg(const char* ptr, const char* endPtr) {
 	int version;
 	int reqId;
@@ -2151,6 +2183,22 @@ const char* EDecoder::processVerifyMessageApiMsg(const char* ptr, const char* en
 	return ptr;
 }
 
+const char* EDecoder::processVerifyMessageApiMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::VerifyMessageApi verifyMessageApiProto;
+	verifyMessageApiProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->verifyMessageApiProtoBuf(verifyMessageApiProto);
+#endif
+
+	std::string apiData = verifyMessageApiProto.has_apidata() ? verifyMessageApiProto.apidata() : "";
+
+	m_pEWrapper->verifyMessageAPI(apiData);
+
+	return ptr;
+}
+
 const char* EDecoder::processVerifyCompletedMsg(const char* ptr, const char* endPtr) {
 	int version;
 	std::string isSuccessful;
@@ -2163,6 +2211,23 @@ const char* EDecoder::processVerifyCompletedMsg(const char* ptr, const char* end
 	bool bRes = isSuccessful == "true";
 
 	m_pEWrapper->verifyCompleted( bRes, errorText);
+
+	return ptr;
+}
+
+const char* EDecoder::processVerifyCompletedMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::VerifyCompleted verifyCompletedProto;
+	verifyCompletedProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->verifyCompletedProtoBuf(verifyCompletedProto);
+#endif
+
+	bool isSuccessful = verifyCompletedProto.has_issuccessful() ? verifyCompletedProto.issuccessful() : false;
+	std::string errorText = verifyCompletedProto.has_errortext() ? verifyCompletedProto.errortext() : "";
+
+	m_pEWrapper->verifyCompleted(isSuccessful, errorText);
 
 	return ptr;
 }
@@ -2181,6 +2246,23 @@ const char* EDecoder::processDisplayGroupListMsg(const char* ptr, const char* en
 	return ptr;
 }
 
+const char* EDecoder::processDisplayGroupListMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::DisplayGroupList displayGroupListProto;
+	displayGroupListProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->displayGroupListProtoBuf(displayGroupListProto);
+#endif
+
+	int reqId = displayGroupListProto.has_reqid() ? displayGroupListProto.reqid() : NO_VALID_ID;
+	std::string groups = displayGroupListProto.has_groups() ? displayGroupListProto.groups() : "";
+
+	m_pEWrapper->displayGroupList(reqId, groups);
+
+	return ptr;
+}
+
 const char* EDecoder::processDisplayGroupUpdatedMsg(const char* ptr, const char* endPtr) {
 	int version;
 	int reqId;
@@ -2191,6 +2273,23 @@ const char* EDecoder::processDisplayGroupUpdatedMsg(const char* ptr, const char*
 	DECODE_FIELD( contractInfo);
 
 	m_pEWrapper->displayGroupUpdated( reqId, contractInfo);
+
+	return ptr;
+}
+
+const char* EDecoder::processDisplayGroupUpdatedMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::DisplayGroupUpdated displayGroupUpdatedProto;
+	displayGroupUpdatedProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->displayGroupUpdatedProtoBuf(displayGroupUpdatedProto);
+#endif
+
+	int reqId = displayGroupUpdatedProto.has_reqid() ? displayGroupUpdatedProto.reqid() : NO_VALID_ID;
+	std::string contractInfo = displayGroupUpdatedProto.has_contractinfo() ? displayGroupUpdatedProto.contractinfo() : "";
+
+	m_pEWrapper->displayGroupUpdated(reqId, contractInfo);
 
 	return ptr;
 }
@@ -2672,6 +2771,29 @@ const char* EDecoder::processMktDepthExchangesMsg(const char* ptr, const char* e
 				DECODE_FIELD( isL2);
 				depthMktDataDescriptions[i].serviceDataType = isL2 ? "Deep2" : "Deep";
 			}
+		}
+	}
+
+	m_pEWrapper->mktDepthExchanges(depthMktDataDescriptions);
+
+	return ptr;
+}
+
+const char* EDecoder::processMktDepthExchangesMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::MarketDepthExchanges marketDepthExchangesProto;
+	marketDepthExchangesProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->marketDepthExchangesProtoBuf(marketDepthExchangesProto);
+#endif
+
+	std::vector<DepthMktDataDescription> depthMktDataDescriptions;
+
+	if (marketDepthExchangesProto.depthmarketdatadescriptions_size() > 0) {
+		for (int i = 0; i < marketDepthExchangesProto.depthmarketdatadescriptions_size(); i++) {
+			const protobuf::DepthMarketDataDescription& proto = marketDepthExchangesProto.depthmarketdatadescriptions(i);
+			depthMktDataDescriptions.push_back(EDecoderUtils::decodeDepthMarketDataDescription(proto));
 		}
 	}
 
@@ -3859,6 +3981,22 @@ const char* EDecoder::processCurrentTimeInMillisMsg(const char* ptr, const char*
 	return ptr;
 }
 
+const char* EDecoder::processCurrentTimeInMillisMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::CurrentTimeInMillis currentTimeInMillisProto;
+	currentTimeInMillisProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->currentTimeInMillisProtoBuf(currentTimeInMillisProto);
+#endif
+
+	time_t timeInMillis = currentTimeInMillisProto.has_currenttimeinmillis() ? currentTimeInMillisProto.currenttimeinmillis() : 0;
+
+	m_pEWrapper->currentTimeInMillis(timeInMillis);
+
+	return ptr;
+}
+
 int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 	// process a single message from the buffer;
 	// return number of bytes consumed
@@ -4174,6 +4312,38 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 
 			case USER_INFO:
 				ptr = processUserInfoMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case NEXT_VALID_ID:
+				ptr = processNextValidIdMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case CURRENT_TIME:
+				ptr = processCurrentTimeMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case CURRENT_TIME_IN_MILLIS:
+				ptr = processCurrentTimeInMillisMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case VERIFY_MESSAGE_API:
+				ptr = processVerifyMessageApiMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case VERIFY_COMPLETED:
+				ptr = processVerifyCompletedMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case DISPLAY_GROUP_LIST:
+				ptr = processDisplayGroupListMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case DISPLAY_GROUP_UPDATED:
+				ptr = processDisplayGroupUpdatedMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case MKT_DEPTH_EXCHANGES:
+				ptr = processMktDepthExchangesMsgProtoBuf(ptr, endPtr);
 				break;
 
 			default:

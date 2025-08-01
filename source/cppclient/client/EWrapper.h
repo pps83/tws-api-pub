@@ -96,7 +96,14 @@
 #include "SmartComponents.pb.h"
 #include "MarketRule.pb.h"
 #include "UserInfo.pb.h"
-
+#include "NextValidId.pb.h"
+#include "CurrentTime.pb.h"
+#include "CurrentTimeInMillis.pb.h"
+#include "VerifyMessageApi.pb.h"
+#include "VerifyCompleted.pb.h"
+#include "DisplayGroupList.pb.h"
+#include "DisplayGroupUpdated.pb.h"
+#include "MarketDepthExchanges.pb.h"
 
 enum TickType { BID_SIZE, BID, ASK, ASK_SIZE, LAST, LAST_SIZE,
 				HIGH, LOW, VOLUME, CLOSE,

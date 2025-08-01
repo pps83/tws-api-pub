@@ -33,6 +33,10 @@ import com.ib.client.protobuf.CompletedOrdersEndProto;
 import com.ib.client.protobuf.ContractDataEndProto;
 import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.ContractDescriptionProto;
+import com.ib.client.protobuf.CurrentTimeInMillisProto;
+import com.ib.client.protobuf.CurrentTimeProto;
+import com.ib.client.protobuf.DisplayGroupListProto;
+import com.ib.client.protobuf.DisplayGroupUpdatedProto;
 import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
@@ -58,6 +62,7 @@ import com.ib.client.protobuf.HistoricalTicksProto;
 import com.ib.client.protobuf.ManagedAccountsProto;
 import com.ib.client.protobuf.MarketDataTypeProto;
 import com.ib.client.protobuf.MarketDepthDataProto;
+import com.ib.client.protobuf.MarketDepthExchangesProto;
 import com.ib.client.protobuf.MarketDepthL2Proto;
 import com.ib.client.protobuf.MarketDepthProto;
 import com.ib.client.protobuf.MarketRuleProto;
@@ -65,6 +70,7 @@ import com.ib.client.protobuf.NewsArticleProto;
 import com.ib.client.protobuf.NewsBulletinProto;
 import com.ib.client.protobuf.NewsProviderProto;
 import com.ib.client.protobuf.NewsProvidersProto;
+import com.ib.client.protobuf.NextValidIdProto;
 import com.ib.client.protobuf.OpenOrderProto;
 import com.ib.client.protobuf.OpenOrdersEndProto;
 import com.ib.client.protobuf.OrderBoundProto;
@@ -100,6 +106,8 @@ import com.ib.client.protobuf.TickSizeProto;
 import com.ib.client.protobuf.TickSnapshotEndProto;
 import com.ib.client.protobuf.TickStringProto;
 import com.ib.client.protobuf.UserInfoProto;
+import com.ib.client.protobuf.VerifyCompletedProto;
+import com.ib.client.protobuf.VerifyMessageApiProto;
 import com.ib.client.protobuf.WshEventDataProto;
 import com.ib.client.protobuf.WshMetaDataProto;
 
@@ -471,7 +479,30 @@ class EDecoder implements ObjectInput {
                 case USER_INFO:
                     processUserInfoMsgProtoBuf();
                     break;
-
+                case NEXT_VALID_ID:
+                    processNextValidIdMsgProtoBuf();
+                    break;
+                case CURRENT_TIME:
+                    processCurrentTimeMsgProtoBuf();
+                    break;
+                case CURRENT_TIME_IN_MILLIS:
+                    processCurrentTimeInMillisMsgProtoBuf();
+                    break;
+                case VERIFY_MESSAGE_API:
+                    processVerifyMessageApiMsgProtoBuf();
+                    break;
+                case VERIFY_COMPLETED:
+                    processVerifyCompletedMsgProtoBuf();
+                    break;
+                case DISPLAY_GROUP_LIST:
+                    processDisplayGroupListMsgProtoBuf();
+                    break;
+                case DISPLAY_GROUP_UPDATED:
+                    processDisplayGroupUpdatedMsgProtoBuf();
+                    break;
+                case MKT_DEPTH_EXCHANGES:
+                    processMktDepthExchangesMsgProtoBuf();
+                    break;
                 default: {
                     m_EWrapper.error( EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.UNKNOWN_ID.code(), EClientErrors.UNKNOWN_ID.msg(), null);
                     return 0;
@@ -1332,6 +1363,23 @@ class EDecoder implements ObjectInput {
         m_EWrapper.mktDepthExchanges(depthMktDataDescriptions);
     }
 
+    private void processMktDepthExchangesMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        MarketDepthExchangesProto.MarketDepthExchanges marketDepthExchangesProto = MarketDepthExchangesProto.MarketDepthExchanges.parseFrom(byteArray);
+
+        m_EWrapper.marketDepthExchangesProtoBuf(marketDepthExchangesProto);
+
+        DepthMktDataDescription[] depthMktDataDescriptions = new DepthMktDataDescription[0];
+        if (marketDepthExchangesProto.getDepthMarketDataDescriptionsCount() > 0) {
+            depthMktDataDescriptions = new DepthMktDataDescription[marketDepthExchangesProto.getDepthMarketDataDescriptionsCount()];
+            for (int i = 0; i < marketDepthExchangesProto.getDepthMarketDataDescriptionsCount(); i++) {
+                depthMktDataDescriptions[i] = EDecoderUtils.decodeDepthMarketDataDescription(marketDepthExchangesProto.getDepthMarketDataDescriptions(i));
+            }
+        }
+
+        m_EWrapper.mktDepthExchanges(depthMktDataDescriptions);
+    }
+
     private void processSymbolSamplesMsg() throws IOException {
         int reqId = readInt();
         ContractDescription[] contractDescriptions = new ContractDescription[0];
@@ -1565,6 +1613,18 @@ class EDecoder implements ObjectInput {
 		m_EWrapper.displayGroupUpdated(reqId, contractInfo);
 	}
 
+    private void processDisplayGroupUpdatedMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        DisplayGroupUpdatedProto.DisplayGroupUpdated displayGroupUpdatedProto = DisplayGroupUpdatedProto.DisplayGroupUpdated.parseFrom(byteArray);
+
+        m_EWrapper.displayGroupUpdatedProtoBuf(displayGroupUpdatedProto);
+
+        int reqId = displayGroupUpdatedProto.hasReqId() ? displayGroupUpdatedProto.getReqId() : EClientErrors.NO_VALID_ID;
+        String contractInfo = displayGroupUpdatedProto.hasContractInfo() ? displayGroupUpdatedProto.getContractInfo() : "";
+
+        m_EWrapper.displayGroupUpdated(reqId, contractInfo);
+    }
+
 	private void processDisplayGroupListMsg() throws IOException {
 		/*int version =*/ readInt();
 		int reqId = readInt();
@@ -1572,6 +1632,18 @@ class EDecoder implements ObjectInput {
 
 		m_EWrapper.displayGroupList(reqId, groups);
 	}
+
+    private void processDisplayGroupListMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        DisplayGroupListProto.DisplayGroupList displayGroupListProto = DisplayGroupListProto.DisplayGroupList.parseFrom(byteArray);
+
+        m_EWrapper.displayGroupListProtoBuf(displayGroupListProto);
+
+        int reqId = displayGroupListProto.hasReqId() ? displayGroupListProto.getReqId() : EClientErrors.NO_VALID_ID;
+        String groups = displayGroupListProto.hasGroups() ? displayGroupListProto.getGroups() : "";
+
+        m_EWrapper.displayGroupList(reqId, groups);
+    }
 
 	private void processVerifyCompletedMsg() throws IOException {
 		/*int version =*/ readInt();
@@ -1582,12 +1654,35 @@ class EDecoder implements ObjectInput {
 		m_EWrapper.verifyCompleted(isSuccessful, errorText);
 	}
 
+    private void processVerifyCompletedMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        VerifyCompletedProto.VerifyCompleted verifyCompletedProto = VerifyCompletedProto.VerifyCompleted.parseFrom(byteArray);
+
+        m_EWrapper.verifyCompletedProtoBuf(verifyCompletedProto);
+
+        boolean isSuccessful = verifyCompletedProto.hasIsSuccessful() ? verifyCompletedProto.getIsSuccessful() : false;
+        String errorText = verifyCompletedProto.hasErrorText() ? verifyCompletedProto.getErrorText() : "";
+
+        m_EWrapper.verifyCompleted(isSuccessful, errorText);
+    }
+
 	private void processVerifyMessageApiMsg() throws IOException {
 		/*int version =*/ readInt();
 		String apiData = readStr();
 
 		m_EWrapper.verifyMessageAPI(apiData);
 	}
+
+    private void processVerifyMessageApiMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        VerifyMessageApiProto.VerifyMessageApi verifyMessageApiProto = VerifyMessageApiProto.VerifyMessageApi.parseFrom(byteArray);
+
+        m_EWrapper.verifyMessageApiProtoBuf(verifyMessageApiProto);
+
+        String apiData = verifyMessageApiProto.hasApiData() ? verifyMessageApiProto.getApiData() : "";
+
+        m_EWrapper.verifyMessageAPI(apiData);
+    }
 
 	private void processCommissionAndFeesReportMsg() throws IOException {
 		/*int version =*/ readInt();
@@ -1779,6 +1874,17 @@ class EDecoder implements ObjectInput {
 		long time = readLong();
 		m_EWrapper.currentTime(time);
 	}
+
+    private void processCurrentTimeMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        CurrentTimeProto.CurrentTime currentTimeProto = CurrentTimeProto.CurrentTime.parseFrom(byteArray);
+
+        m_EWrapper.currentTimeProtoBuf(currentTimeProto);
+
+        long currentTime = currentTimeProto.hasCurrentTime() ? currentTimeProto.getCurrentTime() : 0;
+
+        m_EWrapper.currentTime(currentTime);
+    }
 
 	private void processScannerParametersMsg() throws IOException {
 		/*int version =*/ readInt();
@@ -2434,6 +2540,17 @@ class EDecoder implements ObjectInput {
 		int orderId = readInt();
 		m_EWrapper.nextValidId( orderId);
 	}
+
+    private void processNextValidIdMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        NextValidIdProto.NextValidId nextValidIdProto = NextValidIdProto.NextValidId.parseFrom(byteArray);
+
+        m_EWrapper.nextValidIdProtoBuf(nextValidIdProto);
+
+        int orderId = nextValidIdProto.hasOrderId() ? nextValidIdProto.getOrderId() : 0;
+
+        m_EWrapper.nextValidId(orderId);
+    }
 
     private void processOpenOrderMsgProtoBuf() throws IOException {
         byte[] byteArray = readByteArray();
@@ -3656,6 +3773,17 @@ class EDecoder implements ObjectInput {
     private void processCurrentTimeInMillisMsg() throws IOException {
         long timeInMillis = readLong();
         m_EWrapper.currentTimeInMillis(timeInMillis);
+    }
+
+    private void processCurrentTimeInMillisMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        CurrentTimeInMillisProto.CurrentTimeInMillis currentTimeInMillisProto = CurrentTimeInMillisProto.CurrentTimeInMillis.parseFrom(byteArray);
+
+        m_EWrapper.currentTimeInMillisProtoBuf(currentTimeInMillisProto);
+
+        long currentTimeInMillis = currentTimeInMillisProto.hasCurrentTimeInMillis() ? currentTimeInMillisProto.getCurrentTimeInMillis() : 0;
+        
+        m_EWrapper.currentTimeInMillis(currentTimeInMillis);
     }
 
     private void readLastTradeDate(ContractDetails contract, boolean isBond) throws IOException {

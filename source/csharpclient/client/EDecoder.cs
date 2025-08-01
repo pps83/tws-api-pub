@@ -294,6 +294,30 @@ namespace IBApi
                     case IncomingMessage.UserInfo:
                         UserInfoEventProtoBuf(len);
                         break;
+                    case IncomingMessage.NextValidId:
+                        NextValidIdEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.CurrentTime:
+                        CurrentTimeEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.CurrentTimeInMillis:
+                        CurrentTimeInMillisEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.VerifyMessageApi:
+                        VerifyMessageApiEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.VerifyCompleted:
+                        VerifyCompletedEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.DisplayGroupList:
+                        DisplayGroupListEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.DisplayGroupUpdated:
+                        DisplayGroupUpdatedEventProtoBuf(len);
+                        break;
+                    case IncomingMessage.MktDepthExchanges:
+                        MarketDepthExchangesEventProtoBuf(len);
+                        break;
 
                     default:
                         eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
@@ -1518,6 +1542,26 @@ namespace IBApi
             eWrapper.mktDepthExchanges(depthMktDataDescriptions);
         }
 
+        private void MarketDepthExchangesEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.MarketDepthExchanges marketDepthExchangesProto = protobuf.MarketDepthExchanges.Parser.ParseFrom(byteArray);
+
+            eWrapper.marketDepthExchangesProtoBuf(marketDepthExchangesProto);
+
+            DepthMktDataDescription[] depthMktDataDescriptions = new DepthMktDataDescription[0];
+            if (marketDepthExchangesProto.DepthMarketDataDescriptions.Count > 0)
+            {
+                depthMktDataDescriptions = new DepthMktDataDescription[marketDepthExchangesProto.DepthMarketDataDescriptions.Count];
+                for (int i = 0; i < marketDepthExchangesProto.DepthMarketDataDescriptions.Count; i++)
+                {
+                    depthMktDataDescriptions[i] = EDecoderUtils.decodeDepthMarketDataDescription(marketDepthExchangesProto.DepthMarketDataDescriptions[i]);
+                }
+            }
+
+            eWrapper.mktDepthExchanges(depthMktDataDescriptions);
+        }
+
         private void SoftDollarTierEvent()
         {
             var reqId = ReadInt();
@@ -1644,11 +1688,37 @@ namespace IBApi
             eWrapper.displayGroupUpdated(reqId, contractInfo);
         }
 
+        private void DisplayGroupUpdatedEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.DisplayGroupUpdated displayGroupUpdatedProto = protobuf.DisplayGroupUpdated.Parser.ParseFrom(byteArray);
+
+            eWrapper.displayGroupUpdatedProtoBuf(displayGroupUpdatedProto);
+
+            int reqId = displayGroupUpdatedProto.HasReqId ? displayGroupUpdatedProto.ReqId : IncomingMessage.NotValid;
+            string contractInfo = displayGroupUpdatedProto.HasContractInfo ? displayGroupUpdatedProto.ContractInfo : "";
+
+            eWrapper.displayGroupUpdated(reqId, contractInfo);
+        }
+
         private void DisplayGroupListEvent()
         {
             _ = ReadInt(); //msgVersion
             var reqId = ReadInt();
             var groups = ReadString();
+
+            eWrapper.displayGroupList(reqId, groups);
+        }
+
+        private void DisplayGroupListEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.DisplayGroupList displayGroupListProto = protobuf.DisplayGroupList.Parser.ParseFrom(byteArray);
+
+            eWrapper.displayGroupListProtoBuf(displayGroupListProto);
+
+            int reqId = displayGroupListProto.HasReqId ? displayGroupListProto.ReqId : IncomingMessage.NotValid;
+            string groups = displayGroupListProto.HasGroups ? displayGroupListProto.Groups : "";
 
             eWrapper.displayGroupList(reqId, groups);
         }
@@ -1662,10 +1732,35 @@ namespace IBApi
             eWrapper.verifyCompleted(isSuccessful, errorText);
         }
 
+        private void VerifyCompletedEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.VerifyCompleted verifyCompletedProto = protobuf.VerifyCompleted.Parser.ParseFrom(byteArray);
+
+            eWrapper.verifyCompletedProtoBuf(verifyCompletedProto);
+
+            bool isSuccessful = verifyCompletedProto.HasIsSuccessful ? verifyCompletedProto.IsSuccessful : false;
+            string errorText = verifyCompletedProto.HasErrorText ? verifyCompletedProto.ErrorText : "";
+
+            eWrapper.verifyCompleted(isSuccessful, errorText);
+        }
+
         private void VerifyMessageApiEvent()
         {
             _ = ReadInt(); //msgVersion
             var apiData = ReadString();
+
+            eWrapper.verifyMessageAPI(apiData);
+        }
+
+        private void VerifyMessageApiEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.VerifyMessageApi verifyMessageApiProto = protobuf.VerifyMessageApi.Parser.ParseFrom(byteArray);
+
+            eWrapper.verifyMessageApiProtoBuf(verifyMessageApiProto);
+
+            string apiData = verifyMessageApiProto.HasApiData ? verifyMessageApiProto.ApiData : "";
 
             eWrapper.verifyMessageAPI(apiData);
         }
@@ -1942,6 +2037,17 @@ namespace IBApi
             var time = ReadLong();
             eWrapper.currentTime(time);
         }
+        private void CurrentTimeEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.CurrentTime currentTimeProto = protobuf.CurrentTime.Parser.ParseFrom(byteArray);
+
+            eWrapper.currentTimeProtoBuf(currentTimeProto);
+
+            long time = currentTimeProto.HasCurrentTime_ ? currentTimeProto.CurrentTime_ : 0;
+
+            eWrapper.currentTime(time);
+        }
 
         private void ManagedAccountsEvent()
         {
@@ -1966,6 +2072,18 @@ namespace IBApi
         {
             _ = ReadInt(); //msgVersion
             var orderId = ReadInt();
+            eWrapper.nextValidId(orderId);
+        }
+
+        private void NextValidIdEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.NextValidId nextValidIdProto = protobuf.NextValidId.Parser.ParseFrom(byteArray);
+
+            eWrapper.nextValidIdProtoBuf(nextValidIdProto);
+
+            int orderId = nextValidIdProto.HasOrderId ? nextValidIdProto.OrderId : 0;
+
             eWrapper.nextValidId(orderId);
         }
 
@@ -3563,6 +3681,18 @@ namespace IBApi
         private void ProcessCurrentTimeInMillisEvent()
         {
             var timeInMillis = ReadLong();
+            eWrapper.currentTimeInMillis(timeInMillis);
+        }
+
+        private void CurrentTimeInMillisEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.CurrentTimeInMillis currentTimeInMillisProto = protobuf.CurrentTimeInMillis.Parser.ParseFrom(byteArray);
+
+            eWrapper.currentTimeInMillisProtoBuf(currentTimeInMillisProto);
+
+            long timeInMillis = currentTimeInMillisProto.HasCurrentTimeInMillis_ ? currentTimeInMillisProto.CurrentTimeInMillis_ : 0;
+
             eWrapper.currentTimeInMillis(timeInMillis);
         }
 

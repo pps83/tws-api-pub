@@ -170,13 +170,14 @@ const int MIN_SERVER_VER_PROTOBUF_NEWS_DATA              = 209;
 const int MIN_SERVER_VER_PROTOBUF_SCAN_DATA              = 210;
 const int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1        = 211;
 const int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2        = 212;
+const int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3        = 213;
 
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3;
 
 
 // incoming msg id's
@@ -465,6 +466,14 @@ class TWSAPIDLLEXP EDecoder
     const char* processSmartComponentsMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processMarketRuleMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processUserInfoMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processNextValidIdMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processCurrentTimeMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processCurrentTimeInMillisMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processVerifyMessageApiMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processVerifyCompletedMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processDisplayGroupListMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processDisplayGroupUpdatedMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processMktDepthExchangesMsgProtoBuf(const char* ptr, const char* endPtr);
 
     int processConnectAck(const char*& beginPtr, const char* endPtr);
 

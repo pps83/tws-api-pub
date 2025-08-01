@@ -30,7 +30,7 @@ from ibapi.contract import FundAssetType
 from ibapi.ineligibility_reason import IneligibilityReason
 from ibapi.decoder_utils import decodeContract, decodeOrder, decodeExecution, decodeOrderState, decodeContractDetails, setLastTradeDate
 from ibapi.decoder_utils import decodeHistoricalDataBar, decodeHistogramDataEntry, decodeHistoricalTickLast, decodeHistoricalTickBidAsk, decodeHistoricalTick
-from ibapi.decoder_utils import decodeSoftDollarTier, decodeFamilyCode, decodeSmartComponents, decodePriceIncrement
+from ibapi.decoder_utils import decodeSoftDollarTier, decodeFamilyCode, decodeSmartComponents, decodePriceIncrement, decodeDepthMarketDataDescription
 
 from ibapi.protobuf.OrderStatus_pb2 import OrderStatus as OrderStatusProto
 from ibapi.protobuf.OpenOrder_pb2 import OpenOrder as OpenOrderProto
@@ -108,6 +108,14 @@ from ibapi.protobuf.SymbolSamples_pb2 import SymbolSamples as SymbolSamplesProto
 from ibapi.protobuf.SmartComponents_pb2 import SmartComponents as SmartComponentsProto
 from ibapi.protobuf.MarketRule_pb2 import MarketRule as MarketRuleProto
 from ibapi.protobuf.UserInfo_pb2 import UserInfo as UserInfoProto
+from ibapi.protobuf.NextValidId_pb2 import NextValidId as NextValidIdProto
+from ibapi.protobuf.CurrentTime_pb2 import CurrentTime as CurrentTimeProto
+from ibapi.protobuf.CurrentTimeInMillis_pb2 import CurrentTimeInMillis as CurrentTimeInMillisProto
+from ibapi.protobuf.VerifyMessageApi_pb2 import VerifyMessageApi as VerifyMessageApiProto
+from ibapi.protobuf.VerifyCompleted_pb2 import VerifyCompleted as VerifyCompletedProto
+from ibapi.protobuf.DisplayGroupList_pb2 import DisplayGroupList as DisplayGroupListProto
+from ibapi.protobuf.DisplayGroupUpdated_pb2 import DisplayGroupUpdated as DisplayGroupUpdatedProto
+from ibapi.protobuf.MarketDepthExchanges_pb2 import MarketDepthExchanges as MarketDepthExchangesProto
 
 logger = logging.getLogger(__name__)
 
@@ -1514,6 +1522,19 @@ class Decoder(Object):
 
         self.wrapper.mktDepthExchanges(depthMktDataDescriptions)
 
+    def processMktDepthExchangesMsgProtoBuf(self, protobuf):
+        marketDepthExchangesProto = MarketDepthExchangesProto()
+        marketDepthExchangesProto.ParseFromString(protobuf)
+    
+        self.wrapper.marketDepthExchangesProtoBuf(marketDepthExchangesProto)
+    
+        depthMktDataDescriptions = []
+        if marketDepthExchangesProto.depthMarketDataDescriptions:
+            for depthMarketDataDescriptionProto in marketDepthExchangesProto.depthMarketDataDescriptions:
+                depthMktDataDescriptions.append(decodeDepthMarketDataDescription(depthMarketDataDescriptionProto))
+    
+        self.wrapper.mktDepthExchanges(depthMktDataDescriptions)
+
     def processHeadTimestamp(self, fields):
         reqId = decode(int, fields)
         headTimestamp = decode(str, fields)
@@ -2332,6 +2353,16 @@ class Decoder(Object):
 
         self.wrapper.currentTimeInMillis(timeInMillis)
 
+    def processCurrentTimeInMillisMsgProtoBuf(self, protobuf):
+        currentTimeInMillisProto = CurrentTimeInMillisProto()
+        currentTimeInMillisProto.ParseFromString(protobuf)
+    
+        self.wrapper.currentTimeInMillisProtoBuf(currentTimeInMillisProto)
+    
+        timeInMillis = currentTimeInMillisProto.currentTimeInMillis if currentTimeInMillisProto.HasField('currentTimeInMillis') else 0
+    
+        self.wrapper.currentTimeInMillis(timeInMillis)
+
     def processErrorMsg(self, fields):
         if self.serverVersion < MIN_SERVER_VER_ERROR_TIME:
             decode(int, fields)
@@ -2553,6 +2584,69 @@ class Decoder(Object):
         xml = receiveFAProto.xml if receiveFAProto.HasField('xml') else ""
     
         self.wrapper.receiveFA(faDataType, xml)
+
+    def processNextValidIdMsgProtoBuf(self, protobuf):
+        nextValidIdProto = NextValidIdProto()
+        nextValidIdProto.ParseFromString(protobuf)
+    
+        self.wrapper.nextValidIdProtoBuf(nextValidIdProto)
+    
+        orderId = nextValidIdProto.orderId if nextValidIdProto.HasField('orderId') else 0
+    
+        self.wrapper.nextValidId(orderId)
+
+    def processCurrentTimeMsgProtoBuf(self, protobuf):
+        currentTimeProto = CurrentTimeProto()
+        currentTimeProto.ParseFromString(protobuf)
+    
+        self.wrapper.currentTimeProtoBuf(currentTimeProto)
+    
+        time = currentTimeProto.currentTime if currentTimeProto.HasField('currentTime') else 0
+    
+        self.wrapper.currentTime(time)
+
+    def processVerifyMessageApiMsgProtoBuf(self, protobuf):
+        verifyMessageApiProto = VerifyMessageApiProto()
+        verifyMessageApiProto.ParseFromString(protobuf)
+    
+        self.wrapper.verifyMessageApiProtoBuf(verifyMessageApiProto)
+    
+        apiData = verifyMessageApiProto.apiData if verifyMessageApiProto.HasField('apiData') else ""
+    
+        self.wrapper.verifyMessageAPI(apiData)
+
+    def processVerifyCompletedMsgProtoBuf(self, protobuf):
+        verifyCompletedProto = VerifyCompletedProto()
+        verifyCompletedProto.ParseFromString(protobuf)
+    
+        self.wrapper.verifyCompletedProtoBuf(verifyCompletedProto)
+    
+        isSuccessful = verifyCompletedProto.isSuccessful if verifyCompletedProto.HasField('isSuccessful') else False
+        errorText = verifyCompletedProto.errorText if verifyCompletedProto.HasField('errorText') else ""
+    
+        self.wrapper.verifyCompleted(isSuccessful, errorText)
+
+    def processDisplayGroupListMsgProtoBuf(self, protobuf):
+        displayGroupListProto = DisplayGroupListProto()
+        displayGroupListProto.ParseFromString(protobuf)
+    
+        self.wrapper.displayGroupListProtoBuf(displayGroupListProto)
+    
+        reqId = displayGroupListProto.reqId if displayGroupListProto.HasField('reqId') else NO_VALID_ID
+        groups = displayGroupListProto.groups if displayGroupListProto.HasField('groups') else ""
+    
+        self.wrapper.displayGroupList(reqId, groups)
+
+    def processDisplayGroupUpdatedMsgProtoBuf(self, protobuf):
+        displayGroupUpdatedProto = DisplayGroupUpdatedProto()
+        displayGroupUpdatedProto.ParseFromString(protobuf)
+    
+        self.wrapper.displayGroupUpdatedProtoBuf(displayGroupUpdatedProto)
+    
+        reqId = displayGroupUpdatedProto.reqId if displayGroupUpdatedProto.HasField('reqId') else NO_VALID_ID
+        contractInfo = displayGroupUpdatedProto.contractInfo if displayGroupUpdatedProto.HasField('contractInfo') else ""
+    
+        self.wrapper.displayGroupUpdated(reqId, contractInfo)
 
     ######################################################################
 
@@ -2849,5 +2943,13 @@ class Decoder(Object):
         IN.SYMBOL_SAMPLES: HandleInfo(proc=processSymbolSamplesMsgProtoBuf),
         IN.SMART_COMPONENTS: HandleInfo(proc=processSmartComponentsMsgProtoBuf),
         IN.MARKET_RULE: HandleInfo(proc=processMarketRuleMsgProtoBuf),
-        IN.USER_INFO: HandleInfo(proc=processUserInfoMsgProtoBuf)
+        IN.USER_INFO: HandleInfo(proc=processUserInfoMsgProtoBuf),
+        IN.NEXT_VALID_ID: HandleInfo(proc=processNextValidIdMsgProtoBuf),
+        IN.CURRENT_TIME: HandleInfo(proc=processCurrentTimeMsgProtoBuf),
+        IN.CURRENT_TIME_IN_MILLIS: HandleInfo(proc=processCurrentTimeInMillisMsgProtoBuf),
+        IN.VERIFY_MESSAGE_API: HandleInfo(proc=processVerifyMessageApiMsgProtoBuf),
+        IN.VERIFY_COMPLETED: HandleInfo(proc=processVerifyCompletedMsgProtoBuf),
+        IN.DISPLAY_GROUP_LIST: HandleInfo(proc=processDisplayGroupListMsgProtoBuf),
+        IN.DISPLAY_GROUP_UPDATED: HandleInfo(proc=processDisplayGroupUpdatedMsgProtoBuf),
+        IN.MKT_DEPTH_EXCHANGES: HandleInfo(proc=processMktDepthExchangesMsgProtoBuf)
     }
