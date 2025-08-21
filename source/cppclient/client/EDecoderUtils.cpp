@@ -6,7 +6,7 @@
 #include "StdAfx.h"
 #include "Utils.h"
 #include "EDecoderUtils.h"
-#include <EDecoder.h>
+#include "EDecoder.h"
 
 Contract EDecoderUtils::decodeContract(const protobuf::Contract& contractProto) {
     Contract contract;
