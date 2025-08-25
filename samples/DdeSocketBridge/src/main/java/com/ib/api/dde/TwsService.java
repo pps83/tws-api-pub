@@ -722,8 +722,9 @@ public class TwsService {
         m_marketDataHandler.updateMarketDataError(requestId, errorMsgStr, DdeRequestType.TICK.topic());
     }
     
-    /** Method sets market data type to 4 (Delayed-Frozen) */
+    /** Method allows market data type of 2 (Frozen) and 4 (Delayed-Frozen) */
     public void setMarketDataType() {
+        m_clientSocket.reqMarketDataType(2);
         m_clientSocket.reqMarketDataType(4);
     }
 
