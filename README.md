@@ -3,7 +3,7 @@
 </a>
 
 ### Downloads
-[API Stable (v1030) and API Latest (v1039) Downloads](http://interactivebrokers.github.io/)    
+[API Stable (v1037) and API Latest (v1039) Downloads](http://interactivebrokers.github.io/)    
  - [Release Notes](https://ibkrguides.com/releasenotes/prod-2025.htm)
 
 Notes:
