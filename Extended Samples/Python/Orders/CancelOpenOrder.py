@@ -1,6 +1,15 @@
+'''
+2002-2025: Use is subject to Interactive Brokers TWS API Non-Commercial License ("License") terms. 
+This License is NOT for anybody who is developing software applications that they wish to: (a) sell to third 
+party users for a fee, or (b) give to third party users to generate an indirect financial benefit (e.g., 
+commissions). If You wish to make a software application for the purposes described in the preceding 
+sentence then please contact Interactive Brokers
+'''
+
 from ibapi.client import *
 from ibapi.wrapper import *
-import time, threading
+from decimal import Decimal
+
 port=7496
 
 class TestApp(EClient, EWrapper):
@@ -15,6 +24,8 @@ class TestApp(EClient, EWrapper):
 
     def orderStatus(self, orderId: OrderId, status: str, filled: Decimal, remaining: Decimal, avgFillPrice: float, permId: int, parentId: int, lastFillPrice: float, clientId: int, whyHeld: str, mktCapPrice: float):
         print(f"orderStatus. orderId: {orderId}, status: {status}, filled: {filled}, remaining: {remaining}, avgFillPrice: {avgFillPrice}, permId: {permId}, parentId: {parentId}, lastFillPrice: {lastFillPrice}, clientId: {clientId}, whyHeld: {whyHeld}, mktCapPrice: {mktCapPrice}")
+        
+        # In this example we are simply cancelling whatever order we have on the book
         if status == "PreSubmitted" or status == "Submitted":
             ocObj = OrderCancel()
             ocObj.extOperator = ""

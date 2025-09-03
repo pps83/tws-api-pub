@@ -1,12 +1,22 @@
-from decimal import Decimal
+'''
+2002-2025: Use is subject to Interactive Brokers TWS API Non-Commercial License ("License") terms. 
+This License is NOT for anybody who is developing software applications that they wish to: (a) sell to third 
+party users for a fee, or (b) give to third party users to generate an indirect financial benefit (e.g., 
+commissions). If You wish to make a software application for the purposes described in the preceding 
+sentence then please contact Interactive Brokers
+'''
+
 from ibapi.client import *
-from ibapi.common import TickAttrib, TickerId
-from ibapi.contract import Contract, ContractDetails, ComboLeg
+from ibapi.common import TickerId
+from ibapi.contract import Contract
 from ibapi.order import Order
 from ibapi.order_state import OrderState
-from ibapi.ticktype import TickType
 from ibapi.wrapper import *
-import time, threading
+from decimal import Decimal
+
+
+import threading
+import time
 port=7496
 
 class TestApp(EClient, EWrapper):
