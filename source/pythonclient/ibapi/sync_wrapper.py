@@ -1,3 +1,10 @@
+'''
+2002-2025: Use is subject to Interactive Brokers TWS API Non-Commercial License ("License") terms. 
+This License is NOT for anybody who is developing software applications that they wish to: (a) sell to third 
+party users for a fee, or (b) give to third party users to generate an indirect financial benefit (e.g., 
+commissions). If You wish to make a software application for the purposes described in the preceding 
+sentence then please contact Interactive Brokers
+'''
 # Synchronous Wrapper for TWS Python API
 
 """
@@ -7,11 +14,8 @@ synchronous calls that wait for responses before returning.
 """
 
 import threading
-import queue
 import time
-from typing import Dict, List, Any, Optional, Union
 from decimal import Decimal
-
 from ibapi.client import EClient
 from ibapi.wrapper import EWrapper
 from ibapi.contract import Contract, ContractDetails
@@ -20,8 +24,6 @@ from ibapi.order_state import OrderState
 from ibapi.execution import Execution, ExecutionFilter
 from ibapi.order_cancel import OrderCancel
 from ibapi.common import TickerId, OrderId, BarData
-from ibapi.scanner import ScannerSubscription
-from ibapi.utils import currentTimeMillis
 
 class ResponseTimeout(Exception):
 	"""Exception raised when a response is not received within the timeout period."""
