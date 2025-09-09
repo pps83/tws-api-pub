@@ -249,7 +249,7 @@ def decodeOrder(orderId: int, contractProto: ContractProto, orderProto: OrderPro
     if orderProto.HasField('adjustedTrailingAmount'): order.adjustedTrailingAmount = orderProto.adjustedTrailingAmount
     if orderProto.HasField('adjustableTrailingUnit'): order.adjustableTrailingUnit = orderProto.adjustableTrailingUnit
 
-    softDollarTier = decodeSoftDollarTier(orderProto)
+    softDollarTier = decodeSoftDollarTierFromOrder(orderProto)
     if softDollarTier is not None: order.softDollarTier = softDollarTier
 
     if orderProto.HasField('cashQty'): order.cashQty = orderProto.cashQty
@@ -369,7 +369,7 @@ def createPercentChangeCondition(orderConditionProto: OrderConditionProto) -> Pe
     return percentChangeCondition
 
 @staticmethod
-def decodeSoftDollarTier(orderProto: OrderProto) -> SoftDollarTier:
+def decodeSoftDollarTierFromOrder(orderProto: OrderProto) -> SoftDollarTier:
     softDollarTierProto = None
     if orderProto.softDollarTier is not None: softDollarTierProto = orderProto.softDollarTier
     return decodeSoftDollarTier(softDollarTierProto) if softDollarTierProto is not None else None

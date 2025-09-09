@@ -278,8 +278,8 @@ class Decoder(Object):
 
         orderId = orderStatusProto.orderId if orderStatusProto.HasField('orderId') else UNSET_INTEGER
         status = orderStatusProto.status if orderStatusProto.HasField('status') else ""
-        filled = orderStatusProto.filled if orderStatusProto.HasField('filled') else UNSET_DECIMAL
-        remaining = orderStatusProto.remaining if orderStatusProto.HasField('remaining') else UNSET_DECIMAL
+        filled = Decimal(orderStatusProto.filled) if orderStatusProto.HasField('filled') else UNSET_DECIMAL
+        remaining = Decimal(orderStatusProto.remaining) if orderStatusProto.HasField('remaining') else UNSET_DECIMAL
         avgFillPrice = orderStatusProto.avgFillPrice if orderStatusProto.HasField('avgFillPrice') else UNSET_DOUBLE
         permId = orderStatusProto.permId if orderStatusProto.HasField('permId') else UNSET_LONG
         parentId = orderStatusProto.parentId if orderStatusProto.HasField('parentId') else UNSET_INTEGER
