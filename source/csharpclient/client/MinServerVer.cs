@@ -166,5 +166,7 @@ namespace IBApi
         public const int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 = 211;
         public const int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2 = 212;
         public const int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3 = 213;
+        public const int MIN_SERVER_VER_ADD_Z_SUFFIX_TO_UTC_DATE_TIME = 214;
+        public const int MIN_SERVER_VER_CANCEL_CONTRACT_DATA = 215;
     }
 }

@@ -1117,3 +1117,15 @@ protobuf::MarketDepthExchangesRequest EClientUtils::createMarketDepthExchangesRe
     protobuf::MarketDepthExchangesRequest marketDepthExchangesRequestProto;
     return marketDepthExchangesRequestProto;
 }
+
+protobuf::CancelContractData EClientUtils::createCancelContractDataProto(int reqId) {
+    protobuf::CancelContractData cancelContractDataProto;
+    if (Utils::isValidValue(reqId)) cancelContractDataProto.set_reqid(reqId);
+    return cancelContractDataProto;
+}
+
+protobuf::CancelHistoricalTicks EClientUtils::createCancelHistoricalTicksProto(int reqId) {
+    protobuf::CancelHistoricalTicks cancelHistoricalTicksProto;
+    if (Utils::isValidValue(reqId)) cancelHistoricalTicksProto.set_reqid(reqId);
+    return cancelHistoricalTicksProto;
+}

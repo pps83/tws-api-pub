@@ -22,10 +22,12 @@ import com.ib.client.protobuf.CancelAccountSummaryProto;
 import com.ib.client.protobuf.CancelAccountUpdatesMultiProto;
 import com.ib.client.protobuf.CancelCalculateImpliedVolatilityProto;
 import com.ib.client.protobuf.CancelCalculateOptionPriceProto;
+import com.ib.client.protobuf.CancelContractDataProto;
 import com.ib.client.protobuf.CancelFundamentalsDataProto;
 import com.ib.client.protobuf.CancelHeadTimestampProto;
 import com.ib.client.protobuf.CancelHistogramDataProto;
 import com.ib.client.protobuf.CancelHistoricalDataProto;
+import com.ib.client.protobuf.CancelHistoricalTicksProto;
 import com.ib.client.protobuf.CancelMarketDataProto;
 import com.ib.client.protobuf.CancelMarketDepthProto;
 import com.ib.client.protobuf.CancelNewsBulletinsProto;
@@ -262,6 +264,8 @@ public abstract class EClient {
     private static final int CANCEL_WSH_EVENT_DATA = 103;
     private static final int REQ_USER_INFO = 104;
     private static final int REQ_CURRENT_TIME_IN_MILLIS = 105;
+    private static final int CANCEL_CONTRACT_DATA = 106;
+    private static final int CANCEL_HISTORICAL_TICKS = 107;
 
 	private static final int MIN_SERVER_VER_REAL_TIME_BARS = 34;
 	private static final int MIN_SERVER_VER_SCALE_ORDERS = 35;
@@ -418,9 +422,11 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_1 = 211;
     protected static final int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2 = 212;
     protected static final int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3 = 213;
+    protected static final int MIN_SERVER_VER_ADD_Z_SUFFIX_TO_UTC_DATE_TIME = 214;
+    protected static final int MIN_SERVER_VER_CANCEL_CONTRACT_DATA = 215;
     
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_CANCEL_CONTRACT_DATA; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();
@@ -7342,6 +7348,82 @@ public abstract class EClient {
         }
     }
 
+    public synchronized void cancelContractData(int reqId) {
+        cancelContractDataProtoBuf(EClientUtils.createCancelContractDataProto(reqId));
+    }
+
+    public synchronized void cancelContractDataProtoBuf(CancelContractDataProto.CancelContractData cancelContractDataProto) {
+        if (cancelContractDataProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelContractDataProto.hasReqId() ? cancelContractDataProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        if( m_serverVersion < MIN_SERVER_VER_CANCEL_CONTRACT_DATA) {
+            error(reqId, EClientErrors.UPDATE_TWS, "  It does not support contract data cancels.");
+            return;
+        }
+
+        // send cancel contract data msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_CONTRACT_DATA + PROTOBUF_MSG_ID);
+
+            // send cancel contract data
+            byte[] byteArray = cancelContractDataProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch (Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANCEL_CONTRACT_DATA, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void cancelHistoricalTicks(int reqId) {
+        cancelHistoricalTicksProtoBuf(EClientUtils.createCancelHistoricalTicksProto(reqId));
+    }
+
+    public synchronized void cancelHistoricalTicksProtoBuf(CancelHistoricalTicksProto.CancelHistoricalTicks cancelHistoricalTicksProto) {
+        if (cancelHistoricalTicksProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = cancelHistoricalTicksProto.hasReqId() ? cancelHistoricalTicksProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        if( m_serverVersion < MIN_SERVER_VER_CANCEL_CONTRACT_DATA) {
+            error(reqId, EClientErrors.UPDATE_TWS, "  It does not support historical ticks cancels.");
+            return;
+        }
+
+        // send cancel historical ticks msg
+        try {
+            Builder b = prepareBuffer(); 
+            sendMsgId(b, CANCEL_HISTORICAL_TICKS + PROTOBUF_MSG_ID);
+
+            // send cancel historical ticks
+            byte[] byteArray = cancelHistoricalTicksProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        }
+        catch (Exception e) {
+            error(reqId, EClientErrors.FAIL_SEND_CANCEL_HISTORICAL_TICKS, e.toString());
+            close();
+        }
+    }
+    
     /**
      * @deprecated This method is never called.
      */

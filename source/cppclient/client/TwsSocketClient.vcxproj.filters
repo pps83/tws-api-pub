@@ -13,11 +13,11 @@
       <UniqueIdentifier>{47050c63-4254-437a-8632-1ede3edf129e}</UniqueIdentifier>
       <Extensions>ico;cur;bmp;dlg;rc2;rct;bin;cnt;rtf;gif;jpg;jpeg;jpe</Extensions>
     </Filter>
-    <Filter Include="Header Files\ptotobuf">
-      <UniqueIdentifier>{bf95decf-9e3e-4d02-bb00-a7252ab2db2b}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Source Files\protobuf">
       <UniqueIdentifier>{e5d2c8f7-c665-4dd2-90ec-0aa4dd10edd1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\protobuf">
+      <UniqueIdentifier>{bf95decf-9e3e-4d02-bb00-a7252ab2db2b}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -660,6 +660,12 @@
     <ClCompile Include="protobuf\QueryDisplayGroupsRequest.pb.cc">
       <Filter>Source Files\protobuf</Filter>
     </ClCompile>
+    <ClCompile Include="protobuf\CancelContractData.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
+    <ClCompile Include="protobuf\CancelHistoricalTicks.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="TwsSocketClient.def">
@@ -853,568 +859,574 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ComboLeg.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\DeltaNeutralContract.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ExecutionDetailsEnd.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ExecutionRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ExecutionFilter.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ExecutionDetails.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\Contract.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\Execution.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelOrderRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ErrorMessage.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\GlobalCancelRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\OpenOrder.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\OpenOrdersEnd.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\Order.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\OrderAllocation.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\OrderCancel.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\OrderCondition.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\OrderState.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\OrderStatus.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\PlaceOrderRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\SoftDollarTier.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\AllOpenOrdersRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\AutoOpenOrdersRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CompletedOrder.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CompletedOrdersEnd.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CompletedOrdersRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\OpenOrdersRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\OrderBound.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ContractData.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ContractDataEnd.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ContractDataRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ContractDetails.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\IneligibilityReason.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelMarketData.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelMarketDepth.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\MarketDataRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\MarketDataType.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\MarketDataTypeRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\MarketDepth.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\MarketDepthData.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\MarketDepthL2.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\MarketDepthRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\TickGeneric.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\TickOptionComputation.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\TickPrice.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\TickSize.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\TickSnapshotEnd.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\TickString.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\TickReqParams.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\AccountDataEnd.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\AccountDataRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\AccountSummary.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\AccountSummaryEnd.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\AccountSummaryRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\AccountUpdateMulti.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\AccountUpdateMultiEnd.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\AccountUpdatesMultiRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\AccountUpdateTime.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\AccountValue.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelAccountSummary.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelAccountUpdatesMulti.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelPositions.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelPositionsMulti.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ManagedAccounts.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ManagedAccountsRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\PortfolioValue.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\Position.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\PositionEnd.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\PositionMulti.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\PositionMultiEnd.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\PositionsMultiRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\PositionsRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelRealTimeBars.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelTickByTick.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HeadTimestamp.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HeadTimestampRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistogramData.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistogramDataEntry.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistogramDataRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistoricalData.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistoricalDataBar.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistoricalDataEnd.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistoricalDataRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistoricalDataUpdate.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\TickAttribBidAsk.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\TickAttribLast.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelHeadTimestamp.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelHistogramData.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelHistoricalData.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistoricalTick.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistoricalTickBidAsk.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistoricalTickLast.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistoricalTicks.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistoricalTicksBidAsk.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistoricalTicksLast.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistoricalTicksRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\RealTimeBarsRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\RealTimeBarTick.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\TickByTickData.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\TickByTickRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\WshMetaData.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\WshMetaDataRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelNewsBulletins.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelWshEventData.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelWshMetaData.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistoricalNews.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistoricalNewsEnd.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistoricalNewsRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\NewsArticle.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\NewsArticleRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\NewsBulletin.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\NewsBulletinsRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\NewsProvider.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\NewsProviders.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\NewsProvidersRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\TickNews.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\WshEventData.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\WshEventDataRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelFundamentalsData.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelPnL.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelPnLSingle.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelScannerSubscription.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\FundamentalsData.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\FundamentalsDataRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\PnL.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\PnLRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\PnLSingle.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\PnLSingleRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ScannerData.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ScannerDataElement.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ScannerParameters.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ScannerParametersRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ScannerSubscription.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ScannerSubscriptionRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CalculateImpliedVolatilityRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CalculateOptionPriceRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelCalculateImpliedVolatility.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelCalculateOptionPrice.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CommissionAndFeesReport.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ExerciseOptionsRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\FAReplace.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\FARequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistoricalSchedule.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\HistoricalSession.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ReceiveFA.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ReplaceFAEnd.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\RerouteMarketDataRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\RerouteMarketDepthRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\ContractDescription.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\FamilyCode.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\FamilyCodes.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\FamilyCodesRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\MarketRule.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\MarketRuleRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\MatchingSymbolsRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\PriceIncrement.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\SecDefOptParameter.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\SecDefOptParameterEnd.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\SecDefOptParamsRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\SmartComponent.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\SmartComponents.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\SmartComponentsRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\SoftDollarTiers.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\SoftDollarTiersRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\SymbolSamples.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\UserInfo.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\UserInfoRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\DepthMarketDataDescription.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\MarketDepthExchanges.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\MarketDepthExchangesRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\SetServerLogLevelRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\StartApiRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\SubscribeToGroupEventsRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\UnsubscribeFromGroupEventsRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\UpdateDisplayGroupRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\VerifyCompleted.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\VerifyMessageApi.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\VerifyMessageRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\VerifyRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CurrentTime.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CurrentTimeInMillis.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CurrentTimeInMillisRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CurrentTimeRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\DisplayGroupList.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\DisplayGroupUpdated.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\IdsRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\NextValidId.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\QueryDisplayGroupsRequest.pb.h">
-      <Filter>Header Files\ptotobuf</Filter>
+      <Filter>Header Files\protobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\CancelContractData.pb.h">
+      <Filter>Header Files\protobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\CancelHistoricalTicks.pb.h">
+      <Filter>Header Files\protobuf</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

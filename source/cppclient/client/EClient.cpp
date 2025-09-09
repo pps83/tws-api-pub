@@ -6325,6 +6325,80 @@ void EClient::reqCurrentTimeInMillisProtoBuf(const protobuf::CurrentTimeInMillis
     closeAndSend(msg.str());
 }
 
+void EClient::cancelContractData(int reqId) {
+    cancelContractDataProtoBuf(EClientUtils::createCancelContractDataProto(reqId));
+}
+
+void EClient::cancelContractDataProtoBuf(const protobuf::CancelContractData& cancelContractDataProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelContractDataProto.has_reqid() ? cancelContractDataProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    if (m_serverVersion < MIN_SERVER_VER_CANCEL_CONTRACT_DATA) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() + "  It does not support contract data cancels.", "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send cancel contract data msg
+        ENCODE_MSG_ID(CANCEL_CONTRACT_DATA + PROTOBUF_MSG_ID);
+        cancelContractDataProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
+void EClient::cancelHistoricalTicks(int reqId) {
+    cancelHistoricalTicksProtoBuf(EClientUtils::createCancelHistoricalTicksProto(reqId));
+}
+
+void EClient::cancelHistoricalTicksProtoBuf(const protobuf::CancelHistoricalTicks& cancelHistoricalTicksProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = cancelHistoricalTicksProto.has_reqid() ? cancelHistoricalTicksProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    if (m_serverVersion < MIN_SERVER_VER_CANCEL_CONTRACT_DATA) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() + "  It does not support historical ticks cancels.", "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send cancel historical ticks msg
+        ENCODE_MSG_ID(CANCEL_HISTORICAL_TICKS + PROTOBUF_MSG_ID);
+        cancelHistoricalTicksProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::validateInvalidSymbols(const std::string& host) {
 
     if (!host.empty() && !isAsciiPrintable(host)) {

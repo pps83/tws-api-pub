@@ -276,10 +276,12 @@
     <ClCompile Include="protobuf\CancelAccountUpdatesMulti.pb.cc" />
     <ClCompile Include="protobuf\CancelCalculateImpliedVolatility.pb.cc" />
     <ClCompile Include="protobuf\CancelCalculateOptionPrice.pb.cc" />
+    <ClCompile Include="protobuf\CancelContractData.pb.cc" />
     <ClCompile Include="protobuf\CancelFundamentalsData.pb.cc" />
     <ClCompile Include="protobuf\CancelHeadTimestamp.pb.cc" />
     <ClCompile Include="protobuf\CancelHistogramData.pb.cc" />
     <ClCompile Include="protobuf\CancelHistoricalData.pb.cc" />
+    <ClCompile Include="protobuf\CancelHistoricalTicks.pb.cc" />
     <ClCompile Include="protobuf\CancelMarketData.pb.cc" />
     <ClCompile Include="protobuf\CancelMarketDepth.pb.cc" />
     <ClCompile Include="protobuf\CancelNewsBulletins.pb.cc" />
@@ -610,10 +612,12 @@
     <ClInclude Include="protobuf\CancelAccountUpdatesMulti.pb.h" />
     <ClInclude Include="protobuf\CancelCalculateImpliedVolatility.pb.h" />
     <ClInclude Include="protobuf\CancelCalculateOptionPrice.pb.h" />
+    <ClInclude Include="protobuf\CancelContractData.pb.h" />
     <ClInclude Include="protobuf\CancelFundamentalsData.pb.h" />
     <ClInclude Include="protobuf\CancelHeadTimestamp.pb.h" />
     <ClInclude Include="protobuf\CancelHistogramData.pb.h" />
     <ClInclude Include="protobuf\CancelHistoricalData.pb.h" />
+    <ClInclude Include="protobuf\CancelHistoricalTicks.pb.h" />
     <ClInclude Include="protobuf\CancelMarketData.pb.h" />
     <ClInclude Include="protobuf\CancelMarketDepth.pb.h" />
     <ClInclude Include="protobuf\CancelNewsBulletins.pb.h" />

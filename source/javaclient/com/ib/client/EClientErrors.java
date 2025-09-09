@@ -98,6 +98,8 @@ public class EClientErrors {
     static final CodeMsgPair FAIL_SEND_REQCURRTIMEINMILLIS = new CodeMsgPair(587, "Request Current Time In Millis Sending Error - ");
     static final CodeMsgPair ERROR_ENCODING_PROTOBUF = new CodeMsgPair(588, "Error encoding protobuf - ");
     static final CodeMsgPair FAIL_SEND_CANMKTDEPTH = new CodeMsgPair(589, "Cancel Market Depth Sending Error - ");
+    static final CodeMsgPair FAIL_SEND_CANCEL_CONTRACT_DATA = new CodeMsgPair(590, "Cancel Contract Data Sending Error - ");
+    static final CodeMsgPair FAIL_SEND_CANCEL_HISTORICAL_TICKS = new CodeMsgPair(591, "Cancel Historical Ticks Sending Error - ");
 
     public EClientErrors() {
     }

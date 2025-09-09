@@ -66,6 +66,7 @@ public class ContractDetailsHandler extends BaseHandler {
         ContractDetailsMap dataMap = m_contractDetailsRequests.get(request.requestId());
         if(dataMap != null) {
             updateRequestStatus(request.requestId(), dataMap, DdeRequestStatus.CANCELLED);
+            clientSocket().cancelContractData(request.requestId());
             m_contractDetailsRequests.remove(request.requestId());
         }
         return null;

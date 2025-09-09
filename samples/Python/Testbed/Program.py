@@ -350,7 +350,7 @@ class TestApp(TestWrapper, TestClient):
             #self.marketScannersOperations_req()
             #self.fundamentalsOperations_req()
             #self.bulletinsOperations_req()
-            #self.contractOperations()
+            #self.contractOperations_req()
             #self.newsOperations_req()
             #self.miscelaneousOperations()
             #self.linkingOperations()
@@ -361,7 +361,7 @@ class TestApp(TestWrapper, TestClient):
             #self.pnlOperations_req()
             #self.histogramOperations_req()
             #self.continuousFuturesOperations_req()
-            #self.historicalTicksOperations()
+            #self.historicalTicksOperations_req()
             #self.tickByTickOperations_req()
             #self.whatIfOrderOperations()
             #self.wshCalendarOperations()
@@ -397,6 +397,8 @@ class TestApp(TestWrapper, TestClient):
         #self.histogramOperations_cancel()
         #self.continuousFuturesOperations_cancel()
         #self.tickByTickOperations_cancel()
+        #self.contractOperations_cancel()
+        #self.historicalTicksOperations_cancel()
         print("Executing cancels ... finished")
 
     def nextOrderId(self):
@@ -1121,7 +1123,7 @@ class TestApp(TestWrapper, TestClient):
         # ! [cancelhistoricaldata]
 
     @printWhenExecuting
-    def historicalTicksOperations(self):
+    def historicalTicksOperations_req(self):
         # ! [reqhistoricalticks]
         self.reqHistoricalTicks(18001, ContractSamples.USStockAtSmart(),
                                 "20170712 21:39:33 US/Eastern", "", 10, "TRADES", 1, True, [])
@@ -1130,6 +1132,12 @@ class TestApp(TestWrapper, TestClient):
         self.reqHistoricalTicks(18003, ContractSamples.USStockAtSmart(),
                                 "20170712 21:39:33 US/Eastern", "", 10, "MIDPOINT", 1, True, [])
         # ! [reqhistoricalticks]
+
+    @printWhenExecuting
+    def historicalTicksOperations_cancel(self):
+        # ! [cancelHistoricalTicks]
+        self.cancelHistoricalTicks(18001)
+        # ! [cancelHistoricalTicks]
 
     @iswrapper
     # ! [headTimestamp]
@@ -1250,7 +1258,7 @@ class TestApp(TestWrapper, TestClient):
 
 
     @printWhenExecuting
-    def contractOperations(self):
+    def contractOperations_req(self):
         # ! [reqcontractdetails]
         self.reqContractDetails(210, ContractSamples.OptionForQuery())
         self.reqContractDetails(211, ContractSamples.EurGbpFx())
@@ -1270,6 +1278,12 @@ class TestApp(TestWrapper, TestClient):
         # ! [reqmatchingsymbols]
         self.reqMatchingSymbols(218, "IBM")
         # ! [reqmatchingsymbols]
+
+    @printWhenExecuting
+    def contractOperations_cancel(self):
+        # ! [cancelContractData]
+        self.cancelContractData(210)
+        # ! [cancelContractData]
 
     @printWhenExecuting
     def newsOperations_req(self):

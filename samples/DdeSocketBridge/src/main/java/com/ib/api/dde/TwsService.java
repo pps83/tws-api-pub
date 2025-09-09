@@ -327,7 +327,7 @@ public class TwsService {
 
             // historical ticks
             case REQUEST_HISTORICAL_TICKS:
-              return data == null ? returnNotNullOrError(requestType.topic(), (T) m_historicalTicksHandler.handleHistoricalTicksArrayRequest(requestStr)) : (T) m_historicalTicksHandler.handleHistoricalTicksRequest(requestStr, (byte[]) data);
+              return data == null ? (T) m_historicalTicksHandler.handleHistoricalTicksArrayRequest(requestStr) : (T) m_historicalTicksHandler.handleHistoricalTicksRequest(requestStr, (byte[]) data);
             case CANCEL_HISTORICAL_TICKS:
                 return (T) m_historicalTicksHandler.handleHistoricalTicksCancel(requestStr);
             case HISTORICAL_TICKS_TICK:

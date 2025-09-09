@@ -98,13 +98,17 @@ public class Testbed {
         client.cancelHistogramData(4002);
 	}
 	
-	private static void historicalTicks(EClientSocket client) {
-		//! [reqhistoricalticks]
+    private static void historicalTicks(EClientSocket client) {
+        //! [reqhistoricalticks]
         client.reqHistoricalTicks(18001, ContractSamples.USStockAtSmart(), "20220808 10:00:00 US/Eastern", null, 10, "TRADES", 1, true, null);
         client.reqHistoricalTicks(18002, ContractSamples.USStockAtSmart(), "20220808 10:00:00 US/Eastern", null, 10, "BID_ASK", 1, true, null);
         client.reqHistoricalTicks(18003, ContractSamples.USStockAtSmart(), "20220808 10:00:00 US/Eastern", null, 10, "MIDPOINT", 1, true, null);
-		//! [reqhistoricalticks]
-	}
+        //! [reqhistoricalticks]
+
+        //! [cancelhistoricalticks]
+        client.cancelHistoricalTicks(18001);
+        //! [cancelhistoricalticks]
+    }
 
 	private static void pnl(EClientSocket client) throws InterruptedException {
 		//! [reqpnl]
@@ -637,6 +641,9 @@ public class Testbed {
 		client.reqMatchingSymbols(211, "IB");
 		//! [reqmatchingsymbols]
 
+		//! [cancelcontractdata]
+		client.cancelContractData(210);
+		//! [cancelcontractdata]
 	}
 	
 	private static void contractNewsFeed(EClientSocket client) {

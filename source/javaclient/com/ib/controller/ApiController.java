@@ -120,6 +120,7 @@ public class ApiController implements EWrapper {
 	private ITimeInMillisHandler m_timeInMillisHandlerIn;
 	private IBulletinHandler m_bulletinHandler;
 	private IUserInfoHandler m_userInfoHandler;
+	private final Map<Integer,IContractDetailsHandler> m_contractDetailsListMap = new HashMap<>();
 	private final Map<Integer,IInternalHandler> m_contractDetailsMap = new HashMap<>();
 	private final Map<Integer,IOptHandler> m_optionCompMap = new HashMap<>();
 	private final Map<Integer,IEfpHandler> m_efpMap = new HashMap<>();
@@ -473,7 +474,7 @@ public class ApiController implements EWrapper {
 			return;
 
 		final List<ContractDetails> list = new ArrayList<>();
-		internalReqContractDetails( contract, new IInternalHandler() {
+		int reqId = internalReqContractDetails( contract, new IInternalHandler() {
 			@Override public void contractDetails(ContractDetails data) {
 				list.add( data);
 			}
@@ -481,8 +482,21 @@ public class ApiController implements EWrapper {
 				processor.contractDetails( list);
 			}
 		});
+		m_contractDetailsListMap.put(reqId, processor);
 		sendEOM();
 	}
+
+    public void cancelContractData(final IContractDetailsHandler handler) {
+        if (!checkConnection())
+            return;
+
+        Integer reqId = getAndRemoveKey(m_contractDetailsListMap, handler);
+
+        if (reqId != null) {
+            m_client.cancelContractData(reqId);
+            sendEOM();
+        }
+    }
 
 	private interface IInternalHandler {
 		void contractDetails(ContractDetails data);
@@ -1893,6 +1907,18 @@ public class ApiController implements EWrapper {
 
         m_client.reqHistoricalTicks(reqId, contract, startDateTime, endDateTime, numberOfTicks, whatToShow, useRth, ignoreSize, Collections.emptyList());
     }   
+
+    public void cancelHistoricalTicks(IHistoricalTickHandler handler) {
+        if (!checkConnection())
+            return;
+
+        Integer reqId = getAndRemoveKey(m_historicalTicksMap, handler);
+
+        if (reqId != null) {
+            m_client.cancelHistoricalTicks(reqId);
+            sendEOM();
+        }
+    }
 
     @Override
     public void historicalTicks(int reqId, List<HistoricalTick> ticks, boolean last) {

@@ -390,6 +390,10 @@ namespace TWSLib
         void reqCurrentTimeInMillis();
         [DispId(245)]
         IIntegerList createIntegerList();
+        [DispId(246)]
+        void cancelContractData(int reqId);
+        [DispId(247)]
+        void cancelHistoricalTicks(int reqId);
         #endregion
     }
 }

@@ -263,6 +263,8 @@ class SampleFrame extends JFrame implements EWrapper {
         butAcctData.addActionListener(e -> onReqAcctData());
         JButton butContractData = new JButton( "Req Contract Data");
         butContractData.addActionListener(e -> onReqContractData());
+        JButton butCancelContractData = new JButton("Cancel Contract Data");
+        butCancelContractData.addActionListener(e -> onCancelContractData());
         JButton butExecutions = new JButton( "Req Executions");
         butExecutions.addActionListener(e -> onReqExecutions());
         JButton butNewsBulletins = new JButton( "Req News Bulletins");
@@ -336,6 +338,8 @@ class SampleFrame extends JFrame implements EWrapper {
         butCancelPnLSingle.addActionListener(e -> onCancelPnLSingle());
         JButton butReqHistoricalTicks = new JButton("Req Historical Ticks");
         butReqHistoricalTicks.addActionListener(e -> onReqHistoricalTicks());
+        JButton butCancelHistoricalTicks = new JButton("Cancel Historical Ticks");
+        butCancelHistoricalTicks.addActionListener(e -> onCancelHistoricalTicks());
         JButton butReqTickByTickData = new JButton("Req Tick-By-Tick");
         butReqTickByTickData.addActionListener(e -> onReqTickByTickData());
         JButton butCancelTickByTickData = new JButton("Cancel Tick-By-Tick");
@@ -383,7 +387,7 @@ class SampleFrame extends JFrame implements EWrapper {
         buttonPanel.add( butExtendedOrder);
 
         buttonPanel.add( new JPanel() );
-        buttonPanel.add( butContractData );
+        pairSlot.add( butContractData, butCancelContractData);
         buttonPanel.add( butOpenOrders);
         buttonPanel.add( butAllOpenOrders);
         buttonPanel.add( butAutoOpenOrders);
@@ -402,20 +406,18 @@ class SampleFrame extends JFrame implements EWrapper {
 
         buttonPanel.add(butRequestSecurityDefinitionOptionParameters);
         buttonPanel.add(butGroups);
-        buttonPanel.add(butRequestFamilyCodes);
-        buttonPanel.add(butRequestMatchingSymbols);
-        buttonPanel.add(butReqMktDepthExchanges);
-        buttonPanel.add(butReqSmartComponents);
+        pairSlot.add(butRequestFamilyCodes, butRequestMatchingSymbols);
+        pairSlot.add(butReqMktDepthExchanges, butReqSmartComponents);
         buttonPanel.add(butRequestNewsProviders);
         buttonPanel.add(butReqNewsArticle);
         buttonPanel.add(butReqHistoricalNews);
         pairSlot.add(butHeadTimestamp, butHeadTimestampCancel);
 
         pairSlot.add(butHistogram, butHistogramCancel);
-        buttonPanel.add(butReqMarketRule);
+        pairSlot.add(butReqMarketRule, butReqUserInfo);
         pairSlot.add(butReqPnL, butCancelPnL);
         pairSlot.add(butReqPnLSingle, butCancelPnLSingle);
-        pairSlot.add(butReqHistoricalTicks, butReqUserInfo);
+        pairSlot.add(butReqHistoricalTicks, butCancelHistoricalTicks);
         pairSlot.add(butReqTickByTickData, butCancelTickByTickData);
         pairSlot.add(butReqCompletedOrders, butReqAllCompletedOrders);
         pairSlot.add(butReqWshMetaData, butCancelWshMetaData);
@@ -513,6 +515,15 @@ class SampleFrame extends JFrame implements EWrapper {
                     m_orderDlg.backfillEndTime(), m_orderDlg.numberOfTicks(), m_orderDlg.whatToShow(), 
                     m_orderDlg.useRTH(), m_orderDlg.ignoreSize(),
                     m_orderDlg.options());
+        }
+    }
+
+    private void onCancelHistoricalTicks() {
+        m_orderDlg.init("Cancel Historical Ticks", true);
+        m_orderDlg.setVisible(true);
+        
+        if (m_orderDlg.m_rc) {
+            m_client.cancelHistoricalTicks(m_orderDlg.id());
         }
     }
 
@@ -813,6 +824,15 @@ class SampleFrame extends JFrame implements EWrapper {
 
         // req mkt data
         m_client.reqContractDetails( m_orderDlg.id(), m_orderDlg.contract() );
+    }
+
+    private void onCancelContractData() {
+        m_orderDlg.init("Cancel Contract Data", true);
+        m_orderDlg.setVisible(true);
+        
+        if (m_orderDlg.m_rc) {
+            m_client.cancelContractData(m_orderDlg.id());
+        }
     }
 
     private void onReqMktDepth() {

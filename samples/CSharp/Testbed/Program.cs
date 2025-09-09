@@ -276,11 +276,17 @@ namespace Samples
 
         private static void historicalTicks(EClientSocket client)
         {
-			//! [reqhistoricalticks]
+			////! [reqhistoricalticks]
             client.reqHistoricalTicks(18001, ContractSamples.USStockAtSmart(), "20170712 21:39:33 US/Eastern", null, 10, "TRADES", 1, true, null);
             client.reqHistoricalTicks(18002, ContractSamples.USStockAtSmart(), "20170712 21:39:33 US/Eastern", null, 10, "BID_ASK", 1, true, null);
             client.reqHistoricalTicks(18003, ContractSamples.USStockAtSmart(), "20170712 21:39:33 US/Eastern", null, 10, "MIDPOINT", 1, true, null);
-			//! [reqhistoricalticks]
+            //! [reqhistoricalticks]
+
+            Thread.Sleep(1000);
+
+            //! [cancelhistoricalticks]
+            client.cancelHistoricalTicks(18001);
+            //! [cancelhistoricalticks]
         }
 
         private static void pnl(EClientSocket client)
@@ -581,6 +587,11 @@ namespace Samples
             //! [reqmatchingsymbols]
             client.reqMatchingSymbols(211, "IBM");
             //! [reqmatchingsymbols]
+
+            //! [cancelcontractdata]
+            client.cancelContractData(209);
+            //! [cancelcontractdata]
+
         }
 
         private static void contractNewsFeed(EClientSocket client)

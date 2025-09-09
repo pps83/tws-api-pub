@@ -1859,6 +1859,7 @@ Friend Class dlgOrder
         PlaceOrder
         CancelOrder
         RequestContractDetails
+        CancelContractData
         RequestHistoricalData
         ExerciseOptions
         CancelHistoricalData
@@ -1873,6 +1874,7 @@ Friend Class dlgOrder
         CancelFundamentalData
         RequestMatchingSymbols
         RequestHistoricalTicks
+        CancelHistoricalTicks
         RequestTickByTick
         CancelTickByTick
 
@@ -2425,6 +2427,7 @@ Friend Class dlgOrder
         m_arrDlgTitles.Add("Place Order")
         m_arrDlgTitles.Add("Cancel Order")
         m_arrDlgTitles.Add("Request Contract Details")
+        m_arrDlgTitles.Add("Cancel Contract Data")
         m_arrDlgTitles.Add("Request Historical Data")
         m_arrDlgTitles.Add("Exercise Options")
         m_arrDlgTitles.Add("Cancel Historical Data")
@@ -2439,6 +2442,7 @@ Friend Class dlgOrder
         m_arrDlgTitles.Add("Cancel Fundamental Data")
         m_arrDlgTitles.Add("Request Matching Symbols")
         m_arrDlgTitles.Add("Request Historical Ticks")
+        m_arrDlgTitles.Add("Cancel Historical Ticks")
         m_arrDlgTitles.Add("Request Tick-By-Tick")
         m_arrDlgTitles.Add("Cancel Tick-By-Tick")
 

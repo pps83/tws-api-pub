@@ -15,7 +15,7 @@ namespace IBApi
         public const int FaGroups = 1;
         public const int FaAliases = 3;
         public const int MinVersion = 100;
-        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3;
+        public const int MaxVersion = MinServerVer.MIN_SERVER_VER_CANCEL_CONTRACT_DATA;
         public const int MaxMsgSize = 0x00FFFFFF;
 
         public const int PROTOBUF_MSG_ID = 200;

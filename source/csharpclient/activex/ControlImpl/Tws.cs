@@ -1090,6 +1090,16 @@ namespace TWSLib
             this.socket.reqCurrentTimeInMillis();
         }
 
+        void ITws.cancelContractData(int reqId)
+        {
+            this.socket.cancelContractData(reqId);
+        }
+
+        void ITws.cancelHistoricalTicks(int reqId)
+        {
+            this.socket.cancelHistoricalTicks(reqId);
+        }
+
         #endregion
 
         #region events

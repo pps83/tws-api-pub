@@ -236,11 +236,17 @@ Module MainModule
     End Sub
 
     Private Sub historicalTicks(client As EClientSocket)
-		' [reqhistoricalticks]
+        ' [reqhistoricalticks]
         client.reqHistoricalTicks(18001, ContractSamples.USStockAtSmart(), "20170712 21:39:33 US/Eastern", Nothing, 10, "TRADES", 1, True, Nothing)
         client.reqHistoricalTicks(18002, ContractSamples.USStockAtSmart(), "20170712 21:39:33 US/Eastern", Nothing, 10, "BID_ASK", 1, True, Nothing)
         client.reqHistoricalTicks(18003, ContractSamples.USStockAtSmart(), "20170712 21:39:33 US/Eastern", Nothing, 10, "MIDPOINT", 1, True, Nothing)
-		' [reqhistoricalticks]
+        ' [reqhistoricalticks]
+
+        Thread.Sleep(1000)
+
+        '! [cancelhistoricalticks]
+        client.cancelHistoricalTicks(18001)
+        '! [cancelhistoricalticks]
     End Sub
 
     Private Sub pnl(client As EClientSocket)
@@ -505,6 +511,10 @@ Module MainModule
         '! [reqmatchingsymbols]
         client.reqMatchingSymbols(218, "IBM")
         '! [reqmatchingsymbols]
+
+        '! [cancelcontractdata]
+        client.cancelContractData(209)
+        '! [cancelcontractdata]
     End Sub
 
     Private Sub marketScanners(client As EClientSocket)

@@ -92,6 +92,8 @@
 #include "UpdateDisplayGroupRequest.pb.h"
 #include "UnsubscribeFromGroupEventsRequest.pb.h"
 #include "MarketDepthExchangesRequest.pb.h"
+#include "CancelContractData.pb.h"
+#include "CancelHistoricalTicks.pb.h"
 
 class EClientUtils {
 
@@ -198,6 +200,8 @@ public:
 	static protobuf::UpdateDisplayGroupRequest createUpdateDisplayGroupRequestProto(int reqId, const std::string& contractInfo);
 	static protobuf::UnsubscribeFromGroupEventsRequest createUnsubscribeFromGroupEventsRequestProto(int reqId);
 	static protobuf::MarketDepthExchangesRequest createMarketDepthExchangesRequestProto();
+	static protobuf::CancelContractData createCancelContractDataProto(int reqId);
+	static protobuf::CancelHistoricalTicks createCancelHistoricalTicksProto(int reqId);
 };
 
 #endif

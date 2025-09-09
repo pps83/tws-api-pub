@@ -48,7 +48,7 @@ from ibapi.errors import (
     FAIL_SEND_REQHISTORICALTICKS, FAIL_SEND_REQTICKBYTICKDATA, FAIL_SEND_CANCELTICKBYTICKDATA,
     FAIL_SEND_REQCOMPLETEDORDERS, FAIL_SEND_REQ_WSH_META_DATA, FAIL_SEND_CAN_WSH_META_DATA,
     FAIL_SEND_REQ_WSH_EVENT_DATA, FAIL_SEND_CAN_WSH_EVENT_DATA, FAIL_SEND_REQ_USER_INFO,
-    FAIL_SEND_REQCURRTIMEINMILLIS,
+    FAIL_SEND_REQCURRTIMEINMILLIS, FAIL_SEND_CANCEL_CONTRACT_DATA, FAIL_SEND_CANCEL_HISTORICAL_TICKS
 )
 from ibapi.execution import ExecutionFilter
 from ibapi.message import OUT
@@ -147,7 +147,8 @@ from ibapi.server_versions import (
     MIN_SERVER_VER_CURRENT_TIME_IN_MILLIS,
     MIN_SERVER_VER_IMBALANCE_ONLY,
     MIN_SERVER_VER_PARAMETRIZED_DAYS_OF_EXECUTIONS,
-    MIN_SERVER_VER_PROTOBUF
+    MIN_SERVER_VER_PROTOBUF,
+    MIN_SERVER_VER_CANCEL_CONTRACT_DATA
 )
 
 from ibapi.utils import ClientException, log_
@@ -183,6 +184,7 @@ from ibapi.client_utils import createSmartComponentsRequestProto, createMarketRu
 from ibapi.client_utils import createIdsRequestProto, createCurrentTimeRequestProto, createCurrentTimeInMillisRequestProto, createStartApiRequestProto
 from ibapi.client_utils import createSetServerLogLevelRequestProto, createVerifyRequestProto, createVerifyMessageRequestProto, createQueryDisplayGroupsRequestProto
 from ibapi.client_utils import createSubscribeToGroupEventsRequestProto, createUpdateDisplayGroupRequestProto, createUnsubscribeFromGroupEventsRequestProto, createMarketDepthExchangesRequestProto
+from ibapi.client_utils import createCancelContractDataProto, createCancelHistoricalTicksProto
 
 from ibapi.protobuf.ComboLeg_pb2 import ComboLeg as ComboLegProto
 from ibapi.protobuf.ExecutionFilter_pb2 import ExecutionFilter as ExecutionFilterProto
@@ -7317,4 +7319,68 @@ class EClient(object):
             return
         except Exception as ex:
             self.wrapper.error(NO_VALID_ID, currentTimeMillis(), FAIL_SEND_REQCURRTIMEINMILLIS.code(), FAIL_SEND_REQCURRTIMEINMILLIS.msg() + str(ex))
+            return
+
+    def cancelContractData(self, reqId: int):
+        cancelContractDataProto = createCancelContractDataProto(reqId)
+        self.cancelContractDataProtoBuf(cancelContractDataProto)
+
+    def cancelContractDataProtoBuf(self, cancelContractDataProto):
+        if cancelContractDataProto is None:
+            return
+        
+        self.logRequest(current_fn_name(), vars())
+    
+        reqId = cancelContractDataProto.reqId if cancelContractDataProto.HasField('reqId') else NO_VALID_ID
+    
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        if self.serverVersion() < MIN_SERVER_VER_CANCEL_CONTRACT_DATA:
+            self.wrapper.error(reqId, currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() + "  It does not support contract data cancels.")
+            return
+        
+        try:
+            serializedString = cancelContractDataProto.SerializeToString()
+        
+            self.sendMsgProtoBuf(OUT.CANCEL_CONTRACT_DATA + PROTOBUF_MSG_ID, serializedString)
+        
+        except ClientException as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCEL_CONTRACT_DATA.code(), FAIL_SEND_CANCEL_CONTRACT_DATA.msg() + str(ex))
+            return
+
+    def cancelHistoricalTicks(self, reqId: TickerId):
+        cancelHistoricalTicksProto = createCancelHistoricalTicksProto(reqId)
+        self.cancelHistoricalTicksProtoBuf(cancelHistoricalTicksProto)
+
+    def cancelHistoricalTicksProtoBuf(self, cancelHistoricalTicksProto):
+        if cancelHistoricalTicksProto is None:
+            return
+        
+        self.logRequest(current_fn_name(), vars())
+    
+        reqId = cancelHistoricalTicksProto.reqId if cancelHistoricalTicksProto.HasField('reqId') else NO_VALID_ID
+    
+        if not self.isConnected():
+            self.wrapper.error(reqId, currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg())
+            return
+
+        if self.serverVersion() < MIN_SERVER_VER_CANCEL_CONTRACT_DATA:
+            self.wrapper.error(reqId, currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() + "  It does not support historical ticks cancels.")
+            return
+        
+        try:
+            serializedString = cancelHistoricalTicksProto.SerializeToString()
+        
+            self.sendMsgProtoBuf(OUT.CANCEL_HISTORICAL_TICKS + PROTOBUF_MSG_ID, serializedString)
+        
+        except ClientException as ex:
+            self.wrapper.error(NO_VALID_ID, currentTimeMillis(), ex.code, ex.msg + ex.text)
+            return
+        except Exception as ex:
+            self.wrapper.error(reqId, currentTimeMillis(), FAIL_SEND_CANCEL_HISTORICAL_TICKS.code(), FAIL_SEND_CANCEL_HISTORICAL_TICKS.msg() + str(ex))
             return

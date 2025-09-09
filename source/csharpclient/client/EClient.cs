@@ -5308,6 +5308,69 @@ namespace IBApi
             CloseAndSend(paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCURRTIMEINMILLIS);
         }
 
+        public void cancelContractData(int reqId)
+        {
+            cancelContractDataProtoBuf(EClientUtils.createCancelContractDataProto(reqId));
+        }
+
+        public void cancelContractDataProtoBuf(protobuf.CancelContractData cancelContractDataProto)
+        {
+            if (cancelContractDataProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelContractDataProto.HasReqId ? cancelContractDataProto.ReqId : IncomingMessage.NotValid;
+
+            if (!CheckServerVersion(reqId, MinServerVer.MIN_SERVER_VER_CANCEL_CONTRACT_DATA, " It does not support contract data cancels.")) return;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelContractData, serverVersion);
+                paramsList.AddParameter(cancelContractDataProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCEL_CONTRACT_DATA);
+        }
+
+        public void cancelHistoricalTicks(int reqId)
+        {
+            cancelHistoricalTicksProtoBuf(EClientUtils.createCancelHistoricalTicksProto(reqId));
+        }
+
+        public void cancelHistoricalTicksProtoBuf(protobuf.CancelHistoricalTicks cancelHistoricalTicksProto)
+        {
+            if (cancelHistoricalTicksProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = cancelHistoricalTicksProto.HasReqId ? cancelHistoricalTicksProto.ReqId : IncomingMessage.NotValid;
+
+            if (!CheckServerVersion(reqId, MinServerVer.MIN_SERVER_VER_CANCEL_CONTRACT_DATA, " It does not support historical ticks cancels.")) return;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.CancelHistoricalTicks, serverVersion);
+                paramsList.AddParameter(cancelHistoricalTicksProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCEL_HISTORICAL_TICKS);
+        }
+
+
         protected bool CheckServerVersion(int requiredVersion) => CheckServerVersion(requiredVersion, "");
 
         protected bool CheckServerVersion(int requestId, int requiredVersion) => CheckServerVersion(requestId, requiredVersion, "");

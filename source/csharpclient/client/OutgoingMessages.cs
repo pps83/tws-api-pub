@@ -85,6 +85,8 @@ namespace IBApi
         ReqWshEventData = 102,
         CancelWshEventData = 103,
         ReqUserInfo = 104,
-        RequestCurrentTimeInMillis = 105
+        RequestCurrentTimeInMillis = 105,
+        CancelContractData = 106,
+        CancelHistoricalTicks = 107
     }
 }

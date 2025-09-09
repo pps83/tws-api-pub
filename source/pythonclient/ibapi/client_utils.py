@@ -104,6 +104,8 @@ from ibapi.protobuf.SubscribeToGroupEventsRequest_pb2 import SubscribeToGroupEve
 from ibapi.protobuf.UpdateDisplayGroupRequest_pb2 import UpdateDisplayGroupRequest as UpdateDisplayGroupRequestProto
 from ibapi.protobuf.UnsubscribeFromGroupEventsRequest_pb2 import UnsubscribeFromGroupEventsRequest as UnsubscribeFromGroupEventsRequestProto
 from ibapi.protobuf.MarketDepthExchangesRequest_pb2 import MarketDepthExchangesRequest as MarketDepthExchangesRequestProto
+from ibapi.protobuf.CancelContractData_pb2 import CancelContractData as CancelContractDataProto
+from ibapi.protobuf.CancelHistoricalTicks_pb2 import CancelHistoricalTicks as CancelHistoricalTicksProto
 
 from ibapi.errors import (
     ERROR_ENCODING_PROTOBUF
@@ -1096,3 +1098,15 @@ def createUnsubscribeFromGroupEventsRequestProto(reqId: int) -> UnsubscribeFromG
 def createMarketDepthExchangesRequestProto() -> MarketDepthExchangesRequestProto:
     marketDepthExchangesRequestProto = MarketDepthExchangesRequestProto()
     return marketDepthExchangesRequestProto
+
+@staticmethod
+def createCancelContractDataProto(reqId: int) -> CancelContractDataProto:
+    cancelContractDataProto = CancelContractDataProto()
+    if isValidIntValue(reqId): cancelContractDataProto.reqId = reqId
+    return cancelContractDataProto
+
+@staticmethod
+def createCancelHistoricalTicksProto(reqId: int) -> CancelHistoricalTicksProto:
+    cancelHistoricalTicksProto = CancelHistoricalTicksProto()
+    if isValidIntValue(reqId): cancelHistoricalTicksProto.reqId = reqId
+    return cancelHistoricalTicksProto

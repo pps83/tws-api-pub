@@ -1217,5 +1217,19 @@ namespace IBApi
             protobuf.MarketDepthExchangesRequest marketDepthExchangesRequestProto = new protobuf.MarketDepthExchangesRequest();
             return marketDepthExchangesRequestProto;
         }
+
+        public static protobuf.CancelContractData createCancelContractDataProto(int reqId)
+        {
+            protobuf.CancelContractData cancelContractDataProto = new protobuf.CancelContractData();
+            if (Util.IsValidValue(reqId)) cancelContractDataProto.ReqId = reqId;
+            return cancelContractDataProto;
+        }
+
+        public static protobuf.CancelHistoricalTicks createCancelHistoricalTicksProto(int reqId)
+        {
+            protobuf.CancelHistoricalTicks cancelHistoricalTicksProto = new protobuf.CancelHistoricalTicks();
+            if (Util.IsValidValue(reqId)) cancelHistoricalTicksProto.ReqId = reqId;
+            return cancelHistoricalTicksProto;
+        }
     }
 }

@@ -670,6 +670,10 @@ void TestCppClient::contractOperations()
 	m_pClient->reqContractDetails(218, ContractSamples::ByIssuerId());
 	//! [reqcontractdetailsbyissuerid]
 
+    //! [cancelcontractdata]
+    m_pClient->cancelContractData(209);
+    //! [cancelcontractdata]
+
 	m_state = ST_CONTRACTOPERATION_ACK;
 }
 
@@ -1417,6 +1421,11 @@ void TestCppClient::reqHistoricalTicks()
     m_pClient->reqHistoricalTicks(19002, ContractSamples::IBMUSStockAtSmart(), "20170621 09:38:33 US/Eastern", "", 10, "MIDPOINT", 1, true, TagValueListSPtr());
     m_pClient->reqHistoricalTicks(19003, ContractSamples::IBMUSStockAtSmart(), "20170621 09:38:33 US/Eastern", "", 10, "TRADES", 1, true, TagValueListSPtr());
     //! [reqhistoricalticks]
+
+    //! [cancelhistoricalticks]
+    m_pClient->cancelHistoricalTicks(19001);
+    //! [cancelhistoricalticks]
+
     m_state = ST_REQHISTORICALTICKS_ACK;
 }
 

@@ -96,6 +96,8 @@
 #include "UpdateDisplayGroupRequest.pb.h"
 #include "UnsubscribeFromGroupEventsRequest.pb.h"
 #include "MarketDepthExchangesRequest.pb.h"
+#include "CancelContractData.pb.h"
+#include "CancelHistoricalTicks.pb.h"
 
 
 namespace ibapi {
@@ -274,6 +276,8 @@ const int REQ_WSH_EVENT_DATA			= 102;
 const int CANCEL_WSH_EVENT_DATA			= 103;
 const int REQ_USER_INFO                 = 104;
 const int REQ_CURRENT_TIME_IN_MILLIS    = 105;
+const int CANCEL_CONTRACT_DATA          = 106;
+const int CANCEL_HISTORICAL_TICKS       = 107;
 
 // TWS New Bulletins constants
 const int NEWS_MSG              = 1;    // standard IB news bulleting message
@@ -534,6 +538,8 @@ public:
 	void cancelWshEventData(int reqid);
     void reqUserInfo(int reqId);
 	void reqCurrentTimeInMillis();
+	void cancelContractData(int reqId);
+	void cancelHistoricalTicks(int reqId);
 
 public:
 	void reqExecutionsProtoBuf(const protobuf::ExecutionRequest& executionRequestProto);
@@ -615,6 +621,8 @@ public:
 	void updateDisplayGroupProtoBuf(const protobuf::UpdateDisplayGroupRequest& updateDisplayGroupRequestProto);
 	void unsubscribeFromGroupEventsProtoBuf(const protobuf::UnsubscribeFromGroupEventsRequest& unsubscribeFromGroupEventsRequestProto);
 	void reqMarketDepthExchangesProtoBuf(const protobuf::MarketDepthExchangesRequest& marketDepthExchangesRequestProto);
+	void cancelContractDataProtoBuf(const protobuf::CancelContractData& cancelContractDataProto);
+	void cancelHistoricalTicksProtoBuf(const protobuf::CancelHistoricalTicks& cancelHistoricalTicksProto);
 
 private:
 

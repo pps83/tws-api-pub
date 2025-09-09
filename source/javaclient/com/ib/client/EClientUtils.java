@@ -20,10 +20,12 @@ import com.ib.client.protobuf.CancelAccountSummaryProto;
 import com.ib.client.protobuf.CancelAccountUpdatesMultiProto;
 import com.ib.client.protobuf.CancelCalculateImpliedVolatilityProto;
 import com.ib.client.protobuf.CancelCalculateOptionPriceProto;
+import com.ib.client.protobuf.CancelContractDataProto;
 import com.ib.client.protobuf.CancelFundamentalsDataProto;
 import com.ib.client.protobuf.CancelHeadTimestampProto;
 import com.ib.client.protobuf.CancelHistogramDataProto;
 import com.ib.client.protobuf.CancelHistoricalDataProto;
+import com.ib.client.protobuf.CancelHistoricalTicksProto;
 import com.ib.client.protobuf.CancelMarketDataProto;
 import com.ib.client.protobuf.CancelMarketDepthProto;
 import com.ib.client.protobuf.CancelNewsBulletinsProto;
@@ -1181,5 +1183,17 @@ public class EClientUtils {
     public static MarketDepthExchangesRequestProto.MarketDepthExchangesRequest createMarketDepthExchangesRequestProto() {
         MarketDepthExchangesRequestProto.MarketDepthExchangesRequest.Builder marketDepthExchangesRequestBuilder = MarketDepthExchangesRequestProto.MarketDepthExchangesRequest.newBuilder();
         return marketDepthExchangesRequestBuilder.build();
+    }
+
+    public static CancelContractDataProto.CancelContractData createCancelContractDataProto(int reqId) {
+        CancelContractDataProto.CancelContractData.Builder builder = CancelContractDataProto.CancelContractData.newBuilder();
+        builder.setReqId(reqId);
+        return builder.build();
+    }
+
+    public static CancelHistoricalTicksProto.CancelHistoricalTicks createCancelHistoricalTicksProto(int reqId) {
+        CancelHistoricalTicksProto.CancelHistoricalTicks.Builder builder = CancelHistoricalTicksProto.CancelHistoricalTicks.newBuilder();
+        builder.setReqId(reqId);
+        return builder.build();
     }
 }

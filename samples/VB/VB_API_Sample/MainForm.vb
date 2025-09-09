@@ -123,6 +123,8 @@ Friend Class MainForm
     Friend WithEvents Button4 As Button
     Friend WithEvents cmdReqUserInfo As Button
     Public WithEvents cmdReqCurrentTimeInMillis As Button
+    Friend WithEvents cmdCancelHistoricalTicks As Button
+    Public WithEvents cmdCancelContractData As Button
     Public WithEvents cmdScanner As System.Windows.Forms.Button
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
         Me.cmdReqHistoricalData = New System.Windows.Forms.Button()
@@ -204,6 +206,8 @@ Friend Class MainForm
         Me.Button4 = New System.Windows.Forms.Button()
         Me.cmdReqUserInfo = New System.Windows.Forms.Button()
         Me.cmdReqCurrentTimeInMillis = New System.Windows.Forms.Button()
+        Me.cmdCancelHistoricalTicks = New System.Windows.Forms.Button()
+        Me.cmdCancelContractData = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         '
         'cmdReqHistoricalData
@@ -254,7 +258,7 @@ Friend Class MainForm
         Me.cmdReqAllOpenOrders.Cursor = System.Windows.Forms.Cursors.Default
         Me.cmdReqAllOpenOrders.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cmdReqAllOpenOrders.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.cmdReqAllOpenOrders.Location = New System.Drawing.Point(542, 377)
+        Me.cmdReqAllOpenOrders.Location = New System.Drawing.Point(542, 412)
         Me.cmdReqAllOpenOrders.Name = "cmdReqAllOpenOrders"
         Me.cmdReqAllOpenOrders.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.cmdReqAllOpenOrders.Size = New System.Drawing.Size(133, 22)
@@ -268,7 +272,7 @@ Friend Class MainForm
         Me.cmdReqAutoOpenOrders.Cursor = System.Windows.Forms.Cursors.Default
         Me.cmdReqAutoOpenOrders.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cmdReqAutoOpenOrders.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.cmdReqAutoOpenOrders.Location = New System.Drawing.Point(681, 377)
+        Me.cmdReqAutoOpenOrders.Location = New System.Drawing.Point(681, 412)
         Me.cmdReqAutoOpenOrders.Name = "cmdReqAutoOpenOrders"
         Me.cmdReqAutoOpenOrders.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.cmdReqAutoOpenOrders.Size = New System.Drawing.Size(133, 22)
@@ -296,7 +300,7 @@ Friend Class MainForm
         Me.cmdReqNews.Cursor = System.Windows.Forms.Cursors.Default
         Me.cmdReqNews.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cmdReqNews.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.cmdReqNews.Location = New System.Drawing.Point(681, 439)
+        Me.cmdReqNews.Location = New System.Drawing.Point(681, 474)
         Me.cmdReqNews.Name = "cmdReqNews"
         Me.cmdReqNews.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.cmdReqNews.Size = New System.Drawing.Size(133, 22)
@@ -310,7 +314,7 @@ Friend Class MainForm
         Me.cmdReqAcctData.Cursor = System.Windows.Forms.Cursors.Default
         Me.cmdReqAcctData.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cmdReqAcctData.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.cmdReqAcctData.Location = New System.Drawing.Point(542, 408)
+        Me.cmdReqAcctData.Location = New System.Drawing.Point(542, 443)
         Me.cmdReqAcctData.Name = "cmdReqAcctData"
         Me.cmdReqAcctData.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.cmdReqAcctData.Size = New System.Drawing.Size(133, 22)
@@ -324,7 +328,7 @@ Friend Class MainForm
         Me.cmdReqExecutions.Cursor = System.Windows.Forms.Cursors.Default
         Me.cmdReqExecutions.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cmdReqExecutions.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.cmdReqExecutions.Location = New System.Drawing.Point(681, 408)
+        Me.cmdReqExecutions.Location = New System.Drawing.Point(681, 443)
         Me.cmdReqExecutions.Name = "cmdReqExecutions"
         Me.cmdReqExecutions.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.cmdReqExecutions.Size = New System.Drawing.Size(133, 22)
@@ -338,7 +342,7 @@ Friend Class MainForm
         Me.cmdReqIds.Cursor = System.Windows.Forms.Cursors.Default
         Me.cmdReqIds.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cmdReqIds.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.cmdReqIds.Location = New System.Drawing.Point(542, 439)
+        Me.cmdReqIds.Location = New System.Drawing.Point(542, 474)
         Me.cmdReqIds.Name = "cmdReqIds"
         Me.cmdReqIds.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.cmdReqIds.Size = New System.Drawing.Size(133, 22)
@@ -494,7 +498,7 @@ Friend Class MainForm
         Me.cmdReqOpenOrders.Cursor = System.Windows.Forms.Cursors.Default
         Me.cmdReqOpenOrders.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cmdReqOpenOrders.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.cmdReqOpenOrders.Location = New System.Drawing.Point(681, 346)
+        Me.cmdReqOpenOrders.Location = New System.Drawing.Point(681, 381)
         Me.cmdReqOpenOrders.Name = "cmdReqOpenOrders"
         Me.cmdReqOpenOrders.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.cmdReqOpenOrders.Size = New System.Drawing.Size(133, 22)
@@ -1021,7 +1025,7 @@ Friend Class MainForm
         '
         'cmdReqTickByTick
         '
-        Me.cmdReqTickByTick.Location = New System.Drawing.Point(870, 467)
+        Me.cmdReqTickByTick.Location = New System.Drawing.Point(870, 495)
         Me.cmdReqTickByTick.Name = "cmdReqTickByTick"
         Me.cmdReqTickByTick.Size = New System.Drawing.Size(133, 22)
         Me.cmdReqTickByTick.TabIndex = 61
@@ -1030,7 +1034,7 @@ Friend Class MainForm
         '
         'cmdCancelTickByTick
         '
-        Me.cmdCancelTickByTick.Location = New System.Drawing.Point(1009, 467)
+        Me.cmdCancelTickByTick.Location = New System.Drawing.Point(1009, 495)
         Me.cmdCancelTickByTick.Name = "cmdCancelTickByTick"
         Me.cmdCancelTickByTick.Size = New System.Drawing.Size(133, 22)
         Me.cmdCancelTickByTick.TabIndex = 62
@@ -1039,7 +1043,7 @@ Friend Class MainForm
         '
         'cmdReqCompletedOrders
         '
-        Me.cmdReqCompletedOrders.Location = New System.Drawing.Point(543, 467)
+        Me.cmdReqCompletedOrders.Location = New System.Drawing.Point(543, 502)
         Me.cmdReqCompletedOrders.Name = "cmdReqCompletedOrders"
         Me.cmdReqCompletedOrders.Size = New System.Drawing.Size(133, 22)
         Me.cmdReqCompletedOrders.TabIndex = 71
@@ -1048,7 +1052,7 @@ Friend Class MainForm
         '
         'cmdReqAllCompletedOrders
         '
-        Me.cmdReqAllCompletedOrders.Location = New System.Drawing.Point(682, 467)
+        Me.cmdReqAllCompletedOrders.Location = New System.Drawing.Point(682, 502)
         Me.cmdReqAllCompletedOrders.Name = "cmdReqAllCompletedOrders"
         Me.cmdReqAllCompletedOrders.Size = New System.Drawing.Size(133, 22)
         Me.cmdReqAllCompletedOrders.TabIndex = 72
@@ -1057,7 +1061,7 @@ Friend Class MainForm
         '
         'Button1
         '
-        Me.Button1.Location = New System.Drawing.Point(1009, 523)
+        Me.Button1.Location = New System.Drawing.Point(1009, 551)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(133, 22)
         Me.Button1.TabIndex = 76
@@ -1066,7 +1070,7 @@ Friend Class MainForm
         '
         'Button2
         '
-        Me.Button2.Location = New System.Drawing.Point(870, 523)
+        Me.Button2.Location = New System.Drawing.Point(870, 551)
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(133, 22)
         Me.Button2.TabIndex = 75
@@ -1079,7 +1083,7 @@ Friend Class MainForm
         Me.Button3.Cursor = System.Windows.Forms.Cursors.Default
         Me.Button3.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.Button3.Location = New System.Drawing.Point(1009, 495)
+        Me.Button3.Location = New System.Drawing.Point(1009, 523)
         Me.Button3.Name = "Button3"
         Me.Button3.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.Button3.Size = New System.Drawing.Size(133, 22)
@@ -1089,7 +1093,7 @@ Friend Class MainForm
         '
         'Button4
         '
-        Me.Button4.Location = New System.Drawing.Point(870, 495)
+        Me.Button4.Location = New System.Drawing.Point(870, 523)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(133, 22)
         Me.Button4.TabIndex = 73
@@ -1098,7 +1102,7 @@ Friend Class MainForm
         '
         'cmdReqUserInfo
         '
-        Me.cmdReqUserInfo.Location = New System.Drawing.Point(1009, 439)
+        Me.cmdReqUserInfo.Location = New System.Drawing.Point(1009, 467)
         Me.cmdReqUserInfo.Name = "cmdReqUserInfo"
         Me.cmdReqUserInfo.Size = New System.Drawing.Size(133, 22)
         Me.cmdReqUserInfo.TabIndex = 77
@@ -1111,7 +1115,7 @@ Friend Class MainForm
         Me.cmdReqCurrentTimeInMillis.Cursor = System.Windows.Forms.Cursors.Default
         Me.cmdReqCurrentTimeInMillis.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cmdReqCurrentTimeInMillis.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.cmdReqCurrentTimeInMillis.Location = New System.Drawing.Point(543, 495)
+        Me.cmdReqCurrentTimeInMillis.Location = New System.Drawing.Point(543, 530)
         Me.cmdReqCurrentTimeInMillis.Name = "cmdReqCurrentTimeInMillis"
         Me.cmdReqCurrentTimeInMillis.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.cmdReqCurrentTimeInMillis.Size = New System.Drawing.Size(133, 22)
@@ -1119,11 +1123,36 @@ Friend Class MainForm
         Me.cmdReqCurrentTimeInMillis.Text = "Current Time In Millis"
         Me.cmdReqCurrentTimeInMillis.UseVisualStyleBackColor = True
         '
+        'cmdCancelHistoricalTicks
+        '
+        Me.cmdCancelHistoricalTicks.Location = New System.Drawing.Point(1009, 439)
+        Me.cmdCancelHistoricalTicks.Name = "cmdCancelHistoricalTicks"
+        Me.cmdCancelHistoricalTicks.Size = New System.Drawing.Size(133, 22)
+        Me.cmdCancelHistoricalTicks.TabIndex = 79
+        Me.cmdCancelHistoricalTicks.Text = "Cancel Historical Ticks"
+        Me.cmdCancelHistoricalTicks.UseVisualStyleBackColor = True
+        '
+        'cmdCancelContractData
+        '
+        Me.cmdCancelContractData.BackColor = System.Drawing.SystemColors.Control
+        Me.cmdCancelContractData.Cursor = System.Windows.Forms.Cursors.Default
+        Me.cmdCancelContractData.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cmdCancelContractData.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.cmdCancelContractData.Location = New System.Drawing.Point(681, 346)
+        Me.cmdCancelContractData.Name = "cmdCancelContractData"
+        Me.cmdCancelContractData.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Me.cmdCancelContractData.Size = New System.Drawing.Size(133, 22)
+        Me.cmdCancelContractData.TabIndex = 80
+        Me.cmdCancelContractData.Text = "Cancel Contract Data"
+        Me.cmdCancelContractData.UseVisualStyleBackColor = True
+        '
         'MainForm
         '
         Me.AutoScaleBaseSize = New System.Drawing.Size(5, 13)
         Me.BackColor = System.Drawing.Color.Gainsboro
         Me.ClientSize = New System.Drawing.Size(1154, 638)
+        Me.Controls.Add(Me.cmdCancelContractData)
+        Me.Controls.Add(Me.cmdCancelHistoricalTicks)
         Me.Controls.Add(Me.cmdReqCurrentTimeInMillis)
         Me.Controls.Add(Me.cmdReqUserInfo)
         Me.Controls.Add(Me.Button1)
@@ -3592,6 +3621,23 @@ Friend Class MainForm
 
     Private Sub cmdReqCurrentTimeInMillis_Click(sender As Object, e As EventArgs) Handles cmdReqCurrentTimeInMillis.Click
         m_api.reqCurrentTimeInMillis()
+    End Sub
+
+    Private Sub cmdCancelContractData_Click(sender As Object, e As EventArgs) Handles cmdCancelContractData.Click
+        m_dlgOrder.init(dlgOrder.DialogType.CancelContractData, m_contractInfo, m_orderInfo, Nothing, Nothing, Me)
+
+        If m_dlgOrder.ShowDialog() = Windows.Forms.DialogResult.OK Then
+            m_api.cancelContractData(m_dlgOrder.orderId)
+        End If
+
+    End Sub
+
+    Private Sub cmdCancelHistoricalTicks_Click(sender As Object, e As EventArgs) Handles cmdCancelHistoricalTicks.Click
+        m_dlgOrder.init(dlgOrder.DialogType.CancelHistoricalTicks, m_contractInfo, m_orderInfo, Nothing, Nothing, Me)
+
+        If m_dlgOrder.ShowDialog() = Windows.Forms.DialogResult.OK Then
+            m_api.cancelHistoricalTicks(m_dlgOrder.orderId)
+        End If
     End Sub
 
     Private Sub appendOrderFields(contract As Contract, order As Order, orderState As OrderState)

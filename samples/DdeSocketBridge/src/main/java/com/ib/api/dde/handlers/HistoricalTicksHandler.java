@@ -48,6 +48,7 @@ public class HistoricalTicksHandler extends BaseListDataHandler<TickByTickData> 
     public byte[] handleHistoricalTicksCancel(String requestStr) {
         DdeRequest request =  m_requestParser.parseRequest(requestStr, DdeRequestType.CANCEL_HISTORICAL_TICKS);
         System.out.println("Cancelling historical ticks: id=" + request.requestId());
+        clientSocket().cancelHistoricalTicks(request.requestId());
         return handleBaseCancel(request);
     }
 
