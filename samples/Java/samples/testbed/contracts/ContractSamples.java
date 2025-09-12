@@ -192,6 +192,15 @@ public class ContractSamples {
 		//! [optforecastxcontract]
 		return contract;
 	}
+
+	public static Contract OptForecastxByConId() {
+		//! [optforecastxbyconid]
+		Contract contract = new Contract();
+		contract.conid(789013783);
+		contract.exchange("FORECASTX");
+		//! [optforecastxbyconid]
+		return contract;
+	}
 	
 	public static Contract USStockAtSmart() {
 		Contract contract = new Contract();

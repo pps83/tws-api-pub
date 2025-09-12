@@ -142,7 +142,10 @@ public class EWrapperMsgGenerator {
         + "suggestedSizeIncrement = " + contractDetails.suggestedSizeIncrement() + "\n"
         + contractDetailsFundData(contractDetails)
         + contractDetailsSecIdList(contractDetails) 
-        + contractDetailsIneligibilityReasons(contractDetails);
+        + contractDetailsIneligibilityReasons(contractDetails)
+        + "eventContract1 = " + contractDetails.eventContract1() + "\n"
+        + "eventContractDescription1 = " + contractDetails.eventContractDescription1() + "\n"
+        + "eventContractDescription2 = " + contractDetails.eventContractDescription2() + "\n";
     }
 
     private static String contractDetailsFundData(ContractDetails contractDetails) {

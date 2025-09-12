@@ -75,6 +75,9 @@ public class ContractDetails {
     private FundDistributionPolicyIndicator m_fundDistributionPolicyIndicator;
     private FundAssetType m_fundAssetType;
     private List<IneligibilityReason> m_ineligibilityReasonList;
+    private String   m_eventContract1;
+    private String   m_eventContractDescription1;
+    private String   m_eventContractDescription2;
 
     // Get
     public int conid()                  { return m_contract.conid(); }
@@ -141,6 +144,9 @@ public class ContractDetails {
     public FundDistributionPolicyIndicator fundDistributionPolicyIndicator() { return m_fundDistributionPolicyIndicator; }
     public FundAssetType fundAssetType()          { return m_fundAssetType; }
     public List<IneligibilityReason> ineligibilityReasonList() { return m_ineligibilityReasonList; }
+    public String eventContract1()                { return m_eventContract1; }
+    public String eventContractDescription1()     { return m_eventContractDescription1; }
+    public String eventContractDescription2()     { return m_eventContractDescription2; }
     
     // Set
     public void contract(Contract contract)         { m_contract = contract; }
@@ -206,6 +212,9 @@ public class ContractDetails {
     public void fundDistributionPolicyIndicator(FundDistributionPolicyIndicator fundDistributionPolicyIndicator) { m_fundDistributionPolicyIndicator = fundDistributionPolicyIndicator; }
     public void fundAssetType(FundAssetType fundAssetType)                    { m_fundAssetType = fundAssetType; }
     public void ineligibilityReasonList(List<IneligibilityReason> ineligibilityReasonList) { m_ineligibilityReasonList = ineligibilityReasonList; }
+    public void eventContract1(String eventContract1)                         { this.m_eventContract1 = eventContract1; }
+    public void eventContractDescription1(String eventContractDescription1)   { this.m_eventContractDescription1 = eventContractDescription1; }
+    public void eventContractDescription2(String eventContractDescription2)   { this.m_eventContractDescription2 = eventContractDescription2; }
     
     public ContractDetails() {
         m_contract = new Contract();
@@ -281,6 +290,10 @@ public class ContractDetails {
         }
 
         add( sb, "ineligibilityReasonList", EWrapperMsgGenerator.contractDetailsIneligibilityReasonList(this));
+        
+        add( sb, "eventContract1", m_eventContract1);
+        add( sb, "eventContractDescription1", m_eventContractDescription1);
+        add( sb, "eventContractDescription2", m_eventContractDescription2);
 
         return sb.toString();
     }

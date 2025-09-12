@@ -306,6 +306,9 @@ class ContractDetails final : public ::google::protobuf::Message
     kNextOptionDateFieldNumber = 54,
     kNextOptionTypeFieldNumber = 55,
     kBondNotesFieldNumber = 57,
+    kEventContract1FieldNumber = 59,
+    kEventContractDescription1FieldNumber = 60,
+    kEventContractDescription2FieldNumber = 61,
     kPriceMagnifierFieldNumber = 5,
     kUnderConIdFieldNumber = 6,
     kEvMultiplierFieldNumber = 16,
@@ -1099,6 +1102,57 @@ class ContractDetails final : public ::google::protobuf::Message
   std::string* _internal_mutable_bondnotes();
 
   public:
+  // optional string eventContract1 = 59;
+  bool has_eventcontract1() const;
+  void clear_eventcontract1() ;
+  const std::string& eventcontract1() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_eventcontract1(Arg_&& arg, Args_... args);
+  std::string* mutable_eventcontract1();
+  PROTOBUF_NODISCARD std::string* release_eventcontract1();
+  void set_allocated_eventcontract1(std::string* value);
+
+  private:
+  const std::string& _internal_eventcontract1() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_eventcontract1(
+      const std::string& value);
+  std::string* _internal_mutable_eventcontract1();
+
+  public:
+  // optional string eventContractDescription1 = 60;
+  bool has_eventcontractdescription1() const;
+  void clear_eventcontractdescription1() ;
+  const std::string& eventcontractdescription1() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_eventcontractdescription1(Arg_&& arg, Args_... args);
+  std::string* mutable_eventcontractdescription1();
+  PROTOBUF_NODISCARD std::string* release_eventcontractdescription1();
+  void set_allocated_eventcontractdescription1(std::string* value);
+
+  private:
+  const std::string& _internal_eventcontractdescription1() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_eventcontractdescription1(
+      const std::string& value);
+  std::string* _internal_mutable_eventcontractdescription1();
+
+  public:
+  // optional string eventContractDescription2 = 61;
+  bool has_eventcontractdescription2() const;
+  void clear_eventcontractdescription2() ;
+  const std::string& eventcontractdescription2() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_eventcontractdescription2(Arg_&& arg, Args_... args);
+  std::string* mutable_eventcontractdescription2();
+  PROTOBUF_NODISCARD std::string* release_eventcontractdescription2();
+  void set_allocated_eventcontractdescription2(std::string* value);
+
+  private:
+  const std::string& _internal_eventcontractdescription2() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_eventcontractdescription2(
+      const std::string& value);
+  std::string* _internal_mutable_eventcontractdescription2();
+
+  public:
   // optional int32 priceMagnifier = 5;
   bool has_pricemagnifier() const;
   void clear_pricemagnifier() ;
@@ -1236,8 +1290,8 @@ class ContractDetails final : public ::google::protobuf::Message
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      5, 58, 2,
-      663, 9>
+      5, 61, 2,
+      727, 9>
       _table_;
 
   friend class ::google::protobuf::MessageLite;
@@ -1305,6 +1359,9 @@ class ContractDetails final : public ::google::protobuf::Message
     ::google::protobuf::internal::ArenaStringPtr nextoptiondate_;
     ::google::protobuf::internal::ArenaStringPtr nextoptiontype_;
     ::google::protobuf::internal::ArenaStringPtr bondnotes_;
+    ::google::protobuf::internal::ArenaStringPtr eventcontract1_;
+    ::google::protobuf::internal::ArenaStringPtr eventcontractdescription1_;
+    ::google::protobuf::internal::ArenaStringPtr eventcontractdescription2_;
     ::int32_t pricemagnifier_;
     ::int32_t underconid_;
     double evmultiplier_;
@@ -1619,13 +1676,13 @@ inline void ContractDetails::set_allocated_validexchanges(std::string* value) {
 
 // optional int32 priceMagnifier = 5;
 inline bool ContractDetails::has_pricemagnifier() const {
-  bool value = (_impl_._has_bits_[1] & 0x00001000u) != 0;
+  bool value = (_impl_._has_bits_[1] & 0x00008000u) != 0;
   return value;
 }
 inline void ContractDetails::clear_pricemagnifier() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.pricemagnifier_ = 0;
-  _impl_._has_bits_[1] &= ~0x00001000u;
+  _impl_._has_bits_[1] &= ~0x00008000u;
 }
 inline ::int32_t ContractDetails::pricemagnifier() const {
   // @@protoc_insertion_point(field_get:protobuf.ContractDetails.priceMagnifier)
@@ -1633,7 +1690,7 @@ inline ::int32_t ContractDetails::pricemagnifier() const {
 }
 inline void ContractDetails::set_pricemagnifier(::int32_t value) {
   _internal_set_pricemagnifier(value);
-  _impl_._has_bits_[1] |= 0x00001000u;
+  _impl_._has_bits_[1] |= 0x00008000u;
   // @@protoc_insertion_point(field_set:protobuf.ContractDetails.priceMagnifier)
 }
 inline ::int32_t ContractDetails::_internal_pricemagnifier() const {
@@ -1647,13 +1704,13 @@ inline void ContractDetails::_internal_set_pricemagnifier(::int32_t value) {
 
 // optional int32 underConId = 6;
 inline bool ContractDetails::has_underconid() const {
-  bool value = (_impl_._has_bits_[1] & 0x00002000u) != 0;
+  bool value = (_impl_._has_bits_[1] & 0x00010000u) != 0;
   return value;
 }
 inline void ContractDetails::clear_underconid() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.underconid_ = 0;
-  _impl_._has_bits_[1] &= ~0x00002000u;
+  _impl_._has_bits_[1] &= ~0x00010000u;
 }
 inline ::int32_t ContractDetails::underconid() const {
   // @@protoc_insertion_point(field_get:protobuf.ContractDetails.underConId)
@@ -1661,7 +1718,7 @@ inline ::int32_t ContractDetails::underconid() const {
 }
 inline void ContractDetails::set_underconid(::int32_t value) {
   _internal_set_underconid(value);
-  _impl_._has_bits_[1] |= 0x00002000u;
+  _impl_._has_bits_[1] |= 0x00010000u;
   // @@protoc_insertion_point(field_set:protobuf.ContractDetails.underConId)
 }
 inline ::int32_t ContractDetails::_internal_underconid() const {
@@ -2296,13 +2353,13 @@ inline void ContractDetails::set_allocated_evrule(std::string* value) {
 
 // optional double evMultiplier = 16;
 inline bool ContractDetails::has_evmultiplier() const {
-  bool value = (_impl_._has_bits_[1] & 0x00004000u) != 0;
+  bool value = (_impl_._has_bits_[1] & 0x00020000u) != 0;
   return value;
 }
 inline void ContractDetails::clear_evmultiplier() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.evmultiplier_ = 0;
-  _impl_._has_bits_[1] &= ~0x00004000u;
+  _impl_._has_bits_[1] &= ~0x00020000u;
 }
 inline double ContractDetails::evmultiplier() const {
   // @@protoc_insertion_point(field_get:protobuf.ContractDetails.evMultiplier)
@@ -2310,7 +2367,7 @@ inline double ContractDetails::evmultiplier() const {
 }
 inline void ContractDetails::set_evmultiplier(double value) {
   _internal_set_evmultiplier(value);
-  _impl_._has_bits_[1] |= 0x00004000u;
+  _impl_._has_bits_[1] |= 0x00020000u;
   // @@protoc_insertion_point(field_set:protobuf.ContractDetails.evMultiplier)
 }
 inline double ContractDetails::_internal_evmultiplier() const {
@@ -2352,13 +2409,13 @@ inline ::google::protobuf::Map<std::string, std::string>* ContractDetails::mutab
 
 // optional int32 aggGroup = 18;
 inline bool ContractDetails::has_agggroup() const {
-  bool value = (_impl_._has_bits_[1] & 0x00008000u) != 0;
+  bool value = (_impl_._has_bits_[1] & 0x00040000u) != 0;
   return value;
 }
 inline void ContractDetails::clear_agggroup() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.agggroup_ = 0;
-  _impl_._has_bits_[1] &= ~0x00008000u;
+  _impl_._has_bits_[1] &= ~0x00040000u;
 }
 inline ::int32_t ContractDetails::agggroup() const {
   // @@protoc_insertion_point(field_get:protobuf.ContractDetails.aggGroup)
@@ -2366,7 +2423,7 @@ inline ::int32_t ContractDetails::agggroup() const {
 }
 inline void ContractDetails::set_agggroup(::int32_t value) {
   _internal_set_agggroup(value);
-  _impl_._has_bits_[1] |= 0x00008000u;
+  _impl_._has_bits_[1] |= 0x00040000u;
   // @@protoc_insertion_point(field_set:protobuf.ContractDetails.aggGroup)
 }
 inline ::int32_t ContractDetails::_internal_agggroup() const {
@@ -3415,13 +3472,13 @@ inline void ContractDetails::set_allocated_fundmanagementfee(std::string* value)
 
 // optional bool fundClosed = 34;
 inline bool ContractDetails::has_fundclosed() const {
-  bool value = (_impl_._has_bits_[1] & 0x00010000u) != 0;
+  bool value = (_impl_._has_bits_[1] & 0x00080000u) != 0;
   return value;
 }
 inline void ContractDetails::clear_fundclosed() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.fundclosed_ = false;
-  _impl_._has_bits_[1] &= ~0x00010000u;
+  _impl_._has_bits_[1] &= ~0x00080000u;
 }
 inline bool ContractDetails::fundclosed() const {
   // @@protoc_insertion_point(field_get:protobuf.ContractDetails.fundClosed)
@@ -3429,7 +3486,7 @@ inline bool ContractDetails::fundclosed() const {
 }
 inline void ContractDetails::set_fundclosed(bool value) {
   _internal_set_fundclosed(value);
-  _impl_._has_bits_[1] |= 0x00010000u;
+  _impl_._has_bits_[1] |= 0x00080000u;
   // @@protoc_insertion_point(field_set:protobuf.ContractDetails.fundClosed)
 }
 inline bool ContractDetails::_internal_fundclosed() const {
@@ -3443,13 +3500,13 @@ inline void ContractDetails::_internal_set_fundclosed(bool value) {
 
 // optional bool fundClosedForNewInvestors = 35;
 inline bool ContractDetails::has_fundclosedfornewinvestors() const {
-  bool value = (_impl_._has_bits_[1] & 0x00020000u) != 0;
+  bool value = (_impl_._has_bits_[1] & 0x00100000u) != 0;
   return value;
 }
 inline void ContractDetails::clear_fundclosedfornewinvestors() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.fundclosedfornewinvestors_ = false;
-  _impl_._has_bits_[1] &= ~0x00020000u;
+  _impl_._has_bits_[1] &= ~0x00100000u;
 }
 inline bool ContractDetails::fundclosedfornewinvestors() const {
   // @@protoc_insertion_point(field_get:protobuf.ContractDetails.fundClosedForNewInvestors)
@@ -3457,7 +3514,7 @@ inline bool ContractDetails::fundclosedfornewinvestors() const {
 }
 inline void ContractDetails::set_fundclosedfornewinvestors(bool value) {
   _internal_set_fundclosedfornewinvestors(value);
-  _impl_._has_bits_[1] |= 0x00020000u;
+  _impl_._has_bits_[1] |= 0x00100000u;
   // @@protoc_insertion_point(field_set:protobuf.ContractDetails.fundClosedForNewInvestors)
 }
 inline bool ContractDetails::_internal_fundclosedfornewinvestors() const {
@@ -3471,13 +3528,13 @@ inline void ContractDetails::_internal_set_fundclosedfornewinvestors(bool value)
 
 // optional bool fundClosedForNewMoney = 36;
 inline bool ContractDetails::has_fundclosedfornewmoney() const {
-  bool value = (_impl_._has_bits_[1] & 0x00040000u) != 0;
+  bool value = (_impl_._has_bits_[1] & 0x00200000u) != 0;
   return value;
 }
 inline void ContractDetails::clear_fundclosedfornewmoney() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.fundclosedfornewmoney_ = false;
-  _impl_._has_bits_[1] &= ~0x00040000u;
+  _impl_._has_bits_[1] &= ~0x00200000u;
 }
 inline bool ContractDetails::fundclosedfornewmoney() const {
   // @@protoc_insertion_point(field_get:protobuf.ContractDetails.fundClosedForNewMoney)
@@ -3485,7 +3542,7 @@ inline bool ContractDetails::fundclosedfornewmoney() const {
 }
 inline void ContractDetails::set_fundclosedfornewmoney(bool value) {
   _internal_set_fundclosedfornewmoney(value);
-  _impl_._has_bits_[1] |= 0x00040000u;
+  _impl_._has_bits_[1] |= 0x00200000u;
   // @@protoc_insertion_point(field_set:protobuf.ContractDetails.fundClosedForNewMoney)
 }
 inline bool ContractDetails::_internal_fundclosedfornewmoney() const {
@@ -4258,13 +4315,13 @@ inline void ContractDetails::set_allocated_bondtype(std::string* value) {
 
 // optional double coupon = 48;
 inline bool ContractDetails::has_coupon() const {
-  bool value = (_impl_._has_bits_[1] & 0x00100000u) != 0;
+  bool value = (_impl_._has_bits_[1] & 0x00800000u) != 0;
   return value;
 }
 inline void ContractDetails::clear_coupon() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.coupon_ = 0;
-  _impl_._has_bits_[1] &= ~0x00100000u;
+  _impl_._has_bits_[1] &= ~0x00800000u;
 }
 inline double ContractDetails::coupon() const {
   // @@protoc_insertion_point(field_get:protobuf.ContractDetails.coupon)
@@ -4272,7 +4329,7 @@ inline double ContractDetails::coupon() const {
 }
 inline void ContractDetails::set_coupon(double value) {
   _internal_set_coupon(value);
-  _impl_._has_bits_[1] |= 0x00100000u;
+  _impl_._has_bits_[1] |= 0x00800000u;
   // @@protoc_insertion_point(field_set:protobuf.ContractDetails.coupon)
 }
 inline double ContractDetails::_internal_coupon() const {
@@ -4355,13 +4412,13 @@ inline void ContractDetails::set_allocated_coupontype(std::string* value) {
 
 // optional bool convertible = 50;
 inline bool ContractDetails::has_convertible() const {
-  bool value = (_impl_._has_bits_[1] & 0x00080000u) != 0;
+  bool value = (_impl_._has_bits_[1] & 0x00400000u) != 0;
   return value;
 }
 inline void ContractDetails::clear_convertible() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.convertible_ = false;
-  _impl_._has_bits_[1] &= ~0x00080000u;
+  _impl_._has_bits_[1] &= ~0x00400000u;
 }
 inline bool ContractDetails::convertible() const {
   // @@protoc_insertion_point(field_get:protobuf.ContractDetails.convertible)
@@ -4369,7 +4426,7 @@ inline bool ContractDetails::convertible() const {
 }
 inline void ContractDetails::set_convertible(bool value) {
   _internal_set_convertible(value);
-  _impl_._has_bits_[1] |= 0x00080000u;
+  _impl_._has_bits_[1] |= 0x00400000u;
   // @@protoc_insertion_point(field_set:protobuf.ContractDetails.convertible)
 }
 inline bool ContractDetails::_internal_convertible() const {
@@ -4383,13 +4440,13 @@ inline void ContractDetails::_internal_set_convertible(bool value) {
 
 // optional bool callable = 51;
 inline bool ContractDetails::has_callable() const {
-  bool value = (_impl_._has_bits_[1] & 0x00200000u) != 0;
+  bool value = (_impl_._has_bits_[1] & 0x01000000u) != 0;
   return value;
 }
 inline void ContractDetails::clear_callable() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.callable_ = false;
-  _impl_._has_bits_[1] &= ~0x00200000u;
+  _impl_._has_bits_[1] &= ~0x01000000u;
 }
 inline bool ContractDetails::callable() const {
   // @@protoc_insertion_point(field_get:protobuf.ContractDetails.callable)
@@ -4397,7 +4454,7 @@ inline bool ContractDetails::callable() const {
 }
 inline void ContractDetails::set_callable(bool value) {
   _internal_set_callable(value);
-  _impl_._has_bits_[1] |= 0x00200000u;
+  _impl_._has_bits_[1] |= 0x01000000u;
   // @@protoc_insertion_point(field_set:protobuf.ContractDetails.callable)
 }
 inline bool ContractDetails::_internal_callable() const {
@@ -4411,13 +4468,13 @@ inline void ContractDetails::_internal_set_callable(bool value) {
 
 // optional bool puttable = 52;
 inline bool ContractDetails::has_puttable() const {
-  bool value = (_impl_._has_bits_[1] & 0x00400000u) != 0;
+  bool value = (_impl_._has_bits_[1] & 0x02000000u) != 0;
   return value;
 }
 inline void ContractDetails::clear_puttable() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.puttable_ = false;
-  _impl_._has_bits_[1] &= ~0x00400000u;
+  _impl_._has_bits_[1] &= ~0x02000000u;
 }
 inline bool ContractDetails::puttable() const {
   // @@protoc_insertion_point(field_get:protobuf.ContractDetails.puttable)
@@ -4425,7 +4482,7 @@ inline bool ContractDetails::puttable() const {
 }
 inline void ContractDetails::set_puttable(bool value) {
   _internal_set_puttable(value);
-  _impl_._has_bits_[1] |= 0x00400000u;
+  _impl_._has_bits_[1] |= 0x02000000u;
   // @@protoc_insertion_point(field_set:protobuf.ContractDetails.puttable)
 }
 inline bool ContractDetails::_internal_puttable() const {
@@ -4646,13 +4703,13 @@ inline void ContractDetails::set_allocated_nextoptiontype(std::string* value) {
 
 // optional bool nextOptionPartial = 56;
 inline bool ContractDetails::has_nextoptionpartial() const {
-  bool value = (_impl_._has_bits_[1] & 0x00800000u) != 0;
+  bool value = (_impl_._has_bits_[1] & 0x04000000u) != 0;
   return value;
 }
 inline void ContractDetails::clear_nextoptionpartial() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.nextoptionpartial_ = false;
-  _impl_._has_bits_[1] &= ~0x00800000u;
+  _impl_._has_bits_[1] &= ~0x04000000u;
 }
 inline bool ContractDetails::nextoptionpartial() const {
   // @@protoc_insertion_point(field_get:protobuf.ContractDetails.nextOptionPartial)
@@ -4660,7 +4717,7 @@ inline bool ContractDetails::nextoptionpartial() const {
 }
 inline void ContractDetails::set_nextoptionpartial(bool value) {
   _internal_set_nextoptionpartial(value);
-  _impl_._has_bits_[1] |= 0x00800000u;
+  _impl_._has_bits_[1] |= 0x04000000u;
   // @@protoc_insertion_point(field_set:protobuf.ContractDetails.nextOptionPartial)
 }
 inline bool ContractDetails::_internal_nextoptionpartial() const {
@@ -4784,6 +4841,213 @@ inline ::google::protobuf::RepeatedPtrField<::protobuf::IneligibilityReason>*
 ContractDetails::_internal_mutable_ineligibilityreasonlist() {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return &_impl_.ineligibilityreasonlist_;
+}
+
+// optional string eventContract1 = 59;
+inline bool ContractDetails::has_eventcontract1() const {
+  bool value = (_impl_._has_bits_[1] & 0x00001000u) != 0;
+  return value;
+}
+inline void ContractDetails::clear_eventcontract1() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.eventcontract1_.ClearToEmpty();
+  _impl_._has_bits_[1] &= ~0x00001000u;
+}
+inline const std::string& ContractDetails::eventcontract1() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:protobuf.ContractDetails.eventContract1)
+  return _internal_eventcontract1();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void ContractDetails::set_eventcontract1(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[1] |= 0x00001000u;
+  _impl_.eventcontract1_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:protobuf.ContractDetails.eventContract1)
+}
+inline std::string* ContractDetails::mutable_eventcontract1() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_eventcontract1();
+  // @@protoc_insertion_point(field_mutable:protobuf.ContractDetails.eventContract1)
+  return _s;
+}
+inline const std::string& ContractDetails::_internal_eventcontract1() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.eventcontract1_.Get();
+}
+inline void ContractDetails::_internal_set_eventcontract1(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[1] |= 0x00001000u;
+  _impl_.eventcontract1_.Set(value, GetArena());
+}
+inline std::string* ContractDetails::_internal_mutable_eventcontract1() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[1] |= 0x00001000u;
+  return _impl_.eventcontract1_.Mutable( GetArena());
+}
+inline std::string* ContractDetails::release_eventcontract1() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:protobuf.ContractDetails.eventContract1)
+  if ((_impl_._has_bits_[1] & 0x00001000u) == 0) {
+    return nullptr;
+  }
+  _impl_._has_bits_[1] &= ~0x00001000u;
+  auto* released = _impl_.eventcontract1_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.eventcontract1_.Set("", GetArena());
+  }
+  return released;
+}
+inline void ContractDetails::set_allocated_eventcontract1(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    _impl_._has_bits_[1] |= 0x00001000u;
+  } else {
+    _impl_._has_bits_[1] &= ~0x00001000u;
+  }
+  _impl_.eventcontract1_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.eventcontract1_.IsDefault()) {
+    _impl_.eventcontract1_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:protobuf.ContractDetails.eventContract1)
+}
+
+// optional string eventContractDescription1 = 60;
+inline bool ContractDetails::has_eventcontractdescription1() const {
+  bool value = (_impl_._has_bits_[1] & 0x00002000u) != 0;
+  return value;
+}
+inline void ContractDetails::clear_eventcontractdescription1() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.eventcontractdescription1_.ClearToEmpty();
+  _impl_._has_bits_[1] &= ~0x00002000u;
+}
+inline const std::string& ContractDetails::eventcontractdescription1() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:protobuf.ContractDetails.eventContractDescription1)
+  return _internal_eventcontractdescription1();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void ContractDetails::set_eventcontractdescription1(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[1] |= 0x00002000u;
+  _impl_.eventcontractdescription1_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:protobuf.ContractDetails.eventContractDescription1)
+}
+inline std::string* ContractDetails::mutable_eventcontractdescription1() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_eventcontractdescription1();
+  // @@protoc_insertion_point(field_mutable:protobuf.ContractDetails.eventContractDescription1)
+  return _s;
+}
+inline const std::string& ContractDetails::_internal_eventcontractdescription1() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.eventcontractdescription1_.Get();
+}
+inline void ContractDetails::_internal_set_eventcontractdescription1(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[1] |= 0x00002000u;
+  _impl_.eventcontractdescription1_.Set(value, GetArena());
+}
+inline std::string* ContractDetails::_internal_mutable_eventcontractdescription1() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[1] |= 0x00002000u;
+  return _impl_.eventcontractdescription1_.Mutable( GetArena());
+}
+inline std::string* ContractDetails::release_eventcontractdescription1() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:protobuf.ContractDetails.eventContractDescription1)
+  if ((_impl_._has_bits_[1] & 0x00002000u) == 0) {
+    return nullptr;
+  }
+  _impl_._has_bits_[1] &= ~0x00002000u;
+  auto* released = _impl_.eventcontractdescription1_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.eventcontractdescription1_.Set("", GetArena());
+  }
+  return released;
+}
+inline void ContractDetails::set_allocated_eventcontractdescription1(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    _impl_._has_bits_[1] |= 0x00002000u;
+  } else {
+    _impl_._has_bits_[1] &= ~0x00002000u;
+  }
+  _impl_.eventcontractdescription1_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.eventcontractdescription1_.IsDefault()) {
+    _impl_.eventcontractdescription1_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:protobuf.ContractDetails.eventContractDescription1)
+}
+
+// optional string eventContractDescription2 = 61;
+inline bool ContractDetails::has_eventcontractdescription2() const {
+  bool value = (_impl_._has_bits_[1] & 0x00004000u) != 0;
+  return value;
+}
+inline void ContractDetails::clear_eventcontractdescription2() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.eventcontractdescription2_.ClearToEmpty();
+  _impl_._has_bits_[1] &= ~0x00004000u;
+}
+inline const std::string& ContractDetails::eventcontractdescription2() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:protobuf.ContractDetails.eventContractDescription2)
+  return _internal_eventcontractdescription2();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void ContractDetails::set_eventcontractdescription2(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[1] |= 0x00004000u;
+  _impl_.eventcontractdescription2_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:protobuf.ContractDetails.eventContractDescription2)
+}
+inline std::string* ContractDetails::mutable_eventcontractdescription2() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_eventcontractdescription2();
+  // @@protoc_insertion_point(field_mutable:protobuf.ContractDetails.eventContractDescription2)
+  return _s;
+}
+inline const std::string& ContractDetails::_internal_eventcontractdescription2() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.eventcontractdescription2_.Get();
+}
+inline void ContractDetails::_internal_set_eventcontractdescription2(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[1] |= 0x00004000u;
+  _impl_.eventcontractdescription2_.Set(value, GetArena());
+}
+inline std::string* ContractDetails::_internal_mutable_eventcontractdescription2() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[1] |= 0x00004000u;
+  return _impl_.eventcontractdescription2_.Mutable( GetArena());
+}
+inline std::string* ContractDetails::release_eventcontractdescription2() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:protobuf.ContractDetails.eventContractDescription2)
+  if ((_impl_._has_bits_[1] & 0x00004000u) == 0) {
+    return nullptr;
+  }
+  _impl_._has_bits_[1] &= ~0x00004000u;
+  auto* released = _impl_.eventcontractdescription2_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.eventcontractdescription2_.Set("", GetArena());
+  }
+  return released;
+}
+inline void ContractDetails::set_allocated_eventcontractdescription2(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    _impl_._has_bits_[1] |= 0x00004000u;
+  } else {
+    _impl_._has_bits_[1] &= ~0x00004000u;
+  }
+  _impl_.eventcontractdescription2_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.eventcontractdescription2_.IsDefault()) {
+    _impl_.eventcontractdescription2_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:protobuf.ContractDetails.eventContractDescription2)
 }
 
 #ifdef __GNUC__

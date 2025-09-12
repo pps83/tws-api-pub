@@ -350,12 +350,12 @@ class TestApp(TestWrapper, TestClient):
             #self.marketScannersOperations_req()
             #self.fundamentalsOperations_req()
             #self.bulletinsOperations_req()
-            #self.contractOperations_req()
+            self.contractOperations_req()
             #self.newsOperations_req()
             #self.miscelaneousOperations()
             #self.linkingOperations()
             #self.financialAdvisorOperations()
-            self.orderOperations_req()
+            #self.orderOperations_req()
             #self.rerouteCFDOperations()
             #self.marketRuleOperations()
             #self.pnlOperations_req()
@@ -1272,7 +1272,8 @@ class TestApp(TestWrapper, TestClient):
         self.reqContractDetails(220, ContractSamples.USStock())
         self.reqContractDetails(221, ContractSamples.USStockAtSmart())
         self.reqContractDetails(220, ContractSamples.OptForecastx())
-        self.reqContractDetails(221, ContractSamples.OptForecastxZeroStrike());
+        self.reqContractDetails(221, ContractSamples.OptForecastxZeroStrike())
+        self.reqContractDetails(222, ContractSamples.OptForecastxByConId())
         # ! [reqcontractdetails]
 
         # ! [reqmatchingsymbols]

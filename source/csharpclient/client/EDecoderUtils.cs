@@ -546,6 +546,10 @@ namespace IBApi
             List<IneligibilityReason> ineligibilityReasonList = decodeIneligibilityReasonList(contractDetailsProto);
             if (ineligibilityReasonList != null && ineligibilityReasonList.Any()) contractDetails.IneligibilityReasonList = ineligibilityReasonList;
 
+            if (contractDetailsProto.HasEventContract1) contractDetails.EventContract1 = contractDetailsProto.EventContract1;
+            if (contractDetailsProto.HasEventContractDescription1) contractDetails.EventContractDescription1 = contractDetailsProto.EventContractDescription1;
+            if (contractDetailsProto.HasEventContractDescription2) contractDetails.EventContractDescription2 = contractDetailsProto.EventContractDescription2;
+
             return contractDetails;
         }
 

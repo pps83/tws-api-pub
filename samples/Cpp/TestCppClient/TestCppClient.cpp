@@ -656,6 +656,7 @@ void TestCppClient::contractOperations()
 	m_pClient->reqContractDetails(221, ContractSamples::USStockAtSmart());
 	m_pClient->reqContractDetails(222, ContractSamples::OptForecastx());
 	m_pClient->reqContractDetails(223, ContractSamples::OptForecastxZeroStrike());
+	m_pClient->reqContractDetails(224, ContractSamples::OptForecastxByConId());
 	//! [reqcontractdetails]
 
 	//! [reqcontractdetailsnews]
@@ -1531,12 +1532,12 @@ void TestCppClient::nextValidId( OrderId orderId)
 	//m_state = ST_REALTIMEBARS;
 	//m_state = ST_MARKETDATATYPE;
 	//m_state = ST_HISTORICALDATAREQUESTS;
-	//m_state = ST_CONTRACTOPERATION;
+	m_state = ST_CONTRACTOPERATION;
 	//m_state = ST_MARKETSCANNERS;
 	//m_state = ST_FUNDAMENTALS;
 	//m_state = ST_BULLETINS;
 	//m_state = ST_ACCOUNTOPERATIONS;
-	m_state = ST_ORDEROPERATIONS;
+	//m_state = ST_ORDEROPERATIONS;
 	//m_state = ST_OCASAMPLES;
 	//m_state = ST_CONDITIONSAMPLES;
 	//m_state = ST_BRACKETSAMPLES;
@@ -1830,6 +1831,9 @@ void TestCppClient::printContractDetailsMsg(const ContractDetails& contractDetai
 	printf("\tMinSize: %s\n", DecimalFunctions::decimalStringToDisplay(contractDetails.minSize).c_str());
 	printf("\tSizeIncrement: %s\n", DecimalFunctions::decimalStringToDisplay(contractDetails.sizeIncrement).c_str());
 	printf("\tSuggestedSizeIncrement: %s\n", DecimalFunctions::decimalStringToDisplay(contractDetails.suggestedSizeIncrement).c_str());
+	printf("\tEventContract1: %s\n", contractDetails.eventContract1.c_str());
+	printf("\tEventContractDescription1: %s\n", contractDetails.eventContractDescription1.c_str());
+	printf("\tEventContractDescription2: %s\n", contractDetails.eventContractDescription2.c_str());
 	if (contractDetails.contract.secType == "FUND") {
 		printf("\tFund Data: \n");
 		printf("\t\tFundName: %s\n", contractDetails.fundName.c_str());

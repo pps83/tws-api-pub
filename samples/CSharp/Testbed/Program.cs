@@ -98,7 +98,7 @@ namespace Samples
             /****************************/
             /*** Contract information ***/
             /****************************/
-            //contractOperations(client);
+            contractOperations(client);
 
             /***********************/
             /*** Market Scanners ***/
@@ -123,7 +123,7 @@ namespace Samples
             /**********************/
             /*** Order handling ***/
             /**********************/
-            orderOperations(client, nextValidId);
+            //orderOperations(client, nextValidId);
 
             /************************************/
             /*** Financial Advisor Exclusive Operations ***/
@@ -581,6 +581,7 @@ namespace Samples
             client.reqContractDetails(219, ContractSamples.USStockAtSmart());
             client.reqContractDetails(220, ContractSamples.OptForecastx());
             client.reqContractDetails(221, ContractSamples.OptForecastxZeroStrike());
+            client.reqContractDetails(222, ContractSamples.OptForecastxByConId());
             //! [reqcontractdetails]
 
             Thread.Sleep(2000);

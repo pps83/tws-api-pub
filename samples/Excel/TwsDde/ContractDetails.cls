@@ -71,6 +71,7 @@ Private Function getHeaderColumns() As Variant()
                             "Multiplier", "OrderTypes", "ValidExchanges", "PriceMagnifier", "UnderConId", "LongName", "PrimExchange", "ContractMonth", _
                             "Industry", "Category", "Subcategory", "TimeZoneId", "TradingHours", "LiquidHours", "EvRule", "EvMultiplier", "SecIdList", "AggGroup", _
                             "UnderSymbol", "UnderSecType", "MarketRuleIds", "RealExpirationDate", "StockType", "MinSize", "SizeIncrement", "SuggestedSizeIncrement", _
+                            "EventContract1", "EventContractDescription1", "EventContractDescription2", _
                             "FundName", "FundFamily", "FundType", "FundFrontLoad", "FundBackLoad", "FundBackLoadTimeInterval", "FundManagementFee", _
                             "FundClosed", "FundClosedForNewInvestors", "FundClosedForNewMoney", "FundNotifyAmount", "FundMinimumInitialPurchase", "FundSubsequentMinimumPurchase", _
                             "FundBlueSkyStates", "FundBlueSkyTerritories", "FundDistributionPolicyIndicator", "FundAssetType", "IneligibilityReasons")

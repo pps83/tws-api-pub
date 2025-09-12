@@ -147,6 +147,9 @@ Namespace Samples
             Console.WriteLine(vbTab & "MinSize: " & Util.DecimalMaxString(contractDetails.MinSize))
             Console.WriteLine(vbTab & "SizeIncrement: " & Util.DecimalMaxString(contractDetails.SizeIncrement))
             Console.WriteLine(vbTab & "SuggestedSizeIncrement: " & Util.DecimalMaxString(contractDetails.SuggestedSizeIncrement))
+            Console.WriteLine(vbTab & "EventContract1: " & contractDetails.EventContract1)
+            Console.WriteLine(vbTab & "EventContractDescription1 : " & contractDetails.EventContractDescription1)
+            Console.WriteLine(vbTab & "EventContractDescription2 : " & contractDetails.EventContractDescription2)
 
             If contractDetails.Contract.SecType = "FUND" Then
                 Console.WriteLine(vbTab & "Fund Data: ")

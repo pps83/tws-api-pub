@@ -277,32 +277,6 @@ namespace IBSampleApp
             this.contractInfoTab = new System.Windows.Forms.TabControl();
             this.contractDetailsPage = new System.Windows.Forms.TabPage();
             this.contractDetailsGrid = new System.Windows.Forms.DataGridView();
-            this.contractDeatilsSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsLocalSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsSecType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsCurrency = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsExchange = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsPrimaryExch = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsLastTradeDateOrContractMonth = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsLastTradeDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsMultiplier = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsStrike = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsRight = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDeatilsConId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsAggGroup = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsUnderSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsUnderSecType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsMarketRuleIds = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsRealExpirationDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsContractMonth = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsLastTradeTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsTimeZoneId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsTradingHours = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsLiquidHours = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsStockType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsMinSize = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsSuggestedSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.fundamentalsPage = new System.Windows.Forms.TabPage();
             this.fundamentalsOutput = new System.Windows.Forms.TextBox();
             this.optionChainPage = new System.Windows.Forms.TabPage();
@@ -487,6 +461,21 @@ namespace IBSampleApp
             this.newOrderLink = new System.Windows.Forms.LinkLabel();
             this.executionsGroup = new System.Windows.Forms.GroupBox();
             this.tradeLogGrid = new System.Windows.Forms.DataGridView();
+            this.executionIdExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dateTimeExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.accountExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.modelCodeExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.actionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.quantityExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.descriptionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.priceExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.commissionAndFeesExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.realizedPnLExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lastLiquidityExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.pendingPriceRevisionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.permIdExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.submitterExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.optExerciseOrLapseTypeExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.liveOrdersGroup = new System.Windows.Forms.GroupBox();
             this.liveOrdersGrid = new System.Windows.Forms.DataGridView();
             this.permIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -761,21 +750,35 @@ namespace IBSampleApp
             this.button6 = new System.Windows.Forms.Button();
             this.dataGridViewWsh = new System.Windows.Forms.DataGridView();
             this.connectOptions_label_CT = new System.Windows.Forms.Label();
-            this.executionIdExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dateTimeExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.accountExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.modelCodeExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.actionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.quantityExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.descriptionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.priceExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.commissionAndFeesExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.realizedPnLExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.lastLiquidityExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.pendingPriceRevisionExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.permIdExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.submitterExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.optExerciseOrLapseTypeExecColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDeatilsSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLocalSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsSecType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsCurrency = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsExchange = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsPrimaryExch = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLastTradeDateOrContractMonth = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLastTradeDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsMultiplier = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsStrike = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsRight = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDeatilsConId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsAggGroup = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsUnderSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsUnderSecType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsMarketRuleIds = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsRealExpirationDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsContractMonth = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLastTradeTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsTimeZoneId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsTradingHours = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLiquidHours = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsStockType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsMinSize = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsSuggestedSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsEventContract1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsEventContractDescription1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsEventContractDescription2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.comboTab.SuspendLayout();
             this.comboDeltaNeutralBox.SuspendLayout();
             this.comboLegsBox.SuspendLayout();
@@ -3320,142 +3323,15 @@ namespace IBSampleApp
             this.contractDetailsStockType,
             this.contractDetailsMinSize,
             this.contractDetailsSizeIncrement,
-            this.contractDetailsSuggestedSizeIncrement});
+            this.contractDetailsSuggestedSizeIncrement,
+            this.contractDetailsEventContract1,
+            this.contractDetailsEventContractDescription1,
+            this.contractDetailsEventContractDescription2});
             this.contractDetailsGrid.Location = new System.Drawing.Point(6, 6);
             this.contractDetailsGrid.Name = "contractDetailsGrid";
             this.contractDetailsGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.contractDetailsGrid.Size = new System.Drawing.Size(1216, 231);
             this.contractDetailsGrid.TabIndex = 0;
-            // 
-            // contractDeatilsSymbol
-            // 
-            this.contractDeatilsSymbol.HeaderText = "Symbol";
-            this.contractDeatilsSymbol.Name = "contractDeatilsSymbol";
-            // 
-            // contractDetailsLocalSymbol
-            // 
-            this.contractDetailsLocalSymbol.HeaderText = "LocalSymbol";
-            this.contractDetailsLocalSymbol.Name = "contractDetailsLocalSymbol";
-            // 
-            // contractDetailsSecType
-            // 
-            this.contractDetailsSecType.HeaderText = "SecType";
-            this.contractDetailsSecType.Name = "contractDetailsSecType";
-            // 
-            // contractDetailsCurrency
-            // 
-            this.contractDetailsCurrency.HeaderText = "Currency";
-            this.contractDetailsCurrency.Name = "contractDetailsCurrency";
-            // 
-            // contractDetailsExchange
-            // 
-            this.contractDetailsExchange.HeaderText = "Exchange";
-            this.contractDetailsExchange.Name = "contractDetailsExchange";
-            // 
-            // contractDetailsPrimaryExch
-            // 
-            this.contractDetailsPrimaryExch.HeaderText = "PrimaryExch";
-            this.contractDetailsPrimaryExch.Name = "contractDetailsPrimaryExch";
-            // 
-            // contractDetailsLastTradeDateOrContractMonth
-            // 
-            this.contractDetailsLastTradeDateOrContractMonth.HeaderText = "LastTradeDateOrContractMonth";
-            this.contractDetailsLastTradeDateOrContractMonth.Name = "contractDetailsLastTradeDateOrContractMonth";
-            // 
-            // contractDetailsLastTradeDate
-            // 
-            this.contractDetailsLastTradeDate.HeaderText = "LastTradeDate";
-            this.contractDetailsLastTradeDate.Name = "contractDetailsLastTradeDate";
-            // 
-            // contractDetailsMultiplier
-            // 
-            this.contractDetailsMultiplier.HeaderText = "Multiplier";
-            this.contractDetailsMultiplier.Name = "contractDetailsMultiplier";
-            // 
-            // contractDetailsStrike
-            // 
-            this.contractDetailsStrike.HeaderText = "Strike";
-            this.contractDetailsStrike.Name = "contractDetailsStrike";
-            // 
-            // contractDetailsRight
-            // 
-            this.contractDetailsRight.HeaderText = "Right";
-            this.contractDetailsRight.Name = "contractDetailsRight";
-            // 
-            // contractDeatilsConId
-            // 
-            this.contractDeatilsConId.HeaderText = "ConId";
-            this.contractDeatilsConId.Name = "contractDeatilsConId";
-            // 
-            // contractDetailsAggGroup
-            // 
-            this.contractDetailsAggGroup.HeaderText = "AggGroup";
-            this.contractDetailsAggGroup.Name = "contractDetailsAggGroup";
-            // 
-            // contractDetailsUnderSymbol
-            // 
-            this.contractDetailsUnderSymbol.HeaderText = "UnderSymbol";
-            this.contractDetailsUnderSymbol.Name = "contractDetailsUnderSymbol";
-            // 
-            // contractDetailsUnderSecType
-            // 
-            this.contractDetailsUnderSecType.HeaderText = "UnderSecType";
-            this.contractDetailsUnderSecType.Name = "contractDetailsUnderSecType";
-            // 
-            // contractDetailsMarketRuleIds
-            // 
-            this.contractDetailsMarketRuleIds.HeaderText = "MarketRuleIds";
-            this.contractDetailsMarketRuleIds.Name = "contractDetailsMarketRuleIds";
-            // 
-            // contractDetailsRealExpirationDate
-            // 
-            this.contractDetailsRealExpirationDate.HeaderText = "RealExpirationDate";
-            this.contractDetailsRealExpirationDate.Name = "contractDetailsRealExpirationDate";
-            // 
-            // contractDetailsContractMonth
-            // 
-            this.contractDetailsContractMonth.HeaderText = "ContractMonth";
-            this.contractDetailsContractMonth.Name = "contractDetailsContractMonth";
-            // 
-            // contractDetailsLastTradeTime
-            // 
-            this.contractDetailsLastTradeTime.HeaderText = "LastTradeTime";
-            this.contractDetailsLastTradeTime.Name = "contractDetailsLastTradeTime";
-            // 
-            // contractDetailsTimeZoneId
-            // 
-            this.contractDetailsTimeZoneId.HeaderText = "TimeZoneId";
-            this.contractDetailsTimeZoneId.Name = "contractDetailsTimeZoneId";
-            // 
-            // contractDetailsTradingHours
-            // 
-            this.contractDetailsTradingHours.HeaderText = "Trading Hours";
-            this.contractDetailsTradingHours.Name = "contractDetailsTradingHours";
-            // 
-            // contractDetailsLiquidHours
-            // 
-            this.contractDetailsLiquidHours.HeaderText = "Liquid Hours";
-            this.contractDetailsLiquidHours.Name = "contractDetailsLiquidHours";
-            // 
-            // contractDetailsStockType
-            // 
-            this.contractDetailsStockType.HeaderText = "StockType";
-            this.contractDetailsStockType.Name = "contractDetailsStockType";
-            // 
-            // contractDetailsMinSize
-            // 
-            this.contractDetailsMinSize.HeaderText = "MinSize";
-            this.contractDetailsMinSize.Name = "contractDetailsMinSize";
-            // 
-            // contractDetailsSizeIncrement
-            // 
-            this.contractDetailsSizeIncrement.HeaderText = "SizeIncrement";
-            this.contractDetailsSizeIncrement.Name = "contractDetailsSizeIncrement";
-            // 
-            // contractDetailsSuggestedSizeIncrement
-            // 
-            this.contractDetailsSuggestedSizeIncrement.HeaderText = "SuggestedSizeIncrement";
-            this.contractDetailsSuggestedSizeIncrement.Name = "contractDetailsSuggestedSizeIncrement";
             // 
             // fundamentalsPage
             // 
@@ -5064,6 +4940,91 @@ namespace IBSampleApp
             this.tradeLogGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.tradeLogGrid.Size = new System.Drawing.Size(946, 118);
             this.tradeLogGrid.TabIndex = 0;
+            // 
+            // executionIdExecColumn
+            // 
+            this.executionIdExecColumn.HeaderText = "Execution ID";
+            this.executionIdExecColumn.Name = "executionIdExecColumn";
+            this.executionIdExecColumn.ReadOnly = true;
+            // 
+            // dateTimeExecColumn
+            // 
+            this.dateTimeExecColumn.HeaderText = "Date/Time";
+            this.dateTimeExecColumn.Name = "dateTimeExecColumn";
+            this.dateTimeExecColumn.ReadOnly = true;
+            // 
+            // accountExecColumn
+            // 
+            this.accountExecColumn.HeaderText = "Account";
+            this.accountExecColumn.Name = "accountExecColumn";
+            this.accountExecColumn.ReadOnly = true;
+            // 
+            // modelCodeExecColumn
+            // 
+            this.modelCodeExecColumn.HeaderText = "Model Code";
+            this.modelCodeExecColumn.Name = "modelCodeExecColumn";
+            // 
+            // actionExecColumn
+            // 
+            this.actionExecColumn.HeaderText = "Action";
+            this.actionExecColumn.Name = "actionExecColumn";
+            this.actionExecColumn.ReadOnly = true;
+            // 
+            // quantityExecColumn
+            // 
+            this.quantityExecColumn.HeaderText = "Quantity";
+            this.quantityExecColumn.Name = "quantityExecColumn";
+            this.quantityExecColumn.ReadOnly = true;
+            // 
+            // descriptionExecColumn
+            // 
+            this.descriptionExecColumn.HeaderText = "Description";
+            this.descriptionExecColumn.Name = "descriptionExecColumn";
+            this.descriptionExecColumn.ReadOnly = true;
+            // 
+            // priceExecColumn
+            // 
+            this.priceExecColumn.HeaderText = "Price";
+            this.priceExecColumn.Name = "priceExecColumn";
+            this.priceExecColumn.ReadOnly = true;
+            // 
+            // commissionAndFeesExecColumn
+            // 
+            this.commissionAndFeesExecColumn.HeaderText = "CommissionAndFees";
+            this.commissionAndFeesExecColumn.Name = "commissionAndFeesExecColumn";
+            this.commissionAndFeesExecColumn.ReadOnly = true;
+            // 
+            // realizedPnLExecColumn
+            // 
+            this.realizedPnLExecColumn.HeaderText = "RealizedPnL";
+            this.realizedPnLExecColumn.Name = "realizedPnLExecColumn";
+            this.realizedPnLExecColumn.ReadOnly = true;
+            // 
+            // lastLiquidityExecColumn
+            // 
+            this.lastLiquidityExecColumn.HeaderText = "Last Liquidity";
+            this.lastLiquidityExecColumn.Name = "lastLiquidityExecColumn";
+            this.lastLiquidityExecColumn.ReadOnly = true;
+            // 
+            // pendingPriceRevisionExecColumn
+            // 
+            this.pendingPriceRevisionExecColumn.HeaderText = "Pending Price Revision";
+            this.pendingPriceRevisionExecColumn.Name = "pendingPriceRevisionExecColumn";
+            // 
+            // permIdExecColumn
+            // 
+            this.permIdExecColumn.HeaderText = "Perm ID";
+            this.permIdExecColumn.Name = "permIdExecColumn";
+            // 
+            // submitterExecColumn
+            // 
+            this.submitterExecColumn.HeaderText = "Submitter";
+            this.submitterExecColumn.Name = "submitterExecColumn";
+            // 
+            // optExerciseOrLapseTypeExecColumn
+            // 
+            this.optExerciseOrLapseTypeExecColumn.HeaderText = "OptExerciseOrLapseType";
+            this.optExerciseOrLapseTypeExecColumn.Name = "optExerciseOrLapseTypeExecColumn";
             // 
             // liveOrdersGroup
             // 
@@ -7873,90 +7834,150 @@ namespace IBSampleApp
             this.connectOptions_label_CT.TabIndex = 12;
             this.connectOptions_label_CT.Text = "Connect options";
             // 
-            // executionIdExecColumn
+            // contractDeatilsSymbol
             // 
-            this.executionIdExecColumn.HeaderText = "Execution ID";
-            this.executionIdExecColumn.Name = "executionIdExecColumn";
-            this.executionIdExecColumn.ReadOnly = true;
+            this.contractDeatilsSymbol.HeaderText = "Symbol";
+            this.contractDeatilsSymbol.Name = "contractDeatilsSymbol";
             // 
-            // dateTimeExecColumn
+            // contractDetailsLocalSymbol
             // 
-            this.dateTimeExecColumn.HeaderText = "Date/Time";
-            this.dateTimeExecColumn.Name = "dateTimeExecColumn";
-            this.dateTimeExecColumn.ReadOnly = true;
+            this.contractDetailsLocalSymbol.HeaderText = "LocalSymbol";
+            this.contractDetailsLocalSymbol.Name = "contractDetailsLocalSymbol";
             // 
-            // accountExecColumn
+            // contractDetailsSecType
             // 
-            this.accountExecColumn.HeaderText = "Account";
-            this.accountExecColumn.Name = "accountExecColumn";
-            this.accountExecColumn.ReadOnly = true;
+            this.contractDetailsSecType.HeaderText = "SecType";
+            this.contractDetailsSecType.Name = "contractDetailsSecType";
             // 
-            // modelCodeExecColumn
+            // contractDetailsCurrency
             // 
-            this.modelCodeExecColumn.HeaderText = "Model Code";
-            this.modelCodeExecColumn.Name = "modelCodeExecColumn";
+            this.contractDetailsCurrency.HeaderText = "Currency";
+            this.contractDetailsCurrency.Name = "contractDetailsCurrency";
             // 
-            // actionExecColumn
+            // contractDetailsExchange
             // 
-            this.actionExecColumn.HeaderText = "Action";
-            this.actionExecColumn.Name = "actionExecColumn";
-            this.actionExecColumn.ReadOnly = true;
+            this.contractDetailsExchange.HeaderText = "Exchange";
+            this.contractDetailsExchange.Name = "contractDetailsExchange";
             // 
-            // quantityExecColumn
+            // contractDetailsPrimaryExch
             // 
-            this.quantityExecColumn.HeaderText = "Quantity";
-            this.quantityExecColumn.Name = "quantityExecColumn";
-            this.quantityExecColumn.ReadOnly = true;
+            this.contractDetailsPrimaryExch.HeaderText = "PrimaryExch";
+            this.contractDetailsPrimaryExch.Name = "contractDetailsPrimaryExch";
             // 
-            // descriptionExecColumn
+            // contractDetailsLastTradeDateOrContractMonth
             // 
-            this.descriptionExecColumn.HeaderText = "Description";
-            this.descriptionExecColumn.Name = "descriptionExecColumn";
-            this.descriptionExecColumn.ReadOnly = true;
+            this.contractDetailsLastTradeDateOrContractMonth.HeaderText = "LastTradeDateOrContractMonth";
+            this.contractDetailsLastTradeDateOrContractMonth.Name = "contractDetailsLastTradeDateOrContractMonth";
             // 
-            // priceExecColumn
+            // contractDetailsLastTradeDate
             // 
-            this.priceExecColumn.HeaderText = "Price";
-            this.priceExecColumn.Name = "priceExecColumn";
-            this.priceExecColumn.ReadOnly = true;
+            this.contractDetailsLastTradeDate.HeaderText = "LastTradeDate";
+            this.contractDetailsLastTradeDate.Name = "contractDetailsLastTradeDate";
             // 
-            // commissionAndFeesExecColumn
+            // contractDetailsMultiplier
             // 
-            this.commissionAndFeesExecColumn.HeaderText = "CommissionAndFees";
-            this.commissionAndFeesExecColumn.Name = "commissionAndFeesExecColumn";
-            this.commissionAndFeesExecColumn.ReadOnly = true;
+            this.contractDetailsMultiplier.HeaderText = "Multiplier";
+            this.contractDetailsMultiplier.Name = "contractDetailsMultiplier";
             // 
-            // realizedPnLExecColumn
+            // contractDetailsStrike
             // 
-            this.realizedPnLExecColumn.HeaderText = "RealizedPnL";
-            this.realizedPnLExecColumn.Name = "realizedPnLExecColumn";
-            this.realizedPnLExecColumn.ReadOnly = true;
+            this.contractDetailsStrike.HeaderText = "Strike";
+            this.contractDetailsStrike.Name = "contractDetailsStrike";
             // 
-            // lastLiquidityExecColumn
+            // contractDetailsRight
             // 
-            this.lastLiquidityExecColumn.HeaderText = "Last Liquidity";
-            this.lastLiquidityExecColumn.Name = "lastLiquidityExecColumn";
-            this.lastLiquidityExecColumn.ReadOnly = true;
+            this.contractDetailsRight.HeaderText = "Right";
+            this.contractDetailsRight.Name = "contractDetailsRight";
             // 
-            // pendingPriceRevisionExecColumn
+            // contractDeatilsConId
             // 
-            this.pendingPriceRevisionExecColumn.HeaderText = "Pending Price Revision";
-            this.pendingPriceRevisionExecColumn.Name = "pendingPriceRevisionExecColumn";
+            this.contractDeatilsConId.HeaderText = "ConId";
+            this.contractDeatilsConId.Name = "contractDeatilsConId";
             // 
-            // permIdExecColumn
+            // contractDetailsAggGroup
             // 
-            this.permIdExecColumn.HeaderText = "Perm ID";
-            this.permIdExecColumn.Name = "permIdExecColumn";
+            this.contractDetailsAggGroup.HeaderText = "AggGroup";
+            this.contractDetailsAggGroup.Name = "contractDetailsAggGroup";
             // 
-            // submitterExecColumn
+            // contractDetailsUnderSymbol
             // 
-            this.submitterExecColumn.HeaderText = "Submitter";
-            this.submitterExecColumn.Name = "submitterExecColumn";
+            this.contractDetailsUnderSymbol.HeaderText = "UnderSymbol";
+            this.contractDetailsUnderSymbol.Name = "contractDetailsUnderSymbol";
             // 
-            // optExerciseOrLapseTypeExecColumn
+            // contractDetailsUnderSecType
             // 
-            this.optExerciseOrLapseTypeExecColumn.HeaderText = "OptExerciseOrLapseType";
-            this.optExerciseOrLapseTypeExecColumn.Name = "optExerciseOrLapseTypeExecColumn";
+            this.contractDetailsUnderSecType.HeaderText = "UnderSecType";
+            this.contractDetailsUnderSecType.Name = "contractDetailsUnderSecType";
+            // 
+            // contractDetailsMarketRuleIds
+            // 
+            this.contractDetailsMarketRuleIds.HeaderText = "MarketRuleIds";
+            this.contractDetailsMarketRuleIds.Name = "contractDetailsMarketRuleIds";
+            // 
+            // contractDetailsRealExpirationDate
+            // 
+            this.contractDetailsRealExpirationDate.HeaderText = "RealExpirationDate";
+            this.contractDetailsRealExpirationDate.Name = "contractDetailsRealExpirationDate";
+            // 
+            // contractDetailsContractMonth
+            // 
+            this.contractDetailsContractMonth.HeaderText = "ContractMonth";
+            this.contractDetailsContractMonth.Name = "contractDetailsContractMonth";
+            // 
+            // contractDetailsLastTradeTime
+            // 
+            this.contractDetailsLastTradeTime.HeaderText = "LastTradeTime";
+            this.contractDetailsLastTradeTime.Name = "contractDetailsLastTradeTime";
+            // 
+            // contractDetailsTimeZoneId
+            // 
+            this.contractDetailsTimeZoneId.HeaderText = "TimeZoneId";
+            this.contractDetailsTimeZoneId.Name = "contractDetailsTimeZoneId";
+            // 
+            // contractDetailsTradingHours
+            // 
+            this.contractDetailsTradingHours.HeaderText = "Trading Hours";
+            this.contractDetailsTradingHours.Name = "contractDetailsTradingHours";
+            // 
+            // contractDetailsLiquidHours
+            // 
+            this.contractDetailsLiquidHours.HeaderText = "Liquid Hours";
+            this.contractDetailsLiquidHours.Name = "contractDetailsLiquidHours";
+            // 
+            // contractDetailsStockType
+            // 
+            this.contractDetailsStockType.HeaderText = "StockType";
+            this.contractDetailsStockType.Name = "contractDetailsStockType";
+            // 
+            // contractDetailsMinSize
+            // 
+            this.contractDetailsMinSize.HeaderText = "MinSize";
+            this.contractDetailsMinSize.Name = "contractDetailsMinSize";
+            // 
+            // contractDetailsSizeIncrement
+            // 
+            this.contractDetailsSizeIncrement.HeaderText = "SizeIncrement";
+            this.contractDetailsSizeIncrement.Name = "contractDetailsSizeIncrement";
+            // 
+            // contractDetailsSuggestedSizeIncrement
+            // 
+            this.contractDetailsSuggestedSizeIncrement.HeaderText = "SuggestedSizeIncrement";
+            this.contractDetailsSuggestedSizeIncrement.Name = "contractDetailsSuggestedSizeIncrement";
+            // 
+            // contractDetailsEventContract1
+            // 
+            this.contractDetailsEventContract1.HeaderText = "Event Contract 1";
+            this.contractDetailsEventContract1.Name = "contractDetailsEventContract1";
+            // 
+            // contractDetailsEventContractDescription1
+            // 
+            this.contractDetailsEventContractDescription1.HeaderText = "Event Descr 1";
+            this.contractDetailsEventContractDescription1.Name = "contractDetailsEventContractDescription1";
+            // 
+            // contractDetailsEventContractDescription2
+            // 
+            this.contractDetailsEventContractDescription2.HeaderText = "Event Descr 2";
+            this.contractDetailsEventContractDescription2.Name = "contractDetailsEventContractDescription2";
             // 
             // IBSampleAppDialog
             // 
@@ -8822,32 +8843,6 @@ namespace IBSampleApp
         private System.Windows.Forms.DataGridViewTextBoxColumn bondContractDetailsMinSize;
         private System.Windows.Forms.DataGridViewTextBoxColumn bondContractDetailsSizeIncrement;
         private System.Windows.Forms.DataGridViewTextBoxColumn bondContractDetailsSuggestedSizeIncrement;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDeatilsSymbol;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsLocalSymbol;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsSecType;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsCurrency;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsExchange;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsPrimaryExch;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsLastTradeDateOrContractMonth;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsLastTradeDate;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsMultiplier;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsStrike;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsRight;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDeatilsConId;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsAggGroup;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsUnderSymbol;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsUnderSecType;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsMarketRuleIds;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsRealExpirationDate;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsContractMonth;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsLastTradeTime;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsTimeZoneId;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsTradingHours;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsLiquidHours;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsStockType;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsMinSize;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsSizeIncrement;
-        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsSuggestedSizeIncrement;
         private System.Windows.Forms.DataGridViewTextBoxColumn completedOrdersPermId;
         private System.Windows.Forms.DataGridViewTextBoxColumn completedOrdersParentPermId;
         private System.Windows.Forms.DataGridViewTextBoxColumn completedOrdersAccount;
@@ -8901,6 +8896,35 @@ namespace IBSampleApp
         private System.Windows.Forms.DataGridViewTextBoxColumn permIdExecColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn submitterExecColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn optExerciseOrLapseTypeExecColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDeatilsSymbol;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsLocalSymbol;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsSecType;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsCurrency;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsExchange;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsPrimaryExch;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsLastTradeDateOrContractMonth;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsLastTradeDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsMultiplier;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsStrike;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsRight;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDeatilsConId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsAggGroup;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsUnderSymbol;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsUnderSecType;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsMarketRuleIds;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsRealExpirationDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsContractMonth;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsLastTradeTime;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsTimeZoneId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsTradingHours;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsLiquidHours;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsStockType;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsMinSize;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsSizeIncrement;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsSuggestedSizeIncrement;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsEventContract1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsEventContractDescription1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn contractDetailsEventContractDescription2;
     }
 }
 

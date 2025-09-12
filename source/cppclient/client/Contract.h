@@ -211,6 +211,10 @@ struct ContractDetails
 
 	// ineligibility reason list
 	IneligibilityReasonListSPtr ineligibilityReasonList;
+
+	std::string eventContract1;
+	std::string eventContractDescription1;
+	std::string eventContractDescription2;
 };
 
 struct ContractDescription

@@ -1,4 +1,4 @@
-﻿/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+﻿/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System.Collections.Generic;
@@ -120,6 +120,9 @@ namespace IBSampleApp.ui
             ContractDetailsGrid[23, ContractDetailsGrid.Rows.Count - 1].Value = Util.DecimalMaxString(contractDetailsMessage.ContractDetails.MinSize);
             ContractDetailsGrid[24, ContractDetailsGrid.Rows.Count - 1].Value = Util.DecimalMaxString(contractDetailsMessage.ContractDetails.SizeIncrement);
             ContractDetailsGrid[25, ContractDetailsGrid.Rows.Count - 1].Value = Util.DecimalMaxString(contractDetailsMessage.ContractDetails.SuggestedSizeIncrement);
+            ContractDetailsGrid[26, ContractDetailsGrid.Rows.Count - 1].Value = contractDetailsMessage.ContractDetails.EventContract1;
+            ContractDetailsGrid[27, ContractDetailsGrid.Rows.Count - 1].Value = contractDetailsMessage.ContractDetails.EventContractDescription1;
+            ContractDetailsGrid[28, ContractDetailsGrid.Rows.Count - 1].Value = contractDetailsMessage.ContractDetails.EventContractDescription2;
 
             UpdateMakretRuleIdsComboBox(contractDetailsMessage.ContractDetails.MarketRuleIds);
         }

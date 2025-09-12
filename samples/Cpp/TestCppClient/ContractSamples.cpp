@@ -769,4 +769,13 @@ Contract ContractSamples::OptForecastxZeroStrike() {
 	return contract;
 }
 
+Contract ContractSamples::OptForecastxByConId() {
+	//! [optforecastxbyconid]
+	Contract contract;
+	contract.conId = 789013783;
+	contract.exchange = "FORECASTX";
+	//! [optforecastxbyconid]
+	return contract;
+}
+
    

@@ -25,7 +25,7 @@ namespace IBApi.protobuf {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
             "ChVDb250cmFjdERldGFpbHMucHJvdG8SCHByb3RvYnVmGhlJbmVsaWdpYmls",
-            "aXR5UmVhc29uLnByb3RvIrYVCg9Db250cmFjdERldGFpbHMSFwoKbWFya2V0",
+            "aXR5UmVhc29uLnByb3RvIvIWCg9Db250cmFjdERldGFpbHMSFwoKbWFya2V0",
             "TmFtZRgBIAEoCUgAiAEBEhQKB21pblRpY2sYAiABKAlIAYgBARIXCgpvcmRl",
             "clR5cGVzGAMgASgJSAKIAQESGwoOdmFsaWRFeGNoYW5nZXMYBCABKAlIA4gB",
             "ARIbCg5wcmljZU1hZ25pZmllchgFIAEoBUgEiAEBEhcKCnVuZGVyQ29uSWQY",
@@ -63,35 +63,40 @@ namespace IBApi.protobuf {
             "cHRpb25UeXBlGDcgASgJSDWIAQESHgoRbmV4dE9wdGlvblBhcnRpYWwYOCAB",
             "KAhINogBARIWCglib25kTm90ZXMYOSABKAlIN4gBARI+ChdpbmVsaWdpYmls",
             "aXR5UmVhc29uTGlzdBg6IAMoCzIdLnByb3RvYnVmLkluZWxpZ2liaWxpdHlS",
-            "ZWFzb24aMAoOU2VjSWRMaXN0RW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVl",
-            "GAIgASgJOgI4AUINCgtfbWFya2V0TmFtZUIKCghfbWluVGlja0INCgtfb3Jk",
-            "ZXJUeXBlc0IRCg9fdmFsaWRFeGNoYW5nZXNCEQoPX3ByaWNlTWFnbmlmaWVy",
-            "Qg0KC191bmRlckNvbklkQgsKCV9sb25nTmFtZUIQCg5fY29udHJhY3RNb250",
-            "aEILCglfaW5kdXN0cnlCCwoJX2NhdGVnb3J5Qg4KDF9zdWJjYXRlZ29yeUIN",
-            "CgtfdGltZVpvbmVJZEIPCg1fdHJhZGluZ0hvdXJzQg4KDF9saXF1aWRIb3Vy",
-            "c0IJCgdfZXZSdWxlQg8KDV9ldk11bHRpcGxpZXJCCwoJX2FnZ0dyb3VwQg4K",
-            "DF91bmRlclN5bWJvbEIPCg1fdW5kZXJTZWNUeXBlQhAKDl9tYXJrZXRSdWxl",
-            "SWRzQhUKE19yZWFsRXhwaXJhdGlvbkRhdGVCDAoKX3N0b2NrVHlwZUIKCghf",
-            "bWluU2l6ZUIQCg5fc2l6ZUluY3JlbWVudEIZChdfc3VnZ2VzdGVkU2l6ZUlu",
-            "Y3JlbWVudEILCglfZnVuZE5hbWVCDQoLX2Z1bmRGYW1pbHlCCwoJX2Z1bmRU",
-            "eXBlQhAKDl9mdW5kRnJvbnRMb2FkQg8KDV9mdW5kQmFja0xvYWRCGwoZX2Z1",
-            "bmRCYWNrTG9hZFRpbWVJbnRlcnZhbEIUChJfZnVuZE1hbmFnZW1lbnRGZWVC",
-            "DQoLX2Z1bmRDbG9zZWRCHAoaX2Z1bmRDbG9zZWRGb3JOZXdJbnZlc3RvcnNC",
-            "GAoWX2Z1bmRDbG9zZWRGb3JOZXdNb25leUITChFfZnVuZE5vdGlmeUFtb3Vu",
-            "dEIdChtfZnVuZE1pbmltdW1Jbml0aWFsUHVyY2hhc2VCIAoeX2Z1bmRNaW5p",
-            "bXVtU3Vic2VxdWVudFB1cmNoYXNlQhQKEl9mdW5kQmx1ZVNreVN0YXRlc0IZ",
-            "ChdfZnVuZEJsdWVTa3lUZXJyaXRvcmllc0IiCiBfZnVuZERpc3RyaWJ1dGlv",
-            "blBvbGljeUluZGljYXRvckIQCg5fZnVuZEFzc2V0VHlwZUIICgZfY3VzaXBC",
-            "DAoKX2lzc3VlRGF0ZUIKCghfcmF0aW5nc0ILCglfYm9uZFR5cGVCCQoHX2Nv",
-            "dXBvbkINCgtfY291cG9uVHlwZUIOCgxfY29udmVydGlibGVCCwoJX2NhbGxh",
-            "YmxlQgsKCV9wdXR0YWJsZUINCgtfZGVzY0FwcGVuZEIRCg9fbmV4dE9wdGlv",
-            "bkRhdGVCEQoPX25leHRPcHRpb25UeXBlQhQKEl9uZXh0T3B0aW9uUGFydGlh",
-            "bEIMCgpfYm9uZE5vdGVzQj8KFmNvbS5pYi5jbGllbnQucHJvdG9idWZCFENv",
-            "bnRyYWN0RGV0YWlsc1Byb3RvqgIOSUJBcGkucHJvdG9idWZiBnByb3RvMw=="));
+            "ZWFzb24SGwoOZXZlbnRDb250cmFjdDEYOyABKAlIOIgBARImChlldmVudENv",
+            "bnRyYWN0RGVzY3JpcHRpb24xGDwgASgJSDmIAQESJgoZZXZlbnRDb250cmFj",
+            "dERlc2NyaXB0aW9uMhg9IAEoCUg6iAEBGjAKDlNlY0lkTGlzdEVudHJ5EgsK",
+            "A2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCDQoLX21hcmtldE5hbWVC",
+            "CgoIX21pblRpY2tCDQoLX29yZGVyVHlwZXNCEQoPX3ZhbGlkRXhjaGFuZ2Vz",
+            "QhEKD19wcmljZU1hZ25pZmllckINCgtfdW5kZXJDb25JZEILCglfbG9uZ05h",
+            "bWVCEAoOX2NvbnRyYWN0TW9udGhCCwoJX2luZHVzdHJ5QgsKCV9jYXRlZ29y",
+            "eUIOCgxfc3ViY2F0ZWdvcnlCDQoLX3RpbWVab25lSWRCDwoNX3RyYWRpbmdI",
+            "b3Vyc0IOCgxfbGlxdWlkSG91cnNCCQoHX2V2UnVsZUIPCg1fZXZNdWx0aXBs",
+            "aWVyQgsKCV9hZ2dHcm91cEIOCgxfdW5kZXJTeW1ib2xCDwoNX3VuZGVyU2Vj",
+            "VHlwZUIQCg5fbWFya2V0UnVsZUlkc0IVChNfcmVhbEV4cGlyYXRpb25EYXRl",
+            "QgwKCl9zdG9ja1R5cGVCCgoIX21pblNpemVCEAoOX3NpemVJbmNyZW1lbnRC",
+            "GQoXX3N1Z2dlc3RlZFNpemVJbmNyZW1lbnRCCwoJX2Z1bmROYW1lQg0KC19m",
+            "dW5kRmFtaWx5QgsKCV9mdW5kVHlwZUIQCg5fZnVuZEZyb250TG9hZEIPCg1f",
+            "ZnVuZEJhY2tMb2FkQhsKGV9mdW5kQmFja0xvYWRUaW1lSW50ZXJ2YWxCFAoS",
+            "X2Z1bmRNYW5hZ2VtZW50RmVlQg0KC19mdW5kQ2xvc2VkQhwKGl9mdW5kQ2xv",
+            "c2VkRm9yTmV3SW52ZXN0b3JzQhgKFl9mdW5kQ2xvc2VkRm9yTmV3TW9uZXlC",
+            "EwoRX2Z1bmROb3RpZnlBbW91bnRCHQobX2Z1bmRNaW5pbXVtSW5pdGlhbFB1",
+            "cmNoYXNlQiAKHl9mdW5kTWluaW11bVN1YnNlcXVlbnRQdXJjaGFzZUIUChJf",
+            "ZnVuZEJsdWVTa3lTdGF0ZXNCGQoXX2Z1bmRCbHVlU2t5VGVycml0b3JpZXNC",
+            "IgogX2Z1bmREaXN0cmlidXRpb25Qb2xpY3lJbmRpY2F0b3JCEAoOX2Z1bmRB",
+            "c3NldFR5cGVCCAoGX2N1c2lwQgwKCl9pc3N1ZURhdGVCCgoIX3JhdGluZ3NC",
+            "CwoJX2JvbmRUeXBlQgkKB19jb3Vwb25CDQoLX2NvdXBvblR5cGVCDgoMX2Nv",
+            "bnZlcnRpYmxlQgsKCV9jYWxsYWJsZUILCglfcHV0dGFibGVCDQoLX2Rlc2NB",
+            "cHBlbmRCEQoPX25leHRPcHRpb25EYXRlQhEKD19uZXh0T3B0aW9uVHlwZUIU",
+            "ChJfbmV4dE9wdGlvblBhcnRpYWxCDAoKX2JvbmROb3Rlc0IRCg9fZXZlbnRD",
+            "b250cmFjdDFCHAoaX2V2ZW50Q29udHJhY3REZXNjcmlwdGlvbjFCHAoaX2V2",
+            "ZW50Q29udHJhY3REZXNjcmlwdGlvbjJCPwoWY29tLmliLmNsaWVudC5wcm90",
+            "b2J1ZkIUQ29udHJhY3REZXRhaWxzUHJvdG+qAg5JQkFwaS5wcm90b2J1ZmIG",
+            "cHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::IBApi.protobuf.IneligibilityReasonReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::IBApi.protobuf.ContractDetails), global::IBApi.protobuf.ContractDetails.Parser, new[]{ "MarketName", "MinTick", "OrderTypes", "ValidExchanges", "PriceMagnifier", "UnderConId", "LongName", "ContractMonth", "Industry", "Category", "Subcategory", "TimeZoneId", "TradingHours", "LiquidHours", "EvRule", "EvMultiplier", "SecIdList", "AggGroup", "UnderSymbol", "UnderSecType", "MarketRuleIds", "RealExpirationDate", "StockType", "MinSize", "SizeIncrement", "SuggestedSizeIncrement", "FundName", "FundFamily", "FundType", "FundFrontLoad", "FundBackLoad", "FundBackLoadTimeInterval", "FundManagementFee", "FundClosed", "FundClosedForNewInvestors", "FundClosedForNewMoney", "FundNotifyAmount", "FundMinimumInitialPurchase", "FundMinimumSubsequentPurchase", "FundBlueSkyStates", "FundBlueSkyTerritories", "FundDistributionPolicyIndicator", "FundAssetType", "Cusip", "IssueDate", "Ratings", "BondType", "Coupon", "CouponType", "Convertible", "Callable", "Puttable", "DescAppend", "NextOptionDate", "NextOptionType", "NextOptionPartial", "BondNotes", "IneligibilityReasonList" }, new[]{ "MarketName", "MinTick", "OrderTypes", "ValidExchanges", "PriceMagnifier", "UnderConId", "LongName", "ContractMonth", "Industry", "Category", "Subcategory", "TimeZoneId", "TradingHours", "LiquidHours", "EvRule", "EvMultiplier", "AggGroup", "UnderSymbol", "UnderSecType", "MarketRuleIds", "RealExpirationDate", "StockType", "MinSize", "SizeIncrement", "SuggestedSizeIncrement", "FundName", "FundFamily", "FundType", "FundFrontLoad", "FundBackLoad", "FundBackLoadTimeInterval", "FundManagementFee", "FundClosed", "FundClosedForNewInvestors", "FundClosedForNewMoney", "FundNotifyAmount", "FundMinimumInitialPurchase", "FundMinimumSubsequentPurchase", "FundBlueSkyStates", "FundBlueSkyTerritories", "FundDistributionPolicyIndicator", "FundAssetType", "Cusip", "IssueDate", "Ratings", "BondType", "Coupon", "CouponType", "Convertible", "Callable", "Puttable", "DescAppend", "NextOptionDate", "NextOptionType", "NextOptionPartial", "BondNotes" }, null, null, new pbr::GeneratedClrTypeInfo[] { null, })
+            new pbr::GeneratedClrTypeInfo(typeof(global::IBApi.protobuf.ContractDetails), global::IBApi.protobuf.ContractDetails.Parser, new[]{ "MarketName", "MinTick", "OrderTypes", "ValidExchanges", "PriceMagnifier", "UnderConId", "LongName", "ContractMonth", "Industry", "Category", "Subcategory", "TimeZoneId", "TradingHours", "LiquidHours", "EvRule", "EvMultiplier", "SecIdList", "AggGroup", "UnderSymbol", "UnderSecType", "MarketRuleIds", "RealExpirationDate", "StockType", "MinSize", "SizeIncrement", "SuggestedSizeIncrement", "FundName", "FundFamily", "FundType", "FundFrontLoad", "FundBackLoad", "FundBackLoadTimeInterval", "FundManagementFee", "FundClosed", "FundClosedForNewInvestors", "FundClosedForNewMoney", "FundNotifyAmount", "FundMinimumInitialPurchase", "FundMinimumSubsequentPurchase", "FundBlueSkyStates", "FundBlueSkyTerritories", "FundDistributionPolicyIndicator", "FundAssetType", "Cusip", "IssueDate", "Ratings", "BondType", "Coupon", "CouponType", "Convertible", "Callable", "Puttable", "DescAppend", "NextOptionDate", "NextOptionType", "NextOptionPartial", "BondNotes", "IneligibilityReasonList", "EventContract1", "EventContractDescription1", "EventContractDescription2" }, new[]{ "MarketName", "MinTick", "OrderTypes", "ValidExchanges", "PriceMagnifier", "UnderConId", "LongName", "ContractMonth", "Industry", "Category", "Subcategory", "TimeZoneId", "TradingHours", "LiquidHours", "EvRule", "EvMultiplier", "AggGroup", "UnderSymbol", "UnderSecType", "MarketRuleIds", "RealExpirationDate", "StockType", "MinSize", "SizeIncrement", "SuggestedSizeIncrement", "FundName", "FundFamily", "FundType", "FundFrontLoad", "FundBackLoad", "FundBackLoadTimeInterval", "FundManagementFee", "FundClosed", "FundClosedForNewInvestors", "FundClosedForNewMoney", "FundNotifyAmount", "FundMinimumInitialPurchase", "FundMinimumSubsequentPurchase", "FundBlueSkyStates", "FundBlueSkyTerritories", "FundDistributionPolicyIndicator", "FundAssetType", "Cusip", "IssueDate", "Ratings", "BondType", "Coupon", "CouponType", "Convertible", "Callable", "Puttable", "DescAppend", "NextOptionDate", "NextOptionType", "NextOptionPartial", "BondNotes", "EventContract1", "EventContractDescription1", "EventContractDescription2" }, null, null, new pbr::GeneratedClrTypeInfo[] { null, })
           }));
     }
     #endregion
@@ -193,6 +198,9 @@ namespace IBApi.protobuf {
       nextOptionPartial_ = other.nextOptionPartial_;
       bondNotes_ = other.bondNotes_;
       ineligibilityReasonList_ = other.ineligibilityReasonList_.Clone();
+      eventContract1_ = other.eventContract1_;
+      eventContractDescription1_ = other.eventContractDescription1_;
+      eventContractDescription2_ = other.eventContractDescription2_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1698,6 +1706,87 @@ namespace IBApi.protobuf {
       get { return ineligibilityReasonList_; }
     }
 
+    /// <summary>Field number for the "eventContract1" field.</summary>
+    public const int EventContract1FieldNumber = 59;
+    private readonly static string EventContract1DefaultValue = "";
+
+    private string eventContract1_;
+    /// <summary>
+    /// event contract fields
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string EventContract1 {
+      get { return eventContract1_ ?? EventContract1DefaultValue; }
+      set {
+        eventContract1_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+    /// <summary>Gets whether the "eventContract1" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasEventContract1 {
+      get { return eventContract1_ != null; }
+    }
+    /// <summary>Clears the value of the "eventContract1" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearEventContract1() {
+      eventContract1_ = null;
+    }
+
+    /// <summary>Field number for the "eventContractDescription1" field.</summary>
+    public const int EventContractDescription1FieldNumber = 60;
+    private readonly static string EventContractDescription1DefaultValue = "";
+
+    private string eventContractDescription1_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string EventContractDescription1 {
+      get { return eventContractDescription1_ ?? EventContractDescription1DefaultValue; }
+      set {
+        eventContractDescription1_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+    /// <summary>Gets whether the "eventContractDescription1" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasEventContractDescription1 {
+      get { return eventContractDescription1_ != null; }
+    }
+    /// <summary>Clears the value of the "eventContractDescription1" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearEventContractDescription1() {
+      eventContractDescription1_ = null;
+    }
+
+    /// <summary>Field number for the "eventContractDescription2" field.</summary>
+    public const int EventContractDescription2FieldNumber = 61;
+    private readonly static string EventContractDescription2DefaultValue = "";
+
+    private string eventContractDescription2_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string EventContractDescription2 {
+      get { return eventContractDescription2_ ?? EventContractDescription2DefaultValue; }
+      set {
+        eventContractDescription2_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+    /// <summary>Gets whether the "eventContractDescription2" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasEventContractDescription2 {
+      get { return eventContractDescription2_ != null; }
+    }
+    /// <summary>Clears the value of the "eventContractDescription2" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearEventContractDescription2() {
+      eventContractDescription2_ = null;
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -1771,6 +1860,9 @@ namespace IBApi.protobuf {
       if (NextOptionPartial != other.NextOptionPartial) return false;
       if (BondNotes != other.BondNotes) return false;
       if(!ineligibilityReasonList_.Equals(other.ineligibilityReasonList_)) return false;
+      if (EventContract1 != other.EventContract1) return false;
+      if (EventContractDescription1 != other.EventContractDescription1) return false;
+      if (EventContractDescription2 != other.EventContractDescription2) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1836,6 +1928,9 @@ namespace IBApi.protobuf {
       if (HasNextOptionPartial) hash ^= NextOptionPartial.GetHashCode();
       if (HasBondNotes) hash ^= BondNotes.GetHashCode();
       hash ^= ineligibilityReasonList_.GetHashCode();
+      if (HasEventContract1) hash ^= EventContract1.GetHashCode();
+      if (HasEventContractDescription1) hash ^= EventContractDescription1.GetHashCode();
+      if (HasEventContractDescription2) hash ^= EventContractDescription2.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -2080,6 +2175,18 @@ namespace IBApi.protobuf {
         output.WriteString(BondNotes);
       }
       ineligibilityReasonList_.WriteTo(output, _repeated_ineligibilityReasonList_codec);
+      if (HasEventContract1) {
+        output.WriteRawTag(218, 3);
+        output.WriteString(EventContract1);
+      }
+      if (HasEventContractDescription1) {
+        output.WriteRawTag(226, 3);
+        output.WriteString(EventContractDescription1);
+      }
+      if (HasEventContractDescription2) {
+        output.WriteRawTag(234, 3);
+        output.WriteString(EventContractDescription2);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -2316,6 +2423,18 @@ namespace IBApi.protobuf {
         output.WriteString(BondNotes);
       }
       ineligibilityReasonList_.WriteTo(ref output, _repeated_ineligibilityReasonList_codec);
+      if (HasEventContract1) {
+        output.WriteRawTag(218, 3);
+        output.WriteString(EventContract1);
+      }
+      if (HasEventContractDescription1) {
+        output.WriteRawTag(226, 3);
+        output.WriteString(EventContractDescription1);
+      }
+      if (HasEventContractDescription2) {
+        output.WriteRawTag(234, 3);
+        output.WriteString(EventContractDescription2);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -2496,6 +2615,15 @@ namespace IBApi.protobuf {
         size += 2 + pb::CodedOutputStream.ComputeStringSize(BondNotes);
       }
       size += ineligibilityReasonList_.CalculateSize(_repeated_ineligibilityReasonList_codec);
+      if (HasEventContract1) {
+        size += 2 + pb::CodedOutputStream.ComputeStringSize(EventContract1);
+      }
+      if (HasEventContractDescription1) {
+        size += 2 + pb::CodedOutputStream.ComputeStringSize(EventContractDescription1);
+      }
+      if (HasEventContractDescription2) {
+        size += 2 + pb::CodedOutputStream.ComputeStringSize(EventContractDescription2);
+      }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -2678,6 +2806,15 @@ namespace IBApi.protobuf {
         BondNotes = other.BondNotes;
       }
       ineligibilityReasonList_.Add(other.ineligibilityReasonList_);
+      if (other.HasEventContract1) {
+        EventContract1 = other.EventContract1;
+      }
+      if (other.HasEventContractDescription1) {
+        EventContractDescription1 = other.EventContractDescription1;
+      }
+      if (other.HasEventContractDescription2) {
+        EventContractDescription2 = other.EventContractDescription2;
+      }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -2929,6 +3066,18 @@ namespace IBApi.protobuf {
             ineligibilityReasonList_.AddEntriesFrom(input, _repeated_ineligibilityReasonList_codec);
             break;
           }
+          case 474: {
+            EventContract1 = input.ReadString();
+            break;
+          }
+          case 482: {
+            EventContractDescription1 = input.ReadString();
+            break;
+          }
+          case 490: {
+            EventContractDescription2 = input.ReadString();
+            break;
+          }
         }
       }
     #endif
@@ -3178,6 +3327,18 @@ namespace IBApi.protobuf {
           }
           case 466: {
             ineligibilityReasonList_.AddEntriesFrom(ref input, _repeated_ineligibilityReasonList_codec);
+            break;
+          }
+          case 474: {
+            EventContract1 = input.ReadString();
+            break;
+          }
+          case 482: {
+            EventContractDescription1 = input.ReadString();
+            break;
+          }
+          case 490: {
+            EventContractDescription2 = input.ReadString();
             break;
           }
         }

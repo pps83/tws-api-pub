@@ -52,9 +52,9 @@ public class Testbed {
 		//tickByTickOperations(wrapper.getClient());
 		//tickDataOperations(wrapper.getClient());
 		//tickOptionComputations(wrapper.getClient());
-		optionsOperations(wrapper.getClient());
+		//optionsOperations(wrapper.getClient());
 		//orderOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
-		//contractOperations(wrapper.getClient());
+		contractOperations(wrapper.getClient());
 		//hedgeSample(wrapper.getClient(), wrapper.getCurrentOrderId());
 		//testAlgoSamples(wrapper.getClient(), wrapper.getCurrentOrderId());
 		//bracketSample(wrapper.getClient(), wrapper.getCurrentOrderId());
@@ -79,7 +79,7 @@ public class Testbed {
 		//realTimeBars(wrapper.getClient());    
 		//wshCalendarOperations(wrapper.getClient());
 		//miscellaneous(wrapper.getClient());
-		linkingOperations(wrapper.getClient());
+		//linkingOperations(wrapper.getClient());
 
 		Thread.sleep(100000);
 		m_client.eDisconnect();
@@ -635,6 +635,7 @@ public class Testbed {
 		client.reqContractDetails(219, ContractSamples.USStock());
 		client.reqContractDetails(220, ContractSamples.OptForecastx());
 		client.reqContractDetails(221, ContractSamples.OptForecastxZeroStrike());
+		client.reqContractDetails(222, ContractSamples.OptForecastxByConId());
 		//! [reqcontractdetails]
 
 		//! [reqmatchingsymbols]

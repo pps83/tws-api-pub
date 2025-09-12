@@ -157,6 +157,9 @@ Public Sub UpdateContractDetails(ByVal reqId As Long, ByVal ContractDetails As T
             ineligibilityReasons = ineligibilityReasons & "[id: " & ineligibilityReason.id & ", description: " & ineligibilityReason.Description & "];"
         Next
         .Cells(56).value = ineligibilityReasons
+        .Cells(57).value = ContractDetails.eventContract1
+        .Cells(58).value = ContractDetails.eventContractDescription1
+        .Cells(59).value = ContractDetails.eventContractDescription2
         
     End With
     
@@ -225,6 +228,9 @@ Private Sub InitialiseSheet(sheet As Worksheet)
     sheet.Cells(2, 54).value = "Fund Distribution Policy Indicator"
     sheet.Cells(2, 55).value = "Fund Asset Type"
     sheet.Cells(2, 56).value = "Ineligibility Reasons"
+    sheet.Cells(2, 57).value = "Event Contract 1"
+    sheet.Cells(2, 58).value = "Event Contract Description 1"
+    sheet.Cells(2, 59).value = "Event Contract Description 2"
 End Sub
 
 

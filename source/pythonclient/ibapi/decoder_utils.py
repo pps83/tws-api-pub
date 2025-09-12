@@ -530,6 +530,10 @@ def decodeContractDetails(contractProto: ContractProto, contractDetailsProto: Co
     ineligibilityReasonList = decodeIneligibilityReasonList(contractDetailsProto)
     if ineligibilityReasonList is not None and ineligibilityReasonList: contractDetails.ineligibilityReasonList = ineligibilityReasonList
 
+    if contractDetailsProto.HasField('eventContract1'): contractDetails.eventContract1 = contractDetailsProto.eventContract1
+    if contractDetailsProto.HasField('eventContractDescription1'): contractDetails.eventContractDescription1 = contractDetailsProto.eventContractDescription1
+    if contractDetailsProto.HasField('eventContractDescription2'): contractDetails.eventContractDescription2 = contractDetailsProto.eventContractDescription2
+
     return contractDetails
 
 @staticmethod

@@ -64,6 +64,7 @@ public:
 	static Contract Fund();
 	static Contract OptForecastx();
 	static Contract OptForecastxZeroStrike();
+	static Contract OptForecastxByConId();
 };
 
 #endif

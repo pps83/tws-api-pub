@@ -623,6 +623,21 @@ namespace IBApi
          */
         public List<IneligibilityReason> IneligibilityReasonList { get; set; }
 
+        /**
+         * @brief EventContract1
+         */
+        public string EventContract1 { get; set; }
+
+        /**
+         * @brief EventContractDescription1
+         */
+        public string EventContractDescription1 { get; set; }
+
+        /**
+         * @brief EventContractDescription2
+         */
+        public string EventContractDescription2 { get; set; }
+
         public ContractDetails()
         {
             Contract = new Contract();

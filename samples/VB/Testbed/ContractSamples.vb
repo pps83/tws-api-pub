@@ -744,6 +744,16 @@ Namespace Samples
             '! [optforecastxcontract]
             Return contract
         End Function
+
+        Public Shared Function OptForecastxByConId() As Contract
+            '! [optforecastxbyconid]
+            Dim contract As Contract = New Contract()
+            contract.ConId = 789013783
+            contract.Exchange = "FORECASTX"
+            '! [optforecastxbyconid]
+            Return contract
+        End Function
+
     End Class
 
 End Namespace

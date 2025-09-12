@@ -137,6 +137,10 @@ public class EDecoderUtils {
         
         List<IneligibilityReason> ineligibilityReasonList = decodeIneligibilityReasonList(contractDetailsProto);
         if (ineligibilityReasonList != null && !ineligibilityReasonList.isEmpty()) contractDetails.ineligibilityReasonList(ineligibilityReasonList);
+        
+        if (contractDetailsProto.hasEventContract1()) contractDetails.eventContract1(contractDetailsProto.getEventContract1());
+        if (contractDetailsProto.hasEventContractDescription1()) contractDetails.eventContractDescription1(contractDetailsProto.getEventContractDescription1());
+        if (contractDetailsProto.hasEventContractDescription2()) contractDetails.eventContractDescription2(contractDetailsProto.getEventContractDescription2());
 
         return contractDetails;
     }

@@ -586,6 +586,33 @@ namespace TWSLib
             get { return data != null ? data.IneligibilityReasonList != null ? new ComList<ComIneligibilityReason, IneligibilityReason>(data.IneligibilityReasonList) : null : null; }
         }
 
+        /**
+        * @brief EventContract1
+        */
+        string EventContract1
+        {
+            get { return data != null ? data.EventContract1 : default(string); }
+            set { if (data != null) data.EventContract1 = value; }
+        }
+
+        /**
+        * @brief EventContractDescription1
+        */
+        string EventContractDescription1
+        {
+            get { return data != null ? data.EventContractDescription1 : default(string); }
+            set { if (data != null) data.EventContractDescription1 = value; }
+        }
+
+        /**
+        * @brief EventContractDescription2
+        */
+        string EventContractDescription2
+        {
+            get { return data != null ? data.EventContractDescription2 : default(string); }
+            set { if (data != null) data.EventContractDescription2 = value; }
+        }
+
         string TWSLib.IContractDetails.marketName
         {
             get { return MarketName; }
@@ -889,6 +916,21 @@ namespace TWSLib
         object TWSLib.IContractDetails.ineligibilityReasonList
         {
             get { return new TWSLib.ComIneligibilityReasonList(IneligibilityReasonList); }
+        }
+
+        string TWSLib.IContractDetails.eventContract1
+        {
+            get { return EventContract1; }
+        }
+
+        string TWSLib.IContractDetails.eventContractDescription1
+        {
+            get { return EventContractDescription1; }
+        }
+
+        string TWSLib.IContractDetails.eventContractDescription2
+        {
+            get { return EventContractDescription2; }
         }
 
         public static explicit operator ComContractDetails(ContractDetails cd)

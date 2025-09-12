@@ -990,6 +990,69 @@ java.lang.String defaultValue);
      */
     com.ib.client.protobuf.IneligibilityReasonProto.IneligibilityReasonOrBuilder getIneligibilityReasonListOrBuilder(
         int index);
+
+    /**
+     * <pre>
+     * event contract fields
+     * </pre>
+     *
+     * <code>optional string eventContract1 = 59;</code>
+     * @return Whether the eventContract1 field is set.
+     */
+    boolean hasEventContract1();
+    /**
+     * <pre>
+     * event contract fields
+     * </pre>
+     *
+     * <code>optional string eventContract1 = 59;</code>
+     * @return The eventContract1.
+     */
+    java.lang.String getEventContract1();
+    /**
+     * <pre>
+     * event contract fields
+     * </pre>
+     *
+     * <code>optional string eventContract1 = 59;</code>
+     * @return The bytes for eventContract1.
+     */
+    com.google.protobuf.ByteString
+        getEventContract1Bytes();
+
+    /**
+     * <code>optional string eventContractDescription1 = 60;</code>
+     * @return Whether the eventContractDescription1 field is set.
+     */
+    boolean hasEventContractDescription1();
+    /**
+     * <code>optional string eventContractDescription1 = 60;</code>
+     * @return The eventContractDescription1.
+     */
+    java.lang.String getEventContractDescription1();
+    /**
+     * <code>optional string eventContractDescription1 = 60;</code>
+     * @return The bytes for eventContractDescription1.
+     */
+    com.google.protobuf.ByteString
+        getEventContractDescription1Bytes();
+
+    /**
+     * <code>optional string eventContractDescription2 = 61;</code>
+     * @return Whether the eventContractDescription2 field is set.
+     */
+    boolean hasEventContractDescription2();
+    /**
+     * <code>optional string eventContractDescription2 = 61;</code>
+     * @return The eventContractDescription2.
+     */
+    java.lang.String getEventContractDescription2();
+    /**
+     * <code>optional string eventContractDescription2 = 61;</code>
+     * @return The bytes for eventContractDescription2.
+     */
+    com.google.protobuf.ByteString
+        getEventContractDescription2Bytes();
   }
   /**
    * Protobuf type {@code protobuf.ContractDetails}
@@ -1058,6 +1121,9 @@ java.lang.String defaultValue);
       nextOptionType_ = "";
       bondNotes_ = "";
       ineligibilityReasonList_ = java.util.Collections.emptyList();
+      eventContract1_ = "";
+      eventContractDescription1_ = "";
+      eventContractDescription2_ = "";
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -3527,6 +3593,159 @@ java.lang.String defaultValue) {
       return ineligibilityReasonList_.get(index);
     }
 
+    public static final int EVENTCONTRACT1_FIELD_NUMBER = 59;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object eventContract1_ = "";
+    /**
+     * <pre>
+     * event contract fields
+     * </pre>
+     *
+     * <code>optional string eventContract1 = 59;</code>
+     * @return Whether the eventContract1 field is set.
+     */
+    @java.lang.Override
+    public boolean hasEventContract1() {
+      return ((bitField1_ & 0x01000000) != 0);
+    }
+    /**
+     * <pre>
+     * event contract fields
+     * </pre>
+     *
+     * <code>optional string eventContract1 = 59;</code>
+     * @return The eventContract1.
+     */
+    @java.lang.Override
+    public java.lang.String getEventContract1() {
+      java.lang.Object ref = eventContract1_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        eventContract1_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * event contract fields
+     * </pre>
+     *
+     * <code>optional string eventContract1 = 59;</code>
+     * @return The bytes for eventContract1.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getEventContract1Bytes() {
+      java.lang.Object ref = eventContract1_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        eventContract1_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int EVENTCONTRACTDESCRIPTION1_FIELD_NUMBER = 60;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object eventContractDescription1_ = "";
+    /**
+     * <code>optional string eventContractDescription1 = 60;</code>
+     * @return Whether the eventContractDescription1 field is set.
+     */
+    @java.lang.Override
+    public boolean hasEventContractDescription1() {
+      return ((bitField1_ & 0x02000000) != 0);
+    }
+    /**
+     * <code>optional string eventContractDescription1 = 60;</code>
+     * @return The eventContractDescription1.
+     */
+    @java.lang.Override
+    public java.lang.String getEventContractDescription1() {
+      java.lang.Object ref = eventContractDescription1_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        eventContractDescription1_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>optional string eventContractDescription1 = 60;</code>
+     * @return The bytes for eventContractDescription1.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getEventContractDescription1Bytes() {
+      java.lang.Object ref = eventContractDescription1_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        eventContractDescription1_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int EVENTCONTRACTDESCRIPTION2_FIELD_NUMBER = 61;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object eventContractDescription2_ = "";
+    /**
+     * <code>optional string eventContractDescription2 = 61;</code>
+     * @return Whether the eventContractDescription2 field is set.
+     */
+    @java.lang.Override
+    public boolean hasEventContractDescription2() {
+      return ((bitField1_ & 0x04000000) != 0);
+    }
+    /**
+     * <code>optional string eventContractDescription2 = 61;</code>
+     * @return The eventContractDescription2.
+     */
+    @java.lang.Override
+    public java.lang.String getEventContractDescription2() {
+      java.lang.Object ref = eventContractDescription2_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        eventContractDescription2_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>optional string eventContractDescription2 = 61;</code>
+     * @return The bytes for eventContractDescription2.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getEventContractDescription2Bytes() {
+      java.lang.Object ref = eventContractDescription2_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        eventContractDescription2_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -3717,6 +3936,15 @@ java.lang.String defaultValue) {
       }
       for (int i = 0; i < ineligibilityReasonList_.size(); i++) {
         output.writeMessage(58, ineligibilityReasonList_.get(i));
+      }
+      if (((bitField1_ & 0x01000000) != 0)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 59, eventContract1_);
+      }
+      if (((bitField1_ & 0x02000000) != 0)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 60, eventContractDescription1_);
+      }
+      if (((bitField1_ & 0x04000000) != 0)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 61, eventContractDescription2_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -3920,6 +4148,15 @@ java.lang.String defaultValue) {
       for (int i = 0; i < ineligibilityReasonList_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(58, ineligibilityReasonList_.get(i));
+      }
+      if (((bitField1_ & 0x01000000) != 0)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(59, eventContract1_);
+      }
+      if (((bitField1_ & 0x02000000) != 0)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(60, eventContractDescription1_);
+      }
+      if (((bitField1_ & 0x04000000) != 0)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(61, eventContractDescription2_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -4222,6 +4459,21 @@ java.lang.String defaultValue) {
       }
       if (!getIneligibilityReasonListList()
           .equals(other.getIneligibilityReasonListList())) return false;
+      if (hasEventContract1() != other.hasEventContract1()) return false;
+      if (hasEventContract1()) {
+        if (!getEventContract1()
+            .equals(other.getEventContract1())) return false;
+      }
+      if (hasEventContractDescription1() != other.hasEventContractDescription1()) return false;
+      if (hasEventContractDescription1()) {
+        if (!getEventContractDescription1()
+            .equals(other.getEventContractDescription1())) return false;
+      }
+      if (hasEventContractDescription2() != other.hasEventContractDescription2()) return false;
+      if (hasEventContractDescription2()) {
+        if (!getEventContractDescription2()
+            .equals(other.getEventContractDescription2())) return false;
+      }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -4474,6 +4726,18 @@ java.lang.String defaultValue) {
         hash = (37 * hash) + INELIGIBILITYREASONLIST_FIELD_NUMBER;
         hash = (53 * hash) + getIneligibilityReasonListList().hashCode();
       }
+      if (hasEventContract1()) {
+        hash = (37 * hash) + EVENTCONTRACT1_FIELD_NUMBER;
+        hash = (53 * hash) + getEventContract1().hashCode();
+      }
+      if (hasEventContractDescription1()) {
+        hash = (37 * hash) + EVENTCONTRACTDESCRIPTION1_FIELD_NUMBER;
+        hash = (53 * hash) + getEventContractDescription1().hashCode();
+      }
+      if (hasEventContractDescription2()) {
+        hash = (37 * hash) + EVENTCONTRACTDESCRIPTION2_FIELD_NUMBER;
+        hash = (53 * hash) + getEventContractDescription2().hashCode();
+      }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -4692,6 +4956,9 @@ java.lang.String defaultValue) {
           ineligibilityReasonListBuilder_.clear();
         }
         bitField1_ = (bitField1_ & ~0x02000000);
+        eventContract1_ = "";
+        eventContractDescription1_ = "";
+        eventContractDescription2_ = "";
         return this;
       }
 
@@ -4974,6 +5241,18 @@ java.lang.String defaultValue) {
         if (((from_bitField1_ & 0x01000000) != 0)) {
           result.bondNotes_ = bondNotes_;
           to_bitField1_ |= 0x00800000;
+        }
+        if (((from_bitField1_ & 0x04000000) != 0)) {
+          result.eventContract1_ = eventContract1_;
+          to_bitField1_ |= 0x01000000;
+        }
+        if (((from_bitField1_ & 0x08000000) != 0)) {
+          result.eventContractDescription1_ = eventContractDescription1_;
+          to_bitField1_ |= 0x02000000;
+        }
+        if (((from_bitField1_ & 0x10000000) != 0)) {
+          result.eventContractDescription2_ = eventContractDescription2_;
+          to_bitField1_ |= 0x04000000;
         }
         result.bitField0_ |= to_bitField0_;
         result.bitField1_ |= to_bitField1_;
@@ -5275,6 +5554,21 @@ java.lang.String defaultValue) {
               ineligibilityReasonListBuilder_.addAllMessages(other.ineligibilityReasonList_);
             }
           }
+        }
+        if (other.hasEventContract1()) {
+          eventContract1_ = other.eventContract1_;
+          bitField1_ |= 0x04000000;
+          onChanged();
+        }
+        if (other.hasEventContractDescription1()) {
+          eventContractDescription1_ = other.eventContractDescription1_;
+          bitField1_ |= 0x08000000;
+          onChanged();
+        }
+        if (other.hasEventContractDescription2()) {
+          eventContractDescription2_ = other.eventContractDescription2_;
+          bitField1_ |= 0x10000000;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -5604,6 +5898,21 @@ java.lang.String defaultValue) {
                 }
                 break;
               } // case 466
+              case 474: {
+                eventContract1_ = input.readStringRequireUtf8();
+                bitField1_ |= 0x04000000;
+                break;
+              } // case 474
+              case 482: {
+                eventContractDescription1_ = input.readStringRequireUtf8();
+                bitField1_ |= 0x08000000;
+                break;
+              } // case 482
+              case 490: {
+                eventContractDescription2_ = input.readStringRequireUtf8();
+                bitField1_ |= 0x10000000;
+                break;
+              } // case 490
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -9993,6 +10302,267 @@ java.lang.String defaultValue) {
         return ineligibilityReasonListBuilder_;
       }
 
+      private java.lang.Object eventContract1_ = "";
+      /**
+       * <pre>
+       * event contract fields
+       * </pre>
+       *
+       * <code>optional string eventContract1 = 59;</code>
+       * @return Whether the eventContract1 field is set.
+       */
+      public boolean hasEventContract1() {
+        return ((bitField1_ & 0x04000000) != 0);
+      }
+      /**
+       * <pre>
+       * event contract fields
+       * </pre>
+       *
+       * <code>optional string eventContract1 = 59;</code>
+       * @return The eventContract1.
+       */
+      public java.lang.String getEventContract1() {
+        java.lang.Object ref = eventContract1_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          eventContract1_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * event contract fields
+       * </pre>
+       *
+       * <code>optional string eventContract1 = 59;</code>
+       * @return The bytes for eventContract1.
+       */
+      public com.google.protobuf.ByteString
+          getEventContract1Bytes() {
+        java.lang.Object ref = eventContract1_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          eventContract1_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * event contract fields
+       * </pre>
+       *
+       * <code>optional string eventContract1 = 59;</code>
+       * @param value The eventContract1 to set.
+       * @return This builder for chaining.
+       */
+      public Builder setEventContract1(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        eventContract1_ = value;
+        bitField1_ |= 0x04000000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * event contract fields
+       * </pre>
+       *
+       * <code>optional string eventContract1 = 59;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearEventContract1() {
+        eventContract1_ = getDefaultInstance().getEventContract1();
+        bitField1_ = (bitField1_ & ~0x04000000);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * event contract fields
+       * </pre>
+       *
+       * <code>optional string eventContract1 = 59;</code>
+       * @param value The bytes for eventContract1 to set.
+       * @return This builder for chaining.
+       */
+      public Builder setEventContract1Bytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        eventContract1_ = value;
+        bitField1_ |= 0x04000000;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object eventContractDescription1_ = "";
+      /**
+       * <code>optional string eventContractDescription1 = 60;</code>
+       * @return Whether the eventContractDescription1 field is set.
+       */
+      public boolean hasEventContractDescription1() {
+        return ((bitField1_ & 0x08000000) != 0);
+      }
+      /**
+       * <code>optional string eventContractDescription1 = 60;</code>
+       * @return The eventContractDescription1.
+       */
+      public java.lang.String getEventContractDescription1() {
+        java.lang.Object ref = eventContractDescription1_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          eventContractDescription1_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string eventContractDescription1 = 60;</code>
+       * @return The bytes for eventContractDescription1.
+       */
+      public com.google.protobuf.ByteString
+          getEventContractDescription1Bytes() {
+        java.lang.Object ref = eventContractDescription1_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          eventContractDescription1_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string eventContractDescription1 = 60;</code>
+       * @param value The eventContractDescription1 to set.
+       * @return This builder for chaining.
+       */
+      public Builder setEventContractDescription1(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        eventContractDescription1_ = value;
+        bitField1_ |= 0x08000000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string eventContractDescription1 = 60;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearEventContractDescription1() {
+        eventContractDescription1_ = getDefaultInstance().getEventContractDescription1();
+        bitField1_ = (bitField1_ & ~0x08000000);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string eventContractDescription1 = 60;</code>
+       * @param value The bytes for eventContractDescription1 to set.
+       * @return This builder for chaining.
+       */
+      public Builder setEventContractDescription1Bytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        eventContractDescription1_ = value;
+        bitField1_ |= 0x08000000;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object eventContractDescription2_ = "";
+      /**
+       * <code>optional string eventContractDescription2 = 61;</code>
+       * @return Whether the eventContractDescription2 field is set.
+       */
+      public boolean hasEventContractDescription2() {
+        return ((bitField1_ & 0x10000000) != 0);
+      }
+      /**
+       * <code>optional string eventContractDescription2 = 61;</code>
+       * @return The eventContractDescription2.
+       */
+      public java.lang.String getEventContractDescription2() {
+        java.lang.Object ref = eventContractDescription2_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          eventContractDescription2_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string eventContractDescription2 = 61;</code>
+       * @return The bytes for eventContractDescription2.
+       */
+      public com.google.protobuf.ByteString
+          getEventContractDescription2Bytes() {
+        java.lang.Object ref = eventContractDescription2_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          eventContractDescription2_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string eventContractDescription2 = 61;</code>
+       * @param value The eventContractDescription2 to set.
+       * @return This builder for chaining.
+       */
+      public Builder setEventContractDescription2(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        eventContractDescription2_ = value;
+        bitField1_ |= 0x10000000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string eventContractDescription2 = 61;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearEventContractDescription2() {
+        eventContractDescription2_ = getDefaultInstance().getEventContractDescription2();
+        bitField1_ = (bitField1_ & ~0x10000000);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string eventContractDescription2 = 61;</code>
+       * @param value The bytes for eventContractDescription2 to set.
+       * @return This builder for chaining.
+       */
+      public Builder setEventContractDescription2Bytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        eventContractDescription2_ = value;
+        bitField1_ |= 0x10000000;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:protobuf.ContractDetails)
     }
 
@@ -10064,7 +10634,7 @@ java.lang.String defaultValue) {
   static {
     java.lang.String[] descriptorData = {
       "\n\025ContractDetails.proto\022\010protobuf\032\031Ineli" +
-      "gibilityReason.proto\"\266\025\n\017ContractDetails" +
+      "gibilityReason.proto\"\362\026\n\017ContractDetails" +
       "\022\027\n\nmarketName\030\001 \001(\tH\000\210\001\001\022\024\n\007minTick\030\002 \001" +
       "(\tH\001\210\001\001\022\027\n\norderTypes\030\003 \001(\tH\002\210\001\001\022\033\n\016vali" +
       "dExchanges\030\004 \001(\tH\003\210\001\001\022\033\n\016priceMagnifier\030" +
@@ -10107,34 +10677,39 @@ java.lang.String defaultValue) {
       "\022\036\n\021nextOptionPartial\0308 \001(\010H6\210\001\001\022\026\n\tbond" +
       "Notes\0309 \001(\tH7\210\001\001\022>\n\027ineligibilityReasonL" +
       "ist\030: \003(\0132\035.protobuf.IneligibilityReason" +
-      "\0320\n\016SecIdListEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value" +
-      "\030\002 \001(\t:\0028\001B\r\n\013_marketNameB\n\n\010_minTickB\r\n" +
-      "\013_orderTypesB\021\n\017_validExchangesB\021\n\017_pric" +
-      "eMagnifierB\r\n\013_underConIdB\013\n\t_longNameB\020" +
-      "\n\016_contractMonthB\013\n\t_industryB\013\n\t_catego" +
-      "ryB\016\n\014_subcategoryB\r\n\013_timeZoneIdB\017\n\r_tr" +
-      "adingHoursB\016\n\014_liquidHoursB\t\n\007_evRuleB\017\n" +
-      "\r_evMultiplierB\013\n\t_aggGroupB\016\n\014_underSym" +
-      "bolB\017\n\r_underSecTypeB\020\n\016_marketRuleIdsB\025" +
-      "\n\023_realExpirationDateB\014\n\n_stockTypeB\n\n\010_" +
-      "minSizeB\020\n\016_sizeIncrementB\031\n\027_suggestedS" +
-      "izeIncrementB\013\n\t_fundNameB\r\n\013_fundFamily" +
-      "B\013\n\t_fundTypeB\020\n\016_fundFrontLoadB\017\n\r_fund" +
-      "BackLoadB\033\n\031_fundBackLoadTimeIntervalB\024\n" +
-      "\022_fundManagementFeeB\r\n\013_fundClosedB\034\n\032_f" +
-      "undClosedForNewInvestorsB\030\n\026_fundClosedF" +
-      "orNewMoneyB\023\n\021_fundNotifyAmountB\035\n\033_fund" +
-      "MinimumInitialPurchaseB \n\036_fundMinimumSu" +
-      "bsequentPurchaseB\024\n\022_fundBlueSkyStatesB\031" +
-      "\n\027_fundBlueSkyTerritoriesB\"\n _fundDistri" +
-      "butionPolicyIndicatorB\020\n\016_fundAssetTypeB" +
-      "\010\n\006_cusipB\014\n\n_issueDateB\n\n\010_ratingsB\013\n\t_" +
-      "bondTypeB\t\n\007_couponB\r\n\013_couponTypeB\016\n\014_c" +
-      "onvertibleB\013\n\t_callableB\013\n\t_puttableB\r\n\013" +
-      "_descAppendB\021\n\017_nextOptionDateB\021\n\017_nextO" +
-      "ptionTypeB\024\n\022_nextOptionPartialB\014\n\n_bond" +
-      "NotesB?\n\026com.ib.client.protobufB\024Contrac" +
-      "tDetailsProto\252\002\016IBApi.protobufb\006proto3"
+      "\022\033\n\016eventContract1\030; \001(\tH8\210\001\001\022&\n\031eventCo" +
+      "ntractDescription1\030< \001(\tH9\210\001\001\022&\n\031eventCo" +
+      "ntractDescription2\030= \001(\tH:\210\001\001\0320\n\016SecIdLi" +
+      "stEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001B" +
+      "\r\n\013_marketNameB\n\n\010_minTickB\r\n\013_orderType" +
+      "sB\021\n\017_validExchangesB\021\n\017_priceMagnifierB" +
+      "\r\n\013_underConIdB\013\n\t_longNameB\020\n\016_contract" +
+      "MonthB\013\n\t_industryB\013\n\t_categoryB\016\n\014_subc" +
+      "ategoryB\r\n\013_timeZoneIdB\017\n\r_tradingHoursB" +
+      "\016\n\014_liquidHoursB\t\n\007_evRuleB\017\n\r_evMultipl" +
+      "ierB\013\n\t_aggGroupB\016\n\014_underSymbolB\017\n\r_und" +
+      "erSecTypeB\020\n\016_marketRuleIdsB\025\n\023_realExpi" +
+      "rationDateB\014\n\n_stockTypeB\n\n\010_minSizeB\020\n\016" +
+      "_sizeIncrementB\031\n\027_suggestedSizeIncremen" +
+      "tB\013\n\t_fundNameB\r\n\013_fundFamilyB\013\n\t_fundTy" +
+      "peB\020\n\016_fundFrontLoadB\017\n\r_fundBackLoadB\033\n" +
+      "\031_fundBackLoadTimeIntervalB\024\n\022_fundManag" +
+      "ementFeeB\r\n\013_fundClosedB\034\n\032_fundClosedFo" +
+      "rNewInvestorsB\030\n\026_fundClosedForNewMoneyB" +
+      "\023\n\021_fundNotifyAmountB\035\n\033_fundMinimumInit" +
+      "ialPurchaseB \n\036_fundMinimumSubsequentPur" +
+      "chaseB\024\n\022_fundBlueSkyStatesB\031\n\027_fundBlue" +
+      "SkyTerritoriesB\"\n _fundDistributionPolic" +
+      "yIndicatorB\020\n\016_fundAssetTypeB\010\n\006_cusipB\014" +
+      "\n\n_issueDateB\n\n\010_ratingsB\013\n\t_bondTypeB\t\n" +
+      "\007_couponB\r\n\013_couponTypeB\016\n\014_convertibleB" +
+      "\013\n\t_callableB\013\n\t_puttableB\r\n\013_descAppend" +
+      "B\021\n\017_nextOptionDateB\021\n\017_nextOptionTypeB\024" +
+      "\n\022_nextOptionPartialB\014\n\n_bondNotesB\021\n\017_e" +
+      "ventContract1B\034\n\032_eventContractDescripti" +
+      "on1B\034\n\032_eventContractDescription2B?\n\026com" +
+      ".ib.client.protobufB\024ContractDetailsProt" +
+      "o\252\002\016IBApi.protobufb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -10146,7 +10721,7 @@ java.lang.String defaultValue) {
     internal_static_protobuf_ContractDetails_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_protobuf_ContractDetails_descriptor,
-        new java.lang.String[] { "MarketName", "MinTick", "OrderTypes", "ValidExchanges", "PriceMagnifier", "UnderConId", "LongName", "ContractMonth", "Industry", "Category", "Subcategory", "TimeZoneId", "TradingHours", "LiquidHours", "EvRule", "EvMultiplier", "SecIdList", "AggGroup", "UnderSymbol", "UnderSecType", "MarketRuleIds", "RealExpirationDate", "StockType", "MinSize", "SizeIncrement", "SuggestedSizeIncrement", "FundName", "FundFamily", "FundType", "FundFrontLoad", "FundBackLoad", "FundBackLoadTimeInterval", "FundManagementFee", "FundClosed", "FundClosedForNewInvestors", "FundClosedForNewMoney", "FundNotifyAmount", "FundMinimumInitialPurchase", "FundMinimumSubsequentPurchase", "FundBlueSkyStates", "FundBlueSkyTerritories", "FundDistributionPolicyIndicator", "FundAssetType", "Cusip", "IssueDate", "Ratings", "BondType", "Coupon", "CouponType", "Convertible", "Callable", "Puttable", "DescAppend", "NextOptionDate", "NextOptionType", "NextOptionPartial", "BondNotes", "IneligibilityReasonList", });
+        new java.lang.String[] { "MarketName", "MinTick", "OrderTypes", "ValidExchanges", "PriceMagnifier", "UnderConId", "LongName", "ContractMonth", "Industry", "Category", "Subcategory", "TimeZoneId", "TradingHours", "LiquidHours", "EvRule", "EvMultiplier", "SecIdList", "AggGroup", "UnderSymbol", "UnderSecType", "MarketRuleIds", "RealExpirationDate", "StockType", "MinSize", "SizeIncrement", "SuggestedSizeIncrement", "FundName", "FundFamily", "FundType", "FundFrontLoad", "FundBackLoad", "FundBackLoadTimeInterval", "FundManagementFee", "FundClosed", "FundClosedForNewInvestors", "FundClosedForNewMoney", "FundNotifyAmount", "FundMinimumInitialPurchase", "FundMinimumSubsequentPurchase", "FundBlueSkyStates", "FundBlueSkyTerritories", "FundDistributionPolicyIndicator", "FundAssetType", "Cusip", "IssueDate", "Ratings", "BondType", "Coupon", "CouponType", "Convertible", "Callable", "Puttable", "DescAppend", "NextOptionDate", "NextOptionType", "NextOptionPartial", "BondNotes", "IneligibilityReasonList", "EventContract1", "EventContractDescription1", "EventContractDescription2", });
     internal_static_protobuf_ContractDetails_SecIdListEntry_descriptor =
       internal_static_protobuf_ContractDetails_descriptor.getNestedTypes().get(0);
     internal_static_protobuf_ContractDetails_SecIdListEntry_fieldAccessorTable = new

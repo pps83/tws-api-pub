@@ -525,6 +525,10 @@ ContractDetails EDecoderUtils::decodeContractDetails(const protobuf::Contract& c
     IneligibilityReasonListSPtr ineligibilityReasonList = decodeIneligibilityReasonList(contractDetailsProto);
     if (!ineligibilityReasonList->empty()) contractDetails.ineligibilityReasonList = ineligibilityReasonList;
 
+    if (contractDetailsProto.has_eventcontract1()) contractDetails.eventContract1 = contractDetailsProto.eventcontract1();
+    if (contractDetailsProto.has_eventcontractdescription1()) contractDetails.eventContractDescription1 = contractDetailsProto.eventcontractdescription1();
+    if (contractDetailsProto.has_eventcontractdescription2()) contractDetails.eventContractDescription2 = contractDetailsProto.eventcontractdescription2();
+
     return contractDetails;
 }
 

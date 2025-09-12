@@ -779,5 +779,16 @@ namespace Samples
             //! [optforecastxcontract]
             return contract;
         }
+
+        public static Contract OptForecastxByConId()
+        {
+            //! [optforecastxbyconid]
+            Contract contract = new Contract();
+            contract.ConId = 789013783;
+            contract.Exchange = "FORECASTX";
+            //! [optforecastxbyconid]
+            return contract;
+        }
+
     }
 }

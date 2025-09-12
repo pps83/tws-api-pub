@@ -106,7 +106,7 @@ Module MainModule
         '***************************
         '** Contract information ***
         '***************************
-        'contractOperations(client)
+        contractOperations(client)
 
         '**********************
         '** Market Scanners ***
@@ -131,7 +131,7 @@ Module MainModule
         '*********************
         '** Order handling ***
         '*********************
-        orderOperations(client, nextValidId)
+        'orderOperations(client, nextValidId)
 
         '***********************************
         '** Financial Advisor Exclusive Operations ***
@@ -500,6 +500,7 @@ Module MainModule
         client.reqContractDetails(221, ContractSamples.USStockAtSmart())
         client.reqContractDetails(222, ContractSamples.OptForecastx())
         client.reqContractDetails(223, ContractSamples.OptForecastxZeroStrike())
+        client.reqContractDetails(224, ContractSamples.OptForecastxByConId())
         '! [reqcontractdetails]
 
         '! [reqcontractdetailsnews]
