@@ -148,6 +148,7 @@
 		<tr><td>1 min</td>
 		<td>2 mins</td>
 		<td>3 mins</td>
+		<td>4 mins</td>
 		<td>5 mins</td>
 		<td>10 mins</td>
 		<td>15 mins</td>

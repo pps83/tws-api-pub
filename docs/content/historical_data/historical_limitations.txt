@@ -32,6 +32,7 @@
 		<tr><td>1 D</td><td>1 min - 1 day</td></tr>
 		<tr><td>2 D</td><td>2 mins - 1 day</td></tr>
 		<tr><td>1 W</td><td>3 mins - 1 week</td></tr>
+		<tr><td>1 W</td><td>4 mins - 1 week</td></tr>
 		<tr><td>1 M</td><td>30 mins - 1 month</td></tr>
 		<tr><td>1 Y</td><td>1 day - 1 month</td></tr>
 	</table>
