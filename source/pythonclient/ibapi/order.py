@@ -231,6 +231,9 @@ class Order(Object):
         self.includeOvernight = False
         self.manualOrderIndicator = UNSET_INTEGER
         self.submitter = ""
+        self.postOnly = False
+        self.allowPreOpen = False
+        self.ignoreOpenAuction = False
 
     def __str__(self):
         s = "%s,%s,%s:" % (

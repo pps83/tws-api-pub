@@ -80,6 +80,9 @@ namespace IBSampleApp
             this.contractCurrency = new System.Windows.Forms.TextBox();
             this.contractExchange = new System.Windows.Forms.TextBox();
             this.extendedOrderTab = new System.Windows.Forms.TabPage();
+            this.postOnly = new System.Windows.Forms.CheckBox();
+            this.allowPreOpen = new System.Windows.Forms.CheckBox();
+            this.ignoreOpenAuction = new System.Windows.Forms.CheckBox();
             this.imbalanceOnly = new System.Windows.Forms.CheckBox();
             this.manualOrderIndicator = new System.Windows.Forms.TextBox();
             this.labelManualOrderIndicator = new System.Windows.Forms.Label();
@@ -827,6 +830,9 @@ namespace IBSampleApp
             // extendedOrderTab
             // 
             this.extendedOrderTab.BackColor = System.Drawing.Color.LightGray;
+            this.extendedOrderTab.Controls.Add(this.postOnly);
+            this.extendedOrderTab.Controls.Add(this.allowPreOpen);
+            this.extendedOrderTab.Controls.Add(this.ignoreOpenAuction);
             this.extendedOrderTab.Controls.Add(this.imbalanceOnly);
             this.extendedOrderTab.Controls.Add(this.manualOrderIndicator);
             this.extendedOrderTab.Controls.Add(this.labelManualOrderIndicator);
@@ -902,6 +908,42 @@ namespace IBSampleApp
             this.extendedOrderTab.Size = new System.Drawing.Size(815, 395);
             this.extendedOrderTab.TabIndex = 1;
             this.extendedOrderTab.Text = "Extended Attributes";
+            // 
+            // postOnly
+            // 
+            this.postOnly.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.postOnly.AutoSize = true;
+            this.postOnly.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.postOnly.Location = new System.Drawing.Point(625, 217);
+            this.postOnly.Name = "postOnly";
+            this.postOnly.Size = new System.Drawing.Size(71, 17);
+            this.postOnly.TabIndex = 77;
+            this.postOnly.Text = "Post Only";
+            this.postOnly.UseVisualStyleBackColor = true;
+            // 
+            // allowPreOpen
+            // 
+            this.allowPreOpen.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.allowPreOpen.AutoSize = true;
+            this.allowPreOpen.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.allowPreOpen.Location = new System.Drawing.Point(597, 240);
+            this.allowPreOpen.Name = "allowPreOpen";
+            this.allowPreOpen.Size = new System.Drawing.Size(99, 17);
+            this.allowPreOpen.TabIndex = 76;
+            this.allowPreOpen.Text = "Allow Pre-Open";
+            this.allowPreOpen.UseVisualStyleBackColor = true;
+            // 
+            // ignoreOpenAuction
+            // 
+            this.ignoreOpenAuction.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.ignoreOpenAuction.AutoSize = true;
+            this.ignoreOpenAuction.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.ignoreOpenAuction.Location = new System.Drawing.Point(572, 263);
+            this.ignoreOpenAuction.Name = "ignoreOpenAuction";
+            this.ignoreOpenAuction.Size = new System.Drawing.Size(124, 17);
+            this.ignoreOpenAuction.TabIndex = 75;
+            this.ignoreOpenAuction.Text = "Ignore Open Auction";
+            this.ignoreOpenAuction.UseVisualStyleBackColor = true;
             // 
             // imbalanceOnly
             // 
@@ -3156,5 +3198,8 @@ namespace IBSampleApp
         private System.Windows.Forms.Label labelExtOperator;
         private System.Windows.Forms.Button globalCancelButton;
         private System.Windows.Forms.CheckBox imbalanceOnly;
+        private System.Windows.Forms.CheckBox postOnly;
+        private System.Windows.Forms.CheckBox allowPreOpen;
+        private System.Windows.Forms.CheckBox ignoreOpenAuction;
     }
 }

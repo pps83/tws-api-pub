@@ -352,7 +352,10 @@ class TicketDlg extends JDialog {
         final JTextField m_extOperator = new JTextField();
         final UpperField m_manualOrderIndicator = new UpperField();
         final JCheckBox m_imbalanceOnly = new JCheckBox();
-
+        final JCheckBox m_postOnly = new JCheckBox();
+        final JCheckBox m_allowPreOpen = new JCheckBox();
+        final JCheckBox m_ignoreOpenAuction = new JCheckBox();
+        
 		OrderPanel() {
 			m_orderType.removeItemAt( 0); // remove None
 			
@@ -380,6 +383,9 @@ class TicketDlg extends JDialog {
 			m_extOperator.setText(m_order.extOperator());
 			m_manualOrderIndicator.setText(m_order.manualOrderIndicator());
 			m_imbalanceOnly.setSelected(m_order.imbalanceOnly());
+			m_postOnly.setSelected(m_order.postOnly());
+			m_allowPreOpen.setSelected(m_order.allowPreOpen());
+			m_ignoreOpenAuction.setSelected(m_order.ignoreOpenAuction());
 			
 			add("Account", m_account);
 			
@@ -415,6 +421,9 @@ class TicketDlg extends JDialog {
             add("Ext Operator", m_extOperator);
             add("Manual Order Indicator", m_manualOrderIndicator);
             add("Imbalance Only", m_imbalanceOnly);
+            add("Post Only", m_postOnly);
+            add("Allow Pre-Open", m_allowPreOpen);
+            add("Ignore Open Action", m_ignoreOpenAuction);
 		}
 		
 		private void onOK() {
@@ -443,6 +452,9 @@ class TicketDlg extends JDialog {
             m_order.extOperator(m_extOperator.getText());
             m_order.manualOrderIndicator(m_manualOrderIndicator.getInt());
             m_order.imbalanceOnly(m_imbalanceOnly.isSelected());
+            m_order.postOnly(m_postOnly.isSelected());
+            m_order.allowPreOpen(m_allowPreOpen.isSelected());
+            m_order.ignoreOpenAuction(m_ignoreOpenAuction.isSelected());
 			
 			if (m_contract.isCombo() ) {
 				TagValue tv = new TagValue( ComboParam.NonGuaranteed.toString(), m_nonGuaranteed.isSelected() ? "1" : "0");

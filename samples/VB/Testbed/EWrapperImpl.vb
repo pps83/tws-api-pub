@@ -365,7 +365,8 @@ Namespace Samples
                               ", MidOffsetAtWhole: " & Util.DoubleMaxString(order.MidOffsetAtWhole) & ", MidOffsetAtHalf: " & Util.DoubleMaxString(order.MidOffsetAtHalf) &
                               ", FAGroup: " & order.FaGroup & ", FAMethod: " & order.FaMethod & ", CustAcct: " & order.CustomerAccount & ", ProfCust: " & order.ProfessionalCustomer &
                               ", BondAccruedInterest: " & order.BondAccruedInterest & ", IncludeOvernight: " & order.IncludeOvernight & ", ExtOperator: " & order.ExtOperator &
-                              ", ManualOrderIndicator: " & Util.IntMaxString(order.ManualOrderIndicator) & ", Submitter: " & order.Submitter & ", ImbalanceOnly: " & order.ImbalanceOnly)
+                              ", ManualOrderIndicator: " & Util.IntMaxString(order.ManualOrderIndicator) & ", Submitter: " & order.Submitter & ", ImbalanceOnly: " & order.ImbalanceOnly &
+                              ", PostOnly: " & order.PostOnly & ", AllowPreOpen: " & order.AllowPreOpen & ", IgnoreOpenAuction: " & order.IgnoreOpenAuction)
 
             If order.WhatIf Then
                 Console.WriteLine("WhatIf. InitMarginBefore: " & orderState.InitMarginBefore & ", MaintMarginBefore: " & orderState.MaintMarginBefore & ", EquityWithLoanBefore: " & orderState.EquityWithLoanBefore &

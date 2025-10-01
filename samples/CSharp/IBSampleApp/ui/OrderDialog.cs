@@ -347,6 +347,9 @@ namespace IBSampleApp
             if (!manualOrderIndicator.Text.Equals("")) 
                 order.ManualOrderIndicator = int.Parse(manualOrderIndicator.Text);
             order.ImbalanceOnly = imbalanceOnly.Checked;
+            order.PostOnly = postOnly.Checked;
+            order.AllowPreOpen = allowPreOpen.Checked;
+            order.IgnoreOpenAuction = ignoreOpenAuction.Checked;
         }
 
         private void FillExtendedOrderCancelAttributes(OrderCancel orderCancel)

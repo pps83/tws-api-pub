@@ -247,6 +247,9 @@ struct Order
 	bool includeOvernight = false;
 	int manualOrderIndicator = UNSET_INTEGER;
 	std::string submitter = "";
+	bool postOnly = false;
+	bool allowPreOpen = false;
+	bool ignoreOpenAuction = false;
 
 public:
 

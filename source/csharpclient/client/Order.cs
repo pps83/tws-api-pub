@@ -802,6 +802,21 @@ namespace IBApi
          */
         public string Submitter { get; set; }
 
+        /**
+         * @brief PostOnly
+         */
+        public bool PostOnly { get; set; }
+
+        /**
+         * @brief AllowPreOpen
+         */
+        public bool AllowPreOpen { get; set; }
+
+        /**
+         * @brief IgnoreOpenAuction
+         */
+        public bool IgnoreOpenAuction { get; set; }
+
         public Order()
         {
             LmtPrice = double.MaxValue;
@@ -890,6 +905,9 @@ namespace IBApi
             IncludeOvernight = false;
             ManualOrderIndicator = int.MaxValue;
             Submitter = EMPTY_STR;
+            PostOnly = false;
+            AllowPreOpen = false;
+            IgnoreOpenAuction = false;
         }
 
         // Note: Two orders can be 'equivalent' even if all fields do not match. This function is not intended to be used with Order objects returned from TWS.
@@ -985,7 +1003,10 @@ namespace IBApi
                 MidOffsetAtHalf != l_theOther.MidOffsetAtHalf ||
                 ProfessionalCustomer != l_theOther.ProfessionalCustomer ||
                 IncludeOvernight != l_theOther.IncludeOvernight ||
-                ManualOrderIndicator != l_theOther.ManualOrderIndicator)
+                ManualOrderIndicator != l_theOther.ManualOrderIndicator ||
+                PostOnly != l_theOther.PostOnly ||
+                AllowPreOpen != l_theOther.AllowPreOpen ||
+                IgnoreOpenAuction != l_theOther.IgnoreOpenAuction)
             {
                 return false;
             }
@@ -1196,6 +1217,9 @@ namespace IBApi
             hashCode *= -1521134295 + IncludeOvernight.GetHashCode();
             hashCode *= -1521134295 + ManualOrderIndicator.GetHashCode();
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(Submitter);
+            hashCode *= -1521134295 + PostOnly.GetHashCode();
+            hashCode *= -1521134295 + AllowPreOpen.GetHashCode();
+            hashCode *= -1521134295 + IgnoreOpenAuction.GetHashCode();
 
             return hashCode;
         }

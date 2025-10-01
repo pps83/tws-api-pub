@@ -385,6 +385,9 @@ public class EDecoderUtils {
         if (orderProto.hasShareholder()) order.shareholder(orderProto.getShareholder());
         if (orderProto.hasRouteMarketableToBbo()) order.routeMarketableToBbo(orderProto.getRouteMarketableToBbo());
         if (orderProto.hasParentPermId()) order.parentPermId(orderProto.getParentPermId());
+        if (orderProto.hasPostOnly()) order.postOnly(orderProto.getPostOnly());
+        if (orderProto.hasAllowPreOpen()) order.allowPreOpen(orderProto.getAllowPreOpen());
+        if (orderProto.hasIgnoreOpenAuction()) order.ignoreOpenAuction(orderProto.getIgnoreOpenAuction());
 
         return order;
     }

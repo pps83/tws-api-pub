@@ -203,6 +203,9 @@ protobuf::Order EClientUtils::createOrderProto(const Order& order) {
     if (!Utils::stringIsEmpty(order.submitter)) orderProto.set_submitter(order.submitter);
     if (order.autoCancelParent) orderProto.set_autocancelparent(order.autoCancelParent);
     if (order.imbalanceOnly) orderProto.set_imbalanceonly(order.imbalanceOnly);
+    if (order.postOnly) orderProto.set_postonly(order.postOnly);
+    if (order.allowPreOpen) orderProto.set_allowpreopen(order.allowPreOpen);
+    if (order.ignoreOpenAuction) orderProto.set_ignoreopenauction(order.ignoreOpenAuction);
 
     return orderProto;
 }

@@ -354,6 +354,9 @@ def createOrderProto(order: Order) -> OrderProto:
     if order.submitter: orderProto.submitter = order.submitter
     if order.autoCancelParent: orderProto.autoCancelParent = order.autoCancelParent
     if order.imbalanceOnly: orderProto.imbalanceOnly = order.imbalanceOnly
+    if order.postOnly: orderProto.postOnly = order.postOnly
+    if order.allowPreOpen: orderProto.allowPreOpen = order.allowPreOpen
+    if order.ignoreOpenAuction: orderProto.ignoreOpenAuction = order.ignoreOpenAuction
 
     return orderProto
 

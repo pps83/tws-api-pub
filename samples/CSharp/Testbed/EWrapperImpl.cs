@@ -226,7 +226,7 @@ namespace Samples
                 ", FAGroup: " + order.FaGroup + ", FAMethod: " + order.FaMethod + ", CustAcct: " + order.CustomerAccount + ", ProfCust: " + order.ProfessionalCustomer +
                 ", BondAccruedInterest: " + order.BondAccruedInterest + ", IncludeOvernight: " + order.IncludeOvernight + ", ExtOperator: " + order.ExtOperator + 
                 ", ManualOrderIndicator: " + Util.IntMaxString(order.ManualOrderIndicator) + ", Submitter: " + order.Submitter + ", ImbalanceOnly: " + order.ImbalanceOnly +
-                ", AlgoStrategy: " + order.AlgoStrategy);
+                ", AlgoStrategy: " + order.AlgoStrategy + ", PostOnly: " + order.PostOnly + ", AllowPreOpen: " + order.AllowPreOpen + ", IgnoreOpenAuction: " + order.IgnoreOpenAuction);
 
             printTagValueList(order.AlgoParams, "AlgoParams");
             printComboLegs(contract.ComboLegs);

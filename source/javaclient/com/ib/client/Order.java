@@ -230,6 +230,9 @@ public class Order {
     private boolean m_includeOvernight;
     private int     m_manualOrderIndicator;
     private String  m_submitter;
+    private boolean m_postOnly;
+    private boolean m_allowPreOpen;
+    private boolean m_ignoreOpenAuction;
 
 	// getters
     public Action  action()                         { return Action.get(m_action); }
@@ -385,7 +388,10 @@ public class Order {
     public boolean includeOvernight()               { return m_includeOvernight; }
     public int manualOrderIndicator()               { return m_manualOrderIndicator; }
     public String submitter()                       { return m_submitter; }
-  
+    public boolean postOnly()                       { return m_postOnly; }
+    public boolean allowPreOpen()                   { return m_allowPreOpen; }
+    public boolean ignoreOpenAuction()              { return m_ignoreOpenAuction; }
+    
 	// setters
 	public void referenceContractId(int m_referenceContractId)          { this.m_referenceContractId = m_referenceContractId; }
     public void account(String v)                                       { m_account = v; }
@@ -541,6 +547,9 @@ public class Order {
     public void includeOvernight(boolean v)                             { m_includeOvernight = v; }
     public void manualOrderIndicator(int v)                             { m_manualOrderIndicator = v; }
     public void submitter(String v)                                     { m_submitter = v; }
+    public void postOnly(boolean v)                                     { m_postOnly = v; }
+    public void allowPreOpen(boolean v)                                 { m_allowPreOpen = v; }
+    public void ignoreOpenAuction(boolean v)                            { m_ignoreOpenAuction = v; }
 
 
     public Order() {
@@ -603,6 +612,9 @@ public class Order {
         m_includeOvernight = false;
         m_manualOrderIndicator = Integer.MAX_VALUE;
         m_submitter = EMPTY_STR;
+        m_postOnly = false;
+        m_allowPreOpen = false;
+        m_ignoreOpenAuction = false;
     }
 
     public List<TagValue> algoParams() {
@@ -714,6 +726,9 @@ public class Order {
             || m_professionalCustomer != l_theOther.m_professionalCustomer
             || m_includeOvernight != l_theOther.m_includeOvernight
             || m_manualOrderIndicator != l_theOther.m_manualOrderIndicator
+            || m_postOnly != l_theOther.m_postOnly
+            || m_allowPreOpen != l_theOther.m_allowPreOpen
+            || m_ignoreOpenAuction != l_theOther.m_ignoreOpenAuction
             ) {
         	return false;
         }

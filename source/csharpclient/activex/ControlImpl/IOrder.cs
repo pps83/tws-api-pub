@@ -385,5 +385,14 @@ namespace TWSLib
 
         [DispId(201)]
         string submitter { get; set; }
+
+        [DispId(202)]
+        bool postOnly { get; set; }
+
+        [DispId(203)]
+        bool allowPreOpen { get; set; }
+
+        [DispId(204)]
+        bool ignoreOpenAuction { get; set; }
     }
 }

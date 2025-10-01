@@ -279,6 +279,9 @@ namespace IBApi
             if (orderProto.HasShareholder) order.Shareholder = orderProto.Shareholder;
             if (orderProto.HasRouteMarketableToBbo) order.RouteMarketableToBbo = orderProto.RouteMarketableToBbo;
             if (orderProto.HasParentPermId) order.ParentPermId = orderProto.ParentPermId;
+            if (orderProto.HasPostOnly) order.PostOnly = orderProto.PostOnly;
+            if (orderProto.HasAllowPreOpen) order.AllowPreOpen = orderProto.AllowPreOpen;
+            if (orderProto.HasIgnoreOpenAuction) order.IgnoreOpenAuction = orderProto.IgnoreOpenAuction;
 
             return order;
         }

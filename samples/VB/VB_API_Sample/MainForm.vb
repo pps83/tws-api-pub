@@ -3843,6 +3843,9 @@ Friend Class MainForm
         appendNonEmptyString(Utils.ListType.ServerResponses, "status", orderState.Status)
         appendNonEmptyString(Utils.ListType.ServerResponses, "completedTime", orderState.CompletedTime)
         appendNonEmptyString(Utils.ListType.ServerResponses, "completedStatus", orderState.CompletedStatus)
+        appendBooleanFlag(Utils.ListType.ServerResponses, "postOnly", order.PostOnly)
+        appendBooleanFlag(Utils.ListType.ServerResponses, "allowPreOpen", order.AllowPreOpen)
+        appendBooleanFlag(Utils.ListType.ServerResponses, "ignoreOpenAuction", order.IgnoreOpenAuction)
 
         If order.WhatIf Then
             appendValidDoubleValue(Utils.ListType.ServerResponses, "initMarginBefore", orderState.InitMarginBefore)

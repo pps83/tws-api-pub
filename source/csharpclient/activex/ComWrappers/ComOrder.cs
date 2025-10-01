@@ -376,5 +376,8 @@ namespace TWSLib
         string TWSLib.IOrder.permIdStr { get { return data.PermId.ToString("G"); } set { data.PermId = long.Parse(value); } }
         string TWSLib.IOrder.parentPermIdStr { get { return data.ParentPermId.ToString("G"); } set { data.ParentPermId = long.Parse(value); } }
         string TWSLib.IOrder.submitter { get { return data.Submitter; } set { data.Submitter = value; } }
+        bool TWSLib.IOrder.postOnly { get { return data.PostOnly; } set { data.PostOnly = value; } }
+        bool TWSLib.IOrder.allowPreOpen { get { return data.AllowPreOpen; } set { data.AllowPreOpen = value; } }
+        bool TWSLib.IOrder.ignoreOpenAuction { get { return data.IgnoreOpenAuction; } set { data.IgnoreOpenAuction = value; } }
     }
 }

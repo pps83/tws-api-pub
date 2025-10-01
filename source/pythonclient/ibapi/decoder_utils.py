@@ -279,6 +279,9 @@ def decodeOrder(orderId: int, contractProto: ContractProto, orderProto: OrderPro
     if orderProto.HasField('shareholder'): order.shareholder = orderProto.shareholder
     if orderProto.HasField('routeMarketableToBbo'): order.routeMarketableToBbo = orderProto.routeMarketableToBbo
     if orderProto.HasField('parentPermId'): order.parentPermId = orderProto.parentPermId
+    if orderProto.HasField('postOnly'): order.postOnly = orderProto.postOnly
+    if orderProto.HasField('allowPreOpen'): order.allowPreOpen = orderProto.allowPreOpen
+    if orderProto.HasField('ignoreOpenAuction'): order.ignoreOpenAuction = orderProto.ignoreOpenAuction
 
     return order
 

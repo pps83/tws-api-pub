@@ -286,6 +286,9 @@ public class EClientUtils {
         if (!Util.StringIsEmpty(order.submitter())) orderBuilder.setSubmitter(order.submitter());
         if (order.autoCancelParent()) orderBuilder.setAutoCancelParent(order.autoCancelParent());
         if (order.imbalanceOnly()) orderBuilder.setImbalanceOnly(order.imbalanceOnly());
+        if (order.postOnly()) orderBuilder.setPostOnly(order.postOnly());
+        if (order.allowPreOpen()) orderBuilder.setAllowPreOpen(order.allowPreOpen());
+        if (order.ignoreOpenAuction()) orderBuilder.setIgnoreOpenAuction(order.ignoreOpenAuction());
 
         return orderBuilder.build();
     }

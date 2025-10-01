@@ -482,6 +482,10 @@ class Order final : public ::google::protobuf::Message
     kMidOffsetAtWholeFieldNumber = 130,
     kMidOffsetAtHalfFieldNumber = 131,
     kManualOrderIndicatorFieldNumber = 136,
+    kDeactivateFieldNumber = 138,
+    kPostOnlyFieldNumber = 139,
+    kAllowPreOpenFieldNumber = 140,
+    kIgnoreOpenAuctionFieldNumber = 141,
   };
   // map<string, string> algoParams = 62;
   int algoparams_size() const;
@@ -2294,12 +2298,56 @@ class Order final : public ::google::protobuf::Message
   void _internal_set_manualorderindicator(::int32_t value);
 
   public:
+  // optional bool deactivate = 138;
+  bool has_deactivate() const;
+  void clear_deactivate() ;
+  bool deactivate() const;
+  void set_deactivate(bool value);
+
+  private:
+  bool _internal_deactivate() const;
+  void _internal_set_deactivate(bool value);
+
+  public:
+  // optional bool postOnly = 139;
+  bool has_postonly() const;
+  void clear_postonly() ;
+  bool postonly() const;
+  void set_postonly(bool value);
+
+  private:
+  bool _internal_postonly() const;
+  void _internal_set_postonly(bool value);
+
+  public:
+  // optional bool allowPreOpen = 140;
+  bool has_allowpreopen() const;
+  void clear_allowpreopen() ;
+  bool allowpreopen() const;
+  void set_allowpreopen(bool value);
+
+  private:
+  bool _internal_allowpreopen() const;
+  void _internal_set_allowpreopen(bool value);
+
+  public:
+  // optional bool ignoreOpenAuction = 141;
+  bool has_ignoreopenauction() const;
+  void clear_ignoreopenauction() ;
+  bool ignoreopenauction() const;
+  void set_ignoreopenauction(bool value);
+
+  private:
+  bool _internal_ignoreopenauction() const;
+  void _internal_set_ignoreopenauction(bool value);
+
+  public:
   // @@protoc_insertion_point(class_scope:protobuf.Order)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      5, 137, 5,
+      5, 141, 5,
       865, 19>
       _table_;
 
@@ -2465,6 +2513,10 @@ class Order final : public ::google::protobuf::Message
     double midoffsetatwhole_;
     double midoffsetathalf_;
     ::int32_t manualorderindicator_;
+    bool deactivate_;
+    bool postonly_;
+    bool allowpreopen_;
+    bool ignoreopenauction_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -8334,6 +8386,118 @@ inline void Order::set_allocated_submitter(std::string* value) {
     _impl_.submitter_.Set("", GetArena());
   }
   // @@protoc_insertion_point(field_set_allocated:protobuf.Order.submitter)
+}
+
+// optional bool deactivate = 138;
+inline bool Order::has_deactivate() const {
+  bool value = (_impl_._has_bits_[4] & 0x00000020u) != 0;
+  return value;
+}
+inline void Order::clear_deactivate() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.deactivate_ = false;
+  _impl_._has_bits_[4] &= ~0x00000020u;
+}
+inline bool Order::deactivate() const {
+  // @@protoc_insertion_point(field_get:protobuf.Order.deactivate)
+  return _internal_deactivate();
+}
+inline void Order::set_deactivate(bool value) {
+  _internal_set_deactivate(value);
+  _impl_._has_bits_[4] |= 0x00000020u;
+  // @@protoc_insertion_point(field_set:protobuf.Order.deactivate)
+}
+inline bool Order::_internal_deactivate() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.deactivate_;
+}
+inline void Order::_internal_set_deactivate(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.deactivate_ = value;
+}
+
+// optional bool postOnly = 139;
+inline bool Order::has_postonly() const {
+  bool value = (_impl_._has_bits_[4] & 0x00000040u) != 0;
+  return value;
+}
+inline void Order::clear_postonly() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.postonly_ = false;
+  _impl_._has_bits_[4] &= ~0x00000040u;
+}
+inline bool Order::postonly() const {
+  // @@protoc_insertion_point(field_get:protobuf.Order.postOnly)
+  return _internal_postonly();
+}
+inline void Order::set_postonly(bool value) {
+  _internal_set_postonly(value);
+  _impl_._has_bits_[4] |= 0x00000040u;
+  // @@protoc_insertion_point(field_set:protobuf.Order.postOnly)
+}
+inline bool Order::_internal_postonly() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.postonly_;
+}
+inline void Order::_internal_set_postonly(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.postonly_ = value;
+}
+
+// optional bool allowPreOpen = 140;
+inline bool Order::has_allowpreopen() const {
+  bool value = (_impl_._has_bits_[4] & 0x00000080u) != 0;
+  return value;
+}
+inline void Order::clear_allowpreopen() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.allowpreopen_ = false;
+  _impl_._has_bits_[4] &= ~0x00000080u;
+}
+inline bool Order::allowpreopen() const {
+  // @@protoc_insertion_point(field_get:protobuf.Order.allowPreOpen)
+  return _internal_allowpreopen();
+}
+inline void Order::set_allowpreopen(bool value) {
+  _internal_set_allowpreopen(value);
+  _impl_._has_bits_[4] |= 0x00000080u;
+  // @@protoc_insertion_point(field_set:protobuf.Order.allowPreOpen)
+}
+inline bool Order::_internal_allowpreopen() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.allowpreopen_;
+}
+inline void Order::_internal_set_allowpreopen(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.allowpreopen_ = value;
+}
+
+// optional bool ignoreOpenAuction = 141;
+inline bool Order::has_ignoreopenauction() const {
+  bool value = (_impl_._has_bits_[4] & 0x00000100u) != 0;
+  return value;
+}
+inline void Order::clear_ignoreopenauction() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ignoreopenauction_ = false;
+  _impl_._has_bits_[4] &= ~0x00000100u;
+}
+inline bool Order::ignoreopenauction() const {
+  // @@protoc_insertion_point(field_get:protobuf.Order.ignoreOpenAuction)
+  return _internal_ignoreopenauction();
+}
+inline void Order::set_ignoreopenauction(bool value) {
+  _internal_set_ignoreopenauction(value);
+  _impl_._has_bits_[4] |= 0x00000100u;
+  // @@protoc_insertion_point(field_set:protobuf.Order.ignoreOpenAuction)
+}
+inline bool Order::_internal_ignoreopenauction() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.ignoreopenauction_;
+}
+inline void Order::_internal_set_ignoreopenauction(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ignoreopenauction_ = value;
 }
 
 #ifdef __GNUC__

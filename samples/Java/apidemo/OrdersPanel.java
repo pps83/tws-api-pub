@@ -234,7 +234,7 @@ public class OrdersPanel extends JPanel {
 		}
 		
 		@Override public int getColumnCount() {
-			return 17;
+			return 20;
 		}
 		
 		@Override public String getColumnName(int col) {
@@ -256,6 +256,10 @@ public class OrdersPanel extends JPanel {
 				case 14: return "Manual Ind";
 				case 15: return "Submitter";
 				case 16: return "Imbalance Only";
+				case 17: return "Post Only";
+				case 18: return "Allow Pre-Open";
+				case 19: return "Ign Open Auc";
+				
 				default: return null;
 			}
 		}
@@ -281,6 +285,10 @@ public class OrdersPanel extends JPanel {
 				case 14: return Util.IntMaxString(order.manualOrderIndicator());
 				case 15: return order.submitter();
 				case 16: return order.imbalanceOnly();
+				case 17: return order.postOnly();
+				case 18: return order.allowPreOpen();
+				case 19: return order.ignoreOpenAuction();
+				
 				default: return null;
 			}
 		}

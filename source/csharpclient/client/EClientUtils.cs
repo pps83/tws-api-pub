@@ -201,6 +201,9 @@ namespace IBApi
             if (!Util.StringIsEmpty(order.Submitter)) orderProto.Submitter = order.Submitter;
             if (order.AutoCancelParent) orderProto.AutoCancelParent = order.AutoCancelParent;
             if (order.ImbalanceOnly) orderProto.ImbalanceOnly = order.ImbalanceOnly;
+            if (order.PostOnly) orderProto.PostOnly = order.PostOnly;
+            if (order.AllowPreOpen) orderProto.AllowPreOpen = order.AllowPreOpen;
+            if (order.IgnoreOpenAuction) orderProto.IgnoreOpenAuction = order.IgnoreOpenAuction;
 
             return orderProto;
         }

@@ -1001,6 +1001,9 @@ public class EWrapperMsgGenerator {
         Util.appendNonEmptyString(sb, "extOperator", order.extOperator());
         Util.appendValidIntValue(sb, "manualOrderIndicator", order.manualOrderIndicator());
         Util.appendNonEmptyString(sb, "submitter", order.submitter());
+        Util.appendBooleanFlag(sb, "postOnly", order.postOnly());
+        Util.appendBooleanFlag(sb, "allowPreOpen", order.allowPreOpen());
+        Util.appendBooleanFlag(sb, "ignoreOpenAuction", order.ignoreOpenAuction());
         
         Util.appendNonEmptyString(sb, "status", orderState.getStatus());
         Util.appendNonEmptyString(sb, "completedTime", orderState.completedTime());

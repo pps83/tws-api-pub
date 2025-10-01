@@ -214,6 +214,9 @@ Public Class dlgOrderAttribs
     Public WithEvents txtManualOrderIndicator As TextBox
     Public WithEvents LabelManualOrderIndicator As Label
     Friend WithEvents checkImbalanceOnly As CheckBox
+    Friend WithEvents checkIgnoreOpenAuction As CheckBox
+    Friend WithEvents checkPostOnly As CheckBox
+    Friend WithEvents checkAllowPreOpen As CheckBox
     Public WithEvents Label41 As System.Windows.Forms.Label
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
@@ -394,6 +397,9 @@ Public Class dlgOrderAttribs
         Me.txtManualOrderIndicator = New System.Windows.Forms.TextBox()
         Me.LabelManualOrderIndicator = New System.Windows.Forms.Label()
         Me.checkImbalanceOnly = New System.Windows.Forms.CheckBox()
+        Me.checkIgnoreOpenAuction = New System.Windows.Forms.CheckBox()
+        Me.checkPostOnly = New System.Windows.Forms.CheckBox()
+        Me.checkAllowPreOpen = New System.Windows.Forms.CheckBox()
         Me.SuspendLayout()
         '
         'txtHedgeParam
@@ -648,7 +654,7 @@ Public Class dlgOrderAttribs
         Me.cmdOk.Cursor = System.Windows.Forms.Cursors.Default
         Me.cmdOk.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cmdOk.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.cmdOk.Location = New System.Drawing.Point(345, 786)
+        Me.cmdOk.Location = New System.Drawing.Point(345, 805)
         Me.cmdOk.Name = "cmdOk"
         Me.cmdOk.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.cmdOk.Size = New System.Drawing.Size(73, 25)
@@ -663,7 +669,7 @@ Public Class dlgOrderAttribs
         Me.cmdCancel.Cursor = System.Windows.Forms.Cursors.Default
         Me.cmdCancel.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cmdCancel.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.cmdCancel.Location = New System.Drawing.Point(456, 786)
+        Me.cmdCancel.Location = New System.Drawing.Point(456, 805)
         Me.cmdCancel.Name = "cmdCancel"
         Me.cmdCancel.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.cmdCancel.Size = New System.Drawing.Size(73, 25)
@@ -2803,11 +2809,44 @@ Public Class dlgOrderAttribs
         Me.checkImbalanceOnly.Text = "Imbalance Only"
         Me.checkImbalanceOnly.UseVisualStyleBackColor = True
         '
+        'checkIgnoreOpenAuction
+        '
+        Me.checkIgnoreOpenAuction.AutoSize = True
+        Me.checkIgnoreOpenAuction.Location = New System.Drawing.Point(550, 752)
+        Me.checkIgnoreOpenAuction.Name = "checkIgnoreOpenAuction"
+        Me.checkIgnoreOpenAuction.Size = New System.Drawing.Size(124, 18)
+        Me.checkIgnoreOpenAuction.TabIndex = 188
+        Me.checkIgnoreOpenAuction.Text = "Ignore Open Auction"
+        Me.checkIgnoreOpenAuction.UseVisualStyleBackColor = True
+        '
+        'checkPostOnly
+        '
+        Me.checkPostOnly.AutoSize = True
+        Me.checkPostOnly.Location = New System.Drawing.Point(753, 728)
+        Me.checkPostOnly.Name = "checkPostOnly"
+        Me.checkPostOnly.Size = New System.Drawing.Size(72, 18)
+        Me.checkPostOnly.TabIndex = 189
+        Me.checkPostOnly.Text = "Post Only"
+        Me.checkPostOnly.UseVisualStyleBackColor = True
+        '
+        'checkAllowPreOpen
+        '
+        Me.checkAllowPreOpen.AutoSize = True
+        Me.checkAllowPreOpen.Location = New System.Drawing.Point(753, 751)
+        Me.checkAllowPreOpen.Name = "checkAllowPreOpen"
+        Me.checkAllowPreOpen.Size = New System.Drawing.Size(103, 18)
+        Me.checkAllowPreOpen.TabIndex = 190
+        Me.checkAllowPreOpen.Text = "Allow Pre-Open"
+        Me.checkAllowPreOpen.UseVisualStyleBackColor = True
+        '
         'dlgOrderAttribs
         '
         Me.AutoScaleBaseSize = New System.Drawing.Size(5, 13)
         Me.BackColor = System.Drawing.Color.Gainsboro
-        Me.ClientSize = New System.Drawing.Size(850, 818)
+        Me.ClientSize = New System.Drawing.Size(866, 837)
+        Me.Controls.Add(Me.checkAllowPreOpen)
+        Me.Controls.Add(Me.checkPostOnly)
+        Me.Controls.Add(Me.checkIgnoreOpenAuction)
         Me.Controls.Add(Me.checkImbalanceOnly)
         Me.Controls.Add(Me.txtManualOrderIndicator)
         Me.Controls.Add(Me.LabelManualOrderIndicator)
@@ -3311,6 +3350,9 @@ Public Class dlgOrderAttribs
         m_orderInfo.ExtOperator = txtExtOperator.Text
         m_orderInfo.ManualOrderIndicator = ival(txtManualOrderIndicator.Text)
         m_orderInfo.ImbalanceOnly = checkImbalanceOnly.Checked
+        m_orderInfo.PostOnly = checkPostOnly.Checked
+        m_orderInfo.AllowPreOpen = checkAllowPreOpen.Checked
+        m_orderInfo.IgnoreOpenAuction = checkIgnoreOpenAuction.Checked
 
         m_orderCancel.ManualOrderCancelTime = txtManualOrderCancelTime.Text
         m_orderCancel.ExtOperator = txtExtOperator.Text

@@ -296,6 +296,9 @@ namespace IBSampleApp.ui
             liveOrdersGrid["manualOrderIndicatorColumn", rowIndex].Value = Util.IntMaxString(orderMessage.Order.ManualOrderIndicator);
             liveOrdersGrid["submitterColumn", rowIndex].Value = orderMessage.Order.Submitter;
             liveOrdersGrid["imbalanceOnlyColumn", rowIndex].Value = orderMessage.Order.ImbalanceOnly;
+            liveOrdersGrid["postOnlyColumn", rowIndex].Value = orderMessage.Order.PostOnly;
+            liveOrdersGrid["allowPreOpenColumn", rowIndex].Value = orderMessage.Order.AllowPreOpen;
+            liveOrdersGrid["ignoreOpenAuctionColumn", rowIndex].Value = orderMessage.Order.IgnoreOpenAuction;
         }
 
         private void PopulateCompletedOrderRow(int rowIndex, CompletedOrderMessage completedOrderMessage)

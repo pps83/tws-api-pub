@@ -127,6 +127,9 @@ public class ExtOrdDlg extends JDialog {
     private JTextField  m_extOperator = new JTextField();
     private UpperField  m_manualOrderIndicator = new UpperField();
     private JCheckBox   m_imbalanceOnly = new JCheckBox("Imbalance Only", false);
+    private JCheckBox   m_postOnly = new JCheckBox("Post Only", false);
+    private JCheckBox   m_allowPreOpen = new JCheckBox("Allow Pre-Open", false);
+    private JCheckBox   m_ignoreOpenAuction = new JCheckBox("Ignore Open Auction", false);
 
     ExtOrdDlg( OrderDlg owner) {
         super( owner, true);
@@ -327,6 +330,9 @@ public class ExtOrdDlg extends JDialog {
         extOrderDetailsPanel.add(m_extOperator);
         extOrderDetailsPanel.add(new JLabel("Manual Order Indicator"));
         extOrderDetailsPanel.add(m_manualOrderIndicator);
+        extOrderDetailsPanel.add(m_postOnly);
+        extOrderDetailsPanel.add(m_allowPreOpen);
+        extOrderDetailsPanel.add(m_ignoreOpenAuction);
         
         // add listeners
         m_competeAgainstBestOffsetUpToMid.addItemListener(new ItemListener() {
@@ -460,6 +466,9 @@ public class ExtOrdDlg extends JDialog {
             m_order.extOperator(m_extOperator.getText());
             m_order.manualOrderIndicator(parseMaxInt(m_manualOrderIndicator));
             m_order.imbalanceOnly(m_imbalanceOnly.isSelected());
+            m_order.postOnly(m_postOnly.isSelected());
+            m_order.allowPreOpen(m_allowPreOpen.isSelected());
+            m_order.ignoreOpenAuction(m_ignoreOpenAuction.isSelected());
 
             m_orderCancel.manualOrderCancelTime(m_manualOrderCancelTime.getText());
             m_orderCancel.extOperator(m_extOperator.getText());

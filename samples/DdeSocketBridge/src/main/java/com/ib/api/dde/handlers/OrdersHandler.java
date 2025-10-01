@@ -939,6 +939,15 @@ public class OrdersHandler extends BaseHandler {
             if (Utils.isNotNull(table2.get(124))) {
                 order.imbalanceOnly(getBooleanFromString(table2.get(124)));
             }
+            if (Utils.isNotNull(table2.get(125))) {
+                order.postOnly(getBooleanFromString(table2.get(125)));
+            }
+            if (Utils.isNotNull(table2.get(126))) {
+                order.allowPreOpen(getBooleanFromString(table2.get(126)));
+            }
+            if (Utils.isNotNull(table2.get(127))) {
+                order.ignoreOpenAuction(getBooleanFromString(table2.get(127)));
+            }
             
             return order;
         }

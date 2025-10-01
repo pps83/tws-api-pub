@@ -2143,6 +2143,50 @@ java.lang.String defaultValue);
      */
     com.google.protobuf.ByteString
         getSubmitterBytes();
+
+    /**
+     * <code>optional bool deactivate = 138;</code>
+     * @return Whether the deactivate field is set.
+     */
+    boolean hasDeactivate();
+    /**
+     * <code>optional bool deactivate = 138;</code>
+     * @return The deactivate.
+     */
+    boolean getDeactivate();
+
+    /**
+     * <code>optional bool postOnly = 139;</code>
+     * @return Whether the postOnly field is set.
+     */
+    boolean hasPostOnly();
+    /**
+     * <code>optional bool postOnly = 139;</code>
+     * @return The postOnly.
+     */
+    boolean getPostOnly();
+
+    /**
+     * <code>optional bool allowPreOpen = 140;</code>
+     * @return Whether the allowPreOpen field is set.
+     */
+    boolean hasAllowPreOpen();
+    /**
+     * <code>optional bool allowPreOpen = 140;</code>
+     * @return The allowPreOpen.
+     */
+    boolean getAllowPreOpen();
+
+    /**
+     * <code>optional bool ignoreOpenAuction = 141;</code>
+     * @return Whether the ignoreOpenAuction field is set.
+     */
+    boolean hasIgnoreOpenAuction();
+    /**
+     * <code>optional bool ignoreOpenAuction = 141;</code>
+     * @return The ignoreOpenAuction.
+     */
+    boolean getIgnoreOpenAuction();
   }
   /**
    * Protobuf type {@code protobuf.Order}
@@ -6610,6 +6654,82 @@ java.lang.String defaultValue) {
       }
     }
 
+    public static final int DEACTIVATE_FIELD_NUMBER = 138;
+    private boolean deactivate_ = false;
+    /**
+     * <code>optional bool deactivate = 138;</code>
+     * @return Whether the deactivate field is set.
+     */
+    @java.lang.Override
+    public boolean hasDeactivate() {
+      return ((bitField4_ & 0x00000020) != 0);
+    }
+    /**
+     * <code>optional bool deactivate = 138;</code>
+     * @return The deactivate.
+     */
+    @java.lang.Override
+    public boolean getDeactivate() {
+      return deactivate_;
+    }
+
+    public static final int POSTONLY_FIELD_NUMBER = 139;
+    private boolean postOnly_ = false;
+    /**
+     * <code>optional bool postOnly = 139;</code>
+     * @return Whether the postOnly field is set.
+     */
+    @java.lang.Override
+    public boolean hasPostOnly() {
+      return ((bitField4_ & 0x00000040) != 0);
+    }
+    /**
+     * <code>optional bool postOnly = 139;</code>
+     * @return The postOnly.
+     */
+    @java.lang.Override
+    public boolean getPostOnly() {
+      return postOnly_;
+    }
+
+    public static final int ALLOWPREOPEN_FIELD_NUMBER = 140;
+    private boolean allowPreOpen_ = false;
+    /**
+     * <code>optional bool allowPreOpen = 140;</code>
+     * @return Whether the allowPreOpen field is set.
+     */
+    @java.lang.Override
+    public boolean hasAllowPreOpen() {
+      return ((bitField4_ & 0x00000080) != 0);
+    }
+    /**
+     * <code>optional bool allowPreOpen = 140;</code>
+     * @return The allowPreOpen.
+     */
+    @java.lang.Override
+    public boolean getAllowPreOpen() {
+      return allowPreOpen_;
+    }
+
+    public static final int IGNOREOPENAUCTION_FIELD_NUMBER = 141;
+    private boolean ignoreOpenAuction_ = false;
+    /**
+     * <code>optional bool ignoreOpenAuction = 141;</code>
+     * @return Whether the ignoreOpenAuction field is set.
+     */
+    @java.lang.Override
+    public boolean hasIgnoreOpenAuction() {
+      return ((bitField4_ & 0x00000100) != 0);
+    }
+    /**
+     * <code>optional bool ignoreOpenAuction = 141;</code>
+     * @return The ignoreOpenAuction.
+     */
+    @java.lang.Override
+    public boolean getIgnoreOpenAuction() {
+      return ignoreOpenAuction_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -7043,6 +7163,18 @@ java.lang.String defaultValue) {
       }
       if (((bitField4_ & 0x00000010) != 0)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 137, submitter_);
+      }
+      if (((bitField4_ & 0x00000020) != 0)) {
+        output.writeBool(138, deactivate_);
+      }
+      if (((bitField4_ & 0x00000040) != 0)) {
+        output.writeBool(139, postOnly_);
+      }
+      if (((bitField4_ & 0x00000080) != 0)) {
+        output.writeBool(140, allowPreOpen_);
+      }
+      if (((bitField4_ & 0x00000100) != 0)) {
+        output.writeBool(141, ignoreOpenAuction_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -7571,6 +7703,22 @@ java.lang.String defaultValue) {
       }
       if (((bitField4_ & 0x00000010) != 0)) {
         size += com.google.protobuf.GeneratedMessage.computeStringSize(137, submitter_);
+      }
+      if (((bitField4_ & 0x00000020) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(138, deactivate_);
+      }
+      if (((bitField4_ & 0x00000040) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(139, postOnly_);
+      }
+      if (((bitField4_ & 0x00000080) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(140, allowPreOpen_);
+      }
+      if (((bitField4_ & 0x00000100) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(141, ignoreOpenAuction_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -8287,6 +8435,26 @@ java.lang.String defaultValue) {
         if (!getSubmitter()
             .equals(other.getSubmitter())) return false;
       }
+      if (hasDeactivate() != other.hasDeactivate()) return false;
+      if (hasDeactivate()) {
+        if (getDeactivate()
+            != other.getDeactivate()) return false;
+      }
+      if (hasPostOnly() != other.hasPostOnly()) return false;
+      if (hasPostOnly()) {
+        if (getPostOnly()
+            != other.getPostOnly()) return false;
+      }
+      if (hasAllowPreOpen() != other.hasAllowPreOpen()) return false;
+      if (hasAllowPreOpen()) {
+        if (getAllowPreOpen()
+            != other.getAllowPreOpen()) return false;
+      }
+      if (hasIgnoreOpenAuction() != other.hasIgnoreOpenAuction()) return false;
+      if (hasIgnoreOpenAuction()) {
+        if (getIgnoreOpenAuction()
+            != other.getIgnoreOpenAuction()) return false;
+      }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -8903,6 +9071,26 @@ java.lang.String defaultValue) {
         hash = (37 * hash) + SUBMITTER_FIELD_NUMBER;
         hash = (53 * hash) + getSubmitter().hashCode();
       }
+      if (hasDeactivate()) {
+        hash = (37 * hash) + DEACTIVATE_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+            getDeactivate());
+      }
+      if (hasPostOnly()) {
+        hash = (37 * hash) + POSTONLY_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+            getPostOnly());
+      }
+      if (hasAllowPreOpen()) {
+        hash = (37 * hash) + ALLOWPREOPEN_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+            getAllowPreOpen());
+      }
+      if (hasIgnoreOpenAuction()) {
+        hash = (37 * hash) + IGNOREOPENAUCTION_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+            getIgnoreOpenAuction());
+      }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -9222,6 +9410,10 @@ java.lang.String defaultValue) {
         includeOvernight_ = false;
         manualOrderIndicator_ = 0;
         submitter_ = "";
+        deactivate_ = false;
+        postOnly_ = false;
+        allowPreOpen_ = false;
+        ignoreOpenAuction_ = false;
         return this;
       }
 
@@ -9848,6 +10040,22 @@ java.lang.String defaultValue) {
           result.submitter_ = submitter_;
           to_bitField4_ |= 0x00000010;
         }
+        if (((from_bitField4_ & 0x00000200) != 0)) {
+          result.deactivate_ = deactivate_;
+          to_bitField4_ |= 0x00000020;
+        }
+        if (((from_bitField4_ & 0x00000400) != 0)) {
+          result.postOnly_ = postOnly_;
+          to_bitField4_ |= 0x00000040;
+        }
+        if (((from_bitField4_ & 0x00000800) != 0)) {
+          result.allowPreOpen_ = allowPreOpen_;
+          to_bitField4_ |= 0x00000080;
+        }
+        if (((from_bitField4_ & 0x00001000) != 0)) {
+          result.ignoreOpenAuction_ = ignoreOpenAuction_;
+          to_bitField4_ |= 0x00000100;
+        }
         result.bitField3_ |= to_bitField3_;
         result.bitField4_ |= to_bitField4_;
       }
@@ -10391,6 +10599,18 @@ java.lang.String defaultValue) {
           submitter_ = other.submitter_;
           bitField4_ |= 0x00000100;
           onChanged();
+        }
+        if (other.hasDeactivate()) {
+          setDeactivate(other.getDeactivate());
+        }
+        if (other.hasPostOnly()) {
+          setPostOnly(other.getPostOnly());
+        }
+        if (other.hasAllowPreOpen()) {
+          setAllowPreOpen(other.getAllowPreOpen());
+        }
+        if (other.hasIgnoreOpenAuction()) {
+          setIgnoreOpenAuction(other.getIgnoreOpenAuction());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -11125,6 +11345,26 @@ java.lang.String defaultValue) {
                 bitField4_ |= 0x00000100;
                 break;
               } // case 1098
+              case 1104: {
+                deactivate_ = input.readBool();
+                bitField4_ |= 0x00000200;
+                break;
+              } // case 1104
+              case 1112: {
+                postOnly_ = input.readBool();
+                bitField4_ |= 0x00000400;
+                break;
+              } // case 1112
+              case 1120: {
+                allowPreOpen_ = input.readBool();
+                bitField4_ |= 0x00000800;
+                break;
+              } // case 1120
+              case 1128: {
+                ignoreOpenAuction_ = input.readBool();
+                bitField4_ |= 0x00001000;
+                break;
+              } // case 1128
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -19457,6 +19697,166 @@ java.lang.String defaultValue) {
         return this;
       }
 
+      private boolean deactivate_ ;
+      /**
+       * <code>optional bool deactivate = 138;</code>
+       * @return Whether the deactivate field is set.
+       */
+      @java.lang.Override
+      public boolean hasDeactivate() {
+        return ((bitField4_ & 0x00000200) != 0);
+      }
+      /**
+       * <code>optional bool deactivate = 138;</code>
+       * @return The deactivate.
+       */
+      @java.lang.Override
+      public boolean getDeactivate() {
+        return deactivate_;
+      }
+      /**
+       * <code>optional bool deactivate = 138;</code>
+       * @param value The deactivate to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeactivate(boolean value) {
+
+        deactivate_ = value;
+        bitField4_ |= 0x00000200;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional bool deactivate = 138;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDeactivate() {
+        bitField4_ = (bitField4_ & ~0x00000200);
+        deactivate_ = false;
+        onChanged();
+        return this;
+      }
+
+      private boolean postOnly_ ;
+      /**
+       * <code>optional bool postOnly = 139;</code>
+       * @return Whether the postOnly field is set.
+       */
+      @java.lang.Override
+      public boolean hasPostOnly() {
+        return ((bitField4_ & 0x00000400) != 0);
+      }
+      /**
+       * <code>optional bool postOnly = 139;</code>
+       * @return The postOnly.
+       */
+      @java.lang.Override
+      public boolean getPostOnly() {
+        return postOnly_;
+      }
+      /**
+       * <code>optional bool postOnly = 139;</code>
+       * @param value The postOnly to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPostOnly(boolean value) {
+
+        postOnly_ = value;
+        bitField4_ |= 0x00000400;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional bool postOnly = 139;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPostOnly() {
+        bitField4_ = (bitField4_ & ~0x00000400);
+        postOnly_ = false;
+        onChanged();
+        return this;
+      }
+
+      private boolean allowPreOpen_ ;
+      /**
+       * <code>optional bool allowPreOpen = 140;</code>
+       * @return Whether the allowPreOpen field is set.
+       */
+      @java.lang.Override
+      public boolean hasAllowPreOpen() {
+        return ((bitField4_ & 0x00000800) != 0);
+      }
+      /**
+       * <code>optional bool allowPreOpen = 140;</code>
+       * @return The allowPreOpen.
+       */
+      @java.lang.Override
+      public boolean getAllowPreOpen() {
+        return allowPreOpen_;
+      }
+      /**
+       * <code>optional bool allowPreOpen = 140;</code>
+       * @param value The allowPreOpen to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAllowPreOpen(boolean value) {
+
+        allowPreOpen_ = value;
+        bitField4_ |= 0x00000800;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional bool allowPreOpen = 140;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAllowPreOpen() {
+        bitField4_ = (bitField4_ & ~0x00000800);
+        allowPreOpen_ = false;
+        onChanged();
+        return this;
+      }
+
+      private boolean ignoreOpenAuction_ ;
+      /**
+       * <code>optional bool ignoreOpenAuction = 141;</code>
+       * @return Whether the ignoreOpenAuction field is set.
+       */
+      @java.lang.Override
+      public boolean hasIgnoreOpenAuction() {
+        return ((bitField4_ & 0x00001000) != 0);
+      }
+      /**
+       * <code>optional bool ignoreOpenAuction = 141;</code>
+       * @return The ignoreOpenAuction.
+       */
+      @java.lang.Override
+      public boolean getIgnoreOpenAuction() {
+        return ignoreOpenAuction_;
+      }
+      /**
+       * <code>optional bool ignoreOpenAuction = 141;</code>
+       * @param value The ignoreOpenAuction to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIgnoreOpenAuction(boolean value) {
+
+        ignoreOpenAuction_ = value;
+        bitField4_ |= 0x00001000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional bool ignoreOpenAuction = 141;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearIgnoreOpenAuction() {
+        bitField4_ = (bitField4_ & ~0x00001000);
+        ignoreOpenAuction_ = false;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:protobuf.Order)
     }
 
@@ -19538,7 +19938,7 @@ java.lang.String defaultValue) {
   static {
     java.lang.String[] descriptorData = {
       "\n\013Order.proto\022\010protobuf\032\024OrderCondition." +
-      "proto\032\024SoftDollarTier.proto\"\2776\n\005Order\022\025\n" +
+      "proto\032\024SoftDollarTier.proto\"\3657\n\005Order\022\025\n" +
       "\010clientId\030\001 \001(\005H\000\210\001\001\022\024\n\007orderId\030\002 \001(\005H\001\210" +
       "\001\001\022\023\n\006permId\030\003 \001(\003H\002\210\001\001\022\025\n\010parentId\030\004 \001(" +
       "\005H\003\210\001\001\022\023\n\006action\030\005 \001(\tH\004\210\001\001\022\032\n\rtotalQuan" +
@@ -19644,77 +20044,82 @@ java.lang.String defaultValue) {
       "cruedInterest\030\206\001 \001(\tH\201\001\210\001\001\022\037\n\020includeOve" +
       "rnight\030\207\001 \001(\010H\202\001\210\001\001\022#\n\024manualOrderIndica" +
       "tor\030\210\001 \001(\005H\203\001\210\001\001\022\030\n\tsubmitter\030\211\001 \001(\tH\204\001\210" +
-      "\001\001\0321\n\017AlgoParamsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005va" +
-      "lue\030\002 \001(\t:\0028\001\032>\n\034SmartComboRoutingParams" +
-      "Entry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\0327\n" +
-      "\025OrderMiscOptionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005v" +
-      "alue\030\002 \001(\t:\0028\001B\013\n\t_clientIdB\n\n\010_orderIdB" +
-      "\t\n\007_permIdB\013\n\t_parentIdB\t\n\007_actionB\020\n\016_t" +
-      "otalQuantityB\016\n\014_displaySizeB\014\n\n_orderTy" +
-      "peB\013\n\t_lmtPriceB\013\n\t_auxPriceB\006\n\004_tifB\n\n\010" +
-      "_accountB\017\n\r_settlingFirmB\022\n\020_clearingAc" +
-      "countB\021\n\017_clearingIntentB\014\n\n_allOrNoneB\r" +
-      "\n\013_blockOrderB\t\n\007_hiddenB\r\n\013_outsideRthB" +
-      "\016\n\014_sweepToFillB\020\n\016_percentOffsetB\022\n\020_tr" +
-      "ailingPercentB\021\n\017_trailStopPriceB\t\n\007_min" +
-      "QtyB\020\n\016_goodAfterTimeB\017\n\r_goodTillDateB\013" +
-      "\n\t_ocaGroupB\013\n\t_orderRefB\n\n\010_rule80AB\n\n\010" +
-      "_ocaTypeB\020\n\016_triggerMethodB\022\n\020_activeSta" +
-      "rtTimeB\021\n\017_activeStopTimeB\n\n\010_faGroupB\013\n" +
-      "\t_faMethodB\017\n\r_faPercentageB\r\n\013_volatili" +
-      "tyB\021\n\017_volatilityTypeB\023\n\021_continuousUpda" +
-      "teB\025\n\023_referencePriceTypeB\030\n\026_deltaNeutr" +
-      "alOrderTypeB\027\n\025_deltaNeutralAuxPriceB\024\n\022" +
-      "_deltaNeutralConIdB\030\n\026_deltaNeutralOpenC" +
-      "loseB\030\n\026_deltaNeutralShortSaleB\034\n\032_delta" +
-      "NeutralShortSaleSlotB!\n\037_deltaNeutralDes" +
-      "ignatedLocationB\025\n\023_scaleInitLevelSizeB\025" +
-      "\n\023_scaleSubsLevelSizeB\026\n\024_scalePriceIncr" +
-      "ementB\030\n\026_scalePriceAdjustValueB\033\n\031_scal" +
-      "ePriceAdjustIntervalB\024\n\022_scaleProfitOffs" +
-      "etB\021\n\017_scaleAutoResetB\024\n\022_scaleInitPosit" +
-      "ionB\023\n\021_scaleInitFillQtyB\025\n\023_scaleRandom" +
-      "PercentB\r\n\013_scaleTableB\014\n\n_hedgeTypeB\r\n\013" +
-      "_hedgeParamB\017\n\r_algoStrategyB\t\n\007_algoIdB" +
-      "\t\n\007_whatIfB\013\n\t_transmitB \n\036_overridePerc" +
-      "entageConstraintsB\014\n\n_openCloseB\t\n\007_orig" +
-      "inB\020\n\016_shortSaleSlotB\025\n\023_designatedLocat" +
-      "ionB\r\n\013_exemptCodeB\033\n\031_deltaNeutralSettl" +
-      "ingFirmB\036\n\034_deltaNeutralClearingAccountB" +
-      "\035\n\033_deltaNeutralClearingIntentB\023\n\021_discr" +
-      "etionaryAmtB\025\n\023_optOutSmartRoutingB\020\n\016_s" +
-      "tartingPriceB\020\n\016_stockRefPriceB\010\n\006_delta" +
-      "B\022\n\020_stockRangeLowerB\022\n\020_stockRangeUpper" +
-      "B\n\n\010_notHeldB\014\n\n_solicitedB\020\n\016_randomize" +
-      "SizeB\021\n\017_randomizePriceB\026\n\024_referenceCon" +
-      "tractIdB\025\n\023_peggedChangeAmountB\037\n\035_isPeg" +
-      "gedChangeAmountDecreaseB\030\n\026_referenceCha" +
-      "ngeAmountB\026\n\024_referenceExchangeIdB\024\n\022_ad" +
-      "justedOrderTypeB\017\n\r_triggerPriceB\024\n\022_adj" +
-      "ustedStopPriceB\031\n\027_adjustedStopLimitPric" +
-      "eB\031\n\027_adjustedTrailingAmountB\031\n\027_adjusta" +
-      "bleTrailingUnitB\021\n\017_lmtPriceOffsetB\030\n\026_c" +
-      "onditionsCancelOrderB\026\n\024_conditionsIgnor" +
-      "eRthB\014\n\n_modelCodeB\016\n\014_extOperatorB\021\n\017_s" +
-      "oftDollarTierB\n\n\010_cashQtyB\026\n\024_mifid2Deci" +
-      "sionMakerB\025\n\023_mifid2DecisionAlgoB\030\n\026_mif" +
-      "id2ExecutionTraderB\026\n\024_mifid2ExecutionAl" +
-      "goB\033\n\031_dontUseAutoPriceForHedgeB\021\n\017_isOm" +
-      "sContainerB\036\n\034_discretionaryUpToLimitPri" +
-      "ceB\021\n\017_autoCancelDateB\021\n\017_filledQuantity" +
-      "B\022\n\020_refFuturesConIdB\023\n\021_autoCancelParen" +
-      "tB\016\n\014_shareholderB\020\n\016_imbalanceOnlyB\027\n\025_" +
-      "routeMarketableToBboB\017\n\r_parentPermIdB\023\n" +
-      "\021_usePriceMgmtAlgoB\013\n\t_durationB\014\n\n_post" +
-      "ToAtsB\030\n\026_advancedErrorOverrideB\022\n\020_manu" +
-      "alOrderTimeB\016\n\014_minTradeQtyB\021\n\017_minCompe" +
-      "teSizeB\033\n\031_competeAgainstBestOffsetB\023\n\021_" +
-      "midOffsetAtWholeB\022\n\020_midOffsetAtHalfB\022\n\020" +
-      "_customerAccountB\027\n\025_professionalCustome" +
-      "rB\026\n\024_bondAccruedInterestB\023\n\021_includeOve" +
-      "rnightB\027\n\025_manualOrderIndicatorB\014\n\n_subm" +
-      "itterB5\n\026com.ib.client.protobufB\nOrderPr" +
-      "oto\252\002\016IBApi.protobufb\006proto3"
+      "\001\001\022\031\n\ndeactivate\030\212\001 \001(\010H\205\001\210\001\001\022\027\n\010postOnl" +
+      "y\030\213\001 \001(\010H\206\001\210\001\001\022\033\n\014allowPreOpen\030\214\001 \001(\010H\207\001" +
+      "\210\001\001\022 \n\021ignoreOpenAuction\030\215\001 \001(\010H\210\001\210\001\001\0321\n" +
+      "\017AlgoParamsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002" +
+      " \001(\t:\0028\001\032>\n\034SmartComboRoutingParamsEntry" +
+      "\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\0327\n\025Orde" +
+      "rMiscOptionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030" +
+      "\002 \001(\t:\0028\001B\013\n\t_clientIdB\n\n\010_orderIdB\t\n\007_p" +
+      "ermIdB\013\n\t_parentIdB\t\n\007_actionB\020\n\016_totalQ" +
+      "uantityB\016\n\014_displaySizeB\014\n\n_orderTypeB\013\n" +
+      "\t_lmtPriceB\013\n\t_auxPriceB\006\n\004_tifB\n\n\010_acco" +
+      "untB\017\n\r_settlingFirmB\022\n\020_clearingAccount" +
+      "B\021\n\017_clearingIntentB\014\n\n_allOrNoneB\r\n\013_bl" +
+      "ockOrderB\t\n\007_hiddenB\r\n\013_outsideRthB\016\n\014_s" +
+      "weepToFillB\020\n\016_percentOffsetB\022\n\020_trailin" +
+      "gPercentB\021\n\017_trailStopPriceB\t\n\007_minQtyB\020" +
+      "\n\016_goodAfterTimeB\017\n\r_goodTillDateB\013\n\t_oc" +
+      "aGroupB\013\n\t_orderRefB\n\n\010_rule80AB\n\n\010_ocaT" +
+      "ypeB\020\n\016_triggerMethodB\022\n\020_activeStartTim" +
+      "eB\021\n\017_activeStopTimeB\n\n\010_faGroupB\013\n\t_faM" +
+      "ethodB\017\n\r_faPercentageB\r\n\013_volatilityB\021\n" +
+      "\017_volatilityTypeB\023\n\021_continuousUpdateB\025\n" +
+      "\023_referencePriceTypeB\030\n\026_deltaNeutralOrd" +
+      "erTypeB\027\n\025_deltaNeutralAuxPriceB\024\n\022_delt" +
+      "aNeutralConIdB\030\n\026_deltaNeutralOpenCloseB" +
+      "\030\n\026_deltaNeutralShortSaleB\034\n\032_deltaNeutr" +
+      "alShortSaleSlotB!\n\037_deltaNeutralDesignat" +
+      "edLocationB\025\n\023_scaleInitLevelSizeB\025\n\023_sc" +
+      "aleSubsLevelSizeB\026\n\024_scalePriceIncrement" +
+      "B\030\n\026_scalePriceAdjustValueB\033\n\031_scalePric" +
+      "eAdjustIntervalB\024\n\022_scaleProfitOffsetB\021\n" +
+      "\017_scaleAutoResetB\024\n\022_scaleInitPositionB\023" +
+      "\n\021_scaleInitFillQtyB\025\n\023_scaleRandomPerce" +
+      "ntB\r\n\013_scaleTableB\014\n\n_hedgeTypeB\r\n\013_hedg" +
+      "eParamB\017\n\r_algoStrategyB\t\n\007_algoIdB\t\n\007_w" +
+      "hatIfB\013\n\t_transmitB \n\036_overridePercentag" +
+      "eConstraintsB\014\n\n_openCloseB\t\n\007_originB\020\n" +
+      "\016_shortSaleSlotB\025\n\023_designatedLocationB\r" +
+      "\n\013_exemptCodeB\033\n\031_deltaNeutralSettlingFi" +
+      "rmB\036\n\034_deltaNeutralClearingAccountB\035\n\033_d" +
+      "eltaNeutralClearingIntentB\023\n\021_discretion" +
+      "aryAmtB\025\n\023_optOutSmartRoutingB\020\n\016_starti" +
+      "ngPriceB\020\n\016_stockRefPriceB\010\n\006_deltaB\022\n\020_" +
+      "stockRangeLowerB\022\n\020_stockRangeUpperB\n\n\010_" +
+      "notHeldB\014\n\n_solicitedB\020\n\016_randomizeSizeB" +
+      "\021\n\017_randomizePriceB\026\n\024_referenceContract" +
+      "IdB\025\n\023_peggedChangeAmountB\037\n\035_isPeggedCh" +
+      "angeAmountDecreaseB\030\n\026_referenceChangeAm" +
+      "ountB\026\n\024_referenceExchangeIdB\024\n\022_adjuste" +
+      "dOrderTypeB\017\n\r_triggerPriceB\024\n\022_adjusted" +
+      "StopPriceB\031\n\027_adjustedStopLimitPriceB\031\n\027" +
+      "_adjustedTrailingAmountB\031\n\027_adjustableTr" +
+      "ailingUnitB\021\n\017_lmtPriceOffsetB\030\n\026_condit" +
+      "ionsCancelOrderB\026\n\024_conditionsIgnoreRthB" +
+      "\014\n\n_modelCodeB\016\n\014_extOperatorB\021\n\017_softDo" +
+      "llarTierB\n\n\010_cashQtyB\026\n\024_mifid2DecisionM" +
+      "akerB\025\n\023_mifid2DecisionAlgoB\030\n\026_mifid2Ex" +
+      "ecutionTraderB\026\n\024_mifid2ExecutionAlgoB\033\n" +
+      "\031_dontUseAutoPriceForHedgeB\021\n\017_isOmsCont" +
+      "ainerB\036\n\034_discretionaryUpToLimitPriceB\021\n" +
+      "\017_autoCancelDateB\021\n\017_filledQuantityB\022\n\020_" +
+      "refFuturesConIdB\023\n\021_autoCancelParentB\016\n\014" +
+      "_shareholderB\020\n\016_imbalanceOnlyB\027\n\025_route" +
+      "MarketableToBboB\017\n\r_parentPermIdB\023\n\021_use" +
+      "PriceMgmtAlgoB\013\n\t_durationB\014\n\n_postToAts" +
+      "B\030\n\026_advancedErrorOverrideB\022\n\020_manualOrd" +
+      "erTimeB\016\n\014_minTradeQtyB\021\n\017_minCompeteSiz" +
+      "eB\033\n\031_competeAgainstBestOffsetB\023\n\021_midOf" +
+      "fsetAtWholeB\022\n\020_midOffsetAtHalfB\022\n\020_cust" +
+      "omerAccountB\027\n\025_professionalCustomerB\026\n\024" +
+      "_bondAccruedInterestB\023\n\021_includeOvernigh" +
+      "tB\027\n\025_manualOrderIndicatorB\014\n\n_submitter" +
+      "B\r\n\013_deactivateB\013\n\t_postOnlyB\017\n\r_allowPr" +
+      "eOpenB\024\n\022_ignoreOpenAuctionB5\n\026com.ib.cl" +
+      "ient.protobufB\nOrderProto\252\002\016IBApi.protob" +
+      "ufb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -19727,7 +20132,7 @@ java.lang.String defaultValue) {
     internal_static_protobuf_Order_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_protobuf_Order_descriptor,
-        new java.lang.String[] { "ClientId", "OrderId", "PermId", "ParentId", "Action", "TotalQuantity", "DisplaySize", "OrderType", "LmtPrice", "AuxPrice", "Tif", "Account", "SettlingFirm", "ClearingAccount", "ClearingIntent", "AllOrNone", "BlockOrder", "Hidden", "OutsideRth", "SweepToFill", "PercentOffset", "TrailingPercent", "TrailStopPrice", "MinQty", "GoodAfterTime", "GoodTillDate", "OcaGroup", "OrderRef", "Rule80A", "OcaType", "TriggerMethod", "ActiveStartTime", "ActiveStopTime", "FaGroup", "FaMethod", "FaPercentage", "Volatility", "VolatilityType", "ContinuousUpdate", "ReferencePriceType", "DeltaNeutralOrderType", "DeltaNeutralAuxPrice", "DeltaNeutralConId", "DeltaNeutralOpenClose", "DeltaNeutralShortSale", "DeltaNeutralShortSaleSlot", "DeltaNeutralDesignatedLocation", "ScaleInitLevelSize", "ScaleSubsLevelSize", "ScalePriceIncrement", "ScalePriceAdjustValue", "ScalePriceAdjustInterval", "ScaleProfitOffset", "ScaleAutoReset", "ScaleInitPosition", "ScaleInitFillQty", "ScaleRandomPercent", "ScaleTable", "HedgeType", "HedgeParam", "AlgoStrategy", "AlgoParams", "AlgoId", "SmartComboRoutingParams", "WhatIf", "Transmit", "OverridePercentageConstraints", "OpenClose", "Origin", "ShortSaleSlot", "DesignatedLocation", "ExemptCode", "DeltaNeutralSettlingFirm", "DeltaNeutralClearingAccount", "DeltaNeutralClearingIntent", "DiscretionaryAmt", "OptOutSmartRouting", "StartingPrice", "StockRefPrice", "Delta", "StockRangeLower", "StockRangeUpper", "NotHeld", "OrderMiscOptions", "Solicited", "RandomizeSize", "RandomizePrice", "ReferenceContractId", "PeggedChangeAmount", "IsPeggedChangeAmountDecrease", "ReferenceChangeAmount", "ReferenceExchangeId", "AdjustedOrderType", "TriggerPrice", "AdjustedStopPrice", "AdjustedStopLimitPrice", "AdjustedTrailingAmount", "AdjustableTrailingUnit", "LmtPriceOffset", "Conditions", "ConditionsCancelOrder", "ConditionsIgnoreRth", "ModelCode", "ExtOperator", "SoftDollarTier", "CashQty", "Mifid2DecisionMaker", "Mifid2DecisionAlgo", "Mifid2ExecutionTrader", "Mifid2ExecutionAlgo", "DontUseAutoPriceForHedge", "IsOmsContainer", "DiscretionaryUpToLimitPrice", "AutoCancelDate", "FilledQuantity", "RefFuturesConId", "AutoCancelParent", "Shareholder", "ImbalanceOnly", "RouteMarketableToBbo", "ParentPermId", "UsePriceMgmtAlgo", "Duration", "PostToAts", "AdvancedErrorOverride", "ManualOrderTime", "MinTradeQty", "MinCompeteSize", "CompeteAgainstBestOffset", "MidOffsetAtWhole", "MidOffsetAtHalf", "CustomerAccount", "ProfessionalCustomer", "BondAccruedInterest", "IncludeOvernight", "ManualOrderIndicator", "Submitter", });
+        new java.lang.String[] { "ClientId", "OrderId", "PermId", "ParentId", "Action", "TotalQuantity", "DisplaySize", "OrderType", "LmtPrice", "AuxPrice", "Tif", "Account", "SettlingFirm", "ClearingAccount", "ClearingIntent", "AllOrNone", "BlockOrder", "Hidden", "OutsideRth", "SweepToFill", "PercentOffset", "TrailingPercent", "TrailStopPrice", "MinQty", "GoodAfterTime", "GoodTillDate", "OcaGroup", "OrderRef", "Rule80A", "OcaType", "TriggerMethod", "ActiveStartTime", "ActiveStopTime", "FaGroup", "FaMethod", "FaPercentage", "Volatility", "VolatilityType", "ContinuousUpdate", "ReferencePriceType", "DeltaNeutralOrderType", "DeltaNeutralAuxPrice", "DeltaNeutralConId", "DeltaNeutralOpenClose", "DeltaNeutralShortSale", "DeltaNeutralShortSaleSlot", "DeltaNeutralDesignatedLocation", "ScaleInitLevelSize", "ScaleSubsLevelSize", "ScalePriceIncrement", "ScalePriceAdjustValue", "ScalePriceAdjustInterval", "ScaleProfitOffset", "ScaleAutoReset", "ScaleInitPosition", "ScaleInitFillQty", "ScaleRandomPercent", "ScaleTable", "HedgeType", "HedgeParam", "AlgoStrategy", "AlgoParams", "AlgoId", "SmartComboRoutingParams", "WhatIf", "Transmit", "OverridePercentageConstraints", "OpenClose", "Origin", "ShortSaleSlot", "DesignatedLocation", "ExemptCode", "DeltaNeutralSettlingFirm", "DeltaNeutralClearingAccount", "DeltaNeutralClearingIntent", "DiscretionaryAmt", "OptOutSmartRouting", "StartingPrice", "StockRefPrice", "Delta", "StockRangeLower", "StockRangeUpper", "NotHeld", "OrderMiscOptions", "Solicited", "RandomizeSize", "RandomizePrice", "ReferenceContractId", "PeggedChangeAmount", "IsPeggedChangeAmountDecrease", "ReferenceChangeAmount", "ReferenceExchangeId", "AdjustedOrderType", "TriggerPrice", "AdjustedStopPrice", "AdjustedStopLimitPrice", "AdjustedTrailingAmount", "AdjustableTrailingUnit", "LmtPriceOffset", "Conditions", "ConditionsCancelOrder", "ConditionsIgnoreRth", "ModelCode", "ExtOperator", "SoftDollarTier", "CashQty", "Mifid2DecisionMaker", "Mifid2DecisionAlgo", "Mifid2ExecutionTrader", "Mifid2ExecutionAlgo", "DontUseAutoPriceForHedge", "IsOmsContainer", "DiscretionaryUpToLimitPrice", "AutoCancelDate", "FilledQuantity", "RefFuturesConId", "AutoCancelParent", "Shareholder", "ImbalanceOnly", "RouteMarketableToBbo", "ParentPermId", "UsePriceMgmtAlgo", "Duration", "PostToAts", "AdvancedErrorOverride", "ManualOrderTime", "MinTradeQty", "MinCompeteSize", "CompeteAgainstBestOffset", "MidOffsetAtWhole", "MidOffsetAtHalf", "CustomerAccount", "ProfessionalCustomer", "BondAccruedInterest", "IncludeOvernight", "ManualOrderIndicator", "Submitter", "Deactivate", "PostOnly", "AllowPreOpen", "IgnoreOpenAuction", });
     internal_static_protobuf_Order_AlgoParamsEntry_descriptor =
       internal_static_protobuf_Order_descriptor.getNestedTypes().get(0);
     internal_static_protobuf_Order_AlgoParamsEntry_fieldAccessorTable = new

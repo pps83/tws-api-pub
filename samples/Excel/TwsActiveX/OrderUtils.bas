@@ -165,6 +165,9 @@ Public Enum ExtendedOrderAttributesColumns
     Col_INCLUDE_OVERNIGHT
     Col_MANUAL_ORDER_INDICATOR
     Col_IMBALANCE_ONLY
+    Col_POST_ONLY
+    Col_ALLOW_PRE_OPEN
+    Col_IGNORE_OPEN_AUCTION
 End Enum
 
 ' other constants
@@ -432,6 +435,9 @@ Private Sub PlaceModifyOrder( _
         .includeOvernight = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_INCLUDE_OVERNIGHT).value, .includeOvernight)
         .manualOrderIndicator = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_MANUAL_ORDER_INDICATOR).value, .manualOrderIndicator)
         .imbalanceOnly = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_IMBALANCE_ONLY).value, .imbalanceOnly)
+        .postOnly = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_POST_ONLY).value, .postOnly)
+        .allowPreOpen = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_ALLOW_PRE_OPEN).value, .allowPreOpen)
+        .ignoreOpenAuction = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_IGNORE_OPEN_AUCTION).value, .ignoreOpenAuction)
     End With
 
     ' combo legs
