@@ -282,6 +282,7 @@ namespace IBApi
             if (orderProto.HasPostOnly) order.PostOnly = orderProto.PostOnly;
             if (orderProto.HasAllowPreOpen) order.AllowPreOpen = orderProto.AllowPreOpen;
             if (orderProto.HasIgnoreOpenAuction) order.IgnoreOpenAuction = orderProto.IgnoreOpenAuction;
+            if (orderProto.HasDeactivate) order.Deactivate = orderProto.Deactivate;
 
             return order;
         }

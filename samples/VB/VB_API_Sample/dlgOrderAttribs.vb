@@ -217,6 +217,7 @@ Public Class dlgOrderAttribs
     Friend WithEvents checkIgnoreOpenAuction As CheckBox
     Friend WithEvents checkPostOnly As CheckBox
     Friend WithEvents checkAllowPreOpen As CheckBox
+    Friend WithEvents checkDeactivate As CheckBox
     Public WithEvents Label41 As System.Windows.Forms.Label
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
@@ -400,6 +401,7 @@ Public Class dlgOrderAttribs
         Me.checkIgnoreOpenAuction = New System.Windows.Forms.CheckBox()
         Me.checkPostOnly = New System.Windows.Forms.CheckBox()
         Me.checkAllowPreOpen = New System.Windows.Forms.CheckBox()
+        Me.checkDeactivate = New System.Windows.Forms.CheckBox()
         Me.SuspendLayout()
         '
         'txtHedgeParam
@@ -2839,11 +2841,22 @@ Public Class dlgOrderAttribs
         Me.checkAllowPreOpen.Text = "Allow Pre-Open"
         Me.checkAllowPreOpen.UseVisualStyleBackColor = True
         '
+        'checkDeactivate
+        '
+        Me.checkDeactivate.AutoSize = True
+        Me.checkDeactivate.Location = New System.Drawing.Point(753, 567)
+        Me.checkDeactivate.Name = "checkDeactivate"
+        Me.checkDeactivate.Size = New System.Drawing.Size(77, 18)
+        Me.checkDeactivate.TabIndex = 191
+        Me.checkDeactivate.Text = "Deactivate"
+        Me.checkDeactivate.UseVisualStyleBackColor = True
+        '
         'dlgOrderAttribs
         '
         Me.AutoScaleBaseSize = New System.Drawing.Size(5, 13)
         Me.BackColor = System.Drawing.Color.Gainsboro
         Me.ClientSize = New System.Drawing.Size(866, 837)
+        Me.Controls.Add(Me.checkDeactivate)
         Me.Controls.Add(Me.checkAllowPreOpen)
         Me.Controls.Add(Me.checkPostOnly)
         Me.Controls.Add(Me.checkIgnoreOpenAuction)
@@ -3353,6 +3366,7 @@ Public Class dlgOrderAttribs
         m_orderInfo.PostOnly = checkPostOnly.Checked
         m_orderInfo.AllowPreOpen = checkAllowPreOpen.Checked
         m_orderInfo.IgnoreOpenAuction = checkIgnoreOpenAuction.Checked
+        m_orderInfo.Deactivate = checkDeactivate.Checked
 
         m_orderCancel.ManualOrderCancelTime = txtManualOrderCancelTime.Text
         m_orderCancel.ExtOperator = txtExtOperator.Text

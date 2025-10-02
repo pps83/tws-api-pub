@@ -388,6 +388,7 @@ public class EDecoderUtils {
         if (orderProto.hasPostOnly()) order.postOnly(orderProto.getPostOnly());
         if (orderProto.hasAllowPreOpen()) order.allowPreOpen(orderProto.getAllowPreOpen());
         if (orderProto.hasIgnoreOpenAuction()) order.ignoreOpenAuction(orderProto.getIgnoreOpenAuction());
+        if (orderProto.hasDeactivate()) order.deactivate(orderProto.getDeactivate());
 
         return order;
     }

@@ -369,8 +369,9 @@ public class OrderUtils {
             item.add(Utils.toString(openOrderData.order().postOnly()));
             item.add(Utils.toString(openOrderData.order().allowPreOpen()));
             item.add(Utils.toString(openOrderData.order().ignoreOpenAuction()));
+            item.add(Utils.toString(openOrderData.order().deactivate()));
         } else {
-            for (int j = 0; j < 114; j++) {
+            for (int j = 0; j < 115; j++) {
                 item.add(Utils.toString(""));
             }
         }

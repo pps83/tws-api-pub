@@ -350,6 +350,7 @@ namespace IBSampleApp
             order.PostOnly = postOnly.Checked;
             order.AllowPreOpen = allowPreOpen.Checked;
             order.IgnoreOpenAuction = ignoreOpenAuction.Checked;
+            order.Deactivate = deactivate.Checked;
         }
 
         private void FillExtendedOrderCancelAttributes(OrderCancel orderCancel)

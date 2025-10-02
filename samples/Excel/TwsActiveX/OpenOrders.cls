@@ -123,6 +123,7 @@ Private Enum ExtendedOpenOrderAttributesColumns
     Col_POST_ONLY
     Col_ALLOW_PRE_OPEN
     Col_IGNORE_OPEN_AUCTION
+    Col_DEACTIVATE
 End Enum
 
 Private contractTable As Range
@@ -331,6 +332,7 @@ Sub UpdateOpenOrder(orderId As Long, contract As TwsLib.IContract, order As TwsL
         ExtendedAttributesTable(rowId, Col_POST_ONLY).value = .postOnly
         ExtendedAttributesTable(rowId, Col_ALLOW_PRE_OPEN).value = .allowPreOpen
         ExtendedAttributesTable(rowId, Col_IGNORE_OPEN_AUCTION).value = .ignoreOpenAuction
+        ExtendedAttributesTable(rowId, Col_DEACTIVATE).value = .Deactivate
     End With
 
     If Not order.SmartComboRoutingParams Is Nothing Then

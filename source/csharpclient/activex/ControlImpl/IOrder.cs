@@ -394,5 +394,8 @@ namespace TWSLib
 
         [DispId(204)]
         bool ignoreOpenAuction { get; set; }
+
+        [DispId(205)]
+        bool deactivate { get; set; }
     }
 }

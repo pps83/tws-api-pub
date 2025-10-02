@@ -289,6 +289,7 @@ public class EClientUtils {
         if (order.postOnly()) orderBuilder.setPostOnly(order.postOnly());
         if (order.allowPreOpen()) orderBuilder.setAllowPreOpen(order.allowPreOpen());
         if (order.ignoreOpenAuction()) orderBuilder.setIgnoreOpenAuction(order.ignoreOpenAuction());
+        if (order.deactivate()) orderBuilder.setDeactivate(order.deactivate());
 
         return orderBuilder.build();
     }

@@ -521,6 +521,7 @@ class TicketDlg extends JDialog {
         final JCheckBox m_discretionaryUpToLimitPrice = new JCheckBox();
         final JCheckBox m_autoCancelParent = new JCheckBox();
         final JCheckBox m_solicited = new JCheckBox();
+		final JCheckBox m_deactivate = new JCheckBox();
 		
 		
 
@@ -561,6 +562,7 @@ class TicketDlg extends JDialog {
             right.add("OMS Container", m_omsContainer);
 			right.add("Auto Cancel Parent", m_autoCancelParent);
 			right.add("Solicited", m_solicited);
+			right.add("Deactivate", m_deactivate);
 			
 			HorzPanel checks = new HorzPanel();
 			checks.add( left);
@@ -604,6 +606,7 @@ class TicketDlg extends JDialog {
 			m_discretionaryUpToLimitPrice.setSelected(m_order.discretionaryUpToLimitPrice());
 			m_autoCancelParent.setSelected(m_order.autoCancelParent());
 			m_solicited.setSelected(m_order.solicited());
+			m_deactivate.setSelected(m_order.deactivate());
 			
 			ApiDemo.INSTANCE.controller().reqSoftDollarTiers(tiers -> {
                 m_softDollarTiers.invalidate();
@@ -649,6 +652,7 @@ class TicketDlg extends JDialog {
 			m_order.discretionaryUpToLimitPrice(m_discretionaryUpToLimitPrice.isSelected());
 			m_order.autoCancelParent(m_autoCancelParent.isSelected());
 			m_order.solicited(m_solicited.isSelected());
+			m_order.deactivate(m_deactivate.isSelected());
 		}
 	}
 	

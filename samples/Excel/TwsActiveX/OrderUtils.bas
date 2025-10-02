@@ -168,6 +168,7 @@ Public Enum ExtendedOrderAttributesColumns
     Col_POST_ONLY
     Col_ALLOW_PRE_OPEN
     Col_IGNORE_OPEN_AUCTION
+    Col_DEACTIVATE
 End Enum
 
 ' other constants
@@ -438,6 +439,7 @@ Private Sub PlaceModifyOrder( _
         .postOnly = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_POST_ONLY).value, .postOnly)
         .allowPreOpen = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_ALLOW_PRE_OPEN).value, .allowPreOpen)
         .ignoreOpenAuction = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_IGNORE_OPEN_AUCTION).value, .ignoreOpenAuction)
+        .Deactivate = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_DEACTIVATE).value, .Deactivate)
     End With
 
     ' combo legs

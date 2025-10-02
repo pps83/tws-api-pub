@@ -379,5 +379,6 @@ namespace TWSLib
         bool TWSLib.IOrder.postOnly { get { return data.PostOnly; } set { data.PostOnly = value; } }
         bool TWSLib.IOrder.allowPreOpen { get { return data.AllowPreOpen; } set { data.AllowPreOpen = value; } }
         bool TWSLib.IOrder.ignoreOpenAuction { get { return data.IgnoreOpenAuction; } set { data.IgnoreOpenAuction = value; } }
+        bool TWSLib.IOrder.deactivate { get { return data.Deactivate; } set { data.Deactivate = value; } }
     }
 }

@@ -299,6 +299,7 @@ namespace IBSampleApp.ui
             liveOrdersGrid["postOnlyColumn", rowIndex].Value = orderMessage.Order.PostOnly;
             liveOrdersGrid["allowPreOpenColumn", rowIndex].Value = orderMessage.Order.AllowPreOpen;
             liveOrdersGrid["ignoreOpenAuctionColumn", rowIndex].Value = orderMessage.Order.IgnoreOpenAuction;
+            liveOrdersGrid["deactivateColumn", rowIndex].Value = orderMessage.Order.Deactivate;
         }
 
         private void PopulateCompletedOrderRow(int rowIndex, CompletedOrderMessage completedOrderMessage)

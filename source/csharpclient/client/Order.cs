@@ -817,6 +817,11 @@ namespace IBApi
          */
         public bool IgnoreOpenAuction { get; set; }
 
+        /**
+         * @brief Deactivate
+         */
+        public bool Deactivate { get; set; }
+
         public Order()
         {
             LmtPrice = double.MaxValue;
@@ -908,6 +913,7 @@ namespace IBApi
             PostOnly = false;
             AllowPreOpen = false;
             IgnoreOpenAuction = false;
+            Deactivate = false;
         }
 
         // Note: Two orders can be 'equivalent' even if all fields do not match. This function is not intended to be used with Order objects returned from TWS.
@@ -1006,7 +1012,8 @@ namespace IBApi
                 ManualOrderIndicator != l_theOther.ManualOrderIndicator ||
                 PostOnly != l_theOther.PostOnly ||
                 AllowPreOpen != l_theOther.AllowPreOpen ||
-                IgnoreOpenAuction != l_theOther.IgnoreOpenAuction)
+                IgnoreOpenAuction != l_theOther.IgnoreOpenAuction ||
+                Deactivate != l_theOther.Deactivate)
             {
                 return false;
             }
@@ -1220,6 +1227,7 @@ namespace IBApi
             hashCode *= -1521134295 + PostOnly.GetHashCode();
             hashCode *= -1521134295 + AllowPreOpen.GetHashCode();
             hashCode *= -1521134295 + IgnoreOpenAuction.GetHashCode();
+            hashCode *= -1521134295 + Deactivate.GetHashCode();
 
             return hashCode;
         }

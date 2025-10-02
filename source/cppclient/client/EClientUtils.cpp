@@ -206,6 +206,7 @@ protobuf::Order EClientUtils::createOrderProto(const Order& order) {
     if (order.postOnly) orderProto.set_postonly(order.postOnly);
     if (order.allowPreOpen) orderProto.set_allowpreopen(order.allowPreOpen);
     if (order.ignoreOpenAuction) orderProto.set_ignoreopenauction(order.ignoreOpenAuction);
+    if (order.deactivate) orderProto.set_deactivate(order.deactivate);
 
     return orderProto;
 }

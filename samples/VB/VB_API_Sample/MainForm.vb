@@ -3846,6 +3846,7 @@ Friend Class MainForm
         appendBooleanFlag(Utils.ListType.ServerResponses, "postOnly", order.PostOnly)
         appendBooleanFlag(Utils.ListType.ServerResponses, "allowPreOpen", order.AllowPreOpen)
         appendBooleanFlag(Utils.ListType.ServerResponses, "ignoreOpenAuction", order.IgnoreOpenAuction)
+        appendBooleanFlag(Utils.ListType.ServerResponses, "deactivate", order.Deactivate)
 
         If order.WhatIf Then
             appendValidDoubleValue(Utils.ListType.ServerResponses, "initMarginBefore", orderState.InitMarginBefore)

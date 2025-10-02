@@ -282,6 +282,7 @@ def decodeOrder(orderId: int, contractProto: ContractProto, orderProto: OrderPro
     if orderProto.HasField('postOnly'): order.postOnly = orderProto.postOnly
     if orderProto.HasField('allowPreOpen'): order.allowPreOpen = orderProto.allowPreOpen
     if orderProto.HasField('ignoreOpenAuction'): order.ignoreOpenAuction = orderProto.ignoreOpenAuction
+    if orderProto.HasField('deactivate'): order.deactivate = orderProto.deactivate
 
     return order
 

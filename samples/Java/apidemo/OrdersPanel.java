@@ -234,7 +234,7 @@ public class OrdersPanel extends JPanel {
 		}
 		
 		@Override public int getColumnCount() {
-			return 20;
+			return 21;
 		}
 		
 		@Override public String getColumnName(int col) {
@@ -259,6 +259,7 @@ public class OrdersPanel extends JPanel {
 				case 17: return "Post Only";
 				case 18: return "Allow Pre-Open";
 				case 19: return "Ign Open Auc";
+				case 20: return "Deactivate";
 				
 				default: return null;
 			}
@@ -288,6 +289,7 @@ public class OrdersPanel extends JPanel {
 				case 17: return order.postOnly();
 				case 18: return order.allowPreOpen();
 				case 19: return order.ignoreOpenAuction();
+				case 20: return order.deactivate();
 				
 				default: return null;
 			}

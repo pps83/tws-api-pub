@@ -250,6 +250,7 @@ struct Order
 	bool postOnly = false;
 	bool allowPreOpen = false;
 	bool ignoreOpenAuction = false;
+	bool deactivate = false;
 
 public:
 

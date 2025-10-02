@@ -782,6 +782,7 @@ namespace IBSampleApp
             this.postOnlyColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.allowPreOpenColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ignoreOpenAuctionColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.deactivateColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.comboTab.SuspendLayout();
             this.comboDeltaNeutralBox.SuspendLayout();
             this.comboLegsBox.SuspendLayout();
@@ -5208,7 +5209,8 @@ namespace IBSampleApp
             this.imbalanceOnlyColumn,
             this.postOnlyColumn,
             this.allowPreOpenColumn,
-            this.ignoreOpenAuctionColumn});
+            this.ignoreOpenAuctionColumn,
+            this.deactivateColumn});
             this.liveOrdersGrid.Location = new System.Drawing.Point(6, 19);
             this.liveOrdersGrid.Name = "liveOrdersGrid";
             this.liveOrdersGrid.ReadOnly = true;
@@ -8003,6 +8005,12 @@ namespace IBSampleApp
             this.ignoreOpenAuctionColumn.Name = "ignoreOpenAuctionColumn";
             this.ignoreOpenAuctionColumn.ReadOnly = true;
             // 
+            // deactivateColumn
+            // 
+            this.deactivateColumn.HeaderText = "Deactivate";
+            this.deactivateColumn.Name = "deactivateColumn";
+            this.deactivateColumn.ReadOnly = true;
+            // 
             // IBSampleAppDialog
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -8952,6 +8960,7 @@ namespace IBSampleApp
         private System.Windows.Forms.DataGridViewTextBoxColumn postOnlyColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn allowPreOpenColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn ignoreOpenAuctionColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn deactivateColumn;
     }
 }
 

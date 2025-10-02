@@ -80,6 +80,7 @@ namespace IBSampleApp
             this.contractCurrency = new System.Windows.Forms.TextBox();
             this.contractExchange = new System.Windows.Forms.TextBox();
             this.extendedOrderTab = new System.Windows.Forms.TabPage();
+            this.deactivate = new System.Windows.Forms.CheckBox();
             this.postOnly = new System.Windows.Forms.CheckBox();
             this.allowPreOpen = new System.Windows.Forms.CheckBox();
             this.ignoreOpenAuction = new System.Windows.Forms.CheckBox();
@@ -830,6 +831,7 @@ namespace IBSampleApp
             // extendedOrderTab
             // 
             this.extendedOrderTab.BackColor = System.Drawing.Color.LightGray;
+            this.extendedOrderTab.Controls.Add(this.deactivate);
             this.extendedOrderTab.Controls.Add(this.postOnly);
             this.extendedOrderTab.Controls.Add(this.allowPreOpen);
             this.extendedOrderTab.Controls.Add(this.ignoreOpenAuction);
@@ -909,12 +911,24 @@ namespace IBSampleApp
             this.extendedOrderTab.TabIndex = 1;
             this.extendedOrderTab.Text = "Extended Attributes";
             // 
+            // deactivate
+            // 
+            this.deactivate.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.deactivate.AutoSize = true;
+            this.deactivate.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.deactivate.Location = new System.Drawing.Point(618, 273);
+            this.deactivate.Name = "deactivate";
+            this.deactivate.Size = new System.Drawing.Size(78, 17);
+            this.deactivate.TabIndex = 78;
+            this.deactivate.Text = "Deactivate";
+            this.deactivate.UseVisualStyleBackColor = true;
+            // 
             // postOnly
             // 
             this.postOnly.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.postOnly.AutoSize = true;
             this.postOnly.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.postOnly.Location = new System.Drawing.Point(625, 217);
+            this.postOnly.Location = new System.Drawing.Point(625, 208);
             this.postOnly.Name = "postOnly";
             this.postOnly.Size = new System.Drawing.Size(71, 17);
             this.postOnly.TabIndex = 77;
@@ -926,7 +940,7 @@ namespace IBSampleApp
             this.allowPreOpen.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.allowPreOpen.AutoSize = true;
             this.allowPreOpen.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.allowPreOpen.Location = new System.Drawing.Point(597, 240);
+            this.allowPreOpen.Location = new System.Drawing.Point(597, 231);
             this.allowPreOpen.Name = "allowPreOpen";
             this.allowPreOpen.Size = new System.Drawing.Size(99, 17);
             this.allowPreOpen.TabIndex = 76;
@@ -938,7 +952,7 @@ namespace IBSampleApp
             this.ignoreOpenAuction.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.ignoreOpenAuction.AutoSize = true;
             this.ignoreOpenAuction.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.ignoreOpenAuction.Location = new System.Drawing.Point(572, 263);
+            this.ignoreOpenAuction.Location = new System.Drawing.Point(572, 254);
             this.ignoreOpenAuction.Name = "ignoreOpenAuction";
             this.ignoreOpenAuction.Size = new System.Drawing.Size(124, 17);
             this.ignoreOpenAuction.TabIndex = 75;
@@ -950,7 +964,7 @@ namespace IBSampleApp
             this.imbalanceOnly.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.imbalanceOnly.AutoSize = true;
             this.imbalanceOnly.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.imbalanceOnly.Location = new System.Drawing.Point(597, 191);
+            this.imbalanceOnly.Location = new System.Drawing.Point(597, 185);
             this.imbalanceOnly.Name = "imbalanceOnly";
             this.imbalanceOnly.Size = new System.Drawing.Size(99, 17);
             this.imbalanceOnly.TabIndex = 74;
@@ -3201,5 +3215,6 @@ namespace IBSampleApp
         private System.Windows.Forms.CheckBox postOnly;
         private System.Windows.Forms.CheckBox allowPreOpen;
         private System.Windows.Forms.CheckBox ignoreOpenAuction;
+        private System.Windows.Forms.CheckBox deactivate;
     }
 }

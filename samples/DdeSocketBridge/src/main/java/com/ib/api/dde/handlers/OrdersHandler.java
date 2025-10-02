@@ -948,6 +948,9 @@ public class OrdersHandler extends BaseHandler {
             if (Utils.isNotNull(table2.get(127))) {
                 order.ignoreOpenAuction(getBooleanFromString(table2.get(127)));
             }
+            if (Utils.isNotNull(table2.get(128))) {
+                order.deactivate(getBooleanFromString(table2.get(128)));
+            }
             
             return order;
         }

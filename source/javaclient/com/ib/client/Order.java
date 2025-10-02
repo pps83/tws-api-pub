@@ -233,6 +233,7 @@ public class Order {
     private boolean m_postOnly;
     private boolean m_allowPreOpen;
     private boolean m_ignoreOpenAuction;
+    private boolean m_deactivate;
 
 	// getters
     public Action  action()                         { return Action.get(m_action); }
@@ -391,6 +392,7 @@ public class Order {
     public boolean postOnly()                       { return m_postOnly; }
     public boolean allowPreOpen()                   { return m_allowPreOpen; }
     public boolean ignoreOpenAuction()              { return m_ignoreOpenAuction; }
+    public boolean deactivate()                     { return m_deactivate; }
     
 	// setters
 	public void referenceContractId(int m_referenceContractId)          { this.m_referenceContractId = m_referenceContractId; }
@@ -550,6 +552,7 @@ public class Order {
     public void postOnly(boolean v)                                     { m_postOnly = v; }
     public void allowPreOpen(boolean v)                                 { m_allowPreOpen = v; }
     public void ignoreOpenAuction(boolean v)                            { m_ignoreOpenAuction = v; }
+    public void deactivate(boolean v)                                   { m_deactivate = v; }
 
 
     public Order() {
@@ -615,6 +618,7 @@ public class Order {
         m_postOnly = false;
         m_allowPreOpen = false;
         m_ignoreOpenAuction = false;
+        m_deactivate = false;
     }
 
     public List<TagValue> algoParams() {
@@ -729,6 +733,7 @@ public class Order {
             || m_postOnly != l_theOther.m_postOnly
             || m_allowPreOpen != l_theOther.m_allowPreOpen
             || m_ignoreOpenAuction != l_theOther.m_ignoreOpenAuction
+            || m_deactivate != l_theOther.m_deactivate
             ) {
         	return false;
         }
