@@ -80,6 +80,10 @@ namespace IBSampleApp
             this.contractCurrency = new System.Windows.Forms.TextBox();
             this.contractExchange = new System.Windows.Forms.TextBox();
             this.extendedOrderTab = new System.Windows.Forms.TabPage();
+            this.activeStopTime = new System.Windows.Forms.TextBox();
+            this.activeStartTime = new System.Windows.Forms.TextBox();
+            this.labelActiveStopTime = new System.Windows.Forms.Label();
+            this.labelActiveStartTime = new System.Windows.Forms.Label();
             this.deactivate = new System.Windows.Forms.CheckBox();
             this.postOnly = new System.Windows.Forms.CheckBox();
             this.allowPreOpen = new System.Windows.Forms.CheckBox();
@@ -326,7 +330,7 @@ namespace IBSampleApp
             this.conditionsTab.Location = new System.Drawing.Point(1, 1);
             this.conditionsTab.Name = "conditionsTab";
             this.conditionsTab.SelectedIndex = 0;
-            this.conditionsTab.Size = new System.Drawing.Size(823, 421);
+            this.conditionsTab.Size = new System.Drawing.Size(823, 449);
             this.conditionsTab.TabIndex = 1;
             // 
             // orderContractTab
@@ -337,7 +341,7 @@ namespace IBSampleApp
             this.orderContractTab.Location = new System.Drawing.Point(4, 22);
             this.orderContractTab.Name = "orderContractTab";
             this.orderContractTab.Padding = new System.Windows.Forms.Padding(3);
-            this.orderContractTab.Size = new System.Drawing.Size(815, 395);
+            this.orderContractTab.Size = new System.Drawing.Size(815, 423);
             this.orderContractTab.TabIndex = 0;
             this.orderContractTab.Text = "Basic Order";
             // 
@@ -831,6 +835,10 @@ namespace IBSampleApp
             // extendedOrderTab
             // 
             this.extendedOrderTab.BackColor = System.Drawing.Color.LightGray;
+            this.extendedOrderTab.Controls.Add(this.activeStopTime);
+            this.extendedOrderTab.Controls.Add(this.activeStartTime);
+            this.extendedOrderTab.Controls.Add(this.labelActiveStopTime);
+            this.extendedOrderTab.Controls.Add(this.labelActiveStartTime);
             this.extendedOrderTab.Controls.Add(this.deactivate);
             this.extendedOrderTab.Controls.Add(this.postOnly);
             this.extendedOrderTab.Controls.Add(this.allowPreOpen);
@@ -907,9 +915,41 @@ namespace IBSampleApp
             this.extendedOrderTab.Location = new System.Drawing.Point(4, 22);
             this.extendedOrderTab.Name = "extendedOrderTab";
             this.extendedOrderTab.Padding = new System.Windows.Forms.Padding(3);
-            this.extendedOrderTab.Size = new System.Drawing.Size(815, 395);
+            this.extendedOrderTab.Size = new System.Drawing.Size(815, 423);
             this.extendedOrderTab.TabIndex = 1;
             this.extendedOrderTab.Text = "Extended Attributes";
+            // 
+            // activeStopTime
+            // 
+            this.activeStopTime.Location = new System.Drawing.Point(339, 379);
+            this.activeStopTime.Name = "activeStopTime";
+            this.activeStopTime.Size = new System.Drawing.Size(70, 20);
+            this.activeStopTime.TabIndex = 82;
+            // 
+            // activeStartTime
+            // 
+            this.activeStartTime.Location = new System.Drawing.Point(125, 381);
+            this.activeStartTime.Name = "activeStartTime";
+            this.activeStartTime.Size = new System.Drawing.Size(70, 20);
+            this.activeStartTime.TabIndex = 81;
+            // 
+            // labelActiveStopTime
+            // 
+            this.labelActiveStopTime.AutoSize = true;
+            this.labelActiveStopTime.Location = new System.Drawing.Point(241, 384);
+            this.labelActiveStopTime.Name = "labelActiveStopTime";
+            this.labelActiveStopTime.Size = new System.Drawing.Size(88, 13);
+            this.labelActiveStopTime.TabIndex = 80;
+            this.labelActiveStopTime.Text = "Active Stop Time";
+            // 
+            // labelActiveStartTime
+            // 
+            this.labelActiveStartTime.AutoSize = true;
+            this.labelActiveStartTime.Location = new System.Drawing.Point(31, 382);
+            this.labelActiveStartTime.Name = "labelActiveStartTime";
+            this.labelActiveStartTime.Size = new System.Drawing.Size(88, 13);
+            this.labelActiveStartTime.TabIndex = 79;
+            this.labelActiveStartTime.Text = "Active Start Time";
             // 
             // deactivate
             // 
@@ -1608,7 +1648,7 @@ namespace IBSampleApp
             this.advisorTab.Location = new System.Drawing.Point(4, 22);
             this.advisorTab.Name = "advisorTab";
             this.advisorTab.Padding = new System.Windows.Forms.Padding(3);
-            this.advisorTab.Size = new System.Drawing.Size(815, 395);
+            this.advisorTab.Size = new System.Drawing.Size(815, 423);
             this.advisorTab.TabIndex = 2;
             this.advisorTab.Text = "Advisor";
             // 
@@ -1683,7 +1723,7 @@ namespace IBSampleApp
             this.volatilityTab.Location = new System.Drawing.Point(4, 22);
             this.volatilityTab.Name = "volatilityTab";
             this.volatilityTab.Padding = new System.Windows.Forms.Padding(3);
-            this.volatilityTab.Size = new System.Drawing.Size(815, 395);
+            this.volatilityTab.Size = new System.Drawing.Size(815, 423);
             this.volatilityTab.TabIndex = 3;
             this.volatilityTab.Text = "Volatility";
             // 
@@ -1882,7 +1922,7 @@ namespace IBSampleApp
             this.scaleTab.Location = new System.Drawing.Point(4, 22);
             this.scaleTab.Name = "scaleTab";
             this.scaleTab.Padding = new System.Windows.Forms.Padding(3);
-            this.scaleTab.Size = new System.Drawing.Size(815, 395);
+            this.scaleTab.Size = new System.Drawing.Size(815, 423);
             this.scaleTab.TabIndex = 4;
             this.scaleTab.Text = "Scale";
             // 
@@ -2079,7 +2119,7 @@ namespace IBSampleApp
             this.algoTab.Location = new System.Drawing.Point(4, 22);
             this.algoTab.Name = "algoTab";
             this.algoTab.Padding = new System.Windows.Forms.Padding(3);
-            this.algoTab.Size = new System.Drawing.Size(815, 395);
+            this.algoTab.Size = new System.Drawing.Size(815, 423);
             this.algoTab.TabIndex = 5;
             this.algoTab.Text = "IB Algo";
             // 
@@ -2350,7 +2390,7 @@ namespace IBSampleApp
             this.peg2benchTab.Controls.Add(this.label4);
             this.peg2benchTab.Location = new System.Drawing.Point(4, 22);
             this.peg2benchTab.Name = "peg2benchTab";
-            this.peg2benchTab.Size = new System.Drawing.Size(815, 395);
+            this.peg2benchTab.Size = new System.Drawing.Size(815, 423);
             this.peg2benchTab.TabIndex = 6;
             this.peg2benchTab.Text = "Pegged to Benchmark";
             // 
@@ -2503,7 +2543,7 @@ namespace IBSampleApp
             this.adjustStopTab.Controls.Add(this.label11);
             this.adjustStopTab.Location = new System.Drawing.Point(4, 22);
             this.adjustStopTab.Name = "adjustStopTab";
-            this.adjustStopTab.Size = new System.Drawing.Size(815, 395);
+            this.adjustStopTab.Size = new System.Drawing.Size(815, 423);
             this.adjustStopTab.TabIndex = 7;
             this.adjustStopTab.Text = "Adjustable stops";
             // 
@@ -2626,7 +2666,7 @@ namespace IBSampleApp
             this.tabPage1.Controls.Add(this.lbRemoveCondition);
             this.tabPage1.Location = new System.Drawing.Point(4, 22);
             this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Size = new System.Drawing.Size(815, 395);
+            this.tabPage1.Size = new System.Drawing.Size(815, 423);
             this.tabPage1.TabIndex = 8;
             this.tabPage1.Text = "Conditions";
             // 
@@ -2722,7 +2762,7 @@ namespace IBSampleApp
             this.PegBestPegMidTab.Controls.Add(this.labelMinTradeQty);
             this.PegBestPegMidTab.Location = new System.Drawing.Point(4, 22);
             this.PegBestPegMidTab.Name = "PegBestPegMidTab";
-            this.PegBestPegMidTab.Size = new System.Drawing.Size(815, 395);
+            this.PegBestPegMidTab.Size = new System.Drawing.Size(815, 423);
             this.PegBestPegMidTab.TabIndex = 9;
             this.PegBestPegMidTab.Text = "PegBest / PegMid";
             // 
@@ -3216,5 +3256,9 @@ namespace IBSampleApp
         private System.Windows.Forms.CheckBox allowPreOpen;
         private System.Windows.Forms.CheckBox ignoreOpenAuction;
         private System.Windows.Forms.CheckBox deactivate;
+        private System.Windows.Forms.TextBox activeStopTime;
+        private System.Windows.Forms.TextBox activeStartTime;
+        private System.Windows.Forms.Label labelActiveStopTime;
+        private System.Windows.Forms.Label labelActiveStartTime;
     }
 }

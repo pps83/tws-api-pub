@@ -264,6 +264,8 @@ Order EDecoderUtils::decodeOrder(int orderId, const protobuf::Contract& contract
     if (orderProto.has_allowpreopen()) order.allowPreOpen = orderProto.allowpreopen();
     if (orderProto.has_ignoreopenauction()) order.ignoreOpenAuction = orderProto.ignoreopenauction();
     if (orderProto.has_deactivate()) order.deactivate = orderProto.deactivate();
+    if (orderProto.has_activestarttime()) order.activeStartTime = orderProto.activestarttime();
+    if (orderProto.has_activestoptime()) order.activeStopTime = orderProto.activestoptime();
 
     return order;
 }

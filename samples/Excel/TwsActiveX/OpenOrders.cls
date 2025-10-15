@@ -124,6 +124,8 @@ Private Enum ExtendedOpenOrderAttributesColumns
     Col_ALLOW_PRE_OPEN
     Col_IGNORE_OPEN_AUCTION
     Col_DEACTIVATE
+    Col_ACTIVE_START_TIME
+    Col_ACTIVE_STOP_TIME
 End Enum
 
 Private contractTable As Range
@@ -333,6 +335,8 @@ Sub UpdateOpenOrder(orderId As Long, contract As TwsLib.IContract, order As TwsL
         ExtendedAttributesTable(rowId, Col_ALLOW_PRE_OPEN).value = .allowPreOpen
         ExtendedAttributesTable(rowId, Col_IGNORE_OPEN_AUCTION).value = .ignoreOpenAuction
         ExtendedAttributesTable(rowId, Col_DEACTIVATE).value = .Deactivate
+        ExtendedAttributesTable(rowId, Col_ACTIVE_START_TIME).value = .activeStartTime
+        ExtendedAttributesTable(rowId, Col_ACTIVE_STOP_TIME).value = .activeStopTime
     End With
 
     If Not order.SmartComboRoutingParams Is Nothing Then
@@ -376,7 +380,7 @@ Public Sub Initialise()
     Set contractTable = Range("$A$7:$M$100")
     Set orderDescriptionTable = Range("$N$7:$S$100")
     Set orderStatusTable = Range("$T$7:$AA$100")
-    Set ExtendedAttributesTable = Range("$AB$7:$EG$100")
+    Set ExtendedAttributesTable = Range("$AB$7:$EJ$100")
 End Sub
 
 Private Sub Worksheet_Activate()

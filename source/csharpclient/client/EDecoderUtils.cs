@@ -283,6 +283,8 @@ namespace IBApi
             if (orderProto.HasAllowPreOpen) order.AllowPreOpen = orderProto.AllowPreOpen;
             if (orderProto.HasIgnoreOpenAuction) order.IgnoreOpenAuction = orderProto.IgnoreOpenAuction;
             if (orderProto.HasDeactivate) order.Deactivate = orderProto.Deactivate;
+            if (orderProto.HasActiveStartTime) order.ActiveStartTime = orderProto.ActiveStartTime;
+            if (orderProto.HasActiveStopTime) order.ActiveStopTime = orderProto.ActiveStopTime;
 
             return order;
         }

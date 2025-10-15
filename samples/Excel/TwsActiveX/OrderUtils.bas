@@ -169,6 +169,8 @@ Public Enum ExtendedOrderAttributesColumns
     Col_ALLOW_PRE_OPEN
     Col_IGNORE_OPEN_AUCTION
     Col_DEACTIVATE
+    Col_ACTIVE_START_TIME
+    Col_ACTIVE_STOP_TIME
 End Enum
 
 ' other constants
@@ -440,6 +442,8 @@ Private Sub PlaceModifyOrder( _
         .allowPreOpen = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_ALLOW_PRE_OPEN).value, .allowPreOpen)
         .ignoreOpenAuction = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_IGNORE_OPEN_AUCTION).value, .ignoreOpenAuction)
         .Deactivate = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_DEACTIVATE).value, .Deactivate)
+        .activeStartTime = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_ACTIVE_START_TIME).value, .activeStartTime)
+        .activeStopTime = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_ACTIVE_STOP_TIME).value, .activeStopTime)
     End With
 
     ' combo legs

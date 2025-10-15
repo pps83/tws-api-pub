@@ -283,6 +283,8 @@ def decodeOrder(orderId: int, contractProto: ContractProto, orderProto: OrderPro
     if orderProto.HasField('allowPreOpen'): order.allowPreOpen = orderProto.allowPreOpen
     if orderProto.HasField('ignoreOpenAuction'): order.ignoreOpenAuction = orderProto.ignoreOpenAuction
     if orderProto.HasField('deactivate'): order.deactivate = orderProto.deactivate
+    if orderProto.HasField('activeStartTime'): order.activeStartTime = orderProto.activeStartTime
+    if orderProto.HasField('activeStopTime'): order.activeStopTime = orderProto.activeStopTime
 
     return order
 

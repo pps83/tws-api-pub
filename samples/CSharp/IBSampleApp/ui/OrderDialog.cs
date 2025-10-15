@@ -351,6 +351,10 @@ namespace IBSampleApp
             order.AllowPreOpen = allowPreOpen.Checked;
             order.IgnoreOpenAuction = ignoreOpenAuction.Checked;
             order.Deactivate = deactivate.Checked;
+            if (!activeStartTime.Text.Equals(""))
+                order.ActiveStartTime = activeStartTime.Text;
+            if (!activeStopTime.Text.Equals(""))
+                order.ActiveStopTime = activeStopTime.Text;
         }
 
         private void FillExtendedOrderCancelAttributes(OrderCancel orderCancel)
@@ -542,6 +546,8 @@ namespace IBSampleApp
             solicited.Checked = order.Solicited;
             faGroup.Text = order.FaGroup;
             faMethod.Text = order.FaMethod;
+            activeStartTime.Text = order.ActiveStartTime;
+            activeStopTime.Text = order.ActiveStopTime;
         }
 
         public void SetParentOrderId(int id)

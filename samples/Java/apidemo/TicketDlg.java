@@ -522,8 +522,8 @@ class TicketDlg extends JDialog {
         final JCheckBox m_autoCancelParent = new JCheckBox();
         final JCheckBox m_solicited = new JCheckBox();
 		final JCheckBox m_deactivate = new JCheckBox();
-		
-		
+		final UpperField m_activeStartTime = new UpperField();
+		final UpperField m_activeStopTime = new UpperField();
 
 		MiscTicketPanel() {
 			VerticalPanel top = new VerticalPanel();
@@ -541,7 +541,8 @@ class TicketDlg extends JDialog {
 			top.add("Discretionary amount", m_discretionaryAmt);
 			top.add("Algo Id", m_algoId);
 			top.add("OCA group and type", m_ocaGroup, m_ocaType);
-			top.add("Hedge type and param" , m_hedgeType, m_hedgeParam);
+			top.add("Active Start Time" , m_activeStartTime);
+			top.add("Active Stop Time" , m_activeStopTime);
 			
 			top.add("Soft dollar tier", m_softDollarTiers);
 			
@@ -607,6 +608,8 @@ class TicketDlg extends JDialog {
 			m_autoCancelParent.setSelected(m_order.autoCancelParent());
 			m_solicited.setSelected(m_order.solicited());
 			m_deactivate.setSelected(m_order.deactivate());
+			m_activeStartTime.setText(m_order.activeStartTime());
+			m_activeStopTime.setText(m_order.activeStopTime());
 			
 			ApiDemo.INSTANCE.controller().reqSoftDollarTiers(tiers -> {
                 m_softDollarTiers.invalidate();
@@ -653,6 +656,8 @@ class TicketDlg extends JDialog {
 			m_order.autoCancelParent(m_autoCancelParent.isSelected());
 			m_order.solicited(m_solicited.isSelected());
 			m_order.deactivate(m_deactivate.isSelected());
+			m_order.activeStartTime(m_activeStartTime.getText());
+			m_order.activeStopTime(m_activeStopTime.getText());
 		}
 	}
 	

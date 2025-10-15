@@ -389,6 +389,8 @@ public class EDecoderUtils {
         if (orderProto.hasAllowPreOpen()) order.allowPreOpen(orderProto.getAllowPreOpen());
         if (orderProto.hasIgnoreOpenAuction()) order.ignoreOpenAuction(orderProto.getIgnoreOpenAuction());
         if (orderProto.hasDeactivate()) order.deactivate(orderProto.getDeactivate());
+        if (orderProto.hasActiveStartTime()) order.activeStartTime(orderProto.getActiveStartTime());
+        if (orderProto.hasActiveStopTime()) order.activeStopTime(orderProto.getActiveStopTime());
 
         return order;
     }

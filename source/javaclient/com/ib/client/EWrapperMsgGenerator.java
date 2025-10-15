@@ -1005,6 +1005,8 @@ public class EWrapperMsgGenerator {
         Util.appendBooleanFlag(sb, "allowPreOpen", order.allowPreOpen());
         Util.appendBooleanFlag(sb, "ignoreOpenAuction", order.ignoreOpenAuction());
         Util.appendBooleanFlag(sb, "deactivate", order.deactivate());
+        Util.appendNonEmptyString(sb, "activeStartTime", order.activeStartTime());
+        Util.appendNonEmptyString(sb, "activeStopTime", order.activeStopTime());
         
         Util.appendNonEmptyString(sb, "status", orderState.getStatus());
         Util.appendNonEmptyString(sb, "completedTime", orderState.completedTime());
