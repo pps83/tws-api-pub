@@ -205,6 +205,7 @@ namespace IBApi
             if (order.AllowPreOpen) orderProto.AllowPreOpen = order.AllowPreOpen;
             if (order.IgnoreOpenAuction) orderProto.IgnoreOpenAuction = order.IgnoreOpenAuction;
             if (order.Deactivate) orderProto.Deactivate = order.Deactivate;
+            if (order.SeekPriceImprovement.HasValue) orderProto.SeekPriceImprovement = order.SeekPriceImprovement.Value ? 1 : 0;
 
             return orderProto;
         }

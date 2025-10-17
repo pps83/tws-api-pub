@@ -218,6 +218,7 @@ Public Class dlgOrderAttribs
     Friend WithEvents checkPostOnly As CheckBox
     Friend WithEvents checkAllowPreOpen As CheckBox
     Friend WithEvents checkDeactivate As CheckBox
+    Friend WithEvents checkSeekPriceImprovement As CheckBox
     Public WithEvents Label41 As System.Windows.Forms.Label
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
@@ -402,6 +403,7 @@ Public Class dlgOrderAttribs
         Me.checkPostOnly = New System.Windows.Forms.CheckBox()
         Me.checkAllowPreOpen = New System.Windows.Forms.CheckBox()
         Me.checkDeactivate = New System.Windows.Forms.CheckBox()
+        Me.checkSeekPriceImprovement = New System.Windows.Forms.CheckBox()
         Me.SuspendLayout()
         '
         'txtHedgeParam
@@ -2851,11 +2853,24 @@ Public Class dlgOrderAttribs
         Me.checkDeactivate.Text = "Deactivate"
         Me.checkDeactivate.UseVisualStyleBackColor = True
         '
+        'checkSeekPriceImprovement
+        '
+        Me.checkSeekPriceImprovement.AutoSize = True
+        Me.checkSeekPriceImprovement.Checked = True
+        Me.checkSeekPriceImprovement.CheckState = System.Windows.Forms.CheckState.Indeterminate
+        Me.checkSeekPriceImprovement.Location = New System.Drawing.Point(697, 615)
+        Me.checkSeekPriceImprovement.Name = "checkSeekPriceImprovement"
+        Me.checkSeekPriceImprovement.Size = New System.Drawing.Size(141, 18)
+        Me.checkSeekPriceImprovement.TabIndex = 192
+        Me.checkSeekPriceImprovement.Text = "Seek Price Improvement"
+        Me.checkSeekPriceImprovement.UseVisualStyleBackColor = True
+        '
         'dlgOrderAttribs
         '
         Me.AutoScaleBaseSize = New System.Drawing.Size(5, 13)
         Me.BackColor = System.Drawing.Color.Gainsboro
         Me.ClientSize = New System.Drawing.Size(866, 837)
+        Me.Controls.Add(Me.checkSeekPriceImprovement)
         Me.Controls.Add(Me.checkDeactivate)
         Me.Controls.Add(Me.checkAllowPreOpen)
         Me.Controls.Add(Me.checkPostOnly)
@@ -3367,6 +3382,7 @@ Public Class dlgOrderAttribs
         m_orderInfo.AllowPreOpen = checkAllowPreOpen.Checked
         m_orderInfo.IgnoreOpenAuction = checkIgnoreOpenAuction.Checked
         m_orderInfo.Deactivate = checkDeactivate.Checked
+        m_orderInfo.SeekPriceImprovement = If(checkSeekPriceImprovement.CheckState = CheckState.Indeterminate, Nothing, CType(checkSeekPriceImprovement.Checked, Boolean?))
 
         m_orderCancel.ManualOrderCancelTime = txtManualOrderCancelTime.Text
         m_orderCancel.ExtOperator = txtExtOperator.Text

@@ -380,5 +380,10 @@ namespace TWSLib
         bool TWSLib.IOrder.allowPreOpen { get { return data.AllowPreOpen; } set { data.AllowPreOpen = value; } }
         bool TWSLib.IOrder.ignoreOpenAuction { get { return data.IgnoreOpenAuction; } set { data.IgnoreOpenAuction = value; } }
         bool TWSLib.IOrder.deactivate { get { return data.Deactivate; } set { data.Deactivate = value; } }
+        int TWSLib.IOrder.seekPriceImprovement 
+        { 
+            get { return data.SeekPriceImprovement.HasValue ? (data.SeekPriceImprovement.Value ? 1 : 0) : -1; } 
+            set { data.SeekPriceImprovement = value == 0 ? false : (value == 1 ? true : (bool?)null); } 
+        }
     }
 }

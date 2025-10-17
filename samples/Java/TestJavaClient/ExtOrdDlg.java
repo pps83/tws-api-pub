@@ -19,7 +19,9 @@ import javax.swing.JTextField;
 
 import com.ib.client.Order;
 import com.ib.client.OrderCancel;
+import com.ib.client.Types.ThreeStateBoolean;
 
+import apidemo.util.TCombo;
 import apidemo.util.UpperField;
 
 public class ExtOrdDlg extends JDialog {
@@ -131,6 +133,7 @@ public class ExtOrdDlg extends JDialog {
     private JCheckBox   m_allowPreOpen = new JCheckBox("Allow Pre-Open", false);
     private JCheckBox   m_ignoreOpenAuction = new JCheckBox("Ignore Open Auction", false);
     private JCheckBox   m_deactivate = new JCheckBox("Deactivate", false);
+    private TCombo<ThreeStateBoolean> m_seekPriceImprovement = new TCombo<>(ThreeStateBoolean.values());
 
     ExtOrdDlg( OrderDlg owner) {
         super( owner, true);
@@ -211,8 +214,8 @@ public class ExtOrdDlg extends JDialog {
         extOrderDetailsPanel.add(m_minQty);
         extOrderDetailsPanel.add(new JLabel("Percent Offset"));
         extOrderDetailsPanel.add(m_percentOffset);
-        extOrderDetailsPanel.add( new JLabel( "") );
-        extOrderDetailsPanel.add( new JLabel(""));
+        extOrderDetailsPanel.add(new JLabel("Seek Price Improvement"));
+        extOrderDetailsPanel.add(m_seekPriceImprovement);
         extOrderDetailsPanel.add(new JLabel("BOX: Auction Strategy"));
         extOrderDetailsPanel.add(m_auctionStrategy);
         extOrderDetailsPanel.add(new JLabel("BOX: Starting Price"));
@@ -472,6 +475,7 @@ public class ExtOrdDlg extends JDialog {
             m_order.allowPreOpen(m_allowPreOpen.isSelected());
             m_order.ignoreOpenAuction(m_ignoreOpenAuction.isSelected());
             m_order.deactivate(m_deactivate.isSelected());
+            m_order.seekPriceImprovement(m_seekPriceImprovement.getSelectedItem().toBoolean());
 
             m_orderCancel.manualOrderCancelTime(m_manualOrderCancelTime.getText());
             m_orderCancel.extOperator(m_extOperator.getText());

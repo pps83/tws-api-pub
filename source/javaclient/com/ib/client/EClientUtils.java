@@ -290,6 +290,7 @@ public class EClientUtils {
         if (order.allowPreOpen()) orderBuilder.setAllowPreOpen(order.allowPreOpen());
         if (order.ignoreOpenAuction()) orderBuilder.setIgnoreOpenAuction(order.ignoreOpenAuction());
         if (order.deactivate()) orderBuilder.setDeactivate(order.deactivate());
+        if (order.seekPriceImprovement() != null) orderBuilder.setSeekPriceImprovement(order.seekPriceImprovement() ? 1 : 0);
 
         return orderBuilder.build();
     }

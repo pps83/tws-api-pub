@@ -380,6 +380,20 @@ public class Types {
 	    }
 	}
 
+    public enum ThreeStateBoolean {
+        Default(null), No(false), Yes(true);
+
+        private Boolean value;
+
+        ThreeStateBoolean (Boolean value) {
+            this.value = value;
+        }
+
+        public Boolean toBoolean() {
+            return value;
+        }
+    }
+
     public enum FundDistributionPolicyIndicator implements IApiEnum {
         None ("None", "None"),
         AccumulationFund("N", "Accumulation Fund"), 

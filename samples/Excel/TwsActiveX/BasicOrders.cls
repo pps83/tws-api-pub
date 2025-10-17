@@ -81,7 +81,7 @@ Public Sub Initialise()
     Set orderTable = BasicOrders.Range("$N$7:$S$125")
     Set orderStatusTable = BasicOrders.Range("$T$7:$Z$125")
     Set commissionAndFeesMarginTable = BasicOrders.Range("$AA$7:$AY$125")
-    Set extendedAttributeTable = BasicOrders.Range("$AZ$7:$FI$125")
+    Set extendedAttributeTable = BasicOrders.Range("$AZ$7:$FJ$125")
 End Sub
 
 Private Sub Worksheet_Activate()

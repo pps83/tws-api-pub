@@ -300,6 +300,7 @@ namespace IBSampleApp.ui
             liveOrdersGrid["allowPreOpenColumn", rowIndex].Value = orderMessage.Order.AllowPreOpen;
             liveOrdersGrid["ignoreOpenAuctionColumn", rowIndex].Value = orderMessage.Order.IgnoreOpenAuction;
             liveOrdersGrid["deactivateColumn", rowIndex].Value = orderMessage.Order.Deactivate;
+            liveOrdersGrid["seekPriceImprovementColumn", rowIndex].Value = orderMessage.Order.SeekPriceImprovement;
         }
 
         private void PopulateCompletedOrderRow(int rowIndex, CompletedOrderMessage completedOrderMessage)

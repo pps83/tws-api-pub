@@ -279,7 +279,6 @@ namespace IBSampleApp
             this.labelMinCompeteSize = new System.Windows.Forms.Label();
             this.tbMinTradeQty = new System.Windows.Forms.TextBox();
             this.labelMinTradeQty = new System.Windows.Forms.Label();
-            this.contractSearchControl1 = new IBSampleApp.ui.ContractSearchControl();
             this.sendOrderButton = new System.Windows.Forms.Button();
             this.textBox6 = new System.Windows.Forms.TextBox();
             this.textBox7 = new System.Windows.Forms.TextBox();
@@ -288,6 +287,9 @@ namespace IBSampleApp
             this.closeOrderDialogButton = new System.Windows.Forms.Button();
             this.cancelOrderButton = new System.Windows.Forms.Button();
             this.globalCancelButton = new System.Windows.Forms.Button();
+            this.labelSeekPriceImprovement = new System.Windows.Forms.Label();
+            this.seekPriceImprovement = new System.Windows.Forms.CheckBox();
+            this.contractSearchControl1 = new IBSampleApp.ui.ContractSearchControl();
             this.conditionsTab.SuspendLayout();
             this.orderContractTab.SuspendLayout();
             this.baseGroup.SuspendLayout();
@@ -835,6 +837,8 @@ namespace IBSampleApp
             // extendedOrderTab
             // 
             this.extendedOrderTab.BackColor = System.Drawing.Color.LightGray;
+            this.extendedOrderTab.Controls.Add(this.seekPriceImprovement);
+            this.extendedOrderTab.Controls.Add(this.labelSeekPriceImprovement);
             this.extendedOrderTab.Controls.Add(this.activeStopTime);
             this.extendedOrderTab.Controls.Add(this.activeStartTime);
             this.extendedOrderTab.Controls.Add(this.labelActiveStopTime);
@@ -2863,15 +2867,6 @@ namespace IBSampleApp
             this.labelMinTradeQty.TabIndex = 2;
             this.labelMinTradeQty.Text = "Min Trade Qty";
             // 
-            // contractSearchControl1
-            // 
-            this.contractSearchControl1.Contract = null;
-            this.contractSearchControl1.IBClient = null;
-            this.contractSearchControl1.Location = new System.Drawing.Point(149, 32);
-            this.contractSearchControl1.Name = "contractSearchControl1";
-            this.contractSearchControl1.Size = new System.Drawing.Size(206, 13);
-            this.contractSearchControl1.TabIndex = 0;
-            // 
             // sendOrderButton
             // 
             this.sendOrderButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
@@ -2950,6 +2945,35 @@ namespace IBSampleApp
             this.globalCancelButton.Text = "Global Cancel";
             this.globalCancelButton.UseVisualStyleBackColor = true;
             this.globalCancelButton.Click += new System.EventHandler(this.globalCancelButton_Click);
+            // 
+            // labelSeekPriceImprovement
+            // 
+            this.labelSeekPriceImprovement.AutoSize = true;
+            this.labelSeekPriceImprovement.Location = new System.Drawing.Point(417, 356);
+            this.labelSeekPriceImprovement.Name = "labelSeekPriceImprovement";
+            this.labelSeekPriceImprovement.Size = new System.Drawing.Size(123, 13);
+            this.labelSeekPriceImprovement.TabIndex = 83;
+            this.labelSeekPriceImprovement.Text = "Seek Price Improvement";
+            // 
+            // seekPriceImprovement
+            // 
+            this.seekPriceImprovement.AutoSize = true;
+            this.seekPriceImprovement.Checked = true;
+            this.seekPriceImprovement.CheckState = System.Windows.Forms.CheckState.Indeterminate;
+            this.seekPriceImprovement.Location = new System.Drawing.Point(546, 355);
+            this.seekPriceImprovement.Name = "seekPriceImprovement";
+            this.seekPriceImprovement.Size = new System.Drawing.Size(15, 14);
+            this.seekPriceImprovement.TabIndex = 84;
+            this.seekPriceImprovement.UseVisualStyleBackColor = true;
+            // 
+            // contractSearchControl1
+            // 
+            this.contractSearchControl1.Contract = null;
+            this.contractSearchControl1.IBClient = null;
+            this.contractSearchControl1.Location = new System.Drawing.Point(149, 32);
+            this.contractSearchControl1.Name = "contractSearchControl1";
+            this.contractSearchControl1.Size = new System.Drawing.Size(206, 13);
+            this.contractSearchControl1.TabIndex = 0;
             // 
             // OrderDialog
             // 
@@ -3260,5 +3284,7 @@ namespace IBSampleApp
         private System.Windows.Forms.TextBox activeStartTime;
         private System.Windows.Forms.Label labelActiveStopTime;
         private System.Windows.Forms.Label labelActiveStartTime;
+        private System.Windows.Forms.CheckBox seekPriceImprovement;
+        private System.Windows.Forms.Label labelSeekPriceImprovement;
     }
 }

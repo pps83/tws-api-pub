@@ -25,7 +25,7 @@ namespace IBApi.protobuf {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
             "CgtPcmRlci5wcm90bxIIcHJvdG9idWYaFE9yZGVyQ29uZGl0aW9uLnByb3Rv",
-            "GhRTb2Z0RG9sbGFyVGllci5wcm90byL1NwoFT3JkZXISFQoIY2xpZW50SWQY",
+            "GhRTb2Z0RG9sbGFyVGllci5wcm90byKzOAoFT3JkZXISFQoIY2xpZW50SWQY",
             "ASABKAVIAIgBARIUCgdvcmRlcklkGAIgASgFSAGIAQESEwoGcGVybUlkGAMg",
             "ASgDSAKIAQESFQoIcGFyZW50SWQYBCABKAVIA4gBARITCgZhY3Rpb24YBSAB",
             "KAlIBIgBARIaCg10b3RhbFF1YW50aXR5GAYgASgJSAWIAQESGAoLZGlzcGxh",
@@ -121,75 +121,77 @@ namespace IBApi.protobuf {
             "cmRlckluZGljYXRvchiIASABKAVIgwGIAQESGAoJc3VibWl0dGVyGIkBIAEo",
             "CUiEAYgBARIZCgpkZWFjdGl2YXRlGIoBIAEoCEiFAYgBARIXCghwb3N0T25s",
             "eRiLASABKAhIhgGIAQESGwoMYWxsb3dQcmVPcGVuGIwBIAEoCEiHAYgBARIg",
-            "ChFpZ25vcmVPcGVuQXVjdGlvbhiNASABKAhIiAGIAQEaMQoPQWxnb1BhcmFt",
-            "c0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEaPgocU21h",
-            "cnRDb21ib1JvdXRpbmdQYXJhbXNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFs",
-            "dWUYAiABKAk6AjgBGjcKFU9yZGVyTWlzY09wdGlvbnNFbnRyeRILCgNrZXkY",
-            "ASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQgsKCV9jbGllbnRJZEIKCghfb3Jk",
-            "ZXJJZEIJCgdfcGVybUlkQgsKCV9wYXJlbnRJZEIJCgdfYWN0aW9uQhAKDl90",
-            "b3RhbFF1YW50aXR5Qg4KDF9kaXNwbGF5U2l6ZUIMCgpfb3JkZXJUeXBlQgsK",
-            "CV9sbXRQcmljZUILCglfYXV4UHJpY2VCBgoEX3RpZkIKCghfYWNjb3VudEIP",
-            "Cg1fc2V0dGxpbmdGaXJtQhIKEF9jbGVhcmluZ0FjY291bnRCEQoPX2NsZWFy",
-            "aW5nSW50ZW50QgwKCl9hbGxPck5vbmVCDQoLX2Jsb2NrT3JkZXJCCQoHX2hp",
-            "ZGRlbkINCgtfb3V0c2lkZVJ0aEIOCgxfc3dlZXBUb0ZpbGxCEAoOX3BlcmNl",
-            "bnRPZmZzZXRCEgoQX3RyYWlsaW5nUGVyY2VudEIRCg9fdHJhaWxTdG9wUHJp",
-            "Y2VCCQoHX21pblF0eUIQCg5fZ29vZEFmdGVyVGltZUIPCg1fZ29vZFRpbGxE",
-            "YXRlQgsKCV9vY2FHcm91cEILCglfb3JkZXJSZWZCCgoIX3J1bGU4MEFCCgoI",
-            "X29jYVR5cGVCEAoOX3RyaWdnZXJNZXRob2RCEgoQX2FjdGl2ZVN0YXJ0VGlt",
-            "ZUIRCg9fYWN0aXZlU3RvcFRpbWVCCgoIX2ZhR3JvdXBCCwoJX2ZhTWV0aG9k",
-            "Qg8KDV9mYVBlcmNlbnRhZ2VCDQoLX3ZvbGF0aWxpdHlCEQoPX3ZvbGF0aWxp",
-            "dHlUeXBlQhMKEV9jb250aW51b3VzVXBkYXRlQhUKE19yZWZlcmVuY2VQcmlj",
-            "ZVR5cGVCGAoWX2RlbHRhTmV1dHJhbE9yZGVyVHlwZUIXChVfZGVsdGFOZXV0",
-            "cmFsQXV4UHJpY2VCFAoSX2RlbHRhTmV1dHJhbENvbklkQhgKFl9kZWx0YU5l",
-            "dXRyYWxPcGVuQ2xvc2VCGAoWX2RlbHRhTmV1dHJhbFNob3J0U2FsZUIcChpf",
-            "ZGVsdGFOZXV0cmFsU2hvcnRTYWxlU2xvdEIhCh9fZGVsdGFOZXV0cmFsRGVz",
-            "aWduYXRlZExvY2F0aW9uQhUKE19zY2FsZUluaXRMZXZlbFNpemVCFQoTX3Nj",
-            "YWxlU3Vic0xldmVsU2l6ZUIWChRfc2NhbGVQcmljZUluY3JlbWVudEIYChZf",
-            "c2NhbGVQcmljZUFkanVzdFZhbHVlQhsKGV9zY2FsZVByaWNlQWRqdXN0SW50",
-            "ZXJ2YWxCFAoSX3NjYWxlUHJvZml0T2Zmc2V0QhEKD19zY2FsZUF1dG9SZXNl",
-            "dEIUChJfc2NhbGVJbml0UG9zaXRpb25CEwoRX3NjYWxlSW5pdEZpbGxRdHlC",
-            "FQoTX3NjYWxlUmFuZG9tUGVyY2VudEINCgtfc2NhbGVUYWJsZUIMCgpfaGVk",
-            "Z2VUeXBlQg0KC19oZWRnZVBhcmFtQg8KDV9hbGdvU3RyYXRlZ3lCCQoHX2Fs",
-            "Z29JZEIJCgdfd2hhdElmQgsKCV90cmFuc21pdEIgCh5fb3ZlcnJpZGVQZXJj",
-            "ZW50YWdlQ29uc3RyYWludHNCDAoKX29wZW5DbG9zZUIJCgdfb3JpZ2luQhAK",
-            "Dl9zaG9ydFNhbGVTbG90QhUKE19kZXNpZ25hdGVkTG9jYXRpb25CDQoLX2V4",
-            "ZW1wdENvZGVCGwoZX2RlbHRhTmV1dHJhbFNldHRsaW5nRmlybUIeChxfZGVs",
-            "dGFOZXV0cmFsQ2xlYXJpbmdBY2NvdW50Qh0KG19kZWx0YU5ldXRyYWxDbGVh",
-            "cmluZ0ludGVudEITChFfZGlzY3JldGlvbmFyeUFtdEIVChNfb3B0T3V0U21h",
-            "cnRSb3V0aW5nQhAKDl9zdGFydGluZ1ByaWNlQhAKDl9zdG9ja1JlZlByaWNl",
-            "QggKBl9kZWx0YUISChBfc3RvY2tSYW5nZUxvd2VyQhIKEF9zdG9ja1Jhbmdl",
-            "VXBwZXJCCgoIX25vdEhlbGRCDAoKX3NvbGljaXRlZEIQCg5fcmFuZG9taXpl",
-            "U2l6ZUIRCg9fcmFuZG9taXplUHJpY2VCFgoUX3JlZmVyZW5jZUNvbnRyYWN0",
-            "SWRCFQoTX3BlZ2dlZENoYW5nZUFtb3VudEIfCh1faXNQZWdnZWRDaGFuZ2VB",
-            "bW91bnREZWNyZWFzZUIYChZfcmVmZXJlbmNlQ2hhbmdlQW1vdW50QhYKFF9y",
-            "ZWZlcmVuY2VFeGNoYW5nZUlkQhQKEl9hZGp1c3RlZE9yZGVyVHlwZUIPCg1f",
-            "dHJpZ2dlclByaWNlQhQKEl9hZGp1c3RlZFN0b3BQcmljZUIZChdfYWRqdXN0",
-            "ZWRTdG9wTGltaXRQcmljZUIZChdfYWRqdXN0ZWRUcmFpbGluZ0Ftb3VudEIZ",
-            "ChdfYWRqdXN0YWJsZVRyYWlsaW5nVW5pdEIRCg9fbG10UHJpY2VPZmZzZXRC",
-            "GAoWX2NvbmRpdGlvbnNDYW5jZWxPcmRlckIWChRfY29uZGl0aW9uc0lnbm9y",
-            "ZVJ0aEIMCgpfbW9kZWxDb2RlQg4KDF9leHRPcGVyYXRvckIRCg9fc29mdERv",
-            "bGxhclRpZXJCCgoIX2Nhc2hRdHlCFgoUX21pZmlkMkRlY2lzaW9uTWFrZXJC",
-            "FQoTX21pZmlkMkRlY2lzaW9uQWxnb0IYChZfbWlmaWQyRXhlY3V0aW9uVHJh",
-            "ZGVyQhYKFF9taWZpZDJFeGVjdXRpb25BbGdvQhsKGV9kb250VXNlQXV0b1By",
-            "aWNlRm9ySGVkZ2VCEQoPX2lzT21zQ29udGFpbmVyQh4KHF9kaXNjcmV0aW9u",
-            "YXJ5VXBUb0xpbWl0UHJpY2VCEQoPX2F1dG9DYW5jZWxEYXRlQhEKD19maWxs",
-            "ZWRRdWFudGl0eUISChBfcmVmRnV0dXJlc0NvbklkQhMKEV9hdXRvQ2FuY2Vs",
-            "UGFyZW50Qg4KDF9zaGFyZWhvbGRlckIQCg5faW1iYWxhbmNlT25seUIXChVf",
-            "cm91dGVNYXJrZXRhYmxlVG9CYm9CDwoNX3BhcmVudFBlcm1JZEITChFfdXNl",
-            "UHJpY2VNZ210QWxnb0ILCglfZHVyYXRpb25CDAoKX3Bvc3RUb0F0c0IYChZf",
-            "YWR2YW5jZWRFcnJvck92ZXJyaWRlQhIKEF9tYW51YWxPcmRlclRpbWVCDgoM",
-            "X21pblRyYWRlUXR5QhEKD19taW5Db21wZXRlU2l6ZUIbChlfY29tcGV0ZUFn",
-            "YWluc3RCZXN0T2Zmc2V0QhMKEV9taWRPZmZzZXRBdFdob2xlQhIKEF9taWRP",
-            "ZmZzZXRBdEhhbGZCEgoQX2N1c3RvbWVyQWNjb3VudEIXChVfcHJvZmVzc2lv",
-            "bmFsQ3VzdG9tZXJCFgoUX2JvbmRBY2NydWVkSW50ZXJlc3RCEwoRX2luY2x1",
-            "ZGVPdmVybmlnaHRCFwoVX21hbnVhbE9yZGVySW5kaWNhdG9yQgwKCl9zdWJt",
-            "aXR0ZXJCDQoLX2RlYWN0aXZhdGVCCwoJX3Bvc3RPbmx5Qg8KDV9hbGxvd1By",
-            "ZU9wZW5CFAoSX2lnbm9yZU9wZW5BdWN0aW9uQjUKFmNvbS5pYi5jbGllbnQu",
-            "cHJvdG9idWZCCk9yZGVyUHJvdG+qAg5JQkFwaS5wcm90b2J1ZmIGcHJvdG8z"));
+            "ChFpZ25vcmVPcGVuQXVjdGlvbhiNASABKAhIiAGIAQESIwoUc2Vla1ByaWNl",
+            "SW1wcm92ZW1lbnQYjgEgASgFSIkBiAEBGjEKD0FsZ29QYXJhbXNFbnRyeRIL",
+            "CgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBGj4KHFNtYXJ0Q29tYm9S",
+            "b3V0aW5nUGFyYW1zRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJ",
+            "OgI4ARo3ChVPcmRlck1pc2NPcHRpb25zRW50cnkSCwoDa2V5GAEgASgJEg0K",
+            "BXZhbHVlGAIgASgJOgI4AUILCglfY2xpZW50SWRCCgoIX29yZGVySWRCCQoH",
+            "X3Blcm1JZEILCglfcGFyZW50SWRCCQoHX2FjdGlvbkIQCg5fdG90YWxRdWFu",
+            "dGl0eUIOCgxfZGlzcGxheVNpemVCDAoKX29yZGVyVHlwZUILCglfbG10UHJp",
+            "Y2VCCwoJX2F1eFByaWNlQgYKBF90aWZCCgoIX2FjY291bnRCDwoNX3NldHRs",
+            "aW5nRmlybUISChBfY2xlYXJpbmdBY2NvdW50QhEKD19jbGVhcmluZ0ludGVu",
+            "dEIMCgpfYWxsT3JOb25lQg0KC19ibG9ja09yZGVyQgkKB19oaWRkZW5CDQoL",
+            "X291dHNpZGVSdGhCDgoMX3N3ZWVwVG9GaWxsQhAKDl9wZXJjZW50T2Zmc2V0",
+            "QhIKEF90cmFpbGluZ1BlcmNlbnRCEQoPX3RyYWlsU3RvcFByaWNlQgkKB19t",
+            "aW5RdHlCEAoOX2dvb2RBZnRlclRpbWVCDwoNX2dvb2RUaWxsRGF0ZUILCglf",
+            "b2NhR3JvdXBCCwoJX29yZGVyUmVmQgoKCF9ydWxlODBBQgoKCF9vY2FUeXBl",
+            "QhAKDl90cmlnZ2VyTWV0aG9kQhIKEF9hY3RpdmVTdGFydFRpbWVCEQoPX2Fj",
+            "dGl2ZVN0b3BUaW1lQgoKCF9mYUdyb3VwQgsKCV9mYU1ldGhvZEIPCg1fZmFQ",
+            "ZXJjZW50YWdlQg0KC192b2xhdGlsaXR5QhEKD192b2xhdGlsaXR5VHlwZUIT",
+            "ChFfY29udGludW91c1VwZGF0ZUIVChNfcmVmZXJlbmNlUHJpY2VUeXBlQhgK",
+            "Fl9kZWx0YU5ldXRyYWxPcmRlclR5cGVCFwoVX2RlbHRhTmV1dHJhbEF1eFBy",
+            "aWNlQhQKEl9kZWx0YU5ldXRyYWxDb25JZEIYChZfZGVsdGFOZXV0cmFsT3Bl",
+            "bkNsb3NlQhgKFl9kZWx0YU5ldXRyYWxTaG9ydFNhbGVCHAoaX2RlbHRhTmV1",
+            "dHJhbFNob3J0U2FsZVNsb3RCIQofX2RlbHRhTmV1dHJhbERlc2lnbmF0ZWRM",
+            "b2NhdGlvbkIVChNfc2NhbGVJbml0TGV2ZWxTaXplQhUKE19zY2FsZVN1YnNM",
+            "ZXZlbFNpemVCFgoUX3NjYWxlUHJpY2VJbmNyZW1lbnRCGAoWX3NjYWxlUHJp",
+            "Y2VBZGp1c3RWYWx1ZUIbChlfc2NhbGVQcmljZUFkanVzdEludGVydmFsQhQK",
+            "El9zY2FsZVByb2ZpdE9mZnNldEIRCg9fc2NhbGVBdXRvUmVzZXRCFAoSX3Nj",
+            "YWxlSW5pdFBvc2l0aW9uQhMKEV9zY2FsZUluaXRGaWxsUXR5QhUKE19zY2Fs",
+            "ZVJhbmRvbVBlcmNlbnRCDQoLX3NjYWxlVGFibGVCDAoKX2hlZGdlVHlwZUIN",
+            "CgtfaGVkZ2VQYXJhbUIPCg1fYWxnb1N0cmF0ZWd5QgkKB19hbGdvSWRCCQoH",
+            "X3doYXRJZkILCglfdHJhbnNtaXRCIAoeX292ZXJyaWRlUGVyY2VudGFnZUNv",
+            "bnN0cmFpbnRzQgwKCl9vcGVuQ2xvc2VCCQoHX29yaWdpbkIQCg5fc2hvcnRT",
+            "YWxlU2xvdEIVChNfZGVzaWduYXRlZExvY2F0aW9uQg0KC19leGVtcHRDb2Rl",
+            "QhsKGV9kZWx0YU5ldXRyYWxTZXR0bGluZ0Zpcm1CHgocX2RlbHRhTmV1dHJh",
+            "bENsZWFyaW5nQWNjb3VudEIdChtfZGVsdGFOZXV0cmFsQ2xlYXJpbmdJbnRl",
+            "bnRCEwoRX2Rpc2NyZXRpb25hcnlBbXRCFQoTX29wdE91dFNtYXJ0Um91dGlu",
+            "Z0IQCg5fc3RhcnRpbmdQcmljZUIQCg5fc3RvY2tSZWZQcmljZUIICgZfZGVs",
+            "dGFCEgoQX3N0b2NrUmFuZ2VMb3dlckISChBfc3RvY2tSYW5nZVVwcGVyQgoK",
+            "CF9ub3RIZWxkQgwKCl9zb2xpY2l0ZWRCEAoOX3JhbmRvbWl6ZVNpemVCEQoP",
+            "X3JhbmRvbWl6ZVByaWNlQhYKFF9yZWZlcmVuY2VDb250cmFjdElkQhUKE19w",
+            "ZWdnZWRDaGFuZ2VBbW91bnRCHwodX2lzUGVnZ2VkQ2hhbmdlQW1vdW50RGVj",
+            "cmVhc2VCGAoWX3JlZmVyZW5jZUNoYW5nZUFtb3VudEIWChRfcmVmZXJlbmNl",
+            "RXhjaGFuZ2VJZEIUChJfYWRqdXN0ZWRPcmRlclR5cGVCDwoNX3RyaWdnZXJQ",
+            "cmljZUIUChJfYWRqdXN0ZWRTdG9wUHJpY2VCGQoXX2FkanVzdGVkU3RvcExp",
+            "bWl0UHJpY2VCGQoXX2FkanVzdGVkVHJhaWxpbmdBbW91bnRCGQoXX2FkanVz",
+            "dGFibGVUcmFpbGluZ1VuaXRCEQoPX2xtdFByaWNlT2Zmc2V0QhgKFl9jb25k",
+            "aXRpb25zQ2FuY2VsT3JkZXJCFgoUX2NvbmRpdGlvbnNJZ25vcmVSdGhCDAoK",
+            "X21vZGVsQ29kZUIOCgxfZXh0T3BlcmF0b3JCEQoPX3NvZnREb2xsYXJUaWVy",
+            "QgoKCF9jYXNoUXR5QhYKFF9taWZpZDJEZWNpc2lvbk1ha2VyQhUKE19taWZp",
+            "ZDJEZWNpc2lvbkFsZ29CGAoWX21pZmlkMkV4ZWN1dGlvblRyYWRlckIWChRf",
+            "bWlmaWQyRXhlY3V0aW9uQWxnb0IbChlfZG9udFVzZUF1dG9QcmljZUZvckhl",
+            "ZGdlQhEKD19pc09tc0NvbnRhaW5lckIeChxfZGlzY3JldGlvbmFyeVVwVG9M",
+            "aW1pdFByaWNlQhEKD19hdXRvQ2FuY2VsRGF0ZUIRCg9fZmlsbGVkUXVhbnRp",
+            "dHlCEgoQX3JlZkZ1dHVyZXNDb25JZEITChFfYXV0b0NhbmNlbFBhcmVudEIO",
+            "Cgxfc2hhcmVob2xkZXJCEAoOX2ltYmFsYW5jZU9ubHlCFwoVX3JvdXRlTWFy",
+            "a2V0YWJsZVRvQmJvQg8KDV9wYXJlbnRQZXJtSWRCEwoRX3VzZVByaWNlTWdt",
+            "dEFsZ29CCwoJX2R1cmF0aW9uQgwKCl9wb3N0VG9BdHNCGAoWX2FkdmFuY2Vk",
+            "RXJyb3JPdmVycmlkZUISChBfbWFudWFsT3JkZXJUaW1lQg4KDF9taW5UcmFk",
+            "ZVF0eUIRCg9fbWluQ29tcGV0ZVNpemVCGwoZX2NvbXBldGVBZ2FpbnN0QmVz",
+            "dE9mZnNldEITChFfbWlkT2Zmc2V0QXRXaG9sZUISChBfbWlkT2Zmc2V0QXRI",
+            "YWxmQhIKEF9jdXN0b21lckFjY291bnRCFwoVX3Byb2Zlc3Npb25hbEN1c3Rv",
+            "bWVyQhYKFF9ib25kQWNjcnVlZEludGVyZXN0QhMKEV9pbmNsdWRlT3Zlcm5p",
+            "Z2h0QhcKFV9tYW51YWxPcmRlckluZGljYXRvckIMCgpfc3VibWl0dGVyQg0K",
+            "C19kZWFjdGl2YXRlQgsKCV9wb3N0T25seUIPCg1fYWxsb3dQcmVPcGVuQhQK",
+            "El9pZ25vcmVPcGVuQXVjdGlvbkIXChVfc2Vla1ByaWNlSW1wcm92ZW1lbnRC",
+            "NQoWY29tLmliLmNsaWVudC5wcm90b2J1ZkIKT3JkZXJQcm90b6oCDklCQXBp",
+            "LnByb3RvYnVmYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::IBApi.protobuf.OrderConditionReflection.Descriptor, global::IBApi.protobuf.SoftDollarTierReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::IBApi.protobuf.Order), global::IBApi.protobuf.Order.Parser, new[]{ "ClientId", "OrderId", "PermId", "ParentId", "Action", "TotalQuantity", "DisplaySize", "OrderType", "LmtPrice", "AuxPrice", "Tif", "Account", "SettlingFirm", "ClearingAccount", "ClearingIntent", "AllOrNone", "BlockOrder", "Hidden", "OutsideRth", "SweepToFill", "PercentOffset", "TrailingPercent", "TrailStopPrice", "MinQty", "GoodAfterTime", "GoodTillDate", "OcaGroup", "OrderRef", "Rule80A", "OcaType", "TriggerMethod", "ActiveStartTime", "ActiveStopTime", "FaGroup", "FaMethod", "FaPercentage", "Volatility", "VolatilityType", "ContinuousUpdate", "ReferencePriceType", "DeltaNeutralOrderType", "DeltaNeutralAuxPrice", "DeltaNeutralConId", "DeltaNeutralOpenClose", "DeltaNeutralShortSale", "DeltaNeutralShortSaleSlot", "DeltaNeutralDesignatedLocation", "ScaleInitLevelSize", "ScaleSubsLevelSize", "ScalePriceIncrement", "ScalePriceAdjustValue", "ScalePriceAdjustInterval", "ScaleProfitOffset", "ScaleAutoReset", "ScaleInitPosition", "ScaleInitFillQty", "ScaleRandomPercent", "ScaleTable", "HedgeType", "HedgeParam", "AlgoStrategy", "AlgoParams", "AlgoId", "SmartComboRoutingParams", "WhatIf", "Transmit", "OverridePercentageConstraints", "OpenClose", "Origin", "ShortSaleSlot", "DesignatedLocation", "ExemptCode", "DeltaNeutralSettlingFirm", "DeltaNeutralClearingAccount", "DeltaNeutralClearingIntent", "DiscretionaryAmt", "OptOutSmartRouting", "StartingPrice", "StockRefPrice", "Delta", "StockRangeLower", "StockRangeUpper", "NotHeld", "OrderMiscOptions", "Solicited", "RandomizeSize", "RandomizePrice", "ReferenceContractId", "PeggedChangeAmount", "IsPeggedChangeAmountDecrease", "ReferenceChangeAmount", "ReferenceExchangeId", "AdjustedOrderType", "TriggerPrice", "AdjustedStopPrice", "AdjustedStopLimitPrice", "AdjustedTrailingAmount", "AdjustableTrailingUnit", "LmtPriceOffset", "Conditions", "ConditionsCancelOrder", "ConditionsIgnoreRth", "ModelCode", "ExtOperator", "SoftDollarTier", "CashQty", "Mifid2DecisionMaker", "Mifid2DecisionAlgo", "Mifid2ExecutionTrader", "Mifid2ExecutionAlgo", "DontUseAutoPriceForHedge", "IsOmsContainer", "DiscretionaryUpToLimitPrice", "AutoCancelDate", "FilledQuantity", "RefFuturesConId", "AutoCancelParent", "Shareholder", "ImbalanceOnly", "RouteMarketableToBbo", "ParentPermId", "UsePriceMgmtAlgo", "Duration", "PostToAts", "AdvancedErrorOverride", "ManualOrderTime", "MinTradeQty", "MinCompeteSize", "CompeteAgainstBestOffset", "MidOffsetAtWhole", "MidOffsetAtHalf", "CustomerAccount", "ProfessionalCustomer", "BondAccruedInterest", "IncludeOvernight", "ManualOrderIndicator", "Submitter", "Deactivate", "PostOnly", "AllowPreOpen", "IgnoreOpenAuction" }, new[]{ "ClientId", "OrderId", "PermId", "ParentId", "Action", "TotalQuantity", "DisplaySize", "OrderType", "LmtPrice", "AuxPrice", "Tif", "Account", "SettlingFirm", "ClearingAccount", "ClearingIntent", "AllOrNone", "BlockOrder", "Hidden", "OutsideRth", "SweepToFill", "PercentOffset", "TrailingPercent", "TrailStopPrice", "MinQty", "GoodAfterTime", "GoodTillDate", "OcaGroup", "OrderRef", "Rule80A", "OcaType", "TriggerMethod", "ActiveStartTime", "ActiveStopTime", "FaGroup", "FaMethod", "FaPercentage", "Volatility", "VolatilityType", "ContinuousUpdate", "ReferencePriceType", "DeltaNeutralOrderType", "DeltaNeutralAuxPrice", "DeltaNeutralConId", "DeltaNeutralOpenClose", "DeltaNeutralShortSale", "DeltaNeutralShortSaleSlot", "DeltaNeutralDesignatedLocation", "ScaleInitLevelSize", "ScaleSubsLevelSize", "ScalePriceIncrement", "ScalePriceAdjustValue", "ScalePriceAdjustInterval", "ScaleProfitOffset", "ScaleAutoReset", "ScaleInitPosition", "ScaleInitFillQty", "ScaleRandomPercent", "ScaleTable", "HedgeType", "HedgeParam", "AlgoStrategy", "AlgoId", "WhatIf", "Transmit", "OverridePercentageConstraints", "OpenClose", "Origin", "ShortSaleSlot", "DesignatedLocation", "ExemptCode", "DeltaNeutralSettlingFirm", "DeltaNeutralClearingAccount", "DeltaNeutralClearingIntent", "DiscretionaryAmt", "OptOutSmartRouting", "StartingPrice", "StockRefPrice", "Delta", "StockRangeLower", "StockRangeUpper", "NotHeld", "Solicited", "RandomizeSize", "RandomizePrice", "ReferenceContractId", "PeggedChangeAmount", "IsPeggedChangeAmountDecrease", "ReferenceChangeAmount", "ReferenceExchangeId", "AdjustedOrderType", "TriggerPrice", "AdjustedStopPrice", "AdjustedStopLimitPrice", "AdjustedTrailingAmount", "AdjustableTrailingUnit", "LmtPriceOffset", "ConditionsCancelOrder", "ConditionsIgnoreRth", "ModelCode", "ExtOperator", "SoftDollarTier", "CashQty", "Mifid2DecisionMaker", "Mifid2DecisionAlgo", "Mifid2ExecutionTrader", "Mifid2ExecutionAlgo", "DontUseAutoPriceForHedge", "IsOmsContainer", "DiscretionaryUpToLimitPrice", "AutoCancelDate", "FilledQuantity", "RefFuturesConId", "AutoCancelParent", "Shareholder", "ImbalanceOnly", "RouteMarketableToBbo", "ParentPermId", "UsePriceMgmtAlgo", "Duration", "PostToAts", "AdvancedErrorOverride", "ManualOrderTime", "MinTradeQty", "MinCompeteSize", "CompeteAgainstBestOffset", "MidOffsetAtWhole", "MidOffsetAtHalf", "CustomerAccount", "ProfessionalCustomer", "BondAccruedInterest", "IncludeOvernight", "ManualOrderIndicator", "Submitter", "Deactivate", "PostOnly", "AllowPreOpen", "IgnoreOpenAuction" }, null, null, new pbr::GeneratedClrTypeInfo[] { null, null, null, })
+            new pbr::GeneratedClrTypeInfo(typeof(global::IBApi.protobuf.Order), global::IBApi.protobuf.Order.Parser, new[]{ "ClientId", "OrderId", "PermId", "ParentId", "Action", "TotalQuantity", "DisplaySize", "OrderType", "LmtPrice", "AuxPrice", "Tif", "Account", "SettlingFirm", "ClearingAccount", "ClearingIntent", "AllOrNone", "BlockOrder", "Hidden", "OutsideRth", "SweepToFill", "PercentOffset", "TrailingPercent", "TrailStopPrice", "MinQty", "GoodAfterTime", "GoodTillDate", "OcaGroup", "OrderRef", "Rule80A", "OcaType", "TriggerMethod", "ActiveStartTime", "ActiveStopTime", "FaGroup", "FaMethod", "FaPercentage", "Volatility", "VolatilityType", "ContinuousUpdate", "ReferencePriceType", "DeltaNeutralOrderType", "DeltaNeutralAuxPrice", "DeltaNeutralConId", "DeltaNeutralOpenClose", "DeltaNeutralShortSale", "DeltaNeutralShortSaleSlot", "DeltaNeutralDesignatedLocation", "ScaleInitLevelSize", "ScaleSubsLevelSize", "ScalePriceIncrement", "ScalePriceAdjustValue", "ScalePriceAdjustInterval", "ScaleProfitOffset", "ScaleAutoReset", "ScaleInitPosition", "ScaleInitFillQty", "ScaleRandomPercent", "ScaleTable", "HedgeType", "HedgeParam", "AlgoStrategy", "AlgoParams", "AlgoId", "SmartComboRoutingParams", "WhatIf", "Transmit", "OverridePercentageConstraints", "OpenClose", "Origin", "ShortSaleSlot", "DesignatedLocation", "ExemptCode", "DeltaNeutralSettlingFirm", "DeltaNeutralClearingAccount", "DeltaNeutralClearingIntent", "DiscretionaryAmt", "OptOutSmartRouting", "StartingPrice", "StockRefPrice", "Delta", "StockRangeLower", "StockRangeUpper", "NotHeld", "OrderMiscOptions", "Solicited", "RandomizeSize", "RandomizePrice", "ReferenceContractId", "PeggedChangeAmount", "IsPeggedChangeAmountDecrease", "ReferenceChangeAmount", "ReferenceExchangeId", "AdjustedOrderType", "TriggerPrice", "AdjustedStopPrice", "AdjustedStopLimitPrice", "AdjustedTrailingAmount", "AdjustableTrailingUnit", "LmtPriceOffset", "Conditions", "ConditionsCancelOrder", "ConditionsIgnoreRth", "ModelCode", "ExtOperator", "SoftDollarTier", "CashQty", "Mifid2DecisionMaker", "Mifid2DecisionAlgo", "Mifid2ExecutionTrader", "Mifid2ExecutionAlgo", "DontUseAutoPriceForHedge", "IsOmsContainer", "DiscretionaryUpToLimitPrice", "AutoCancelDate", "FilledQuantity", "RefFuturesConId", "AutoCancelParent", "Shareholder", "ImbalanceOnly", "RouteMarketableToBbo", "ParentPermId", "UsePriceMgmtAlgo", "Duration", "PostToAts", "AdvancedErrorOverride", "ManualOrderTime", "MinTradeQty", "MinCompeteSize", "CompeteAgainstBestOffset", "MidOffsetAtWhole", "MidOffsetAtHalf", "CustomerAccount", "ProfessionalCustomer", "BondAccruedInterest", "IncludeOvernight", "ManualOrderIndicator", "Submitter", "Deactivate", "PostOnly", "AllowPreOpen", "IgnoreOpenAuction", "SeekPriceImprovement" }, new[]{ "ClientId", "OrderId", "PermId", "ParentId", "Action", "TotalQuantity", "DisplaySize", "OrderType", "LmtPrice", "AuxPrice", "Tif", "Account", "SettlingFirm", "ClearingAccount", "ClearingIntent", "AllOrNone", "BlockOrder", "Hidden", "OutsideRth", "SweepToFill", "PercentOffset", "TrailingPercent", "TrailStopPrice", "MinQty", "GoodAfterTime", "GoodTillDate", "OcaGroup", "OrderRef", "Rule80A", "OcaType", "TriggerMethod", "ActiveStartTime", "ActiveStopTime", "FaGroup", "FaMethod", "FaPercentage", "Volatility", "VolatilityType", "ContinuousUpdate", "ReferencePriceType", "DeltaNeutralOrderType", "DeltaNeutralAuxPrice", "DeltaNeutralConId", "DeltaNeutralOpenClose", "DeltaNeutralShortSale", "DeltaNeutralShortSaleSlot", "DeltaNeutralDesignatedLocation", "ScaleInitLevelSize", "ScaleSubsLevelSize", "ScalePriceIncrement", "ScalePriceAdjustValue", "ScalePriceAdjustInterval", "ScaleProfitOffset", "ScaleAutoReset", "ScaleInitPosition", "ScaleInitFillQty", "ScaleRandomPercent", "ScaleTable", "HedgeType", "HedgeParam", "AlgoStrategy", "AlgoId", "WhatIf", "Transmit", "OverridePercentageConstraints", "OpenClose", "Origin", "ShortSaleSlot", "DesignatedLocation", "ExemptCode", "DeltaNeutralSettlingFirm", "DeltaNeutralClearingAccount", "DeltaNeutralClearingIntent", "DiscretionaryAmt", "OptOutSmartRouting", "StartingPrice", "StockRefPrice", "Delta", "StockRangeLower", "StockRangeUpper", "NotHeld", "Solicited", "RandomizeSize", "RandomizePrice", "ReferenceContractId", "PeggedChangeAmount", "IsPeggedChangeAmountDecrease", "ReferenceChangeAmount", "ReferenceExchangeId", "AdjustedOrderType", "TriggerPrice", "AdjustedStopPrice", "AdjustedStopLimitPrice", "AdjustedTrailingAmount", "AdjustableTrailingUnit", "LmtPriceOffset", "ConditionsCancelOrder", "ConditionsIgnoreRth", "ModelCode", "ExtOperator", "SoftDollarTier", "CashQty", "Mifid2DecisionMaker", "Mifid2DecisionAlgo", "Mifid2ExecutionTrader", "Mifid2ExecutionAlgo", "DontUseAutoPriceForHedge", "IsOmsContainer", "DiscretionaryUpToLimitPrice", "AutoCancelDate", "FilledQuantity", "RefFuturesConId", "AutoCancelParent", "Shareholder", "ImbalanceOnly", "RouteMarketableToBbo", "ParentPermId", "UsePriceMgmtAlgo", "Duration", "PostToAts", "AdvancedErrorOverride", "ManualOrderTime", "MinTradeQty", "MinCompeteSize", "CompeteAgainstBestOffset", "MidOffsetAtWhole", "MidOffsetAtHalf", "CustomerAccount", "ProfessionalCustomer", "BondAccruedInterest", "IncludeOvernight", "ManualOrderIndicator", "Submitter", "Deactivate", "PostOnly", "AllowPreOpen", "IgnoreOpenAuction", "SeekPriceImprovement" }, null, null, new pbr::GeneratedClrTypeInfo[] { null, null, null, })
           }));
     }
     #endregion
@@ -378,6 +380,7 @@ namespace IBApi.protobuf {
       postOnly_ = other.postOnly_;
       allowPreOpen_ = other.allowPreOpen_;
       ignoreOpenAuction_ = other.ignoreOpenAuction_;
+      seekPriceImprovement_ = other.seekPriceImprovement_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -4137,6 +4140,33 @@ namespace IBApi.protobuf {
       _hasBits2 &= ~16777216;
     }
 
+    /// <summary>Field number for the "seekPriceImprovement" field.</summary>
+    public const int SeekPriceImprovementFieldNumber = 142;
+    private readonly static int SeekPriceImprovementDefaultValue = 0;
+
+    private int seekPriceImprovement_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int SeekPriceImprovement {
+      get { if ((_hasBits2 & 33554432) != 0) { return seekPriceImprovement_; } else { return SeekPriceImprovementDefaultValue; } }
+      set {
+        _hasBits2 |= 33554432;
+        seekPriceImprovement_ = value;
+      }
+    }
+    /// <summary>Gets whether the "seekPriceImprovement" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasSeekPriceImprovement {
+      get { return (_hasBits2 & 33554432) != 0; }
+    }
+    /// <summary>Clears the value of the "seekPriceImprovement" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearSeekPriceImprovement() {
+      _hasBits2 &= ~33554432;
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -4293,6 +4323,7 @@ namespace IBApi.protobuf {
       if (PostOnly != other.PostOnly) return false;
       if (AllowPreOpen != other.AllowPreOpen) return false;
       if (IgnoreOpenAuction != other.IgnoreOpenAuction) return false;
+      if (SeekPriceImprovement != other.SeekPriceImprovement) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -4441,6 +4472,7 @@ namespace IBApi.protobuf {
       if (HasPostOnly) hash ^= PostOnly.GetHashCode();
       if (HasAllowPreOpen) hash ^= AllowPreOpen.GetHashCode();
       if (HasIgnoreOpenAuction) hash ^= IgnoreOpenAuction.GetHashCode();
+      if (HasSeekPriceImprovement) hash ^= SeekPriceImprovement.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -5011,6 +5043,10 @@ namespace IBApi.protobuf {
         output.WriteRawTag(232, 8);
         output.WriteBool(IgnoreOpenAuction);
       }
+      if (HasSeekPriceImprovement) {
+        output.WriteRawTag(240, 8);
+        output.WriteInt32(SeekPriceImprovement);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -5573,6 +5609,10 @@ namespace IBApi.protobuf {
         output.WriteRawTag(232, 8);
         output.WriteBool(IgnoreOpenAuction);
       }
+      if (HasSeekPriceImprovement) {
+        output.WriteRawTag(240, 8);
+        output.WriteInt32(SeekPriceImprovement);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -5997,6 +6037,9 @@ namespace IBApi.protobuf {
       }
       if (HasIgnoreOpenAuction) {
         size += 2 + 1;
+      }
+      if (HasSeekPriceImprovement) {
+        size += 2 + pb::CodedOutputStream.ComputeInt32Size(SeekPriceImprovement);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -6427,6 +6470,9 @@ namespace IBApi.protobuf {
       }
       if (other.HasIgnoreOpenAuction) {
         IgnoreOpenAuction = other.IgnoreOpenAuction;
+      }
+      if (other.HasSeekPriceImprovement) {
+        SeekPriceImprovement = other.SeekPriceImprovement;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -7014,6 +7060,10 @@ namespace IBApi.protobuf {
             IgnoreOpenAuction = input.ReadBool();
             break;
           }
+          case 1136: {
+            SeekPriceImprovement = input.ReadInt32();
+            break;
+          }
         }
       }
     #endif
@@ -7598,6 +7648,10 @@ namespace IBApi.protobuf {
           }
           case 1128: {
             IgnoreOpenAuction = input.ReadBool();
+            break;
+          }
+          case 1136: {
+            SeekPriceImprovement = input.ReadInt32();
             break;
           }
         }

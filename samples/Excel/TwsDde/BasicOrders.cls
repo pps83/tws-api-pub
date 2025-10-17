@@ -35,7 +35,7 @@ Const idManualOrderCancelTime = 173 ' index of manual order cancel time column
 Const idExtOperator = 158 ' index of ext operator column
 Const idManualOrderIndicator = 182 ' index of manual order indicator column
 Const orderExtColumnsStart = 59 ' index of first column in Extended Order Attributes
-Const orderExtColumnsEnd = 187 ' index of last column in Extended Order Attributes
+Const orderExtColumnsEnd = 188 ' index of last column in Extended Order Attributes
 
 ' rows
 Const dataStartRowIndex = 10 ' starting row of data

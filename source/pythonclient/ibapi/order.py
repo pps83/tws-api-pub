@@ -235,6 +235,7 @@ class Order(Object):
         self.allowPreOpen = False
         self.ignoreOpenAuction = False
         self.deactivate = False
+        self.seekPriceImprovement = None
 
     def __str__(self):
         s = "%s,%s,%s:" % (

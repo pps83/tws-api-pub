@@ -36,6 +36,7 @@ import com.ib.client.Types.Method;
 import com.ib.client.Types.OcaType;
 import com.ib.client.Types.ReferencePriceType;
 import com.ib.client.Types.Rule80A;
+import com.ib.client.Types.ThreeStateBoolean;
 import com.ib.client.Types.TimeInForce;
 import com.ib.client.Types.TriggerMethod;
 import com.ib.client.Types.UsePriceMgmtAlgo;
@@ -355,6 +356,7 @@ class TicketDlg extends JDialog {
         final JCheckBox m_postOnly = new JCheckBox();
         final JCheckBox m_allowPreOpen = new JCheckBox();
         final JCheckBox m_ignoreOpenAuction = new JCheckBox();
+        final TCombo<ThreeStateBoolean> m_seekPriceImprovement = new TCombo<>(ThreeStateBoolean.values());
         
 		OrderPanel() {
 			m_orderType.removeItemAt( 0); // remove None
@@ -386,6 +388,7 @@ class TicketDlg extends JDialog {
 			m_postOnly.setSelected(m_order.postOnly());
 			m_allowPreOpen.setSelected(m_order.allowPreOpen());
 			m_ignoreOpenAuction.setSelected(m_order.ignoreOpenAuction());
+			m_seekPriceImprovement.setSelectedIndex(m_order.seekPriceImprovement() == null ? 0 : m_order.seekPriceImprovement() ? 2 : 1);
 			
 			add("Account", m_account);
 			
@@ -424,6 +427,7 @@ class TicketDlg extends JDialog {
             add("Post Only", m_postOnly);
             add("Allow Pre-Open", m_allowPreOpen);
             add("Ignore Open Action", m_ignoreOpenAuction);
+            add("Seek Price Improvement", m_seekPriceImprovement);
 		}
 		
 		private void onOK() {
@@ -455,6 +459,7 @@ class TicketDlg extends JDialog {
             m_order.postOnly(m_postOnly.isSelected());
             m_order.allowPreOpen(m_allowPreOpen.isSelected());
             m_order.ignoreOpenAuction(m_ignoreOpenAuction.isSelected());
+            m_order.seekPriceImprovement(m_seekPriceImprovement.getSelectedItem().toBoolean());
 			
 			if (m_contract.isCombo() ) {
 				TagValue tv = new TagValue( ComboParam.NonGuaranteed.toString(), m_nonGuaranteed.isSelected() ? "1" : "0");
@@ -541,6 +546,7 @@ class TicketDlg extends JDialog {
 			top.add("Discretionary amount", m_discretionaryAmt);
 			top.add("Algo Id", m_algoId);
 			top.add("OCA group and type", m_ocaGroup, m_ocaType);
+			top.add("Hedge type and param" , m_hedgeType, m_hedgeParam);
 			top.add("Active Start Time" , m_activeStartTime);
 			top.add("Active Stop Time" , m_activeStopTime);
 			

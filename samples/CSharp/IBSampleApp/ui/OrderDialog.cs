@@ -355,6 +355,7 @@ namespace IBSampleApp
                 order.ActiveStartTime = activeStartTime.Text;
             if (!activeStopTime.Text.Equals(""))
                 order.ActiveStopTime = activeStopTime.Text;
+            order.SeekPriceImprovement = seekPriceImprovement.CheckState == CheckState.Indeterminate ? null : (bool?)seekPriceImprovement.Checked;
         }
 
         private void FillExtendedOrderCancelAttributes(OrderCancel orderCancel)
@@ -548,6 +549,7 @@ namespace IBSampleApp
             faMethod.Text = order.FaMethod;
             activeStartTime.Text = order.ActiveStartTime;
             activeStopTime.Text = order.ActiveStopTime;
+            seekPriceImprovement.CheckState = order.SeekPriceImprovement.HasValue ? order.SeekPriceImprovement.Value ? CheckState.Checked : CheckState.Unchecked : CheckState.Indeterminate;
         }
 
         public void SetParentOrderId(int id)

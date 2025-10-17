@@ -3849,6 +3849,7 @@ Friend Class MainForm
         appendBooleanFlag(Utils.ListType.ServerResponses, "deactivate", order.Deactivate)
         appendNonEmptyString(Utils.ListType.ServerResponses, "activeStartTime", order.ActiveStartTime)
         appendNonEmptyString(Utils.ListType.ServerResponses, "activeStopTime", order.ActiveStopTime)
+        appendBooleanFlag(Utils.ListType.ServerResponses, "seekPriceImprovement", order.SeekPriceImprovement)
 
         If order.WhatIf Then
             appendValidDoubleValue(Utils.ListType.ServerResponses, "initMarginBefore", orderState.InitMarginBefore)

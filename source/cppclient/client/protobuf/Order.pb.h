@@ -486,6 +486,7 @@ class Order final : public ::google::protobuf::Message
     kPostOnlyFieldNumber = 139,
     kAllowPreOpenFieldNumber = 140,
     kIgnoreOpenAuctionFieldNumber = 141,
+    kSeekPriceImprovementFieldNumber = 142,
   };
   // map<string, string> algoParams = 62;
   int algoparams_size() const;
@@ -2342,12 +2343,23 @@ class Order final : public ::google::protobuf::Message
   void _internal_set_ignoreopenauction(bool value);
 
   public:
+  // optional int32 seekPriceImprovement = 142;
+  bool has_seekpriceimprovement() const;
+  void clear_seekpriceimprovement() ;
+  ::int32_t seekpriceimprovement() const;
+  void set_seekpriceimprovement(::int32_t value);
+
+  private:
+  ::int32_t _internal_seekpriceimprovement() const;
+  void _internal_set_seekpriceimprovement(::int32_t value);
+
+  public:
   // @@protoc_insertion_point(class_scope:protobuf.Order)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      5, 141, 5,
+      5, 142, 5,
       865, 19>
       _table_;
 
@@ -2517,6 +2529,7 @@ class Order final : public ::google::protobuf::Message
     bool postonly_;
     bool allowpreopen_;
     bool ignoreopenauction_;
+    ::int32_t seekpriceimprovement_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -8498,6 +8511,34 @@ inline bool Order::_internal_ignoreopenauction() const {
 inline void Order::_internal_set_ignoreopenauction(bool value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.ignoreopenauction_ = value;
+}
+
+// optional int32 seekPriceImprovement = 142;
+inline bool Order::has_seekpriceimprovement() const {
+  bool value = (_impl_._has_bits_[4] & 0x00000200u) != 0;
+  return value;
+}
+inline void Order::clear_seekpriceimprovement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.seekpriceimprovement_ = 0;
+  _impl_._has_bits_[4] &= ~0x00000200u;
+}
+inline ::int32_t Order::seekpriceimprovement() const {
+  // @@protoc_insertion_point(field_get:protobuf.Order.seekPriceImprovement)
+  return _internal_seekpriceimprovement();
+}
+inline void Order::set_seekpriceimprovement(::int32_t value) {
+  _internal_set_seekpriceimprovement(value);
+  _impl_._has_bits_[4] |= 0x00000200u;
+  // @@protoc_insertion_point(field_set:protobuf.Order.seekPriceImprovement)
+}
+inline ::int32_t Order::_internal_seekpriceimprovement() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.seekpriceimprovement_;
+}
+inline void Order::_internal_set_seekpriceimprovement(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.seekpriceimprovement_ = value;
 }
 
 #ifdef __GNUC__

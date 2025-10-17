@@ -30,6 +30,12 @@ enum UsePriceMmgtAlgo { DONT_USE = 0,
                         USE,
                         DEFAULT = UNSET_INTEGER };
 
+enum ThreeStateBoolean {
+    STATE_NO = 0,
+    STATE_YES,
+    STATE_DEFAULT = UNSET_INTEGER
+};
+
 struct OrderComboLeg
 {
 	OrderComboLeg()
@@ -251,6 +257,7 @@ struct Order
 	bool allowPreOpen = false;
 	bool ignoreOpenAuction = false;
 	bool deactivate = false;
+	ThreeStateBoolean seekPriceImprovement = ThreeStateBoolean::STATE_DEFAULT;
 
 public:
 

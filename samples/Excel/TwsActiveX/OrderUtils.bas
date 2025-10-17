@@ -171,6 +171,7 @@ Public Enum ExtendedOrderAttributesColumns
     Col_DEACTIVATE
     Col_ACTIVE_START_TIME
     Col_ACTIVE_STOP_TIME
+    Col_SEEK_PRICE_IMPROVEMENT
 End Enum
 
 ' other constants
@@ -444,6 +445,11 @@ Private Sub PlaceModifyOrder( _
         .Deactivate = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_DEACTIVATE).value, .Deactivate)
         .activeStartTime = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_ACTIVE_START_TIME).value, .activeStartTime)
         .activeStopTime = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_ACTIVE_STOP_TIME).value, .activeStopTime)
+        If extendedAttributeTable(orderIndex, Col_SEEK_PRICE_IMPROVEMENT).value <> "" Then
+            .seekPriceImprovement = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_SEEK_PRICE_IMPROVEMENT).value, .seekPriceImprovement)
+        Else
+            .seekPriceImprovement = -1
+        End If
     End With
 
     ' combo legs

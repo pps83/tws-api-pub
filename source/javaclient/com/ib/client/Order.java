@@ -234,6 +234,7 @@ public class Order {
     private boolean m_allowPreOpen;
     private boolean m_ignoreOpenAuction;
     private boolean m_deactivate;
+    private Boolean m_seekPriceImprovement;
 
 	// getters
     public Action  action()                         { return Action.get(m_action); }
@@ -393,6 +394,7 @@ public class Order {
     public boolean allowPreOpen()                   { return m_allowPreOpen; }
     public boolean ignoreOpenAuction()              { return m_ignoreOpenAuction; }
     public boolean deactivate()                     { return m_deactivate; }
+    public Boolean seekPriceImprovement()           { return m_seekPriceImprovement; }
     
 	// setters
 	public void referenceContractId(int m_referenceContractId)          { this.m_referenceContractId = m_referenceContractId; }
@@ -553,6 +555,7 @@ public class Order {
     public void allowPreOpen(boolean v)                                 { m_allowPreOpen = v; }
     public void ignoreOpenAuction(boolean v)                            { m_ignoreOpenAuction = v; }
     public void deactivate(boolean v)                                   { m_deactivate = v; }
+    public void seekPriceImprovement(Boolean v)                         { m_seekPriceImprovement = v; }
 
 
     public Order() {
@@ -619,6 +622,7 @@ public class Order {
         m_allowPreOpen = false;
         m_ignoreOpenAuction = false;
         m_deactivate = false;
+        m_seekPriceImprovement = null;
     }
 
     public List<TagValue> algoParams() {
@@ -734,6 +738,7 @@ public class Order {
             || m_allowPreOpen != l_theOther.m_allowPreOpen
             || m_ignoreOpenAuction != l_theOther.m_ignoreOpenAuction
             || m_deactivate != l_theOther.m_deactivate
+            || m_seekPriceImprovement != l_theOther.m_seekPriceImprovement
             ) {
         	return false;
         }

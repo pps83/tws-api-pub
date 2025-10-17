@@ -358,6 +358,7 @@ def createOrderProto(order: Order) -> OrderProto:
     if order.allowPreOpen: orderProto.allowPreOpen = order.allowPreOpen
     if order.ignoreOpenAuction: orderProto.ignoreOpenAuction = order.ignoreOpenAuction
     if order.deactivate: orderProto.deactivate = order.deactivate
+    if order.seekPriceImprovement is not None: orderProto.seekPriceImprovement = 1 if order.seekPriceImprovement else 0
 
     return orderProto
 

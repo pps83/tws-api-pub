@@ -440,6 +440,7 @@ class Order PROTOBUF_FINAL :
     kPostOnlyFieldNumber = 139,
     kAllowPreOpenFieldNumber = 140,
     kIgnoreOpenAuctionFieldNumber = 141,
+    kSeekPriceImprovementFieldNumber = 142,
   };
   // map<string, string> algoParams = 62;
   int algoparams_size() const;
@@ -3048,6 +3049,19 @@ class Order PROTOBUF_FINAL :
   void _internal_set_ignoreopenauction(bool value);
   public:
 
+  // int32 seekPriceImprovement = 142;
+  bool has_seekpriceimprovement() const;
+  private:
+  bool _internal_has_seekpriceimprovement() const;
+  public:
+  void clear_seekpriceimprovement();
+  ::PROTOBUF_NAMESPACE_ID::int32 seekpriceimprovement() const;
+  void set_seekpriceimprovement(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_seekpriceimprovement() const;
+  void _internal_set_seekpriceimprovement(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
   // @@protoc_insertion_point(class_scope:protobuf.Order)
  private:
   class _Internal;
@@ -3213,6 +3227,7 @@ class Order PROTOBUF_FINAL :
   bool postonly_;
   bool allowpreopen_;
   bool ignoreopenauction_;
+  ::PROTOBUF_NAMESPACE_ID::int32 seekpriceimprovement_;
   friend struct ::TableStruct_Order_2eproto;
 };
 // ===================================================================
@@ -10293,6 +10308,34 @@ inline void Order::_internal_set_ignoreopenauction(bool value) {
 inline void Order::set_ignoreopenauction(bool value) {
   _internal_set_ignoreopenauction(value);
   // @@protoc_insertion_point(field_set:protobuf.Order.ignoreOpenAuction)
+}
+
+// int32 seekPriceImprovement = 142;
+inline bool Order::_internal_has_seekpriceimprovement() const {
+  bool value = (_has_bits_[4] & 0x00000200u) != 0;
+  return value;
+}
+inline bool Order::has_seekpriceimprovement() const {
+  return _internal_has_seekpriceimprovement();
+}
+inline void Order::clear_seekpriceimprovement() {
+  seekpriceimprovement_ = 0;
+  _has_bits_[4] &= ~0x00000200u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 Order::_internal_seekpriceimprovement() const {
+  return seekpriceimprovement_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 Order::seekpriceimprovement() const {
+  // @@protoc_insertion_point(field_get:protobuf.Order.seekPriceImprovement)
+  return _internal_seekpriceimprovement();
+}
+inline void Order::_internal_set_seekpriceimprovement(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _has_bits_[4] |= 0x00000200u;
+  seekpriceimprovement_ = value;
+}
+inline void Order::set_seekpriceimprovement(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_seekpriceimprovement(value);
+  // @@protoc_insertion_point(field_set:protobuf.Order.seekPriceImprovement)
 }
 
 #ifdef __GNUC__

@@ -317,7 +317,8 @@ inline constexpr Order::Impl_::Impl_(
         deactivate_{false},
         postonly_{false},
         allowpreopen_{false},
-        ignoreopenauction_{false} {}
+        ignoreopenauction_{false},
+        seekpriceimprovement_{0} {}
 
 template <typename>
 PROTOBUF_CONSTEXPR Order::Order(::_pbi::ConstantInitialized)
@@ -531,6 +532,7 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::protobuf::Order, _impl_.postonly_),
         PROTOBUF_FIELD_OFFSET(::protobuf::Order, _impl_.allowpreopen_),
         PROTOBUF_FIELD_OFFSET(::protobuf::Order, _impl_.ignoreopenauction_),
+        PROTOBUF_FIELD_OFFSET(::protobuf::Order, _impl_.seekpriceimprovement_),
         48,
         49,
         50,
@@ -672,6 +674,7 @@ const ::uint32_t
         134,
         135,
         136,
+        137,
 };
 
 static const ::_pbi::MigrationSchema
@@ -679,7 +682,7 @@ static const ::_pbi::MigrationSchema
         {0, 10, -1, sizeof(::protobuf::Order_AlgoParamsEntry_DoNotUse)},
         {12, 22, -1, sizeof(::protobuf::Order_SmartComboRoutingParamsEntry_DoNotUse)},
         {24, 34, -1, sizeof(::protobuf::Order_OrderMiscOptionsEntry_DoNotUse)},
-        {36, 185, -1, sizeof(::protobuf::Order)},
+        {36, 186, -1, sizeof(::protobuf::Order)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::protobuf::_Order_AlgoParamsEntry_DoNotUse_default_instance_._instance,
@@ -690,7 +693,7 @@ static const ::_pb::Message* const file_default_instances[] = {
 const char descriptor_table_protodef_Order_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
     "\n\013Order.proto\022\010protobuf\032\024OrderCondition."
-    "proto\032\024SoftDollarTier.proto\"\3657\n\005Order\022\025\n"
+    "proto\032\024SoftDollarTier.proto\"\2638\n\005Order\022\025\n"
     "\010clientId\030\001 \001(\005H\000\210\001\001\022\024\n\007orderId\030\002 \001(\005H\001\210"
     "\001\001\022\023\n\006permId\030\003 \001(\003H\002\210\001\001\022\025\n\010parentId\030\004 \001("
     "\005H\003\210\001\001\022\023\n\006action\030\005 \001(\tH\004\210\001\001\022\032\n\rtotalQuan"
@@ -798,80 +801,81 @@ const char descriptor_table_protodef_Order_2eproto[] ABSL_ATTRIBUTE_SECTION_VARI
     "tor\030\210\001 \001(\005H\203\001\210\001\001\022\030\n\tsubmitter\030\211\001 \001(\tH\204\001\210"
     "\001\001\022\031\n\ndeactivate\030\212\001 \001(\010H\205\001\210\001\001\022\027\n\010postOnl"
     "y\030\213\001 \001(\010H\206\001\210\001\001\022\033\n\014allowPreOpen\030\214\001 \001(\010H\207\001"
-    "\210\001\001\022 \n\021ignoreOpenAuction\030\215\001 \001(\010H\210\001\210\001\001\0321\n"
-    "\017AlgoParamsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002"
-    " \001(\t:\0028\001\032>\n\034SmartComboRoutingParamsEntry"
-    "\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\0327\n\025Orde"
-    "rMiscOptionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030"
-    "\002 \001(\t:\0028\001B\013\n\t_clientIdB\n\n\010_orderIdB\t\n\007_p"
-    "ermIdB\013\n\t_parentIdB\t\n\007_actionB\020\n\016_totalQ"
-    "uantityB\016\n\014_displaySizeB\014\n\n_orderTypeB\013\n"
-    "\t_lmtPriceB\013\n\t_auxPriceB\006\n\004_tifB\n\n\010_acco"
-    "untB\017\n\r_settlingFirmB\022\n\020_clearingAccount"
-    "B\021\n\017_clearingIntentB\014\n\n_allOrNoneB\r\n\013_bl"
-    "ockOrderB\t\n\007_hiddenB\r\n\013_outsideRthB\016\n\014_s"
-    "weepToFillB\020\n\016_percentOffsetB\022\n\020_trailin"
-    "gPercentB\021\n\017_trailStopPriceB\t\n\007_minQtyB\020"
-    "\n\016_goodAfterTimeB\017\n\r_goodTillDateB\013\n\t_oc"
-    "aGroupB\013\n\t_orderRefB\n\n\010_rule80AB\n\n\010_ocaT"
-    "ypeB\020\n\016_triggerMethodB\022\n\020_activeStartTim"
-    "eB\021\n\017_activeStopTimeB\n\n\010_faGroupB\013\n\t_faM"
-    "ethodB\017\n\r_faPercentageB\r\n\013_volatilityB\021\n"
-    "\017_volatilityTypeB\023\n\021_continuousUpdateB\025\n"
-    "\023_referencePriceTypeB\030\n\026_deltaNeutralOrd"
-    "erTypeB\027\n\025_deltaNeutralAuxPriceB\024\n\022_delt"
-    "aNeutralConIdB\030\n\026_deltaNeutralOpenCloseB"
-    "\030\n\026_deltaNeutralShortSaleB\034\n\032_deltaNeutr"
-    "alShortSaleSlotB!\n\037_deltaNeutralDesignat"
-    "edLocationB\025\n\023_scaleInitLevelSizeB\025\n\023_sc"
-    "aleSubsLevelSizeB\026\n\024_scalePriceIncrement"
-    "B\030\n\026_scalePriceAdjustValueB\033\n\031_scalePric"
-    "eAdjustIntervalB\024\n\022_scaleProfitOffsetB\021\n"
-    "\017_scaleAutoResetB\024\n\022_scaleInitPositionB\023"
-    "\n\021_scaleInitFillQtyB\025\n\023_scaleRandomPerce"
-    "ntB\r\n\013_scaleTableB\014\n\n_hedgeTypeB\r\n\013_hedg"
-    "eParamB\017\n\r_algoStrategyB\t\n\007_algoIdB\t\n\007_w"
-    "hatIfB\013\n\t_transmitB \n\036_overridePercentag"
-    "eConstraintsB\014\n\n_openCloseB\t\n\007_originB\020\n"
-    "\016_shortSaleSlotB\025\n\023_designatedLocationB\r"
-    "\n\013_exemptCodeB\033\n\031_deltaNeutralSettlingFi"
-    "rmB\036\n\034_deltaNeutralClearingAccountB\035\n\033_d"
-    "eltaNeutralClearingIntentB\023\n\021_discretion"
-    "aryAmtB\025\n\023_optOutSmartRoutingB\020\n\016_starti"
-    "ngPriceB\020\n\016_stockRefPriceB\010\n\006_deltaB\022\n\020_"
-    "stockRangeLowerB\022\n\020_stockRangeUpperB\n\n\010_"
-    "notHeldB\014\n\n_solicitedB\020\n\016_randomizeSizeB"
-    "\021\n\017_randomizePriceB\026\n\024_referenceContract"
-    "IdB\025\n\023_peggedChangeAmountB\037\n\035_isPeggedCh"
-    "angeAmountDecreaseB\030\n\026_referenceChangeAm"
-    "ountB\026\n\024_referenceExchangeIdB\024\n\022_adjuste"
-    "dOrderTypeB\017\n\r_triggerPriceB\024\n\022_adjusted"
-    "StopPriceB\031\n\027_adjustedStopLimitPriceB\031\n\027"
-    "_adjustedTrailingAmountB\031\n\027_adjustableTr"
-    "ailingUnitB\021\n\017_lmtPriceOffsetB\030\n\026_condit"
-    "ionsCancelOrderB\026\n\024_conditionsIgnoreRthB"
-    "\014\n\n_modelCodeB\016\n\014_extOperatorB\021\n\017_softDo"
-    "llarTierB\n\n\010_cashQtyB\026\n\024_mifid2DecisionM"
-    "akerB\025\n\023_mifid2DecisionAlgoB\030\n\026_mifid2Ex"
-    "ecutionTraderB\026\n\024_mifid2ExecutionAlgoB\033\n"
-    "\031_dontUseAutoPriceForHedgeB\021\n\017_isOmsCont"
-    "ainerB\036\n\034_discretionaryUpToLimitPriceB\021\n"
-    "\017_autoCancelDateB\021\n\017_filledQuantityB\022\n\020_"
-    "refFuturesConIdB\023\n\021_autoCancelParentB\016\n\014"
-    "_shareholderB\020\n\016_imbalanceOnlyB\027\n\025_route"
-    "MarketableToBboB\017\n\r_parentPermIdB\023\n\021_use"
-    "PriceMgmtAlgoB\013\n\t_durationB\014\n\n_postToAts"
-    "B\030\n\026_advancedErrorOverrideB\022\n\020_manualOrd"
-    "erTimeB\016\n\014_minTradeQtyB\021\n\017_minCompeteSiz"
-    "eB\033\n\031_competeAgainstBestOffsetB\023\n\021_midOf"
-    "fsetAtWholeB\022\n\020_midOffsetAtHalfB\022\n\020_cust"
-    "omerAccountB\027\n\025_professionalCustomerB\026\n\024"
-    "_bondAccruedInterestB\023\n\021_includeOvernigh"
-    "tB\027\n\025_manualOrderIndicatorB\014\n\n_submitter"
-    "B\r\n\013_deactivateB\013\n\t_postOnlyB\017\n\r_allowPr"
-    "eOpenB\024\n\022_ignoreOpenAuctionB5\n\026com.ib.cl"
-    "ient.protobufB\nOrderProto\252\002\016IBApi.protob"
-    "ufb\006proto3"
+    "\210\001\001\022 \n\021ignoreOpenAuction\030\215\001 \001(\010H\210\001\210\001\001\022#\n"
+    "\024seekPriceImprovement\030\216\001 \001(\005H\211\001\210\001\001\0321\n\017Al"
+    "goParamsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001("
+    "\t:\0028\001\032>\n\034SmartComboRoutingParamsEntry\022\013\n"
+    "\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\0327\n\025OrderMi"
+    "scOptionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001"
+    "(\t:\0028\001B\013\n\t_clientIdB\n\n\010_orderIdB\t\n\007_perm"
+    "IdB\013\n\t_parentIdB\t\n\007_actionB\020\n\016_totalQuan"
+    "tityB\016\n\014_displaySizeB\014\n\n_orderTypeB\013\n\t_l"
+    "mtPriceB\013\n\t_auxPriceB\006\n\004_tifB\n\n\010_account"
+    "B\017\n\r_settlingFirmB\022\n\020_clearingAccountB\021\n"
+    "\017_clearingIntentB\014\n\n_allOrNoneB\r\n\013_block"
+    "OrderB\t\n\007_hiddenB\r\n\013_outsideRthB\016\n\014_swee"
+    "pToFillB\020\n\016_percentOffsetB\022\n\020_trailingPe"
+    "rcentB\021\n\017_trailStopPriceB\t\n\007_minQtyB\020\n\016_"
+    "goodAfterTimeB\017\n\r_goodTillDateB\013\n\t_ocaGr"
+    "oupB\013\n\t_orderRefB\n\n\010_rule80AB\n\n\010_ocaType"
+    "B\020\n\016_triggerMethodB\022\n\020_activeStartTimeB\021"
+    "\n\017_activeStopTimeB\n\n\010_faGroupB\013\n\t_faMeth"
+    "odB\017\n\r_faPercentageB\r\n\013_volatilityB\021\n\017_v"
+    "olatilityTypeB\023\n\021_continuousUpdateB\025\n\023_r"
+    "eferencePriceTypeB\030\n\026_deltaNeutralOrderT"
+    "ypeB\027\n\025_deltaNeutralAuxPriceB\024\n\022_deltaNe"
+    "utralConIdB\030\n\026_deltaNeutralOpenCloseB\030\n\026"
+    "_deltaNeutralShortSaleB\034\n\032_deltaNeutralS"
+    "hortSaleSlotB!\n\037_deltaNeutralDesignatedL"
+    "ocationB\025\n\023_scaleInitLevelSizeB\025\n\023_scale"
+    "SubsLevelSizeB\026\n\024_scalePriceIncrementB\030\n"
+    "\026_scalePriceAdjustValueB\033\n\031_scalePriceAd"
+    "justIntervalB\024\n\022_scaleProfitOffsetB\021\n\017_s"
+    "caleAutoResetB\024\n\022_scaleInitPositionB\023\n\021_"
+    "scaleInitFillQtyB\025\n\023_scaleRandomPercentB"
+    "\r\n\013_scaleTableB\014\n\n_hedgeTypeB\r\n\013_hedgePa"
+    "ramB\017\n\r_algoStrategyB\t\n\007_algoIdB\t\n\007_what"
+    "IfB\013\n\t_transmitB \n\036_overridePercentageCo"
+    "nstraintsB\014\n\n_openCloseB\t\n\007_originB\020\n\016_s"
+    "hortSaleSlotB\025\n\023_designatedLocationB\r\n\013_"
+    "exemptCodeB\033\n\031_deltaNeutralSettlingFirmB"
+    "\036\n\034_deltaNeutralClearingAccountB\035\n\033_delt"
+    "aNeutralClearingIntentB\023\n\021_discretionary"
+    "AmtB\025\n\023_optOutSmartRoutingB\020\n\016_startingP"
+    "riceB\020\n\016_stockRefPriceB\010\n\006_deltaB\022\n\020_sto"
+    "ckRangeLowerB\022\n\020_stockRangeUpperB\n\n\010_not"
+    "HeldB\014\n\n_solicitedB\020\n\016_randomizeSizeB\021\n\017"
+    "_randomizePriceB\026\n\024_referenceContractIdB"
+    "\025\n\023_peggedChangeAmountB\037\n\035_isPeggedChang"
+    "eAmountDecreaseB\030\n\026_referenceChangeAmoun"
+    "tB\026\n\024_referenceExchangeIdB\024\n\022_adjustedOr"
+    "derTypeB\017\n\r_triggerPriceB\024\n\022_adjustedSto"
+    "pPriceB\031\n\027_adjustedStopLimitPriceB\031\n\027_ad"
+    "justedTrailingAmountB\031\n\027_adjustableTrail"
+    "ingUnitB\021\n\017_lmtPriceOffsetB\030\n\026_condition"
+    "sCancelOrderB\026\n\024_conditionsIgnoreRthB\014\n\n"
+    "_modelCodeB\016\n\014_extOperatorB\021\n\017_softDolla"
+    "rTierB\n\n\010_cashQtyB\026\n\024_mifid2DecisionMake"
+    "rB\025\n\023_mifid2DecisionAlgoB\030\n\026_mifid2Execu"
+    "tionTraderB\026\n\024_mifid2ExecutionAlgoB\033\n\031_d"
+    "ontUseAutoPriceForHedgeB\021\n\017_isOmsContain"
+    "erB\036\n\034_discretionaryUpToLimitPriceB\021\n\017_a"
+    "utoCancelDateB\021\n\017_filledQuantityB\022\n\020_ref"
+    "FuturesConIdB\023\n\021_autoCancelParentB\016\n\014_sh"
+    "areholderB\020\n\016_imbalanceOnlyB\027\n\025_routeMar"
+    "ketableToBboB\017\n\r_parentPermIdB\023\n\021_usePri"
+    "ceMgmtAlgoB\013\n\t_durationB\014\n\n_postToAtsB\030\n"
+    "\026_advancedErrorOverrideB\022\n\020_manualOrderT"
+    "imeB\016\n\014_minTradeQtyB\021\n\017_minCompeteSizeB\033"
+    "\n\031_competeAgainstBestOffsetB\023\n\021_midOffse"
+    "tAtWholeB\022\n\020_midOffsetAtHalfB\022\n\020_custome"
+    "rAccountB\027\n\025_professionalCustomerB\026\n\024_bo"
+    "ndAccruedInterestB\023\n\021_includeOvernightB\027"
+    "\n\025_manualOrderIndicatorB\014\n\n_submitterB\r\n"
+    "\013_deactivateB\013\n\t_postOnlyB\017\n\r_allowPreOp"
+    "enB\024\n\022_ignoreOpenAuctionB\027\n\025_seekPriceIm"
+    "provementB5\n\026com.ib.client.protobufB\nOrd"
+    "erProto\252\002\016IBApi.protobufb\006proto3"
 };
 static const ::_pbi::DescriptorTable* const descriptor_table_Order_2eproto_deps[2] =
     {
@@ -882,7 +886,7 @@ static ::absl::once_flag descriptor_table_Order_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_Order_2eproto = {
     false,
     false,
-    7290,
+    7352,
     descriptor_table_protodef_Order_2eproto,
     "Order.proto",
     &descriptor_table_Order_2eproto_once,
@@ -1275,9 +1279,9 @@ Order::Order(
                offsetof(Impl_, clientid_),
            reinterpret_cast<const char *>(&from._impl_) +
                offsetof(Impl_, clientid_),
-           offsetof(Impl_, ignoreopenauction_) -
+           offsetof(Impl_, seekpriceimprovement_) -
                offsetof(Impl_, clientid_) +
-               sizeof(Impl_::ignoreopenauction_));
+               sizeof(Impl_::seekpriceimprovement_));
 
   // @@protoc_insertion_point(copy_constructor:protobuf.Order)
 }
@@ -1342,9 +1346,9 @@ inline void Order::SharedCtor(::_pb::Arena* arena) {
   ::memset(reinterpret_cast<char *>(&_impl_) +
                offsetof(Impl_, softdollartier_),
            0,
-           offsetof(Impl_, ignoreopenauction_) -
+           offsetof(Impl_, seekpriceimprovement_) -
                offsetof(Impl_, softdollartier_) +
-               sizeof(Impl_::ignoreopenauction_));
+               sizeof(Impl_::seekpriceimprovement_));
 }
 Order::~Order() {
   // @@protoc_insertion_point(destructor:protobuf.Order)
@@ -1477,15 +1481,15 @@ const ::google::protobuf::internal::ClassData* Order::GetClassData() const {
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<5, 141, 5, 865, 19> Order::_table_ = {
+const ::_pbi::TcParseTable<5, 142, 5, 865, 19> Order::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(Order, _impl_._has_bits_),
     0, // no _extensions_
-    141, 248,  // max_field_number, fast_idx_mask
+    142, 248,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
     0,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    141,  // num_field_entries
+    142,  // num_field_entries
     5,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     _class_data_.base(),
@@ -1570,7 +1574,7 @@ const ::_pbi::TcParseTable<5, 141, 5, 865, 19> Order::_table_ = {
   }}, {{
     33, 0, 7,
     0, 32, 0, 48, 0, 64, 0, 80, 0, 96, 0, 112,
-    57344, 128,
+    49152, 128,
     65535, 65535
   }}, {{
     // optional int32 clientId = 1;
@@ -1996,6 +2000,9 @@ const ::_pbi::TcParseTable<5, 141, 5, 865, 19> Order::_table_ = {
     // optional bool ignoreOpenAuction = 141;
     {PROTOBUF_FIELD_OFFSET(Order, _impl_.ignoreopenauction_), _Internal::kHasBitsOffset + 136, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // optional int32 seekPriceImprovement = 142;
+    {PROTOBUF_FIELD_OFFSET(Order, _impl_.seekpriceimprovement_), _Internal::kHasBitsOffset + 137, 0,
+    (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }}, {{
     {::_pbi::TcParser::GetTable<::protobuf::OrderCondition>()},
     {::_pbi::TcParser::GetTable<::protobuf::SoftDollarTier>()},
@@ -2295,7 +2302,11 @@ PROTOBUF_NOINLINE void Order::Clear() {
         reinterpret_cast<char*>(&_impl_.allowpreopen_) -
         reinterpret_cast<char*>(&_impl_.mincompetesize_)) + sizeof(_impl_.allowpreopen_));
   }
-  _impl_.ignoreopenauction_ = false;
+  if (cached_has_bits & 0x00000300u) {
+    ::memset(&_impl_.ignoreopenauction_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.seekpriceimprovement_) -
+        reinterpret_cast<char*>(&_impl_.ignoreopenauction_)) + sizeof(_impl_.seekpriceimprovement_));
+  }
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -3483,6 +3494,13 @@ PROTOBUF_NOINLINE void Order::Clear() {
                 141, this_._internal_ignoreopenauction(), target);
           }
 
+          // optional int32 seekPriceImprovement = 142;
+          if (cached_has_bits & 0x00000200u) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteInt32ToArray(
+                142, this_._internal_seekpriceimprovement(), target);
+          }
+
           if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
             target =
                 ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
@@ -4207,10 +4225,15 @@ PROTOBUF_NOINLINE void Order::Clear() {
               total_size += 3;
             }
           }
-           {
+          if (cached_has_bits & 0x00000300u) {
             // optional bool ignoreOpenAuction = 141;
             if (cached_has_bits & 0x00000100u) {
               total_size += 3;
+            }
+            // optional int32 seekPriceImprovement = 142;
+            if (cached_has_bits & 0x00000200u) {
+              total_size += 2 + ::_pbi::WireFormatLite::Int32Size(
+                                              this_._internal_seekpriceimprovement());
             }
           }
           return this_.MaybeComputeUnknownFieldsSize(total_size,
@@ -4684,8 +4707,13 @@ void Order::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google::p
       _this->_impl_.allowpreopen_ = from._impl_.allowpreopen_;
     }
   }
-  if (cached_has_bits & 0x00000100u) {
-    _this->_impl_.ignoreopenauction_ = from._impl_.ignoreopenauction_;
+  if (cached_has_bits & 0x00000300u) {
+    if (cached_has_bits & 0x00000100u) {
+      _this->_impl_.ignoreopenauction_ = from._impl_.ignoreopenauction_;
+    }
+    if (cached_has_bits & 0x00000200u) {
+      _this->_impl_.seekpriceimprovement_ = from._impl_.seekpriceimprovement_;
+    }
   }
   _this->_impl_._has_bits_.Or(from._impl_._has_bits_);
   _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
@@ -4761,8 +4789,8 @@ void Order::InternalSwap(Order* PROTOBUF_RESTRICT other) {
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.bondaccruedinterest_, &other->_impl_.bondaccruedinterest_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.submitter_, &other->_impl_.submitter_, arena);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(Order, _impl_.ignoreopenauction_)
-      + sizeof(Order::_impl_.ignoreopenauction_)
+      PROTOBUF_FIELD_OFFSET(Order, _impl_.seekpriceimprovement_)
+      + sizeof(Order::_impl_.seekpriceimprovement_)
       - PROTOBUF_FIELD_OFFSET(Order, _impl_.softdollartier_)>(
           reinterpret_cast<char*>(&_impl_.softdollartier_),
           reinterpret_cast<char*>(&other->_impl_.softdollartier_));

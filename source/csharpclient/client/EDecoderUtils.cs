@@ -285,6 +285,7 @@ namespace IBApi
             if (orderProto.HasDeactivate) order.Deactivate = orderProto.Deactivate;
             if (orderProto.HasActiveStartTime) order.ActiveStartTime = orderProto.ActiveStartTime;
             if (orderProto.HasActiveStopTime) order.ActiveStopTime = orderProto.ActiveStopTime;
+            if (orderProto.HasSeekPriceImprovement) order.SeekPriceImprovement = orderProto.SeekPriceImprovement != 0;
 
             return order;
         }

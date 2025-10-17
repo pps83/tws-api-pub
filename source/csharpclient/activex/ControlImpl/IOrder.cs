@@ -397,5 +397,8 @@ namespace TWSLib
 
         [DispId(205)]
         bool deactivate { get; set; }
+
+        [DispId(206)]
+        int seekPriceImprovement { get; set; }
     }
 }

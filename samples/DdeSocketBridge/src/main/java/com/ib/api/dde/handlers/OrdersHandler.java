@@ -951,6 +951,9 @@ public class OrdersHandler extends BaseHandler {
             if (Utils.isNotNull(table2.get(128))) {
                 order.deactivate(getBooleanFromString(table2.get(128)));
             }
+            if (Utils.isNotNull(table2.get(129))) {
+                order.seekPriceImprovement(getBooleanFromString(table2.get(129)));
+            }
             
             return order;
         }

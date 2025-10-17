@@ -439,7 +439,7 @@ class TestApp(TestWrapper, TestClient):
               "BondAccruedInterest:", order.bondAccruedInterest, "IncludeOvernight:", order.includeOvernight, "ExtOperator:", order.extOperator, 
               "ManualOrderIndicator:", intMaxString(order.manualOrderIndicator), "Submitter:", order.submitter, "ImbalanceOnly:", order.imbalanceOnly, "AlgoStrategy:", order.algoStrategy,
               "PostOnly:", order.postOnly, "AllowPreOpen:", order.allowPreOpen, "IgnoreOpenAuction:", order.ignoreOpenAuction, "Deactivate:", order.deactivate,
-              "ActiveStartTime:", order.activeStartTime, "ActiveStopTime:", order.activeStopTime)
+              "ActiveStartTime:", order.activeStartTime, "ActiveStopTime:", order.activeStopTime, "SeekPriceImprovement:", ("True" if order.seekPriceImprovement else "False"))
 
         self.printTagValueList(order.algoParams, "AlgoParams")
         self.printComboLegs(contract.comboLegs)

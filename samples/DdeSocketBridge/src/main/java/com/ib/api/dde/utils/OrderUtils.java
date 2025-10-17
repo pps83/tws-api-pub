@@ -370,8 +370,9 @@ public class OrderUtils {
             item.add(Utils.toString(openOrderData.order().allowPreOpen()));
             item.add(Utils.toString(openOrderData.order().ignoreOpenAuction()));
             item.add(Utils.toString(openOrderData.order().deactivate()));
+            item.add(Utils.toString(openOrderData.order().seekPriceImprovement()));
         } else {
-            for (int j = 0; j < 115; j++) {
+            for (int j = 0; j < 116; j++) {
                 item.add(Utils.toString(""));
             }
         }
