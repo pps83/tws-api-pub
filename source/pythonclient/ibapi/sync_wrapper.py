@@ -341,13 +341,6 @@ class TWSSyncWrapper(EWrapper, EClient):
 			self.market_data[reqId] = {}
 		self.market_data[reqId][TickTypeEnum.toStr(tickType)] = value
 	
-	def tickEFP(self, reqId, tickType, basisPoints, formattedBasisPoints, totalDividends, holdDays, futureLastTradeDate, dividendImpact, dividendsToLastTradeDate):
-		if reqId not in self.market_data:
-			self.market_data[reqId] = {}
-		if "EFP" not in self.market_data[reqId].keys():
-			self.market_data[reqId]["EFP"] = []
-		self.market_data[reqId]["EFP"].append({"basisPoints":basisPoints, "formattedBasisPoints":formattedBasisPoints, "totalDividends":totalDividends, "holdDays":holdDays, "futureLastTradeDate":futureLastTradeDate, "dividendImpact":dividendImpact, "dividendsToLastTradeDate":dividendsToLastTradeDate})
-	
 	def tickNews(self, reqId, timeStamp, providerCode, articleId, headline, extraData):
 		if reqId not in self.market_data:
 			self.market_data[reqId] = {}
