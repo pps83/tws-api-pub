@@ -11,7 +11,7 @@ To support protobuf the following new software is required:
 ---------------------------------------------------------------------------------------------
  Java
 ---------------------------------------------------------------------------------------------
-Protobuf Java version 4.29.3. Jar required: protobuf-java-4.29.3.jar - this jar is located in source\javaclient\jars
+Protobuf Java version 4.29.5. Jar required: protobuf-java-4.29.5.jar - this jar is located in source\javaclient\jars
 Latest version can be downloaded from "https://mvnrepository.com/artifact/com.google.protobuf/protobuf-java" to include to Java API project.
 To generate Java proto file, goto "source" directory and run:
     protoc --proto_path=./proto --java_out=./javaclient proto/*.proto
@@ -20,7 +20,7 @@ To generate Java proto file, goto "source" directory and run:
 ---------------------------------------------------------------------------------------------
 C++
 ---------------------------------------------------------------------------------------------
-Protobuf C++ version 5.29.3 (Windows)
+Protobuf C++ version 5.29.5 (Windows)
 Protobuf C++ version 3.12.4 (Linux)
 
 Windows: to build and run C++ application under Windows the following software is required: Microsoft vcpkg, Protobuf C++ library
@@ -52,7 +52,7 @@ To generate C++ proto file for Linux, goto "source" directory and run:
 ---------------------------------------------------------------------------------------------
 C#
 ---------------------------------------------------------------------------------------------
-Protobuf C#(.NET) version 3.30.0
+Protobuf C#(.NET) version 3.29.5
 
 The following software is required: Google.Protobuf package for .NET
 To install the above do the following:
@@ -68,7 +68,7 @@ To generate C# proto file, goto "source" directory and run:
 ---------------------------------------------------------------------------------------------
 Python
 ---------------------------------------------------------------------------------------------
-Protobuf Python version 5.29.3
+Protobuf Python version 5.29.5
 
 To run Python application locally the following is required: Protobuf for Python library
 To install the above run the following commands:
