@@ -247,6 +247,7 @@ public class Types {
 		_1_min("1 min"),
 		_2_mins("2 mins"),
 		_3_mins("3 mins"),
+		_4_mins("4 mins"),
 		_5_mins("5 mins"),
 		_10_mins("10 mins"),
 		_15_mins("15 mins"),

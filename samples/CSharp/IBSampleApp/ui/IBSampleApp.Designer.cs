@@ -7125,6 +7125,7 @@ namespace IBSampleApp
             "1 min",
             "2 mins",
             "3 mins",
+            "4 mins",
             "5 mins",
             "15 mins",
             "30 mins",
