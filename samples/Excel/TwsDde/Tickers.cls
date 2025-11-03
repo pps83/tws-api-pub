@@ -377,12 +377,11 @@ End Sub
 ' ========================================================
 Sub cancelMarketData()
     Dim server As String, id As String, i As Integer, j As Integer, row As Range, lastRowIndex As Integer
-    
     server = util.getServerVal(STR_SHEET_NAME, CELL_SERVER_NAME)
     If server = util.STR_EMPTY Then Exit Sub
 
     With Worksheets(STR_SHEET_NAME)
-        For Each row In Selection.rows
+        For Each row In Selection.Rows
             lastRowIndex = row.row
     
             If Not util.hasContractData(Worksheets(STR_SHEET_NAME), dataStartRowIndex, row, startOfContractColumns, getContractColumns()) Then GoTo Continue
@@ -458,7 +457,7 @@ Sub requestMarketData()
     If server = STR_EMPTY Then Exit Sub
     
     With Worksheets(STR_SHEET_NAME)
-        For Each row In Selection.rows
+        For Each row In Selection.Rows
             lastRowIndex = row.row
             If .Cells(row.row, idColumnIndex).value <> STR_EMPTY Then GoTo Continue
             If Not util.hasContractData(Worksheets(STR_SHEET_NAME), dataStartRowIndex, row, startOfContractColumns, getContractColumns()) Then GoTo Continue
@@ -492,7 +491,7 @@ Sub sendMarketDataRequest(server As String, cell As Range)
         End If
         
         ' send request
-        util.sendPoke Worksheets(STR_SHEET_NAME), server, STR_REQMKTDATA, id, cell, startOfContractColumns, getContractColumns(), genericTicksColumnIndex, idColumnIndex, 0, 0, 0, 0
+        util.sendPoke Worksheets(STR_SHEET_NAME), server, STR_REQMKTDATA, id, cell, startOfContractColumns, getContractColumns(), genericTicksColumnIndex, idColumnIndex
         
         ' fill market data columns with formulas
         Dim i As Integer, j As Integer
@@ -559,7 +558,7 @@ Sub cancelAllMktData()
     With Worksheets(STR_SHEET_NAME)
         Set rng = .Range(.Cells(dataStartRowIndex, idColumnIndex), .Cells(dataEndRowIndex, idColumnIndex))
     
-        For Each row In rng.rows
+        For Each row In rng.Rows
             For Each cell In row.Cells
             If InStr(cell.value, STR_ID) <> 0 Then
                 util.sendRequest server, STR_CANCELMKTDATA, cell.value
@@ -583,7 +582,7 @@ Sub requestAllMktData()
         Set rng = .Range(.Cells(dataStartRowIndex, idColumnIndex), .Cells(dataEndRowIndex, idColumnIndex))
     
         Dim row As Range, cell As Range
-        For Each row In rng.rows
+        For Each row In rng.Rows
             For Each cell In row.Cells
             If InStr(cell.value, STR_ID) <> 0 Then
                 sendMarketDataRequest server, cell

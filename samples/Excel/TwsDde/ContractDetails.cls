@@ -144,7 +144,7 @@ Sub requestContractDetails()
         End If
 
         ' send request
-        util.sendPoke Worksheets(STR_SHEET_NAME), server, STR_REQ_CONTRACT_DETAILS, id, ActiveCell, startOfContractColumns, getContractColumns(), 0, idColumnIndex, 0, 0, 0, 0
+        util.sendPoke Worksheets(STR_SHEET_NAME), server, STR_REQ_CONTRACT_DETAILS, id, ActiveCell, startOfContractColumns, getContractColumns(), 0, idColumnIndex
     
         ' fill error column with formula
         .Cells(ActiveCell.row, errorColumnIndex).Formula = util.composeLink(server, STR_CONTRACT_DETAILS_TICK, id, util.STR_ERROR)
