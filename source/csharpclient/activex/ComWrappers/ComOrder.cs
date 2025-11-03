@@ -385,5 +385,6 @@ namespace TWSLib
             get { return data.SeekPriceImprovement.HasValue ? (data.SeekPriceImprovement.Value ? 1 : 0) : -1; } 
             set { data.SeekPriceImprovement = value == 0 ? false : (value == 1 ? true : (bool?)null); } 
         }
+        int TWSLib.IOrder.whatIfType { get { return data.WhatIfType; } set { data.WhatIfType = value; } }
     }
 }

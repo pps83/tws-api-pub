@@ -487,6 +487,7 @@ class Order final : public ::google::protobuf::Message
     kAllowPreOpenFieldNumber = 140,
     kIgnoreOpenAuctionFieldNumber = 141,
     kSeekPriceImprovementFieldNumber = 142,
+    kWhatIfTypeFieldNumber = 143,
   };
   // map<string, string> algoParams = 62;
   int algoparams_size() const;
@@ -2354,12 +2355,23 @@ class Order final : public ::google::protobuf::Message
   void _internal_set_seekpriceimprovement(::int32_t value);
 
   public:
+  // optional int32 whatIfType = 143;
+  bool has_whatiftype() const;
+  void clear_whatiftype() ;
+  ::int32_t whatiftype() const;
+  void set_whatiftype(::int32_t value);
+
+  private:
+  ::int32_t _internal_whatiftype() const;
+  void _internal_set_whatiftype(::int32_t value);
+
+  public:
   // @@protoc_insertion_point(class_scope:protobuf.Order)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      5, 142, 5,
+      5, 143, 5,
       865, 19>
       _table_;
 
@@ -2530,6 +2542,7 @@ class Order final : public ::google::protobuf::Message
     bool allowpreopen_;
     bool ignoreopenauction_;
     ::int32_t seekpriceimprovement_;
+    ::int32_t whatiftype_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -8539,6 +8552,34 @@ inline ::int32_t Order::_internal_seekpriceimprovement() const {
 inline void Order::_internal_set_seekpriceimprovement(::int32_t value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.seekpriceimprovement_ = value;
+}
+
+// optional int32 whatIfType = 143;
+inline bool Order::has_whatiftype() const {
+  bool value = (_impl_._has_bits_[4] & 0x00000400u) != 0;
+  return value;
+}
+inline void Order::clear_whatiftype() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.whatiftype_ = 0;
+  _impl_._has_bits_[4] &= ~0x00000400u;
+}
+inline ::int32_t Order::whatiftype() const {
+  // @@protoc_insertion_point(field_get:protobuf.Order.whatIfType)
+  return _internal_whatiftype();
+}
+inline void Order::set_whatiftype(::int32_t value) {
+  _internal_set_whatiftype(value);
+  _impl_._has_bits_[4] |= 0x00000400u;
+  // @@protoc_insertion_point(field_set:protobuf.Order.whatIfType)
+}
+inline ::int32_t Order::_internal_whatiftype() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.whatiftype_;
+}
+inline void Order::_internal_set_whatiftype(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.whatiftype_ = value;
 }
 
 #ifdef __GNUC__

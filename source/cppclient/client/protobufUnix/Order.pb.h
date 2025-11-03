@@ -441,6 +441,7 @@ class Order PROTOBUF_FINAL :
     kAllowPreOpenFieldNumber = 140,
     kIgnoreOpenAuctionFieldNumber = 141,
     kSeekPriceImprovementFieldNumber = 142,
+    kWhatIfTypeFieldNumber = 143,
   };
   // map<string, string> algoParams = 62;
   int algoparams_size() const;
@@ -3062,6 +3063,19 @@ class Order PROTOBUF_FINAL :
   void _internal_set_seekpriceimprovement(::PROTOBUF_NAMESPACE_ID::int32 value);
   public:
 
+  // int32 whatIfType = 143;
+  bool has_whatiftype() const;
+  private:
+  bool _internal_has_whatiftype() const;
+  public:
+  void clear_whatiftype();
+  ::PROTOBUF_NAMESPACE_ID::int32 whatiftype() const;
+  void set_whatiftype(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_whatiftype() const;
+  void _internal_set_whatiftype(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
   // @@protoc_insertion_point(class_scope:protobuf.Order)
  private:
   class _Internal;
@@ -3228,6 +3242,7 @@ class Order PROTOBUF_FINAL :
   bool allowpreopen_;
   bool ignoreopenauction_;
   ::PROTOBUF_NAMESPACE_ID::int32 seekpriceimprovement_;
+  ::PROTOBUF_NAMESPACE_ID::int32 whatiftype_;
   friend struct ::TableStruct_Order_2eproto;
 };
 // ===================================================================
@@ -10336,6 +10351,34 @@ inline void Order::_internal_set_seekpriceimprovement(::PROTOBUF_NAMESPACE_ID::i
 inline void Order::set_seekpriceimprovement(::PROTOBUF_NAMESPACE_ID::int32 value) {
   _internal_set_seekpriceimprovement(value);
   // @@protoc_insertion_point(field_set:protobuf.Order.seekPriceImprovement)
+}
+
+// int32 whatIfType = 143;
+inline bool Order::_internal_has_whatiftype() const {
+  bool value = (_has_bits_[4] & 0x00000400u) != 0;
+  return value;
+}
+inline bool Order::has_whatiftype() const {
+  return _internal_has_whatiftype();
+}
+inline void Order::clear_whatiftype() {
+  whatiftype_ = 0;
+  _has_bits_[4] &= ~0x00000400u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 Order::_internal_whatiftype() const {
+  return whatiftype_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 Order::whatiftype() const {
+  // @@protoc_insertion_point(field_get:protobuf.Order.whatIfType)
+  return _internal_whatiftype();
+}
+inline void Order::_internal_set_whatiftype(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _has_bits_[4] |= 0x00000400u;
+  whatiftype_ = value;
+}
+inline void Order::set_whatiftype(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_whatiftype(value);
+  // @@protoc_insertion_point(field_set:protobuf.Order.whatIfType)
 }
 
 #ifdef __GNUC__

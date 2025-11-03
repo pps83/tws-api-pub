@@ -235,6 +235,7 @@ public class Order {
     private boolean m_ignoreOpenAuction;
     private boolean m_deactivate;
     private Boolean m_seekPriceImprovement;
+    private int m_whatIfType;
 
 	// getters
     public Action  action()                         { return Action.get(m_action); }
@@ -395,7 +396,8 @@ public class Order {
     public boolean ignoreOpenAuction()              { return m_ignoreOpenAuction; }
     public boolean deactivate()                     { return m_deactivate; }
     public Boolean seekPriceImprovement()           { return m_seekPriceImprovement; }
-    
+    public int whatIfType()                         { return m_whatIfType; }
+
 	// setters
 	public void referenceContractId(int m_referenceContractId)          { this.m_referenceContractId = m_referenceContractId; }
     public void account(String v)                                       { m_account = v; }
@@ -556,6 +558,7 @@ public class Order {
     public void ignoreOpenAuction(boolean v)                            { m_ignoreOpenAuction = v; }
     public void deactivate(boolean v)                                   { m_deactivate = v; }
     public void seekPriceImprovement(Boolean v)                         { m_seekPriceImprovement = v; }
+    public void whatIfType(int v)                                       { m_whatIfType = v; }
 
 
     public Order() {
@@ -623,6 +626,7 @@ public class Order {
         m_ignoreOpenAuction = false;
         m_deactivate = false;
         m_seekPriceImprovement = null;
+        m_whatIfType = Integer.MAX_VALUE;
     }
 
     public List<TagValue> algoParams() {
@@ -739,6 +743,7 @@ public class Order {
             || m_ignoreOpenAuction != l_theOther.m_ignoreOpenAuction
             || m_deactivate != l_theOther.m_deactivate
             || m_seekPriceImprovement != l_theOther.m_seekPriceImprovement
+            || m_whatIfType != l_theOther.m_whatIfType
             ) {
         	return false;
         }

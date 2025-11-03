@@ -826,6 +826,11 @@ namespace IBApi
          * @brief SeekPriceImprovement
          */
         public bool? SeekPriceImprovement { get; set; }
+        
+        /**
+         * @brief WhatIfType
+         */
+        public int WhatIfType { get; set; }
 
         public Order()
         {
@@ -920,6 +925,7 @@ namespace IBApi
             IgnoreOpenAuction = false;
             Deactivate = false;
             SeekPriceImprovement = null;
+            WhatIfType = int.MaxValue;
         }
 
         // Note: Two orders can be 'equivalent' even if all fields do not match. This function is not intended to be used with Order objects returned from TWS.
@@ -1020,7 +1026,8 @@ namespace IBApi
                 AllowPreOpen != l_theOther.AllowPreOpen ||
                 IgnoreOpenAuction != l_theOther.IgnoreOpenAuction ||
                 Deactivate != l_theOther.Deactivate ||
-                SeekPriceImprovement != l_theOther.SeekPriceImprovement)
+                SeekPriceImprovement != l_theOther.SeekPriceImprovement ||
+                WhatIfType != l_theOther.WhatIfType)
             {
                 return false;
             }
@@ -1236,6 +1243,7 @@ namespace IBApi
             hashCode *= -1521134295 + IgnoreOpenAuction.GetHashCode();
             hashCode *= -1521134295 + Deactivate.GetHashCode();
             hashCode *= -1521134295 + EqualityComparer<bool?>.Default.GetHashCode(SeekPriceImprovement);
+            hashCode *= -1521134295 + WhatIfType.GetHashCode();
 
             return hashCode;
         }

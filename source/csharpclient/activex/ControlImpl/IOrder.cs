@@ -400,5 +400,8 @@ namespace TWSLib
 
         [DispId(206)]
         int seekPriceImprovement { get; set; }
+
+        [DispId(207)]
+        int whatIfType { get; set; }
     }
 }

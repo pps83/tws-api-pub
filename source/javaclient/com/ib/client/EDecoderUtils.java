@@ -392,6 +392,7 @@ public class EDecoderUtils {
         if (orderProto.hasActiveStartTime()) order.activeStartTime(orderProto.getActiveStartTime());
         if (orderProto.hasActiveStopTime()) order.activeStopTime(orderProto.getActiveStopTime());
         order.seekPriceImprovement(orderProto.getSeekPriceImprovement() != 0);
+        if (orderProto.hasWhatIfType()) order.whatIfType(orderProto.getWhatIfType());
 
         return order;
     }

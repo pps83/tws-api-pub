@@ -439,7 +439,8 @@ class TestApp(TestWrapper, TestClient):
               "BondAccruedInterest:", order.bondAccruedInterest, "IncludeOvernight:", order.includeOvernight, "ExtOperator:", order.extOperator, 
               "ManualOrderIndicator:", intMaxString(order.manualOrderIndicator), "Submitter:", order.submitter, "ImbalanceOnly:", order.imbalanceOnly, "AlgoStrategy:", order.algoStrategy,
               "PostOnly:", order.postOnly, "AllowPreOpen:", order.allowPreOpen, "IgnoreOpenAuction:", order.ignoreOpenAuction, "Deactivate:", order.deactivate,
-              "ActiveStartTime:", order.activeStartTime, "ActiveStopTime:", order.activeStopTime, "SeekPriceImprovement:", ("True" if order.seekPriceImprovement else "False"))
+              "ActiveStartTime:", order.activeStartTime, "ActiveStopTime:", order.activeStopTime, "SeekPriceImprovement:", ("True" if order.seekPriceImprovement else "False"),
+              "WhatIfType:", order.whatIfType)
 
         self.printTagValueList(order.algoParams, "AlgoParams")
         self.printComboLegs(contract.comboLegs)
@@ -1822,6 +1823,7 @@ class TestApp(TestWrapper, TestClient):
     # ! [whatiflimitorder]
         whatIfOrder = OrderSamples.LimitOrder("BUY", 100, 20)
         whatIfOrder.whatIf = True
+        whatIfOrder.tif = "DAY"
         self.placeOrder(self.nextOrderId(), ContractSamples.BondWithCusip(), whatIfOrder)
     # ! [whatiflimitorder]
         time.sleep(2)

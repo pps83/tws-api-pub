@@ -907,6 +907,7 @@ Order OrderSamples::WhatIfLimitOrder(std::string action, Decimal quantity, doubl
 	// ! [whatiflimitorder]
 	Order order = LimitOrder(action, quantity, limitPrice);
 	order.whatIf = true;
+	order.tif = "DAY";
 	// ! [whatiflimitorder]
 	return order;
 }

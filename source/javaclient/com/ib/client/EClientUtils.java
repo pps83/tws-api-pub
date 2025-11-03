@@ -291,6 +291,7 @@ public class EClientUtils {
         if (order.ignoreOpenAuction()) orderBuilder.setIgnoreOpenAuction(order.ignoreOpenAuction());
         if (order.deactivate()) orderBuilder.setDeactivate(order.deactivate());
         if (order.seekPriceImprovement() != null) orderBuilder.setSeekPriceImprovement(order.seekPriceImprovement() ? 1 : 0);
+        if (Util.isValidValue(order.whatIfType())) orderBuilder.setWhatIfType(order.whatIfType());
 
         return orderBuilder.build();
     }
