@@ -955,6 +955,7 @@ namespace Samples
             // ! [whatiflimitorder]
             Order order = LimitOrder(action, quantity, limitPrice);
             order.WhatIf = true;
+            order.Tif = "DAY";
             // ! [whatiflimitorder]
             return order;
         }

@@ -1688,7 +1688,7 @@ void TestCppClient::openOrder( OrderId orderId, const Contract& contract, const 
 	printSoftDollarTier(order.softDollarTier);
 
 	if (order.whatIf) {
-		printf("WhatIf. Status: %s, InitMarginBefore: %s, MaintMarginBefore: %s, EquityWithLoanBefore: %s, "
+		printf("WhatIf. Status: %s, WhatIfType: %d, InitMarginBefore: %s, MaintMarginBefore: %s, EquityWithLoanBefore: %s, "
 			"InitMarginChange: %s, MaintMarginChange: %s, EquityWithLoanChange: %s, "
 			"InitMarginAfter: %s, MaintMarginAfter: %s, EquityWithLoanAfter: %s, "
 			"CommissionAndFees: %s, MinCommissionAndFees: %s, MaxCommissionAndFees: %s, "
@@ -1696,7 +1696,7 @@ void TestCppClient::openOrder( OrderId orderId, const Contract& contract, const 
 			"InitMarginBeforeOutsideRTH: %s, MaintMarginBeforeOutsideRTH: %s, EquityWithLoanBeforeOutsideRTH: %s, "
 			"InitMarginChangeOutsideRTH: %s, MaintMarginChangeOutsideRTH: %s, EquityWithLoanChangeOutsideRTH: %s, "
 			"InitMarginAfterOutsideRTH: %s, MaintMarginAfterOutsideRTH: %s, EquityWithLoanAfterOutsideRTH: %s, "
-			"SuggestedSize: %s, RejectReason: %s, WarningText: %s\n", orderState.status.c_str(),
+			"SuggestedSize: %s, RejectReason: %s, WarningText: %s\n", orderState.status.c_str(), order.whatIfType,
 			orderState.initMarginBefore.c_str(), orderState.maintMarginBefore.c_str(), orderState.equityWithLoanBefore.c_str(),
 			orderState.initMarginChange.c_str(), orderState.maintMarginChange.c_str(), orderState.equityWithLoanChange.c_str(),
 			orderState.initMarginAfter.c_str(), orderState.maintMarginAfter.c_str(), orderState.equityWithLoanAfter.c_str(),

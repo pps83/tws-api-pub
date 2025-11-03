@@ -236,6 +236,7 @@ class Order(Object):
         self.ignoreOpenAuction = False
         self.deactivate = False
         self.seekPriceImprovement = None
+        self.whatIfType = UNSET_INTEGER
 
     def __str__(self):
         s = "%s,%s,%s:" % (

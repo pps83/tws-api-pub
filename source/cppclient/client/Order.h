@@ -258,6 +258,7 @@ struct Order
 	bool ignoreOpenAuction = false;
 	bool deactivate = false;
 	ThreeStateBoolean seekPriceImprovement = ThreeStateBoolean::STATE_DEFAULT;
+	int whatIfType = UNSET_INTEGER;
 
 public:
 

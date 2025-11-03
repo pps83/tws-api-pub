@@ -286,6 +286,7 @@ namespace IBApi
             if (orderProto.HasActiveStartTime) order.ActiveStartTime = orderProto.ActiveStartTime;
             if (orderProto.HasActiveStopTime) order.ActiveStopTime = orderProto.ActiveStopTime;
             if (orderProto.HasSeekPriceImprovement) order.SeekPriceImprovement = orderProto.SeekPriceImprovement != 0;
+            if (orderProto.HasWhatIfType) order.WhatIfType = orderProto.WhatIfType;
 
             return order;
         }

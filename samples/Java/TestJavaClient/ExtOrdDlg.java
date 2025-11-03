@@ -134,6 +134,7 @@ public class ExtOrdDlg extends JDialog {
     private JCheckBox   m_ignoreOpenAuction = new JCheckBox("Ignore Open Auction", false);
     private JCheckBox   m_deactivate = new JCheckBox("Deactivate", false);
     private TCombo<ThreeStateBoolean> m_seekPriceImprovement = new TCombo<>(ThreeStateBoolean.values());
+    private JTextField m_whatIfType = new JTextField();
 
     ExtOrdDlg( OrderDlg owner) {
         super( owner, true);
@@ -332,6 +333,8 @@ public class ExtOrdDlg extends JDialog {
         extOrderDetailsPanel.add( new JLabel(""));
         extOrderDetailsPanel.add(new JLabel("Ext Operator"));
         extOrderDetailsPanel.add(m_extOperator);
+        extOrderDetailsPanel.add(new JLabel("WhatIf Type"));
+        extOrderDetailsPanel.add(m_whatIfType);
         extOrderDetailsPanel.add(new JLabel("Manual Order Indicator"));
         extOrderDetailsPanel.add(m_manualOrderIndicator);
         extOrderDetailsPanel.add(m_postOnly);
@@ -476,6 +479,7 @@ public class ExtOrdDlg extends JDialog {
             m_order.ignoreOpenAuction(m_ignoreOpenAuction.isSelected());
             m_order.deactivate(m_deactivate.isSelected());
             m_order.seekPriceImprovement(m_seekPriceImprovement.getSelectedItem().toBoolean());
+            m_order.whatIfType(parseMaxInt(m_whatIfType));
 
             m_orderCancel.manualOrderCancelTime(m_manualOrderCancelTime.getText());
             m_orderCancel.extOperator(m_extOperator.getText());

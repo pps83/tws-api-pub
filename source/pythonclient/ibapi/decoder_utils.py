@@ -286,6 +286,7 @@ def decodeOrder(orderId: int, contractProto: ContractProto, orderProto: OrderPro
     if orderProto.HasField('activeStartTime'): order.activeStartTime = orderProto.activeStartTime
     if orderProto.HasField('activeStopTime'): order.activeStopTime = orderProto.activeStopTime
     if orderProto.HasField('seekPriceImprovement'): order.seekPriceImprovement = orderProto.seekPriceImprovement
+    if orderProto.HasField('whatIfType'): order.whatIfType = orderProto.whatIfType
 
     return order
 

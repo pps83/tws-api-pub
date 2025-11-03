@@ -208,6 +208,7 @@ protobuf::Order EClientUtils::createOrderProto(const Order& order) {
     if (order.ignoreOpenAuction) orderProto.set_ignoreopenauction(order.ignoreOpenAuction);
     if (order.deactivate) orderProto.set_deactivate(order.deactivate);
     if (Utils::isValidValue(order.seekPriceImprovement)) orderProto.set_seekpriceimprovement(order.seekPriceImprovement);
+    if (Utils::isValidValue(order.whatIfType)) orderProto.set_whatiftype(order.whatIfType);
 
     return orderProto;
 }

@@ -357,7 +357,8 @@ class TicketDlg extends JDialog {
         final JCheckBox m_allowPreOpen = new JCheckBox();
         final JCheckBox m_ignoreOpenAuction = new JCheckBox();
         final TCombo<ThreeStateBoolean> m_seekPriceImprovement = new TCombo<>(ThreeStateBoolean.values());
-        
+        final UpperField m_whatIfType = new UpperField();
+
 		OrderPanel() {
 			m_orderType.removeItemAt( 0); // remove None
 			
@@ -389,7 +390,8 @@ class TicketDlg extends JDialog {
 			m_allowPreOpen.setSelected(m_order.allowPreOpen());
 			m_ignoreOpenAuction.setSelected(m_order.ignoreOpenAuction());
 			m_seekPriceImprovement.setSelectedIndex(m_order.seekPriceImprovement() == null ? 0 : m_order.seekPriceImprovement() ? 2 : 1);
-			
+			m_whatIfType.setText(m_order.whatIfType());
+
 			add("Account", m_account);
 			
 			m_modelCode.setColumns(7);
@@ -428,8 +430,9 @@ class TicketDlg extends JDialog {
             add("Allow Pre-Open", m_allowPreOpen);
             add("Ignore Open Action", m_ignoreOpenAuction);
             add("Seek Price Improvement", m_seekPriceImprovement);
+            add("WhatIf Type", m_whatIfType);
 		}
-		
+
 		private void onOK() {
 			m_order.account( m_account.getText().toUpperCase() );
 			m_order.modelCode( m_modelCode.getText().trim() );
@@ -460,7 +463,8 @@ class TicketDlg extends JDialog {
             m_order.allowPreOpen(m_allowPreOpen.isSelected());
             m_order.ignoreOpenAuction(m_ignoreOpenAuction.isSelected());
             m_order.seekPriceImprovement(m_seekPriceImprovement.getSelectedItem().toBoolean());
-			
+            m_order.whatIfType(Integer.parseInt(m_whatIfType.getText()));
+
 			if (m_contract.isCombo() ) {
 				TagValue tv = new TagValue( ComboParam.NonGuaranteed.toString(), m_nonGuaranteed.isSelected() ? "1" : "0");
 				m_order.smartComboRoutingParams().add( tv);
