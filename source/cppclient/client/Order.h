@@ -234,7 +234,7 @@ struct Order
 	bool autoCancelParent = false;
 	std::string shareholder = "";
 	bool imbalanceOnly = false;
-	bool routeMarketableToBbo = false;
+	ThreeStateBoolean routeMarketableToBbo = ThreeStateBoolean::STATE_DEFAULT;
 	long long parentPermId = UNSET_LLONG;
 
 	UsePriceMmgtAlgo usePriceMgmtAlgo = UsePriceMmgtAlgo::DEFAULT;

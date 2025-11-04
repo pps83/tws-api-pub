@@ -393,26 +393,26 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Order_2eproto::offsets[] PROTO
   118,
   117,
   41,
-  123,
-  124,
-  119,
+  129,
   120,
+  119,
   121,
   122,
+  123,
   42,
   43,
+  124,
+  125,
+  126,
   127,
   128,
-  129,
-  130,
-  131,
   44,
-  125,
+  130,
   45,
-  126,
-  132,
-  46,
+  131,
   133,
+  46,
+  132,
   134,
   135,
   136,
@@ -527,7 +527,7 @@ const char descriptor_table_protodef_Order_2eproto[] PROTOBUF_SECTION_VARIABLE(p
   "\001\001\022\034\n\017refFuturesConId\030t \001(\005Ho\210\001\001\022\035\n\020auto"
   "CancelParent\030u \001(\010Hp\210\001\001\022\030\n\013shareholder\030v"
   " \001(\tHq\210\001\001\022\032\n\rimbalanceOnly\030w \001(\010Hr\210\001\001\022!\n"
-  "\024routeMarketableToBbo\030x \001(\010Hs\210\001\001\022\031\n\014pare"
+  "\024routeMarketableToBbo\030x \001(\005Hs\210\001\001\022\031\n\014pare"
   "ntPermId\030y \001(\003Ht\210\001\001\022\035\n\020usePriceMgmtAlgo\030"
   "z \001(\005Hu\210\001\001\022\025\n\010duration\030{ \001(\005Hv\210\001\001\022\026\n\tpos"
   "tToAts\030| \001(\005Hw\210\001\001\022\"\n\025advancedErrorOverri"
@@ -1046,22 +1046,22 @@ class Order::_Internal {
     (*has_bits)[1] |= 512u;
   }
   static void set_has_imbalanceonly(HasBits* has_bits) {
-    (*has_bits)[3] |= 134217728u;
+    (*has_bits)[4] |= 2u;
   }
   static void set_has_routemarketabletobbo(HasBits* has_bits) {
-    (*has_bits)[3] |= 268435456u;
+    (*has_bits)[3] |= 16777216u;
   }
   static void set_has_parentpermid(HasBits* has_bits) {
     (*has_bits)[3] |= 8388608u;
   }
   static void set_has_usepricemgmtalgo(HasBits* has_bits) {
-    (*has_bits)[3] |= 16777216u;
-  }
-  static void set_has_duration(HasBits* has_bits) {
     (*has_bits)[3] |= 33554432u;
   }
-  static void set_has_posttoats(HasBits* has_bits) {
+  static void set_has_duration(HasBits* has_bits) {
     (*has_bits)[3] |= 67108864u;
+  }
+  static void set_has_posttoats(HasBits* has_bits) {
+    (*has_bits)[3] |= 134217728u;
   }
   static void set_has_advancederroroverride(HasBits* has_bits) {
     (*has_bits)[1] |= 1024u;
@@ -1070,40 +1070,40 @@ class Order::_Internal {
     (*has_bits)[1] |= 2048u;
   }
   static void set_has_mintradeqty(HasBits* has_bits) {
-    (*has_bits)[3] |= 2147483648u;
+    (*has_bits)[3] |= 268435456u;
   }
   static void set_has_mincompetesize(HasBits* has_bits) {
-    (*has_bits)[4] |= 1u;
+    (*has_bits)[3] |= 536870912u;
   }
   static void set_has_competeagainstbestoffset(HasBits* has_bits) {
-    (*has_bits)[4] |= 2u;
+    (*has_bits)[3] |= 1073741824u;
   }
   static void set_has_midoffsetatwhole(HasBits* has_bits) {
-    (*has_bits)[4] |= 4u;
+    (*has_bits)[3] |= 2147483648u;
   }
   static void set_has_midoffsetathalf(HasBits* has_bits) {
-    (*has_bits)[4] |= 8u;
+    (*has_bits)[4] |= 1u;
   }
   static void set_has_customeraccount(HasBits* has_bits) {
     (*has_bits)[1] |= 4096u;
   }
   static void set_has_professionalcustomer(HasBits* has_bits) {
-    (*has_bits)[3] |= 536870912u;
+    (*has_bits)[4] |= 4u;
   }
   static void set_has_bondaccruedinterest(HasBits* has_bits) {
     (*has_bits)[1] |= 8192u;
   }
   static void set_has_includeovernight(HasBits* has_bits) {
-    (*has_bits)[3] |= 1073741824u;
+    (*has_bits)[4] |= 8u;
   }
   static void set_has_manualorderindicator(HasBits* has_bits) {
-    (*has_bits)[4] |= 16u;
+    (*has_bits)[4] |= 32u;
   }
   static void set_has_submitter(HasBits* has_bits) {
     (*has_bits)[1] |= 16384u;
   }
   static void set_has_deactivate(HasBits* has_bits) {
-    (*has_bits)[4] |= 32u;
+    (*has_bits)[4] |= 16u;
   }
   static void set_has_postonly(HasBits* has_bits) {
     (*has_bits)[4] |= 64u;
@@ -1746,15 +1746,15 @@ void Order::Clear() {
         reinterpret_cast<char*>(&lmtpriceoffset_)) + sizeof(parentpermid_));
   }
   if (cached_has_bits & 0xff000000u) {
-    ::memset(&usepricemgmtalgo_, 0, static_cast<size_t>(
-        reinterpret_cast<char*>(&mintradeqty_) -
-        reinterpret_cast<char*>(&usepricemgmtalgo_)) + sizeof(mintradeqty_));
+    ::memset(&routemarketabletobbo_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&midoffsetatwhole_) -
+        reinterpret_cast<char*>(&routemarketabletobbo_)) + sizeof(midoffsetatwhole_));
   }
   cached_has_bits = _has_bits_[4];
   if (cached_has_bits & 0x000000ffu) {
-    ::memset(&mincompetesize_, 0, static_cast<size_t>(
+    ::memset(&midoffsetathalf_, 0, static_cast<size_t>(
         reinterpret_cast<char*>(&allowpreopen_) -
-        reinterpret_cast<char*>(&mincompetesize_)) + sizeof(allowpreopen_));
+        reinterpret_cast<char*>(&midoffsetathalf_)) + sizeof(allowpreopen_));
   }
   if (cached_has_bits & 0x00000700u) {
     ::memset(&ignoreopenauction_, 0, static_cast<size_t>(
@@ -2782,7 +2782,7 @@ const char* Order::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::inte
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
-      // bool routeMarketableToBbo = 120;
+      // int32 routeMarketableToBbo = 120;
       case 120:
         if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 192)) {
           _Internal::set_has_routemarketabletobbo(&_has_bits_);
@@ -4010,10 +4010,10 @@ failure:
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteBoolToArray(119, this->_internal_imbalanceonly(), target);
   }
 
-  // bool routeMarketableToBbo = 120;
+  // int32 routeMarketableToBbo = 120;
   if (_internal_has_routemarketabletobbo()) {
     target = stream->EnsureSpace(target);
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteBoolToArray(120, this->_internal_routemarketabletobbo(), target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(120, this->_internal_routemarketabletobbo(), target);
   }
 
   // int64 parentPermId = 121;
@@ -5003,89 +5003,91 @@ size_t Order::ByteSizeLong() const {
 
   }
   if (cached_has_bits & 0xff000000u) {
-    // int32 usePriceMgmtAlgo = 122;
+    // int32 routeMarketableToBbo = 120;
     if (cached_has_bits & 0x01000000u) {
+      total_size += 2 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
+          this->_internal_routemarketabletobbo());
+    }
+
+    // int32 usePriceMgmtAlgo = 122;
+    if (cached_has_bits & 0x02000000u) {
       total_size += 2 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_usepricemgmtalgo());
     }
 
     // int32 duration = 123;
-    if (cached_has_bits & 0x02000000u) {
+    if (cached_has_bits & 0x04000000u) {
       total_size += 2 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_duration());
     }
 
     // int32 postToAts = 124;
-    if (cached_has_bits & 0x04000000u) {
+    if (cached_has_bits & 0x08000000u) {
       total_size += 2 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_posttoats());
     }
 
-    // bool imbalanceOnly = 119;
-    if (cached_has_bits & 0x08000000u) {
-      total_size += 2 + 1;
-    }
-
-    // bool routeMarketableToBbo = 120;
-    if (cached_has_bits & 0x10000000u) {
-      total_size += 2 + 1;
-    }
-
-    // bool professionalCustomer = 133;
-    if (cached_has_bits & 0x20000000u) {
-      total_size += 2 + 1;
-    }
-
-    // bool includeOvernight = 135;
-    if (cached_has_bits & 0x40000000u) {
-      total_size += 2 + 1;
-    }
-
     // int32 minTradeQty = 127;
-    if (cached_has_bits & 0x80000000u) {
+    if (cached_has_bits & 0x10000000u) {
       total_size += 2 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_mintradeqty());
     }
 
-  }
-  cached_has_bits = _has_bits_[4];
-  if (cached_has_bits & 0x000000ffu) {
     // int32 minCompeteSize = 128;
-    if (cached_has_bits & 0x00000001u) {
+    if (cached_has_bits & 0x20000000u) {
       total_size += 2 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_mincompetesize());
     }
 
     // double competeAgainstBestOffset = 129;
-    if (cached_has_bits & 0x00000002u) {
+    if (cached_has_bits & 0x40000000u) {
       total_size += 2 + 8;
     }
 
     // double midOffsetAtWhole = 130;
-    if (cached_has_bits & 0x00000004u) {
+    if (cached_has_bits & 0x80000000u) {
       total_size += 2 + 8;
     }
 
+  }
+  cached_has_bits = _has_bits_[4];
+  if (cached_has_bits & 0x000000ffu) {
     // double midOffsetAtHalf = 131;
-    if (cached_has_bits & 0x00000008u) {
+    if (cached_has_bits & 0x00000001u) {
       total_size += 2 + 8;
     }
 
-    // int32 manualOrderIndicator = 136;
-    if (cached_has_bits & 0x00000010u) {
-      total_size += 2 +
-        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
-          this->_internal_manualorderindicator());
+    // bool imbalanceOnly = 119;
+    if (cached_has_bits & 0x00000002u) {
+      total_size += 2 + 1;
+    }
+
+    // bool professionalCustomer = 133;
+    if (cached_has_bits & 0x00000004u) {
+      total_size += 2 + 1;
+    }
+
+    // bool includeOvernight = 135;
+    if (cached_has_bits & 0x00000008u) {
+      total_size += 2 + 1;
     }
 
     // bool deactivate = 138;
-    if (cached_has_bits & 0x00000020u) {
+    if (cached_has_bits & 0x00000010u) {
       total_size += 2 + 1;
+    }
+
+    // int32 manualOrderIndicator = 136;
+    if (cached_has_bits & 0x00000020u) {
+      total_size += 2 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
+          this->_internal_manualorderindicator());
     }
 
     // bool postOnly = 139;
@@ -5560,50 +5562,50 @@ void Order::MergeFrom(const Order& from) {
   }
   if (cached_has_bits & 0xff000000u) {
     if (cached_has_bits & 0x01000000u) {
-      usepricemgmtalgo_ = from.usepricemgmtalgo_;
-    }
-    if (cached_has_bits & 0x02000000u) {
-      duration_ = from.duration_;
-    }
-    if (cached_has_bits & 0x04000000u) {
-      posttoats_ = from.posttoats_;
-    }
-    if (cached_has_bits & 0x08000000u) {
-      imbalanceonly_ = from.imbalanceonly_;
-    }
-    if (cached_has_bits & 0x10000000u) {
       routemarketabletobbo_ = from.routemarketabletobbo_;
     }
+    if (cached_has_bits & 0x02000000u) {
+      usepricemgmtalgo_ = from.usepricemgmtalgo_;
+    }
+    if (cached_has_bits & 0x04000000u) {
+      duration_ = from.duration_;
+    }
+    if (cached_has_bits & 0x08000000u) {
+      posttoats_ = from.posttoats_;
+    }
+    if (cached_has_bits & 0x10000000u) {
+      mintradeqty_ = from.mintradeqty_;
+    }
     if (cached_has_bits & 0x20000000u) {
-      professionalcustomer_ = from.professionalcustomer_;
+      mincompetesize_ = from.mincompetesize_;
     }
     if (cached_has_bits & 0x40000000u) {
-      includeovernight_ = from.includeovernight_;
+      competeagainstbestoffset_ = from.competeagainstbestoffset_;
     }
     if (cached_has_bits & 0x80000000u) {
-      mintradeqty_ = from.mintradeqty_;
+      midoffsetatwhole_ = from.midoffsetatwhole_;
     }
     _has_bits_[3] |= cached_has_bits;
   }
   cached_has_bits = from._has_bits_[4];
   if (cached_has_bits & 0x000000ffu) {
     if (cached_has_bits & 0x00000001u) {
-      mincompetesize_ = from.mincompetesize_;
-    }
-    if (cached_has_bits & 0x00000002u) {
-      competeagainstbestoffset_ = from.competeagainstbestoffset_;
-    }
-    if (cached_has_bits & 0x00000004u) {
-      midoffsetatwhole_ = from.midoffsetatwhole_;
-    }
-    if (cached_has_bits & 0x00000008u) {
       midoffsetathalf_ = from.midoffsetathalf_;
     }
+    if (cached_has_bits & 0x00000002u) {
+      imbalanceonly_ = from.imbalanceonly_;
+    }
+    if (cached_has_bits & 0x00000004u) {
+      professionalcustomer_ = from.professionalcustomer_;
+    }
+    if (cached_has_bits & 0x00000008u) {
+      includeovernight_ = from.includeovernight_;
+    }
     if (cached_has_bits & 0x00000010u) {
-      manualorderindicator_ = from.manualorderindicator_;
+      deactivate_ = from.deactivate_;
     }
     if (cached_has_bits & 0x00000020u) {
-      deactivate_ = from.deactivate_;
+      manualorderindicator_ = from.manualorderindicator_;
     }
     if (cached_has_bits & 0x00000040u) {
       postonly_ = from.postonly_;

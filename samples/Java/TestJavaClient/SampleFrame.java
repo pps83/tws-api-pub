@@ -1711,6 +1711,7 @@ class SampleFrame extends JFrame implements EWrapper {
         destOrder.deactivate(srcOrder.deactivate());
         destOrder.seekPriceImprovement(srcOrder.seekPriceImprovement());
         destOrder.whatIfType(srcOrder.whatIfType());
+        destOrder.routeMarketableToBbo(srcOrder.routeMarketableToBbo());
     }
 
     private static void copyExtendedOrderCancelDetails(OrderCancel destOrderCancel, OrderCancel srcOrderCancel) {

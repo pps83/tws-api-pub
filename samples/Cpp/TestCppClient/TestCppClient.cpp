@@ -1668,7 +1668,8 @@ void TestCppClient::openOrder( OrderId orderId, const Contract& contract, const 
     printf( "OpenOrder. PermId: %s, ClientId: %s, OrderId: %s, Account: %s, Symbol: %s, SecType: %s, Exchange: %s:, Strike: %s, Action: %s, OrderType:%s, TotalQty: %s, CashQty: %s, "
         "LmtPrice: %s, AuxPrice: %s, Status: %s, MinTradeQty: %s, MinCompeteSize: %s, CompeteAgainstBestOffset: %s, MidOffsetAtWhole: %s, MidOffsetAtHalf: %s, " 
         "FAGroup: %s, FAMethod: %s, CustomerAccount: %s, ProfessionalCustomer: %s, BondAccruedInterest: %s, IncludeOvernight: %s, ExtOperator:%s, ManualOrderIndicator: %s, "
-        "Submitter: %s, ImbalanceOnly: %s, PostOnly: %s, AllowPreOpen: %s, IgnoreOpenAuction: %s, Deactivate: %s, ActiveStartTime: %s, ActiveStopTime: %s, SeekPriceImprovement: %s\n",
+        "Submitter: %s, ImbalanceOnly: %s, PostOnly: %s, AllowPreOpen: %s, IgnoreOpenAuction: %s, Deactivate: %s, ActiveStartTime: %s, ActiveStopTime: %s, SeekPriceImprovement: %s, "
+        "RouteMarketableToBbo: %s\n",
         Utils::llongMaxString(order.permId).c_str(), Utils::longMaxString(order.clientId).c_str(), Utils::longMaxString(orderId).c_str(), order.account.c_str(), contract.symbol.c_str(), 
         contract.secType.c_str(), contract.exchange.c_str(), Utils::doubleMaxString(contract.strike).c_str(), order.action.c_str(), order.orderType.c_str(), DecimalFunctions::decimalStringToDisplay(order.totalQuantity).c_str(),
         Utils::doubleMaxString(order.cashQty).c_str(), Utils::doubleMaxString(order.lmtPrice).c_str(), Utils::doubleMaxString(order.auxPrice).c_str(), orderState.status.c_str(),
@@ -1678,7 +1679,8 @@ void TestCppClient::openOrder( OrderId orderId, const Contract& contract, const 
         order.faGroup.c_str(), order.faMethod.c_str(), order.customerAccount.c_str(), (order.professionalCustomer ? "true" : "false"), order.bondAccruedInterest.c_str(),
         (order.includeOvernight ? "true" : "false"), order.extOperator.c_str(), Utils::intMaxString(order.manualOrderIndicator).c_str(),
         order.submitter.c_str(), (order.imbalanceOnly ? "true" : "false"), (order.postOnly ? "true" : "false"), (order.allowPreOpen ? "true" : "false"), (order.ignoreOpenAuction ? "true" : "false"),
-		(order.deactivate ? "true" : "false"), order.activeStartTime.c_str(), order.activeStopTime.c_str(), (order.seekPriceImprovement == ThreeStateBoolean::STATE_YES ? "true" : "false"));
+		(order.deactivate ? "true" : "false"), order.activeStartTime.c_str(), order.activeStopTime.c_str(), (order.seekPriceImprovement == ThreeStateBoolean::STATE_YES ? "true" : "false"),
+		(order.routeMarketableToBbo == ThreeStateBoolean::STATE_YES ? "true" : "false"));
 	printTagValueList(order.algoParams, "AlgoParams");
 	printComboLegs(contract.comboLegs);
 	printOrderComboLegs(order.orderComboLegs);

@@ -211,7 +211,7 @@ public class Order {
     private boolean m_autoCancelParent;
     private String  m_shareholder;
     private boolean m_imbalanceOnly;
-    private boolean m_routeMarketableToBbo;
+    private Boolean m_routeMarketableToBbo;
     private long    m_parentPermId;
 
     private Boolean m_usePriceMgmtAlgo;
@@ -372,7 +372,7 @@ public class Order {
     public boolean autoCancelParent()               { return m_autoCancelParent; }
     public String shareholder()                     { return m_shareholder; }
     public boolean imbalanceOnly()                  { return m_imbalanceOnly; }
-    public boolean routeMarketableToBbo()           { return m_routeMarketableToBbo; }
+    public Boolean routeMarketableToBbo()           { return m_routeMarketableToBbo; }
     public long parentPermId()                      { return m_parentPermId; }
     public Boolean usePriceMgmtAlgo()               { return m_usePriceMgmtAlgo; }
     public int duration()                           { return m_duration; }
@@ -534,7 +534,7 @@ public class Order {
     public void autoCancelParent(boolean v)                             { m_autoCancelParent = v; }
     public void shareholder(String v)                                   { m_shareholder = v; }
     public void imbalanceOnly(boolean v)                                { m_imbalanceOnly = v; }
-    public void routeMarketableToBbo(boolean v)                         { m_routeMarketableToBbo = v; }
+    public void routeMarketableToBbo(Boolean v)                         { m_routeMarketableToBbo = v; }
     public void parentPermId(long v)                                    { m_parentPermId = v; }
     public void usePriceMgmtAlgo(Boolean v)                             { m_usePriceMgmtAlgo = v; }
     public void duration(int v)                                         { m_duration = v; }
@@ -603,7 +603,7 @@ public class Order {
         m_autoCancelParent = false;
         m_shareholder = EMPTY_STR;
         m_imbalanceOnly = false;
-        m_routeMarketableToBbo = false;
+        m_routeMarketableToBbo = null;
         m_parentPermId = 0;
         m_usePriceMgmtAlgo = null;
         m_duration = Integer.MAX_VALUE;
