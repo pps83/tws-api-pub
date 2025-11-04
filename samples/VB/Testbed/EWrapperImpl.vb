@@ -371,7 +371,7 @@ Namespace Samples
                               ", SeekPriceImprovement: " & order.SeekPriceImprovement)
 
             If order.WhatIf Then
-                Console.WriteLine("WhatIf. InitMarginBefore: " & orderState.InitMarginBefore & ", MaintMarginBefore: " & orderState.MaintMarginBefore & ", EquityWithLoanBefore: " & orderState.EquityWithLoanBefore &
+                Console.WriteLine("WhatIf. WhatIfType: " & order.WhatIfType & ", InitMarginBefore: " & orderState.InitMarginBefore & ", MaintMarginBefore: " & orderState.MaintMarginBefore & ", EquityWithLoanBefore: " & orderState.EquityWithLoanBefore &
                     ", InitMarginChange: " & orderState.InitMarginChange & ", MaintMarginChange: " + orderState.MaintMarginChange & ", EquityWithLoanChange: " & orderState.EquityWithLoanChange &
                     ", InitMarginAfter: " & orderState.InitMarginAfter & ", MaintMarginAfter: " & orderState.MaintMarginAfter & ", EquityWithLoanAfter: " & orderState.EquityWithLoanAfter &
                     ", CommissionAndFees: " & Util.DoubleMaxString(orderState.CommissionAndFees) & ", MinCommissionAndFees: " & Util.DoubleMaxString(orderState.MinCommissionAndFees) & ", MaxCommissionAndFees: " & Util.DoubleMaxString(orderState.MaxCommissionAndFees) &

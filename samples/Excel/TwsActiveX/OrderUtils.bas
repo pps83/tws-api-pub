@@ -172,6 +172,7 @@ Public Enum ExtendedOrderAttributesColumns
     Col_ACTIVE_START_TIME
     Col_ACTIVE_STOP_TIME
     Col_SEEK_PRICE_IMPROVEMENT
+    Col_WHAT_IF_TYPE
 End Enum
 
 ' other constants
@@ -450,6 +451,7 @@ Private Sub PlaceModifyOrder( _
         Else
             .seekPriceImprovement = -1
         End If
+        .whatIfType = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_WHAT_IF_TYPE).value, .whatIfType)
     End With
 
     ' combo legs

@@ -993,6 +993,7 @@ Namespace Samples
             '! [whatiflimitorder]
             Dim order As Order = LimitOrder(action, quantity, limitPrice)
             order.WhatIf = True
+            order.Tif = "DAY"
             '! [whatiflimitorder]
             Return order
         End Function
