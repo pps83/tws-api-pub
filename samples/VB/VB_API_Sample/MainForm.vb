@@ -3852,6 +3852,7 @@ Friend Class MainForm
         appendBooleanFlag(Utils.ListType.ServerResponses, "seekPriceImprovement", order.SeekPriceImprovement)
 
         If order.WhatIf Then
+            appendValidIntValue(Utils.ListType.ServerResponses, "whatIfType", order.WhatIfType)
             appendValidDoubleValue(Utils.ListType.ServerResponses, "initMarginBefore", orderState.InitMarginBefore)
             appendValidDoubleValue(Utils.ListType.ServerResponses, "maintMarginBefore", orderState.MaintMarginBefore)
             appendValidDoubleValue(Utils.ListType.ServerResponses, "equityWithLoanBefore", orderState.EquityWithLoanBefore)

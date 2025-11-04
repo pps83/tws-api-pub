@@ -356,6 +356,8 @@ namespace IBSampleApp
             if (!activeStopTime.Text.Equals(""))
                 order.ActiveStopTime = activeStopTime.Text;
             order.SeekPriceImprovement = seekPriceImprovement.CheckState == CheckState.Indeterminate ? null : (bool?)seekPriceImprovement.Checked;
+            if (!whatIfType.Text.Equals(""))
+                order.WhatIfType = int.Parse(whatIfType.Text);
         }
 
         private void FillExtendedOrderCancelAttributes(OrderCancel orderCancel)

@@ -241,6 +241,7 @@ class TicketDlg extends JDialog {
 
 	private void displayMargin(OrderState orderState, Order order) {
 		StringBuilder sb = new StringBuilder();
+		sb.append("WhatIf Type: ").append(order.whatIfType()).append("\n");
 		if (canDisplay(orderState.equityWithLoanBefore()) && canDisplay(orderState.initMarginBefore()) && canDisplay(orderState.maintMarginBefore())) {
 			sb.append("Current:\n");
 			format(sb, "Equity with loan: ", orderState.equityWithLoanBefore()); 
@@ -271,7 +272,7 @@ class TicketDlg extends JDialog {
 	}
 	
 	private boolean canDisplay(String str) {
-		return str != null && !str.equals(DOUBLE_MAX_STR);
+		return str != null && !str.isEmpty() && !str.equals(DOUBLE_MAX_STR);
 	}
 
 	private void format(StringBuilder sb, String header, String value) { 
@@ -466,7 +467,7 @@ class TicketDlg extends JDialog {
             m_order.allowPreOpen(m_allowPreOpen.isSelected());
             m_order.ignoreOpenAuction(m_ignoreOpenAuction.isSelected());
             m_order.seekPriceImprovement(m_seekPriceImprovement.getSelectedItem().toBoolean());
-            m_order.whatIfType(Integer.parseInt(m_whatIfType.getText()));
+            m_order.whatIfType(m_whatIfType.getInt());
             m_order.routeMarketableToBbo(m_routeMarketableToBbo.getSelectedItem().toBoolean());
 
 			if (m_contract.isCombo() ) {

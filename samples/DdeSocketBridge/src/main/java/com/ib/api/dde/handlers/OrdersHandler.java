@@ -928,6 +928,9 @@ public class OrdersHandler extends BaseHandler {
             if (Utils.isNotNull(table.get(150))) {
                 order.seekPriceImprovement(getBooleanFromString(table.get(150)));
             }
+            if (Utils.isNotNull(table.get(151))) {
+                order.whatIfType(getIntFromString(table.get(151)));
+            }
             return order;
         }
 

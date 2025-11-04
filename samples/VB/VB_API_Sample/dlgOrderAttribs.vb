@@ -219,6 +219,8 @@ Public Class dlgOrderAttribs
     Friend WithEvents checkAllowPreOpen As CheckBox
     Friend WithEvents checkDeactivate As CheckBox
     Friend WithEvents checkSeekPriceImprovement As CheckBox
+    Public WithEvents LabelWhatIfType As Label
+    Public WithEvents txtWhatIfType As TextBox
     Public WithEvents Label41 As System.Windows.Forms.Label
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
@@ -404,6 +406,8 @@ Public Class dlgOrderAttribs
         Me.checkAllowPreOpen = New System.Windows.Forms.CheckBox()
         Me.checkDeactivate = New System.Windows.Forms.CheckBox()
         Me.checkSeekPriceImprovement = New System.Windows.Forms.CheckBox()
+        Me.LabelWhatIfType = New System.Windows.Forms.Label()
+        Me.txtWhatIfType = New System.Windows.Forms.TextBox()
         Me.SuspendLayout()
         '
         'txtHedgeParam
@@ -2865,11 +2869,41 @@ Public Class dlgOrderAttribs
         Me.checkSeekPriceImprovement.Text = "Seek Price Improvement"
         Me.checkSeekPriceImprovement.UseVisualStyleBackColor = True
         '
+        'LabelWhatIfType
+        '
+        Me.LabelWhatIfType.BackColor = System.Drawing.Color.Gainsboro
+        Me.LabelWhatIfType.Cursor = System.Windows.Forms.Cursors.Default
+        Me.LabelWhatIfType.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.LabelWhatIfType.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.LabelWhatIfType.Location = New System.Drawing.Point(12, 780)
+        Me.LabelWhatIfType.Name = "LabelWhatIfType"
+        Me.LabelWhatIfType.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Me.LabelWhatIfType.Size = New System.Drawing.Size(117, 17)
+        Me.LabelWhatIfType.TabIndex = 193
+        Me.LabelWhatIfType.Text = "WhatIf Type"
+        '
+        'txtWhatIfType
+        '
+        Me.txtWhatIfType.AcceptsReturn = True
+        Me.txtWhatIfType.BackColor = System.Drawing.SystemColors.Window
+        Me.txtWhatIfType.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtWhatIfType.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtWhatIfType.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtWhatIfType.ForeColor = System.Drawing.SystemColors.WindowText
+        Me.txtWhatIfType.Location = New System.Drawing.Point(144, 780)
+        Me.txtWhatIfType.MaxLength = 0
+        Me.txtWhatIfType.Name = "txtWhatIfType"
+        Me.txtWhatIfType.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Me.txtWhatIfType.Size = New System.Drawing.Size(85, 13)
+        Me.txtWhatIfType.TabIndex = 194
+        '
         'dlgOrderAttribs
         '
         Me.AutoScaleBaseSize = New System.Drawing.Size(5, 13)
         Me.BackColor = System.Drawing.Color.Gainsboro
         Me.ClientSize = New System.Drawing.Size(866, 837)
+        Me.Controls.Add(Me.txtWhatIfType)
+        Me.Controls.Add(Me.LabelWhatIfType)
         Me.Controls.Add(Me.checkSeekPriceImprovement)
         Me.Controls.Add(Me.checkDeactivate)
         Me.Controls.Add(Me.checkAllowPreOpen)
@@ -3383,6 +3417,7 @@ Public Class dlgOrderAttribs
         m_orderInfo.IgnoreOpenAuction = checkIgnoreOpenAuction.Checked
         m_orderInfo.Deactivate = checkDeactivate.Checked
         m_orderInfo.SeekPriceImprovement = If(checkSeekPriceImprovement.CheckState = CheckState.Indeterminate, Nothing, CType(checkSeekPriceImprovement.Checked, Boolean?))
+        m_orderInfo.WhatIfType = ival(txtWhatIfType.Text)
 
         m_orderCancel.ManualOrderCancelTime = txtManualOrderCancelTime.Text
         m_orderCancel.ExtOperator = txtExtOperator.Text
