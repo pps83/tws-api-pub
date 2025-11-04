@@ -234,7 +234,7 @@ public class OrdersPanel extends JPanel {
 		}
 		
 		@Override public int getColumnCount() {
-			return 23;
+			return 24;
 		}
 		
 		@Override public String getColumnName(int col) {
@@ -262,6 +262,7 @@ public class OrdersPanel extends JPanel {
 				case 20: return "Deactivate";
 				case 21: return "Seek Price Impr";
 				case 22: return "WhatIf Type";
+				case 23: return "Route Mktable to BBO";
 
 				default: return null;
 			}
@@ -294,6 +295,7 @@ public class OrdersPanel extends JPanel {
 				case 20: return order.deactivate();
 				case 21: return order.seekPriceImprovement();
 				case 22: return order.whatIfType();
+				case 23: return order.routeMarketableToBbo();
 
 				default: return null;
 			}

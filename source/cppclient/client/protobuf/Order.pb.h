@@ -469,20 +469,20 @@ class Order final : public ::google::protobuf::Message
     kAutoCancelParentFieldNumber = 117,
     kRefFuturesConIdFieldNumber = 116,
     kParentPermIdFieldNumber = 121,
+    kRouteMarketableToBboFieldNumber = 120,
     kUsePriceMgmtAlgoFieldNumber = 122,
     kDurationFieldNumber = 123,
     kPostToAtsFieldNumber = 124,
-    kImbalanceOnlyFieldNumber = 119,
-    kRouteMarketableToBboFieldNumber = 120,
-    kProfessionalCustomerFieldNumber = 133,
-    kIncludeOvernightFieldNumber = 135,
     kMinTradeQtyFieldNumber = 127,
     kMinCompeteSizeFieldNumber = 128,
     kCompeteAgainstBestOffsetFieldNumber = 129,
     kMidOffsetAtWholeFieldNumber = 130,
     kMidOffsetAtHalfFieldNumber = 131,
-    kManualOrderIndicatorFieldNumber = 136,
+    kImbalanceOnlyFieldNumber = 119,
+    kProfessionalCustomerFieldNumber = 133,
+    kIncludeOvernightFieldNumber = 135,
     kDeactivateFieldNumber = 138,
+    kManualOrderIndicatorFieldNumber = 136,
     kPostOnlyFieldNumber = 139,
     kAllowPreOpenFieldNumber = 140,
     kIgnoreOpenAuctionFieldNumber = 141,
@@ -2157,6 +2157,17 @@ class Order final : public ::google::protobuf::Message
   void _internal_set_parentpermid(::int64_t value);
 
   public:
+  // optional int32 routeMarketableToBbo = 120;
+  bool has_routemarketabletobbo() const;
+  void clear_routemarketabletobbo() ;
+  ::int32_t routemarketabletobbo() const;
+  void set_routemarketabletobbo(::int32_t value);
+
+  private:
+  ::int32_t _internal_routemarketabletobbo() const;
+  void _internal_set_routemarketabletobbo(::int32_t value);
+
+  public:
   // optional int32 usePriceMgmtAlgo = 122;
   bool has_usepricemgmtalgo() const;
   void clear_usepricemgmtalgo() ;
@@ -2188,50 +2199,6 @@ class Order final : public ::google::protobuf::Message
   private:
   ::int32_t _internal_posttoats() const;
   void _internal_set_posttoats(::int32_t value);
-
-  public:
-  // optional bool imbalanceOnly = 119;
-  bool has_imbalanceonly() const;
-  void clear_imbalanceonly() ;
-  bool imbalanceonly() const;
-  void set_imbalanceonly(bool value);
-
-  private:
-  bool _internal_imbalanceonly() const;
-  void _internal_set_imbalanceonly(bool value);
-
-  public:
-  // optional bool routeMarketableToBbo = 120;
-  bool has_routemarketabletobbo() const;
-  void clear_routemarketabletobbo() ;
-  bool routemarketabletobbo() const;
-  void set_routemarketabletobbo(bool value);
-
-  private:
-  bool _internal_routemarketabletobbo() const;
-  void _internal_set_routemarketabletobbo(bool value);
-
-  public:
-  // optional bool professionalCustomer = 133;
-  bool has_professionalcustomer() const;
-  void clear_professionalcustomer() ;
-  bool professionalcustomer() const;
-  void set_professionalcustomer(bool value);
-
-  private:
-  bool _internal_professionalcustomer() const;
-  void _internal_set_professionalcustomer(bool value);
-
-  public:
-  // optional bool includeOvernight = 135;
-  bool has_includeovernight() const;
-  void clear_includeovernight() ;
-  bool includeovernight() const;
-  void set_includeovernight(bool value);
-
-  private:
-  bool _internal_includeovernight() const;
-  void _internal_set_includeovernight(bool value);
 
   public:
   // optional int32 minTradeQty = 127;
@@ -2289,15 +2256,37 @@ class Order final : public ::google::protobuf::Message
   void _internal_set_midoffsetathalf(double value);
 
   public:
-  // optional int32 manualOrderIndicator = 136;
-  bool has_manualorderindicator() const;
-  void clear_manualorderindicator() ;
-  ::int32_t manualorderindicator() const;
-  void set_manualorderindicator(::int32_t value);
+  // optional bool imbalanceOnly = 119;
+  bool has_imbalanceonly() const;
+  void clear_imbalanceonly() ;
+  bool imbalanceonly() const;
+  void set_imbalanceonly(bool value);
 
   private:
-  ::int32_t _internal_manualorderindicator() const;
-  void _internal_set_manualorderindicator(::int32_t value);
+  bool _internal_imbalanceonly() const;
+  void _internal_set_imbalanceonly(bool value);
+
+  public:
+  // optional bool professionalCustomer = 133;
+  bool has_professionalcustomer() const;
+  void clear_professionalcustomer() ;
+  bool professionalcustomer() const;
+  void set_professionalcustomer(bool value);
+
+  private:
+  bool _internal_professionalcustomer() const;
+  void _internal_set_professionalcustomer(bool value);
+
+  public:
+  // optional bool includeOvernight = 135;
+  bool has_includeovernight() const;
+  void clear_includeovernight() ;
+  bool includeovernight() const;
+  void set_includeovernight(bool value);
+
+  private:
+  bool _internal_includeovernight() const;
+  void _internal_set_includeovernight(bool value);
 
   public:
   // optional bool deactivate = 138;
@@ -2309,6 +2298,17 @@ class Order final : public ::google::protobuf::Message
   private:
   bool _internal_deactivate() const;
   void _internal_set_deactivate(bool value);
+
+  public:
+  // optional int32 manualOrderIndicator = 136;
+  bool has_manualorderindicator() const;
+  void clear_manualorderindicator() ;
+  ::int32_t manualorderindicator() const;
+  void set_manualorderindicator(::int32_t value);
+
+  private:
+  ::int32_t _internal_manualorderindicator() const;
+  void _internal_set_manualorderindicator(::int32_t value);
 
   public:
   // optional bool postOnly = 139;
@@ -2524,20 +2524,20 @@ class Order final : public ::google::protobuf::Message
     bool autocancelparent_;
     ::int32_t reffuturesconid_;
     ::int64_t parentpermid_;
+    ::int32_t routemarketabletobbo_;
     ::int32_t usepricemgmtalgo_;
     ::int32_t duration_;
     ::int32_t posttoats_;
-    bool imbalanceonly_;
-    bool routemarketabletobbo_;
-    bool professionalcustomer_;
-    bool includeovernight_;
     ::int32_t mintradeqty_;
     ::int32_t mincompetesize_;
     double competeagainstbestoffset_;
     double midoffsetatwhole_;
     double midoffsetathalf_;
-    ::int32_t manualorderindicator_;
+    bool imbalanceonly_;
+    bool professionalcustomer_;
+    bool includeovernight_;
     bool deactivate_;
+    ::int32_t manualorderindicator_;
     bool postonly_;
     bool allowpreopen_;
     bool ignoreopenauction_;
@@ -7679,13 +7679,13 @@ inline void Order::set_allocated_shareholder(std::string* value) {
 
 // optional bool imbalanceOnly = 119;
 inline bool Order::has_imbalanceonly() const {
-  bool value = (_impl_._has_bits_[3] & 0x08000000u) != 0;
+  bool value = (_impl_._has_bits_[4] & 0x00000002u) != 0;
   return value;
 }
 inline void Order::clear_imbalanceonly() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.imbalanceonly_ = false;
-  _impl_._has_bits_[3] &= ~0x08000000u;
+  _impl_._has_bits_[4] &= ~0x00000002u;
 }
 inline bool Order::imbalanceonly() const {
   // @@protoc_insertion_point(field_get:protobuf.Order.imbalanceOnly)
@@ -7693,7 +7693,7 @@ inline bool Order::imbalanceonly() const {
 }
 inline void Order::set_imbalanceonly(bool value) {
   _internal_set_imbalanceonly(value);
-  _impl_._has_bits_[3] |= 0x08000000u;
+  _impl_._has_bits_[4] |= 0x00000002u;
   // @@protoc_insertion_point(field_set:protobuf.Order.imbalanceOnly)
 }
 inline bool Order::_internal_imbalanceonly() const {
@@ -7705,30 +7705,30 @@ inline void Order::_internal_set_imbalanceonly(bool value) {
   _impl_.imbalanceonly_ = value;
 }
 
-// optional bool routeMarketableToBbo = 120;
+// optional int32 routeMarketableToBbo = 120;
 inline bool Order::has_routemarketabletobbo() const {
-  bool value = (_impl_._has_bits_[3] & 0x10000000u) != 0;
+  bool value = (_impl_._has_bits_[3] & 0x01000000u) != 0;
   return value;
 }
 inline void Order::clear_routemarketabletobbo() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.routemarketabletobbo_ = false;
-  _impl_._has_bits_[3] &= ~0x10000000u;
+  _impl_.routemarketabletobbo_ = 0;
+  _impl_._has_bits_[3] &= ~0x01000000u;
 }
-inline bool Order::routemarketabletobbo() const {
+inline ::int32_t Order::routemarketabletobbo() const {
   // @@protoc_insertion_point(field_get:protobuf.Order.routeMarketableToBbo)
   return _internal_routemarketabletobbo();
 }
-inline void Order::set_routemarketabletobbo(bool value) {
+inline void Order::set_routemarketabletobbo(::int32_t value) {
   _internal_set_routemarketabletobbo(value);
-  _impl_._has_bits_[3] |= 0x10000000u;
+  _impl_._has_bits_[3] |= 0x01000000u;
   // @@protoc_insertion_point(field_set:protobuf.Order.routeMarketableToBbo)
 }
-inline bool Order::_internal_routemarketabletobbo() const {
+inline ::int32_t Order::_internal_routemarketabletobbo() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return _impl_.routemarketabletobbo_;
 }
-inline void Order::_internal_set_routemarketabletobbo(bool value) {
+inline void Order::_internal_set_routemarketabletobbo(::int32_t value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.routemarketabletobbo_ = value;
 }
@@ -7763,13 +7763,13 @@ inline void Order::_internal_set_parentpermid(::int64_t value) {
 
 // optional int32 usePriceMgmtAlgo = 122;
 inline bool Order::has_usepricemgmtalgo() const {
-  bool value = (_impl_._has_bits_[3] & 0x01000000u) != 0;
+  bool value = (_impl_._has_bits_[3] & 0x02000000u) != 0;
   return value;
 }
 inline void Order::clear_usepricemgmtalgo() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.usepricemgmtalgo_ = 0;
-  _impl_._has_bits_[3] &= ~0x01000000u;
+  _impl_._has_bits_[3] &= ~0x02000000u;
 }
 inline ::int32_t Order::usepricemgmtalgo() const {
   // @@protoc_insertion_point(field_get:protobuf.Order.usePriceMgmtAlgo)
@@ -7777,7 +7777,7 @@ inline ::int32_t Order::usepricemgmtalgo() const {
 }
 inline void Order::set_usepricemgmtalgo(::int32_t value) {
   _internal_set_usepricemgmtalgo(value);
-  _impl_._has_bits_[3] |= 0x01000000u;
+  _impl_._has_bits_[3] |= 0x02000000u;
   // @@protoc_insertion_point(field_set:protobuf.Order.usePriceMgmtAlgo)
 }
 inline ::int32_t Order::_internal_usepricemgmtalgo() const {
@@ -7791,13 +7791,13 @@ inline void Order::_internal_set_usepricemgmtalgo(::int32_t value) {
 
 // optional int32 duration = 123;
 inline bool Order::has_duration() const {
-  bool value = (_impl_._has_bits_[3] & 0x02000000u) != 0;
+  bool value = (_impl_._has_bits_[3] & 0x04000000u) != 0;
   return value;
 }
 inline void Order::clear_duration() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.duration_ = 0;
-  _impl_._has_bits_[3] &= ~0x02000000u;
+  _impl_._has_bits_[3] &= ~0x04000000u;
 }
 inline ::int32_t Order::duration() const {
   // @@protoc_insertion_point(field_get:protobuf.Order.duration)
@@ -7805,7 +7805,7 @@ inline ::int32_t Order::duration() const {
 }
 inline void Order::set_duration(::int32_t value) {
   _internal_set_duration(value);
-  _impl_._has_bits_[3] |= 0x02000000u;
+  _impl_._has_bits_[3] |= 0x04000000u;
   // @@protoc_insertion_point(field_set:protobuf.Order.duration)
 }
 inline ::int32_t Order::_internal_duration() const {
@@ -7819,13 +7819,13 @@ inline void Order::_internal_set_duration(::int32_t value) {
 
 // optional int32 postToAts = 124;
 inline bool Order::has_posttoats() const {
-  bool value = (_impl_._has_bits_[3] & 0x04000000u) != 0;
+  bool value = (_impl_._has_bits_[3] & 0x08000000u) != 0;
   return value;
 }
 inline void Order::clear_posttoats() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.posttoats_ = 0;
-  _impl_._has_bits_[3] &= ~0x04000000u;
+  _impl_._has_bits_[3] &= ~0x08000000u;
 }
 inline ::int32_t Order::posttoats() const {
   // @@protoc_insertion_point(field_get:protobuf.Order.postToAts)
@@ -7833,7 +7833,7 @@ inline ::int32_t Order::posttoats() const {
 }
 inline void Order::set_posttoats(::int32_t value) {
   _internal_set_posttoats(value);
-  _impl_._has_bits_[3] |= 0x04000000u;
+  _impl_._has_bits_[3] |= 0x08000000u;
   // @@protoc_insertion_point(field_set:protobuf.Order.postToAts)
 }
 inline ::int32_t Order::_internal_posttoats() const {
@@ -7985,13 +7985,13 @@ inline void Order::set_allocated_manualordertime(std::string* value) {
 
 // optional int32 minTradeQty = 127;
 inline bool Order::has_mintradeqty() const {
-  bool value = (_impl_._has_bits_[3] & 0x80000000u) != 0;
+  bool value = (_impl_._has_bits_[3] & 0x10000000u) != 0;
   return value;
 }
 inline void Order::clear_mintradeqty() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.mintradeqty_ = 0;
-  _impl_._has_bits_[3] &= ~0x80000000u;
+  _impl_._has_bits_[3] &= ~0x10000000u;
 }
 inline ::int32_t Order::mintradeqty() const {
   // @@protoc_insertion_point(field_get:protobuf.Order.minTradeQty)
@@ -7999,7 +7999,7 @@ inline ::int32_t Order::mintradeqty() const {
 }
 inline void Order::set_mintradeqty(::int32_t value) {
   _internal_set_mintradeqty(value);
-  _impl_._has_bits_[3] |= 0x80000000u;
+  _impl_._has_bits_[3] |= 0x10000000u;
   // @@protoc_insertion_point(field_set:protobuf.Order.minTradeQty)
 }
 inline ::int32_t Order::_internal_mintradeqty() const {
@@ -8013,13 +8013,13 @@ inline void Order::_internal_set_mintradeqty(::int32_t value) {
 
 // optional int32 minCompeteSize = 128;
 inline bool Order::has_mincompetesize() const {
-  bool value = (_impl_._has_bits_[4] & 0x00000001u) != 0;
+  bool value = (_impl_._has_bits_[3] & 0x20000000u) != 0;
   return value;
 }
 inline void Order::clear_mincompetesize() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.mincompetesize_ = 0;
-  _impl_._has_bits_[4] &= ~0x00000001u;
+  _impl_._has_bits_[3] &= ~0x20000000u;
 }
 inline ::int32_t Order::mincompetesize() const {
   // @@protoc_insertion_point(field_get:protobuf.Order.minCompeteSize)
@@ -8027,7 +8027,7 @@ inline ::int32_t Order::mincompetesize() const {
 }
 inline void Order::set_mincompetesize(::int32_t value) {
   _internal_set_mincompetesize(value);
-  _impl_._has_bits_[4] |= 0x00000001u;
+  _impl_._has_bits_[3] |= 0x20000000u;
   // @@protoc_insertion_point(field_set:protobuf.Order.minCompeteSize)
 }
 inline ::int32_t Order::_internal_mincompetesize() const {
@@ -8041,13 +8041,13 @@ inline void Order::_internal_set_mincompetesize(::int32_t value) {
 
 // optional double competeAgainstBestOffset = 129;
 inline bool Order::has_competeagainstbestoffset() const {
-  bool value = (_impl_._has_bits_[4] & 0x00000002u) != 0;
+  bool value = (_impl_._has_bits_[3] & 0x40000000u) != 0;
   return value;
 }
 inline void Order::clear_competeagainstbestoffset() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.competeagainstbestoffset_ = 0;
-  _impl_._has_bits_[4] &= ~0x00000002u;
+  _impl_._has_bits_[3] &= ~0x40000000u;
 }
 inline double Order::competeagainstbestoffset() const {
   // @@protoc_insertion_point(field_get:protobuf.Order.competeAgainstBestOffset)
@@ -8055,7 +8055,7 @@ inline double Order::competeagainstbestoffset() const {
 }
 inline void Order::set_competeagainstbestoffset(double value) {
   _internal_set_competeagainstbestoffset(value);
-  _impl_._has_bits_[4] |= 0x00000002u;
+  _impl_._has_bits_[3] |= 0x40000000u;
   // @@protoc_insertion_point(field_set:protobuf.Order.competeAgainstBestOffset)
 }
 inline double Order::_internal_competeagainstbestoffset() const {
@@ -8069,13 +8069,13 @@ inline void Order::_internal_set_competeagainstbestoffset(double value) {
 
 // optional double midOffsetAtWhole = 130;
 inline bool Order::has_midoffsetatwhole() const {
-  bool value = (_impl_._has_bits_[4] & 0x00000004u) != 0;
+  bool value = (_impl_._has_bits_[3] & 0x80000000u) != 0;
   return value;
 }
 inline void Order::clear_midoffsetatwhole() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.midoffsetatwhole_ = 0;
-  _impl_._has_bits_[4] &= ~0x00000004u;
+  _impl_._has_bits_[3] &= ~0x80000000u;
 }
 inline double Order::midoffsetatwhole() const {
   // @@protoc_insertion_point(field_get:protobuf.Order.midOffsetAtWhole)
@@ -8083,7 +8083,7 @@ inline double Order::midoffsetatwhole() const {
 }
 inline void Order::set_midoffsetatwhole(double value) {
   _internal_set_midoffsetatwhole(value);
-  _impl_._has_bits_[4] |= 0x00000004u;
+  _impl_._has_bits_[3] |= 0x80000000u;
   // @@protoc_insertion_point(field_set:protobuf.Order.midOffsetAtWhole)
 }
 inline double Order::_internal_midoffsetatwhole() const {
@@ -8097,13 +8097,13 @@ inline void Order::_internal_set_midoffsetatwhole(double value) {
 
 // optional double midOffsetAtHalf = 131;
 inline bool Order::has_midoffsetathalf() const {
-  bool value = (_impl_._has_bits_[4] & 0x00000008u) != 0;
+  bool value = (_impl_._has_bits_[4] & 0x00000001u) != 0;
   return value;
 }
 inline void Order::clear_midoffsetathalf() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.midoffsetathalf_ = 0;
-  _impl_._has_bits_[4] &= ~0x00000008u;
+  _impl_._has_bits_[4] &= ~0x00000001u;
 }
 inline double Order::midoffsetathalf() const {
   // @@protoc_insertion_point(field_get:protobuf.Order.midOffsetAtHalf)
@@ -8111,7 +8111,7 @@ inline double Order::midoffsetathalf() const {
 }
 inline void Order::set_midoffsetathalf(double value) {
   _internal_set_midoffsetathalf(value);
-  _impl_._has_bits_[4] |= 0x00000008u;
+  _impl_._has_bits_[4] |= 0x00000001u;
   // @@protoc_insertion_point(field_set:protobuf.Order.midOffsetAtHalf)
 }
 inline double Order::_internal_midoffsetathalf() const {
@@ -8194,13 +8194,13 @@ inline void Order::set_allocated_customeraccount(std::string* value) {
 
 // optional bool professionalCustomer = 133;
 inline bool Order::has_professionalcustomer() const {
-  bool value = (_impl_._has_bits_[3] & 0x20000000u) != 0;
+  bool value = (_impl_._has_bits_[4] & 0x00000004u) != 0;
   return value;
 }
 inline void Order::clear_professionalcustomer() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.professionalcustomer_ = false;
-  _impl_._has_bits_[3] &= ~0x20000000u;
+  _impl_._has_bits_[4] &= ~0x00000004u;
 }
 inline bool Order::professionalcustomer() const {
   // @@protoc_insertion_point(field_get:protobuf.Order.professionalCustomer)
@@ -8208,7 +8208,7 @@ inline bool Order::professionalcustomer() const {
 }
 inline void Order::set_professionalcustomer(bool value) {
   _internal_set_professionalcustomer(value);
-  _impl_._has_bits_[3] |= 0x20000000u;
+  _impl_._has_bits_[4] |= 0x00000004u;
   // @@protoc_insertion_point(field_set:protobuf.Order.professionalCustomer)
 }
 inline bool Order::_internal_professionalcustomer() const {
@@ -8291,13 +8291,13 @@ inline void Order::set_allocated_bondaccruedinterest(std::string* value) {
 
 // optional bool includeOvernight = 135;
 inline bool Order::has_includeovernight() const {
-  bool value = (_impl_._has_bits_[3] & 0x40000000u) != 0;
+  bool value = (_impl_._has_bits_[4] & 0x00000008u) != 0;
   return value;
 }
 inline void Order::clear_includeovernight() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.includeovernight_ = false;
-  _impl_._has_bits_[3] &= ~0x40000000u;
+  _impl_._has_bits_[4] &= ~0x00000008u;
 }
 inline bool Order::includeovernight() const {
   // @@protoc_insertion_point(field_get:protobuf.Order.includeOvernight)
@@ -8305,7 +8305,7 @@ inline bool Order::includeovernight() const {
 }
 inline void Order::set_includeovernight(bool value) {
   _internal_set_includeovernight(value);
-  _impl_._has_bits_[3] |= 0x40000000u;
+  _impl_._has_bits_[4] |= 0x00000008u;
   // @@protoc_insertion_point(field_set:protobuf.Order.includeOvernight)
 }
 inline bool Order::_internal_includeovernight() const {
@@ -8319,13 +8319,13 @@ inline void Order::_internal_set_includeovernight(bool value) {
 
 // optional int32 manualOrderIndicator = 136;
 inline bool Order::has_manualorderindicator() const {
-  bool value = (_impl_._has_bits_[4] & 0x00000010u) != 0;
+  bool value = (_impl_._has_bits_[4] & 0x00000020u) != 0;
   return value;
 }
 inline void Order::clear_manualorderindicator() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.manualorderindicator_ = 0;
-  _impl_._has_bits_[4] &= ~0x00000010u;
+  _impl_._has_bits_[4] &= ~0x00000020u;
 }
 inline ::int32_t Order::manualorderindicator() const {
   // @@protoc_insertion_point(field_get:protobuf.Order.manualOrderIndicator)
@@ -8333,7 +8333,7 @@ inline ::int32_t Order::manualorderindicator() const {
 }
 inline void Order::set_manualorderindicator(::int32_t value) {
   _internal_set_manualorderindicator(value);
-  _impl_._has_bits_[4] |= 0x00000010u;
+  _impl_._has_bits_[4] |= 0x00000020u;
   // @@protoc_insertion_point(field_set:protobuf.Order.manualOrderIndicator)
 }
 inline ::int32_t Order::_internal_manualorderindicator() const {
@@ -8416,13 +8416,13 @@ inline void Order::set_allocated_submitter(std::string* value) {
 
 // optional bool deactivate = 138;
 inline bool Order::has_deactivate() const {
-  bool value = (_impl_._has_bits_[4] & 0x00000020u) != 0;
+  bool value = (_impl_._has_bits_[4] & 0x00000010u) != 0;
   return value;
 }
 inline void Order::clear_deactivate() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.deactivate_ = false;
-  _impl_._has_bits_[4] &= ~0x00000020u;
+  _impl_._has_bits_[4] &= ~0x00000010u;
 }
 inline bool Order::deactivate() const {
   // @@protoc_insertion_point(field_get:protobuf.Order.deactivate)
@@ -8430,7 +8430,7 @@ inline bool Order::deactivate() const {
 }
 inline void Order::set_deactivate(bool value) {
   _internal_set_deactivate(value);
-  _impl_._has_bits_[4] |= 0x00000020u;
+  _impl_._has_bits_[4] |= 0x00000010u;
   // @@protoc_insertion_point(field_set:protobuf.Order.deactivate)
 }
 inline bool Order::_internal_deactivate() const {

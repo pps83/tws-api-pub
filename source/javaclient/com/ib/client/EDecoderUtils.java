@@ -383,7 +383,7 @@ public class EDecoderUtils {
         if (orderProto.hasFilledQuantity()) order.filledQuantity(Util.stringToDecimal(orderProto.getFilledQuantity()));
         if (orderProto.hasRefFuturesConId()) order.refFuturesConId(orderProto.getRefFuturesConId());
         if (orderProto.hasShareholder()) order.shareholder(orderProto.getShareholder());
-        if (orderProto.hasRouteMarketableToBbo()) order.routeMarketableToBbo(orderProto.getRouteMarketableToBbo());
+        if (orderProto.hasRouteMarketableToBbo()) order.routeMarketableToBbo(orderProto.getRouteMarketableToBbo() != 0);
         if (orderProto.hasParentPermId()) order.parentPermId(orderProto.getParentPermId());
         if (orderProto.hasPostOnly()) order.postOnly(orderProto.getPostOnly());
         if (orderProto.hasAllowPreOpen()) order.allowPreOpen(orderProto.getAllowPreOpen());

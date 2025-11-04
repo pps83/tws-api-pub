@@ -107,7 +107,7 @@ namespace IBApi.protobuf {
             "AQESHAoPcmVmRnV0dXJlc0NvbklkGHQgASgFSG+IAQESHQoQYXV0b0NhbmNl",
             "bFBhcmVudBh1IAEoCEhwiAEBEhgKC3NoYXJlaG9sZGVyGHYgASgJSHGIAQES",
             "GgoNaW1iYWxhbmNlT25seRh3IAEoCEhyiAEBEiEKFHJvdXRlTWFya2V0YWJs",
-            "ZVRvQmJvGHggASgISHOIAQESGQoMcGFyZW50UGVybUlkGHkgASgDSHSIAQES",
+            "ZVRvQmJvGHggASgFSHOIAQESGQoMcGFyZW50UGVybUlkGHkgASgDSHSIAQES",
             "HQoQdXNlUHJpY2VNZ210QWxnbxh6IAEoBUh1iAEBEhUKCGR1cmF0aW9uGHsg",
             "ASgFSHaIAQESFgoJcG9zdFRvQXRzGHwgASgFSHeIAQESIgoVYWR2YW5jZWRF",
             "cnJvck92ZXJyaWRlGH0gASgJSHiIAQESHAoPbWFudWFsT3JkZXJUaW1lGH4g",
@@ -3555,12 +3555,12 @@ namespace IBApi.protobuf {
 
     /// <summary>Field number for the "routeMarketableToBbo" field.</summary>
     public const int RouteMarketableToBboFieldNumber = 120;
-    private readonly static bool RouteMarketableToBboDefaultValue = false;
+    private readonly static int RouteMarketableToBboDefaultValue = 0;
 
-    private bool routeMarketableToBbo_;
+    private int routeMarketableToBbo_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool RouteMarketableToBbo {
+    public int RouteMarketableToBbo {
       get { if ((_hasBits2 & 256) != 0) { return routeMarketableToBbo_; } else { return RouteMarketableToBboDefaultValue; } }
       set {
         _hasBits2 |= 256;
@@ -4988,7 +4988,7 @@ namespace IBApi.protobuf {
       }
       if (HasRouteMarketableToBbo) {
         output.WriteRawTag(192, 7);
-        output.WriteBool(RouteMarketableToBbo);
+        output.WriteInt32(RouteMarketableToBbo);
       }
       if (HasParentPermId) {
         output.WriteRawTag(200, 7);
@@ -5558,7 +5558,7 @@ namespace IBApi.protobuf {
       }
       if (HasRouteMarketableToBbo) {
         output.WriteRawTag(192, 7);
-        output.WriteBool(RouteMarketableToBbo);
+        output.WriteInt32(RouteMarketableToBbo);
       }
       if (HasParentPermId) {
         output.WriteRawTag(200, 7);
@@ -6012,7 +6012,7 @@ namespace IBApi.protobuf {
         size += 2 + 1;
       }
       if (HasRouteMarketableToBbo) {
-        size += 2 + 1;
+        size += 2 + pb::CodedOutputStream.ComputeInt32Size(RouteMarketableToBbo);
       }
       if (HasParentPermId) {
         size += 2 + pb::CodedOutputStream.ComputeInt64Size(ParentPermId);
@@ -7018,7 +7018,7 @@ namespace IBApi.protobuf {
             break;
           }
           case 960: {
-            RouteMarketableToBbo = input.ReadBool();
+            RouteMarketableToBbo = input.ReadInt32();
             break;
           }
           case 968: {
@@ -7612,7 +7612,7 @@ namespace IBApi.protobuf {
             break;
           }
           case 960: {
-            RouteMarketableToBbo = input.ReadBool();
+            RouteMarketableToBbo = input.ReadInt32();
             break;
           }
           case 968: {

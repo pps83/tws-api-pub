@@ -356,7 +356,11 @@ namespace TWSLib
         bool TWSLib.IOrder.autoCancelParent { get { return data.AutoCancelParent; } set { data.AutoCancelParent = value; } }
         string TWSLib.IOrder.shareholder { get { return data.Shareholder; } set { data.Shareholder = value; } }
         bool TWSLib.IOrder.imbalanceOnly { get { return data.ImbalanceOnly; } set { data.ImbalanceOnly = value; } }
-        bool TWSLib.IOrder.routeMarketableToBbo { get { return data.RouteMarketableToBbo; } set { data.RouteMarketableToBbo = value; } }
+        int TWSLib.IOrder.routeMarketableToBbo
+        {
+            get { return data.RouteMarketableToBbo.HasValue ? (data.RouteMarketableToBbo.Value ? 1 : 0) : -1; }
+            set { data.RouteMarketableToBbo = value == 0 ? false : (value == 1 ? true : (bool?)null); }
+        }
         int TWSLib.IOrder.parentPermId { get { return (int)data.ParentPermId; } set { data.ParentPermId = value; } }
         bool TWSLib.IOrder.usePriceMgmtAlgo { get { return data.UsePriceMgmtAlgo ?? false; } set { data.UsePriceMgmtAlgo = value; } }
         int TWSLib.IOrder.duration { get { return (int)data.Duration; } set { data.Duration = value; } }

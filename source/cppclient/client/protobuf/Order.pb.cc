@@ -301,20 +301,20 @@ inline constexpr Order::Impl_::Impl_(
         autocancelparent_{false},
         reffuturesconid_{0},
         parentpermid_{::int64_t{0}},
+        routemarketabletobbo_{0},
         usepricemgmtalgo_{0},
         duration_{0},
         posttoats_{0},
-        imbalanceonly_{false},
-        routemarketabletobbo_{false},
-        professionalcustomer_{false},
-        includeovernight_{false},
         mintradeqty_{0},
         mincompetesize_{0},
         competeagainstbestoffset_{0},
         midoffsetatwhole_{0},
         midoffsetathalf_{0},
-        manualorderindicator_{0},
+        imbalanceonly_{false},
+        professionalcustomer_{false},
+        includeovernight_{false},
         deactivate_{false},
+        manualorderindicator_{0},
         postonly_{false},
         allowpreopen_{false},
         ignoreopenauction_{false},
@@ -653,26 +653,26 @@ const ::uint32_t
         118,
         117,
         41,
-        123,
-        124,
-        119,
+        129,
         120,
+        119,
         121,
         122,
+        123,
         42,
         43,
+        124,
+        125,
+        126,
         127,
         128,
-        129,
-        130,
-        131,
         44,
-        125,
+        130,
         45,
-        126,
-        132,
-        46,
+        131,
         133,
+        46,
+        132,
         134,
         135,
         136,
@@ -788,7 +788,7 @@ const char descriptor_table_protodef_Order_2eproto[] ABSL_ATTRIBUTE_SECTION_VARI
     "\001\001\022\034\n\017refFuturesConId\030t \001(\005Ho\210\001\001\022\035\n\020auto"
     "CancelParent\030u \001(\010Hp\210\001\001\022\030\n\013shareholder\030v"
     " \001(\tHq\210\001\001\022\032\n\rimbalanceOnly\030w \001(\010Hr\210\001\001\022!\n"
-    "\024routeMarketableToBbo\030x \001(\010Hs\210\001\001\022\031\n\014pare"
+    "\024routeMarketableToBbo\030x \001(\005Hs\210\001\001\022\031\n\014pare"
     "ntPermId\030y \001(\003Ht\210\001\001\022\035\n\020usePriceMgmtAlgo\030"
     "z \001(\005Hu\210\001\001\022\025\n\010duration\030{ \001(\005Hv\210\001\001\022\026\n\tpos"
     "tToAts\030| \001(\005Hw\210\001\001\022\"\n\025advancedErrorOverri"
@@ -1936,22 +1936,22 @@ const ::_pbi::TcParseTable<5, 143, 5, 865, 19> Order::_table_ = {
     {PROTOBUF_FIELD_OFFSET(Order, _impl_.shareholder_), _Internal::kHasBitsOffset + 41, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // optional bool imbalanceOnly = 119;
-    {PROTOBUF_FIELD_OFFSET(Order, _impl_.imbalanceonly_), _Internal::kHasBitsOffset + 123, 0,
+    {PROTOBUF_FIELD_OFFSET(Order, _impl_.imbalanceonly_), _Internal::kHasBitsOffset + 129, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kBool)},
-    // optional bool routeMarketableToBbo = 120;
-    {PROTOBUF_FIELD_OFFSET(Order, _impl_.routemarketabletobbo_), _Internal::kHasBitsOffset + 124, 0,
-    (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // optional int32 routeMarketableToBbo = 120;
+    {PROTOBUF_FIELD_OFFSET(Order, _impl_.routemarketabletobbo_), _Internal::kHasBitsOffset + 120, 0,
+    (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // optional int64 parentPermId = 121;
     {PROTOBUF_FIELD_OFFSET(Order, _impl_.parentpermid_), _Internal::kHasBitsOffset + 119, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
     // optional int32 usePriceMgmtAlgo = 122;
-    {PROTOBUF_FIELD_OFFSET(Order, _impl_.usepricemgmtalgo_), _Internal::kHasBitsOffset + 120, 0,
+    {PROTOBUF_FIELD_OFFSET(Order, _impl_.usepricemgmtalgo_), _Internal::kHasBitsOffset + 121, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // optional int32 duration = 123;
-    {PROTOBUF_FIELD_OFFSET(Order, _impl_.duration_), _Internal::kHasBitsOffset + 121, 0,
+    {PROTOBUF_FIELD_OFFSET(Order, _impl_.duration_), _Internal::kHasBitsOffset + 122, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // optional int32 postToAts = 124;
-    {PROTOBUF_FIELD_OFFSET(Order, _impl_.posttoats_), _Internal::kHasBitsOffset + 122, 0,
+    {PROTOBUF_FIELD_OFFSET(Order, _impl_.posttoats_), _Internal::kHasBitsOffset + 123, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // optional string advancedErrorOverride = 125;
     {PROTOBUF_FIELD_OFFSET(Order, _impl_.advancederroroverride_), _Internal::kHasBitsOffset + 42, 0,
@@ -1960,40 +1960,40 @@ const ::_pbi::TcParseTable<5, 143, 5, 865, 19> Order::_table_ = {
     {PROTOBUF_FIELD_OFFSET(Order, _impl_.manualordertime_), _Internal::kHasBitsOffset + 43, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // optional int32 minTradeQty = 127;
-    {PROTOBUF_FIELD_OFFSET(Order, _impl_.mintradeqty_), _Internal::kHasBitsOffset + 127, 0,
+    {PROTOBUF_FIELD_OFFSET(Order, _impl_.mintradeqty_), _Internal::kHasBitsOffset + 124, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // optional int32 minCompeteSize = 128;
-    {PROTOBUF_FIELD_OFFSET(Order, _impl_.mincompetesize_), _Internal::kHasBitsOffset + 128, 0,
+    {PROTOBUF_FIELD_OFFSET(Order, _impl_.mincompetesize_), _Internal::kHasBitsOffset + 125, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // optional double competeAgainstBestOffset = 129;
-    {PROTOBUF_FIELD_OFFSET(Order, _impl_.competeagainstbestoffset_), _Internal::kHasBitsOffset + 129, 0,
+    {PROTOBUF_FIELD_OFFSET(Order, _impl_.competeagainstbestoffset_), _Internal::kHasBitsOffset + 126, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
     // optional double midOffsetAtWhole = 130;
-    {PROTOBUF_FIELD_OFFSET(Order, _impl_.midoffsetatwhole_), _Internal::kHasBitsOffset + 130, 0,
+    {PROTOBUF_FIELD_OFFSET(Order, _impl_.midoffsetatwhole_), _Internal::kHasBitsOffset + 127, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
     // optional double midOffsetAtHalf = 131;
-    {PROTOBUF_FIELD_OFFSET(Order, _impl_.midoffsetathalf_), _Internal::kHasBitsOffset + 131, 0,
+    {PROTOBUF_FIELD_OFFSET(Order, _impl_.midoffsetathalf_), _Internal::kHasBitsOffset + 128, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
     // optional string customerAccount = 132;
     {PROTOBUF_FIELD_OFFSET(Order, _impl_.customeraccount_), _Internal::kHasBitsOffset + 44, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // optional bool professionalCustomer = 133;
-    {PROTOBUF_FIELD_OFFSET(Order, _impl_.professionalcustomer_), _Internal::kHasBitsOffset + 125, 0,
+    {PROTOBUF_FIELD_OFFSET(Order, _impl_.professionalcustomer_), _Internal::kHasBitsOffset + 130, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // optional string bondAccruedInterest = 134;
     {PROTOBUF_FIELD_OFFSET(Order, _impl_.bondaccruedinterest_), _Internal::kHasBitsOffset + 45, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // optional bool includeOvernight = 135;
-    {PROTOBUF_FIELD_OFFSET(Order, _impl_.includeovernight_), _Internal::kHasBitsOffset + 126, 0,
+    {PROTOBUF_FIELD_OFFSET(Order, _impl_.includeovernight_), _Internal::kHasBitsOffset + 131, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // optional int32 manualOrderIndicator = 136;
-    {PROTOBUF_FIELD_OFFSET(Order, _impl_.manualorderindicator_), _Internal::kHasBitsOffset + 132, 0,
+    {PROTOBUF_FIELD_OFFSET(Order, _impl_.manualorderindicator_), _Internal::kHasBitsOffset + 133, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // optional string submitter = 137;
     {PROTOBUF_FIELD_OFFSET(Order, _impl_.submitter_), _Internal::kHasBitsOffset + 46, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // optional bool deactivate = 138;
-    {PROTOBUF_FIELD_OFFSET(Order, _impl_.deactivate_), _Internal::kHasBitsOffset + 133, 0,
+    {PROTOBUF_FIELD_OFFSET(Order, _impl_.deactivate_), _Internal::kHasBitsOffset + 132, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // optional bool postOnly = 139;
     {PROTOBUF_FIELD_OFFSET(Order, _impl_.postonly_), _Internal::kHasBitsOffset + 134, 0,
@@ -2299,15 +2299,15 @@ PROTOBUF_NOINLINE void Order::Clear() {
         reinterpret_cast<char*>(&_impl_.lmtpriceoffset_)) + sizeof(_impl_.parentpermid_));
   }
   if (cached_has_bits & 0xff000000u) {
-    ::memset(&_impl_.usepricemgmtalgo_, 0, static_cast<::size_t>(
-        reinterpret_cast<char*>(&_impl_.mintradeqty_) -
-        reinterpret_cast<char*>(&_impl_.usepricemgmtalgo_)) + sizeof(_impl_.mintradeqty_));
+    ::memset(&_impl_.routemarketabletobbo_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.midoffsetatwhole_) -
+        reinterpret_cast<char*>(&_impl_.routemarketabletobbo_)) + sizeof(_impl_.midoffsetatwhole_));
   }
   cached_has_bits = _impl_._has_bits_[4];
   if (cached_has_bits & 0x000000ffu) {
-    ::memset(&_impl_.mincompetesize_, 0, static_cast<::size_t>(
+    ::memset(&_impl_.midoffsetathalf_, 0, static_cast<::size_t>(
         reinterpret_cast<char*>(&_impl_.allowpreopen_) -
-        reinterpret_cast<char*>(&_impl_.mincompetesize_)) + sizeof(_impl_.allowpreopen_));
+        reinterpret_cast<char*>(&_impl_.midoffsetathalf_)) + sizeof(_impl_.allowpreopen_));
   }
   if (cached_has_bits & 0x00000700u) {
     ::memset(&_impl_.ignoreopenauction_, 0, static_cast<::size_t>(
@@ -3324,18 +3324,19 @@ PROTOBUF_NOINLINE void Order::Clear() {
             target = stream->WriteStringMaybeAliased(118, _s, target);
           }
 
-          cached_has_bits = this_._impl_._has_bits_[3];
+          cached_has_bits = this_._impl_._has_bits_[4];
           // optional bool imbalanceOnly = 119;
-          if (cached_has_bits & 0x08000000u) {
+          if (cached_has_bits & 0x00000002u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteBoolToArray(
                 119, this_._internal_imbalanceonly(), target);
           }
 
-          // optional bool routeMarketableToBbo = 120;
-          if (cached_has_bits & 0x10000000u) {
+          cached_has_bits = this_._impl_._has_bits_[3];
+          // optional int32 routeMarketableToBbo = 120;
+          if (cached_has_bits & 0x01000000u) {
             target = stream->EnsureSpace(target);
-            target = ::_pbi::WireFormatLite::WriteBoolToArray(
+            target = ::_pbi::WireFormatLite::WriteInt32ToArray(
                 120, this_._internal_routemarketabletobbo(), target);
           }
 
@@ -3347,21 +3348,21 @@ PROTOBUF_NOINLINE void Order::Clear() {
           }
 
           // optional int32 usePriceMgmtAlgo = 122;
-          if (cached_has_bits & 0x01000000u) {
+          if (cached_has_bits & 0x02000000u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteInt32ToArray(
                 122, this_._internal_usepricemgmtalgo(), target);
           }
 
           // optional int32 duration = 123;
-          if (cached_has_bits & 0x02000000u) {
+          if (cached_has_bits & 0x04000000u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteInt32ToArray(
                 123, this_._internal_duration(), target);
           }
 
           // optional int32 postToAts = 124;
-          if (cached_has_bits & 0x04000000u) {
+          if (cached_has_bits & 0x08000000u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteInt32ToArray(
                 124, this_._internal_posttoats(), target);
@@ -3386,36 +3387,36 @@ PROTOBUF_NOINLINE void Order::Clear() {
 
           cached_has_bits = this_._impl_._has_bits_[3];
           // optional int32 minTradeQty = 127;
-          if (cached_has_bits & 0x80000000u) {
+          if (cached_has_bits & 0x10000000u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteInt32ToArray(
                 127, this_._internal_mintradeqty(), target);
           }
 
-          cached_has_bits = this_._impl_._has_bits_[4];
           // optional int32 minCompeteSize = 128;
-          if (cached_has_bits & 0x00000001u) {
+          if (cached_has_bits & 0x20000000u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteInt32ToArray(
                 128, this_._internal_mincompetesize(), target);
           }
 
           // optional double competeAgainstBestOffset = 129;
-          if (cached_has_bits & 0x00000002u) {
+          if (cached_has_bits & 0x40000000u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteDoubleToArray(
                 129, this_._internal_competeagainstbestoffset(), target);
           }
 
           // optional double midOffsetAtWhole = 130;
-          if (cached_has_bits & 0x00000004u) {
+          if (cached_has_bits & 0x80000000u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteDoubleToArray(
                 130, this_._internal_midoffsetatwhole(), target);
           }
 
+          cached_has_bits = this_._impl_._has_bits_[4];
           // optional double midOffsetAtHalf = 131;
-          if (cached_has_bits & 0x00000008u) {
+          if (cached_has_bits & 0x00000001u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteDoubleToArray(
                 131, this_._internal_midoffsetathalf(), target);
@@ -3430,9 +3431,9 @@ PROTOBUF_NOINLINE void Order::Clear() {
             target = stream->WriteStringMaybeAliased(132, _s, target);
           }
 
-          cached_has_bits = this_._impl_._has_bits_[3];
+          cached_has_bits = this_._impl_._has_bits_[4];
           // optional bool professionalCustomer = 133;
-          if (cached_has_bits & 0x20000000u) {
+          if (cached_has_bits & 0x00000004u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteBoolToArray(
                 133, this_._internal_professionalcustomer(), target);
@@ -3447,17 +3448,16 @@ PROTOBUF_NOINLINE void Order::Clear() {
             target = stream->WriteStringMaybeAliased(134, _s, target);
           }
 
-          cached_has_bits = this_._impl_._has_bits_[3];
+          cached_has_bits = this_._impl_._has_bits_[4];
           // optional bool includeOvernight = 135;
-          if (cached_has_bits & 0x40000000u) {
+          if (cached_has_bits & 0x00000008u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteBoolToArray(
                 135, this_._internal_includeovernight(), target);
           }
 
-          cached_has_bits = this_._impl_._has_bits_[4];
           // optional int32 manualOrderIndicator = 136;
-          if (cached_has_bits & 0x00000010u) {
+          if (cached_has_bits & 0x00000020u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteInt32ToArray(
                 136, this_._internal_manualorderindicator(), target);
@@ -3474,7 +3474,7 @@ PROTOBUF_NOINLINE void Order::Clear() {
 
           cached_has_bits = this_._impl_._has_bits_[4];
           // optional bool deactivate = 138;
-          if (cached_has_bits & 0x00000020u) {
+          if (cached_has_bits & 0x00000010u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteBoolToArray(
                 138, this_._internal_deactivate(), target);
@@ -4165,70 +4165,71 @@ PROTOBUF_NOINLINE void Order::Clear() {
             }
           }
           if (cached_has_bits & 0xff000000u) {
-            // optional int32 usePriceMgmtAlgo = 122;
+            // optional int32 routeMarketableToBbo = 120;
             if (cached_has_bits & 0x01000000u) {
+              total_size += 2 + ::_pbi::WireFormatLite::Int32Size(
+                                              this_._internal_routemarketabletobbo());
+            }
+            // optional int32 usePriceMgmtAlgo = 122;
+            if (cached_has_bits & 0x02000000u) {
               total_size += 2 + ::_pbi::WireFormatLite::Int32Size(
                                               this_._internal_usepricemgmtalgo());
             }
             // optional int32 duration = 123;
-            if (cached_has_bits & 0x02000000u) {
+            if (cached_has_bits & 0x04000000u) {
               total_size += 2 + ::_pbi::WireFormatLite::Int32Size(
                                               this_._internal_duration());
             }
             // optional int32 postToAts = 124;
-            if (cached_has_bits & 0x04000000u) {
+            if (cached_has_bits & 0x08000000u) {
               total_size += 2 + ::_pbi::WireFormatLite::Int32Size(
                                               this_._internal_posttoats());
             }
-            // optional bool imbalanceOnly = 119;
-            if (cached_has_bits & 0x08000000u) {
-              total_size += 3;
-            }
-            // optional bool routeMarketableToBbo = 120;
-            if (cached_has_bits & 0x10000000u) {
-              total_size += 3;
-            }
-            // optional bool professionalCustomer = 133;
-            if (cached_has_bits & 0x20000000u) {
-              total_size += 3;
-            }
-            // optional bool includeOvernight = 135;
-            if (cached_has_bits & 0x40000000u) {
-              total_size += 3;
-            }
             // optional int32 minTradeQty = 127;
-            if (cached_has_bits & 0x80000000u) {
+            if (cached_has_bits & 0x10000000u) {
               total_size += 2 + ::_pbi::WireFormatLite::Int32Size(
                                               this_._internal_mintradeqty());
             }
-          }
-          cached_has_bits = this_._impl_._has_bits_[4];
-          if (cached_has_bits & 0x000000ffu) {
             // optional int32 minCompeteSize = 128;
-            if (cached_has_bits & 0x00000001u) {
+            if (cached_has_bits & 0x20000000u) {
               total_size += 2 + ::_pbi::WireFormatLite::Int32Size(
                                               this_._internal_mincompetesize());
             }
             // optional double competeAgainstBestOffset = 129;
-            if (cached_has_bits & 0x00000002u) {
+            if (cached_has_bits & 0x40000000u) {
               total_size += 10;
             }
             // optional double midOffsetAtWhole = 130;
-            if (cached_has_bits & 0x00000004u) {
+            if (cached_has_bits & 0x80000000u) {
               total_size += 10;
             }
+          }
+          cached_has_bits = this_._impl_._has_bits_[4];
+          if (cached_has_bits & 0x000000ffu) {
             // optional double midOffsetAtHalf = 131;
-            if (cached_has_bits & 0x00000008u) {
+            if (cached_has_bits & 0x00000001u) {
               total_size += 10;
             }
-            // optional int32 manualOrderIndicator = 136;
-            if (cached_has_bits & 0x00000010u) {
-              total_size += 2 + ::_pbi::WireFormatLite::Int32Size(
-                                              this_._internal_manualorderindicator());
+            // optional bool imbalanceOnly = 119;
+            if (cached_has_bits & 0x00000002u) {
+              total_size += 3;
+            }
+            // optional bool professionalCustomer = 133;
+            if (cached_has_bits & 0x00000004u) {
+              total_size += 3;
+            }
+            // optional bool includeOvernight = 135;
+            if (cached_has_bits & 0x00000008u) {
+              total_size += 3;
             }
             // optional bool deactivate = 138;
-            if (cached_has_bits & 0x00000020u) {
+            if (cached_has_bits & 0x00000010u) {
               total_size += 3;
+            }
+            // optional int32 manualOrderIndicator = 136;
+            if (cached_has_bits & 0x00000020u) {
+              total_size += 2 + ::_pbi::WireFormatLite::Int32Size(
+                                              this_._internal_manualorderindicator());
             }
             // optional bool postOnly = 139;
             if (cached_has_bits & 0x00000040u) {
@@ -4675,49 +4676,49 @@ void Order::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google::p
   }
   if (cached_has_bits & 0xff000000u) {
     if (cached_has_bits & 0x01000000u) {
-      _this->_impl_.usepricemgmtalgo_ = from._impl_.usepricemgmtalgo_;
-    }
-    if (cached_has_bits & 0x02000000u) {
-      _this->_impl_.duration_ = from._impl_.duration_;
-    }
-    if (cached_has_bits & 0x04000000u) {
-      _this->_impl_.posttoats_ = from._impl_.posttoats_;
-    }
-    if (cached_has_bits & 0x08000000u) {
-      _this->_impl_.imbalanceonly_ = from._impl_.imbalanceonly_;
-    }
-    if (cached_has_bits & 0x10000000u) {
       _this->_impl_.routemarketabletobbo_ = from._impl_.routemarketabletobbo_;
     }
+    if (cached_has_bits & 0x02000000u) {
+      _this->_impl_.usepricemgmtalgo_ = from._impl_.usepricemgmtalgo_;
+    }
+    if (cached_has_bits & 0x04000000u) {
+      _this->_impl_.duration_ = from._impl_.duration_;
+    }
+    if (cached_has_bits & 0x08000000u) {
+      _this->_impl_.posttoats_ = from._impl_.posttoats_;
+    }
+    if (cached_has_bits & 0x10000000u) {
+      _this->_impl_.mintradeqty_ = from._impl_.mintradeqty_;
+    }
     if (cached_has_bits & 0x20000000u) {
-      _this->_impl_.professionalcustomer_ = from._impl_.professionalcustomer_;
+      _this->_impl_.mincompetesize_ = from._impl_.mincompetesize_;
     }
     if (cached_has_bits & 0x40000000u) {
-      _this->_impl_.includeovernight_ = from._impl_.includeovernight_;
+      _this->_impl_.competeagainstbestoffset_ = from._impl_.competeagainstbestoffset_;
     }
     if (cached_has_bits & 0x80000000u) {
-      _this->_impl_.mintradeqty_ = from._impl_.mintradeqty_;
+      _this->_impl_.midoffsetatwhole_ = from._impl_.midoffsetatwhole_;
     }
   }
   cached_has_bits = from._impl_._has_bits_[4];
   if (cached_has_bits & 0x000000ffu) {
     if (cached_has_bits & 0x00000001u) {
-      _this->_impl_.mincompetesize_ = from._impl_.mincompetesize_;
-    }
-    if (cached_has_bits & 0x00000002u) {
-      _this->_impl_.competeagainstbestoffset_ = from._impl_.competeagainstbestoffset_;
-    }
-    if (cached_has_bits & 0x00000004u) {
-      _this->_impl_.midoffsetatwhole_ = from._impl_.midoffsetatwhole_;
-    }
-    if (cached_has_bits & 0x00000008u) {
       _this->_impl_.midoffsetathalf_ = from._impl_.midoffsetathalf_;
     }
+    if (cached_has_bits & 0x00000002u) {
+      _this->_impl_.imbalanceonly_ = from._impl_.imbalanceonly_;
+    }
+    if (cached_has_bits & 0x00000004u) {
+      _this->_impl_.professionalcustomer_ = from._impl_.professionalcustomer_;
+    }
+    if (cached_has_bits & 0x00000008u) {
+      _this->_impl_.includeovernight_ = from._impl_.includeovernight_;
+    }
     if (cached_has_bits & 0x00000010u) {
-      _this->_impl_.manualorderindicator_ = from._impl_.manualorderindicator_;
+      _this->_impl_.deactivate_ = from._impl_.deactivate_;
     }
     if (cached_has_bits & 0x00000020u) {
-      _this->_impl_.deactivate_ = from._impl_.deactivate_;
+      _this->_impl_.manualorderindicator_ = from._impl_.manualorderindicator_;
     }
     if (cached_has_bits & 0x00000040u) {
       _this->_impl_.postonly_ = from._impl_.postonly_;

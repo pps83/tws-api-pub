@@ -423,20 +423,20 @@ class Order PROTOBUF_FINAL :
     kAutoCancelParentFieldNumber = 117,
     kRefFuturesConIdFieldNumber = 116,
     kParentPermIdFieldNumber = 121,
+    kRouteMarketableToBboFieldNumber = 120,
     kUsePriceMgmtAlgoFieldNumber = 122,
     kDurationFieldNumber = 123,
     kPostToAtsFieldNumber = 124,
-    kImbalanceOnlyFieldNumber = 119,
-    kRouteMarketableToBboFieldNumber = 120,
-    kProfessionalCustomerFieldNumber = 133,
-    kIncludeOvernightFieldNumber = 135,
     kMinTradeQtyFieldNumber = 127,
     kMinCompeteSizeFieldNumber = 128,
     kCompeteAgainstBestOffsetFieldNumber = 129,
     kMidOffsetAtWholeFieldNumber = 130,
     kMidOffsetAtHalfFieldNumber = 131,
-    kManualOrderIndicatorFieldNumber = 136,
+    kImbalanceOnlyFieldNumber = 119,
+    kProfessionalCustomerFieldNumber = 133,
+    kIncludeOvernightFieldNumber = 135,
     kDeactivateFieldNumber = 138,
+    kManualOrderIndicatorFieldNumber = 136,
     kPostOnlyFieldNumber = 139,
     kAllowPreOpenFieldNumber = 140,
     kIgnoreOpenAuctionFieldNumber = 141,
@@ -2829,6 +2829,19 @@ class Order PROTOBUF_FINAL :
   void _internal_set_parentpermid(::PROTOBUF_NAMESPACE_ID::int64 value);
   public:
 
+  // int32 routeMarketableToBbo = 120;
+  bool has_routemarketabletobbo() const;
+  private:
+  bool _internal_has_routemarketabletobbo() const;
+  public:
+  void clear_routemarketabletobbo();
+  ::PROTOBUF_NAMESPACE_ID::int32 routemarketabletobbo() const;
+  void set_routemarketabletobbo(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_routemarketabletobbo() const;
+  void _internal_set_routemarketabletobbo(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
   // int32 usePriceMgmtAlgo = 122;
   bool has_usepricemgmtalgo() const;
   private:
@@ -2866,58 +2879,6 @@ class Order PROTOBUF_FINAL :
   private:
   ::PROTOBUF_NAMESPACE_ID::int32 _internal_posttoats() const;
   void _internal_set_posttoats(::PROTOBUF_NAMESPACE_ID::int32 value);
-  public:
-
-  // bool imbalanceOnly = 119;
-  bool has_imbalanceonly() const;
-  private:
-  bool _internal_has_imbalanceonly() const;
-  public:
-  void clear_imbalanceonly();
-  bool imbalanceonly() const;
-  void set_imbalanceonly(bool value);
-  private:
-  bool _internal_imbalanceonly() const;
-  void _internal_set_imbalanceonly(bool value);
-  public:
-
-  // bool routeMarketableToBbo = 120;
-  bool has_routemarketabletobbo() const;
-  private:
-  bool _internal_has_routemarketabletobbo() const;
-  public:
-  void clear_routemarketabletobbo();
-  bool routemarketabletobbo() const;
-  void set_routemarketabletobbo(bool value);
-  private:
-  bool _internal_routemarketabletobbo() const;
-  void _internal_set_routemarketabletobbo(bool value);
-  public:
-
-  // bool professionalCustomer = 133;
-  bool has_professionalcustomer() const;
-  private:
-  bool _internal_has_professionalcustomer() const;
-  public:
-  void clear_professionalcustomer();
-  bool professionalcustomer() const;
-  void set_professionalcustomer(bool value);
-  private:
-  bool _internal_professionalcustomer() const;
-  void _internal_set_professionalcustomer(bool value);
-  public:
-
-  // bool includeOvernight = 135;
-  bool has_includeovernight() const;
-  private:
-  bool _internal_has_includeovernight() const;
-  public:
-  void clear_includeovernight();
-  bool includeovernight() const;
-  void set_includeovernight(bool value);
-  private:
-  bool _internal_includeovernight() const;
-  void _internal_set_includeovernight(bool value);
   public:
 
   // int32 minTradeQty = 127;
@@ -2985,17 +2946,43 @@ class Order PROTOBUF_FINAL :
   void _internal_set_midoffsetathalf(double value);
   public:
 
-  // int32 manualOrderIndicator = 136;
-  bool has_manualorderindicator() const;
+  // bool imbalanceOnly = 119;
+  bool has_imbalanceonly() const;
   private:
-  bool _internal_has_manualorderindicator() const;
+  bool _internal_has_imbalanceonly() const;
   public:
-  void clear_manualorderindicator();
-  ::PROTOBUF_NAMESPACE_ID::int32 manualorderindicator() const;
-  void set_manualorderindicator(::PROTOBUF_NAMESPACE_ID::int32 value);
+  void clear_imbalanceonly();
+  bool imbalanceonly() const;
+  void set_imbalanceonly(bool value);
   private:
-  ::PROTOBUF_NAMESPACE_ID::int32 _internal_manualorderindicator() const;
-  void _internal_set_manualorderindicator(::PROTOBUF_NAMESPACE_ID::int32 value);
+  bool _internal_imbalanceonly() const;
+  void _internal_set_imbalanceonly(bool value);
+  public:
+
+  // bool professionalCustomer = 133;
+  bool has_professionalcustomer() const;
+  private:
+  bool _internal_has_professionalcustomer() const;
+  public:
+  void clear_professionalcustomer();
+  bool professionalcustomer() const;
+  void set_professionalcustomer(bool value);
+  private:
+  bool _internal_professionalcustomer() const;
+  void _internal_set_professionalcustomer(bool value);
+  public:
+
+  // bool includeOvernight = 135;
+  bool has_includeovernight() const;
+  private:
+  bool _internal_has_includeovernight() const;
+  public:
+  void clear_includeovernight();
+  bool includeovernight() const;
+  void set_includeovernight(bool value);
+  private:
+  bool _internal_includeovernight() const;
+  void _internal_set_includeovernight(bool value);
   public:
 
   // bool deactivate = 138;
@@ -3009,6 +2996,19 @@ class Order PROTOBUF_FINAL :
   private:
   bool _internal_deactivate() const;
   void _internal_set_deactivate(bool value);
+  public:
+
+  // int32 manualOrderIndicator = 136;
+  bool has_manualorderindicator() const;
+  private:
+  bool _internal_has_manualorderindicator() const;
+  public:
+  void clear_manualorderindicator();
+  ::PROTOBUF_NAMESPACE_ID::int32 manualorderindicator() const;
+  void set_manualorderindicator(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_manualorderindicator() const;
+  void _internal_set_manualorderindicator(::PROTOBUF_NAMESPACE_ID::int32 value);
   public:
 
   // bool postOnly = 139;
@@ -3224,20 +3224,20 @@ class Order PROTOBUF_FINAL :
   bool autocancelparent_;
   ::PROTOBUF_NAMESPACE_ID::int32 reffuturesconid_;
   ::PROTOBUF_NAMESPACE_ID::int64 parentpermid_;
+  ::PROTOBUF_NAMESPACE_ID::int32 routemarketabletobbo_;
   ::PROTOBUF_NAMESPACE_ID::int32 usepricemgmtalgo_;
   ::PROTOBUF_NAMESPACE_ID::int32 duration_;
   ::PROTOBUF_NAMESPACE_ID::int32 posttoats_;
-  bool imbalanceonly_;
-  bool routemarketabletobbo_;
-  bool professionalcustomer_;
-  bool includeovernight_;
   ::PROTOBUF_NAMESPACE_ID::int32 mintradeqty_;
   ::PROTOBUF_NAMESPACE_ID::int32 mincompetesize_;
   double competeagainstbestoffset_;
   double midoffsetatwhole_;
   double midoffsetathalf_;
-  ::PROTOBUF_NAMESPACE_ID::int32 manualorderindicator_;
+  bool imbalanceonly_;
+  bool professionalcustomer_;
+  bool includeovernight_;
   bool deactivate_;
+  ::PROTOBUF_NAMESPACE_ID::int32 manualorderindicator_;
   bool postonly_;
   bool allowpreopen_;
   bool ignoreopenauction_;
@@ -9358,7 +9358,7 @@ inline void Order::unsafe_arena_set_allocated_shareholder(
 
 // bool imbalanceOnly = 119;
 inline bool Order::_internal_has_imbalanceonly() const {
-  bool value = (_has_bits_[3] & 0x08000000u) != 0;
+  bool value = (_has_bits_[4] & 0x00000002u) != 0;
   return value;
 }
 inline bool Order::has_imbalanceonly() const {
@@ -9366,7 +9366,7 @@ inline bool Order::has_imbalanceonly() const {
 }
 inline void Order::clear_imbalanceonly() {
   imbalanceonly_ = false;
-  _has_bits_[3] &= ~0x08000000u;
+  _has_bits_[4] &= ~0x00000002u;
 }
 inline bool Order::_internal_imbalanceonly() const {
   return imbalanceonly_;
@@ -9376,7 +9376,7 @@ inline bool Order::imbalanceonly() const {
   return _internal_imbalanceonly();
 }
 inline void Order::_internal_set_imbalanceonly(bool value) {
-  _has_bits_[3] |= 0x08000000u;
+  _has_bits_[4] |= 0x00000002u;
   imbalanceonly_ = value;
 }
 inline void Order::set_imbalanceonly(bool value) {
@@ -9384,30 +9384,30 @@ inline void Order::set_imbalanceonly(bool value) {
   // @@protoc_insertion_point(field_set:protobuf.Order.imbalanceOnly)
 }
 
-// bool routeMarketableToBbo = 120;
+// int32 routeMarketableToBbo = 120;
 inline bool Order::_internal_has_routemarketabletobbo() const {
-  bool value = (_has_bits_[3] & 0x10000000u) != 0;
+  bool value = (_has_bits_[3] & 0x01000000u) != 0;
   return value;
 }
 inline bool Order::has_routemarketabletobbo() const {
   return _internal_has_routemarketabletobbo();
 }
 inline void Order::clear_routemarketabletobbo() {
-  routemarketabletobbo_ = false;
-  _has_bits_[3] &= ~0x10000000u;
+  routemarketabletobbo_ = 0;
+  _has_bits_[3] &= ~0x01000000u;
 }
-inline bool Order::_internal_routemarketabletobbo() const {
+inline ::PROTOBUF_NAMESPACE_ID::int32 Order::_internal_routemarketabletobbo() const {
   return routemarketabletobbo_;
 }
-inline bool Order::routemarketabletobbo() const {
+inline ::PROTOBUF_NAMESPACE_ID::int32 Order::routemarketabletobbo() const {
   // @@protoc_insertion_point(field_get:protobuf.Order.routeMarketableToBbo)
   return _internal_routemarketabletobbo();
 }
-inline void Order::_internal_set_routemarketabletobbo(bool value) {
-  _has_bits_[3] |= 0x10000000u;
+inline void Order::_internal_set_routemarketabletobbo(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _has_bits_[3] |= 0x01000000u;
   routemarketabletobbo_ = value;
 }
-inline void Order::set_routemarketabletobbo(bool value) {
+inline void Order::set_routemarketabletobbo(::PROTOBUF_NAMESPACE_ID::int32 value) {
   _internal_set_routemarketabletobbo(value);
   // @@protoc_insertion_point(field_set:protobuf.Order.routeMarketableToBbo)
 }
@@ -9442,7 +9442,7 @@ inline void Order::set_parentpermid(::PROTOBUF_NAMESPACE_ID::int64 value) {
 
 // int32 usePriceMgmtAlgo = 122;
 inline bool Order::_internal_has_usepricemgmtalgo() const {
-  bool value = (_has_bits_[3] & 0x01000000u) != 0;
+  bool value = (_has_bits_[3] & 0x02000000u) != 0;
   return value;
 }
 inline bool Order::has_usepricemgmtalgo() const {
@@ -9450,7 +9450,7 @@ inline bool Order::has_usepricemgmtalgo() const {
 }
 inline void Order::clear_usepricemgmtalgo() {
   usepricemgmtalgo_ = 0;
-  _has_bits_[3] &= ~0x01000000u;
+  _has_bits_[3] &= ~0x02000000u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::int32 Order::_internal_usepricemgmtalgo() const {
   return usepricemgmtalgo_;
@@ -9460,7 +9460,7 @@ inline ::PROTOBUF_NAMESPACE_ID::int32 Order::usepricemgmtalgo() const {
   return _internal_usepricemgmtalgo();
 }
 inline void Order::_internal_set_usepricemgmtalgo(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _has_bits_[3] |= 0x01000000u;
+  _has_bits_[3] |= 0x02000000u;
   usepricemgmtalgo_ = value;
 }
 inline void Order::set_usepricemgmtalgo(::PROTOBUF_NAMESPACE_ID::int32 value) {
@@ -9470,7 +9470,7 @@ inline void Order::set_usepricemgmtalgo(::PROTOBUF_NAMESPACE_ID::int32 value) {
 
 // int32 duration = 123;
 inline bool Order::_internal_has_duration() const {
-  bool value = (_has_bits_[3] & 0x02000000u) != 0;
+  bool value = (_has_bits_[3] & 0x04000000u) != 0;
   return value;
 }
 inline bool Order::has_duration() const {
@@ -9478,7 +9478,7 @@ inline bool Order::has_duration() const {
 }
 inline void Order::clear_duration() {
   duration_ = 0;
-  _has_bits_[3] &= ~0x02000000u;
+  _has_bits_[3] &= ~0x04000000u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::int32 Order::_internal_duration() const {
   return duration_;
@@ -9488,7 +9488,7 @@ inline ::PROTOBUF_NAMESPACE_ID::int32 Order::duration() const {
   return _internal_duration();
 }
 inline void Order::_internal_set_duration(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _has_bits_[3] |= 0x02000000u;
+  _has_bits_[3] |= 0x04000000u;
   duration_ = value;
 }
 inline void Order::set_duration(::PROTOBUF_NAMESPACE_ID::int32 value) {
@@ -9498,7 +9498,7 @@ inline void Order::set_duration(::PROTOBUF_NAMESPACE_ID::int32 value) {
 
 // int32 postToAts = 124;
 inline bool Order::_internal_has_posttoats() const {
-  bool value = (_has_bits_[3] & 0x04000000u) != 0;
+  bool value = (_has_bits_[3] & 0x08000000u) != 0;
   return value;
 }
 inline bool Order::has_posttoats() const {
@@ -9506,7 +9506,7 @@ inline bool Order::has_posttoats() const {
 }
 inline void Order::clear_posttoats() {
   posttoats_ = 0;
-  _has_bits_[3] &= ~0x04000000u;
+  _has_bits_[3] &= ~0x08000000u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::int32 Order::_internal_posttoats() const {
   return posttoats_;
@@ -9516,7 +9516,7 @@ inline ::PROTOBUF_NAMESPACE_ID::int32 Order::posttoats() const {
   return _internal_posttoats();
 }
 inline void Order::_internal_set_posttoats(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _has_bits_[3] |= 0x04000000u;
+  _has_bits_[3] |= 0x08000000u;
   posttoats_ = value;
 }
 inline void Order::set_posttoats(::PROTOBUF_NAMESPACE_ID::int32 value) {
@@ -9712,7 +9712,7 @@ inline void Order::unsafe_arena_set_allocated_manualordertime(
 
 // int32 minTradeQty = 127;
 inline bool Order::_internal_has_mintradeqty() const {
-  bool value = (_has_bits_[3] & 0x80000000u) != 0;
+  bool value = (_has_bits_[3] & 0x10000000u) != 0;
   return value;
 }
 inline bool Order::has_mintradeqty() const {
@@ -9720,7 +9720,7 @@ inline bool Order::has_mintradeqty() const {
 }
 inline void Order::clear_mintradeqty() {
   mintradeqty_ = 0;
-  _has_bits_[3] &= ~0x80000000u;
+  _has_bits_[3] &= ~0x10000000u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::int32 Order::_internal_mintradeqty() const {
   return mintradeqty_;
@@ -9730,7 +9730,7 @@ inline ::PROTOBUF_NAMESPACE_ID::int32 Order::mintradeqty() const {
   return _internal_mintradeqty();
 }
 inline void Order::_internal_set_mintradeqty(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _has_bits_[3] |= 0x80000000u;
+  _has_bits_[3] |= 0x10000000u;
   mintradeqty_ = value;
 }
 inline void Order::set_mintradeqty(::PROTOBUF_NAMESPACE_ID::int32 value) {
@@ -9740,7 +9740,7 @@ inline void Order::set_mintradeqty(::PROTOBUF_NAMESPACE_ID::int32 value) {
 
 // int32 minCompeteSize = 128;
 inline bool Order::_internal_has_mincompetesize() const {
-  bool value = (_has_bits_[4] & 0x00000001u) != 0;
+  bool value = (_has_bits_[3] & 0x20000000u) != 0;
   return value;
 }
 inline bool Order::has_mincompetesize() const {
@@ -9748,7 +9748,7 @@ inline bool Order::has_mincompetesize() const {
 }
 inline void Order::clear_mincompetesize() {
   mincompetesize_ = 0;
-  _has_bits_[4] &= ~0x00000001u;
+  _has_bits_[3] &= ~0x20000000u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::int32 Order::_internal_mincompetesize() const {
   return mincompetesize_;
@@ -9758,7 +9758,7 @@ inline ::PROTOBUF_NAMESPACE_ID::int32 Order::mincompetesize() const {
   return _internal_mincompetesize();
 }
 inline void Order::_internal_set_mincompetesize(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _has_bits_[4] |= 0x00000001u;
+  _has_bits_[3] |= 0x20000000u;
   mincompetesize_ = value;
 }
 inline void Order::set_mincompetesize(::PROTOBUF_NAMESPACE_ID::int32 value) {
@@ -9768,7 +9768,7 @@ inline void Order::set_mincompetesize(::PROTOBUF_NAMESPACE_ID::int32 value) {
 
 // double competeAgainstBestOffset = 129;
 inline bool Order::_internal_has_competeagainstbestoffset() const {
-  bool value = (_has_bits_[4] & 0x00000002u) != 0;
+  bool value = (_has_bits_[3] & 0x40000000u) != 0;
   return value;
 }
 inline bool Order::has_competeagainstbestoffset() const {
@@ -9776,7 +9776,7 @@ inline bool Order::has_competeagainstbestoffset() const {
 }
 inline void Order::clear_competeagainstbestoffset() {
   competeagainstbestoffset_ = 0;
-  _has_bits_[4] &= ~0x00000002u;
+  _has_bits_[3] &= ~0x40000000u;
 }
 inline double Order::_internal_competeagainstbestoffset() const {
   return competeagainstbestoffset_;
@@ -9786,7 +9786,7 @@ inline double Order::competeagainstbestoffset() const {
   return _internal_competeagainstbestoffset();
 }
 inline void Order::_internal_set_competeagainstbestoffset(double value) {
-  _has_bits_[4] |= 0x00000002u;
+  _has_bits_[3] |= 0x40000000u;
   competeagainstbestoffset_ = value;
 }
 inline void Order::set_competeagainstbestoffset(double value) {
@@ -9796,7 +9796,7 @@ inline void Order::set_competeagainstbestoffset(double value) {
 
 // double midOffsetAtWhole = 130;
 inline bool Order::_internal_has_midoffsetatwhole() const {
-  bool value = (_has_bits_[4] & 0x00000004u) != 0;
+  bool value = (_has_bits_[3] & 0x80000000u) != 0;
   return value;
 }
 inline bool Order::has_midoffsetatwhole() const {
@@ -9804,7 +9804,7 @@ inline bool Order::has_midoffsetatwhole() const {
 }
 inline void Order::clear_midoffsetatwhole() {
   midoffsetatwhole_ = 0;
-  _has_bits_[4] &= ~0x00000004u;
+  _has_bits_[3] &= ~0x80000000u;
 }
 inline double Order::_internal_midoffsetatwhole() const {
   return midoffsetatwhole_;
@@ -9814,7 +9814,7 @@ inline double Order::midoffsetatwhole() const {
   return _internal_midoffsetatwhole();
 }
 inline void Order::_internal_set_midoffsetatwhole(double value) {
-  _has_bits_[4] |= 0x00000004u;
+  _has_bits_[3] |= 0x80000000u;
   midoffsetatwhole_ = value;
 }
 inline void Order::set_midoffsetatwhole(double value) {
@@ -9824,7 +9824,7 @@ inline void Order::set_midoffsetatwhole(double value) {
 
 // double midOffsetAtHalf = 131;
 inline bool Order::_internal_has_midoffsetathalf() const {
-  bool value = (_has_bits_[4] & 0x00000008u) != 0;
+  bool value = (_has_bits_[4] & 0x00000001u) != 0;
   return value;
 }
 inline bool Order::has_midoffsetathalf() const {
@@ -9832,7 +9832,7 @@ inline bool Order::has_midoffsetathalf() const {
 }
 inline void Order::clear_midoffsetathalf() {
   midoffsetathalf_ = 0;
-  _has_bits_[4] &= ~0x00000008u;
+  _has_bits_[4] &= ~0x00000001u;
 }
 inline double Order::_internal_midoffsetathalf() const {
   return midoffsetathalf_;
@@ -9842,7 +9842,7 @@ inline double Order::midoffsetathalf() const {
   return _internal_midoffsetathalf();
 }
 inline void Order::_internal_set_midoffsetathalf(double value) {
-  _has_bits_[4] |= 0x00000008u;
+  _has_bits_[4] |= 0x00000001u;
   midoffsetathalf_ = value;
 }
 inline void Order::set_midoffsetathalf(double value) {
@@ -9945,7 +9945,7 @@ inline void Order::unsafe_arena_set_allocated_customeraccount(
 
 // bool professionalCustomer = 133;
 inline bool Order::_internal_has_professionalcustomer() const {
-  bool value = (_has_bits_[3] & 0x20000000u) != 0;
+  bool value = (_has_bits_[4] & 0x00000004u) != 0;
   return value;
 }
 inline bool Order::has_professionalcustomer() const {
@@ -9953,7 +9953,7 @@ inline bool Order::has_professionalcustomer() const {
 }
 inline void Order::clear_professionalcustomer() {
   professionalcustomer_ = false;
-  _has_bits_[3] &= ~0x20000000u;
+  _has_bits_[4] &= ~0x00000004u;
 }
 inline bool Order::_internal_professionalcustomer() const {
   return professionalcustomer_;
@@ -9963,7 +9963,7 @@ inline bool Order::professionalcustomer() const {
   return _internal_professionalcustomer();
 }
 inline void Order::_internal_set_professionalcustomer(bool value) {
-  _has_bits_[3] |= 0x20000000u;
+  _has_bits_[4] |= 0x00000004u;
   professionalcustomer_ = value;
 }
 inline void Order::set_professionalcustomer(bool value) {
@@ -10066,7 +10066,7 @@ inline void Order::unsafe_arena_set_allocated_bondaccruedinterest(
 
 // bool includeOvernight = 135;
 inline bool Order::_internal_has_includeovernight() const {
-  bool value = (_has_bits_[3] & 0x40000000u) != 0;
+  bool value = (_has_bits_[4] & 0x00000008u) != 0;
   return value;
 }
 inline bool Order::has_includeovernight() const {
@@ -10074,7 +10074,7 @@ inline bool Order::has_includeovernight() const {
 }
 inline void Order::clear_includeovernight() {
   includeovernight_ = false;
-  _has_bits_[3] &= ~0x40000000u;
+  _has_bits_[4] &= ~0x00000008u;
 }
 inline bool Order::_internal_includeovernight() const {
   return includeovernight_;
@@ -10084,7 +10084,7 @@ inline bool Order::includeovernight() const {
   return _internal_includeovernight();
 }
 inline void Order::_internal_set_includeovernight(bool value) {
-  _has_bits_[3] |= 0x40000000u;
+  _has_bits_[4] |= 0x00000008u;
   includeovernight_ = value;
 }
 inline void Order::set_includeovernight(bool value) {
@@ -10094,7 +10094,7 @@ inline void Order::set_includeovernight(bool value) {
 
 // int32 manualOrderIndicator = 136;
 inline bool Order::_internal_has_manualorderindicator() const {
-  bool value = (_has_bits_[4] & 0x00000010u) != 0;
+  bool value = (_has_bits_[4] & 0x00000020u) != 0;
   return value;
 }
 inline bool Order::has_manualorderindicator() const {
@@ -10102,7 +10102,7 @@ inline bool Order::has_manualorderindicator() const {
 }
 inline void Order::clear_manualorderindicator() {
   manualorderindicator_ = 0;
-  _has_bits_[4] &= ~0x00000010u;
+  _has_bits_[4] &= ~0x00000020u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::int32 Order::_internal_manualorderindicator() const {
   return manualorderindicator_;
@@ -10112,7 +10112,7 @@ inline ::PROTOBUF_NAMESPACE_ID::int32 Order::manualorderindicator() const {
   return _internal_manualorderindicator();
 }
 inline void Order::_internal_set_manualorderindicator(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _has_bits_[4] |= 0x00000010u;
+  _has_bits_[4] |= 0x00000020u;
   manualorderindicator_ = value;
 }
 inline void Order::set_manualorderindicator(::PROTOBUF_NAMESPACE_ID::int32 value) {
@@ -10215,7 +10215,7 @@ inline void Order::unsafe_arena_set_allocated_submitter(
 
 // bool deactivate = 138;
 inline bool Order::_internal_has_deactivate() const {
-  bool value = (_has_bits_[4] & 0x00000020u) != 0;
+  bool value = (_has_bits_[4] & 0x00000010u) != 0;
   return value;
 }
 inline bool Order::has_deactivate() const {
@@ -10223,7 +10223,7 @@ inline bool Order::has_deactivate() const {
 }
 inline void Order::clear_deactivate() {
   deactivate_ = false;
-  _has_bits_[4] &= ~0x00000020u;
+  _has_bits_[4] &= ~0x00000010u;
 }
 inline bool Order::_internal_deactivate() const {
   return deactivate_;
@@ -10233,7 +10233,7 @@ inline bool Order::deactivate() const {
   return _internal_deactivate();
 }
 inline void Order::_internal_set_deactivate(bool value) {
-  _has_bits_[4] |= 0x00000020u;
+  _has_bits_[4] |= 0x00000010u;
   deactivate_ = value;
 }
 inline void Order::set_deactivate(bool value) {

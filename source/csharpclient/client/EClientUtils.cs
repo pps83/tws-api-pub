@@ -207,6 +207,7 @@ namespace IBApi
             if (order.Deactivate) orderProto.Deactivate = order.Deactivate;
             if (order.SeekPriceImprovement.HasValue) orderProto.SeekPriceImprovement = order.SeekPriceImprovement.Value ? 1 : 0;
             if (Util.IsValidValue(order.WhatIfType)) orderProto.WhatIfType = order.WhatIfType;
+            if (order.RouteMarketableToBbo.HasValue) orderProto.RouteMarketableToBbo = order.RouteMarketableToBbo.Value ? 1 : 0;
 
             return orderProto;
         }

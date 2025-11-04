@@ -327,7 +327,7 @@ namespace TWSLib
         bool imbalanceOnly { get; set; }
 
         [DispId(182)]
-        bool routeMarketableToBbo { get; set; }
+        int routeMarketableToBbo { get; set; }
 
         [DispId(183)]
         int parentPermId { get; set; }

@@ -258,7 +258,7 @@ Order EDecoderUtils::decodeOrder(int orderId, const protobuf::Contract& contract
     if (orderProto.has_filledquantity()) order.filledQuantity = DecimalFunctions::stringToDecimal(orderProto.filledquantity());
     if (orderProto.has_reffuturesconid()) order.refFuturesConId = orderProto.reffuturesconid();
     if (orderProto.has_shareholder()) order.shareholder = orderProto.shareholder();
-    if (orderProto.has_routemarketabletobbo()) order.routeMarketableToBbo = orderProto.routemarketabletobbo();
+    if (orderProto.has_routemarketabletobbo()) order.routeMarketableToBbo = orderProto.routemarketabletobbo() != 0 ? ThreeStateBoolean::STATE_YES : ThreeStateBoolean::STATE_NO;
     if (orderProto.has_parentpermid()) order.parentPermId = orderProto.parentpermid();
     if (orderProto.has_postonly()) order.postOnly = orderProto.postonly();
     if (orderProto.has_allowpreopen()) order.allowPreOpen = orderProto.allowpreopen();

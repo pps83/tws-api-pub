@@ -729,7 +729,7 @@ namespace IBApi
         /**
          * @brief Routes market order to Best Bid Offer.
          */
-        public bool RouteMarketableToBbo { get; set; }
+        public bool? RouteMarketableToBbo { get; set; }
 
         /**
          * @brief Parent order Id.
@@ -902,7 +902,7 @@ namespace IBApi
             AutoCancelParent = false;
             Shareholder = EMPTY_STR;
             ImbalanceOnly = false;
-            RouteMarketableToBbo = false;
+            RouteMarketableToBbo = null;
             ParentPermId = long.MaxValue;
             UsePriceMgmtAlgo = null;
             Duration = int.MaxValue;

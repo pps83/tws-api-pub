@@ -212,7 +212,7 @@ class Order(Object):
         self.autoCancelParent = False
         self.shareholder = ""
         self.imbalanceOnly = False
-        self.routeMarketableToBbo = False
+        self.routeMarketableToBbo = None
         self.parentPermId = 0
 
         self.usePriceMgmtAlgo = None

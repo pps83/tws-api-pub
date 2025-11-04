@@ -1917,15 +1917,15 @@ java.lang.String defaultValue);
     boolean getImbalanceOnly();
 
     /**
-     * <code>optional bool routeMarketableToBbo = 120;</code>
+     * <code>optional int32 routeMarketableToBbo = 120;</code>
      * @return Whether the routeMarketableToBbo field is set.
      */
     boolean hasRouteMarketableToBbo();
     /**
-     * <code>optional bool routeMarketableToBbo = 120;</code>
+     * <code>optional int32 routeMarketableToBbo = 120;</code>
      * @return The routeMarketableToBbo.
      */
-    boolean getRouteMarketableToBbo();
+    int getRouteMarketableToBbo();
 
     /**
      * <code>optional int64 parentPermId = 121;</code>
@@ -6195,9 +6195,9 @@ java.lang.String defaultValue) {
     }
 
     public static final int ROUTEMARKETABLETOBBO_FIELD_NUMBER = 120;
-    private boolean routeMarketableToBbo_ = false;
+    private int routeMarketableToBbo_ = 0;
     /**
-     * <code>optional bool routeMarketableToBbo = 120;</code>
+     * <code>optional int32 routeMarketableToBbo = 120;</code>
      * @return Whether the routeMarketableToBbo field is set.
      */
     @java.lang.Override
@@ -6205,11 +6205,11 @@ java.lang.String defaultValue) {
       return ((bitField3_ & 0x00080000) != 0);
     }
     /**
-     * <code>optional bool routeMarketableToBbo = 120;</code>
+     * <code>optional int32 routeMarketableToBbo = 120;</code>
      * @return The routeMarketableToBbo.
      */
     @java.lang.Override
-    public boolean getRouteMarketableToBbo() {
+    public int getRouteMarketableToBbo() {
       return routeMarketableToBbo_;
     }
 
@@ -7171,7 +7171,7 @@ java.lang.String defaultValue) {
         output.writeBool(119, imbalanceOnly_);
       }
       if (((bitField3_ & 0x00080000) != 0)) {
-        output.writeBool(120, routeMarketableToBbo_);
+        output.writeInt32(120, routeMarketableToBbo_);
       }
       if (((bitField3_ & 0x00100000) != 0)) {
         output.writeInt64(121, parentPermId_);
@@ -7705,7 +7705,7 @@ java.lang.String defaultValue) {
       }
       if (((bitField3_ & 0x00080000) != 0)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBoolSize(120, routeMarketableToBbo_);
+          .computeInt32Size(120, routeMarketableToBbo_);
       }
       if (((bitField3_ & 0x00100000) != 0)) {
         size += com.google.protobuf.CodedOutputStream
@@ -9078,8 +9078,7 @@ java.lang.String defaultValue) {
       }
       if (hasRouteMarketableToBbo()) {
         hash = (37 * hash) + ROUTEMARKETABLETOBBO_FIELD_NUMBER;
-        hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
-            getRouteMarketableToBbo());
+        hash = (53 * hash) + getRouteMarketableToBbo();
       }
       if (hasParentPermId()) {
         hash = (37 * hash) + PARENTPERMID_FIELD_NUMBER;
@@ -9484,7 +9483,7 @@ java.lang.String defaultValue) {
         autoCancelParent_ = false;
         shareholder_ = "";
         imbalanceOnly_ = false;
-        routeMarketableToBbo_ = false;
+        routeMarketableToBbo_ = 0;
         parentPermId_ = 0L;
         usePriceMgmtAlgo_ = 0;
         duration_ = 0;
@@ -11364,7 +11363,7 @@ java.lang.String defaultValue) {
                 break;
               } // case 952
               case 960: {
-                routeMarketableToBbo_ = input.readBool();
+                routeMarketableToBbo_ = input.readInt32();
                 bitField3_ |= 0x00800000;
                 break;
               } // case 960
@@ -18900,9 +18899,9 @@ java.lang.String defaultValue) {
         return this;
       }
 
-      private boolean routeMarketableToBbo_ ;
+      private int routeMarketableToBbo_ ;
       /**
-       * <code>optional bool routeMarketableToBbo = 120;</code>
+       * <code>optional int32 routeMarketableToBbo = 120;</code>
        * @return Whether the routeMarketableToBbo field is set.
        */
       @java.lang.Override
@@ -18910,19 +18909,19 @@ java.lang.String defaultValue) {
         return ((bitField3_ & 0x00800000) != 0);
       }
       /**
-       * <code>optional bool routeMarketableToBbo = 120;</code>
+       * <code>optional int32 routeMarketableToBbo = 120;</code>
        * @return The routeMarketableToBbo.
        */
       @java.lang.Override
-      public boolean getRouteMarketableToBbo() {
+      public int getRouteMarketableToBbo() {
         return routeMarketableToBbo_;
       }
       /**
-       * <code>optional bool routeMarketableToBbo = 120;</code>
+       * <code>optional int32 routeMarketableToBbo = 120;</code>
        * @param value The routeMarketableToBbo to set.
        * @return This builder for chaining.
        */
-      public Builder setRouteMarketableToBbo(boolean value) {
+      public Builder setRouteMarketableToBbo(int value) {
 
         routeMarketableToBbo_ = value;
         bitField3_ |= 0x00800000;
@@ -18930,12 +18929,12 @@ java.lang.String defaultValue) {
         return this;
       }
       /**
-       * <code>optional bool routeMarketableToBbo = 120;</code>
+       * <code>optional int32 routeMarketableToBbo = 120;</code>
        * @return This builder for chaining.
        */
       public Builder clearRouteMarketableToBbo() {
         bitField3_ = (bitField3_ & ~0x00800000);
-        routeMarketableToBbo_ = false;
+        routeMarketableToBbo_ = 0;
         onChanged();
         return this;
       }
@@ -20228,7 +20227,7 @@ java.lang.String defaultValue) {
       "\001\001\022\034\n\017refFuturesConId\030t \001(\005Ho\210\001\001\022\035\n\020auto" +
       "CancelParent\030u \001(\010Hp\210\001\001\022\030\n\013shareholder\030v" +
       " \001(\tHq\210\001\001\022\032\n\rimbalanceOnly\030w \001(\010Hr\210\001\001\022!\n" +
-      "\024routeMarketableToBbo\030x \001(\010Hs\210\001\001\022\031\n\014pare" +
+      "\024routeMarketableToBbo\030x \001(\005Hs\210\001\001\022\031\n\014pare" +
       "ntPermId\030y \001(\003Ht\210\001\001\022\035\n\020usePriceMgmtAlgo\030" +
       "z \001(\005Hu\210\001\001\022\025\n\010duration\030{ \001(\005Hv\210\001\001\022\026\n\tpos" +
       "tToAts\030| \001(\005Hw\210\001\001\022\"\n\025advancedErrorOverri" +

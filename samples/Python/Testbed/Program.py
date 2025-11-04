@@ -440,7 +440,7 @@ class TestApp(TestWrapper, TestClient):
               "ManualOrderIndicator:", intMaxString(order.manualOrderIndicator), "Submitter:", order.submitter, "ImbalanceOnly:", order.imbalanceOnly, "AlgoStrategy:", order.algoStrategy,
               "PostOnly:", order.postOnly, "AllowPreOpen:", order.allowPreOpen, "IgnoreOpenAuction:", order.ignoreOpenAuction, "Deactivate:", order.deactivate,
               "ActiveStartTime:", order.activeStartTime, "ActiveStopTime:", order.activeStopTime, "SeekPriceImprovement:", ("True" if order.seekPriceImprovement else "False"),
-              "WhatIfType:", order.whatIfType)
+              "WhatIfType:", order.whatIfType, "RouteMarketableToBbo:", ("True" if order.routeMarketableToBbo else "False"))
 
         self.printTagValueList(order.algoParams, "AlgoParams")
         self.printComboLegs(contract.comboLegs)

@@ -209,6 +209,7 @@ protobuf::Order EClientUtils::createOrderProto(const Order& order) {
     if (order.deactivate) orderProto.set_deactivate(order.deactivate);
     if (Utils::isValidValue(order.seekPriceImprovement)) orderProto.set_seekpriceimprovement(order.seekPriceImprovement);
     if (Utils::isValidValue(order.whatIfType)) orderProto.set_whatiftype(order.whatIfType);
+    if (Utils::isValidValue(order.routeMarketableToBbo)) orderProto.set_routemarketabletobbo(order.routeMarketableToBbo);
 
     return orderProto;
 }

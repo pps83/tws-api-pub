@@ -358,6 +358,7 @@ class TicketDlg extends JDialog {
         final JCheckBox m_ignoreOpenAuction = new JCheckBox();
         final TCombo<ThreeStateBoolean> m_seekPriceImprovement = new TCombo<>(ThreeStateBoolean.values());
         final UpperField m_whatIfType = new UpperField();
+        final TCombo<ThreeStateBoolean> m_routeMarketableToBbo = new TCombo<>(ThreeStateBoolean.values());
 
 		OrderPanel() {
 			m_orderType.removeItemAt( 0); // remove None
@@ -391,6 +392,7 @@ class TicketDlg extends JDialog {
 			m_ignoreOpenAuction.setSelected(m_order.ignoreOpenAuction());
 			m_seekPriceImprovement.setSelectedIndex(m_order.seekPriceImprovement() == null ? 0 : m_order.seekPriceImprovement() ? 2 : 1);
 			m_whatIfType.setText(m_order.whatIfType());
+			m_routeMarketableToBbo.setSelectedIndex(m_order.routeMarketableToBbo() == null ? 0 : m_order.routeMarketableToBbo() ? 2 : 1);
 
 			add("Account", m_account);
 			
@@ -431,6 +433,7 @@ class TicketDlg extends JDialog {
             add("Ignore Open Action", m_ignoreOpenAuction);
             add("Seek Price Improvement", m_seekPriceImprovement);
             add("WhatIf Type", m_whatIfType);
+            add("Route Marketable to BBO", m_routeMarketableToBbo);
 		}
 
 		private void onOK() {
@@ -464,6 +467,7 @@ class TicketDlg extends JDialog {
             m_order.ignoreOpenAuction(m_ignoreOpenAuction.isSelected());
             m_order.seekPriceImprovement(m_seekPriceImprovement.getSelectedItem().toBoolean());
             m_order.whatIfType(Integer.parseInt(m_whatIfType.getText()));
+            m_order.routeMarketableToBbo(m_routeMarketableToBbo.getSelectedItem().toBoolean());
 
 			if (m_contract.isCombo() ) {
 				TagValue tv = new TagValue( ComboParam.NonGuaranteed.toString(), m_nonGuaranteed.isSelected() ? "1" : "0");

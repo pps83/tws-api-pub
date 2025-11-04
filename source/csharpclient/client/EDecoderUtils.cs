@@ -277,7 +277,7 @@ namespace IBApi
             if (orderProto.HasFilledQuantity) order.FilledQuantity = Util.StringToDecimal(orderProto.FilledQuantity);
             if (orderProto.HasRefFuturesConId) order.RefFuturesConId = orderProto.RefFuturesConId;
             if (orderProto.HasShareholder) order.Shareholder = orderProto.Shareholder;
-            if (orderProto.HasRouteMarketableToBbo) order.RouteMarketableToBbo = orderProto.RouteMarketableToBbo;
+            if (orderProto.HasRouteMarketableToBbo) order.RouteMarketableToBbo = orderProto.RouteMarketableToBbo != 0;
             if (orderProto.HasParentPermId) order.ParentPermId = orderProto.ParentPermId;
             if (orderProto.HasPostOnly) order.PostOnly = orderProto.PostOnly;
             if (orderProto.HasAllowPreOpen) order.AllowPreOpen = orderProto.AllowPreOpen;
