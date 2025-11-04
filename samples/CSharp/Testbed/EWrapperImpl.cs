@@ -228,7 +228,7 @@ namespace Samples
                 ", ManualOrderIndicator: " + Util.IntMaxString(order.ManualOrderIndicator) + ", Submitter: " + order.Submitter + ", ImbalanceOnly: " + order.ImbalanceOnly +
                 ", AlgoStrategy: " + order.AlgoStrategy + ", PostOnly: " + order.PostOnly + ", AllowPreOpen: " + order.AllowPreOpen + ", IgnoreOpenAuction: " + order.IgnoreOpenAuction +
                 ", Deactivate: " + order.Deactivate + ", ActiveStartTime: " + order.ActiveStartTime + ", ActiveStopTime: " + order.ActiveStopTime + 
-                ", SeekPriceImprovement: " + order.SeekPriceImprovement);
+                ", SeekPriceImprovement: " + order.SeekPriceImprovement + ", RouteMarketableToBbo: " + order.RouteMarketableToBbo);
 
             printTagValueList(order.AlgoParams, "AlgoParams");
             printComboLegs(contract.ComboLegs);
