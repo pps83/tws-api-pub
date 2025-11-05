@@ -358,6 +358,7 @@ namespace IBSampleApp
             order.SeekPriceImprovement = seekPriceImprovement.CheckState == CheckState.Indeterminate ? null : (bool?)seekPriceImprovement.Checked;
             if (!whatIfType.Text.Equals(""))
                 order.WhatIfType = int.Parse(whatIfType.Text);
+            order.RouteMarketableToBbo = routeMarketableToBbo.CheckState == CheckState.Indeterminate ? null : (bool?)routeMarketableToBbo.Checked;
         }
 
         private void FillExtendedOrderCancelAttributes(OrderCancel orderCancel)
@@ -552,6 +553,7 @@ namespace IBSampleApp
             activeStartTime.Text = order.ActiveStartTime;
             activeStopTime.Text = order.ActiveStopTime;
             seekPriceImprovement.CheckState = order.SeekPriceImprovement.HasValue ? order.SeekPriceImprovement.Value ? CheckState.Checked : CheckState.Unchecked : CheckState.Indeterminate;
+            routeMarketableToBbo.CheckState = order.RouteMarketableToBbo.HasValue ? order.RouteMarketableToBbo.Value ? CheckState.Checked : CheckState.Unchecked : CheckState.Indeterminate;
         }
 
         public void SetParentOrderId(int id)

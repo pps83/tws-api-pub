@@ -931,6 +931,9 @@ public class OrdersHandler extends BaseHandler {
             if (Utils.isNotNull(table.get(151))) {
                 order.whatIfType(getIntFromString(table.get(151)));
             }
+            if (Utils.isNotNull(table.get(152))) {
+                order.routeMarketableToBbo(getBooleanFromString(table.get(152)));
+            }
             return order;
         }
 

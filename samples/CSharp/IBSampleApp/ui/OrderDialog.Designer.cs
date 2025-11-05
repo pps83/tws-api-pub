@@ -80,6 +80,8 @@ namespace IBSampleApp
             this.contractCurrency = new System.Windows.Forms.TextBox();
             this.contractExchange = new System.Windows.Forms.TextBox();
             this.extendedOrderTab = new System.Windows.Forms.TabPage();
+            this.whatIfType = new System.Windows.Forms.TextBox();
+            this.labelWhatIfType = new System.Windows.Forms.Label();
             this.seekPriceImprovement = new System.Windows.Forms.CheckBox();
             this.labelSeekPriceImprovement = new System.Windows.Forms.Label();
             this.activeStopTime = new System.Windows.Forms.TextBox();
@@ -290,8 +292,8 @@ namespace IBSampleApp
             this.cancelOrderButton = new System.Windows.Forms.Button();
             this.globalCancelButton = new System.Windows.Forms.Button();
             this.contractSearchControl1 = new IBSampleApp.ui.ContractSearchControl();
-            this.labelWhatIfType = new System.Windows.Forms.Label();
-            this.whatIfType = new System.Windows.Forms.TextBox();
+            this.labelRouteMarketableToBbo = new System.Windows.Forms.Label();
+            this.routeMarketableToBbo = new System.Windows.Forms.CheckBox();
             this.conditionsTab.SuspendLayout();
             this.orderContractTab.SuspendLayout();
             this.baseGroup.SuspendLayout();
@@ -839,6 +841,8 @@ namespace IBSampleApp
             // extendedOrderTab
             // 
             this.extendedOrderTab.BackColor = System.Drawing.Color.LightGray;
+            this.extendedOrderTab.Controls.Add(this.routeMarketableToBbo);
+            this.extendedOrderTab.Controls.Add(this.labelRouteMarketableToBbo);
             this.extendedOrderTab.Controls.Add(this.whatIfType);
             this.extendedOrderTab.Controls.Add(this.labelWhatIfType);
             this.extendedOrderTab.Controls.Add(this.seekPriceImprovement);
@@ -926,6 +930,22 @@ namespace IBSampleApp
             this.extendedOrderTab.Size = new System.Drawing.Size(815, 423);
             this.extendedOrderTab.TabIndex = 1;
             this.extendedOrderTab.Text = "Extended Attributes";
+            // 
+            // whatIfType
+            // 
+            this.whatIfType.Location = new System.Drawing.Point(546, 377);
+            this.whatIfType.Name = "whatIfType";
+            this.whatIfType.Size = new System.Drawing.Size(70, 20);
+            this.whatIfType.TabIndex = 86;
+            // 
+            // labelWhatIfType
+            // 
+            this.labelWhatIfType.AutoSize = true;
+            this.labelWhatIfType.Location = new System.Drawing.Point(449, 382);
+            this.labelWhatIfType.Name = "labelWhatIfType";
+            this.labelWhatIfType.Size = new System.Drawing.Size(66, 13);
+            this.labelWhatIfType.TabIndex = 85;
+            this.labelWhatIfType.Text = "WhatIf Type";
             // 
             // seekPriceImprovement
             // 
@@ -2979,21 +2999,25 @@ namespace IBSampleApp
             this.contractSearchControl1.Size = new System.Drawing.Size(206, 13);
             this.contractSearchControl1.TabIndex = 0;
             // 
-            // labelWhatIfType
+            // labelRouteMarketableToBbo
             // 
-            this.labelWhatIfType.AutoSize = true;
-            this.labelWhatIfType.Location = new System.Drawing.Point(449, 382);
-            this.labelWhatIfType.Name = "labelWhatIfType";
-            this.labelWhatIfType.Size = new System.Drawing.Size(66, 13);
-            this.labelWhatIfType.TabIndex = 85;
-            this.labelWhatIfType.Text = "WhatIf Type";
+            this.labelRouteMarketableToBbo.AutoSize = true;
+            this.labelRouteMarketableToBbo.Location = new System.Drawing.Point(622, 356);
+            this.labelRouteMarketableToBbo.Name = "labelRouteMarketableToBbo";
+            this.labelRouteMarketableToBbo.Size = new System.Drawing.Size(126, 13);
+            this.labelRouteMarketableToBbo.TabIndex = 87;
+            this.labelRouteMarketableToBbo.Text = "Route Marketable to Bbo";
             // 
-            // whatIfType
+            // routeMarketableToBbo
             // 
-            this.whatIfType.Location = new System.Drawing.Point(546, 377);
-            this.whatIfType.Name = "whatIfType";
-            this.whatIfType.Size = new System.Drawing.Size(70, 20);
-            this.whatIfType.TabIndex = 86;
+            this.routeMarketableToBbo.AutoSize = true;
+            this.routeMarketableToBbo.Checked = true;
+            this.routeMarketableToBbo.CheckState = System.Windows.Forms.CheckState.Indeterminate;
+            this.routeMarketableToBbo.Location = new System.Drawing.Point(751, 356);
+            this.routeMarketableToBbo.Name = "routeMarketableToBbo";
+            this.routeMarketableToBbo.Size = new System.Drawing.Size(15, 14);
+            this.routeMarketableToBbo.TabIndex = 88;
+            this.routeMarketableToBbo.UseVisualStyleBackColor = true;
             // 
             // OrderDialog
             // 
@@ -3308,5 +3332,7 @@ namespace IBSampleApp
         private System.Windows.Forms.Label labelSeekPriceImprovement;
         private System.Windows.Forms.TextBox whatIfType;
         private System.Windows.Forms.Label labelWhatIfType;
+        private System.Windows.Forms.CheckBox routeMarketableToBbo;
+        private System.Windows.Forms.Label labelRouteMarketableToBbo;
     }
 }

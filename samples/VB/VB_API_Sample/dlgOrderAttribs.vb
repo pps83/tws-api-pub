@@ -221,6 +221,7 @@ Public Class dlgOrderAttribs
     Friend WithEvents checkSeekPriceImprovement As CheckBox
     Public WithEvents LabelWhatIfType As Label
     Public WithEvents txtWhatIfType As TextBox
+    Friend WithEvents checkRouteMarketableToBbo As CheckBox
     Public WithEvents Label41 As System.Windows.Forms.Label
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
@@ -408,6 +409,7 @@ Public Class dlgOrderAttribs
         Me.checkSeekPriceImprovement = New System.Windows.Forms.CheckBox()
         Me.LabelWhatIfType = New System.Windows.Forms.Label()
         Me.txtWhatIfType = New System.Windows.Forms.TextBox()
+        Me.checkRouteMarketableToBbo = New System.Windows.Forms.CheckBox()
         Me.SuspendLayout()
         '
         'txtHedgeParam
@@ -903,6 +905,7 @@ Public Class dlgOrderAttribs
         Me.txtTIF.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.txtTIF.Size = New System.Drawing.Size(85, 13)
         Me.txtTIF.TabIndex = 1
+        Me.txtTIF.Text = "DAY"
         '
         'Label35
         '
@@ -2897,11 +2900,24 @@ Public Class dlgOrderAttribs
         Me.txtWhatIfType.Size = New System.Drawing.Size(85, 13)
         Me.txtWhatIfType.TabIndex = 194
         '
+        'checkRouteMarketableToBbo
+        '
+        Me.checkRouteMarketableToBbo.AutoSize = True
+        Me.checkRouteMarketableToBbo.Checked = True
+        Me.checkRouteMarketableToBbo.CheckState = System.Windows.Forms.CheckState.Indeterminate
+        Me.checkRouteMarketableToBbo.Location = New System.Drawing.Point(550, 780)
+        Me.checkRouteMarketableToBbo.Name = "checkRouteMarketableToBbo"
+        Me.checkRouteMarketableToBbo.Size = New System.Drawing.Size(145, 18)
+        Me.checkRouteMarketableToBbo.TabIndex = 195
+        Me.checkRouteMarketableToBbo.Text = "Route Marketable To Bbo"
+        Me.checkRouteMarketableToBbo.UseVisualStyleBackColor = True
+        '
         'dlgOrderAttribs
         '
         Me.AutoScaleBaseSize = New System.Drawing.Size(5, 13)
         Me.BackColor = System.Drawing.Color.Gainsboro
         Me.ClientSize = New System.Drawing.Size(866, 837)
+        Me.Controls.Add(Me.checkRouteMarketableToBbo)
         Me.Controls.Add(Me.txtWhatIfType)
         Me.Controls.Add(Me.LabelWhatIfType)
         Me.Controls.Add(Me.checkSeekPriceImprovement)
@@ -3139,7 +3155,9 @@ Public Class dlgOrderAttribs
         m_ok = False
 
         txtModelCode.Text = m_orderInfo.ModelCode
-        txtTIF.Text = m_orderInfo.Tif
+        If m_orderInfo.Tif IsNot Nothing Then
+            txtTIF.Text = m_orderInfo.Tif
+        End If
         txtActiveStartTime.Text = m_orderInfo.ActiveStartTime
         txtActiveStopTime.Text = m_orderInfo.ActiveStopTime
         txtOCA.Text = m_orderInfo.OcaGroup
@@ -3418,6 +3436,7 @@ Public Class dlgOrderAttribs
         m_orderInfo.Deactivate = checkDeactivate.Checked
         m_orderInfo.SeekPriceImprovement = If(checkSeekPriceImprovement.CheckState = CheckState.Indeterminate, Nothing, CType(checkSeekPriceImprovement.Checked, Boolean?))
         m_orderInfo.WhatIfType = ival(txtWhatIfType.Text)
+        m_orderInfo.RouteMarketableToBbo = If(checkRouteMarketableToBbo.CheckState = CheckState.Indeterminate, Nothing, CType(checkRouteMarketableToBbo.Checked, Boolean?))
 
         m_orderCancel.ManualOrderCancelTime = txtManualOrderCancelTime.Text
         m_orderCancel.ExtOperator = txtExtOperator.Text
