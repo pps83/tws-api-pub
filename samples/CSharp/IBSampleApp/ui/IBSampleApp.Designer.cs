@@ -784,6 +784,7 @@ namespace IBSampleApp
             this.ignoreOpenAuctionColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.deactivateColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.seekPriceImprovementColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.routeMarketableToBboColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.comboTab.SuspendLayout();
             this.comboDeltaNeutralBox.SuspendLayout();
             this.comboLegsBox.SuspendLayout();
@@ -5212,7 +5213,8 @@ namespace IBSampleApp
             this.allowPreOpenColumn,
             this.ignoreOpenAuctionColumn,
             this.deactivateColumn,
-            this.seekPriceImprovementColumn});
+            this.seekPriceImprovementColumn,
+            this.routeMarketableToBboColumn});
             this.liveOrdersGrid.Location = new System.Drawing.Point(6, 19);
             this.liveOrdersGrid.Name = "liveOrdersGrid";
             this.liveOrdersGrid.ReadOnly = true;
@@ -8020,6 +8022,12 @@ namespace IBSampleApp
             this.seekPriceImprovementColumn.Name = "seekPriceImprovementColumn";
             this.seekPriceImprovementColumn.ReadOnly = true;
             // 
+            // routeMarketableToBboColumn
+            // 
+            this.routeMarketableToBboColumn.HeaderText = "Route Mark to Bbo";
+            this.routeMarketableToBboColumn.Name = "routeMarketableToBboColumn";
+            this.routeMarketableToBboColumn.ReadOnly = true;
+            // 
             // IBSampleAppDialog
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -8971,6 +8979,7 @@ namespace IBSampleApp
         private System.Windows.Forms.DataGridViewTextBoxColumn ignoreOpenAuctionColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn deactivateColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn seekPriceImprovementColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn routeMarketableToBboColumn;
     }
 }
 

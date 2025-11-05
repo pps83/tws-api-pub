@@ -764,8 +764,9 @@ bool EOrderDecoder::decodeImbalanceOnly(const char*& ptr, const char* endPtr, in
 }
 
 bool EOrderDecoder::decodeRouteMarketableToBbo(const char*& ptr, const char* endPtr) {
-    DECODE_FIELD( m_order->routeMarketableToBbo);
-
+    bool routeMarketableToBbo;
+    DECODE_FIELD(routeMarketableToBbo);
+    m_order->routeMarketableToBbo = routeMarketableToBbo ? ThreeStateBoolean::STATE_YES : ThreeStateBoolean::STATE_NO;
     return true;
 }
 

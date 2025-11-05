@@ -173,6 +173,7 @@ Public Enum ExtendedOrderAttributesColumns
     Col_ACTIVE_STOP_TIME
     Col_SEEK_PRICE_IMPROVEMENT
     Col_WHAT_IF_TYPE
+    Col_ROUTE_MARKETABLE_TO_BBO
 End Enum
 
 ' other constants
@@ -452,6 +453,11 @@ Private Sub PlaceModifyOrder( _
             .seekPriceImprovement = -1
         End If
         .whatIfType = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_WHAT_IF_TYPE).value, .whatIfType)
+        If extendedAttributeTable(orderIndex, Col_ROUTE_MARKETABLE_TO_BBO).value <> "" Then
+            .routeMarketableToBbo = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_ROUTE_MARKETABLE_TO_BBO).value, .routeMarketableToBbo)
+        Else
+            .routeMarketableToBbo = -1
+        End If
     End With
 
     ' combo legs

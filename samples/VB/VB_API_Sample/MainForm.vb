@@ -3850,6 +3850,7 @@ Friend Class MainForm
         appendNonEmptyString(Utils.ListType.ServerResponses, "activeStartTime", order.ActiveStartTime)
         appendNonEmptyString(Utils.ListType.ServerResponses, "activeStopTime", order.ActiveStopTime)
         appendBooleanFlag(Utils.ListType.ServerResponses, "seekPriceImprovement", order.SeekPriceImprovement)
+        appendBooleanFlag(Utils.ListType.ServerResponses, "routeMarketableToBbo", order.RouteMarketableToBbo)
 
         If order.WhatIf Then
             appendValidIntValue(Utils.ListType.ServerResponses, "whatIfType", order.WhatIfType)

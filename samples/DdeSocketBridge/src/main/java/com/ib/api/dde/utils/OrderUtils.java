@@ -371,6 +371,7 @@ public class OrderUtils {
             item.add(Utils.toString(openOrderData.order().ignoreOpenAuction()));
             item.add(Utils.toString(openOrderData.order().deactivate()));
             item.add(Utils.toString(openOrderData.order().seekPriceImprovement()));
+            item.add(Utils.toString(openOrderData.order().routeMarketableToBbo()));
         } else {
             for (int j = 0; j < 116; j++) {
                 item.add(Utils.toString(""));
