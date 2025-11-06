@@ -129,6 +129,7 @@ struct ContractDetails
 		, minSize(UNSET_DECIMAL)
 		, sizeIncrement(UNSET_DECIMAL)
 		, suggestedSizeIncrement(UNSET_DECIMAL)
+		, minAlgoSize(UNSET_DECIMAL)
 		, callable(false)
 		, putable(false)
 		, coupon(0)
@@ -170,6 +171,7 @@ struct ContractDetails
 	Decimal		minSize;
 	Decimal		sizeIncrement;
 	Decimal		suggestedSizeIncrement;
+	Decimal		minAlgoSize;
 
 	TagValueListSPtr secIdList;
 

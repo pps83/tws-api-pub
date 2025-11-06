@@ -38,6 +38,7 @@ public class ContractDetails {
     private Decimal  m_minSize;
     private Decimal  m_sizeIncrement;
     private Decimal  m_suggestedSizeIncrement;
+    private Decimal  m_minAlgoSize;
 
     // BOND values
     private String   m_cusip;
@@ -109,6 +110,7 @@ public class ContractDetails {
     public Decimal minSize()            { return m_minSize; }
     public Decimal sizeIncrement()      { return m_sizeIncrement; }
     public Decimal suggestedSizeIncrement() { return m_suggestedSizeIncrement; }
+    public Decimal minAlgoSize()        { return m_minAlgoSize; }
     
     public String cusip()               { return m_cusip; }
     public String ratings()             { return m_ratings; }
@@ -177,6 +179,7 @@ public class ContractDetails {
     public void minSize(Decimal minSize)            { m_minSize = minSize; }
     public void sizeIncrement(Decimal sizeIncrement) { m_sizeIncrement = sizeIncrement; }
     public void suggestedSizeIncrement(Decimal suggestedSizeIncrement) { m_suggestedSizeIncrement = suggestedSizeIncrement; }
+    public void minAlgoSize(Decimal minAlgoSize)    { m_minAlgoSize = minAlgoSize; }
     
     public void cusip(String cusip)             { m_cusip = cusip; }
     public void ratings(String ratings)         { m_ratings = ratings; }
@@ -252,6 +255,7 @@ public class ContractDetails {
         add( sb, "minSize", m_minSize);
         add( sb, "sizeIncrement", m_sizeIncrement);
         add( sb, "suggestedSizeIncrement", m_suggestedSizeIncrement);
+        add( sb, "minAlgoSize", m_minAlgoSize);
 
         add( sb, "cusip", m_cusip);
         add( sb, "ratings", m_ratings);

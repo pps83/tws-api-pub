@@ -1834,6 +1834,7 @@ void TestCppClient::printContractDetailsMsg(const ContractDetails& contractDetai
 	printf("\tMinSize: %s\n", DecimalFunctions::decimalStringToDisplay(contractDetails.minSize).c_str());
 	printf("\tSizeIncrement: %s\n", DecimalFunctions::decimalStringToDisplay(contractDetails.sizeIncrement).c_str());
 	printf("\tSuggestedSizeIncrement: %s\n", DecimalFunctions::decimalStringToDisplay(contractDetails.suggestedSizeIncrement).c_str());
+	printf("\tMinAlgoSize: %s\n", DecimalFunctions::decimalStringToDisplay(contractDetails.minAlgoSize).c_str());
 	printf("\tEventContract1: %s\n", contractDetails.eventContract1.c_str());
 	printf("\tEventContractDescription1: %s\n", contractDetails.eventContractDescription1.c_str());
 	printf("\tEventContractDescription2: %s\n", contractDetails.eventContractDescription2.c_str());

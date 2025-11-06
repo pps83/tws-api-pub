@@ -528,7 +528,7 @@ const char* EDecoder::processErrorMsgProtoBuf(const char* ptr, const char* endPt
 	int errorCode = errorMessageProto.has_errorcode() ? errorMessageProto.errorcode() : 0;
 	std::string errorMsg = errorMessageProto.has_errormsg() ? errorMessageProto.errormsg() : "";
 	std::string advancedOrderRejectJson = errorMessageProto.has_advancedorderrejectjson() ? errorMessageProto.advancedorderrejectjson() : "";
-	long errorTime = errorMessageProto.has_errortime() ? errorMessageProto.errortime() : 0;
+	time_t errorTime = errorMessageProto.has_errortime() ? errorMessageProto.errortime() : 0;
 
 	m_pEWrapper->error(id, errorTime, errorCode, errorMsg, advancedOrderRejectJson);
 

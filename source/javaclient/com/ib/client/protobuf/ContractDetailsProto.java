@@ -1053,6 +1053,23 @@ java.lang.String defaultValue);
      */
     com.google.protobuf.ByteString
         getEventContractDescription2Bytes();
+
+    /**
+     * <code>optional string minAlgoSize = 62;</code>
+     * @return Whether the minAlgoSize field is set.
+     */
+    boolean hasMinAlgoSize();
+    /**
+     * <code>optional string minAlgoSize = 62;</code>
+     * @return The minAlgoSize.
+     */
+    java.lang.String getMinAlgoSize();
+    /**
+     * <code>optional string minAlgoSize = 62;</code>
+     * @return The bytes for minAlgoSize.
+     */
+    com.google.protobuf.ByteString
+        getMinAlgoSizeBytes();
   }
   /**
    * Protobuf type {@code protobuf.ContractDetails}
@@ -1124,6 +1141,7 @@ java.lang.String defaultValue);
       eventContract1_ = "";
       eventContractDescription1_ = "";
       eventContractDescription2_ = "";
+      minAlgoSize_ = "";
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -3746,6 +3764,53 @@ java.lang.String defaultValue) {
       }
     }
 
+    public static final int MINALGOSIZE_FIELD_NUMBER = 62;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object minAlgoSize_ = "";
+    /**
+     * <code>optional string minAlgoSize = 62;</code>
+     * @return Whether the minAlgoSize field is set.
+     */
+    @java.lang.Override
+    public boolean hasMinAlgoSize() {
+      return ((bitField1_ & 0x08000000) != 0);
+    }
+    /**
+     * <code>optional string minAlgoSize = 62;</code>
+     * @return The minAlgoSize.
+     */
+    @java.lang.Override
+    public java.lang.String getMinAlgoSize() {
+      java.lang.Object ref = minAlgoSize_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        minAlgoSize_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>optional string minAlgoSize = 62;</code>
+     * @return The bytes for minAlgoSize.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getMinAlgoSizeBytes() {
+      java.lang.Object ref = minAlgoSize_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        minAlgoSize_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -3945,6 +4010,9 @@ java.lang.String defaultValue) {
       }
       if (((bitField1_ & 0x04000000) != 0)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 61, eventContractDescription2_);
+      }
+      if (((bitField1_ & 0x08000000) != 0)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 62, minAlgoSize_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -4157,6 +4225,9 @@ java.lang.String defaultValue) {
       }
       if (((bitField1_ & 0x04000000) != 0)) {
         size += com.google.protobuf.GeneratedMessage.computeStringSize(61, eventContractDescription2_);
+      }
+      if (((bitField1_ & 0x08000000) != 0)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(62, minAlgoSize_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -4474,6 +4545,11 @@ java.lang.String defaultValue) {
         if (!getEventContractDescription2()
             .equals(other.getEventContractDescription2())) return false;
       }
+      if (hasMinAlgoSize() != other.hasMinAlgoSize()) return false;
+      if (hasMinAlgoSize()) {
+        if (!getMinAlgoSize()
+            .equals(other.getMinAlgoSize())) return false;
+      }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -4738,6 +4814,10 @@ java.lang.String defaultValue) {
         hash = (37 * hash) + EVENTCONTRACTDESCRIPTION2_FIELD_NUMBER;
         hash = (53 * hash) + getEventContractDescription2().hashCode();
       }
+      if (hasMinAlgoSize()) {
+        hash = (37 * hash) + MINALGOSIZE_FIELD_NUMBER;
+        hash = (53 * hash) + getMinAlgoSize().hashCode();
+      }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -4959,6 +5039,7 @@ java.lang.String defaultValue) {
         eventContract1_ = "";
         eventContractDescription1_ = "";
         eventContractDescription2_ = "";
+        minAlgoSize_ = "";
         return this;
       }
 
@@ -5253,6 +5334,10 @@ java.lang.String defaultValue) {
         if (((from_bitField1_ & 0x10000000) != 0)) {
           result.eventContractDescription2_ = eventContractDescription2_;
           to_bitField1_ |= 0x04000000;
+        }
+        if (((from_bitField1_ & 0x20000000) != 0)) {
+          result.minAlgoSize_ = minAlgoSize_;
+          to_bitField1_ |= 0x08000000;
         }
         result.bitField0_ |= to_bitField0_;
         result.bitField1_ |= to_bitField1_;
@@ -5568,6 +5653,11 @@ java.lang.String defaultValue) {
         if (other.hasEventContractDescription2()) {
           eventContractDescription2_ = other.eventContractDescription2_;
           bitField1_ |= 0x10000000;
+          onChanged();
+        }
+        if (other.hasMinAlgoSize()) {
+          minAlgoSize_ = other.minAlgoSize_;
+          bitField1_ |= 0x20000000;
           onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
@@ -5913,6 +6003,11 @@ java.lang.String defaultValue) {
                 bitField1_ |= 0x10000000;
                 break;
               } // case 490
+              case 498: {
+                minAlgoSize_ = input.readStringRequireUtf8();
+                bitField1_ |= 0x20000000;
+                break;
+              } // case 498
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -10563,6 +10658,85 @@ java.lang.String defaultValue) {
         return this;
       }
 
+      private java.lang.Object minAlgoSize_ = "";
+      /**
+       * <code>optional string minAlgoSize = 62;</code>
+       * @return Whether the minAlgoSize field is set.
+       */
+      public boolean hasMinAlgoSize() {
+        return ((bitField1_ & 0x20000000) != 0);
+      }
+      /**
+       * <code>optional string minAlgoSize = 62;</code>
+       * @return The minAlgoSize.
+       */
+      public java.lang.String getMinAlgoSize() {
+        java.lang.Object ref = minAlgoSize_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          minAlgoSize_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string minAlgoSize = 62;</code>
+       * @return The bytes for minAlgoSize.
+       */
+      public com.google.protobuf.ByteString
+          getMinAlgoSizeBytes() {
+        java.lang.Object ref = minAlgoSize_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          minAlgoSize_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string minAlgoSize = 62;</code>
+       * @param value The minAlgoSize to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMinAlgoSize(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        minAlgoSize_ = value;
+        bitField1_ |= 0x20000000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string minAlgoSize = 62;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMinAlgoSize() {
+        minAlgoSize_ = getDefaultInstance().getMinAlgoSize();
+        bitField1_ = (bitField1_ & ~0x20000000);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string minAlgoSize = 62;</code>
+       * @param value The bytes for minAlgoSize to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMinAlgoSizeBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        minAlgoSize_ = value;
+        bitField1_ |= 0x20000000;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:protobuf.ContractDetails)
     }
 
@@ -10634,7 +10808,7 @@ java.lang.String defaultValue) {
   static {
     java.lang.String[] descriptorData = {
       "\n\025ContractDetails.proto\022\010protobuf\032\031Ineli" +
-      "gibilityReason.proto\"\362\026\n\017ContractDetails" +
+      "gibilityReason.proto\"\234\027\n\017ContractDetails" +
       "\022\027\n\nmarketName\030\001 \001(\tH\000\210\001\001\022\024\n\007minTick\030\002 \001" +
       "(\tH\001\210\001\001\022\027\n\norderTypes\030\003 \001(\tH\002\210\001\001\022\033\n\016vali" +
       "dExchanges\030\004 \001(\tH\003\210\001\001\022\033\n\016priceMagnifier\030" +
@@ -10679,37 +10853,38 @@ java.lang.String defaultValue) {
       "ist\030: \003(\0132\035.protobuf.IneligibilityReason" +
       "\022\033\n\016eventContract1\030; \001(\tH8\210\001\001\022&\n\031eventCo" +
       "ntractDescription1\030< \001(\tH9\210\001\001\022&\n\031eventCo" +
-      "ntractDescription2\030= \001(\tH:\210\001\001\0320\n\016SecIdLi" +
-      "stEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001B" +
-      "\r\n\013_marketNameB\n\n\010_minTickB\r\n\013_orderType" +
-      "sB\021\n\017_validExchangesB\021\n\017_priceMagnifierB" +
-      "\r\n\013_underConIdB\013\n\t_longNameB\020\n\016_contract" +
-      "MonthB\013\n\t_industryB\013\n\t_categoryB\016\n\014_subc" +
-      "ategoryB\r\n\013_timeZoneIdB\017\n\r_tradingHoursB" +
-      "\016\n\014_liquidHoursB\t\n\007_evRuleB\017\n\r_evMultipl" +
-      "ierB\013\n\t_aggGroupB\016\n\014_underSymbolB\017\n\r_und" +
-      "erSecTypeB\020\n\016_marketRuleIdsB\025\n\023_realExpi" +
-      "rationDateB\014\n\n_stockTypeB\n\n\010_minSizeB\020\n\016" +
-      "_sizeIncrementB\031\n\027_suggestedSizeIncremen" +
-      "tB\013\n\t_fundNameB\r\n\013_fundFamilyB\013\n\t_fundTy" +
-      "peB\020\n\016_fundFrontLoadB\017\n\r_fundBackLoadB\033\n" +
-      "\031_fundBackLoadTimeIntervalB\024\n\022_fundManag" +
-      "ementFeeB\r\n\013_fundClosedB\034\n\032_fundClosedFo" +
-      "rNewInvestorsB\030\n\026_fundClosedForNewMoneyB" +
-      "\023\n\021_fundNotifyAmountB\035\n\033_fundMinimumInit" +
-      "ialPurchaseB \n\036_fundMinimumSubsequentPur" +
-      "chaseB\024\n\022_fundBlueSkyStatesB\031\n\027_fundBlue" +
-      "SkyTerritoriesB\"\n _fundDistributionPolic" +
-      "yIndicatorB\020\n\016_fundAssetTypeB\010\n\006_cusipB\014" +
-      "\n\n_issueDateB\n\n\010_ratingsB\013\n\t_bondTypeB\t\n" +
-      "\007_couponB\r\n\013_couponTypeB\016\n\014_convertibleB" +
-      "\013\n\t_callableB\013\n\t_puttableB\r\n\013_descAppend" +
-      "B\021\n\017_nextOptionDateB\021\n\017_nextOptionTypeB\024" +
-      "\n\022_nextOptionPartialB\014\n\n_bondNotesB\021\n\017_e" +
-      "ventContract1B\034\n\032_eventContractDescripti" +
-      "on1B\034\n\032_eventContractDescription2B?\n\026com" +
-      ".ib.client.protobufB\024ContractDetailsProt" +
-      "o\252\002\016IBApi.protobufb\006proto3"
+      "ntractDescription2\030= \001(\tH:\210\001\001\022\030\n\013minAlgo" +
+      "Size\030> \001(\tH;\210\001\001\0320\n\016SecIdListEntry\022\013\n\003key" +
+      "\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001B\r\n\013_marketName" +
+      "B\n\n\010_minTickB\r\n\013_orderTypesB\021\n\017_validExc" +
+      "hangesB\021\n\017_priceMagnifierB\r\n\013_underConId" +
+      "B\013\n\t_longNameB\020\n\016_contractMonthB\013\n\t_indu" +
+      "stryB\013\n\t_categoryB\016\n\014_subcategoryB\r\n\013_ti" +
+      "meZoneIdB\017\n\r_tradingHoursB\016\n\014_liquidHour" +
+      "sB\t\n\007_evRuleB\017\n\r_evMultiplierB\013\n\t_aggGro" +
+      "upB\016\n\014_underSymbolB\017\n\r_underSecTypeB\020\n\016_" +
+      "marketRuleIdsB\025\n\023_realExpirationDateB\014\n\n" +
+      "_stockTypeB\n\n\010_minSizeB\020\n\016_sizeIncrement" +
+      "B\031\n\027_suggestedSizeIncrementB\013\n\t_fundName" +
+      "B\r\n\013_fundFamilyB\013\n\t_fundTypeB\020\n\016_fundFro" +
+      "ntLoadB\017\n\r_fundBackLoadB\033\n\031_fundBackLoad" +
+      "TimeIntervalB\024\n\022_fundManagementFeeB\r\n\013_f" +
+      "undClosedB\034\n\032_fundClosedForNewInvestorsB" +
+      "\030\n\026_fundClosedForNewMoneyB\023\n\021_fundNotify" +
+      "AmountB\035\n\033_fundMinimumInitialPurchaseB \n" +
+      "\036_fundMinimumSubsequentPurchaseB\024\n\022_fund" +
+      "BlueSkyStatesB\031\n\027_fundBlueSkyTerritories" +
+      "B\"\n _fundDistributionPolicyIndicatorB\020\n\016" +
+      "_fundAssetTypeB\010\n\006_cusipB\014\n\n_issueDateB\n" +
+      "\n\010_ratingsB\013\n\t_bondTypeB\t\n\007_couponB\r\n\013_c" +
+      "ouponTypeB\016\n\014_convertibleB\013\n\t_callableB\013" +
+      "\n\t_puttableB\r\n\013_descAppendB\021\n\017_nextOptio" +
+      "nDateB\021\n\017_nextOptionTypeB\024\n\022_nextOptionP" +
+      "artialB\014\n\n_bondNotesB\021\n\017_eventContract1B" +
+      "\034\n\032_eventContractDescription1B\034\n\032_eventC" +
+      "ontractDescription2B\016\n\014_minAlgoSizeB?\n\026c" +
+      "om.ib.client.protobufB\024ContractDetailsPr" +
+      "oto\252\002\016IBApi.protobufb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -10721,7 +10896,7 @@ java.lang.String defaultValue) {
     internal_static_protobuf_ContractDetails_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_protobuf_ContractDetails_descriptor,
-        new java.lang.String[] { "MarketName", "MinTick", "OrderTypes", "ValidExchanges", "PriceMagnifier", "UnderConId", "LongName", "ContractMonth", "Industry", "Category", "Subcategory", "TimeZoneId", "TradingHours", "LiquidHours", "EvRule", "EvMultiplier", "SecIdList", "AggGroup", "UnderSymbol", "UnderSecType", "MarketRuleIds", "RealExpirationDate", "StockType", "MinSize", "SizeIncrement", "SuggestedSizeIncrement", "FundName", "FundFamily", "FundType", "FundFrontLoad", "FundBackLoad", "FundBackLoadTimeInterval", "FundManagementFee", "FundClosed", "FundClosedForNewInvestors", "FundClosedForNewMoney", "FundNotifyAmount", "FundMinimumInitialPurchase", "FundMinimumSubsequentPurchase", "FundBlueSkyStates", "FundBlueSkyTerritories", "FundDistributionPolicyIndicator", "FundAssetType", "Cusip", "IssueDate", "Ratings", "BondType", "Coupon", "CouponType", "Convertible", "Callable", "Puttable", "DescAppend", "NextOptionDate", "NextOptionType", "NextOptionPartial", "BondNotes", "IneligibilityReasonList", "EventContract1", "EventContractDescription1", "EventContractDescription2", });
+        new java.lang.String[] { "MarketName", "MinTick", "OrderTypes", "ValidExchanges", "PriceMagnifier", "UnderConId", "LongName", "ContractMonth", "Industry", "Category", "Subcategory", "TimeZoneId", "TradingHours", "LiquidHours", "EvRule", "EvMultiplier", "SecIdList", "AggGroup", "UnderSymbol", "UnderSecType", "MarketRuleIds", "RealExpirationDate", "StockType", "MinSize", "SizeIncrement", "SuggestedSizeIncrement", "FundName", "FundFamily", "FundType", "FundFrontLoad", "FundBackLoad", "FundBackLoadTimeInterval", "FundManagementFee", "FundClosed", "FundClosedForNewInvestors", "FundClosedForNewMoney", "FundNotifyAmount", "FundMinimumInitialPurchase", "FundMinimumSubsequentPurchase", "FundBlueSkyStates", "FundBlueSkyTerritories", "FundDistributionPolicyIndicator", "FundAssetType", "Cusip", "IssueDate", "Ratings", "BondType", "Coupon", "CouponType", "Convertible", "Callable", "Puttable", "DescAppend", "NextOptionDate", "NextOptionType", "NextOptionPartial", "BondNotes", "IneligibilityReasonList", "EventContract1", "EventContractDescription1", "EventContractDescription2", "MinAlgoSize", });
     internal_static_protobuf_ContractDetails_SecIdListEntry_descriptor =
       internal_static_protobuf_ContractDetails_descriptor.getNestedTypes().get(0);
     internal_static_protobuf_ContractDetails_SecIdListEntry_fieldAccessorTable = new

@@ -515,6 +515,7 @@ namespace IBApi
             if (contractDetailsProto.HasMinSize) contractDetails.MinSize = Util.StringToDecimal(contractDetailsProto.MinSize);
             if (contractDetailsProto.HasSizeIncrement) contractDetails.SizeIncrement = Util.StringToDecimal(contractDetailsProto.SizeIncrement);
             if (contractDetailsProto.HasSuggestedSizeIncrement) contractDetails.SuggestedSizeIncrement = Util.StringToDecimal(contractDetailsProto.SuggestedSizeIncrement);
+            if (contractDetailsProto.HasMinAlgoSize) contractDetails.MinAlgoSize = Util.StringToDecimal(contractDetailsProto.MinAlgoSize);
 
             SetLastTradeDate(contract.LastTradeDateOrContractMonth, contractDetails, isBond);
 

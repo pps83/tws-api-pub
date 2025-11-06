@@ -493,6 +493,7 @@ ContractDetails EDecoderUtils::decodeContractDetails(const protobuf::Contract& c
     if (contractDetailsProto.has_minsize()) contractDetails.minSize = DecimalFunctions::stringToDecimal(contractDetailsProto.minsize());
     if (contractDetailsProto.has_sizeincrement()) contractDetails.sizeIncrement = DecimalFunctions::stringToDecimal(contractDetailsProto.sizeincrement());
     if (contractDetailsProto.has_suggestedsizeincrement()) contractDetails.suggestedSizeIncrement = DecimalFunctions::stringToDecimal(contractDetailsProto.suggestedsizeincrement());
+    if (contractDetailsProto.has_minalgosize()) contractDetails.minAlgoSize = DecimalFunctions::stringToDecimal(contractDetailsProto.minalgosize());
 
     setLastTradeDate(contract.lastTradeDateOrContractMonth, contractDetails, isBond);
 

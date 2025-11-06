@@ -361,7 +361,7 @@ public class Utils {
         if (numOfChar <= 0 || Utils.isNull(inputString)) {
             return 0;
         }
-        int numOfChunks = (int)(inputString.length() / numOfChar) + 1;
+        int numOfChunks = (inputString.length() + numOfChar - 1) / numOfChar;
         return numOfChunks;
     }
     
@@ -372,18 +372,11 @@ public class Utils {
         }
 
         ArrayList<String> chunks = new ArrayList<String>();
-        
-        if (inputString.length() == numOfChar) {
-            chunks.add(inputString);
-        };
-
-        int chunkCount = (int)Math.ceil(inputString.length() / numOfChar);
-        for (int i = 0; i <= chunkCount; i++) {
-            int endLen = numOfChar;
-            if (i == chunkCount) {
-                endLen = inputString.length() % numOfChar;
-            }
-            chunks.add(new String(inputString.getBytes(), i * numOfChar, endLen));
+       
+        int length = inputString.length();
+        for (int i = 0; i < length; i += numOfChar) {
+            int endIndex = Math.min(i + numOfChar,  length);
+            chunks.add(inputString.substring(i, endIndex));
         }
 
         return chunks;

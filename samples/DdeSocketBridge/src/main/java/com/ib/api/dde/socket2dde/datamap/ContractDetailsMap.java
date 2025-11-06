@@ -36,6 +36,7 @@ public class ContractDetailsMap extends BaseListDataMap<ContractDetails> {
     public final static String MIN_SIZE = "minSize";
     public final static String SIZE_INCREMENT = "sizeIncrement";
     public final static String SUGGESTED_SIZE_INCREMENT = "suggestedSizeIncrement";
+    public final static String MIN_ALGO_SIZE = "minAlgoSize";
     public final static String EVENT_CONTRACT_1 = "eventContract1";
     public final static String EVENT_CONTRACT_DESCRIPTION_1 = "eventContractDescription1";
     public final static String EVENT_CONTRACT_DESCRIPTION_2 = "eventContractDescription2";
@@ -142,6 +143,9 @@ public class ContractDetailsMap extends BaseListDataMap<ContractDetails> {
             }
             if (tickType.equalsIgnoreCase(SUGGESTED_SIZE_INCREMENT)) {
                 return Utils.toString(contractDetails.suggestedSizeIncrement());
+            }
+            if (tickType.equalsIgnoreCase(MIN_ALGO_SIZE)) {
+                return Utils.toString(contractDetails.minAlgoSize());
             }
             if (tickType.equalsIgnoreCase(EVENT_CONTRACT_1)) {
                 return Utils.toString(contractDetails.eventContract1());
