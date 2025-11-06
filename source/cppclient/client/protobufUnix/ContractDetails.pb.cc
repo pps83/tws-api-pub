@@ -135,12 +135,13 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_ContractDetails_2eproto::offse
   PROTOBUF_FIELD_OFFSET(::protobuf::ContractDetails, eventcontract1_),
   PROTOBUF_FIELD_OFFSET(::protobuf::ContractDetails, eventcontractdescription1_),
   PROTOBUF_FIELD_OFFSET(::protobuf::ContractDetails, eventcontractdescription2_),
+  PROTOBUF_FIELD_OFFSET(::protobuf::ContractDetails, minalgosize_),
   0,
   1,
   2,
   3,
-  47,
   48,
+  49,
   4,
   5,
   6,
@@ -150,9 +151,9 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_ContractDetails_2eproto::offse
   10,
   11,
   12,
-  49,
-  ~0u,
   50,
+  ~0u,
+  51,
   13,
   14,
   15,
@@ -168,9 +169,9 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_ContractDetails_2eproto::offse
   25,
   26,
   27,
-  51,
   52,
   53,
+  54,
   28,
   29,
   30,
@@ -182,24 +183,25 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_ContractDetails_2eproto::offse
   36,
   37,
   38,
-  55,
-  39,
-  54,
   56,
+  39,
+  55,
   57,
+  58,
   40,
   41,
   42,
-  58,
+  59,
   43,
   ~0u,
   44,
   45,
   46,
+  47,
 };
 static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, 7, sizeof(::protobuf::ContractDetails_SecIdListEntry_DoNotUse)},
-  { 9, 75, sizeof(::protobuf::ContractDetails)},
+  { 9, 76, sizeof(::protobuf::ContractDetails)},
 };
 
 static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
@@ -209,7 +211,7 @@ static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] =
 
 const char descriptor_table_protodef_ContractDetails_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n\025ContractDetails.proto\022\010protobuf\032\031Ineli"
-  "gibilityReason.proto\"\362\026\n\017ContractDetails"
+  "gibilityReason.proto\"\234\027\n\017ContractDetails"
   "\022\027\n\nmarketName\030\001 \001(\tH\000\210\001\001\022\024\n\007minTick\030\002 \001"
   "(\tH\001\210\001\001\022\027\n\norderTypes\030\003 \001(\tH\002\210\001\001\022\033\n\016vali"
   "dExchanges\030\004 \001(\tH\003\210\001\001\022\033\n\016priceMagnifier\030"
@@ -254,37 +256,38 @@ const char descriptor_table_protodef_ContractDetails_2eproto[] PROTOBUF_SECTION_
   "ist\030: \003(\0132\035.protobuf.IneligibilityReason"
   "\022\033\n\016eventContract1\030; \001(\tH8\210\001\001\022&\n\031eventCo"
   "ntractDescription1\030< \001(\tH9\210\001\001\022&\n\031eventCo"
-  "ntractDescription2\030= \001(\tH:\210\001\001\0320\n\016SecIdLi"
-  "stEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001B"
-  "\r\n\013_marketNameB\n\n\010_minTickB\r\n\013_orderType"
-  "sB\021\n\017_validExchangesB\021\n\017_priceMagnifierB"
-  "\r\n\013_underConIdB\013\n\t_longNameB\020\n\016_contract"
-  "MonthB\013\n\t_industryB\013\n\t_categoryB\016\n\014_subc"
-  "ategoryB\r\n\013_timeZoneIdB\017\n\r_tradingHoursB"
-  "\016\n\014_liquidHoursB\t\n\007_evRuleB\017\n\r_evMultipl"
-  "ierB\013\n\t_aggGroupB\016\n\014_underSymbolB\017\n\r_und"
-  "erSecTypeB\020\n\016_marketRuleIdsB\025\n\023_realExpi"
-  "rationDateB\014\n\n_stockTypeB\n\n\010_minSizeB\020\n\016"
-  "_sizeIncrementB\031\n\027_suggestedSizeIncremen"
-  "tB\013\n\t_fundNameB\r\n\013_fundFamilyB\013\n\t_fundTy"
-  "peB\020\n\016_fundFrontLoadB\017\n\r_fundBackLoadB\033\n"
-  "\031_fundBackLoadTimeIntervalB\024\n\022_fundManag"
-  "ementFeeB\r\n\013_fundClosedB\034\n\032_fundClosedFo"
-  "rNewInvestorsB\030\n\026_fundClosedForNewMoneyB"
-  "\023\n\021_fundNotifyAmountB\035\n\033_fundMinimumInit"
-  "ialPurchaseB \n\036_fundMinimumSubsequentPur"
-  "chaseB\024\n\022_fundBlueSkyStatesB\031\n\027_fundBlue"
-  "SkyTerritoriesB\"\n _fundDistributionPolic"
-  "yIndicatorB\020\n\016_fundAssetTypeB\010\n\006_cusipB\014"
-  "\n\n_issueDateB\n\n\010_ratingsB\013\n\t_bondTypeB\t\n"
-  "\007_couponB\r\n\013_couponTypeB\016\n\014_convertibleB"
-  "\013\n\t_callableB\013\n\t_puttableB\r\n\013_descAppend"
-  "B\021\n\017_nextOptionDateB\021\n\017_nextOptionTypeB\024"
-  "\n\022_nextOptionPartialB\014\n\n_bondNotesB\021\n\017_e"
-  "ventContract1B\034\n\032_eventContractDescripti"
-  "on1B\034\n\032_eventContractDescription2B\?\n\026com"
-  ".ib.client.protobufB\024ContractDetailsProt"
-  "o\252\002\016IBApi.protobufb\006proto3"
+  "ntractDescription2\030= \001(\tH:\210\001\001\022\030\n\013minAlgo"
+  "Size\030> \001(\tH;\210\001\001\0320\n\016SecIdListEntry\022\013\n\003key"
+  "\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001B\r\n\013_marketName"
+  "B\n\n\010_minTickB\r\n\013_orderTypesB\021\n\017_validExc"
+  "hangesB\021\n\017_priceMagnifierB\r\n\013_underConId"
+  "B\013\n\t_longNameB\020\n\016_contractMonthB\013\n\t_indu"
+  "stryB\013\n\t_categoryB\016\n\014_subcategoryB\r\n\013_ti"
+  "meZoneIdB\017\n\r_tradingHoursB\016\n\014_liquidHour"
+  "sB\t\n\007_evRuleB\017\n\r_evMultiplierB\013\n\t_aggGro"
+  "upB\016\n\014_underSymbolB\017\n\r_underSecTypeB\020\n\016_"
+  "marketRuleIdsB\025\n\023_realExpirationDateB\014\n\n"
+  "_stockTypeB\n\n\010_minSizeB\020\n\016_sizeIncrement"
+  "B\031\n\027_suggestedSizeIncrementB\013\n\t_fundName"
+  "B\r\n\013_fundFamilyB\013\n\t_fundTypeB\020\n\016_fundFro"
+  "ntLoadB\017\n\r_fundBackLoadB\033\n\031_fundBackLoad"
+  "TimeIntervalB\024\n\022_fundManagementFeeB\r\n\013_f"
+  "undClosedB\034\n\032_fundClosedForNewInvestorsB"
+  "\030\n\026_fundClosedForNewMoneyB\023\n\021_fundNotify"
+  "AmountB\035\n\033_fundMinimumInitialPurchaseB \n"
+  "\036_fundMinimumSubsequentPurchaseB\024\n\022_fund"
+  "BlueSkyStatesB\031\n\027_fundBlueSkyTerritories"
+  "B\"\n _fundDistributionPolicyIndicatorB\020\n\016"
+  "_fundAssetTypeB\010\n\006_cusipB\014\n\n_issueDateB\n"
+  "\n\010_ratingsB\013\n\t_bondTypeB\t\n\007_couponB\r\n\013_c"
+  "ouponTypeB\016\n\014_convertibleB\013\n\t_callableB\013"
+  "\n\t_puttableB\r\n\013_descAppendB\021\n\017_nextOptio"
+  "nDateB\021\n\017_nextOptionTypeB\024\n\022_nextOptionP"
+  "artialB\014\n\n_bondNotesB\021\n\017_eventContract1B"
+  "\034\n\032_eventContractDescription1B\034\n\032_eventC"
+  "ontractDescription2B\016\n\014_minAlgoSizeB\?\n\026c"
+  "om.ib.client.protobufB\024ContractDetailsPr"
+  "oto\252\002\016IBApi.protobufb\006proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_ContractDetails_2eproto_deps[1] = {
   &::descriptor_table_IneligibilityReason_2eproto,
@@ -295,7 +298,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_Con
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_ContractDetails_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_ContractDetails_2eproto = {
-  false, false, descriptor_table_protodef_ContractDetails_2eproto, "ContractDetails.proto", 3066,
+  false, false, descriptor_table_protodef_ContractDetails_2eproto, "ContractDetails.proto", 3108,
   &descriptor_table_ContractDetails_2eproto_once, descriptor_table_ContractDetails_2eproto_sccs, descriptor_table_ContractDetails_2eproto_deps, 2, 1,
   schemas, file_default_instances, TableStruct_ContractDetails_2eproto::offsets,
   file_level_metadata_ContractDetails_2eproto, 2, file_level_enum_descriptors_ContractDetails_2eproto, file_level_service_descriptors_ContractDetails_2eproto,
@@ -342,10 +345,10 @@ class ContractDetails::_Internal {
     (*has_bits)[0] |= 8u;
   }
   static void set_has_pricemagnifier(HasBits* has_bits) {
-    (*has_bits)[1] |= 32768u;
+    (*has_bits)[1] |= 65536u;
   }
   static void set_has_underconid(HasBits* has_bits) {
-    (*has_bits)[1] |= 65536u;
+    (*has_bits)[1] |= 131072u;
   }
   static void set_has_longname(HasBits* has_bits) {
     (*has_bits)[0] |= 16u;
@@ -375,10 +378,10 @@ class ContractDetails::_Internal {
     (*has_bits)[0] |= 4096u;
   }
   static void set_has_evmultiplier(HasBits* has_bits) {
-    (*has_bits)[1] |= 131072u;
+    (*has_bits)[1] |= 262144u;
   }
   static void set_has_agggroup(HasBits* has_bits) {
-    (*has_bits)[1] |= 262144u;
+    (*has_bits)[1] |= 524288u;
   }
   static void set_has_undersymbol(HasBits* has_bits) {
     (*has_bits)[0] |= 8192u;
@@ -426,13 +429,13 @@ class ContractDetails::_Internal {
     (*has_bits)[0] |= 134217728u;
   }
   static void set_has_fundclosed(HasBits* has_bits) {
-    (*has_bits)[1] |= 524288u;
-  }
-  static void set_has_fundclosedfornewinvestors(HasBits* has_bits) {
     (*has_bits)[1] |= 1048576u;
   }
-  static void set_has_fundclosedfornewmoney(HasBits* has_bits) {
+  static void set_has_fundclosedfornewinvestors(HasBits* has_bits) {
     (*has_bits)[1] |= 2097152u;
+  }
+  static void set_has_fundclosedfornewmoney(HasBits* has_bits) {
+    (*has_bits)[1] |= 4194304u;
   }
   static void set_has_fundnotifyamount(HasBits* has_bits) {
     (*has_bits)[0] |= 268435456u;
@@ -468,19 +471,19 @@ class ContractDetails::_Internal {
     (*has_bits)[1] |= 64u;
   }
   static void set_has_coupon(HasBits* has_bits) {
-    (*has_bits)[1] |= 8388608u;
+    (*has_bits)[1] |= 16777216u;
   }
   static void set_has_coupontype(HasBits* has_bits) {
     (*has_bits)[1] |= 128u;
   }
   static void set_has_convertible(HasBits* has_bits) {
-    (*has_bits)[1] |= 4194304u;
+    (*has_bits)[1] |= 8388608u;
   }
   static void set_has_callable(HasBits* has_bits) {
-    (*has_bits)[1] |= 16777216u;
+    (*has_bits)[1] |= 33554432u;
   }
   static void set_has_puttable(HasBits* has_bits) {
-    (*has_bits)[1] |= 33554432u;
+    (*has_bits)[1] |= 67108864u;
   }
   static void set_has_descappend(HasBits* has_bits) {
     (*has_bits)[1] |= 256u;
@@ -492,7 +495,7 @@ class ContractDetails::_Internal {
     (*has_bits)[1] |= 1024u;
   }
   static void set_has_nextoptionpartial(HasBits* has_bits) {
-    (*has_bits)[1] |= 67108864u;
+    (*has_bits)[1] |= 134217728u;
   }
   static void set_has_bondnotes(HasBits* has_bits) {
     (*has_bits)[1] |= 2048u;
@@ -505,6 +508,9 @@ class ContractDetails::_Internal {
   }
   static void set_has_eventcontractdescription2(HasBits* has_bits) {
     (*has_bits)[1] |= 16384u;
+  }
+  static void set_has_minalgosize(HasBits* has_bits) {
+    (*has_bits)[1] |= 32768u;
   }
 };
 
@@ -760,6 +766,11 @@ ContractDetails::ContractDetails(const ContractDetails& from)
     eventcontractdescription2_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_eventcontractdescription2(),
       GetArena());
   }
+  minalgosize_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (from._internal_has_minalgosize()) {
+    minalgosize_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_minalgosize(),
+      GetArena());
+  }
   ::memcpy(&pricemagnifier_, &from.pricemagnifier_,
     static_cast<size_t>(reinterpret_cast<char*>(&nextoptionpartial_) -
     reinterpret_cast<char*>(&pricemagnifier_)) + sizeof(nextoptionpartial_));
@@ -815,6 +826,7 @@ void ContractDetails::SharedCtor() {
   eventcontract1_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   eventcontractdescription1_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   eventcontractdescription2_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  minalgosize_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   ::memset(&pricemagnifier_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&nextoptionpartial_) -
       reinterpret_cast<char*>(&pricemagnifier_)) + sizeof(nextoptionpartial_));
@@ -875,6 +887,7 @@ void ContractDetails::SharedDtor() {
   eventcontract1_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   eventcontractdescription1_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   eventcontractdescription2_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  minalgosize_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
 }
 
 void ContractDetails::ArenaDtor(void* object) {
@@ -1032,7 +1045,7 @@ void ContractDetails::Clear() {
       coupontype_.ClearNonDefaultToEmpty();
     }
   }
-  if (cached_has_bits & 0x00007f00u) {
+  if (cached_has_bits & 0x0000ff00u) {
     if (cached_has_bits & 0x00000100u) {
       descappend_.ClearNonDefaultToEmpty();
     }
@@ -1054,17 +1067,19 @@ void ContractDetails::Clear() {
     if (cached_has_bits & 0x00004000u) {
       eventcontractdescription2_.ClearNonDefaultToEmpty();
     }
+    if (cached_has_bits & 0x00008000u) {
+      minalgosize_.ClearNonDefaultToEmpty();
+    }
   }
-  pricemagnifier_ = 0;
   if (cached_has_bits & 0x00ff0000u) {
-    ::memset(&underconid_, 0, static_cast<size_t>(
-        reinterpret_cast<char*>(&coupon_) -
-        reinterpret_cast<char*>(&underconid_)) + sizeof(coupon_));
+    ::memset(&pricemagnifier_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&convertible_) -
+        reinterpret_cast<char*>(&pricemagnifier_)) + sizeof(convertible_));
   }
-  if (cached_has_bits & 0x07000000u) {
-    ::memset(&callable_, 0, static_cast<size_t>(
+  if (cached_has_bits & 0x0f000000u) {
+    ::memset(&coupon_, 0, static_cast<size_t>(
         reinterpret_cast<char*>(&nextoptionpartial_) -
-        reinterpret_cast<char*>(&callable_)) + sizeof(nextoptionpartial_));
+        reinterpret_cast<char*>(&coupon_)) + sizeof(nextoptionpartial_));
   }
   _has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
@@ -1618,6 +1633,15 @@ const char* ContractDetails::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPAC
           auto str = _internal_mutable_eventcontractdescription2();
           ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
           CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "protobuf.ContractDetails.eventContractDescription2"));
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // string minAlgoSize = 62;
+      case 62:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 242)) {
+          auto str = _internal_mutable_minalgosize();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "protobuf.ContractDetails.minAlgoSize"));
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -2244,6 +2268,16 @@ failure:
         61, this->_internal_eventcontractdescription2(), target);
   }
 
+  // string minAlgoSize = 62;
+  if (_internal_has_minalgosize()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_minalgosize().data(), static_cast<int>(this->_internal_minalgosize().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "protobuf.ContractDetails.minAlgoSize");
+    target = stream->WriteStringMaybeAliased(
+        62, this->_internal_minalgosize(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -2618,73 +2652,80 @@ size_t ContractDetails::ByteSizeLong() const {
           this->_internal_eventcontractdescription2());
     }
 
-    // int32 priceMagnifier = 5;
+    // string minAlgoSize = 62;
     if (cached_has_bits & 0x00008000u) {
+      total_size += 2 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_minalgosize());
+    }
+
+  }
+  if (cached_has_bits & 0x00ff0000u) {
+    // int32 priceMagnifier = 5;
+    if (cached_has_bits & 0x00010000u) {
       total_size += 1 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_pricemagnifier());
     }
 
-  }
-  if (cached_has_bits & 0x00ff0000u) {
     // int32 underConId = 6;
-    if (cached_has_bits & 0x00010000u) {
+    if (cached_has_bits & 0x00020000u) {
       total_size += 1 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_underconid());
     }
 
     // double evMultiplier = 16;
-    if (cached_has_bits & 0x00020000u) {
+    if (cached_has_bits & 0x00040000u) {
       total_size += 2 + 8;
     }
 
     // int32 aggGroup = 18;
-    if (cached_has_bits & 0x00040000u) {
+    if (cached_has_bits & 0x00080000u) {
       total_size += 2 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_agggroup());
     }
 
     // bool fundClosed = 34;
-    if (cached_has_bits & 0x00080000u) {
-      total_size += 2 + 1;
-    }
-
-    // bool fundClosedForNewInvestors = 35;
     if (cached_has_bits & 0x00100000u) {
       total_size += 2 + 1;
     }
 
-    // bool fundClosedForNewMoney = 36;
+    // bool fundClosedForNewInvestors = 35;
     if (cached_has_bits & 0x00200000u) {
       total_size += 2 + 1;
     }
 
-    // bool convertible = 50;
+    // bool fundClosedForNewMoney = 36;
     if (cached_has_bits & 0x00400000u) {
       total_size += 2 + 1;
     }
 
-    // double coupon = 48;
+    // bool convertible = 50;
     if (cached_has_bits & 0x00800000u) {
-      total_size += 2 + 8;
-    }
-
-  }
-  if (cached_has_bits & 0x07000000u) {
-    // bool callable = 51;
-    if (cached_has_bits & 0x01000000u) {
       total_size += 2 + 1;
     }
 
-    // bool puttable = 52;
+  }
+  if (cached_has_bits & 0x0f000000u) {
+    // double coupon = 48;
+    if (cached_has_bits & 0x01000000u) {
+      total_size += 2 + 8;
+    }
+
+    // bool callable = 51;
     if (cached_has_bits & 0x02000000u) {
       total_size += 2 + 1;
     }
 
-    // bool nextOptionPartial = 56;
+    // bool puttable = 52;
     if (cached_has_bits & 0x04000000u) {
+      total_size += 2 + 1;
+    }
+
+    // bool nextOptionPartial = 56;
+    if (cached_has_bits & 0x08000000u) {
       total_size += 2 + 1;
     }
 
@@ -2877,45 +2918,47 @@ void ContractDetails::MergeFrom(const ContractDetails& from) {
       _internal_set_eventcontractdescription2(from._internal_eventcontractdescription2());
     }
     if (cached_has_bits & 0x00008000u) {
-      pricemagnifier_ = from.pricemagnifier_;
+      _internal_set_minalgosize(from._internal_minalgosize());
     }
-    _has_bits_[1] |= cached_has_bits;
   }
   if (cached_has_bits & 0x00ff0000u) {
     if (cached_has_bits & 0x00010000u) {
-      underconid_ = from.underconid_;
+      pricemagnifier_ = from.pricemagnifier_;
     }
     if (cached_has_bits & 0x00020000u) {
-      evmultiplier_ = from.evmultiplier_;
+      underconid_ = from.underconid_;
     }
     if (cached_has_bits & 0x00040000u) {
-      agggroup_ = from.agggroup_;
+      evmultiplier_ = from.evmultiplier_;
     }
     if (cached_has_bits & 0x00080000u) {
-      fundclosed_ = from.fundclosed_;
+      agggroup_ = from.agggroup_;
     }
     if (cached_has_bits & 0x00100000u) {
-      fundclosedfornewinvestors_ = from.fundclosedfornewinvestors_;
+      fundclosed_ = from.fundclosed_;
     }
     if (cached_has_bits & 0x00200000u) {
-      fundclosedfornewmoney_ = from.fundclosedfornewmoney_;
+      fundclosedfornewinvestors_ = from.fundclosedfornewinvestors_;
     }
     if (cached_has_bits & 0x00400000u) {
-      convertible_ = from.convertible_;
+      fundclosedfornewmoney_ = from.fundclosedfornewmoney_;
     }
     if (cached_has_bits & 0x00800000u) {
-      coupon_ = from.coupon_;
+      convertible_ = from.convertible_;
     }
     _has_bits_[1] |= cached_has_bits;
   }
-  if (cached_has_bits & 0x07000000u) {
+  if (cached_has_bits & 0x0f000000u) {
     if (cached_has_bits & 0x01000000u) {
-      callable_ = from.callable_;
+      coupon_ = from.coupon_;
     }
     if (cached_has_bits & 0x02000000u) {
-      puttable_ = from.puttable_;
+      callable_ = from.callable_;
     }
     if (cached_has_bits & 0x04000000u) {
+      puttable_ = from.puttable_;
+    }
+    if (cached_has_bits & 0x08000000u) {
       nextoptionpartial_ = from.nextoptionpartial_;
     }
     _has_bits_[1] |= cached_has_bits;
@@ -2994,6 +3037,7 @@ void ContractDetails::InternalSwap(ContractDetails* other) {
   eventcontract1_.Swap(&other->eventcontract1_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   eventcontractdescription1_.Swap(&other->eventcontractdescription1_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   eventcontractdescription2_.Swap(&other->eventcontractdescription2_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  minalgosize_.Swap(&other->minalgosize_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(ContractDetails, nextoptionpartial_)
       + sizeof(ContractDetails::nextoptionpartial_)

@@ -613,6 +613,15 @@ namespace TWSLib
             set { if (data != null) data.EventContractDescription2 = value; }
         }
 
+        /**
+        * @brief Minimum order quantity for an algo
+        */
+        object MinAlgoSize
+        {
+            get { return data != null ? data.MinAlgoSize : default(object); }
+            set { if (data != null) data.MinAlgoSize = Util.GetDecimal(value); }
+        }
+
         string TWSLib.IContractDetails.marketName
         {
             get { return MarketName; }
@@ -931,6 +940,11 @@ namespace TWSLib
         string TWSLib.IContractDetails.eventContractDescription2
         {
             get { return EventContractDescription2; }
+        }
+
+        object TWSLib.IContractDetails.minAlgoSize
+        {
+            get { return MinAlgoSize; }
         }
 
         public static explicit operator ComContractDetails(ContractDetails cd)

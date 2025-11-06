@@ -2571,6 +2571,7 @@ Friend Class MainForm
         m_utils.addListItem(Utils.ListType.ServerResponses, "  minSize = " & Util.DecimalMaxString(contractDetails.MinSize))
         m_utils.addListItem(Utils.ListType.ServerResponses, "  sizeIncrement = " & Util.DecimalMaxString(contractDetails.SizeIncrement))
         m_utils.addListItem(Utils.ListType.ServerResponses, "  suggestedSizeIncrement = " & Util.DecimalMaxString(contractDetails.SuggestedSizeIncrement))
+        m_utils.addListItem(Utils.ListType.ServerResponses, "  minAlgoSize = " & Util.DecimalMaxString(contractDetails.MinAlgoSize))
         m_utils.addListItem(Utils.ListType.ServerResponses, "  eventContract1 = " & contractDetails.EventContract1)
         m_utils.addListItem(Utils.ListType.ServerResponses, "  eventContractDescription1 = " & contractDetails.EventContractDescription1)
         m_utils.addListItem(Utils.ListType.ServerResponses, "  eventContractDescription2 = " & contractDetails.EventContractDescription2)

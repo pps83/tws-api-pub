@@ -140,6 +140,7 @@ public class EWrapperMsgGenerator {
         + "minSize = " + contractDetails.minSize() + "\n"
         + "sizeIncrement = " + contractDetails.sizeIncrement() + "\n"
         + "suggestedSizeIncrement = " + contractDetails.suggestedSizeIncrement() + "\n"
+        + "minAlgoSize = " + contractDetails.minAlgoSize() + "\n"
         + contractDetailsFundData(contractDetails)
         + contractDetailsSecIdList(contractDetails) 
         + contractDetailsIneligibilityReasons(contractDetails)

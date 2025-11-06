@@ -99,6 +99,7 @@ public class EDecoderUtils {
         if (contractDetailsProto.hasMinSize()) contractDetails.minSize(Util.stringToDecimal(contractDetailsProto.getMinSize()));
         if (contractDetailsProto.hasSizeIncrement()) contractDetails.sizeIncrement(Util.stringToDecimal(contractDetailsProto.getSizeIncrement()));
         if (contractDetailsProto.hasSuggestedSizeIncrement()) contractDetails.suggestedSizeIncrement(Util.stringToDecimal(contractDetailsProto.getSuggestedSizeIncrement()));
+        if (contractDetailsProto.hasMinAlgoSize()) contractDetails.minAlgoSize(Util.stringToDecimal(contractDetailsProto.getMinAlgoSize()));
 
         setLastTradeDate(contract.lastTradeDateOrContractMonth(), contractDetails, isBond);
 

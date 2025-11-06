@@ -531,6 +531,17 @@ namespace IBApi
             //! @endcond
         }
 
+        /**
+         * @brief Minimum order quantity for an algo
+         */
+        public decimal MinAlgoSize
+        {
+            //! @cond
+            get;
+            set;
+            //! @endcond
+        }
+
         // FUND values
 
         /**
@@ -647,6 +658,7 @@ namespace IBApi
             MinSize = decimal.MaxValue;
             SizeIncrement = decimal.MaxValue;
             SuggestedSizeIncrement = decimal.MaxValue;
+            MinAlgoSize = decimal.MaxValue;
         }
     }
 

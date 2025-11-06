@@ -402,6 +402,7 @@ namespace Samples
             Console.WriteLine("\tMinSize: " + Util.DecimalMaxString(contractDetails.MinSize));
             Console.WriteLine("\tSizeIncrement: " + Util.DecimalMaxString(contractDetails.SizeIncrement));
             Console.WriteLine("\tSuggestedSizeIncrement: " + Util.DecimalMaxString(contractDetails.SuggestedSizeIncrement));
+            Console.WriteLine("\tMinAlgoSize: " + Util.DecimalMaxString(contractDetails.MinAlgoSize));
             Console.WriteLine("\tEventContract1: " + contractDetails.EventContract1);
             Console.WriteLine("\tEventContractDescription1: " + contractDetails.EventContractDescription1);
             Console.WriteLine("\tEventContractDescription2: " + contractDetails.EventContractDescription2);
