@@ -699,7 +699,7 @@ namespace TWSLib
 
         object TWSLib.IContractDetails.secIdList
         {
-            get { return SecIdList; }
+            get { return new TWSLib.ComTagValueList(SecIdList); }
         }
 
         string TWSLib.IContractDetails.cusip
