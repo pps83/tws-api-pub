@@ -1685,6 +1685,7 @@ namespace IBApi
             var lengthPos = prepareBuffer(paramsList);
 
             int orderId = placeOrderRequestProto.HasOrderId ? placeOrderRequestProto.OrderId : int.MaxValue;
+            if (placeOrderRequestProto.Order != null && !ValidateOrderParameters(placeOrderRequestProto.Order, orderId)) return;
 
             try
             {
@@ -5522,6 +5523,60 @@ namespace IBApi
                 ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, "  It does not support tradingClass parameters in placeOrder.");
                 return false;
             }
+            return true;
+        }
+
+        protected bool ValidateOrderParameters(protobuf.Order order, int id)
+        {
+            String errorMsg = " The following order parameter is not supported by your TWS version - ";
+            if (serverVersion < MinServerVer.MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_1)
+            {
+                if (order.HasDeactivate)
+                {
+                    ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, errorMsg + " Deactivate");
+                    return false;
+                }
+
+                if (order.HasPostOnly)
+                {
+                    ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, errorMsg + " PostOnly");
+                    return false;
+                }
+
+                if (order.HasAllowPreOpen)
+                {
+                    ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, errorMsg + " AllowPreOpen");
+                    return false;
+                }
+
+                if (order.HasIgnoreOpenAuction)
+                {
+                    ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, errorMsg + " IgnoreOpenAuction");
+                    return false;
+                }
+            }
+
+            if (serverVersion < MinServerVer.MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_2)
+            {
+                if (order.HasRouteMarketableToBbo)
+                {
+                    ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, errorMsg + " RouteMarketableToBbo");
+                    return false;
+                }
+
+                if (order.HasSeekPriceImprovement)
+                {
+                    ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, errorMsg + " SeekPriceImprovement");
+                    return false;
+                }
+
+                if (order.HasWhatIfType)
+                {
+                    ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, errorMsg + " WhatIfType");
+                    return false;
+                }
+            }
+
             return true;
         }
 

@@ -1827,6 +1827,15 @@ void EClient::placeOrderProtoBuf(const protobuf::PlaceOrderRequest& placeOrderRe
         return;
     }
 
+    if (placeOrderRequestProto.has_order()) {
+        std::string wrongParam = validateOrderParameters(placeOrderRequestProto.order());
+        if (!wrongParam.empty()) {
+            m_pEWrapper->error(orderId, Utils::currentTimeMillis(), UPDATE_TWS.code(),
+                UPDATE_TWS.msg() + " The following order parameter is not supported by your TWS version - " + wrongParam, "");
+            return;
+        }
+    }
+
     std::stringstream msg;
     prepareBuffer(msg);
 
@@ -2678,6 +2687,42 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
     closeAndSend(msg.str());
 }
 
+std::string EClient::validateOrderParameters(const protobuf::Order& order)
+{
+    if (m_serverVersion < MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_1) {
+        if (order.has_deactivate()) {
+            return "deactivate";
+        }
+
+        if (order.has_postonly()) {
+            return "postOnly";
+        }
+
+        if (order.has_allowpreopen()) {
+            return "allowPreOpen";
+        }
+
+        if (order.has_ignoreopenauction()) {
+            return "ignoreOpenAuction";
+        }
+    }
+
+    if (m_serverVersion < MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_2) {
+        if (order.has_routemarketabletobbo()) {
+            return "routeMarketableToBbo";
+        }
+
+        if (order.has_seekpriceimprovement()) {
+            return "seekPriceImprovement";
+        }
+
+        if (order.has_whatiftype()) {
+            return "whatIfType";
+        }
+    }
+
+    return "";
+}
 
 void EClient::cancelOrderProtoBuf(const protobuf::CancelOrderRequest& cancelOrderRequestProto)
 {
