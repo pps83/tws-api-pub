@@ -628,6 +628,7 @@ private:
 
 	virtual int receive(char* buf, size_t sz) = 0;
 	static bool isAsciiPrintable(const std::string& s);
+	std::string validateOrderParameters(const protobuf::Order& order);
 
 protected:
 

@@ -69,6 +69,7 @@ import com.ib.client.protobuf.NewsArticleRequestProto;
 import com.ib.client.protobuf.NewsBulletinsRequestProto;
 import com.ib.client.protobuf.NewsProvidersRequestProto;
 import com.ib.client.protobuf.OpenOrdersRequestProto;
+import com.ib.client.protobuf.OrderProto;
 import com.ib.client.protobuf.PlaceOrderRequestProto;
 import com.ib.client.protobuf.PnLRequestProto;
 import com.ib.client.protobuf.PnLSingleRequestProto;
@@ -424,9 +425,11 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3 = 213;
     protected static final int MIN_SERVER_VER_ADD_Z_SUFFIX_TO_UTC_DATE_TIME = 214;
     protected static final int MIN_SERVER_VER_CANCEL_CONTRACT_DATA = 215;
-    
+    protected static final int MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_1 = 216;
+    protected static final int MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_2 = 217;
+
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_CANCEL_CONTRACT_DATA; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_2; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();
@@ -2196,6 +2199,14 @@ public abstract class EClient {
 
         int orderId = placeOrderRequestProto.hasOrderId() ? placeOrderRequestProto.getOrderId() : Integer.MAX_VALUE;
 
+        if (placeOrderRequestProto.hasOrder()) {
+            String wrongParam = validateOrderParameters(placeOrderRequestProto.getOrder());
+            if (wrongParam != null) {
+                error(orderId, EClientErrors.UPDATE_TWS, " The following order parameter is not supported by your TWS version - " + wrongParam);
+                return;
+            }
+        }
+
         try {
             Builder b = prepareBuffer(); 
             sendMsgId(b, PLACE_ORDER + PROTOBUF_MSG_ID);
@@ -3080,6 +3091,41 @@ public abstract class EClient {
             error(id, EClientErrors.FAIL_SEND_ORDER, e.toString());
             close();
         }
+    }
+
+    private String validateOrderParameters(OrderProto.Order order) {
+        if (m_serverVersion < MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_1) {
+            if (order.hasDeactivate()) {
+                return "deactivate";
+            }
+
+            if (order.hasPostOnly()) {
+                return "postOnly";
+            }
+
+            if (order.hasAllowPreOpen()) {
+                return "allowPreOpen";
+            }
+
+            if (order.hasIgnoreOpenAuction()) {
+                return "ignoreOpenAuction";
+            }
+        }
+
+        if (m_serverVersion < MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_2) {
+            if (order.hasRouteMarketableToBbo()) {
+                return "routeMarketableToBbo";
+            }
+
+            if (order.hasSeekPriceImprovement()) {
+                return "seekPriceImprovement";
+            }
+
+            if (order.hasWhatIfType()) {
+                return "whatIfType";
+            }
+        }
+        return null;
     }
 
     public synchronized void reqAccountUpdates(boolean subscribe, String acctCode) {

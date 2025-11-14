@@ -173,13 +173,15 @@ const int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_2        = 212;
 const int MIN_SERVER_VER_PROTOBUF_REST_MESSAGES_3        = 213;
 const int MIN_SERVER_VER_ADD_Z_SUFFIX_TO_UTC_DATE_TIME   = 214;
 const int MIN_SERVER_VER_CANCEL_CONTRACT_DATA            = 215;
+const int MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_1       = 216;
+const int MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_2       = 217;
 
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_CANCEL_CONTRACT_DATA;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_2;
 
 
 // incoming msg id's
