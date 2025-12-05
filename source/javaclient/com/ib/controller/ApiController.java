@@ -929,6 +929,13 @@ public class ApiController implements EWrapper {
 		if (order.orderId() == 0) {
 			order.orderId( m_orderId++);
 		}
+		if (!order.slOrderType().isEmpty()) {
+			order.slOrderId(m_orderId++);
+		}
+		if (!order.ptOrderType().isEmpty()) {
+			order.ptOrderId(m_orderId++);
+		}
+		
 		if (handler != null) {
 			m_orderHandlers.put( order.orderId(), handler);
 		}

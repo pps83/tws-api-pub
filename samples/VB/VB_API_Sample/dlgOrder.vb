@@ -162,6 +162,7 @@ Friend Class dlgOrder
     Friend WithEvents chkUsePriceMgmtAlgo As System.Windows.Forms.CheckBox
     Friend WithEvents txtIssuerId As TextBox
     Friend WithEvents Label17 As Label
+    Friend WithEvents cmdAttachedOrders As Button
     Public WithEvents txtIncludeExpired As System.Windows.Forms.TextBox
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
         Me.Frame1 = New System.Windows.Forms.GroupBox()
@@ -188,6 +189,8 @@ Friend Class dlgOrder
         Me.cmdCancel = New System.Windows.Forms.Button()
         Me.cmdOk = New System.Windows.Forms.Button()
         Me.frameTickerDesc = New System.Windows.Forms.GroupBox()
+        Me.txtIssuerId = New System.Windows.Forms.TextBox()
+        Me.Label17 = New System.Windows.Forms.Label()
         Me.txtTradingClass = New System.Windows.Forms.TextBox()
         Me.Label8 = New System.Windows.Forms.Label()
         Me.txtSecId = New System.Windows.Forms.TextBox()
@@ -267,8 +270,7 @@ Friend Class dlgOrder
         Me.labelMarketDataType = New System.Windows.Forms.Label()
         Me.frameMarketDataType = New System.Windows.Forms.GroupBox()
         Me.cmbMarketDataType = New System.Windows.Forms.ComboBox()
-        Me.Label17 = New System.Windows.Forms.Label()
-        Me.txtIssuerId = New System.Windows.Forms.TextBox()
+        Me.cmdAttachedOrders = New System.Windows.Forms.Button()
         Me.Frame1.SuspendLayout()
         Me.frameTickerDesc.SuspendLayout()
         Me.GroupBox1.SuspendLayout()
@@ -660,6 +662,24 @@ Friend Class dlgOrder
         Me.frameTickerDesc.TabIndex = 1
         Me.frameTickerDesc.TabStop = False
         Me.frameTickerDesc.Text = "Ticker Description"
+        '
+        'txtIssuerId
+        '
+        Me.txtIssuerId.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtIssuerId.Location = New System.Drawing.Point(120, 437)
+        Me.txtIssuerId.Name = "txtIssuerId"
+        Me.txtIssuerId.Size = New System.Drawing.Size(85, 13)
+        Me.txtIssuerId.TabIndex = 31
+        '
+        'Label17
+        '
+        Me.Label17.AutoSize = True
+        Me.Label17.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.Label17.Location = New System.Drawing.Point(8, 437)
+        Me.Label17.Name = "Label17"
+        Me.Label17.Size = New System.Drawing.Size(48, 14)
+        Me.Label17.TabIndex = 30
+        Me.Label17.Text = "Issuer Id"
         '
         'txtTradingClass
         '
@@ -1602,6 +1622,7 @@ Friend Class dlgOrder
         'frameOrderDesc
         '
         Me.frameOrderDesc.BackColor = System.Drawing.Color.Gainsboro
+        Me.frameOrderDesc.Controls.Add(Me.cmdAttachedOrders)
         Me.frameOrderDesc.Controls.Add(Me.chkUsePriceMgmtAlgo)
         Me.frameOrderDesc.Controls.Add(Me.txtCashQty)
         Me.frameOrderDesc.Controls.Add(Me.labelCashQty)
@@ -1681,11 +1702,11 @@ Friend Class dlgOrder
         'cmdPegBench
         '
         Me.cmdPegBench.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.cmdPegBench.Location = New System.Drawing.Point(63, 396)
+        Me.cmdPegBench.Location = New System.Drawing.Point(18, 396)
         Me.cmdPegBench.Name = "cmdPegBench"
-        Me.cmdPegBench.Size = New System.Drawing.Size(125, 25)
+        Me.cmdPegBench.Size = New System.Drawing.Size(98, 26)
         Me.cmdPegBench.TabIndex = 24
-        Me.cmdPegBench.Text = "Pegged to benchmark"
+        Me.cmdPegBench.Text = "Peg to bench"
         Me.cmdPegBench.UseVisualStyleBackColor = True
         '
         'cmdAdjustStop
@@ -1770,23 +1791,15 @@ Friend Class dlgOrder
         Me.cmbMarketDataType.Size = New System.Drawing.Size(115, 22)
         Me.cmbMarketDataType.TabIndex = 1
         '
-        'Label17
+        'cmdAttachedOrders
         '
-        Me.Label17.AutoSize = True
-        Me.Label17.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.Label17.Location = New System.Drawing.Point(8, 437)
-        Me.Label17.Name = "Label17"
-        Me.Label17.Size = New System.Drawing.Size(48, 14)
-        Me.Label17.TabIndex = 30
-        Me.Label17.Text = "Issuer Id"
-        '
-        'txtIssuerId
-        '
-        Me.txtIssuerId.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtIssuerId.Location = New System.Drawing.Point(120, 437)
-        Me.txtIssuerId.Name = "txtIssuerId"
-        Me.txtIssuerId.Size = New System.Drawing.Size(85, 13)
-        Me.txtIssuerId.TabIndex = 31
+        Me.cmdAttachedOrders.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.cmdAttachedOrders.Location = New System.Drawing.Point(122, 396)
+        Me.cmdAttachedOrders.Name = "cmdAttachedOrders"
+        Me.cmdAttachedOrders.Size = New System.Drawing.Size(98, 26)
+        Me.cmdAttachedOrders.TabIndex = 25
+        Me.cmdAttachedOrders.Text = "Attached Orders"
+        Me.cmdAttachedOrders.UseVisualStyleBackColor = True
         '
         'dlgOrder
         '
@@ -2409,6 +2422,12 @@ Friend Class dlgOrder
             cmdOptions.Text = "RTB Options"
         End If
 
+        m_orderInfo.Tif = "DAY"
+        m_orderInfo.SlOrderId = Integer.MaxValue
+        m_orderInfo.SlOrderType = ""
+        m_orderInfo.PtOrderId = Integer.MaxValue
+        m_orderInfo.PtOrderType = ""
+
     End Sub
     '--------------------------------------------------------------------------------
     ' Set the various dialog title string for each dialog type and the initial
@@ -2477,8 +2496,13 @@ Friend Class dlgOrder
 
     End Sub
 
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles cmdPegBench.Click
+    Private Sub cmdPegBench_Click(sender As Object, e As EventArgs) Handles cmdPegBench.Click
         Dim dlg = New dlgPegBench(m_orderInfo)
+        dlg.ShowDialog()
+    End Sub
+
+    Private Sub cmdAttachedOrders_Click(sender As Object, e As EventArgs) Handles cmdAttachedOrders.Click
+        Dim dlg = New dlgAttachedOrders(m_orderInfo)
         dlg.ShowDialog()
     End Sub
 

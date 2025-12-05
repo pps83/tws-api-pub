@@ -106,7 +106,7 @@ Module MainModule
         '***************************
         '** Contract information ***
         '***************************
-        contractOperations(client)
+        'contractOperations(client)
 
         '**********************
         '** Market Scanners ***
@@ -131,7 +131,7 @@ Module MainModule
         '*********************
         '** Order handling ***
         '*********************
-        'orderOperations(client, nextValidId)
+        orderOperations(client, nextValidId)
 
         '***********************************
         '** Financial Advisor Exclusive Operations ***
@@ -870,6 +870,9 @@ Module MainModule
         client.placeOrder(increment(nextOrderId), ContractSamples.OptForecastxZeroStrike(), OrderSamples.LimitOrder("BUY", Util.StringToDecimal("1"), 0.05))
         '! [zero_strike_opt_order]
 
+        '! [limit_order_with_stop_loss_and_profit_taker]
+        client.placeOrder(increment(nextOrderId), ContractSamples.USStockAtSmart(), OrderSamples.LimitOrderWithStopLossAndProfitTaker("BUY", Util.StringToDecimal("100"), 40, increment(nextOrderId), increment(nextOrderId)))
+        '! [limit_order_with_stop_loss_and_profit_taker]
     End Sub
 
     Private Sub newsOperations(client As EClientSocket)

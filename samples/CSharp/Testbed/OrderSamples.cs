@@ -369,6 +369,7 @@ namespace Samples
             order.OrderType = "LMT";
             order.TotalQuantity = quantity;
             order.LmtPrice = limitPrice;
+            order.Tif = "DAY";
             // ! [limitorder]
             return order;
         }
@@ -1198,6 +1199,18 @@ namespace Samples
             order.LmtPrice = limitPrice;
             order.ImbalanceOnly = true;
             // ! [limit_on_close_order_with_imbalance_only]
+            return order;
+        }
+
+        public static Order LimitOrderWithStopLossAndProfitTaker(string action, decimal quantity, double limitPrice, int slOrderId, int ptOrderId)
+        {
+            // ! [limit_order_with_stop_loss_and_profit_taker]
+            Order order = OrderSamples.LimitOrder(action, quantity, limitPrice);
+            order.SlOrderId = slOrderId;
+            order.SlOrderType = "PRESET";
+            order.PtOrderId = ptOrderId;
+            order.PtOrderType = "PRESET";
+            // ! [limit_order_with_stop_loss_and_profit_taker]
             return order;
         }
     }

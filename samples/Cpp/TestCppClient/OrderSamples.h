@@ -78,6 +78,7 @@ public:
 	static Order LimitOrderWithCmeTaggingFields(std::string action, Decimal quantity, double limitPrice, std::string extOperator, int manualOrderIndicator);
 	static OrderCancel OrderCancelWithCmeTaggingFields(std::string extOperator, int manualOrderIndicator);
 	static Order LimitOnCloseOrderWithImbalanceOnly(std::string action, Decimal quantity, double limitPrice);
+	static Order LimitOrderWithStopLossAndProfitTaker(std::string action, Decimal quantity, double limitPrice, int slOrderId, int ptOrderId);
 };
 
 #endif

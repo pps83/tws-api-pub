@@ -40,7 +40,20 @@ namespace IBApi
             protobuf.Order orderProto = createOrderProto(order);
             if (orderProto != null) placeOrderRequestProto.Order = orderProto;
 
+            protobuf.AttachedOrders attachedOrdersProto = createAttachedOrdersProto(order);
+            if (attachedOrdersProto != null) placeOrderRequestProto.AttachedOrders = attachedOrdersProto;
+
             return placeOrderRequestProto;
+        }
+
+        public static protobuf.AttachedOrders createAttachedOrdersProto(Order order)
+        {
+            protobuf.AttachedOrders attachedOrdersProto = new protobuf.AttachedOrders();
+            if (Util.IsValidValue(order.SlOrderId)) attachedOrdersProto.SlOrderId = order.SlOrderId;
+            if (!Util.StringIsEmpty(order.SlOrderType)) attachedOrdersProto.SlOrderType = order.SlOrderType;
+            if (Util.IsValidValue(order.PtOrderId)) attachedOrdersProto.PtOrderId = order.PtOrderId;
+            if (!Util.StringIsEmpty(order.PtOrderType)) attachedOrdersProto.PtOrderType = order.PtOrderType;
+            return attachedOrdersProto;
         }
 
         public static protobuf.Order createOrderProto(Order order) 

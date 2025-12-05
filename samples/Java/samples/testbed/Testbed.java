@@ -53,8 +53,8 @@ public class Testbed {
 		//tickDataOperations(wrapper.getClient());
 		//tickOptionComputations(wrapper.getClient());
 		//optionsOperations(wrapper.getClient());
-		//orderOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
-		contractOperations(wrapper.getClient());
+		orderOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
+		//contractOperations(wrapper.getClient());
 		//hedgeSample(wrapper.getClient(), wrapper.getCurrentOrderId());
 		//testAlgoSamples(wrapper.getClient(), wrapper.getCurrentOrderId());
 		//bracketSample(wrapper.getClient(), wrapper.getCurrentOrderId());
@@ -284,6 +284,10 @@ public class Testbed {
         //! [zero_strike_opt_order]
         client.placeOrder(nextOrderId++, ContractSamples.OptForecastxZeroStrike(), OrderSamples.LimitOrder("BUY", Decimal.get(1), 0.05));
         //! [zero_strike_opt_order]
+
+        //! [limit_order_with_stop_loss_and_profit_taker]
+        client.placeOrder(nextOrderId++, ContractSamples.USStockAtSmart(), OrderSamples.LimitOrderWithStopLossAndProfitTaker("BUY", Decimal.get(100), 40, nextOrderId++, nextOrderId++));
+        //! [limit_order_with_stop_loss_and_profit_taker]
 
         Thread.sleep(10000);
         

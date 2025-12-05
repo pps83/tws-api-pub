@@ -646,6 +646,9 @@
     <ClCompile Include="protobuf\CancelHistoricalTicks.pb.cc">
       <Filter>Source Files\protobuf</Filter>
     </ClCompile>
+    <ClCompile Include="protobuf\AttachedOrders.pb.cc">
+      <Filter>Source Files\protobuf</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CommissionReport.h">
@@ -1390,6 +1393,9 @@
       <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelHistoricalTicks.pb.h">
+      <Filter>Header Files\protobuf</Filter>
+    </ClInclude>
+    <ClInclude Include="protobuf\AttachedOrders.pb.h">
       <Filter>Header Files\protobuf</Filter>
     </ClInclude>
   </ItemGroup>

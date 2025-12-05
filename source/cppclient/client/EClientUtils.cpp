@@ -41,7 +41,17 @@ protobuf::PlaceOrderRequest EClientUtils::createPlaceOrderRequestProto(OrderId o
     if (Utils::isValidValue(orderId)) placeOrderRequestProto.set_orderid(orderId);
     placeOrderRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
     placeOrderRequestProto.mutable_order()->CopyFrom(createOrderProto(order));
+    placeOrderRequestProto.mutable_attachedorders()->CopyFrom(createAttachedOrdersProto(order));
     return placeOrderRequestProto;
+}
+
+protobuf::AttachedOrders EClientUtils::createAttachedOrdersProto(const Order& order) {
+    protobuf::AttachedOrders attachedOrdersProto;
+    if (Utils::isValidValue(order.slOrderId)) attachedOrdersProto.set_slorderid(order.slOrderId);
+    if (!Utils::stringIsEmpty(order.slOrderType)) attachedOrdersProto.set_slordertype(order.slOrderType.c_str());
+    if (Utils::isValidValue(order.ptOrderId)) attachedOrdersProto.set_ptorderid(order.ptOrderId);
+    if (!Utils::stringIsEmpty(order.ptOrderType)) attachedOrdersProto.set_ptordertype(order.ptOrderType.c_str());
+    return attachedOrdersProto;
 }
 
 protobuf::Order EClientUtils::createOrderProto(const Order& order) {

@@ -31,6 +31,7 @@
 #include "google/protobuf/unknown_field_set.h"
 #include "Contract.pb.h"
 #include "Order.pb.h"
+#include "AttachedOrders.pb.h"
 // @@protoc_insertion_point(includes)
 
 // Must be included last.
@@ -218,6 +219,7 @@ class PlaceOrderRequest final : public ::google::protobuf::Message
   enum : int {
     kContractFieldNumber = 2,
     kOrderFieldNumber = 3,
+    kAttachedOrdersFieldNumber = 4,
     kOrderIdFieldNumber = 1,
   };
   // optional .protobuf.Contract contract = 2;
@@ -250,6 +252,21 @@ class PlaceOrderRequest final : public ::google::protobuf::Message
   ::protobuf::Order* _internal_mutable_order();
 
   public:
+  // optional .protobuf.AttachedOrders attachedOrders = 4;
+  bool has_attachedorders() const;
+  void clear_attachedorders() ;
+  const ::protobuf::AttachedOrders& attachedorders() const;
+  PROTOBUF_NODISCARD ::protobuf::AttachedOrders* release_attachedorders();
+  ::protobuf::AttachedOrders* mutable_attachedorders();
+  void set_allocated_attachedorders(::protobuf::AttachedOrders* value);
+  void unsafe_arena_set_allocated_attachedorders(::protobuf::AttachedOrders* value);
+  ::protobuf::AttachedOrders* unsafe_arena_release_attachedorders();
+
+  private:
+  const ::protobuf::AttachedOrders& _internal_attachedorders() const;
+  ::protobuf::AttachedOrders* _internal_mutable_attachedorders();
+
+  public:
   // optional int32 orderId = 1;
   bool has_orderid() const;
   void clear_orderid() ;
@@ -266,7 +283,7 @@ class PlaceOrderRequest final : public ::google::protobuf::Message
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      2, 3, 2,
+      2, 4, 3,
       0, 2>
       _table_;
 
@@ -288,6 +305,7 @@ class PlaceOrderRequest final : public ::google::protobuf::Message
     ::google::protobuf::internal::CachedSize _cached_size_;
     ::protobuf::Contract* contract_;
     ::protobuf::Order* order_;
+    ::protobuf::AttachedOrders* attachedorders_;
     ::int32_t orderid_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
@@ -313,13 +331,13 @@ class PlaceOrderRequest final : public ::google::protobuf::Message
 
 // optional int32 orderId = 1;
 inline bool PlaceOrderRequest::has_orderid() const {
-  bool value = (_impl_._has_bits_[0] & 0x00000004u) != 0;
+  bool value = (_impl_._has_bits_[0] & 0x00000008u) != 0;
   return value;
 }
 inline void PlaceOrderRequest::clear_orderid() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.orderid_ = 0;
-  _impl_._has_bits_[0] &= ~0x00000004u;
+  _impl_._has_bits_[0] &= ~0x00000008u;
 }
 inline ::int32_t PlaceOrderRequest::orderid() const {
   // @@protoc_insertion_point(field_get:protobuf.PlaceOrderRequest.orderId)
@@ -327,7 +345,7 @@ inline ::int32_t PlaceOrderRequest::orderid() const {
 }
 inline void PlaceOrderRequest::set_orderid(::int32_t value) {
   _internal_set_orderid(value);
-  _impl_._has_bits_[0] |= 0x00000004u;
+  _impl_._has_bits_[0] |= 0x00000008u;
   // @@protoc_insertion_point(field_set:protobuf.PlaceOrderRequest.orderId)
 }
 inline ::int32_t PlaceOrderRequest::_internal_orderid() const {
@@ -519,6 +537,97 @@ inline void PlaceOrderRequest::set_allocated_order(::protobuf::Order* value) {
 
   _impl_.order_ = reinterpret_cast<::protobuf::Order*>(value);
   // @@protoc_insertion_point(field_set_allocated:protobuf.PlaceOrderRequest.order)
+}
+
+// optional .protobuf.AttachedOrders attachedOrders = 4;
+inline bool PlaceOrderRequest::has_attachedorders() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000004u) != 0;
+  PROTOBUF_ASSUME(!value || _impl_.attachedorders_ != nullptr);
+  return value;
+}
+inline const ::protobuf::AttachedOrders& PlaceOrderRequest::_internal_attachedorders() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::protobuf::AttachedOrders* p = _impl_.attachedorders_;
+  return p != nullptr ? *p : reinterpret_cast<const ::protobuf::AttachedOrders&>(::protobuf::_AttachedOrders_default_instance_);
+}
+inline const ::protobuf::AttachedOrders& PlaceOrderRequest::attachedorders() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:protobuf.PlaceOrderRequest.attachedOrders)
+  return _internal_attachedorders();
+}
+inline void PlaceOrderRequest::unsafe_arena_set_allocated_attachedorders(::protobuf::AttachedOrders* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.attachedorders_);
+  }
+  _impl_.attachedorders_ = reinterpret_cast<::protobuf::AttachedOrders*>(value);
+  if (value != nullptr) {
+    _impl_._has_bits_[0] |= 0x00000004u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000004u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:protobuf.PlaceOrderRequest.attachedOrders)
+}
+inline ::protobuf::AttachedOrders* PlaceOrderRequest::release_attachedorders() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  _impl_._has_bits_[0] &= ~0x00000004u;
+  ::protobuf::AttachedOrders* released = _impl_.attachedorders_;
+  _impl_.attachedorders_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::protobuf::AttachedOrders* PlaceOrderRequest::unsafe_arena_release_attachedorders() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:protobuf.PlaceOrderRequest.attachedOrders)
+
+  _impl_._has_bits_[0] &= ~0x00000004u;
+  ::protobuf::AttachedOrders* temp = _impl_.attachedorders_;
+  _impl_.attachedorders_ = nullptr;
+  return temp;
+}
+inline ::protobuf::AttachedOrders* PlaceOrderRequest::_internal_mutable_attachedorders() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.attachedorders_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::protobuf::AttachedOrders>(GetArena());
+    _impl_.attachedorders_ = reinterpret_cast<::protobuf::AttachedOrders*>(p);
+  }
+  return _impl_.attachedorders_;
+}
+inline ::protobuf::AttachedOrders* PlaceOrderRequest::mutable_attachedorders() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  _impl_._has_bits_[0] |= 0x00000004u;
+  ::protobuf::AttachedOrders* _msg = _internal_mutable_attachedorders();
+  // @@protoc_insertion_point(field_mutable:protobuf.PlaceOrderRequest.attachedOrders)
+  return _msg;
+}
+inline void PlaceOrderRequest::set_allocated_attachedorders(::protobuf::AttachedOrders* value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.attachedorders_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::MessageLite*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    _impl_._has_bits_[0] |= 0x00000004u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000004u;
+  }
+
+  _impl_.attachedorders_ = reinterpret_cast<::protobuf::AttachedOrders*>(value);
+  // @@protoc_insertion_point(field_set_allocated:protobuf.PlaceOrderRequest.attachedOrders)
 }
 
 #ifdef __GNUC__

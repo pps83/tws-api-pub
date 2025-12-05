@@ -403,5 +403,17 @@ namespace TWSLib
 
         [DispId(207)]
         int whatIfType { get; set; }
+
+        [DispId(208)]
+        int slOrderId { get; set; }
+
+        [DispId(209)]
+        string slOrderType { get; set; }
+
+        [DispId(210)]
+        int ptOrderId { get; set; }
+
+        [DispId(211)]
+        string ptOrderType { get; set; }
     }
 }

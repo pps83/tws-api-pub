@@ -34,6 +34,7 @@
 #include <google/protobuf/unknown_field_set.h>
 #include "Contract.pb.h"
 #include "Order.pb.h"
+#include "AttachedOrders.pb.h"
 // @@protoc_insertion_point(includes)
 #include <google/protobuf/port_def.inc>
 #define PROTOBUF_INTERNAL_EXPORT_PlaceOrderRequest_2eproto
@@ -183,6 +184,7 @@ class PlaceOrderRequest PROTOBUF_FINAL :
   enum : int {
     kContractFieldNumber = 2,
     kOrderFieldNumber = 3,
+    kAttachedOrdersFieldNumber = 4,
     kOrderIdFieldNumber = 1,
   };
   // .protobuf.Contract contract = 2;
@@ -221,6 +223,24 @@ class PlaceOrderRequest PROTOBUF_FINAL :
       ::protobuf::Order* order);
   ::protobuf::Order* unsafe_arena_release_order();
 
+  // .protobuf.AttachedOrders attachedOrders = 4;
+  bool has_attachedorders() const;
+  private:
+  bool _internal_has_attachedorders() const;
+  public:
+  void clear_attachedorders();
+  const ::protobuf::AttachedOrders& attachedorders() const;
+  ::protobuf::AttachedOrders* release_attachedorders();
+  ::protobuf::AttachedOrders* mutable_attachedorders();
+  void set_allocated_attachedorders(::protobuf::AttachedOrders* attachedorders);
+  private:
+  const ::protobuf::AttachedOrders& _internal_attachedorders() const;
+  ::protobuf::AttachedOrders* _internal_mutable_attachedorders();
+  public:
+  void unsafe_arena_set_allocated_attachedorders(
+      ::protobuf::AttachedOrders* attachedorders);
+  ::protobuf::AttachedOrders* unsafe_arena_release_attachedorders();
+
   // int32 orderId = 1;
   bool has_orderid() const;
   private:
@@ -245,6 +265,7 @@ class PlaceOrderRequest PROTOBUF_FINAL :
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   ::protobuf::Contract* contract_;
   ::protobuf::Order* order_;
+  ::protobuf::AttachedOrders* attachedorders_;
   ::PROTOBUF_NAMESPACE_ID::int32 orderid_;
   friend struct ::TableStruct_PlaceOrderRequest_2eproto;
 };
@@ -261,7 +282,7 @@ class PlaceOrderRequest PROTOBUF_FINAL :
 
 // int32 orderId = 1;
 inline bool PlaceOrderRequest::_internal_has_orderid() const {
-  bool value = (_has_bits_[0] & 0x00000004u) != 0;
+  bool value = (_has_bits_[0] & 0x00000008u) != 0;
   return value;
 }
 inline bool PlaceOrderRequest::has_orderid() const {
@@ -269,7 +290,7 @@ inline bool PlaceOrderRequest::has_orderid() const {
 }
 inline void PlaceOrderRequest::clear_orderid() {
   orderid_ = 0;
-  _has_bits_[0] &= ~0x00000004u;
+  _has_bits_[0] &= ~0x00000008u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::int32 PlaceOrderRequest::_internal_orderid() const {
   return orderid_;
@@ -279,7 +300,7 @@ inline ::PROTOBUF_NAMESPACE_ID::int32 PlaceOrderRequest::orderid() const {
   return _internal_orderid();
 }
 inline void PlaceOrderRequest::_internal_set_orderid(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _has_bits_[0] |= 0x00000004u;
+  _has_bits_[0] |= 0x00000008u;
   orderid_ = value;
 }
 inline void PlaceOrderRequest::set_orderid(::PROTOBUF_NAMESPACE_ID::int32 value) {
@@ -439,6 +460,83 @@ inline void PlaceOrderRequest::set_allocated_order(::protobuf::Order* order) {
   }
   order_ = order;
   // @@protoc_insertion_point(field_set_allocated:protobuf.PlaceOrderRequest.order)
+}
+
+// .protobuf.AttachedOrders attachedOrders = 4;
+inline bool PlaceOrderRequest::_internal_has_attachedorders() const {
+  bool value = (_has_bits_[0] & 0x00000004u) != 0;
+  PROTOBUF_ASSUME(!value || attachedorders_ != nullptr);
+  return value;
+}
+inline bool PlaceOrderRequest::has_attachedorders() const {
+  return _internal_has_attachedorders();
+}
+inline const ::protobuf::AttachedOrders& PlaceOrderRequest::_internal_attachedorders() const {
+  const ::protobuf::AttachedOrders* p = attachedorders_;
+  return p != nullptr ? *p : *reinterpret_cast<const ::protobuf::AttachedOrders*>(
+      &::protobuf::_AttachedOrders_default_instance_);
+}
+inline const ::protobuf::AttachedOrders& PlaceOrderRequest::attachedorders() const {
+  // @@protoc_insertion_point(field_get:protobuf.PlaceOrderRequest.attachedOrders)
+  return _internal_attachedorders();
+}
+inline void PlaceOrderRequest::unsafe_arena_set_allocated_attachedorders(
+    ::protobuf::AttachedOrders* attachedorders) {
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(attachedorders_);
+  }
+  attachedorders_ = attachedorders;
+  if (attachedorders) {
+    _has_bits_[0] |= 0x00000004u;
+  } else {
+    _has_bits_[0] &= ~0x00000004u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:protobuf.PlaceOrderRequest.attachedOrders)
+}
+inline ::protobuf::AttachedOrders* PlaceOrderRequest::release_attachedorders() {
+  auto temp = unsafe_arena_release_attachedorders();
+  if (GetArena() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+  return temp;
+}
+inline ::protobuf::AttachedOrders* PlaceOrderRequest::unsafe_arena_release_attachedorders() {
+  // @@protoc_insertion_point(field_release:protobuf.PlaceOrderRequest.attachedOrders)
+  _has_bits_[0] &= ~0x00000004u;
+  ::protobuf::AttachedOrders* temp = attachedorders_;
+  attachedorders_ = nullptr;
+  return temp;
+}
+inline ::protobuf::AttachedOrders* PlaceOrderRequest::_internal_mutable_attachedorders() {
+  _has_bits_[0] |= 0x00000004u;
+  if (attachedorders_ == nullptr) {
+    auto* p = CreateMaybeMessage<::protobuf::AttachedOrders>(GetArena());
+    attachedorders_ = p;
+  }
+  return attachedorders_;
+}
+inline ::protobuf::AttachedOrders* PlaceOrderRequest::mutable_attachedorders() {
+  // @@protoc_insertion_point(field_mutable:protobuf.PlaceOrderRequest.attachedOrders)
+  return _internal_mutable_attachedorders();
+}
+inline void PlaceOrderRequest::set_allocated_attachedorders(::protobuf::AttachedOrders* attachedorders) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArena();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(attachedorders_);
+  }
+  if (attachedorders) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(attachedorders)->GetArena();
+    if (message_arena != submessage_arena) {
+      attachedorders = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, attachedorders, submessage_arena);
+    }
+    _has_bits_[0] |= 0x00000004u;
+  } else {
+    _has_bits_[0] &= ~0x00000004u;
+  }
+  attachedorders_ = attachedorders;
+  // @@protoc_insertion_point(field_set_allocated:protobuf.PlaceOrderRequest.attachedOrders)
 }
 
 #ifdef __GNUC__

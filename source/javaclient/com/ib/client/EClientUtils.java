@@ -13,6 +13,7 @@ import com.ib.client.protobuf.AccountDataRequestProto;
 import com.ib.client.protobuf.AccountSummaryRequestProto;
 import com.ib.client.protobuf.AccountUpdatesMultiRequestProto;
 import com.ib.client.protobuf.AllOpenOrdersRequestProto;
+import com.ib.client.protobuf.AttachedOrdersProto;
 import com.ib.client.protobuf.AutoOpenOrdersRequestProto;
 import com.ib.client.protobuf.CalculateImpliedVolatilityRequestProto;
 import com.ib.client.protobuf.CalculateOptionPriceRequestProto;
@@ -130,7 +131,19 @@ public class EClientUtils {
         OrderProto.Order orderProto = createOrderProto(order);
         if (orderProto != null) placeOrderRequestBuilder.setOrder(orderProto);
 
+        AttachedOrdersProto.AttachedOrders attachedOrdersProto = createAttachedOrdersProto(order);
+        if (attachedOrdersProto != null) placeOrderRequestBuilder.setAttachedOrders(attachedOrdersProto);
+
         return placeOrderRequestBuilder.build();
+    }
+
+    public static AttachedOrdersProto.AttachedOrders createAttachedOrdersProto(Order order) {
+        AttachedOrdersProto.AttachedOrders.Builder attachedOrdersProtoBuilder = AttachedOrdersProto.AttachedOrders.newBuilder();
+        if (Util.isValidValue(order.slOrderId())) attachedOrdersProtoBuilder.setSlOrderId(order.slOrderId());
+        if (!Util.StringIsEmpty(order.slOrderType())) attachedOrdersProtoBuilder.setSlOrderType(order.slOrderType());
+        if (Util.isValidValue(order.ptOrderId())) attachedOrdersProtoBuilder.setPtOrderId(order.ptOrderId());
+        if (!Util.StringIsEmpty(order.ptOrderType())) attachedOrdersProtoBuilder.setPtOrderType(order.ptOrderType());
+        return attachedOrdersProtoBuilder.build();
     }
 
     public static OrderProto.Order createOrderProto(Order order) throws EClientException {

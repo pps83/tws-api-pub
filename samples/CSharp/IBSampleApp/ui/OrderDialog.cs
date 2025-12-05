@@ -223,6 +223,7 @@ namespace IBSampleApp
             FillAdjustedStops(order);
             FillConditions(order);
             FillPegBestPegMid(order);
+            FillAttachedOrders(order);
 
             return order;
         }
@@ -486,6 +487,14 @@ namespace IBSampleApp
                 order.MidOffsetAtWhole = double.Parse(tbMidOffsetAtWhole.Text);
             if (!string.IsNullOrWhiteSpace(tbMidOffsetAtHalf.Text))
                 order.MidOffsetAtHalf = double.Parse(tbMidOffsetAtHalf.Text);
+        }
+
+        private void FillAttachedOrders(Order order)
+        {
+            if (!string.IsNullOrWhiteSpace(textBoxStopLossOrderType.Text))
+                order.SlOrderType = textBoxStopLossOrderType.Text;
+            if (!string.IsNullOrWhiteSpace(textBoxProfitTakerOrderType.Text))
+                order.PtOrderType = textBoxProfitTakerOrderType.Text;
         }
 
         public async void SetOrder(Order order)

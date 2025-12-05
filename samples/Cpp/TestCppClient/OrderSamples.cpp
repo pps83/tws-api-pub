@@ -357,6 +357,7 @@ Order OrderSamples::LimitOrder(std::string action, Decimal quantity, double limi
 	order.orderType = "LMT";
 	order.totalQuantity = quantity;
 	order.lmtPrice = limitPrice;
+	order.tif = "DAY";
 	// ! [limitorder]
 	return order;
 }
@@ -1131,5 +1132,16 @@ Order OrderSamples::LimitOnCloseOrderWithImbalanceOnly(std::string action, Decim
 	order.lmtPrice = limitPrice;
 	order.imbalanceOnly = true;
 	// ! [limit_on_close_order_with_imbalance_only]
+	return order;
+}
+
+Order OrderSamples::LimitOrderWithStopLossAndProfitTaker(std::string action, Decimal quantity, double limitPrice, int slOrderId, int ptOrderId) {
+	// ! [limit_order_with_stop_loss_and_profit_taker]
+	Order order = OrderSamples::LimitOrder(action, quantity, limitPrice);
+	order.slOrderId = slOrderId;
+	order.slOrderType = "PRESET";
+	order.ptOrderId = ptOrderId;
+	order.ptOrderType = "PRESET";
+	// ! [limit_order_with_stop_loss_and_profit_taker]
 	return order;
 }

@@ -350,12 +350,12 @@ class TestApp(TestWrapper, TestClient):
             #self.marketScannersOperations_req()
             #self.fundamentalsOperations_req()
             #self.bulletinsOperations_req()
-            self.contractOperations_req()
+            #self.contractOperations_req()
             #self.newsOperations_req()
             #self.miscelaneousOperations()
             #self.linkingOperations()
             #self.financialAdvisorOperations()
-            #self.orderOperations_req()
+            self.orderOperations_req()
             #self.rerouteCFDOperations()
             #self.marketRuleOperations()
             #self.pnlOperations_req()
@@ -2062,6 +2062,10 @@ class TestApp(TestWrapper, TestClient):
         # ! [zero_strike_opt_order]
         self.placeOrder(self.nextOrderId(), ContractSamples.OptForecastxZeroStrike(), OrderSamples.LimitOrder("BUY", Decimal("1"), 0.05));
         # ! [zero_strike_opt_order]
+
+        # ! [limit_order_with_stop_loss_and_profit_taker]
+        self.placeOrder(self.nextOrderId(), ContractSamples.USStockAtSmart(), OrderSamples.LimitOrderWithStopLossAndProfitTaker("BUY", Decimal("100"), 40, self.nextOrderId(), self.nextOrderId()));
+        # ! [limit_order_with_stop_loss_and_profit_taker]
 
     def orderOperations_cancel(self):
         if self.simplePlaceOid is not None:

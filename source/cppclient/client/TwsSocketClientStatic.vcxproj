@@ -287,6 +287,9 @@
     <ClCompile Include="protobuf\AllOpenOrdersRequest.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\AttachedOrders.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="protobuf\AutoOpenOrdersRequest.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -887,6 +890,7 @@
     <ClInclude Include="protobuf\AccountUpdateTime.pb.h" />
     <ClInclude Include="protobuf\AccountValue.pb.h" />
     <ClInclude Include="protobuf\AllOpenOrdersRequest.pb.h" />
+    <ClInclude Include="protobuf\AttachedOrders.pb.h" />
     <ClInclude Include="protobuf\AutoOpenOrdersRequest.pb.h" />
     <ClInclude Include="protobuf\CalculateImpliedVolatilityRequest.pb.h" />
     <ClInclude Include="protobuf\CalculateOptionPriceRequest.pb.h" />

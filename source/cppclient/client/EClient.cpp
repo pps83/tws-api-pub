@@ -1836,6 +1836,15 @@ void EClient::placeOrderProtoBuf(const protobuf::PlaceOrderRequest& placeOrderRe
         }
     }
 
+    if (placeOrderRequestProto.has_attachedorders()) {
+        std::string wrongParam = validateAttachedOrdersParameters(placeOrderRequestProto.attachedorders());
+        if (!wrongParam.empty()) {
+            m_pEWrapper->error(orderId, Utils::currentTimeMillis(), UPDATE_TWS.code(),
+                UPDATE_TWS.msg() + " The following attached orders parameter is not supported by your TWS version - " + wrongParam, "");
+            return;
+        }
+    }
+
     std::stringstream msg;
     prepareBuffer(msg);
 
@@ -2721,6 +2730,25 @@ std::string EClient::validateOrderParameters(const protobuf::Order& order)
         }
     }
 
+    return "";
+}
+
+std::string EClient::validateAttachedOrdersParameters(const protobuf::AttachedOrders& attachedOrders)
+{
+    if (m_serverVersion < MIN_SERVER_VER_ATTACHED_ORDERS) {
+        if (attachedOrders.has_slorderid()) {
+            return "slOrderId";
+        }
+        if (attachedOrders.has_slordertype()) {
+            return "slOrderType";
+        }
+        if (attachedOrders.has_ptorderid()) {
+            return "ptOrderId";
+        }
+        if (attachedOrders.has_ptordertype()) {
+            return "ptOrderType";
+        }
+    }
     return "";
 }
 

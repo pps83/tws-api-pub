@@ -1686,6 +1686,7 @@ namespace IBApi
 
             int orderId = placeOrderRequestProto.HasOrderId ? placeOrderRequestProto.OrderId : int.MaxValue;
             if (placeOrderRequestProto.Order != null && !ValidateOrderParameters(placeOrderRequestProto.Order, orderId)) return;
+            if (placeOrderRequestProto.AttachedOrders != null && !ValidateAttachedOrdersParameters(placeOrderRequestProto.AttachedOrders, orderId)) return;
 
             try
             {
@@ -5577,6 +5578,35 @@ namespace IBApi
                 }
             }
 
+            return true;
+        }
+
+        protected bool ValidateAttachedOrdersParameters(protobuf.AttachedOrders attachedOrders, int id)
+        {
+            String errorMsg = " The following attached orders parameter is not supported by your TWS version - ";
+            if (serverVersion < MinServerVer.MIN_SERVER_VER_ATTACHED_ORDERS)
+            {
+                if (attachedOrders.HasSlOrderId)
+                {
+                    ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, errorMsg + "SlOrderId");
+                    return false;
+                }
+                if (attachedOrders.HasSlOrderType)
+                {
+                    ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, errorMsg + "SlOrderType");
+                    return false;
+                }
+                if (attachedOrders.HasPtOrderId)
+                {
+                    ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, errorMsg + "PtOrderId");
+                    return false;
+                }
+                if (attachedOrders.HasPtOrderType)
+                {
+                    ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, errorMsg + "PtOrderType");
+                    return false;
+                }
+            }
             return true;
         }
 

@@ -260,6 +260,12 @@ struct Order
 	ThreeStateBoolean seekPriceImprovement = ThreeStateBoolean::STATE_DEFAULT;
 	int whatIfType = UNSET_INTEGER;
 
+	// attached orders
+	int slOrderId = UNSET_INTEGER;
+	std::string slOrderType = "";
+	int ptOrderId = UNSET_INTEGER;
+	std::string ptOrderType = "";
+
 public:
 
 	// Helpers
