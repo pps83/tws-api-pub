@@ -174,6 +174,10 @@ Public Enum ExtendedOrderAttributesColumns
     Col_SEEK_PRICE_IMPROVEMENT
     Col_WHAT_IF_TYPE
     Col_ROUTE_MARKETABLE_TO_BBO
+    Col_SL_ORDER_ID
+    Col_SL_ORDER_TYPE
+    Col_PT_ORDER_ID
+    Col_PT_ORDER_TYPE
 End Enum
 
 ' other constants
@@ -186,6 +190,17 @@ Public Sub ApplyExtendedTemplate(orderIndex As Long, extendedOrderAttributesTabl
     For i = 1 To ExtendedOrderAttributes.ExtendedAttributesTable.Rows.Count
         extendedOrderAttributesTable(orderIndex, i).value = ExtendedOrderAttributes.ExtendedAttributesTable(i, Col_ATTRIBUTE_VALUE).value
     Next i
+End Sub
+
+Public Sub ClearAttachedOrderIds(extendedOrderAttributesTable As Range)
+    Dim i As Long
+    Dim row As Object
+    
+    For Each row In Selection.Rows
+        i = row.row - extendedOrderAttributesTable.Rows(1).row + 1
+        extendedOrderAttributesTable(i, Col_SL_ORDER_ID).value = ""
+        extendedOrderAttributesTable(i, Col_PT_ORDER_ID).value = ""
+    Next
 End Sub
 
 Public Sub CancelOrders(orderStatusTable As Range, extendedOrderAttributesTable As Range)
@@ -458,6 +473,19 @@ Private Sub PlaceModifyOrder( _
         Else
             .routeMarketableToBbo = -1
         End If
+        
+        If extendedAttributeTable(orderIndex, Col_SL_ORDER_TYPE).value <> "" Then
+            extendedAttributeTable(orderIndex, Col_SL_ORDER_ID).value = Api.NextOrderId
+            .slOrderId = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_SL_ORDER_ID).value, .slOrderId)
+            .slOrderType = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_SL_ORDER_TYPE).value, .slOrderType)
+        End If
+        
+        If extendedAttributeTable(orderIndex, Col_PT_ORDER_TYPE).value <> "" Then
+            extendedAttributeTable(orderIndex, Col_PT_ORDER_ID).value = Api.NextOrderId
+            .ptOrderId = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_PT_ORDER_ID).value, .ptOrderId)
+            .ptOrderType = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_PT_ORDER_TYPE).value, .ptOrderType)
+        End If
+        
     End With
 
     ' combo legs
@@ -499,11 +527,6 @@ Private Sub PlaceModifyOrder( _
 
     'place order
     Api.Tws.PlaceOrderEx orderId, lContractInfo, lOrderInfo
-    
-    ' requesting next valid orderIndex
-    If orderStatusTable(orderIndex, Col_ORDERID).value = STR_EMPTY Then
-        Api.Tws.reqIds 1
-    End If
     
     ' update order orderIndex in table
     If WhatIf Then

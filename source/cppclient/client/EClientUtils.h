@@ -94,6 +94,7 @@
 #include "MarketDepthExchangesRequest.pb.h"
 #include "CancelContractData.pb.h"
 #include "CancelHistoricalTicks.pb.h"
+#include "AttachedOrders.pb.h"
 
 class EClientUtils {
 
@@ -101,6 +102,7 @@ public:
 	static protobuf::ExecutionRequest createExecutionRequestProto(int reqId, const ExecutionFilter& filter);
 	static protobuf::PlaceOrderRequest createPlaceOrderRequestProto(OrderId id, const Contract& contract, const Order& order);
 	static protobuf::Order createOrderProto(const Order& order);
+	static protobuf::AttachedOrders createAttachedOrdersProto(const Order& order);
 	static std::list<protobuf::OrderCondition> createConditionsProto(Order order);
 	static protobuf::OrderCondition createOrderConditionProto(OrderCondition& condition);
 	static protobuf::OrderCondition createOperatorConditionProto(OrderCondition& condition);

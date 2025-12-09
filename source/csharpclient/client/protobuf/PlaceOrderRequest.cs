@@ -25,16 +25,18 @@ namespace IBApi.protobuf {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
             "ChdQbGFjZU9yZGVyUmVxdWVzdC5wcm90bxIIcHJvdG9idWYaDkNvbnRyYWN0",
-            "LnByb3RvGgtPcmRlci5wcm90byKcAQoRUGxhY2VPcmRlclJlcXVlc3QSFAoH",
-            "b3JkZXJJZBgBIAEoBUgAiAEBEikKCGNvbnRyYWN0GAIgASgLMhIucHJvdG9i",
-            "dWYuQ29udHJhY3RIAYgBARIjCgVvcmRlchgDIAEoCzIPLnByb3RvYnVmLk9y",
-            "ZGVySAKIAQFCCgoIX29yZGVySWRCCwoJX2NvbnRyYWN0QggKBl9vcmRlckJB",
-            "ChZjb20uaWIuY2xpZW50LnByb3RvYnVmQhZQbGFjZU9yZGVyUmVxdWVzdFBy",
-            "b3RvqgIOSUJBcGkucHJvdG9idWZiBnByb3RvMw=="));
+            "LnByb3RvGgtPcmRlci5wcm90bxoUQXR0YWNoZWRPcmRlcnMucHJvdG8i5gEK",
+            "EVBsYWNlT3JkZXJSZXF1ZXN0EhQKB29yZGVySWQYASABKAVIAIgBARIpCghj",
+            "b250cmFjdBgCIAEoCzISLnByb3RvYnVmLkNvbnRyYWN0SAGIAQESIwoFb3Jk",
+            "ZXIYAyABKAsyDy5wcm90b2J1Zi5PcmRlckgCiAEBEjUKDmF0dGFjaGVkT3Jk",
+            "ZXJzGAQgASgLMhgucHJvdG9idWYuQXR0YWNoZWRPcmRlcnNIA4gBAUIKCghf",
+            "b3JkZXJJZEILCglfY29udHJhY3RCCAoGX29yZGVyQhEKD19hdHRhY2hlZE9y",
+            "ZGVyc0JBChZjb20uaWIuY2xpZW50LnByb3RvYnVmQhZQbGFjZU9yZGVyUmVx",
+            "dWVzdFByb3RvqgIOSUJBcGkucHJvdG9idWZiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
-          new pbr::FileDescriptor[] { global::IBApi.protobuf.ContractReflection.Descriptor, global::IBApi.protobuf.OrderReflection.Descriptor, },
+          new pbr::FileDescriptor[] { global::IBApi.protobuf.ContractReflection.Descriptor, global::IBApi.protobuf.OrderReflection.Descriptor, global::IBApi.protobuf.AttachedOrdersReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::IBApi.protobuf.PlaceOrderRequest), global::IBApi.protobuf.PlaceOrderRequest.Parser, new[]{ "OrderId", "Contract", "Order" }, new[]{ "OrderId", "Contract", "Order" }, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::IBApi.protobuf.PlaceOrderRequest), global::IBApi.protobuf.PlaceOrderRequest.Parser, new[]{ "OrderId", "Contract", "Order", "AttachedOrders" }, new[]{ "OrderId", "Contract", "Order", "AttachedOrders" }, null, null, null)
           }));
     }
     #endregion
@@ -81,6 +83,7 @@ namespace IBApi.protobuf {
       orderId_ = other.orderId_;
       contract_ = other.contract_ != null ? other.contract_.Clone() : null;
       order_ = other.order_ != null ? other.order_.Clone() : null;
+      attachedOrders_ = other.attachedOrders_ != null ? other.attachedOrders_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -141,6 +144,18 @@ namespace IBApi.protobuf {
       }
     }
 
+    /// <summary>Field number for the "attachedOrders" field.</summary>
+    public const int AttachedOrdersFieldNumber = 4;
+    private global::IBApi.protobuf.AttachedOrders attachedOrders_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::IBApi.protobuf.AttachedOrders AttachedOrders {
+      get { return attachedOrders_; }
+      set {
+        attachedOrders_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -159,6 +174,7 @@ namespace IBApi.protobuf {
       if (OrderId != other.OrderId) return false;
       if (!object.Equals(Contract, other.Contract)) return false;
       if (!object.Equals(Order, other.Order)) return false;
+      if (!object.Equals(AttachedOrders, other.AttachedOrders)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -169,6 +185,7 @@ namespace IBApi.protobuf {
       if (HasOrderId) hash ^= OrderId.GetHashCode();
       if (contract_ != null) hash ^= Contract.GetHashCode();
       if (order_ != null) hash ^= Order.GetHashCode();
+      if (attachedOrders_ != null) hash ^= AttachedOrders.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -199,6 +216,10 @@ namespace IBApi.protobuf {
         output.WriteRawTag(26);
         output.WriteMessage(Order);
       }
+      if (attachedOrders_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(AttachedOrders);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -221,6 +242,10 @@ namespace IBApi.protobuf {
         output.WriteRawTag(26);
         output.WriteMessage(Order);
       }
+      if (attachedOrders_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(AttachedOrders);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -239,6 +264,9 @@ namespace IBApi.protobuf {
       }
       if (order_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(Order);
+      }
+      if (attachedOrders_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(AttachedOrders);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -266,6 +294,12 @@ namespace IBApi.protobuf {
           Order = new global::IBApi.protobuf.Order();
         }
         Order.MergeFrom(other.Order);
+      }
+      if (other.attachedOrders_ != null) {
+        if (attachedOrders_ == null) {
+          AttachedOrders = new global::IBApi.protobuf.AttachedOrders();
+        }
+        AttachedOrders.MergeFrom(other.AttachedOrders);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -304,6 +338,13 @@ namespace IBApi.protobuf {
             input.ReadMessage(Order);
             break;
           }
+          case 34: {
+            if (attachedOrders_ == null) {
+              AttachedOrders = new global::IBApi.protobuf.AttachedOrders();
+            }
+            input.ReadMessage(AttachedOrders);
+            break;
+          }
         }
       }
     #endif
@@ -339,6 +380,13 @@ namespace IBApi.protobuf {
               Order = new global::IBApi.protobuf.Order();
             }
             input.ReadMessage(Order);
+            break;
+          }
+          case 34: {
+            if (attachedOrders_ == null) {
+              AttachedOrders = new global::IBApi.protobuf.AttachedOrders();
+            }
+            input.ReadMessage(AttachedOrders);
             break;
           }
         }

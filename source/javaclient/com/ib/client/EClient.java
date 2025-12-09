@@ -15,6 +15,7 @@ import com.ib.client.protobuf.AccountDataRequestProto;
 import com.ib.client.protobuf.AccountSummaryRequestProto;
 import com.ib.client.protobuf.AccountUpdatesMultiRequestProto;
 import com.ib.client.protobuf.AllOpenOrdersRequestProto;
+import com.ib.client.protobuf.AttachedOrdersProto;
 import com.ib.client.protobuf.AutoOpenOrdersRequestProto;
 import com.ib.client.protobuf.CalculateImpliedVolatilityRequestProto;
 import com.ib.client.protobuf.CalculateOptionPriceRequestProto;
@@ -427,9 +428,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_CANCEL_CONTRACT_DATA = 215;
     protected static final int MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_1 = 216;
     protected static final int MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_2 = 217;
+    protected static final int MIN_SERVER_VER_ATTACHED_ORDERS = 218;
 
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_2; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_ATTACHED_ORDERS; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();
@@ -2207,6 +2209,14 @@ public abstract class EClient {
             }
         }
 
+        if (placeOrderRequestProto.hasAttachedOrders()) {
+            String wrongParam = validateAttachedOrdersParameters(placeOrderRequestProto.getAttachedOrders());
+            if (wrongParam != null) {
+                error(orderId, EClientErrors.UPDATE_TWS, " The following attached orders parameter is not supported by your TWS version - " + wrongParam);
+                return;
+            }
+        }
+        
         try {
             Builder b = prepareBuffer(); 
             sendMsgId(b, PLACE_ORDER + PROTOBUF_MSG_ID);
@@ -3123,6 +3133,24 @@ public abstract class EClient {
 
             if (order.hasWhatIfType()) {
                 return "whatIfType";
+            }
+        }
+        return null;
+    }
+
+    private String validateAttachedOrdersParameters(AttachedOrdersProto.AttachedOrders attachedOrders) {
+        if (m_serverVersion < MIN_SERVER_VER_ATTACHED_ORDERS ) {
+            if (attachedOrders.hasSlOrderId()) {
+                return "slOrderId";
+            }
+            if (attachedOrders.hasSlOrderType()) {
+                return "slOrderType";
+            }
+            if (attachedOrders.hasPtOrderId()) {
+                return "ptOrderId";
+            }
+            if (attachedOrders.hasPtOrderType()) {
+                return "ptOrderType";
             }
         }
         return null;

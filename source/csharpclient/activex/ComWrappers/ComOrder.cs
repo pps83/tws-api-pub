@@ -390,5 +390,10 @@ namespace TWSLib
             set { data.SeekPriceImprovement = value == 0 ? false : (value == 1 ? true : (bool?)null); } 
         }
         int TWSLib.IOrder.whatIfType { get { return data.WhatIfType; } set { data.WhatIfType = value; } }
+        int TWSLib.IOrder.slOrderId { get { return data.SlOrderId; } set { data.SlOrderId = value; } }
+        string TWSLib.IOrder.slOrderType { get { return data.SlOrderType; } set { data.SlOrderType = value; } }
+        int TWSLib.IOrder.ptOrderId { get { return data.PtOrderId; } set { data.PtOrderId = value; } }
+        string TWSLib.IOrder.ptOrderType { get { return data.PtOrderType; } set { data.PtOrderType = value; } }
+
     }
 }

@@ -31,6 +31,7 @@ inline constexpr PlaceOrderRequest::Impl_::Impl_(
       : _cached_size_{0},
         contract_{nullptr},
         order_{nullptr},
+        attachedorders_{nullptr},
         orderid_{0} {}
 
 template <typename>
@@ -71,14 +72,16 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::protobuf::PlaceOrderRequest, _impl_.orderid_),
         PROTOBUF_FIELD_OFFSET(::protobuf::PlaceOrderRequest, _impl_.contract_),
         PROTOBUF_FIELD_OFFSET(::protobuf::PlaceOrderRequest, _impl_.order_),
-        2,
+        PROTOBUF_FIELD_OFFSET(::protobuf::PlaceOrderRequest, _impl_.attachedorders_),
+        3,
         0,
         1,
+        2,
 };
 
 static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
-        {0, 11, -1, sizeof(::protobuf::PlaceOrderRequest)},
+        {0, 12, -1, sizeof(::protobuf::PlaceOrderRequest)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::protobuf::_PlaceOrderRequest_default_instance_._instance,
@@ -86,16 +89,19 @@ static const ::_pb::Message* const file_default_instances[] = {
 const char descriptor_table_protodef_PlaceOrderRequest_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
     "\n\027PlaceOrderRequest.proto\022\010protobuf\032\016Con"
-    "tract.proto\032\013Order.proto\"\234\001\n\021PlaceOrderR"
-    "equest\022\024\n\007orderId\030\001 \001(\005H\000\210\001\001\022)\n\010contract"
-    "\030\002 \001(\0132\022.protobuf.ContractH\001\210\001\001\022#\n\005order"
-    "\030\003 \001(\0132\017.protobuf.OrderH\002\210\001\001B\n\n\010_orderId"
-    "B\013\n\t_contractB\010\n\006_orderBA\n\026com.ib.client"
-    ".protobufB\026PlaceOrderRequestProto\252\002\016IBAp"
-    "i.protobufb\006proto3"
+    "tract.proto\032\013Order.proto\032\024AttachedOrders"
+    ".proto\"\346\001\n\021PlaceOrderRequest\022\024\n\007orderId\030"
+    "\001 \001(\005H\000\210\001\001\022)\n\010contract\030\002 \001(\0132\022.protobuf."
+    "ContractH\001\210\001\001\022#\n\005order\030\003 \001(\0132\017.protobuf."
+    "OrderH\002\210\001\001\0225\n\016attachedOrders\030\004 \001(\0132\030.pro"
+    "tobuf.AttachedOrdersH\003\210\001\001B\n\n\010_orderIdB\013\n"
+    "\t_contractB\010\n\006_orderB\021\n\017_attachedOrdersB"
+    "A\n\026com.ib.client.protobufB\026PlaceOrderReq"
+    "uestProto\252\002\016IBApi.protobufb\006proto3"
 };
-static const ::_pbi::DescriptorTable* const descriptor_table_PlaceOrderRequest_2eproto_deps[2] =
+static const ::_pbi::DescriptorTable* const descriptor_table_PlaceOrderRequest_2eproto_deps[3] =
     {
+        &::descriptor_table_AttachedOrders_2eproto,
         &::descriptor_table_Contract_2eproto,
         &::descriptor_table_Order_2eproto,
 };
@@ -103,12 +109,12 @@ static ::absl::once_flag descriptor_table_PlaceOrderRequest_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_PlaceOrderRequest_2eproto = {
     false,
     false,
-    298,
+    394,
     descriptor_table_protodef_PlaceOrderRequest_2eproto,
     "PlaceOrderRequest.proto",
     &descriptor_table_PlaceOrderRequest_2eproto_once,
     descriptor_table_PlaceOrderRequest_2eproto_deps,
-    2,
+    3,
     1,
     schemas,
     file_default_instances,
@@ -136,6 +142,11 @@ void PlaceOrderRequest::clear_order() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.order_ != nullptr) _impl_.order_->Clear();
   _impl_._has_bits_[0] &= ~0x00000002u;
+}
+void PlaceOrderRequest::clear_attachedorders() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.attachedorders_ != nullptr) _impl_.attachedorders_->Clear();
+  _impl_._has_bits_[0] &= ~0x00000004u;
 }
 PlaceOrderRequest::PlaceOrderRequest(::google::protobuf::Arena* arena)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
@@ -172,6 +183,9 @@ PlaceOrderRequest::PlaceOrderRequest(
   _impl_.order_ = (cached_has_bits & 0x00000002u) ? ::google::protobuf::Message::CopyConstruct<::protobuf::Order>(
                               arena, *from._impl_.order_)
                         : nullptr;
+  _impl_.attachedorders_ = (cached_has_bits & 0x00000004u) ? ::google::protobuf::Message::CopyConstruct<::protobuf::AttachedOrders>(
+                              arena, *from._impl_.attachedorders_)
+                        : nullptr;
   _impl_.orderid_ = from._impl_.orderid_;
 
   // @@protoc_insertion_point(copy_constructor:protobuf.PlaceOrderRequest)
@@ -200,6 +214,7 @@ inline void PlaceOrderRequest::SharedDtor(MessageLite& self) {
   ABSL_DCHECK(this_.GetArena() == nullptr);
   delete this_._impl_.contract_;
   delete this_._impl_.order_;
+  delete this_._impl_.attachedorders_;
   this_._impl_.~Impl_();
 }
 
@@ -239,16 +254,16 @@ const ::google::protobuf::internal::ClassData* PlaceOrderRequest::GetClassData()
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<2, 3, 2, 0, 2> PlaceOrderRequest::_table_ = {
+const ::_pbi::TcParseTable<2, 4, 3, 0, 2> PlaceOrderRequest::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_._has_bits_),
     0, // no _extensions_
-    3, 24,  // max_field_number, fast_idx_mask
+    4, 24,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967288,  // skipmap
+    4294967280,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    3,  // num_field_entries
-    2,  // num_aux_entries
+    4,  // num_field_entries
+    3,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     _class_data_.base(),
     nullptr,  // post_loop_handler
@@ -257,10 +272,12 @@ const ::_pbi::TcParseTable<2, 3, 2, 0, 2> PlaceOrderRequest::_table_ = {
     ::_pbi::TcParser::GetTable<::protobuf::PlaceOrderRequest>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    {::_pbi::TcParser::MiniParse, {}},
+    // optional .protobuf.AttachedOrders attachedOrders = 4;
+    {::_pbi::TcParser::FastMtS1,
+     {34, 2, 2, PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.attachedorders_)}},
     // optional int32 orderId = 1;
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(PlaceOrderRequest, _impl_.orderid_), 2>(),
-     {8, 2, 0, PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.orderid_)}},
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(PlaceOrderRequest, _impl_.orderid_), 3>(),
+     {8, 3, 0, PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.orderid_)}},
     // optional .protobuf.Contract contract = 2;
     {::_pbi::TcParser::FastMtS1,
      {18, 0, 0, PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.contract_)}},
@@ -271,7 +288,7 @@ const ::_pbi::TcParseTable<2, 3, 2, 0, 2> PlaceOrderRequest::_table_ = {
     65535, 65535
   }}, {{
     // optional int32 orderId = 1;
-    {PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.orderid_), _Internal::kHasBitsOffset + 2, 0,
+    {PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.orderid_), _Internal::kHasBitsOffset + 3, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // optional .protobuf.Contract contract = 2;
     {PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.contract_), _Internal::kHasBitsOffset + 0, 0,
@@ -279,9 +296,13 @@ const ::_pbi::TcParseTable<2, 3, 2, 0, 2> PlaceOrderRequest::_table_ = {
     // optional .protobuf.Order order = 3;
     {PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.order_), _Internal::kHasBitsOffset + 1, 1,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // optional .protobuf.AttachedOrders attachedOrders = 4;
+    {PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.attachedorders_), _Internal::kHasBitsOffset + 2, 2,
+    (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
   }}, {{
     {::_pbi::TcParser::GetTable<::protobuf::Contract>()},
     {::_pbi::TcParser::GetTable<::protobuf::Order>()},
+    {::_pbi::TcParser::GetTable<::protobuf::AttachedOrders>()},
   }}, {{
   }},
 };
@@ -294,7 +315,7 @@ PROTOBUF_NOINLINE void PlaceOrderRequest::Clear() {
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if (cached_has_bits & 0x00000003u) {
+  if (cached_has_bits & 0x00000007u) {
     if (cached_has_bits & 0x00000001u) {
       ABSL_DCHECK(_impl_.contract_ != nullptr);
       _impl_.contract_->Clear();
@@ -302,6 +323,10 @@ PROTOBUF_NOINLINE void PlaceOrderRequest::Clear() {
     if (cached_has_bits & 0x00000002u) {
       ABSL_DCHECK(_impl_.order_ != nullptr);
       _impl_.order_->Clear();
+    }
+    if (cached_has_bits & 0x00000004u) {
+      ABSL_DCHECK(_impl_.attachedorders_ != nullptr);
+      _impl_.attachedorders_->Clear();
     }
   }
   _impl_.orderid_ = 0;
@@ -326,7 +351,7 @@ PROTOBUF_NOINLINE void PlaceOrderRequest::Clear() {
 
           cached_has_bits = this_._impl_._has_bits_[0];
           // optional int32 orderId = 1;
-          if (cached_has_bits & 0x00000004u) {
+          if (cached_has_bits & 0x00000008u) {
             target = ::google::protobuf::internal::WireFormatLite::
                 WriteInt32ToArrayWithField<1>(
                     stream, this_._internal_orderid(), target);
@@ -343,6 +368,13 @@ PROTOBUF_NOINLINE void PlaceOrderRequest::Clear() {
           if (cached_has_bits & 0x00000002u) {
             target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
                 3, *this_._impl_.order_, this_._impl_.order_->GetCachedSize(), target,
+                stream);
+          }
+
+          // optional .protobuf.AttachedOrders attachedOrders = 4;
+          if (cached_has_bits & 0x00000004u) {
+            target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+                4, *this_._impl_.attachedorders_, this_._impl_.attachedorders_->GetCachedSize(), target,
                 stream);
           }
 
@@ -371,7 +403,7 @@ PROTOBUF_NOINLINE void PlaceOrderRequest::Clear() {
 
           ::_pbi::Prefetch5LinesFrom7Lines(&this_);
           cached_has_bits = this_._impl_._has_bits_[0];
-          if (cached_has_bits & 0x00000007u) {
+          if (cached_has_bits & 0x0000000fu) {
             // optional .protobuf.Contract contract = 2;
             if (cached_has_bits & 0x00000001u) {
               total_size += 1 +
@@ -382,8 +414,13 @@ PROTOBUF_NOINLINE void PlaceOrderRequest::Clear() {
               total_size += 1 +
                             ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.order_);
             }
-            // optional int32 orderId = 1;
+            // optional .protobuf.AttachedOrders attachedOrders = 4;
             if (cached_has_bits & 0x00000004u) {
+              total_size += 1 +
+                            ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.attachedorders_);
+            }
+            // optional int32 orderId = 1;
+            if (cached_has_bits & 0x00000008u) {
               total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
                   this_._internal_orderid());
             }
@@ -402,7 +439,7 @@ void PlaceOrderRequest::MergeImpl(::google::protobuf::MessageLite& to_msg, const
   (void) cached_has_bits;
 
   cached_has_bits = from._impl_._has_bits_[0];
-  if (cached_has_bits & 0x00000007u) {
+  if (cached_has_bits & 0x0000000fu) {
     if (cached_has_bits & 0x00000001u) {
       ABSL_DCHECK(from._impl_.contract_ != nullptr);
       if (_this->_impl_.contract_ == nullptr) {
@@ -422,6 +459,15 @@ void PlaceOrderRequest::MergeImpl(::google::protobuf::MessageLite& to_msg, const
       }
     }
     if (cached_has_bits & 0x00000004u) {
+      ABSL_DCHECK(from._impl_.attachedorders_ != nullptr);
+      if (_this->_impl_.attachedorders_ == nullptr) {
+        _this->_impl_.attachedorders_ =
+            ::google::protobuf::Message::CopyConstruct<::protobuf::AttachedOrders>(arena, *from._impl_.attachedorders_);
+      } else {
+        _this->_impl_.attachedorders_->MergeFrom(*from._impl_.attachedorders_);
+      }
+    }
+    if (cached_has_bits & 0x00000008u) {
       _this->_impl_.orderid_ = from._impl_.orderid_;
     }
   }

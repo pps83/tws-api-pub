@@ -34,8 +34,12 @@ Const idCommissionAndFeesIndex = 34 ' index of commission and fees column
 Const idManualOrderCancelTime = 173 ' index of manual order cancel time column
 Const idExtOperator = 158 ' index of ext operator column
 Const idManualOrderIndicator = 182 ' index of manual order indicator column
+Const idSlOrderId = 191 ' stop-loss order id
+Const idSlOrderType = 192 ' stop-loss order type
+Const idPtOrderId = 193 ' profit-taker order id
+Const idPtOrderType = 194 ' profit-taker order type
 Const orderExtColumnsStart = 59 ' index of first column in Extended Order Attributes
-Const orderExtColumnsEnd = 190 ' index of last column in Extended Order Attributes
+Const orderExtColumnsEnd = 194 ' index of last column in Extended Order Attributes
 
 ' rows
 Const dataStartRowIndex = 10 ' starting row of data
@@ -135,6 +139,8 @@ Sub clearOrder()
             
             clearOrderStatusColumns row
             clearWhatIfColumns row
+            Cells(row.row, idSlOrderId).value = ""
+            Cells(row.row, idPtOrderId).value = ""
             
             util.sendRequestForChannel server, STR_CLEARORDER, id, chan
             
@@ -240,7 +246,7 @@ Sub placeOrder()
     Dim rowsData() As RowProcessingData
     Dim ids() As String
     Dim rowCount As Integer
-    Dim i As Integer
+    Dim i As Integer, idIndex As Integer
     Dim baseId As Long
     Dim baseIdStr As String
     
@@ -270,6 +276,7 @@ Sub placeOrder()
     ' FIRST LOOP: Generate sequential IDs
     ' ========================================================
     i = 0
+    idIndex = 0
     With Worksheets(STR_SHEET_NAME)
     
         For Each row In Selection.Rows
@@ -277,6 +284,7 @@ Sub placeOrder()
             If Not util.hasContractData(Worksheets(STR_SHEET_NAME), dataStartRowIndex, row, startOfContractColumns, getContractColumns()) Then GoTo Continue2
             
             i = i + 1
+            idIndex = idIndex + 1
             Set rowsData(i).rowRange = row
             
             baseIdStr = .Cells(row.row, errorColumnIndex + 1).value
@@ -289,8 +297,18 @@ Sub placeOrder()
                     baseId = CLng(baseIdStr)
                     rowsData(i).id = CStr(util.IDENTIFIER_PREFIX & baseId)
                 Else
-                    rowsData(i).id = CStr(util.IDENTIFIER_PREFIX & baseId + i - 1)
+                    rowsData(i).id = CStr(util.IDENTIFIER_PREFIX & baseId + idIndex - 1)
                 End If
+                
+                If .Cells(row.row, idSlOrderType).value <> util.STR_EMPTY Then
+                    idIndex = idIndex + 1
+                    .Cells(row.row, idSlOrderId).value = CStr(baseId + idIndex - 1)
+                End If
+                If .Cells(row.row, idPtOrderType).value <> util.STR_EMPTY Then
+                    idIndex = idIndex + 1
+                    .Cells(row.row, idPtOrderId).value = CStr(baseId + idIndex - 1)
+                End If
+                
             Else
                 baseId = CLng(Right(baseIdStr, Len(baseIdStr) - 2))
                 rowsData(i).id = CStr(util.IDENTIFIER_PREFIX & baseId)

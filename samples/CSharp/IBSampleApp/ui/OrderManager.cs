@@ -51,8 +51,16 @@ namespace IBSampleApp.ui
             }
             else
             {
-                IBClient.ClientSocket.placeOrder(IBClient.NextOrderId, contract, order);
-                IBClient.NextOrderId++;
+                int orderId = IBClient.NextOrderId++;
+                if (!string.IsNullOrWhiteSpace(order.SlOrderType))
+                {
+                    order.SlOrderId = IBClient.NextOrderId++;
+                }
+                if (!string.IsNullOrWhiteSpace(order.PtOrderType))
+                {
+                    order.PtOrderId = IBClient.NextOrderId++;
+                }
+                IBClient.ClientSocket.placeOrder(orderId, contract, order);
             }
         }
 

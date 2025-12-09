@@ -160,7 +160,12 @@ public class OrdersHandler extends BaseHandler {
                 System.out.println("Placing order: id=" + request.requestId() + " for contract=" + Utils.shortContractString(request.contract()) + " order=" + Utils.shortOrderString(request.order()));
             }
             twsService().incrementNextValidId();
-            
+            if (request.order().slOrderId() != Integer.MAX_VALUE) {
+                twsService().incrementNextValidId();
+            }
+            if (request.order().ptOrderId() != Integer.MAX_VALUE) {
+                twsService().incrementNextValidId();
+            }
             OrderStatusData orderStatus = new OrderStatusData(request.requestId(), "Sent", Decimal.INVALID, 
                     request.order().totalQuantity(), 0, request.order().permId(), request.order().parentId(), 
                     0, request.order().clientId(), "", 0); 
@@ -933,6 +938,18 @@ public class OrdersHandler extends BaseHandler {
             }
             if (Utils.isNotNull(table.get(152))) {
                 order.routeMarketableToBbo(getBooleanFromString(table.get(152)));
+            }
+            if (Utils.isNotNull(table.get(153))) {
+                order.slOrderId(getIntFromString(table.get(153)));
+            }
+            if (Utils.isNotNull(table.get(154))) {
+                order.slOrderType(table.get(154));
+            }
+            if (Utils.isNotNull(table.get(155))) {
+                order.ptOrderId(getIntFromString(table.get(155)));
+            }
+            if (Utils.isNotNull(table.get(156))) {
+                order.ptOrderType(table.get(156));
             }
             return order;
         }

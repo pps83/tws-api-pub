@@ -383,6 +383,7 @@ Namespace Samples
             order.OrderType = "LMT"
             order.TotalQuantity = quantity
             order.LmtPrice = limitPrice
+            order.Tif = "DAY"
             '! [limitorder]
             Return order
         End Function
@@ -1223,6 +1224,17 @@ Namespace Samples
             order.LmtPrice = limitPrice
             order.ImbalanceOnly = True
             '! [limit_on_close_order_with_imbalance_only]
+            Return order
+        End Function
+
+        Public Shared Function LimitOrderWithStopLossAndProfitTaker(action As String, quantity As Decimal, limitPrice As Double, slOrderId As Integer, ptOrderId As Integer) As Order
+            '! [limit_order_with_stop_loss_and_profit_taker]
+            Dim order As Order = OrderSamples.LimitOrder(action, quantity, limitPrice)
+            order.SlOrderId = slOrderId
+            order.SlOrderType = "PRESET"
+            order.PtOrderId = ptOrderId
+            order.PtOrderType = "PRESET"
+            '! [limit_order_with_stop_loss_and_profit_taker]
             Return order
         End Function
 

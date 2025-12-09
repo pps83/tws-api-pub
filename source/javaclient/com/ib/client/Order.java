@@ -236,6 +236,12 @@ public class Order {
     private boolean m_deactivate;
     private Boolean m_seekPriceImprovement;
     private int m_whatIfType;
+ 
+    // attached orders
+    private int m_slOrderId;
+    private String m_slOrderType;
+    private int m_ptOrderId;
+    private String m_ptOrderType;
 
 	// getters
     public Action  action()                         { return Action.get(m_action); }
@@ -397,6 +403,10 @@ public class Order {
     public boolean deactivate()                     { return m_deactivate; }
     public Boolean seekPriceImprovement()           { return m_seekPriceImprovement; }
     public int whatIfType()                         { return m_whatIfType; }
+    public int slOrderId()                          { return m_slOrderId; }
+    public String slOrderType()                     { return m_slOrderType; }
+    public int ptOrderId()                          { return m_ptOrderId; }
+    public String ptOrderType()                     { return m_ptOrderType; }
 
 	// setters
 	public void referenceContractId(int m_referenceContractId)          { this.m_referenceContractId = m_referenceContractId; }
@@ -559,6 +569,10 @@ public class Order {
     public void deactivate(boolean v)                                   { m_deactivate = v; }
     public void seekPriceImprovement(Boolean v)                         { m_seekPriceImprovement = v; }
     public void whatIfType(int v)                                       { m_whatIfType = v; }
+    public void slOrderId(int v)                                        { m_slOrderId = v; }
+    public void slOrderType(String v)                                   { m_slOrderType = v; }
+    public void ptOrderId(int v)                                        { m_ptOrderId = v; }
+    public void ptOrderType(String v)                                   { m_ptOrderType = v; }
 
 
     public Order() {
@@ -627,6 +641,10 @@ public class Order {
         m_deactivate = false;
         m_seekPriceImprovement = null;
         m_whatIfType = Integer.MAX_VALUE;
+        m_slOrderId =  Integer.MAX_VALUE;
+        m_slOrderType = EMPTY_STR;
+        m_ptOrderId =  Integer.MAX_VALUE;
+        m_ptOrderType = EMPTY_STR;
     }
 
     public List<TagValue> algoParams() {
@@ -744,6 +762,8 @@ public class Order {
             || m_deactivate != l_theOther.m_deactivate
             || m_seekPriceImprovement != l_theOther.m_seekPriceImprovement
             || m_whatIfType != l_theOther.m_whatIfType
+            || m_slOrderId != l_theOther.m_slOrderId
+            || m_ptOrderId != l_theOther.m_ptOrderId
             ) {
         	return false;
         }
@@ -792,6 +812,8 @@ public class Order {
             || Util.StringCompare(m_customerAccount, l_theOther.m_customerAccount) != 0 
             || Util.StringCompare(m_bondAccruedInterest, l_theOther.m_bondAccruedInterest) != 0 
             || Util.StringCompare(m_submitter, l_theOther.m_submitter) != 0 
+            || Util.StringCompare(m_slOrderType, l_theOther.m_slOrderType) != 0
+            || Util.StringCompare(m_ptOrderType, l_theOther.m_ptOrderType) != 0
             ) {
         	return false;
         }

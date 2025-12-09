@@ -80,6 +80,8 @@ namespace IBSampleApp
             this.contractCurrency = new System.Windows.Forms.TextBox();
             this.contractExchange = new System.Windows.Forms.TextBox();
             this.extendedOrderTab = new System.Windows.Forms.TabPage();
+            this.routeMarketableToBbo = new System.Windows.Forms.CheckBox();
+            this.labelRouteMarketableToBbo = new System.Windows.Forms.Label();
             this.whatIfType = new System.Windows.Forms.TextBox();
             this.labelWhatIfType = new System.Windows.Forms.Label();
             this.seekPriceImprovement = new System.Windows.Forms.CheckBox();
@@ -263,7 +265,7 @@ namespace IBSampleApp
             this.label12 = new System.Windows.Forms.Label();
             this.cbAdjustedOrderType = new System.Windows.Forms.ComboBox();
             this.label11 = new System.Windows.Forms.Label();
-            this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.orderConditionsTab = new System.Windows.Forms.TabPage();
             this.ignoreRth = new System.Windows.Forms.CheckBox();
             this.cancelOrder = new System.Windows.Forms.ComboBox();
             this.conditionList = new System.Windows.Forms.DataGridView();
@@ -291,9 +293,16 @@ namespace IBSampleApp
             this.closeOrderDialogButton = new System.Windows.Forms.Button();
             this.cancelOrderButton = new System.Windows.Forms.Button();
             this.globalCancelButton = new System.Windows.Forms.Button();
+            this.attachedOrdersTab = new System.Windows.Forms.TabPage();
+            this.textStopLossOrderId = new System.Windows.Forms.TextBox();
+            this.labelStopLossOrderId = new System.Windows.Forms.Label();
             this.contractSearchControl1 = new IBSampleApp.ui.ContractSearchControl();
-            this.labelRouteMarketableToBbo = new System.Windows.Forms.Label();
-            this.routeMarketableToBbo = new System.Windows.Forms.CheckBox();
+            this.textBoxProfitTakerOrderId = new System.Windows.Forms.TextBox();
+            this.labelProfitTakerOrderId = new System.Windows.Forms.Label();
+            this.labelStopLossOrderType = new System.Windows.Forms.Label();
+            this.labelProfitTakerOrderType = new System.Windows.Forms.Label();
+            this.textBoxStopLossOrderType = new System.Windows.Forms.TextBox();
+            this.textBoxProfitTakerOrderType = new System.Windows.Forms.TextBox();
             this.conditionsTab.SuspendLayout();
             this.orderContractTab.SuspendLayout();
             this.baseGroup.SuspendLayout();
@@ -305,9 +314,10 @@ namespace IBSampleApp
             this.algoTab.SuspendLayout();
             this.peg2benchTab.SuspendLayout();
             this.adjustStopTab.SuspendLayout();
-            this.tabPage1.SuspendLayout();
+            this.orderConditionsTab.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.conditionList)).BeginInit();
             this.PegBestPegMidTab.SuspendLayout();
+            this.attachedOrdersTab.SuspendLayout();
             this.SuspendLayout();
             // 
             // contractSymbol
@@ -331,8 +341,9 @@ namespace IBSampleApp
             this.conditionsTab.Controls.Add(this.algoTab);
             this.conditionsTab.Controls.Add(this.peg2benchTab);
             this.conditionsTab.Controls.Add(this.adjustStopTab);
-            this.conditionsTab.Controls.Add(this.tabPage1);
+            this.conditionsTab.Controls.Add(this.orderConditionsTab);
             this.conditionsTab.Controls.Add(this.PegBestPegMidTab);
+            this.conditionsTab.Controls.Add(this.attachedOrdersTab);
             this.conditionsTab.Location = new System.Drawing.Point(1, 1);
             this.conditionsTab.Name = "conditionsTab";
             this.conditionsTab.SelectedIndex = 0;
@@ -930,6 +941,26 @@ namespace IBSampleApp
             this.extendedOrderTab.Size = new System.Drawing.Size(815, 423);
             this.extendedOrderTab.TabIndex = 1;
             this.extendedOrderTab.Text = "Extended Attributes";
+            // 
+            // routeMarketableToBbo
+            // 
+            this.routeMarketableToBbo.AutoSize = true;
+            this.routeMarketableToBbo.Checked = true;
+            this.routeMarketableToBbo.CheckState = System.Windows.Forms.CheckState.Indeterminate;
+            this.routeMarketableToBbo.Location = new System.Drawing.Point(751, 356);
+            this.routeMarketableToBbo.Name = "routeMarketableToBbo";
+            this.routeMarketableToBbo.Size = new System.Drawing.Size(15, 14);
+            this.routeMarketableToBbo.TabIndex = 88;
+            this.routeMarketableToBbo.UseVisualStyleBackColor = true;
+            // 
+            // labelRouteMarketableToBbo
+            // 
+            this.labelRouteMarketableToBbo.AutoSize = true;
+            this.labelRouteMarketableToBbo.Location = new System.Drawing.Point(622, 356);
+            this.labelRouteMarketableToBbo.Name = "labelRouteMarketableToBbo";
+            this.labelRouteMarketableToBbo.Size = new System.Drawing.Size(126, 13);
+            this.labelRouteMarketableToBbo.TabIndex = 87;
+            this.labelRouteMarketableToBbo.Text = "Route Marketable to Bbo";
             // 
             // whatIfType
             // 
@@ -2704,19 +2735,19 @@ namespace IBSampleApp
             this.label11.TabIndex = 0;
             this.label11.Text = "Trigger price";
             // 
-            // tabPage1
+            // orderConditionsTab
             // 
-            this.tabPage1.BackColor = System.Drawing.Color.LightGray;
-            this.tabPage1.Controls.Add(this.ignoreRth);
-            this.tabPage1.Controls.Add(this.cancelOrder);
-            this.tabPage1.Controls.Add(this.conditionList);
-            this.tabPage1.Controls.Add(this.lbAddCondition);
-            this.tabPage1.Controls.Add(this.lbRemoveCondition);
-            this.tabPage1.Location = new System.Drawing.Point(4, 22);
-            this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Size = new System.Drawing.Size(815, 423);
-            this.tabPage1.TabIndex = 8;
-            this.tabPage1.Text = "Conditions";
+            this.orderConditionsTab.BackColor = System.Drawing.Color.LightGray;
+            this.orderConditionsTab.Controls.Add(this.ignoreRth);
+            this.orderConditionsTab.Controls.Add(this.cancelOrder);
+            this.orderConditionsTab.Controls.Add(this.conditionList);
+            this.orderConditionsTab.Controls.Add(this.lbAddCondition);
+            this.orderConditionsTab.Controls.Add(this.lbRemoveCondition);
+            this.orderConditionsTab.Location = new System.Drawing.Point(4, 22);
+            this.orderConditionsTab.Name = "orderConditionsTab";
+            this.orderConditionsTab.Size = new System.Drawing.Size(815, 423);
+            this.orderConditionsTab.TabIndex = 8;
+            this.orderConditionsTab.Text = "Conditions";
             // 
             // ignoreRth
             // 
@@ -2990,6 +3021,41 @@ namespace IBSampleApp
             this.globalCancelButton.UseVisualStyleBackColor = true;
             this.globalCancelButton.Click += new System.EventHandler(this.globalCancelButton_Click);
             // 
+            // attachedOrdersTab
+            // 
+            this.attachedOrdersTab.BackColor = System.Drawing.Color.LightGray;
+            this.attachedOrdersTab.Controls.Add(this.textBoxProfitTakerOrderType);
+            this.attachedOrdersTab.Controls.Add(this.textBoxStopLossOrderType);
+            this.attachedOrdersTab.Controls.Add(this.labelProfitTakerOrderType);
+            this.attachedOrdersTab.Controls.Add(this.labelStopLossOrderType);
+            this.attachedOrdersTab.Controls.Add(this.textBoxProfitTakerOrderId);
+            this.attachedOrdersTab.Controls.Add(this.labelProfitTakerOrderId);
+            this.attachedOrdersTab.Controls.Add(this.textStopLossOrderId);
+            this.attachedOrdersTab.Controls.Add(this.labelStopLossOrderId);
+            this.attachedOrdersTab.Location = new System.Drawing.Point(4, 22);
+            this.attachedOrdersTab.Name = "attachedOrdersTab";
+            this.attachedOrdersTab.Size = new System.Drawing.Size(815, 423);
+            this.attachedOrdersTab.TabIndex = 10;
+            this.attachedOrdersTab.Text = "Attached Orders";
+            // 
+            // textStopLossOrderId
+            // 
+            this.textStopLossOrderId.Enabled = false;
+            this.textStopLossOrderId.Location = new System.Drawing.Point(164, 21);
+            this.textStopLossOrderId.Name = "textStopLossOrderId";
+            this.textStopLossOrderId.Size = new System.Drawing.Size(121, 20);
+            this.textStopLossOrderId.TabIndex = 5;
+            this.textStopLossOrderId.Text = "<set automatically>";
+            // 
+            // labelStopLossOrderId
+            // 
+            this.labelStopLossOrderId.AutoSize = true;
+            this.labelStopLossOrderId.Location = new System.Drawing.Point(15, 24);
+            this.labelStopLossOrderId.Name = "labelStopLossOrderId";
+            this.labelStopLossOrderId.Size = new System.Drawing.Size(95, 13);
+            this.labelStopLossOrderId.TabIndex = 4;
+            this.labelStopLossOrderId.Text = "Stop-Loss Order Id";
+            // 
             // contractSearchControl1
             // 
             this.contractSearchControl1.Contract = null;
@@ -2999,25 +3065,57 @@ namespace IBSampleApp
             this.contractSearchControl1.Size = new System.Drawing.Size(206, 13);
             this.contractSearchControl1.TabIndex = 0;
             // 
-            // labelRouteMarketableToBbo
+            // textBoxProfitTakerOrderId
             // 
-            this.labelRouteMarketableToBbo.AutoSize = true;
-            this.labelRouteMarketableToBbo.Location = new System.Drawing.Point(622, 356);
-            this.labelRouteMarketableToBbo.Name = "labelRouteMarketableToBbo";
-            this.labelRouteMarketableToBbo.Size = new System.Drawing.Size(126, 13);
-            this.labelRouteMarketableToBbo.TabIndex = 87;
-            this.labelRouteMarketableToBbo.Text = "Route Marketable to Bbo";
+            this.textBoxProfitTakerOrderId.Enabled = false;
+            this.textBoxProfitTakerOrderId.Location = new System.Drawing.Point(164, 71);
+            this.textBoxProfitTakerOrderId.Name = "textBoxProfitTakerOrderId";
+            this.textBoxProfitTakerOrderId.Size = new System.Drawing.Size(121, 20);
+            this.textBoxProfitTakerOrderId.TabIndex = 7;
+            this.textBoxProfitTakerOrderId.Text = "<set automatically>";
             // 
-            // routeMarketableToBbo
+            // labelProfitTakerOrderId
             // 
-            this.routeMarketableToBbo.AutoSize = true;
-            this.routeMarketableToBbo.Checked = true;
-            this.routeMarketableToBbo.CheckState = System.Windows.Forms.CheckState.Indeterminate;
-            this.routeMarketableToBbo.Location = new System.Drawing.Point(751, 356);
-            this.routeMarketableToBbo.Name = "routeMarketableToBbo";
-            this.routeMarketableToBbo.Size = new System.Drawing.Size(15, 14);
-            this.routeMarketableToBbo.TabIndex = 88;
-            this.routeMarketableToBbo.UseVisualStyleBackColor = true;
+            this.labelProfitTakerOrderId.AutoSize = true;
+            this.labelProfitTakerOrderId.Location = new System.Drawing.Point(15, 78);
+            this.labelProfitTakerOrderId.Name = "labelProfitTakerOrderId";
+            this.labelProfitTakerOrderId.Size = new System.Drawing.Size(103, 13);
+            this.labelProfitTakerOrderId.TabIndex = 6;
+            this.labelProfitTakerOrderId.Text = "Profit-Taker Order Id";
+            // 
+            // labelStopLossOrderType
+            // 
+            this.labelStopLossOrderType.AutoSize = true;
+            this.labelStopLossOrderType.CausesValidation = false;
+            this.labelStopLossOrderType.Location = new System.Drawing.Point(15, 52);
+            this.labelStopLossOrderType.Name = "labelStopLossOrderType";
+            this.labelStopLossOrderType.Size = new System.Drawing.Size(110, 13);
+            this.labelStopLossOrderType.TabIndex = 8;
+            this.labelStopLossOrderType.Text = "Stop-Loss Order Type";
+            // 
+            // labelProfitTakerOrderType
+            // 
+            this.labelProfitTakerOrderType.AutoSize = true;
+            this.labelProfitTakerOrderType.CausesValidation = false;
+            this.labelProfitTakerOrderType.Location = new System.Drawing.Point(15, 106);
+            this.labelProfitTakerOrderType.Name = "labelProfitTakerOrderType";
+            this.labelProfitTakerOrderType.Size = new System.Drawing.Size(118, 13);
+            this.labelProfitTakerOrderType.TabIndex = 9;
+            this.labelProfitTakerOrderType.Text = "Profit-Taker Order Type";
+            // 
+            // textBoxStopLossOrderType
+            // 
+            this.textBoxStopLossOrderType.Location = new System.Drawing.Point(164, 45);
+            this.textBoxStopLossOrderType.Name = "textBoxStopLossOrderType";
+            this.textBoxStopLossOrderType.Size = new System.Drawing.Size(121, 20);
+            this.textBoxStopLossOrderType.TabIndex = 10;
+            // 
+            // textBoxProfitTakerOrderType
+            // 
+            this.textBoxProfitTakerOrderType.Location = new System.Drawing.Point(164, 99);
+            this.textBoxProfitTakerOrderType.Name = "textBoxProfitTakerOrderType";
+            this.textBoxProfitTakerOrderType.Size = new System.Drawing.Size(121, 20);
+            this.textBoxProfitTakerOrderType.TabIndex = 11;
             // 
             // OrderDialog
             // 
@@ -3058,11 +3156,13 @@ namespace IBSampleApp
             this.peg2benchTab.PerformLayout();
             this.adjustStopTab.ResumeLayout(false);
             this.adjustStopTab.PerformLayout();
-            this.tabPage1.ResumeLayout(false);
-            this.tabPage1.PerformLayout();
+            this.orderConditionsTab.ResumeLayout(false);
+            this.orderConditionsTab.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.conditionList)).EndInit();
             this.PegBestPegMidTab.ResumeLayout(false);
             this.PegBestPegMidTab.PerformLayout();
+            this.attachedOrdersTab.ResumeLayout(false);
+            this.attachedOrdersTab.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -3253,7 +3353,7 @@ namespace IBSampleApp
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.ComboBox cbAdjustedOrderType;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.TabPage tabPage1;
+        private System.Windows.Forms.TabPage orderConditionsTab;
         private System.Windows.Forms.LinkLabel lbAddCondition;
         private System.Windows.Forms.LinkLabel lbRemoveCondition;
         private ui.ContractSearchControl contractSearchControl1;
@@ -3334,5 +3434,14 @@ namespace IBSampleApp
         private System.Windows.Forms.Label labelWhatIfType;
         private System.Windows.Forms.CheckBox routeMarketableToBbo;
         private System.Windows.Forms.Label labelRouteMarketableToBbo;
+        private System.Windows.Forms.TabPage attachedOrdersTab;
+        private System.Windows.Forms.TextBox textStopLossOrderId;
+        private System.Windows.Forms.Label labelStopLossOrderId;
+        private System.Windows.Forms.TextBox textBoxProfitTakerOrderType;
+        private System.Windows.Forms.TextBox textBoxStopLossOrderType;
+        private System.Windows.Forms.Label labelProfitTakerOrderType;
+        private System.Windows.Forms.Label labelStopLossOrderType;
+        private System.Windows.Forms.TextBox textBoxProfitTakerOrderId;
+        private System.Windows.Forms.Label labelProfitTakerOrderId;
     }
 }

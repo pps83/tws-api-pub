@@ -72,6 +72,7 @@ class TicketDlg extends JDialog {
 	private final PegBestPegMidPanel m_pegBestPegMidPanel;
 	private final AdjustedPanel m_adjustedPanel;
 	private final ConditionsPanel m_conditionPanel;
+    private final AttachedOrdersPanel m_attachedOrdersPanel;
 
     TicketDlg(Contract contract, Order order) {
         this(contract, order, null, false);
@@ -109,6 +110,7 @@ class TicketDlg extends JDialog {
 		m_adjustedPanel = new AdjustedPanel(this, m_order);
 		m_conditionPanel = new ConditionsPanel(this, m_order,
 				c -> lookupContract(ApiDemo.INSTANCE.controller(), c));
+		m_attachedOrdersPanel = new AttachedOrdersPanel();
 		
         HtmlButton transmitOrder = new HtmlButton(m_orderCancel != null ? (cancelAllOrders ? "Cancel All Orders" : "Cancel Order") : "Transmit Order") {
 			@Override public void actionPerformed() {
@@ -153,6 +155,7 @@ class TicketDlg extends JDialog {
 		tabbedPanel.addTab( "Scale", m_scalePanel);
 		tabbedPanel.addTab( "IB Algo", m_algoPanel);
 		tabbedPanel.addTab("Conditions", m_conditionPanel);
+        tabbedPanel.addTab("Attached Orders", m_attachedOrdersPanel);
 		
 		JPanel buts = new JPanel( new FlowLayout( FlowLayout.CENTER, 15, 5));
 		buts.add( transmitOrder);		
@@ -298,6 +301,7 @@ class TicketDlg extends JDialog {
 		m_pegBestPegMidPanel.onOK();
 		m_adjustedPanel.onOK();
 		m_conditionPanel.onOK();
+        m_attachedOrdersPanel.onOK();
 	}
 	
 	enum AmntUnit {
@@ -873,4 +877,27 @@ class TicketDlg extends JDialog {
 		}
 		return "";
 	}
+	
+    class AttachedOrdersPanel extends VerticalPanel {
+        final JTextField m_slOrderId = new JTextField();
+        final UpperField m_slOrderType = new UpperField();
+        final JTextField m_ptOrderId = new JTextField();
+        final UpperField m_ptOrderType = new UpperField();
+
+        AttachedOrdersPanel() {
+            m_slOrderId.setEnabled(false);
+            m_slOrderId.setText("<set automatically>");
+            m_ptOrderId.setEnabled(false);
+            m_ptOrderId.setText("<set automatically>");
+            add("Stop-Loss Order Id", m_slOrderId);
+            add("Stop-Loss Order Type", m_slOrderType);
+            add("Profit-Taker Order Id", m_ptOrderId);
+            add("Profit-Taker Order Type", m_ptOrderType);
+        }
+
+        void onOK() {
+            m_order.slOrderType(m_slOrderType.getText()); 
+            m_order.ptOrderType(m_ptOrderType.getText()); 
+        }
+    }
 }

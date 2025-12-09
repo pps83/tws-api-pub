@@ -966,6 +966,13 @@ void TestCppClient::orderOperations()
 	m_pClient->placeOrder(m_orderId++, ContractSamples::OptForecastxZeroStrike(), OrderSamples::LimitOrder("BUY", DecimalFunctions::stringToDecimal("1"), 0.05));
 	//! [zero_strike_opt_order]
 
+	//! [limit_order_with_stop_loss_and_profit_taker]
+	OrderId orderId = m_orderId++;
+	OrderId slOrderId = m_orderId++;
+	OrderId ptOrderId = m_orderId++;
+	m_pClient->placeOrder(orderId, ContractSamples::USStockAtSmart(), OrderSamples::LimitOrderWithStopLossAndProfitTaker("BUY", DecimalFunctions::stringToDecimal("100"), 40, slOrderId, ptOrderId));
+	//! [limit_order_with_stop_loss_and_profit_taker]
+
 	m_state = ST_ORDEROPERATIONS_ACK;
 }
 
@@ -1532,12 +1539,12 @@ void TestCppClient::nextValidId( OrderId orderId)
 	//m_state = ST_REALTIMEBARS;
 	//m_state = ST_MARKETDATATYPE;
 	//m_state = ST_HISTORICALDATAREQUESTS;
-	m_state = ST_CONTRACTOPERATION;
+	//m_state = ST_CONTRACTOPERATION;
 	//m_state = ST_MARKETSCANNERS;
 	//m_state = ST_FUNDAMENTALS;
 	//m_state = ST_BULLETINS;
 	//m_state = ST_ACCOUNTOPERATIONS;
-	//m_state = ST_ORDEROPERATIONS;
+	m_state = ST_ORDEROPERATIONS;
 	//m_state = ST_OCASAMPLES;
 	//m_state = ST_CONDITIONSAMPLES;
 	//m_state = ST_BRACKETSAMPLES;
