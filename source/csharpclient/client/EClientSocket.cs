@@ -33,7 +33,7 @@ namespace IBApi
             {
                 if (!CheckServerVersion(MinServerVer.MIN_VERSION, ""))
                 {
-                    ReportUpdateTWS(Util.CurrentTimeMillis(), "");
+                    ReportUpdateTWS(IncomingMessage.NotValid, Util.CurrentTimeMillis(), "");
                     return;
                 }
             }

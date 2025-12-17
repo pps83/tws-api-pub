@@ -5,6 +5,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.Sockets;
 using System.Text;
+using System.Xml;
+using Google.Protobuf;
+using Google.Protobuf.Compiler;
 using IBApi;
 
 namespace Samples
@@ -1147,5 +1150,12 @@ namespace Samples
         public virtual void displayGroupListProtoBuf(IBApi.protobuf.DisplayGroupList displayGroupListProto) { }
         public virtual void displayGroupUpdatedProtoBuf(IBApi.protobuf.DisplayGroupUpdated displayGroupUpdatedProto) { }
         public virtual void marketDepthExchangesProtoBuf(IBApi.protobuf.MarketDepthExchanges marketDepthExchangesProto) { }
+        public virtual void configResponseProtoBuf(IBApi.protobuf.ConfigResponse configResponseProto)
+        {
+            Console.WriteLine("==== Config Response Begin ====");
+            var formatter = new JsonFormatter(JsonFormatter.Settings.Default.WithIndentation());
+            Console.WriteLine(formatter.Format(configResponseProto));
+            Console.WriteLine("==== Config Response End ====");
+        }
     }
 }

@@ -3,14 +3,12 @@
 
 package com.ib.client;
 
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 import com.ib.client.Types.SecType;
+import com.ib.client.protobuf.ConfigResponseProto;
 
 public class EWrapperMsgGenerator {
     public static final String SCANNER_PARAMETERS = "SCANNER PARAMETERS:";
@@ -1070,4 +1068,13 @@ public class EWrapperMsgGenerator {
     public static String currentTimeInMillis(long timeInMillis) {
         return "current time in millis = " + timeInMillis + " (" + Util.UnixMillisecondsToString(timeInMillis, "MMM dd, yyyy HH:mm:ss.SSS") + ")";
     }
+
+    public static String configResponse(ConfigResponseProto.ConfigResponse configResponseProto) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("==== Config Response Begin ====\n");
+        sb.append(configResponseProto.toString());
+        sb.append("==== Config Response End ====\n");
+        return sb.toString();
+    }
+
 }

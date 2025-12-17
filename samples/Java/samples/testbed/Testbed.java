@@ -13,6 +13,7 @@ import samples.testbed.orders.OrderSamples;
 import samples.testbed.scanner.ScannerSubscriptionSamples;
 
 import com.ib.client.Types.FADataType;
+import com.ib.client.protobuf.ConfigRequestProto;
 import com.ib.client.protobuf.ExecutionFilterProto;
 import com.ib.client.protobuf.ExecutionRequestProto;
 
@@ -53,7 +54,7 @@ public class Testbed {
 		//tickDataOperations(wrapper.getClient());
 		//tickOptionComputations(wrapper.getClient());
 		//optionsOperations(wrapper.getClient());
-		orderOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
+		//orderOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
 		//contractOperations(wrapper.getClient());
 		//hedgeSample(wrapper.getClient(), wrapper.getCurrentOrderId());
 		//testAlgoSamples(wrapper.getClient(), wrapper.getCurrentOrderId());
@@ -80,6 +81,7 @@ public class Testbed {
 		//wshCalendarOperations(wrapper.getClient());
 		//miscellaneous(wrapper.getClient());
 		//linkingOperations(wrapper.getClient());
+		configOperations(wrapper.getClient());
 
 		Thread.sleep(100000);
 		m_client.eDisconnect();
@@ -1116,5 +1118,15 @@ public class Testbed {
         //! [subscribefromgroupevents]
         client.unsubscribeFromGroupEvents(9002);
         //! [subscribefromgroupevents]
+    }
+
+    private static void configOperations(EClientSocket client) throws InterruptedException {
+        //! [request_config]
+        ConfigRequestProto.ConfigRequest.Builder configRequestBuilder = ConfigRequestProto.ConfigRequest.newBuilder();
+        configRequestBuilder.setReqId(20001);
+        client.reqConfigProtoBuf(configRequestBuilder.build());
+        //! [request_config]
+
+        Thread.sleep(1000);
     }
 }

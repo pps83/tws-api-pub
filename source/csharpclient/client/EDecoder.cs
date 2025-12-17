@@ -318,6 +318,9 @@ namespace IBApi
                     case IncomingMessage.MktDepthExchanges:
                         MarketDepthExchangesEventProtoBuf(len);
                         break;
+                    case IncomingMessage.ConfigResponse:
+                        ConfigResponseEventProtoBuf(len);
+                        break;
 
                     default:
                         eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
@@ -3694,6 +3697,14 @@ namespace IBApi
             long timeInMillis = currentTimeInMillisProto.HasCurrentTimeInMillis_ ? currentTimeInMillisProto.CurrentTimeInMillis_ : 0;
 
             eWrapper.currentTimeInMillis(timeInMillis);
+        }
+
+        private void ConfigResponseEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.ConfigResponse configResponseProto = protobuf.ConfigResponse.Parser.ParseFrom(byteArray);
+
+            eWrapper.configResponseProtoBuf(configResponseProto);
         }
 
         public double ReadDouble()

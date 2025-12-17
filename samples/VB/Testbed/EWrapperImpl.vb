@@ -1,6 +1,7 @@
 ' Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
+Imports Google.Protobuf
 Imports IBApi
 Imports System.Text
 
@@ -1199,6 +1200,14 @@ Namespace Samples
         Public Sub marketDepthExchangesProtoBuf(marketDepthExchangesProto As IBApi.protobuf.MarketDepthExchanges) Implements IBApi.EWrapper.marketDepthExchangesProtoBuf
 
         End Sub
+
+        Public Sub configResponseProtoBuf(configResponseProto As IBApi.protobuf.ConfigResponse) Implements IBApi.EWrapper.configResponseProtoBuf
+            Console.WriteLine("==== Config Response Begin ====")
+            Dim formatter As New JsonFormatter(JsonFormatter.Settings.Default.WithIndentation())
+            Console.WriteLine(formatter.Format(configResponseProto))
+            Console.WriteLine("==== Config Response End ====")
+        End Sub
+
         '! [protobuf]
 
     End Class

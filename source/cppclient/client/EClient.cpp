@@ -6472,6 +6472,39 @@ void EClient::cancelHistoricalTicksProtoBuf(const protobuf::CancelHistoricalTick
     closeAndSend(msg.str());
 }
 
+void EClient::reqConfigProtoBuf(const protobuf::ConfigRequest& configRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = configRequestProto.has_reqid() ? configRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    if (m_serverVersion < MIN_SERVER_VER_CONFIG) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() + "  It does not support config requests.", "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send config request msg
+        ENCODE_MSG_ID(REQ_CONFIG + PROTOBUF_MSG_ID);
+        configRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::validateInvalidSymbols(const std::string& host) {
 
     if (!host.empty() && !isAsciiPrintable(host)) {

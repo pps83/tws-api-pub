@@ -104,6 +104,7 @@
 #include "DisplayGroupList.pb.h"
 #include "DisplayGroupUpdated.pb.h"
 #include "MarketDepthExchanges.pb.h"
+#include "ConfigResponse.pb.h"
 
 enum TickType { BID_SIZE, BID, ASK, ASK_SIZE, LAST, LAST_SIZE,
 				HIGH, LOW, VOLUME, CLOSE,

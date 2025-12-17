@@ -3997,6 +3997,18 @@ const char* EDecoder::processCurrentTimeInMillisMsgProtoBuf(const char* ptr, con
 	return ptr;
 }
 
+const char* EDecoder::processConfigResponseMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::ConfigResponse configResponseProto;
+	configResponseProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->configResponseProtoBuf(configResponseProto);
+#endif
+
+	return ptr;
+}
+
 int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 	// process a single message from the buffer;
 	// return number of bytes consumed
@@ -4344,6 +4356,10 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 
 			case MKT_DEPTH_EXCHANGES:
 				ptr = processMktDepthExchangesMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case CONFIG_RESPONSE:
+				ptr = processConfigResponseMsgProtoBuf(ptr, endPtr);
 				break;
 
 			default:

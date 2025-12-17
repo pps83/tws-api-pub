@@ -17,6 +17,7 @@ import com.ib.client.protobuf.AccountValueProto;
 import com.ib.client.protobuf.CommissionAndFeesReportProto;
 import com.ib.client.protobuf.CompletedOrderProto;
 import com.ib.client.protobuf.CompletedOrdersEndProto;
+import com.ib.client.protobuf.ConfigResponseProto;
 import com.ib.client.protobuf.ContractDataEndProto;
 import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.CurrentTimeInMillisProto;
@@ -275,5 +276,6 @@ public interface EWrapper {
     void displayGroupListProtoBuf(DisplayGroupListProto.DisplayGroupList displayGroupListProto);
     void displayGroupUpdatedProtoBuf(DisplayGroupUpdatedProto.DisplayGroupUpdated displayGroupUpdatedProto);
     void marketDepthExchangesProtoBuf(MarketDepthExchangesProto.MarketDepthExchanges marketDepthExchangesProto);
+    void configResponseProtoBuf(ConfigResponseProto.ConfigResponse configResponseProto);
 }
 

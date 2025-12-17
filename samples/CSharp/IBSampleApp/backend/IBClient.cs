@@ -1656,5 +1656,13 @@ namespace IBSampleApp
             if (tmp != null)
                 sc.Post(t => tmp(marketDepthExchangesProto), null);
         }
+
+        public event Action<IBApi.protobuf.ConfigResponse> ConfigResponseProtoBuf;
+        void EWrapper.configResponseProtoBuf(IBApi.protobuf.ConfigResponse configResponseProto)
+        {
+            var tmp = ConfigResponseProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(configResponseProto), null);
+        }
     }
 }

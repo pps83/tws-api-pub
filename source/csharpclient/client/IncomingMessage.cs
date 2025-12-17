@@ -90,5 +90,6 @@ namespace IBApi
         public const int UserInfo = 107;
         public const int HistoricalDataEnd = 108;
         public const int CurrentTimeInMillis = 109;
+        public const int ConfigResponse = 110;
     }
 }

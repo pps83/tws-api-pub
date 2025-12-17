@@ -19,6 +19,7 @@ import com.ib.client.protobuf.AccountValueProto;
 import com.ib.client.protobuf.CommissionAndFeesReportProto;
 import com.ib.client.protobuf.CompletedOrderProto;
 import com.ib.client.protobuf.CompletedOrdersEndProto;
+import com.ib.client.protobuf.ConfigResponseProto;
 import com.ib.client.protobuf.ContractDataEndProto;
 import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.CurrentTimeInMillisProto;
@@ -1066,4 +1067,9 @@ public class EWrapperImpl implements EWrapper {
     @Override public void marketDepthExchangesProtoBuf(MarketDepthExchangesProto.MarketDepthExchanges marketDepthExchangesProto) { }
     //! [marketDepthExchanges]
 
+    //! [configResponse]
+    @Override public void configResponseProtoBuf(ConfigResponseProto.ConfigResponse configResponseProto) { 
+        System.out.println(EWrapperMsgGenerator.configResponse(configResponseProto));
+    }
+    //! [configResponse]
 }

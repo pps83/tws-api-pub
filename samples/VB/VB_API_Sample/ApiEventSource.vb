@@ -1540,6 +1540,14 @@ Friend Class ApiEventSource
                                                                  })
                          End Sub)
     End Sub
+
+    Private Sub EWrapper_configResponseProtoBuf(configResponseProto As IBApi.protobuf.ConfigResponse) Implements IBApi.EWrapper.configResponseProtoBuf
+        InvokeIfRequired(Sub()
+                             RaiseEvent ConfigResponseProtoBuf(Me, New ConfigResponseProtoBufEventArgs With {
+                                                                 .configResponseProto = configResponseProto
+                                                                 })
+                         End Sub)
+    End Sub
     '! [protobuf]
 
 #End Region
@@ -1712,6 +1720,7 @@ Friend Class ApiEventSource
     Event DisplayGroupListProtoBuf(sender As Object, e As DisplayGroupListProtoBufEventArgs)
     Event DisplayGroupUpdatedProtoBuf(sender As Object, e As DisplayGroupUpdatedProtoBufEventArgs)
     Event MarketDepthExchangesProtoBuf(sender As Object, e As MarketDepthExchangesProtoBufEventArgs)
+    Event ConfigResponseProtoBuf(sender As Object, e As ConfigResponseProtoBufEventArgs)
 #End Region
 
 End Class

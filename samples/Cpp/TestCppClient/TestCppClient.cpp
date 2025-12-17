@@ -319,6 +319,11 @@ void TestCppClient::processMessages()
 			break;
 		case ST_WSH_ACK:
 			break;
+		case ST_CONFIG:
+			configOperations();
+			break;
+		case ST_CONFIG_ACK:
+			break;
 		case ST_PING:
 			reqCurrentTime();
 			break;
@@ -1519,6 +1524,18 @@ void TestCppClient::wshCalendarOperations() {
 	m_state = ST_WSH_ACK;
 }
 
+void TestCppClient::configOperations() {
+	//! [request_config]
+#if !defined(USE_WIN_DLL)
+	protobuf::ConfigRequest configRequestProto;
+	configRequestProto.set_reqid(20001);
+	m_pClient->reqConfigProtoBuf(configRequestProto);
+#endif
+	//! [request_config]
+
+	m_state = ST_CONFIG_ACK;
+}
+
 //! [nextvalidid]
 void TestCppClient::nextValidId( OrderId orderId)
 {
@@ -1544,7 +1561,7 @@ void TestCppClient::nextValidId( OrderId orderId)
 	//m_state = ST_FUNDAMENTALS;
 	//m_state = ST_BULLETINS;
 	//m_state = ST_ACCOUNTOPERATIONS;
-	m_state = ST_ORDEROPERATIONS;
+	//m_state = ST_ORDEROPERATIONS;
 	//m_state = ST_OCASAMPLES;
 	//m_state = ST_CONDITIONSAMPLES;
 	//m_state = ST_BRACKETSAMPLES;
@@ -1569,6 +1586,7 @@ void TestCppClient::nextValidId( OrderId orderId)
 	//m_state = ST_PING;
 	//m_state = ST_WHATIFSAMPLES;
 	//m_state = ST_WSH;
+	m_state = ST_CONFIG;
 }
 
 
@@ -2672,4 +2690,9 @@ void TestCppClient::verifyCompletedProtoBuf(const protobuf::VerifyCompleted& ver
 void TestCppClient::displayGroupListProtoBuf(const protobuf::DisplayGroupList& displayGroupListProto) {}
 void TestCppClient::displayGroupUpdatedProtoBuf(const protobuf::DisplayGroupUpdated& displayGroupUpdatedProto) {}
 void TestCppClient::marketDepthExchangesProtoBuf(const protobuf::MarketDepthExchanges& marketDepthExchangesProto) {}
+void TestCppClient::configResponseProtoBuf(const protobuf::ConfigResponse& configResponse) {
+	printf("==== Config Response Begin ====\n");
+	printf("%s\n", configResponse.DebugString().c_str());
+	printf("==== Config Response End ====\n");
+}
 #endif

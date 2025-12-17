@@ -120,6 +120,8 @@ from ibapi.protobuf.VerifyCompleted_pb2 import VerifyCompleted as VerifyComplete
 from ibapi.protobuf.DisplayGroupList_pb2 import DisplayGroupList as DisplayGroupListProto
 from ibapi.protobuf.DisplayGroupUpdated_pb2 import DisplayGroupUpdated as DisplayGroupUpdatedProto
 from ibapi.protobuf.MarketDepthExchanges_pb2 import MarketDepthExchanges as MarketDepthExchangesProto
+from ibapi.protobuf.ConfigRequest_pb2 import ConfigRequest as ConfigRequestProto
+from ibapi.protobuf.ConfigResponse_pb2 import ConfigResponse as ConfigResponseProto
 
 def SetupLogger():
     if not os.path.exists("log"):
@@ -355,7 +357,7 @@ class TestApp(TestWrapper, TestClient):
             #self.miscelaneousOperations()
             #self.linkingOperations()
             #self.financialAdvisorOperations()
-            self.orderOperations_req()
+            #self.orderOperations_req()
             #self.rerouteCFDOperations()
             #self.marketRuleOperations()
             #self.pnlOperations_req()
@@ -367,6 +369,7 @@ class TestApp(TestWrapper, TestClient):
             #self.wshCalendarOperations()
             #self.algoSamples()
             #self.conditionSamples()
+            self.configOperations_req()
 
             
             print("Executing requests ... finished")
@@ -2112,6 +2115,13 @@ class TestApp(TestWrapper, TestClient):
         self.placeOrder(self.nextOrderId(), ContractSamples.IBKRATSContract(), ibkratsOrder)
         # ! [ibkratssubmit]
 
+    def configOperations_req(self):
+        # ! [req_config]
+        configRequestProto = ConfigRequestProto()
+        configRequestProto.reqId = 20001
+        self.reqConfigProtoBuf(configRequestProto)
+        # ! [req_config]
+
     @iswrapper
     # ! [execdetails]
     def execDetails(self, reqId: int, contract: Contract, execution: Execution):
@@ -2804,6 +2814,16 @@ class TestApp(TestWrapper, TestClient):
         super().marketDepthExchangesProtoBuf(marketDepthExchangesProto)
         print("MarketDepthExchangesProtoBuf")
     # ! [marketdepthexchanges_protobuf]
+
+    # ! [config_response_protobuf]
+    @iswrapper
+    def configResponseProtoBuf(self, configResponseProto: ConfigResponseProto):
+        super().configResponseProtoBuf(configResponseProto)
+        print("==== Config Response Begin ====")
+        print(configResponseProto)
+        print("==== Config Response End ====")
+    # ! [config_response_protobuf]
+
 
 def main():
     SetupLogger()

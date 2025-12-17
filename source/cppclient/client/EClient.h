@@ -98,6 +98,7 @@
 #include "MarketDepthExchangesRequest.pb.h"
 #include "CancelContractData.pb.h"
 #include "CancelHistoricalTicks.pb.h"
+#include "ConfigRequest.pb.h"
 
 
 namespace ibapi {
@@ -278,6 +279,7 @@ const int REQ_USER_INFO                 = 104;
 const int REQ_CURRENT_TIME_IN_MILLIS    = 105;
 const int CANCEL_CONTRACT_DATA          = 106;
 const int CANCEL_HISTORICAL_TICKS       = 107;
+const int REQ_CONFIG                    = 108;
 
 // TWS New Bulletins constants
 const int NEWS_MSG              = 1;    // standard IB news bulleting message
@@ -623,6 +625,7 @@ public:
 	void reqMarketDepthExchangesProtoBuf(const protobuf::MarketDepthExchangesRequest& marketDepthExchangesRequestProto);
 	void cancelContractDataProtoBuf(const protobuf::CancelContractData& cancelContractDataProto);
 	void cancelHistoricalTicksProtoBuf(const protobuf::CancelHistoricalTicks& cancelHistoricalTicksProto);
+	void reqConfigProtoBuf(const protobuf::ConfigRequest& configRequestProto);
 
 private:
 

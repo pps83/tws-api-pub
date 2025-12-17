@@ -193,6 +193,7 @@ virtual void verifyCompletedProtoBuf(const protobuf::VerifyCompleted& verifyComp
 virtual void displayGroupListProtoBuf(const protobuf::DisplayGroupList& displayGroupListProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void displayGroupUpdatedProtoBuf(const protobuf::DisplayGroupUpdated& displayGroupUpdatedProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void marketDepthExchangesProtoBuf(const protobuf::MarketDepthExchanges& marketDepthExchangesProto) EWRAPPER_VIRTUAL_IMPL;
+virtual void configResponseProtoBuf(const protobuf::ConfigResponse& configResponse) EWRAPPER_VIRTUAL_IMPL;
 #endif
 
 #undef EWRAPPER_VIRTUAL_IMPL

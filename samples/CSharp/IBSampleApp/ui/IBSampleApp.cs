@@ -34,6 +34,7 @@ namespace IBSampleApp
         private SymbolSamplesManager symbolSamplesManagerData;
         private SymbolSamplesManager symbolSamplesManagerContractInfo;
         private NewsManager newsManager;
+        private ConfigManager configManager;
 
         protected IBClient ibClient;
 
@@ -79,6 +80,7 @@ namespace IBSampleApp
             newsManager = new NewsManager(ibClient, dataGridViewNewsTicks, dataGridViewNewsProviders, textBoxNewsArticle, dataGridViewHistoricalNews);
             pnlMgr = new PnLManager(ibClient);
             wshMgr = new WshManager(ibClient);
+            configManager = new ConfigManager(ibClient, configOutput);
 
             wshMetaDataTable.Columns.Add("Req Id");
             wshMetaDataTable.Columns.Add("Data JSON");
@@ -244,6 +246,7 @@ namespace IBSampleApp
             //ibClient.CompletedOrderEnd += (do nothing)
             ibClient.UserInfo += whiteBrandingId => ShowMessageOnPanel("User Info. White Branding Id: " + whiteBrandingId);
             ibClient.CurrentTimeInMillis += timeInMillis => addTextToBox("Current Time In Millis: " + timeInMillis + " - " + Util.UnixMilliSecondsToString(timeInMillis, "MMM dd, yyyy HH:mm:ss.FFF") + Environment.NewLine);
+            ibClient.ConfigResponseProtoBuf += configResponseMessageProto => configManager.HandleConfigResponseMessage(new ConfigResponseMessage(configResponseMessageProto));
         }
 
         private void UpdateUi(string xml)
@@ -1440,6 +1443,14 @@ namespace IBSampleApp
             {
                 ibClient.ClientSocket.reqUserInfo(0);
             }
+        }
+
+        private void buttonRequestConfig_Click(object sender, EventArgs e)
+        {
+            if (!IsConnected)
+                return;
+
+            configManager.RequestConfig();
         }
 
         WshManager wshMgr;

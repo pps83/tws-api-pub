@@ -131,7 +131,7 @@ Module MainModule
         '*********************
         '** Order handling ***
         '*********************
-        orderOperations(client, nextValidId)
+        'orderOperations(client, nextValidId)
 
         '***********************************
         '** Financial Advisor Exclusive Operations ***
@@ -204,6 +204,11 @@ Module MainModule
         '** WSH Calendar ***
         '*******************
         'wshCalendarOperations(client)
+
+        '*************
+        '** Config ***
+        '*************
+        configOperations(client)
 
         Thread.Sleep(15000)
         Console.WriteLine("Done")
@@ -1255,6 +1260,16 @@ Module MainModule
         Dim ibkratsOrder As Order = OrderSamples.LimitIBKRATS("BUY", 100, 330)
         client.placeOrder(increment(nextOrderId), ContractSamples.IBKRATSContract(), ibkratsOrder)
         '! [ibkratssubmit]
+    End Sub
+
+    Private Sub configOperations(client As EClientSocket)
+        '! [request_config]
+        Dim configRequestProto As New IBApi.protobuf.ConfigRequest()
+        configRequestProto.ReqId = 20001
+        client.reqConfigProtoBuf(configRequestProto)
+        '! [request_config]
+
+        Thread.Sleep(1000)
     End Sub
 
 End Module

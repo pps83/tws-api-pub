@@ -33,6 +33,8 @@ import com.ib.client.protobuf.AccountValueProto;
 import com.ib.client.protobuf.CommissionAndFeesReportProto;
 import com.ib.client.protobuf.CompletedOrderProto;
 import com.ib.client.protobuf.CompletedOrdersEndProto;
+import com.ib.client.protobuf.ConfigRequestProto;
+import com.ib.client.protobuf.ConfigResponseProto;
 import com.ib.client.protobuf.ContractDataEndProto;
 import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.CurrentTimeInMillisProto;
@@ -259,6 +261,8 @@ class SampleFrame extends JFrame implements EWrapper {
         butExerciseOptions.addActionListener(e -> onExerciseOptions());
         JButton butExtendedOrder = new JButton( "Extended");
         butExtendedOrder.addActionListener(e -> onExtendedOrder());
+        JButton butReqConfig = new JButton( "Request Config");
+        butReqConfig.addActionListener(e -> onReqConfig());
         JButton butAcctData = new JButton( "Req Acct Data");
         butAcctData.addActionListener(e -> onReqAcctData());
         JButton butContractData = new JButton( "Req Contract Data");
@@ -384,7 +388,7 @@ class SampleFrame extends JFrame implements EWrapper {
         buttonPanel.add( butWhatIfOrder);
         pairSlot.add(butPlaceOrder, butCancelOrder);
         buttonPanel.add( butExerciseOptions);
-        buttonPanel.add( butExtendedOrder);
+        pairSlot.add(butExtendedOrder, butReqConfig);
 
         buttonPanel.add( new JPanel() );
         pairSlot.add( butContractData, butCancelContractData);
@@ -1277,6 +1281,13 @@ class SampleFrame extends JFrame implements EWrapper {
                 m_historicalNewsDlg.m_retEndDateTime, m_historicalNewsDlg.m_retTotalResults, m_historicalNewsOptions);
     }
 
+    private void onReqConfig() {
+        // request config
+       ConfigRequestProto.ConfigRequest.Builder configRequestBuilder = ConfigRequestProto.ConfigRequest.newBuilder();
+       configRequestBuilder.setReqId(0);
+       m_client.reqConfigProtoBuf(configRequestBuilder.build());
+    }
+
     public void tickPrice( int tickerId, int field, double price, TickAttrib attribs) {
         // received price tick
     	String msg = EWrapperMsgGenerator.tickPrice( tickerId, field, price, attribs);
@@ -2118,4 +2129,8 @@ class SampleFrame extends JFrame implements EWrapper {
     @Override public void displayGroupListProtoBuf(DisplayGroupListProto.DisplayGroupList displayGroupListProto) { }
     @Override public void displayGroupUpdatedProtoBuf(DisplayGroupUpdatedProto.DisplayGroupUpdated displayGroupUpdatedProto) { }
     @Override public void marketDepthExchangesProtoBuf(MarketDepthExchangesProto.MarketDepthExchanges marketDepthExchangesProto) { }
+    @Override public void configResponseProtoBuf(ConfigResponseProto.ConfigResponse configResponseProto) { 
+        String msg = EWrapperMsgGenerator.configResponse(configResponseProto);
+        m_TWS.add(msg);
+    }
 }
