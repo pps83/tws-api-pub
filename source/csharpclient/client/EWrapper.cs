@@ -1055,5 +1055,6 @@ namespace IBApi
         void displayGroupListProtoBuf(protobuf.DisplayGroupList displayGroupListProto);
         void displayGroupUpdatedProtoBuf(protobuf.DisplayGroupUpdated displayGroupUpdatedProto);
         void marketDepthExchangesProtoBuf(protobuf.MarketDepthExchanges marketDepthExchangesProto);
+        void configResponseProtoBuf(protobuf.ConfigResponse configResponseProto);
     }
 }

@@ -286,5 +286,6 @@ namespace IBApi
         public virtual void displayGroupListProtoBuf(protobuf.DisplayGroupList displayGroupListProto) { }
         public virtual void displayGroupUpdatedProtoBuf(protobuf.DisplayGroupUpdated displayGroupUpdatedProto) { }
         public virtual void marketDepthExchangesProtoBuf(protobuf.MarketDepthExchanges marketDepthExchangesProto) { }
+        public virtual void configResponseProtoBuf(protobuf.ConfigResponse configResponseProto) { }
     }
 }

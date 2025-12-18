@@ -100,6 +100,7 @@ public class EClientErrors {
     static final CodeMsgPair FAIL_SEND_CANMKTDEPTH = new CodeMsgPair(589, "Cancel Market Depth Sending Error - ");
     static final CodeMsgPair FAIL_SEND_CANCEL_CONTRACT_DATA = new CodeMsgPair(590, "Cancel Contract Data Sending Error - ");
     static final CodeMsgPair FAIL_SEND_CANCEL_HISTORICAL_TICKS = new CodeMsgPair(591, "Cancel Historical Ticks Sending Error - ");
+    static final CodeMsgPair FAIL_SEND_REQCONFIG = new CodeMsgPair(592, "Request Config Sending Error - ");
 
     public EClientErrors() {
     }

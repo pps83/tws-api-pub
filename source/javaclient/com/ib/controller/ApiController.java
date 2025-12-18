@@ -33,6 +33,8 @@ import com.ib.client.protobuf.AccountValueProto;
 import com.ib.client.protobuf.CommissionAndFeesReportProto;
 import com.ib.client.protobuf.CompletedOrderProto;
 import com.ib.client.protobuf.CompletedOrdersEndProto;
+import com.ib.client.protobuf.ConfigRequestProto;
+import com.ib.client.protobuf.ConfigResponseProto;
 import com.ib.client.protobuf.ContractDataEndProto;
 import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.CurrentTimeInMillisProto;
@@ -120,6 +122,7 @@ public class ApiController implements EWrapper {
 	private ITimeInMillisHandler m_timeInMillisHandlerIn;
 	private IBulletinHandler m_bulletinHandler;
 	private IUserInfoHandler m_userInfoHandler;
+	private IConfigHandler m_configHandler;
 	private final Map<Integer,IContractDetailsHandler> m_contractDetailsListMap = new HashMap<>();
 	private final Map<Integer,IInternalHandler> m_contractDetailsMap = new HashMap<>();
 	private final Map<Integer,IOptHandler> m_optionCompMap = new HashMap<>();
@@ -2210,6 +2213,28 @@ public class ApiController implements EWrapper {
 
     @Override public void userInfo(int reqId, String whiteBrandingId) {
         m_userInfoHandler.userInfo(reqId, whiteBrandingId);
+        recEOM();
+    }
+
+    // ---------------------------------------- Config handling ------------------------------
+    public interface IConfigHandler {
+        void configResponse(ConfigResponseProto.ConfigResponse configResponse);
+    }
+
+    public void reqConfig(IConfigHandler handler) {
+        if (!checkConnection())
+            return;
+
+        m_configHandler = handler;
+        ConfigRequestProto.ConfigRequest.Builder configRequestBuilder = ConfigRequestProto.ConfigRequest.newBuilder();
+        configRequestBuilder.setReqId(0);
+
+        m_client.reqConfigProtoBuf(configRequestBuilder.build());
+        sendEOM();
+    }
+
+    @Override public void configResponseProtoBuf(ConfigResponseProto.ConfigResponse configResponseProto) {
+        m_configHandler.configResponse(configResponseProto);
         recEOM();
     }
 

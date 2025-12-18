@@ -30,6 +30,7 @@ import com.ib.client.protobuf.AccountValueProto;
 import com.ib.client.protobuf.CommissionAndFeesReportProto;
 import com.ib.client.protobuf.CompletedOrderProto;
 import com.ib.client.protobuf.CompletedOrdersEndProto;
+import com.ib.client.protobuf.ConfigResponseProto;
 import com.ib.client.protobuf.ContractDataEndProto;
 import com.ib.client.protobuf.ContractDataProto;
 import com.ib.client.protobuf.ContractDescriptionProto;
@@ -198,6 +199,7 @@ class EDecoder implements ObjectInput {
     private static final int USER_INFO = 107;
     private static final int HISTORICAL_DATA_END = 108;
     private static final int CURRENT_TIME_IN_MILLIS = 109;
+    private static final int CONFIG_RESPONSE = 110;
 
     static final int MAX_MSG_LENGTH = 0xffffff;
 
@@ -503,6 +505,10 @@ class EDecoder implements ObjectInput {
                 case MKT_DEPTH_EXCHANGES:
                     processMktDepthExchangesMsgProtoBuf();
                     break;
+                case CONFIG_RESPONSE:
+                    processConfigMsgProtoBuf();
+                    break;
+                    
                 default: {
                     m_EWrapper.error( EClientErrors.NO_VALID_ID, Util.currentTimeMillis(), EClientErrors.UNKNOWN_ID.code(), EClientErrors.UNKNOWN_ID.msg(), null);
                     return 0;
@@ -3784,6 +3790,13 @@ class EDecoder implements ObjectInput {
         long currentTimeInMillis = currentTimeInMillisProto.hasCurrentTimeInMillis() ? currentTimeInMillisProto.getCurrentTimeInMillis() : 0;
         
         m_EWrapper.currentTimeInMillis(currentTimeInMillis);
+    }
+
+    private void processConfigMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        ConfigResponseProto.ConfigResponse configResponseProto = ConfigResponseProto.ConfigResponse.parseFrom(byteArray);
+
+        m_EWrapper.configResponseProtoBuf(configResponseProto);
     }
 
     private void readLastTradeDate(ContractDetails contract, boolean isBond) throws IOException {

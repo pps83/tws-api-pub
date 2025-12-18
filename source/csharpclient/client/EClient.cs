@@ -5373,6 +5373,31 @@ namespace IBApi
             CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_CANCEL_HISTORICAL_TICKS);
         }
 
+        public void reqConfigProtoBuf(protobuf.ConfigRequest configRequestProto)
+        {
+            if (configRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = configRequestProto.HasReqId ? configRequestProto.ReqId : IncomingMessage.NotValid;
+
+            if (!CheckServerVersion(reqId, MinServerVer.MIN_SERVER_VER_CONFIG, " It does not support config requests.")) return;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.ReqConfig, serverVersion);
+                paramsList.AddParameter(configRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCONFIG);
+        }
 
         protected bool CheckServerVersion(int requiredVersion) => CheckServerVersion(requiredVersion, "");
 
@@ -5383,7 +5408,7 @@ namespace IBApi
         protected bool CheckServerVersion(int tickerId, int requiredVersion, string updatetail)
         {
             if (serverVersion >= requiredVersion) return true;
-            ReportUpdateTWS(tickerId, updatetail);
+            ReportUpdateTWS(tickerId, Util.CurrentTimeMillis(), updatetail);
             return false;
         }
 
@@ -5414,8 +5439,6 @@ namespace IBApi
         protected void ReportError(int reqId, long errorTime, CodeMsgPair error, string tail) => ReportError(reqId, errorTime, error.Code, error.Message + tail);
 
         protected void ReportUpdateTWS(int reqId, long errorTime, string tail) => ReportError(reqId, errorTime, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
-
-        protected void ReportUpdateTWS(long errorTime, string tail) => ReportError(IncomingMessage.NotValid, errorTime, EClientErrors.UPDATE_TWS.Code, EClientErrors.UPDATE_TWS.Message + tail);
 
         protected void ReportError(int reqId, long errorTime, int code, string message) => wrapper.error(reqId, errorTime, code, message, "");
 

@@ -287,6 +287,15 @@
     <ClCompile Include="protobuf\AllOpenOrdersRequest.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\ApiConfig.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\ApiPrecautionsConfig.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\ApiSettingsConfig.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="protobuf\AttachedOrders.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -381,6 +390,12 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\CompletedOrdersRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\ConfigRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\ConfigResponse.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\Contract.pb.cc">
@@ -542,6 +557,9 @@
     <ClCompile Include="protobuf\IneligibilityReason.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="protobuf\LockAndExitConfig.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="protobuf\ManagedAccounts.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -582,6 +600,9 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\MatchingSymbolsRequest.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\MessageConfig.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\NewsArticle.pb.cc">
@@ -630,6 +651,12 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\OrderCondition.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\OrdersConfig.pb.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="protobuf\OrdersSmartRoutingConfig.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="protobuf\OrderState.pb.cc">
@@ -890,6 +917,9 @@
     <ClInclude Include="protobuf\AccountUpdateTime.pb.h" />
     <ClInclude Include="protobuf\AccountValue.pb.h" />
     <ClInclude Include="protobuf\AllOpenOrdersRequest.pb.h" />
+    <ClInclude Include="protobuf\ApiConfig.pb.h" />
+    <ClInclude Include="protobuf\ApiPrecautionsConfig.pb.h" />
+    <ClInclude Include="protobuf\ApiSettingsConfig.pb.h" />
     <ClInclude Include="protobuf\AttachedOrders.pb.h" />
     <ClInclude Include="protobuf\AutoOpenOrdersRequest.pb.h" />
     <ClInclude Include="protobuf\CalculateImpliedVolatilityRequest.pb.h" />
@@ -922,6 +952,8 @@
     <ClInclude Include="protobuf\CompletedOrder.pb.h" />
     <ClInclude Include="protobuf\CompletedOrdersEnd.pb.h" />
     <ClInclude Include="protobuf\CompletedOrdersRequest.pb.h" />
+    <ClInclude Include="protobuf\ConfigRequest.pb.h" />
+    <ClInclude Include="protobuf\ConfigResponse.pb.h" />
     <ClInclude Include="protobuf\Contract.pb.h" />
     <ClInclude Include="protobuf\ContractData.pb.h" />
     <ClInclude Include="protobuf\ContractDataEnd.pb.h" />
@@ -975,6 +1007,7 @@
     <ClInclude Include="protobuf\HistoricalTicksRequest.pb.h" />
     <ClInclude Include="protobuf\IdsRequest.pb.h" />
     <ClInclude Include="protobuf\IneligibilityReason.pb.h" />
+    <ClInclude Include="protobuf\LockAndExitConfig.pb.h" />
     <ClInclude Include="protobuf\ManagedAccounts.pb.h" />
     <ClInclude Include="protobuf\ManagedAccountsRequest.pb.h" />
     <ClInclude Include="protobuf\MarketDataRequest.pb.h" />
@@ -989,6 +1022,7 @@
     <ClInclude Include="protobuf\MarketRule.pb.h" />
     <ClInclude Include="protobuf\MarketRuleRequest.pb.h" />
     <ClInclude Include="protobuf\MatchingSymbolsRequest.pb.h" />
+    <ClInclude Include="protobuf\MessageConfig.pb.h" />
     <ClInclude Include="protobuf\NewsArticle.pb.h" />
     <ClInclude Include="protobuf\NewsArticleRequest.pb.h" />
     <ClInclude Include="protobuf\NewsBulletin.pb.h" />
@@ -1005,6 +1039,8 @@
     <ClInclude Include="protobuf\OrderBound.pb.h" />
     <ClInclude Include="protobuf\OrderCancel.pb.h" />
     <ClInclude Include="protobuf\OrderCondition.pb.h" />
+    <ClInclude Include="protobuf\OrdersConfig.pb.h" />
+    <ClInclude Include="protobuf\OrdersSmartRoutingConfig.pb.h" />
     <ClInclude Include="protobuf\OrderState.pb.h" />
     <ClInclude Include="protobuf\OrderStatus.pb.h" />
     <ClInclude Include="protobuf\PlaceOrderRequest.pb.h" />

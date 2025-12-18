@@ -108,7 +108,9 @@ enum State {
 	ST_IBKRATSSAMPLE,
 	ST_IBKRATSSAMPLE_ACK,
 	ST_WSH,
-	ST_WSH_ACK
+	ST_WSH_ACK,
+	ST_CONFIG,
+	ST_CONFIG_ACK
 };
 
 //! [ewrapperimpl]
@@ -174,6 +176,7 @@ private:
 	void whatIfSamples();
 	void ibkratsSample();
 	void wshCalendarOperations();
+	void configOperations();
 
 	void reqCurrentTime();
 

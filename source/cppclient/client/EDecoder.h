@@ -176,13 +176,14 @@ const int MIN_SERVER_VER_CANCEL_CONTRACT_DATA            = 215;
 const int MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_1       = 216;
 const int MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_2       = 217;
 const int MIN_SERVER_VER_ATTACHED_ORDERS                 = 218;
+const int MIN_SERVER_VER_CONFIG                          = 219;
 
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_ATTACHED_ORDERS;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_CONFIG;
 
 
 // incoming msg id's
@@ -270,6 +271,7 @@ const int HISTORICAL_SCHEDULE                       = 106;
 const int USER_INFO                                 = 107;
 const int HISTORICAL_DATA_END                       = 108;
 const int CURRENT_TIME_IN_MILLIS                    = 109;
+const int CONFIG_RESPONSE                           = 110;
 
 
 const int HEADER_LEN = 4; // 4 bytes for msg length
@@ -479,6 +481,7 @@ class TWSAPIDLLEXP EDecoder
     const char* processDisplayGroupListMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processDisplayGroupUpdatedMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processMktDepthExchangesMsgProtoBuf(const char* ptr, const char* endPtr);
+    const char* processConfigResponseMsgProtoBuf(const char* ptr, const char* endPtr);
 
     int processConnectAck(const char*& beginPtr, const char* endPtr);
 

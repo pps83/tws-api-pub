@@ -123,7 +123,7 @@ namespace Samples
             /**********************/
             /*** Order handling ***/
             /**********************/
-            orderOperations(client, nextValidId);
+            //orderOperations(client, nextValidId);
 
             /************************************/
             /*** Financial Advisor Exclusive Operations ***/
@@ -200,6 +200,11 @@ namespace Samples
             /*** WSHE Calendar API samples ***/
             /***********************/
             //wshCalendarOperations(client);
+
+            /**************/
+            /*** Config ***/
+            /**************/
+            configOperations(client);
 
             Thread.Sleep(3000);
             Console.WriteLine("Done");
@@ -1236,6 +1241,16 @@ namespace Samples
             Order ibkratsOrder = OrderSamples.LimitIBKRATS("BUY", 100, 330);
             client.placeOrder(nextOrderId++, ContractSamples.IBKRATSContract(), ibkratsOrder);
             //! [ibkratssubmit]
+        }
+
+        private static void configOperations(EClientSocket client)
+        {
+            //! [request_config]
+            IBApi.protobuf.ConfigRequest configRequestProto = new IBApi.protobuf.ConfigRequest();
+            configRequestProto.ReqId = 20001;
+            client.reqConfigProtoBuf(configRequestProto);
+            //! [request_config]
+            Thread.Sleep(1000);
         }
     }
 }

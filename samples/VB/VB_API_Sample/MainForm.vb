@@ -3,11 +3,13 @@
 
 
 Option Explicit On
-Imports System.Xml
 Imports System.Collections.Generic
-Imports IBApi
 Imports System.Linq
+Imports System.Net
 Imports System.Text
+Imports System.Xml
+Imports Google.Protobuf
+Imports IBApi
 
 Friend Class MainForm
     Inherits System.Windows.Forms.Form
@@ -125,6 +127,7 @@ Friend Class MainForm
     Public WithEvents cmdReqCurrentTimeInMillis As Button
     Friend WithEvents cmdCancelHistoricalTicks As Button
     Public WithEvents cmdCancelContractData As Button
+    Public WithEvents cmdReqConfig As Button
     Public WithEvents cmdScanner As System.Windows.Forms.Button
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
         Me.cmdReqHistoricalData = New System.Windows.Forms.Button()
@@ -208,6 +211,7 @@ Friend Class MainForm
         Me.cmdReqCurrentTimeInMillis = New System.Windows.Forms.Button()
         Me.cmdCancelHistoricalTicks = New System.Windows.Forms.Button()
         Me.cmdCancelContractData = New System.Windows.Forms.Button()
+        Me.cmdReqConfig = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         '
         'cmdReqHistoricalData
@@ -1146,11 +1150,26 @@ Friend Class MainForm
         Me.cmdCancelContractData.Text = "Cancel Contract Data"
         Me.cmdCancelContractData.UseVisualStyleBackColor = True
         '
+        'cmdReqConfig
+        '
+        Me.cmdReqConfig.BackColor = System.Drawing.SystemColors.Control
+        Me.cmdReqConfig.Cursor = System.Windows.Forms.Cursors.Default
+        Me.cmdReqConfig.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cmdReqConfig.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.cmdReqConfig.Location = New System.Drawing.Point(542, 381)
+        Me.cmdReqConfig.Name = "cmdReqConfig"
+        Me.cmdReqConfig.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Me.cmdReqConfig.Size = New System.Drawing.Size(133, 22)
+        Me.cmdReqConfig.TabIndex = 81
+        Me.cmdReqConfig.Text = "Req Config"
+        Me.cmdReqConfig.UseVisualStyleBackColor = True
+        '
         'MainForm
         '
         Me.AutoScaleBaseSize = New System.Drawing.Size(5, 13)
         Me.BackColor = System.Drawing.Color.Gainsboro
         Me.ClientSize = New System.Drawing.Size(1154, 638)
+        Me.Controls.Add(Me.cmdReqConfig)
         Me.Controls.Add(Me.cmdCancelContractData)
         Me.Controls.Add(Me.cmdCancelHistoricalTicks)
         Me.Controls.Add(Me.cmdReqCurrentTimeInMillis)
@@ -3429,6 +3448,13 @@ Friend Class MainForm
         lstServerResponses.TopIndex = offset
     End Sub
 
+    Private Sub m_apiEvents_ConfigResponseProtoBuf(sender As Object, e As ConfigResponseProtoBufEventArgs) Handles m_apiEvents.ConfigResponseProtoBuf
+        m_utils.addListItem(Utils.ListType.ServerResponses, "==== Config Response Begin ====")
+        Dim formatter As New JsonFormatter(JsonFormatter.Settings.Default.WithIndentation())
+        m_utils.addListItem(Utils.ListType.ServerResponses, formatter.Format(e.configResponseProto))
+        m_utils.addListItem(Utils.ListType.ServerResponses, "==== Config Response End ====")
+    End Sub
+
 #End Region
 
 #Region "Helper methods"
@@ -3642,6 +3668,12 @@ Friend Class MainForm
         If m_dlgOrder.ShowDialog() = Windows.Forms.DialogResult.OK Then
             m_api.cancelHistoricalTicks(m_dlgOrder.orderId)
         End If
+    End Sub
+
+    Private Sub cmdReqConfig_Click(sender As Object, e As EventArgs) Handles cmdReqConfig.Click
+        Dim configRequestProto As New IBApi.protobuf.ConfigRequest()
+        configRequestProto.ReqId = New Random(DateTime.Now.Millisecond).Next()
+        m_api.reqConfigProtoBuf(configRequestProto)
     End Sub
 
     Private Sub appendOrderFields(contract As Contract, order As Order, orderState As OrderState)
