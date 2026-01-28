@@ -142,7 +142,7 @@ public:
 	static protobuf::CancelPositionsMulti createCancelPositionsMultiRequestProto(int reqId);
 	static protobuf::AccountUpdatesMultiRequest createAccountUpdatesMultiRequestProto(int reqId, const std::string& account, const std::string& modelCode, bool ledgerAndNLV);
 	static protobuf::CancelAccountUpdatesMulti createCancelAccountUpdatesMultiRequestProto(int reqId);
-	static protobuf::HistoricalDataRequest createHistoricalDataRequestProto(int reqId, const Contract& contract, const std::string& endDateTime, const std::string& duration, 
+	static protobuf::HistoricalDataRequest createHistoricalDataRequestProto(int reqId, const Contract& contract, const std::string& endDateTime, const std::string& duration,
 		const std::string& barSizeSetting, const std::string& whatToShow, bool useRTH, int formatDate, bool keepUpToDate, 	const TagValueListSPtr& chartOptionsList);
 	static protobuf::RealTimeBarsRequest createRealTimeBarsRequestProto(int reqId, const Contract& contract, int barSize, const std::string& whatToShow, bool useRTH, const TagValueListSPtr& realTimeBarsOptionsList);
 	static protobuf::HeadTimestampRequest createHeadTimestampRequestProto(int reqId, const Contract& contract, const std::string& whatToShow, bool useRTH, int formatDate);
@@ -165,7 +165,7 @@ public:
 	static protobuf::WshEventDataRequest createWshEventDataRequestProto(int reqId, const WshEventData& wshEventData);
 	static protobuf::CancelWshEventData createCancelWshEventDataProto(int reqId);
 	static protobuf::ScannerParametersRequest createScannerParametersRequestProto();
-	static protobuf::ScannerSubscriptionRequest createScannerSubscriptionRequestProto(int reqId, const ScannerSubscription& subscription, 
+	static protobuf::ScannerSubscriptionRequest createScannerSubscriptionRequestProto(int reqId, const ScannerSubscription& subscription,
 		const TagValueListSPtr& scannerSubscriptionOptionsList, const TagValueListSPtr& scannerSubscriptionFilterOptionsList);
 	static protobuf::ScannerSubscription createScannerSubscriptionProto(const ScannerSubscription& subscription,
 		const TagValueListSPtr& scannerSubscriptionOptionsList, const TagValueListSPtr& scannerSubscriptionFilterOptionsList);
