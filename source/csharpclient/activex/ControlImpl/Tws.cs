@@ -2350,6 +2350,7 @@ namespace TWSLib
         void EWrapper.nextValidIdProtoBuf(IBApi.protobuf.NextValidId nextValidIdProto) { }
         void EWrapper.currentTimeProtoBuf(IBApi.protobuf.CurrentTime currentTimeProto) { }
         void EWrapper.currentTimeInMillisProtoBuf(IBApi.protobuf.CurrentTimeInMillis currentTimeInMillisProto) { }
+        void EWrapper.configResponseProtoBuf(IBApi.protobuf.ConfigResponse configResponseProto) { }
         void EWrapper.verifyMessageApiProtoBuf(IBApi.protobuf.VerifyMessageApi verifyMessageApiProto) { }
         void EWrapper.verifyCompletedProtoBuf(IBApi.protobuf.VerifyCompleted verifyCompletedProto) { }
         void EWrapper.displayGroupListProtoBuf(IBApi.protobuf.DisplayGroupList displayGroupListProto) { }
