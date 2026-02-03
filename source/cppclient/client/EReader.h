@@ -7,6 +7,7 @@
 
 #include <atomic>
 #include <deque>
+#include <thread>
 #include "platformspecific.h"
 #include "EDecoder.h"
 #include "EMutex.h"
@@ -25,11 +26,8 @@ class TWSAPIDLLEXP EReader
     EMutex m_csMsgQueue;
     std::vector<char> m_buf;
     std::atomic<bool> m_isAlive;
-#if defined(IB_POSIX)
-    pthread_t m_hReadThread;
-#elif defined(IB_WIN32)
-    HANDLE m_hReadThread;
-#endif
+    std::thread m_readThread;
+    bool m_readThreadStarted;
 	unsigned int m_nMaxBufSize;
 
 	void onReceive();
@@ -44,13 +42,6 @@ protected:
 	bool processNonBlockingSelect();
     std::shared_ptr<EMessage> getMsg(void);
     void readToQueue();
-#if defined(IB_POSIX)
-    static void * readToQueueThread(void * lpParam);
-#elif defined(IB_WIN32)
-    static DWORD WINAPI readToQueueThread(LPVOID lpParam);
-#else
-#   error "Not implemented on this platform"
-#endif
 
     EMessage * readSingleMsg();
 

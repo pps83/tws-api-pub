@@ -11,6 +11,7 @@
 #include "EReaderSignal.h"
 #include "EMessage.h"
 #include "DefaultEWrapper.h"
+#include <assert.h>
 
 #define IN_BUF_SIZE_DEFAULT 8192
 
@@ -18,13 +19,9 @@ static DefaultEWrapper defaultWrapper;
 
 EReader::EReader(EClientSocket* clientSocket, EReaderSignal* signal)
   : processMsgsDecoder_(clientSocket->EClient::serverVersion(), clientSocket->getWrapper(), clientSocket)
-#if defined(IB_POSIX)
-  , m_hReadThread(pthread_self())
-#elif defined(IB_WIN32)
-  , m_hReadThread(0)
-#endif
 {
   m_isAlive = true;
+  m_readThreadStarted = false;
   m_pClientSocket = clientSocket;
   m_pEReaderSignal = signal;
   m_nMaxBufSize = IN_BUF_SIZE_DEFAULT;
@@ -36,53 +33,24 @@ EReader::EReader(EClientSocket* clientSocket, EReaderSignal* signal)
 
 EReader::~EReader(void) {
   stop();
-
-#if defined(IB_POSIX)
-  if (!pthread_equal(pthread_self(), m_hReadThread)) {
+  if (m_readThreadStarted) // disconnect only if thread was started
     m_pClientSocket->eDisconnect();
-  }
-#elif defined(IB_WIN32)
-  if (m_hReadThread) {
-    m_pClientSocket->eDisconnect();
-  }
-#endif
 }
 
 void EReader::start() {
-#if defined(IB_POSIX)
-  pthread_create(&m_hReadThread, NULL, readToQueueThread, this);
-#elif defined(IB_WIN32)
-  m_hReadThread = CreateThread(0, 0, readToQueueThread, this, 0, 0);
-#else
-#   error "Not implemented on this platform"
-#endif
+  if (m_readThread.joinable())
+  {
+    assert("thread already started" && false);
+    return;
+  }
+  m_readThreadStarted = true;
+  m_readThread = std::thread(&EReader::readToQueue, this);
 }
 
 void EReader::stop() {
-  if (m_hReadThread) {
     m_isAlive = false;
-#if defined(IB_POSIX)
-    if (!pthread_equal(pthread_self(), m_hReadThread))
-      pthread_join(m_hReadThread, NULL);
-#elif defined(IB_WIN32)
-    if (!(GetCurrentThreadId() == GetThreadId(m_hReadThread)))
-      WaitForSingleObject(m_hReadThread, INFINITE);
-#endif
-  }
-}
-
-#if defined(IB_POSIX)
-void* EReader::readToQueueThread(void* lpParam)
-#elif defined(IB_WIN32)
-DWORD WINAPI EReader::readToQueueThread(LPVOID lpParam)
-#else
-#   error "Not implemented on this platform"
-#endif
-{
-  EReader* pThis = reinterpret_cast<EReader*>(lpParam);
-
-  pThis->readToQueue();
-  return 0;
+    if (m_readThread.joinable() && m_readThread.get_id() != std::this_thread::get_id())
+        m_readThread.join();
 }
 
 void EReader::readToQueue() {
