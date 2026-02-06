@@ -1208,6 +1208,13 @@ Namespace Samples
             Console.WriteLine("==== Config Response End ====")
         End Sub
 
+        Public Sub updateConfigResponseProtoBuf(updateConfigResponseProto As IBApi.protobuf.UpdateConfigResponse) Implements IBApi.EWrapper.updateConfigResponseProtoBuf
+            Console.WriteLine("==== Update Config Response Begin ====")
+            Dim formatter As New JsonFormatter(JsonFormatter.Settings.Default.WithIndentation())
+            Console.WriteLine(formatter.Format(updateConfigResponseProto))
+            Console.WriteLine("==== Update Config Response End ====")
+        End Sub
+
         '! [protobuf]
 
     End Class

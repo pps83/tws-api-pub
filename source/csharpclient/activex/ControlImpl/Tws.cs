@@ -2356,6 +2356,7 @@ namespace TWSLib
         void EWrapper.displayGroupListProtoBuf(IBApi.protobuf.DisplayGroupList displayGroupListProto) { }
         void EWrapper.displayGroupUpdatedProtoBuf(IBApi.protobuf.DisplayGroupUpdated displayGroupUpdatedProto) { }
         void EWrapper.marketDepthExchangesProtoBuf(IBApi.protobuf.MarketDepthExchanges marketDepthExchangesProto) { }
+        void EWrapper.updateConfigResponseProtoBuf(IBApi.protobuf.UpdateConfigResponse updateConfigResponseProto) { }
         #endregion
 
         List<ComboLeg> comboLegs = new List<ComboLeg>();

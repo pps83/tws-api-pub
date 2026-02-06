@@ -387,5 +387,6 @@ namespace TwsRtdServer
         public virtual void displayGroupUpdatedProtoBuf(IBApi.protobuf.DisplayGroupUpdated displayGroupUpdatedProto) { }
         public virtual void marketDepthExchangesProtoBuf(IBApi.protobuf.MarketDepthExchanges marketDepthExchangesProto) { }
         public virtual void configResponseProtoBuf(IBApi.protobuf.ConfigResponse configResponseProto) { }
+        public virtual void updateConfigResponseProtoBuf(IBApi.protobuf.UpdateConfigResponse updateConfigResponseProto) { }
     }
 }

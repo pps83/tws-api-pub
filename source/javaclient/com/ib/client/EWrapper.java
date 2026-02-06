@@ -82,6 +82,7 @@ import com.ib.client.protobuf.TickReqParamsProto;
 import com.ib.client.protobuf.TickSizeProto;
 import com.ib.client.protobuf.TickSnapshotEndProto;
 import com.ib.client.protobuf.TickStringProto;
+import com.ib.client.protobuf.UpdateConfigResponseProto;
 import com.ib.client.protobuf.UserInfoProto;
 import com.ib.client.protobuf.VerifyCompletedProto;
 import com.ib.client.protobuf.VerifyMessageApiProto;
@@ -277,5 +278,6 @@ public interface EWrapper {
     void displayGroupUpdatedProtoBuf(DisplayGroupUpdatedProto.DisplayGroupUpdated displayGroupUpdatedProto);
     void marketDepthExchangesProtoBuf(MarketDepthExchangesProto.MarketDepthExchanges marketDepthExchangesProto);
     void configResponseProtoBuf(ConfigResponseProto.ConfigResponse configResponseProto);
+    void updateConfigResponseProtoBuf(UpdateConfigResponseProto.UpdateConfigResponse updateConfigResponseProto);
 }
 

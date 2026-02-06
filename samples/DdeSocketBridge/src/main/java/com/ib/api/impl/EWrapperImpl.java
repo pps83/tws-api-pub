@@ -109,6 +109,7 @@ import com.ib.client.protobuf.TickReqParamsProto;
 import com.ib.client.protobuf.TickSizeProto;
 import com.ib.client.protobuf.TickSnapshotEndProto;
 import com.ib.client.protobuf.TickStringProto;
+import com.ib.client.protobuf.UpdateConfigResponseProto;
 import com.ib.client.protobuf.UserInfoProto;
 import com.ib.client.protobuf.VerifyCompletedProto;
 import com.ib.client.protobuf.VerifyMessageApiProto;
@@ -1130,4 +1131,5 @@ public class EWrapperImpl implements EWrapper {
     @Override public void displayGroupUpdatedProtoBuf(DisplayGroupUpdatedProto.DisplayGroupUpdated displayGroupUpdatedProto) { }
     @Override public void marketDepthExchangesProtoBuf(MarketDepthExchangesProto.MarketDepthExchanges marketDepthExchangesProto) { }
     @Override public void configResponseProtoBuf(ConfigResponseProto.ConfigResponse configResponse) { }
+    @Override public void updateConfigResponseProtoBuf(UpdateConfigResponseProto.UpdateConfigResponse updateConfigResponseProto) { }
 }

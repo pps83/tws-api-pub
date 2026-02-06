@@ -247,6 +247,7 @@ namespace IBSampleApp
             ibClient.UserInfo += whiteBrandingId => ShowMessageOnPanel("User Info. White Branding Id: " + whiteBrandingId);
             ibClient.CurrentTimeInMillis += timeInMillis => addTextToBox("Current Time In Millis: " + timeInMillis + " - " + Util.UnixMilliSecondsToString(timeInMillis, "MMM dd, yyyy HH:mm:ss.FFF") + Environment.NewLine);
             ibClient.ConfigResponseProtoBuf += configResponseMessageProto => configManager.HandleConfigResponseMessage(new ConfigResponseMessage(configResponseMessageProto));
+            ibClient.UpdateConfigResponseProtoBuf += updateConfigResponseMessageProto => configManager.HandleUpdateConfigResponseMessage(new UpdateConfigResponseMessage(updateConfigResponseMessageProto));
         }
 
         private void UpdateUi(string xml)
@@ -1451,6 +1452,15 @@ namespace IBSampleApp
                 return;
 
             configManager.RequestConfig();
+        }
+
+        private void buttonUpdateConfig_Click(object sender, EventArgs e)
+        {
+            if (!IsConnected)
+                return;
+
+            configManager.UpdateConfig();
+
         }
 
         WshManager wshMgr;

@@ -9,6 +9,7 @@ import java.util.Map.Entry;
 import java.util.Set;
 import com.ib.client.Types.SecType;
 import com.ib.client.protobuf.ConfigResponseProto;
+import com.ib.client.protobuf.UpdateConfigResponseProto;
 
 public class EWrapperMsgGenerator {
     public static final String SCANNER_PARAMETERS = "SCANNER PARAMETERS:";
@@ -1074,6 +1075,14 @@ public class EWrapperMsgGenerator {
         sb.append("==== Config Response Begin ====\n");
         sb.append(configResponseProto.toString());
         sb.append("==== Config Response End ====\n");
+        return sb.toString();
+    }
+
+    public static String updateConfigResponse(UpdateConfigResponseProto.UpdateConfigResponse updateConfigResponseProto) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("==== Update Config Response Begin ====\n");
+        sb.append(updateConfigResponseProto.toString());
+        sb.append("==== Update Config Response End ====\n");
         return sb.toString();
     }
 

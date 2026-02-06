@@ -84,6 +84,7 @@ import com.ib.client.protobuf.TickReqParamsProto;
 import com.ib.client.protobuf.TickSizeProto;
 import com.ib.client.protobuf.TickSnapshotEndProto;
 import com.ib.client.protobuf.TickStringProto;
+import com.ib.client.protobuf.UpdateConfigResponseProto;
 import com.ib.client.protobuf.UserInfoProto;
 import com.ib.client.protobuf.VerifyCompletedProto;
 import com.ib.client.protobuf.VerifyMessageApiProto;
@@ -1072,4 +1073,11 @@ public class EWrapperImpl implements EWrapper {
         System.out.println(EWrapperMsgGenerator.configResponse(configResponseProto));
     }
     //! [configResponse]
+
+    //! [updateConfigResponse]
+    @Override public void updateConfigResponseProtoBuf(UpdateConfigResponseProto.UpdateConfigResponse updateConfigResponseProto) {
+        System.out.println(EWrapperMsgGenerator.updateConfigResponse(updateConfigResponseProto));
+    }
+    //! [updateConfigResponse]
+
 }

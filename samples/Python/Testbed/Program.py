@@ -31,6 +31,7 @@ from ibapi.tag_value import TagValue
 
 from ibapi.account_summary_tags import *
 
+from ConfigSamples import ConfigSamples
 from ContractSamples import ContractSamples
 from OrderSamples import OrderSamples
 from AvailableAlgoParams import AvailableAlgoParams
@@ -122,6 +123,7 @@ from ibapi.protobuf.DisplayGroupUpdated_pb2 import DisplayGroupUpdated as Displa
 from ibapi.protobuf.MarketDepthExchanges_pb2 import MarketDepthExchanges as MarketDepthExchangesProto
 from ibapi.protobuf.ConfigRequest_pb2 import ConfigRequest as ConfigRequestProto
 from ibapi.protobuf.ConfigResponse_pb2 import ConfigResponse as ConfigResponseProto
+from ibapi.protobuf.UpdateConfigResponse_pb2 import UpdateConfigResponse as UpdateConfigResponseProto
 
 def SetupLogger():
     if not os.path.exists("log"):
@@ -2122,6 +2124,22 @@ class TestApp(TestWrapper, TestClient):
         self.reqConfigProtoBuf(configRequestProto)
         # ! [req_config]
 
+        # ! [update_api_settings_config_request]
+        self.updateConfigProtoBuf(ConfigSamples.UpdateConfigApiSettings(20002));
+        # ! [update_api_settings_config_request]
+
+        # ! [update_orders_config_request]
+        self.updateConfigProtoBuf(ConfigSamples.UpdateOrdersConfig(20003));
+        # ! [update_orders_config_request]
+        
+        # ! [update_message_config_request]
+        self.updateConfigProtoBuf(ConfigSamples.UpdateMessageConfigConfirmMandatoryCapPriceAccepted(20004));
+        # ! [update_message_config_request]
+
+        # ! [update_config_request_order_id_reset]
+        self.updateConfigProtoBuf(ConfigSamples.UpdateConfigOrderIdReset(20005));
+        # ! [update_config_request_order_id_reset]
+
     @iswrapper
     # ! [execdetails]
     def execDetails(self, reqId: int, contract: Contract, execution: Execution):
@@ -2824,6 +2842,14 @@ class TestApp(TestWrapper, TestClient):
         print("==== Config Response End ====")
     # ! [config_response_protobuf]
 
+    # ! [update_config_response_protobuf]
+    @iswrapper
+    def updateConfigResponseProtoBuf(self, updateConfigResponseProto: UpdateConfigResponseProto):
+        super().updateConfigResponseProtoBuf(updateConfigResponseProto)
+        print("==== Update Config Response Begin ====")
+        print(updateConfigResponseProto)
+        print("==== Update Config Response End ====")
+    # ! [update_config_response_protobuf]
 
 def main():
     SetupLogger()

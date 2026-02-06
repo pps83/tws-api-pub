@@ -542,6 +542,9 @@
     <ClCompile Include="protobuf\TickSnapshotEnd.pb.cc" />
     <ClCompile Include="protobuf\TickString.pb.cc" />
     <ClCompile Include="protobuf\UnsubscribeFromGroupEventsRequest.pb.cc" />
+    <ClCompile Include="protobuf\UpdateConfigRequest.pb.cc" />
+    <ClCompile Include="protobuf\UpdateConfigResponse.pb.cc" />
+    <ClCompile Include="protobuf\UpdateConfigWarning.pb.cc" />
     <ClCompile Include="protobuf\UpdateDisplayGroupRequest.pb.cc" />
     <ClCompile Include="protobuf\UserInfo.pb.cc" />
     <ClCompile Include="protobuf\UserInfoRequest.pb.cc" />
@@ -795,6 +798,9 @@
     <ClInclude Include="protobuf\TickSnapshotEnd.pb.h" />
     <ClInclude Include="protobuf\TickString.pb.h" />
     <ClInclude Include="protobuf\UnsubscribeFromGroupEventsRequest.pb.h" />
+    <ClInclude Include="protobuf\UpdateConfigRequest.pb.h" />
+    <ClInclude Include="protobuf\UpdateConfigResponse.pb.h" />
+    <ClInclude Include="protobuf\UpdateConfigWarning.pb.h" />
     <ClInclude Include="protobuf\UpdateDisplayGroupRequest.pb.h" />
     <ClInclude Include="protobuf\UserInfo.pb.h" />
     <ClInclude Include="protobuf\UserInfoRequest.pb.h" />

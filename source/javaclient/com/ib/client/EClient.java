@@ -89,6 +89,7 @@ import com.ib.client.protobuf.StartApiRequestProto;
 import com.ib.client.protobuf.SubscribeToGroupEventsRequestProto;
 import com.ib.client.protobuf.TickByTickRequestProto;
 import com.ib.client.protobuf.UnsubscribeFromGroupEventsRequestProto;
+import com.ib.client.protobuf.UpdateConfigRequestProto;
 import com.ib.client.protobuf.UpdateDisplayGroupRequestProto;
 import com.ib.client.protobuf.UserInfoRequestProto;
 import com.ib.client.protobuf.VerifyMessageRequestProto;
@@ -270,6 +271,7 @@ public abstract class EClient {
     private static final int CANCEL_CONTRACT_DATA = 106;
     private static final int CANCEL_HISTORICAL_TICKS = 107;
 	private static final int REQ_CONFIG = 108;
+	private static final int UPDATE_CONFIG = 109;
 
 	private static final int MIN_SERVER_VER_REAL_TIME_BARS = 34;
 	private static final int MIN_SERVER_VER_SCALE_ORDERS = 35;
@@ -431,10 +433,12 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_1 = 216;
     protected static final int MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_2 = 217;
     protected static final int MIN_SERVER_VER_ATTACHED_ORDERS = 218;
-	protected static final int MIN_SERVER_VER_CONFIG = 219;
+    protected static final int MIN_SERVER_VER_CONFIG = 219;
+    protected static final int MIN_SERVER_VER_MARKET_DATA_VOLUMES_IN_SHARES = 220;
+    protected static final int MIN_SERVER_VER_UPDATE_CONFIG = 221;
 
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_CONFIG; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_UPDATE_CONFIG; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();
@@ -7530,6 +7534,39 @@ public abstract class EClient {
             closeAndSend(b);
         } catch (Exception e) {
             error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQCONFIG, e.toString());
+            close();
+        }
+    }
+
+    public synchronized void updateConfigProtoBuf(UpdateConfigRequestProto.UpdateConfigRequest updateConfigRequestProto) {
+        if (updateConfigRequestProto == null) {
+            return;
+        }
+
+        // not connected?
+        if (!isConnected()) {
+            notConnected();
+            return;
+        }
+
+        int reqId = updateConfigRequestProto.hasReqId() ? updateConfigRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
+
+        if (m_serverVersion < MIN_SERVER_VER_UPDATE_CONFIG) {
+            error(reqId, EClientErrors.UPDATE_TWS, "  It does not support update config requests.");
+            return;
+        }
+
+        // send update config request msg
+        try {
+            Builder b = prepareBuffer();
+            sendMsgId(b, UPDATE_CONFIG + PROTOBUF_MSG_ID);
+
+            // send update config request
+            byte[] byteArray = updateConfigRequestProto.toByteArray();
+            b.sendByteArray(byteArray);
+            closeAndSend(b);
+        } catch (Exception e) {
+            error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_UPDATECONFIG, e.toString());
             close();
         }
     }

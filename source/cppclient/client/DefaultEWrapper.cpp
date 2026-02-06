@@ -190,5 +190,6 @@ void DefaultEWrapper::verifyCompletedProtoBuf(const protobuf::VerifyCompleted& v
 void DefaultEWrapper::displayGroupListProtoBuf(const protobuf::DisplayGroupList& displayGroupListProto) {}
 void DefaultEWrapper::displayGroupUpdatedProtoBuf(const protobuf::DisplayGroupUpdated& displayGroupUpdatedProto) {}
 void DefaultEWrapper::marketDepthExchangesProtoBuf(const protobuf::MarketDepthExchanges& marketDepthExchangesProto) {}
-void DefaultEWrapper::configResponseProtoBuf(const protobuf::ConfigResponse& configResponse) {}
+void DefaultEWrapper::configResponseProtoBuf(const protobuf::ConfigResponse& configResponseProto) {}
+void DefaultEWrapper::updateConfigResponseProtoBuf(const protobuf::UpdateConfigResponse& updateConfigResponseProto) {}
 #endif

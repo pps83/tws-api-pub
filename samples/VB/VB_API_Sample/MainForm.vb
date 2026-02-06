@@ -1161,7 +1161,7 @@ Friend Class MainForm
         Me.cmdReqConfig.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.cmdReqConfig.Size = New System.Drawing.Size(133, 22)
         Me.cmdReqConfig.TabIndex = 81
-        Me.cmdReqConfig.Text = "Req Config"
+        Me.cmdReqConfig.Text = "Config"
         Me.cmdReqConfig.UseVisualStyleBackColor = True
         '
         'MainForm
@@ -1316,6 +1316,7 @@ Friend Class MainForm
     Private m_dlgFinancialAdvisor As New dlgFinancialAdvisor
     Private m_dlgScanner As New dlgScanner
     Private m_dlgGroups As New dlgGroups
+    Private m_dlgConfig As New dlgConfig
 
     Private m_faAccount, faError As Boolean
     Private m_faAcctsList As String
@@ -3449,10 +3450,29 @@ Friend Class MainForm
     End Sub
 
     Private Sub m_apiEvents_ConfigResponseProtoBuf(sender As Object, e As ConfigResponseProtoBufEventArgs) Handles m_apiEvents.ConfigResponseProtoBuf
-        m_utils.addListItem(Utils.ListType.ServerResponses, "==== Config Response Begin ====")
         Dim formatter As New JsonFormatter(JsonFormatter.Settings.Default.WithIndentation())
-        m_utils.addListItem(Utils.ListType.ServerResponses, formatter.Format(e.configResponseProto))
+        Dim configResponseText As String
+        configResponseText = formatter.Format(e.configResponseProto)
+
+        m_utils.addListItem(Utils.ListType.ServerResponses, "==== Config Response Begin ====")
+        m_utils.addListItem(Utils.ListType.ServerResponses, configResponseText)
         m_utils.addListItem(Utils.ListType.ServerResponses, "==== Config Response End ====")
+
+        m_dlgConfig.init(configResponseText)
+        m_dlgConfig.ShowDialog()
+        If m_dlgConfig.m_ok Then
+            m_api.updateConfigProtoBuf(m_dlgConfig.updateConfigRequestProto)
+        End If
+
+    End Sub
+
+    Private Sub m_apiEvents_UpdateConfigResponseProtoBuf(sender As Object, e As UpdateConfigResponseProtoBufEventArgs) Handles m_apiEvents.UpdateConfigResponseProtoBuf
+        Dim formatter As New JsonFormatter(JsonFormatter.Settings.Default.WithIndentation())
+        Dim updateConfigResponseText As String
+        updateConfigResponseText = formatter.Format(e.updateConfigResponseProto)
+        m_utils.addListItem(Utils.ListType.ServerResponses, "==== Update Config Response Begin ====")
+        m_utils.addListItem(Utils.ListType.ServerResponses, updateConfigResponseText)
+        m_utils.addListItem(Utils.ListType.ServerResponses, "==== Update Config Response End ====")
     End Sub
 
 #End Region

@@ -1269,6 +1269,22 @@ Module MainModule
         client.reqConfigProtoBuf(configRequestProto)
         '! [request_config]
 
+        '! [update_api_settings_config_request]
+        client.updateConfigProtoBuf(ConfigSamples.UpdateConfigApiSettings(20002))
+        '! [update_api_settings_config_request]
+
+        '! [update_orders_config_request]
+        client.updateConfigProtoBuf(ConfigSamples.UpdateOrdersConfig(20003))
+        '! [update_orders_config_request]
+
+        '! [update_message_config_request]
+        client.updateConfigProtoBuf(ConfigSamples.UpdateMessageConfigConfirmMandatoryCapPriceAccepted(20004))
+        '! [update_message_config_request]
+
+        '! [update_config_request_order_id_reset]
+        client.updateConfigProtoBuf(ConfigSamples.UpdateConfigOrderIdReset(20005))
+        '! [update_config_request_order_id_reset]
+
         Thread.Sleep(1000)
     End Sub
 

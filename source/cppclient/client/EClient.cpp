@@ -6505,6 +6505,39 @@ void EClient::reqConfigProtoBuf(const protobuf::ConfigRequest& configRequestProt
     closeAndSend(msg.str());
 }
 
+void EClient::updateConfigProtoBuf(const protobuf::UpdateConfigRequest& updateConfigRequestProto)
+{
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+    int reqId = updateConfigRequestProto.has_reqid() ? updateConfigRequestProto.reqid() : NO_VALID_ID;
+
+    // not connected?
+    if (!isConnected()) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        return;
+    }
+
+    if (m_serverVersion < MIN_SERVER_VER_UPDATE_CONFIG) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() + "  It does not support update config requests.", "");
+        return;
+    }
+
+    std::stringstream msg;
+    prepareBuffer(msg);
+
+    try {
+        // send update config msg
+        ENCODE_MSG_ID(UPDATE_CONFIG + PROTOBUF_MSG_ID);
+        updateConfigRequestProto.SerializeToOstream(&msg);
+    }
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        return;
+    }
+
+    closeAndSend(msg.str());
+}
+
 void EClient::validateInvalidSymbols(const std::string& host) {
 
     if (!host.empty() && !isAsciiPrintable(host)) {
