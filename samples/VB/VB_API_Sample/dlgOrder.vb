@@ -1,4 +1,4 @@
-' Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+' Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 
@@ -1157,7 +1157,7 @@ Friend Class dlgOrder
         Me.txtGenericTickTags.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.txtGenericTickTags.Size = New System.Drawing.Size(88, 13)
         Me.txtGenericTickTags.TabIndex = 1
-        Me.txtGenericTickTags.Text = "100,101,104,106,165,221,232,236,258,293,294,295,318,411,460,619"
+        Me.txtGenericTickTags.Text = "100,101,104,106,165,221,232,236,293,294,295,318,411,460,619"
         '
         'Label22
         '

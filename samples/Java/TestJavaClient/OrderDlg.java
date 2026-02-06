@@ -1,4 +1,4 @@
-/* Copyright (C) 2024 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package TestJavaClient;
@@ -35,7 +35,7 @@ import apidemo.PegBenchPanel;
 import apidemo.util.TCombo;
 
 public class OrderDlg extends JDialog {
-    private static final String ALL_GENERIC_TICK_TAGS = "100,101,104,106,165,221,232,236,258,293,294,295,318,411,460,619";
+    private static final String ALL_GENERIC_TICK_TAGS = "100,101,104,106,165,221,232,236,293,294,295,318,411,460,619";
     private static final int OPERATION_INSERT = 0;
     private static final int OPERATION_UPDATE = 1;
     private static final int OPERATION_DELETE = 2;
