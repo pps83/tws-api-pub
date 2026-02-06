@@ -1157,5 +1157,13 @@ namespace Samples
             Console.WriteLine(formatter.Format(configResponseProto));
             Console.WriteLine("==== Config Response End ====");
         }
+
+        public virtual void updateConfigResponseProtoBuf(IBApi.protobuf.UpdateConfigResponse updateConfigResponseProto)
+        {
+            Console.WriteLine("==== Update Config Response Begin ====");
+            var formatter = new JsonFormatter(JsonFormatter.Settings.Default.WithIndentation());
+            Console.WriteLine(formatter.Format(updateConfigResponseProto));
+            Console.WriteLine("==== Update Config Response End ====");
+        }
     }
 }

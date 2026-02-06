@@ -1664,5 +1664,14 @@ namespace IBSampleApp
             if (tmp != null)
                 sc.Post(t => tmp(configResponseProto), null);
         }
+
+        public event Action<IBApi.protobuf.UpdateConfigResponse> UpdateConfigResponseProtoBuf;
+        void EWrapper.updateConfigResponseProtoBuf(IBApi.protobuf.UpdateConfigResponse updateConfigResponseProto)
+        {
+            var tmp = UpdateConfigResponseProtoBuf;
+            if (tmp != null)
+                sc.Post(t => tmp(updateConfigResponseProto), null);
+        }
+
     }
 }

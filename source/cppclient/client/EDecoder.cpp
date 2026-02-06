@@ -4009,6 +4009,18 @@ const char* EDecoder::processConfigResponseMsgProtoBuf(const char* ptr, const ch
 	return ptr;
 }
 
+const char* EDecoder::processUpdateConfigResponseMsgProtoBuf(const char* ptr, const char* endPtr) {
+	protobuf::UpdateConfigResponse updateConfigResponseProto;
+	updateConfigResponseProto.ParseFromArray(ptr, endPtr - ptr);
+	ptr = endPtr;
+
+#if !defined(USE_WIN_DLL)
+	m_pEWrapper->updateConfigResponseProtoBuf(updateConfigResponseProto);
+#endif
+
+	return ptr;
+}
+
 int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 	// process a single message from the buffer;
 	// return number of bytes consumed
@@ -4360,6 +4372,10 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 
 			case CONFIG_RESPONSE:
 				ptr = processConfigResponseMsgProtoBuf(ptr, endPtr);
+				break;
+
+			case UPDATE_CONFIG_RESPONSE:
+				ptr = processUpdateConfigResponseMsgProtoBuf(ptr, endPtr);
 				break;
 
 			default:

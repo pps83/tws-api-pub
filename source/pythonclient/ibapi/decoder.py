@@ -117,6 +117,7 @@ from ibapi.protobuf.DisplayGroupList_pb2 import DisplayGroupList as DisplayGroup
 from ibapi.protobuf.DisplayGroupUpdated_pb2 import DisplayGroupUpdated as DisplayGroupUpdatedProto
 from ibapi.protobuf.MarketDepthExchanges_pb2 import MarketDepthExchanges as MarketDepthExchangesProto
 from ibapi.protobuf.ConfigResponse_pb2 import ConfigResponse as ConfigResponseProto
+from ibapi.protobuf.UpdateConfigResponse_pb2 import UpdateConfigResponse as UpdateConfigResponseProto
 
 logger = logging.getLogger(__name__)
 
@@ -2654,6 +2655,12 @@ class Decoder(Object):
         configResponseProto.ParseFromString(protobuf)
     
         self.wrapper.configResponseProtoBuf(configResponseProto)
+
+    def processUpdateConfigResponseProtoBuf(self, protobuf):
+        updateConfigResponseProto = UpdateConfigResponseProto()
+        updateConfigResponseProto.ParseFromString(protobuf)
+    
+        self.wrapper.updateConfigResponseProtoBuf(updateConfigResponseProto)
     
     ######################################################################
 
@@ -2959,5 +2966,6 @@ class Decoder(Object):
         IN.DISPLAY_GROUP_LIST: HandleInfo(proc=processDisplayGroupListMsgProtoBuf),
         IN.DISPLAY_GROUP_UPDATED: HandleInfo(proc=processDisplayGroupUpdatedMsgProtoBuf),
         IN.MKT_DEPTH_EXCHANGES: HandleInfo(proc=processMktDepthExchangesMsgProtoBuf),
-        IN.CONFIG_RESPONSE: HandleInfo(proc=processConfigResponseProtoBuf)
+        IN.CONFIG_RESPONSE: HandleInfo(proc=processConfigResponseProtoBuf),
+        IN.UPDATE_CONFIG_RESPONSE: HandleInfo(proc=processUpdateConfigResponseProtoBuf)
     }

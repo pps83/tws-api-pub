@@ -88,6 +88,7 @@ namespace IBApi
         RequestCurrentTimeInMillis = 105,
         CancelContractData = 106,
         CancelHistoricalTicks = 107,
-        ReqConfig = 108
+        ReqConfig = 108,
+        UpdateConfig = 109
     }
 }

@@ -172,5 +172,7 @@ namespace IBApi
         public const int MIN_SERVER_VER_ADDITIONAL_ORDER_PARAMS_2 = 217;
         public const int MIN_SERVER_VER_ATTACHED_ORDERS = 218;
         public const int MIN_SERVER_VER_CONFIG = 219;
+        public const int MIN_SERVER_VER_MARKET_DATA_VOLUMES_IN_SHARES = 220;
+        public const int MIN_SERVER_VER_UPDATE_CONFIG = 221;
     }
 }

@@ -99,6 +99,8 @@ import com.ib.client.protobuf.TickReqParamsProto;
 import com.ib.client.protobuf.TickSizeProto;
 import com.ib.client.protobuf.TickSnapshotEndProto;
 import com.ib.client.protobuf.TickStringProto;
+import com.ib.client.protobuf.UpdateConfigRequestProto;
+import com.ib.client.protobuf.UpdateConfigResponseProto;
 import com.ib.client.protobuf.UserInfoProto;
 import com.ib.client.protobuf.VerifyCompletedProto;
 import com.ib.client.protobuf.VerifyMessageApiProto;
@@ -2218,7 +2220,8 @@ public class ApiController implements EWrapper {
 
     // ---------------------------------------- Config handling ------------------------------
     public interface IConfigHandler {
-        void configResponse(ConfigResponseProto.ConfigResponse configResponse);
+        void configResponseProtoBuf(ConfigResponseProto.ConfigResponse configResponseProto);
+        void updateConfigResponseProtoBuf(UpdateConfigResponseProto.UpdateConfigResponse updateConfigResponseProto);
     }
 
     public void reqConfig(IConfigHandler handler) {
@@ -2233,8 +2236,23 @@ public class ApiController implements EWrapper {
         sendEOM();
     }
 
+    public void updateConfig(IConfigHandler handler, UpdateConfigRequestProto.UpdateConfigRequest updateConfigRequestProto) {
+        if (!checkConnection())
+            return;
+
+        m_configHandler = handler;
+
+        m_client.updateConfigProtoBuf(updateConfigRequestProto);
+        sendEOM();
+    }
+
     @Override public void configResponseProtoBuf(ConfigResponseProto.ConfigResponse configResponseProto) {
-        m_configHandler.configResponse(configResponseProto);
+        m_configHandler.configResponseProtoBuf(configResponseProto);
+        recEOM();
+    }
+
+    @Override public void updateConfigResponseProtoBuf(UpdateConfigResponseProto.UpdateConfigResponse updateConfigResponseProto) {
+        m_configHandler.updateConfigResponseProtoBuf(updateConfigResponseProto);
         recEOM();
     }
 

@@ -22,6 +22,8 @@ import java.util.concurrent.ExecutionException;
 
 import javax.swing.*;
 
+import com.google.protobuf.TextFormat;
+import com.google.protobuf.TextFormat.ParseException;
 import com.ib.client.*;
 import com.ib.client.protobuf.AccountDataEndProto;
 import com.ib.client.protobuf.AccountSummaryEndProto;
@@ -99,6 +101,8 @@ import com.ib.client.protobuf.TickReqParamsProto;
 import com.ib.client.protobuf.TickSizeProto;
 import com.ib.client.protobuf.TickSnapshotEndProto;
 import com.ib.client.protobuf.TickStringProto;
+import com.ib.client.protobuf.UpdateConfigRequestProto;
+import com.ib.client.protobuf.UpdateConfigResponseProto;
 import com.ib.client.protobuf.UserInfoProto;
 import com.ib.client.protobuf.VerifyCompletedProto;
 import com.ib.client.protobuf.VerifyMessageApiProto;
@@ -261,8 +265,8 @@ class SampleFrame extends JFrame implements EWrapper {
         butExerciseOptions.addActionListener(e -> onExerciseOptions());
         JButton butExtendedOrder = new JButton( "Extended");
         butExtendedOrder.addActionListener(e -> onExtendedOrder());
-        JButton butReqConfig = new JButton( "Request Config");
-        butReqConfig.addActionListener(e -> onReqConfig());
+        JButton butConfig = new JButton( "Config");
+        butConfig.addActionListener(e -> onConfig());
         JButton butAcctData = new JButton( "Req Acct Data");
         butAcctData.addActionListener(e -> onReqAcctData());
         JButton butContractData = new JButton( "Req Contract Data");
@@ -388,7 +392,7 @@ class SampleFrame extends JFrame implements EWrapper {
         buttonPanel.add( butWhatIfOrder);
         pairSlot.add(butPlaceOrder, butCancelOrder);
         buttonPanel.add( butExerciseOptions);
-        pairSlot.add(butExtendedOrder, butReqConfig);
+        pairSlot.add(butExtendedOrder, butConfig);
 
         buttonPanel.add( new JPanel() );
         pairSlot.add( butContractData, butCancelContractData);
@@ -1281,7 +1285,7 @@ class SampleFrame extends JFrame implements EWrapper {
                 m_historicalNewsDlg.m_retEndDateTime, m_historicalNewsDlg.m_retTotalResults, m_historicalNewsOptions);
     }
 
-    private void onReqConfig() {
+    private void onConfig() {
         // request config
        ConfigRequestProto.ConfigRequest.Builder configRequestBuilder = ConfigRequestProto.ConfigRequest.newBuilder();
        configRequestBuilder.setReqId(0);
@@ -2131,6 +2135,26 @@ class SampleFrame extends JFrame implements EWrapper {
     @Override public void marketDepthExchangesProtoBuf(MarketDepthExchangesProto.MarketDepthExchanges marketDepthExchangesProto) { }
     @Override public void configResponseProtoBuf(ConfigResponseProto.ConfigResponse configResponseProto) { 
         String msg = EWrapperMsgGenerator.configResponse(configResponseProto);
+        m_TWS.add(msg);
+        
+        String configResponseText = configResponseProto.toString();
+        
+        if (configResponseText != null && !configResponseText.isEmpty()) {
+            ConfigDlg dlg = new ConfigDlg(this);
+            dlg.setConfigResponse(configResponseText);
+            dlg.setVisible(true);
+
+            if (!dlg.m_rc) {
+                return;
+            }
+
+            UpdateConfigRequestProto.UpdateConfigRequest updateConfigRequestProto = dlg.updateConfigRequestProto;
+            m_client.updateConfigProtoBuf(updateConfigRequestProto);
+        }
+    }
+
+    @Override public void updateConfigResponseProtoBuf(UpdateConfigResponseProto.UpdateConfigResponse updateConfigResponseProto) {
+        String msg = EWrapperMsgGenerator.updateConfigResponse(updateConfigResponseProto);
         m_TWS.add(msg);
     }
 }

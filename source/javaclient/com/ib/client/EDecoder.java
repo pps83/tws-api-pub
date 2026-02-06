@@ -106,6 +106,7 @@ import com.ib.client.protobuf.TickReqParamsProto;
 import com.ib.client.protobuf.TickSizeProto;
 import com.ib.client.protobuf.TickSnapshotEndProto;
 import com.ib.client.protobuf.TickStringProto;
+import com.ib.client.protobuf.UpdateConfigResponseProto;
 import com.ib.client.protobuf.UserInfoProto;
 import com.ib.client.protobuf.VerifyCompletedProto;
 import com.ib.client.protobuf.VerifyMessageApiProto;
@@ -200,6 +201,7 @@ class EDecoder implements ObjectInput {
     private static final int HISTORICAL_DATA_END = 108;
     private static final int CURRENT_TIME_IN_MILLIS = 109;
     private static final int CONFIG_RESPONSE = 110;
+    private static final int UPDATE_CONFIG_RESPONSE = 111;
 
     static final int MAX_MSG_LENGTH = 0xffffff;
 
@@ -507,6 +509,9 @@ class EDecoder implements ObjectInput {
                     break;
                 case CONFIG_RESPONSE:
                     processConfigMsgProtoBuf();
+                    break;
+                case UPDATE_CONFIG_RESPONSE:
+                    processUpdateConfigMsgProtoBuf();
                     break;
                     
                 default: {
@@ -3797,6 +3802,13 @@ class EDecoder implements ObjectInput {
         ConfigResponseProto.ConfigResponse configResponseProto = ConfigResponseProto.ConfigResponse.parseFrom(byteArray);
 
         m_EWrapper.configResponseProtoBuf(configResponseProto);
+    }
+
+    private void processUpdateConfigMsgProtoBuf() throws IOException {
+        byte[] byteArray = readByteArray();
+        UpdateConfigResponseProto.UpdateConfigResponse updateConfigResponseProto = UpdateConfigResponseProto.UpdateConfigResponse.parseFrom(byteArray);
+
+        m_EWrapper.updateConfigResponseProtoBuf(updateConfigResponseProto);
     }
 
     private void readLastTradeDate(ContractDetails contract, boolean isBond) throws IOException {

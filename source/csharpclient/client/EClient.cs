@@ -5398,6 +5398,32 @@ namespace IBApi
             CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_REQCONFIG);
         }
 
+        public void updateConfigProtoBuf(protobuf.UpdateConfigRequest updateConfigRequestProto)
+        {
+            if (updateConfigRequestProto == null) return;
+            if (!CheckConnection()) return;
+
+            var paramsList = new BinaryWriter(new MemoryStream());
+            var lengthPos = prepareBuffer(paramsList);
+
+            int reqId = updateConfigRequestProto.HasReqId ? updateConfigRequestProto.ReqId : IncomingMessage.NotValid;
+
+            if (!CheckServerVersion(reqId, MinServerVer.MIN_SERVER_VER_UPDATE_CONFIG, " It does not support update config requests.")) return;
+
+            try
+            {
+                paramsList.AddParameter(OutgoingMessages.UpdateConfig, serverVersion);
+                paramsList.AddParameter(updateConfigRequestProto.ToByteArray());
+            }
+            catch (EClientException e)
+            {
+                wrapper.error(reqId, Util.CurrentTimeMillis(), e.Err.Code, e.Err.Message + e.Text, "");
+                return;
+            }
+
+            CloseAndSend(reqId, paramsList, lengthPos, EClientErrors.FAIL_SEND_UPDATECONFIG);
+        }
+
         protected bool CheckServerVersion(int requiredVersion) => CheckServerVersion(requiredVersion, "");
 
         protected bool CheckServerVersion(int requestId, int requiredVersion) => CheckServerVersion(requestId, requiredVersion, "");

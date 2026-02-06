@@ -321,6 +321,9 @@ namespace IBApi
                     case IncomingMessage.ConfigResponse:
                         ConfigResponseEventProtoBuf(len);
                         break;
+                    case IncomingMessage.UpdateConfigResponse:
+                        UpdateConfigResponseEventProtoBuf(len);
+                        break;
 
                     default:
                         eWrapper.error(IncomingMessage.NotValid, Util.CurrentTimeMillis(), EClientErrors.UNKNOWN_ID.Code, EClientErrors.UNKNOWN_ID.Message, "");
@@ -3705,6 +3708,14 @@ namespace IBApi
             protobuf.ConfigResponse configResponseProto = protobuf.ConfigResponse.Parser.ParseFrom(byteArray);
 
             eWrapper.configResponseProtoBuf(configResponseProto);
+        }
+
+        private void UpdateConfigResponseEventProtoBuf(int len)
+        {
+            byte[] byteArray = ReadByteArray(len);
+            protobuf.UpdateConfigResponse updateConfigResponseProto = protobuf.UpdateConfigResponse.Parser.ParseFrom(byteArray);
+
+            eWrapper.updateConfigResponseProtoBuf(updateConfigResponseProto);
         }
 
         public double ReadDouble()

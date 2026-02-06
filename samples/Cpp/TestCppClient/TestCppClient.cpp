@@ -28,6 +28,7 @@
 #include "AccountSummaryTags.h"
 #include "Utils.h"
 #include "IneligibilityReason.h"
+#include "ConfigSamples.h"
 
 #include <stdio.h>
 #include <chrono>
@@ -1525,13 +1526,29 @@ void TestCppClient::wshCalendarOperations() {
 }
 
 void TestCppClient::configOperations() {
-	//! [request_config]
 #if !defined(USE_WIN_DLL)
+	//! [request_config]
 	protobuf::ConfigRequest configRequestProto;
 	configRequestProto.set_reqid(20001);
 	m_pClient->reqConfigProtoBuf(configRequestProto);
-#endif
 	//! [request_config]
+
+	//! [update_api_settings_config_request]
+	m_pClient->updateConfigProtoBuf(ConfigSamples::UpdateConfigApiSettings(20002));
+	//! [update_api_settings_config_request]
+
+	//! [update_orders_config_request]
+	m_pClient->updateConfigProtoBuf(ConfigSamples::UpdateOrdersConfig(20003));
+	//! [update_orders_config_request]
+
+	//! [update_message_config_request]
+	m_pClient->updateConfigProtoBuf(ConfigSamples::UpdateMessageConfigConfirmMandatoryCapPriceAccepted(20004));
+	//! [update_message_config_request]
+
+	//! [update_config_request_order_id_reset]
+	m_pClient->updateConfigProtoBuf(ConfigSamples::UpdateConfigOrderIdReset(20005));
+	//! [update_config_request_order_id_reset]
+#endif
 
 	m_state = ST_CONFIG_ACK;
 }
@@ -2690,9 +2707,15 @@ void TestCppClient::verifyCompletedProtoBuf(const protobuf::VerifyCompleted& ver
 void TestCppClient::displayGroupListProtoBuf(const protobuf::DisplayGroupList& displayGroupListProto) {}
 void TestCppClient::displayGroupUpdatedProtoBuf(const protobuf::DisplayGroupUpdated& displayGroupUpdatedProto) {}
 void TestCppClient::marketDepthExchangesProtoBuf(const protobuf::MarketDepthExchanges& marketDepthExchangesProto) {}
-void TestCppClient::configResponseProtoBuf(const protobuf::ConfigResponse& configResponse) {
+void TestCppClient::configResponseProtoBuf(const protobuf::ConfigResponse& configResponseProto) {
 	printf("==== Config Response Begin ====\n");
-	printf("%s\n", configResponse.DebugString().c_str());
+	printf("%s\n", configResponseProto.DebugString().c_str());
 	printf("==== Config Response End ====\n");
 }
+void TestCppClient::updateConfigResponseProtoBuf(const protobuf::UpdateConfigResponse& updateConfigResponseProto) {
+	printf("==== Update Config Response Begin ====\n");
+	printf("%s\n", updateConfigResponseProto.DebugString().c_str());
+	printf("==== Update Config Response End ====\n");
+}
+
 #endif

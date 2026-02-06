@@ -91,9 +91,10 @@
   <ItemGroup>
     <Compile Include="AvailableAlgoParams.vb" />
     <Compile Include="FaAllocationSamples.vb" />
+    <Compile Include="OrderSamples.vb" />
     <Compile Include="RequestContractDetails.vb" />
     <Compile Include="ScannerSubscriptionSamples.vb" />
-    <Compile Include="OrderSamples.vb" />
+    <Compile Include="ConfigSamples.vb" />
     <Compile Include="ContractSamples.vb" />
     <Compile Include="EWrapperImpl.vb" />
     <Compile Include="MainModule.vb" />
