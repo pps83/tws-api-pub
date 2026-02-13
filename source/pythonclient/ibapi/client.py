@@ -7146,7 +7146,6 @@ class EClient(object):
             self.wrapper.error(
                 NO_VALID_ID,
                 currentTimeMillis(),
-                currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support WSHE Calendar API.",
             )

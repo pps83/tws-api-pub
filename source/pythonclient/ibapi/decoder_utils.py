@@ -475,7 +475,7 @@ def decodeContractDetails(contractProto: ContractProto, contractDetailsProto: Co
     if contractDetailsProto.HasField('priceMagnifier'): contractDetails.priceMagnifier = contractDetailsProto.priceMagnifier
     if contractDetailsProto.HasField('orderTypes'): contractDetails.orderTypes = contractDetailsProto.orderTypes
     if contractDetailsProto.HasField('validExchanges'): contractDetails.validExchanges = contractDetailsProto.validExchanges
-    if contractDetailsProto.HasField('underConId'): contractDetails.underConid = contractDetailsProto.underConId
+    if contractDetailsProto.HasField('underConId'): contractDetails.underConId = contractDetailsProto.underConId
     if contractDetailsProto.HasField('longName'): contractDetails.longName = contractDetailsProto.longName
     if contractDetailsProto.HasField('contractMonth'): contractDetails.contractMonth = contractDetailsProto.contractMonth
     if contractDetailsProto.HasField('industry'): contractDetails.industry = contractDetailsProto.industry
