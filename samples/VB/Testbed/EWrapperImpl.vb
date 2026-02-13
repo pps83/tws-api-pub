@@ -149,6 +149,8 @@ Namespace Samples
             Console.WriteLine(vbTab & "SizeIncrement: " & Util.DecimalMaxString(contractDetails.SizeIncrement))
             Console.WriteLine(vbTab & "SuggestedSizeIncrement: " & Util.DecimalMaxString(contractDetails.SuggestedSizeIncrement))
             Console.WriteLine(vbTab & "MinAlgoSize: " & Util.DecimalMaxString(contractDetails.MinAlgoSize))
+            Console.WriteLine(vbTab & "LastPricePrecision: " & Util.DecimalMaxString(contractDetails.LastPricePrecision))
+            Console.WriteLine(vbTab & "LastSizePrecision: " & Util.DecimalMaxString(contractDetails.LastSizePrecision))
             Console.WriteLine(vbTab & "EventContract1: " & contractDetails.EventContract1)
             Console.WriteLine(vbTab & "EventContractDescription1 : " & contractDetails.EventContractDescription1)
             Console.WriteLine(vbTab & "EventContractDescription2 : " & contractDetails.EventContractDescription2)
@@ -484,13 +486,13 @@ Namespace Samples
 
         '! [tickgeneric]
         Public Sub tickGeneric(tickerId As Integer, field As Integer, value As Double) Implements IBApi.EWrapper.tickGeneric
-            Console.WriteLine("Tick Generic. Ticker Id:" & tickerId & ", Field: " & field & ", Value: " & Util.DoubleMaxString(value))
+            Console.WriteLine("Tick Generic. Ticker Id: " & tickerId & ", Field: " & field & ", Value: " & Util.DoubleMaxString(value))
         End Sub
         '! [tickgeneric]
 
         '! [tickoptioncomputation]
         Public Sub tickOptionComputation(tickerId As Integer, field As Integer, tickAttrib As Integer, impliedVolatility As Double, delta As Double, optPrice As Double, pvDividend As Double, gamma As Double, vega As Double, theta As Double, undPrice As Double) Implements IBApi.EWrapper.tickOptionComputation
-            Console.WriteLine("TickOptionComputation. TickerId: " & tickerId & ", field: " & field & ", TickAttrib: " & Util.IntMaxString(tickAttrib) & ", ImpliedVolatility: " & Util.DoubleMaxString(impliedVolatility) &
+            Console.WriteLine("TickOptionComputation. TickerId: " & tickerId & ", Field: " & field & ", TickAttrib: " & Util.IntMaxString(tickAttrib) & ", ImpliedVolatility: " & Util.DoubleMaxString(impliedVolatility) &
                         ", Delta: " & Util.DoubleMaxString(delta) & ", OptionPrice: " & Util.DoubleMaxString(optPrice) & ", pvDividend: " & Util.DoubleMaxString(pvDividend) &
                         ", Gamma: " & Util.DoubleMaxString(gamma) & ", Vega: " & Util.DoubleMaxString(vega) & ", Theta: " & Util.DoubleMaxString(theta) & ", UnderlyingPrice: " & Util.DoubleMaxString(undPrice))
         End Sub
@@ -498,13 +500,13 @@ Namespace Samples
 
         '! [tickprice]
         Public Sub tickPrice(tickerId As Integer, field As Integer, price As Double, attribs As TickAttrib) Implements IBApi.EWrapper.tickPrice
-            Console.WriteLine("TickPrice - TickerId [" & CStr(tickerId) & "] Field [" & TickType.getField(field) & "] Price [" & Util.DoubleMaxString(price) & "] PreOpen [" & attribs.PreOpen & "]")
+            Console.WriteLine("TickPrice - TickerId: " & CStr(tickerId) & ", Field: " & TickType.getField(field) & ", Price: " & Util.DoubleMaxString(price) & ", PreOpen: " & attribs.PreOpen)
         End Sub
         '! [tickprice]
 
         '! [ticksize]
         Public Sub tickSize(tickerId As Integer, field As Integer, size As Decimal) Implements IBApi.EWrapper.tickSize
-            Console.WriteLine("Tick Size. Ticker Id:" & CStr(tickerId) & ", Field: " & TickType.getField(field) & ", Size: " & Util.DecimalMaxString(size))
+            Console.WriteLine("Tick Size. Ticker Id: " & CStr(tickerId) & ", Field: " & TickType.getField(field) & ", Size: " & Util.DecimalMaxString(size))
         End Sub
         '! [ticksize]
 
@@ -668,9 +670,6 @@ Namespace Samples
 
         '! [tickReqParams]
         Public Sub tickReqParams(tickerId As Integer, minTick As Double, bboExchange As String, snapshotPermissions As Integer) Implements EWrapper.tickReqParams
-            Console.WriteLine("id={0} minTick = {1} bboExchange = {2} snapshotPermissions = {3}", tickerId, Util.DoubleMaxString(minTick), bboExchange, Util.IntMaxString(snapshotPermissions))
-
-            Me.BboExchange = bboExchange
         End Sub
         '! [tickReqParams]
 
@@ -966,7 +965,28 @@ Namespace Samples
         End Sub
 
         Public Sub tickReqParamsProtoBuf(tickReqParamsProto As IBApi.protobuf.TickReqParams) Implements IBApi.EWrapper.tickReqParamsProtoBuf
-
+            Dim sb As New StringBuilder
+            sb.Append("Tick Req Params. ")
+            If (tickReqParamsProto.HasReqId) Then
+                sb.Append("Ticker Id: ").Append(tickReqParamsProto.ReqId).Append(", ")
+            End If
+            If (tickReqParamsProto.HasMinTick) Then
+                sb.Append("MinTick: ").Append(tickReqParamsProto.MinTick).Append(", ")
+            End If
+            If (tickReqParamsProto.HasBboExchange) Then
+                Me.BboExchange = tickReqParamsProto.BboExchange
+                sb.Append("BboExchange: ").Append(tickReqParamsProto.BboExchange).Append(", ")
+            End If
+            If (tickReqParamsProto.HasSnapshotPermissions) Then
+                sb.Append("SnapshotPermissions: ").Append(tickReqParamsProto.SnapshotPermissions).Append(", ")
+            End If
+            If (tickReqParamsProto.HasLastPricePrecision) Then
+                sb.Append("LastPricePrecision: ").Append(tickReqParamsProto.LastPricePrecision).Append(", ")
+            End If
+            If (tickReqParamsProto.HasLastSizePrecision) Then
+                sb.Append("LastSizePrecision: ").Append(tickReqParamsProto.LastSizePrecision)
+            End If
+            Console.WriteLine(sb.ToString())
         End Sub
 
         Public Sub updateAccountValueProtoBuf(accountValueProto As IBApi.protobuf.AccountValue) Implements IBApi.EWrapper.updateAccountValueProtoBuf

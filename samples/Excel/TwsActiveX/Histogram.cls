@@ -45,7 +45,7 @@ Private Sub RequestHistogramData_Click()
     
     id = Util.IncrementSheetRowId(ActiveSheet)
     
-    Dim lContractInfo As TwsLib.IContract
+    Dim lContractInfo As TWSLib.IContract
     Set lContractInfo = Api.Tws.createContract()
     
     ' fill contract structure

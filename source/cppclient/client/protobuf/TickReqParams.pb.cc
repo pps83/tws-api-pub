@@ -35,6 +35,12 @@ inline constexpr TickReqParams::Impl_::Impl_(
         bboexchange_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
+        lastpriceprecision_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        lastsizeprecision_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
         reqid_{0},
         snapshotpermissions_{0} {}
 
@@ -77,35 +83,41 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::protobuf::TickReqParams, _impl_.mintick_),
         PROTOBUF_FIELD_OFFSET(::protobuf::TickReqParams, _impl_.bboexchange_),
         PROTOBUF_FIELD_OFFSET(::protobuf::TickReqParams, _impl_.snapshotpermissions_),
-        2,
+        PROTOBUF_FIELD_OFFSET(::protobuf::TickReqParams, _impl_.lastpriceprecision_),
+        PROTOBUF_FIELD_OFFSET(::protobuf::TickReqParams, _impl_.lastsizeprecision_),
+        4,
         0,
         1,
+        5,
+        2,
         3,
 };
 
 static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
-        {0, 12, -1, sizeof(::protobuf::TickReqParams)},
+        {0, 14, -1, sizeof(::protobuf::TickReqParams)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::protobuf::_TickReqParams_default_instance_._instance,
 };
 const char descriptor_table_protodef_TickReqParams_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
-    "\n\023TickReqParams.proto\022\010protobuf\"\263\001\n\rTick"
+    "\n\023TickReqParams.proto\022\010protobuf\"\241\002\n\rTick"
     "ReqParams\022\022\n\005reqId\030\001 \001(\005H\000\210\001\001\022\024\n\007minTick"
     "\030\002 \001(\tH\001\210\001\001\022\030\n\013bboExchange\030\003 \001(\tH\002\210\001\001\022 \n"
-    "\023snapshotPermissions\030\004 \001(\005H\003\210\001\001B\010\n\006_reqI"
-    "dB\n\n\010_minTickB\016\n\014_bboExchangeB\026\n\024_snapsh"
-    "otPermissionsB=\n\026com.ib.client.protobufB"
-    "\022TickReqParamsProto\252\002\016IBApi.protobufb\006pr"
-    "oto3"
+    "\023snapshotPermissions\030\004 \001(\005H\003\210\001\001\022\037\n\022lastP"
+    "ricePrecision\030\005 \001(\tH\004\210\001\001\022\036\n\021lastSizePrec"
+    "ision\030\006 \001(\tH\005\210\001\001B\010\n\006_reqIdB\n\n\010_minTickB\016"
+    "\n\014_bboExchangeB\026\n\024_snapshotPermissionsB\025"
+    "\n\023_lastPricePrecisionB\024\n\022_lastSizePrecis"
+    "ionB=\n\026com.ib.client.protobufB\022TickReqPa"
+    "ramsProto\252\002\016IBApi.protobufb\006proto3"
 };
 static ::absl::once_flag descriptor_table_TickReqParams_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_TickReqParams_2eproto = {
     false,
     false,
-    284,
+    394,
     descriptor_table_protodef_TickReqParams_2eproto,
     "TickReqParams.proto",
     &descriptor_table_TickReqParams_2eproto_once,
@@ -144,7 +156,9 @@ inline PROTOBUF_NDEBUG_INLINE TickReqParams::Impl_::Impl_(
       : _has_bits_{from._has_bits_},
         _cached_size_{0},
         mintick_(arena, from.mintick_),
-        bboexchange_(arena, from.bboexchange_) {}
+        bboexchange_(arena, from.bboexchange_),
+        lastpriceprecision_(arena, from.lastpriceprecision_),
+        lastsizeprecision_(arena, from.lastsizeprecision_) {}
 
 TickReqParams::TickReqParams(
     ::google::protobuf::Arena* arena,
@@ -174,7 +188,9 @@ inline PROTOBUF_NDEBUG_INLINE TickReqParams::Impl_::Impl_(
     ::google::protobuf::Arena* arena)
       : _cached_size_{0},
         mintick_(arena),
-        bboexchange_(arena) {}
+        bboexchange_(arena),
+        lastpriceprecision_(arena),
+        lastsizeprecision_(arena) {}
 
 inline void TickReqParams::SharedCtor(::_pb::Arena* arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
@@ -195,6 +211,8 @@ inline void TickReqParams::SharedDtor(MessageLite& self) {
   ABSL_DCHECK(this_.GetArena() == nullptr);
   this_._impl_.mintick_.Destroy();
   this_._impl_.bboexchange_.Destroy();
+  this_._impl_.lastpriceprecision_.Destroy();
+  this_._impl_.lastsizeprecision_.Destroy();
   this_._impl_.~Impl_();
 }
 
@@ -234,15 +252,15 @@ const ::google::protobuf::internal::ClassData* TickReqParams::GetClassData() con
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<2, 4, 0, 49, 2> TickReqParams::_table_ = {
+const ::_pbi::TcParseTable<3, 6, 0, 84, 2> TickReqParams::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_._has_bits_),
     0, // no _extensions_
-    4, 24,  // max_field_number, fast_idx_mask
+    6, 56,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967280,  // skipmap
+    4294967232,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    4,  // num_field_entries
+    6,  // num_field_entries
     0,  // num_aux_entries
     offsetof(decltype(_table_), field_names),  // no aux_entries
     _class_data_.base(),
@@ -252,23 +270,31 @@ const ::_pbi::TcParseTable<2, 4, 0, 49, 2> TickReqParams::_table_ = {
     ::_pbi::TcParser::GetTable<::protobuf::TickReqParams>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // optional int32 snapshotPermissions = 4;
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(TickReqParams, _impl_.snapshotpermissions_), 3>(),
-     {32, 3, 0, PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_.snapshotpermissions_)}},
+    {::_pbi::TcParser::MiniParse, {}},
     // optional int32 reqId = 1;
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(TickReqParams, _impl_.reqid_), 2>(),
-     {8, 2, 0, PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_.reqid_)}},
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(TickReqParams, _impl_.reqid_), 4>(),
+     {8, 4, 0, PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_.reqid_)}},
     // optional string minTick = 2;
     {::_pbi::TcParser::FastUS1,
      {18, 0, 0, PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_.mintick_)}},
     // optional string bboExchange = 3;
     {::_pbi::TcParser::FastUS1,
      {26, 1, 0, PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_.bboexchange_)}},
+    // optional int32 snapshotPermissions = 4;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(TickReqParams, _impl_.snapshotpermissions_), 5>(),
+     {32, 5, 0, PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_.snapshotpermissions_)}},
+    // optional string lastPricePrecision = 5;
+    {::_pbi::TcParser::FastUS1,
+     {42, 2, 0, PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_.lastpriceprecision_)}},
+    // optional string lastSizePrecision = 6;
+    {::_pbi::TcParser::FastUS1,
+     {50, 3, 0, PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_.lastsizeprecision_)}},
+    {::_pbi::TcParser::MiniParse, {}},
   }}, {{
     65535, 65535
   }}, {{
     // optional int32 reqId = 1;
-    {PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_.reqid_), _Internal::kHasBitsOffset + 2, 0,
+    {PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_.reqid_), _Internal::kHasBitsOffset + 4, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // optional string minTick = 2;
     {PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_.mintick_), _Internal::kHasBitsOffset + 0, 0,
@@ -277,15 +303,23 @@ const ::_pbi::TcParseTable<2, 4, 0, 49, 2> TickReqParams::_table_ = {
     {PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_.bboexchange_), _Internal::kHasBitsOffset + 1, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // optional int32 snapshotPermissions = 4;
-    {PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_.snapshotpermissions_), _Internal::kHasBitsOffset + 3, 0,
+    {PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_.snapshotpermissions_), _Internal::kHasBitsOffset + 5, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // optional string lastPricePrecision = 5;
+    {PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_.lastpriceprecision_), _Internal::kHasBitsOffset + 2, 0,
+    (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // optional string lastSizePrecision = 6;
+    {PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_.lastsizeprecision_), _Internal::kHasBitsOffset + 3, 0,
+    (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
   {{
-    "\26\0\7\13\0\0\0\0"
+    "\26\0\7\13\0\22\21\0"
     "protobuf.TickReqParams"
     "minTick"
     "bboExchange"
+    "lastPricePrecision"
+    "lastSizePrecision"
   }},
 };
 
@@ -297,15 +331,21 @@ PROTOBUF_NOINLINE void TickReqParams::Clear() {
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if (cached_has_bits & 0x00000003u) {
+  if (cached_has_bits & 0x0000000fu) {
     if (cached_has_bits & 0x00000001u) {
       _impl_.mintick_.ClearNonDefaultToEmpty();
     }
     if (cached_has_bits & 0x00000002u) {
       _impl_.bboexchange_.ClearNonDefaultToEmpty();
     }
+    if (cached_has_bits & 0x00000004u) {
+      _impl_.lastpriceprecision_.ClearNonDefaultToEmpty();
+    }
+    if (cached_has_bits & 0x00000008u) {
+      _impl_.lastsizeprecision_.ClearNonDefaultToEmpty();
+    }
   }
-  if (cached_has_bits & 0x0000000cu) {
+  if (cached_has_bits & 0x00000030u) {
     ::memset(&_impl_.reqid_, 0, static_cast<::size_t>(
         reinterpret_cast<char*>(&_impl_.snapshotpermissions_) -
         reinterpret_cast<char*>(&_impl_.reqid_)) + sizeof(_impl_.snapshotpermissions_));
@@ -331,7 +371,7 @@ PROTOBUF_NOINLINE void TickReqParams::Clear() {
 
           cached_has_bits = this_._impl_._has_bits_[0];
           // optional int32 reqId = 1;
-          if (cached_has_bits & 0x00000004u) {
+          if (cached_has_bits & 0x00000010u) {
             target = ::google::protobuf::internal::WireFormatLite::
                 WriteInt32ToArrayWithField<1>(
                     stream, this_._internal_reqid(), target);
@@ -354,10 +394,26 @@ PROTOBUF_NOINLINE void TickReqParams::Clear() {
           }
 
           // optional int32 snapshotPermissions = 4;
-          if (cached_has_bits & 0x00000008u) {
+          if (cached_has_bits & 0x00000020u) {
             target = ::google::protobuf::internal::WireFormatLite::
                 WriteInt32ToArrayWithField<4>(
                     stream, this_._internal_snapshotpermissions(), target);
+          }
+
+          // optional string lastPricePrecision = 5;
+          if (cached_has_bits & 0x00000004u) {
+            const std::string& _s = this_._internal_lastpriceprecision();
+            ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+                _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "protobuf.TickReqParams.lastPricePrecision");
+            target = stream->WriteStringMaybeAliased(5, _s, target);
+          }
+
+          // optional string lastSizePrecision = 6;
+          if (cached_has_bits & 0x00000008u) {
+            const std::string& _s = this_._internal_lastsizeprecision();
+            ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+                _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "protobuf.TickReqParams.lastSizePrecision");
+            target = stream->WriteStringMaybeAliased(6, _s, target);
           }
 
           if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
@@ -385,7 +441,7 @@ PROTOBUF_NOINLINE void TickReqParams::Clear() {
 
           ::_pbi::Prefetch5LinesFrom7Lines(&this_);
           cached_has_bits = this_._impl_._has_bits_[0];
-          if (cached_has_bits & 0x0000000fu) {
+          if (cached_has_bits & 0x0000003fu) {
             // optional string minTick = 2;
             if (cached_has_bits & 0x00000001u) {
               total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
@@ -396,13 +452,23 @@ PROTOBUF_NOINLINE void TickReqParams::Clear() {
               total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                               this_._internal_bboexchange());
             }
-            // optional int32 reqId = 1;
+            // optional string lastPricePrecision = 5;
             if (cached_has_bits & 0x00000004u) {
+              total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                              this_._internal_lastpriceprecision());
+            }
+            // optional string lastSizePrecision = 6;
+            if (cached_has_bits & 0x00000008u) {
+              total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                              this_._internal_lastsizeprecision());
+            }
+            // optional int32 reqId = 1;
+            if (cached_has_bits & 0x00000010u) {
               total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
                   this_._internal_reqid());
             }
             // optional int32 snapshotPermissions = 4;
-            if (cached_has_bits & 0x00000008u) {
+            if (cached_has_bits & 0x00000020u) {
               total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
                   this_._internal_snapshotpermissions());
             }
@@ -420,7 +486,7 @@ void TickReqParams::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::g
   (void) cached_has_bits;
 
   cached_has_bits = from._impl_._has_bits_[0];
-  if (cached_has_bits & 0x0000000fu) {
+  if (cached_has_bits & 0x0000003fu) {
     if (cached_has_bits & 0x00000001u) {
       _this->_internal_set_mintick(from._internal_mintick());
     }
@@ -428,9 +494,15 @@ void TickReqParams::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::g
       _this->_internal_set_bboexchange(from._internal_bboexchange());
     }
     if (cached_has_bits & 0x00000004u) {
-      _this->_impl_.reqid_ = from._impl_.reqid_;
+      _this->_internal_set_lastpriceprecision(from._internal_lastpriceprecision());
     }
     if (cached_has_bits & 0x00000008u) {
+      _this->_internal_set_lastsizeprecision(from._internal_lastsizeprecision());
+    }
+    if (cached_has_bits & 0x00000010u) {
+      _this->_impl_.reqid_ = from._impl_.reqid_;
+    }
+    if (cached_has_bits & 0x00000020u) {
       _this->_impl_.snapshotpermissions_ = from._impl_.snapshotpermissions_;
     }
   }
@@ -454,6 +526,8 @@ void TickReqParams::InternalSwap(TickReqParams* PROTOBUF_RESTRICT other) {
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.mintick_, &other->_impl_.mintick_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.bboexchange_, &other->_impl_.bboexchange_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.lastpriceprecision_, &other->_impl_.lastpriceprecision_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.lastsizeprecision_, &other->_impl_.lastsizeprecision_, arena);
   ::google::protobuf::internal::memswap<
       PROTOBUF_FIELD_OFFSET(TickReqParams, _impl_.snapshotpermissions_)
       + sizeof(TickReqParams::_impl_.snapshotpermissions_)

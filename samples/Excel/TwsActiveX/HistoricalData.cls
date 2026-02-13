@@ -86,7 +86,7 @@ Private Sub ReqHistoricalData(reqType As Integer)
     id = ActiveCell.row - contractTable.Rows(1).row + 1
     
     ' create contract
-    Dim lContractInfo As TwsLib.IContract
+    Dim lContractInfo As TWSLib.IContract
     Set lContractInfo = Api.Tws.createContract()
     
     ' fill contract structure
@@ -160,7 +160,7 @@ Private Sub ReqHistoricalData(reqType As Integer)
     numberOfTicks = queryTable(id, Col_NUMBEROFTICKS).value
 
     ' chart options
-    Dim chartOptions As TwsLib.ITagValueList
+    Dim chartOptions As TWSLib.ITagValueList
     Set chartOptions = Api.Tws.createTagValueList()
 
     Dim sheetName As String
@@ -291,7 +291,7 @@ Private Sub InitialiseHistScheduleSheet(sheet As Worksheet)
     InitialiseSheetRowId sheet, 3
 End Sub
 
-Private Function GenerateSheetName(contractInfo As TwsLib.IContract, endDateTime As String, duration As String, barSize As String, whatToShow As String, useRTH As Long, formatDate As Long)
+Private Function GenerateSheetName(contractInfo As TWSLib.IContract, endDateTime As String, duration As String, barSize As String, whatToShow As String, useRTH As Long, formatDate As Long)
     Dim s As String
     s = "Hist" & GenerateContractIdentifier(contractInfo)
     s = s & IIf(endDateTime <> "", "_" & endDateTime, "")
@@ -326,7 +326,7 @@ Private Sub Worksheet_Deactivate()
     Application.OnKey "+^h"
 End Sub
 
-Private Function GenerateTickAttribLastString(ByVal tickAttribLast As TwsLib.ComTickAttribLast)
+Private Function GenerateTickAttribLastString(ByVal tickAttribLast As TWSLib.ComTickAttribLast)
     Dim s As String
     s = ""
     If tickAttribLast.PastLimit Then
@@ -338,7 +338,7 @@ Private Function GenerateTickAttribLastString(ByVal tickAttribLast As TwsLib.Com
     GenerateTickAttribLastString = s
 End Function
 
-Private Function GenerateTickAttribBidAskString(ByVal tickAttribBidAsk As TwsLib.ComTickAttribBidAsk)
+Private Function GenerateTickAttribBidAskString(ByVal tickAttribBidAsk As TWSLib.ComTickAttribBidAsk)
     Dim s As String
     s = ""
     If tickAttribBidAsk.bidPastLow Then
@@ -350,7 +350,7 @@ Private Function GenerateTickAttribBidAskString(ByVal tickAttribBidAsk As TwsLib
     GenerateTickAttribBidAskString = s
 End Function
 ' update historical data table with historical last ticks
-Public Sub UpdateHistoricalTicksLast(ByVal reqId As Long, ByVal ticks As TwsLib.IHistoricalTickLastList, ByVal done As Boolean)
+Public Sub UpdateHistoricalTicksLast(ByVal reqId As Long, ByVal ticks As TWSLib.IHistoricalTickLastList, ByVal done As Boolean)
 
     reqId = reqId - ID_HISTDATA
     
@@ -365,7 +365,7 @@ Public Sub UpdateHistoricalTicksLast(ByVal reqId As Long, ByVal ticks As TwsLib.
     If needsInitialising Then InitialiseHistTicksLastSheet sheet
     
     Dim i As Integer
-    Dim histTickLast As TwsLib.ComHistoricalTickLast
+    Dim histTickLast As TWSLib.ComHistoricalTickLast
     For i = 1 To ticks.Count
         Set histTickLast = ticks.Item(i - 1)
     
@@ -389,7 +389,7 @@ Public Sub UpdateHistoricalTicksLast(ByVal reqId As Long, ByVal ticks As TwsLib.
 End Sub
 
 ' update historical data table with historical bid/ask ticks
-Public Sub UpdateHistoricalTicksBidAsk(ByVal reqId As Long, ByVal ticks As TwsLib.IHistoricalTickBidAskList, ByVal done As Boolean)
+Public Sub UpdateHistoricalTicksBidAsk(ByVal reqId As Long, ByVal ticks As TWSLib.IHistoricalTickBidAskList, ByVal done As Boolean)
     reqId = reqId - ID_HISTDATA
     
     Dim sheetName As String
@@ -403,7 +403,7 @@ Public Sub UpdateHistoricalTicksBidAsk(ByVal reqId As Long, ByVal ticks As TwsLi
     If needsInitialising Then InitialiseHistTicksBidAskSheet sheet
     
     Dim i As Integer
-    Dim histTickBidAsk As TwsLib.ComHistoricalTickBidAsk
+    Dim histTickBidAsk As TWSLib.ComHistoricalTickBidAsk
     For i = 1 To ticks.Count
         Set histTickBidAsk = ticks.Item(i - 1)
     
@@ -428,7 +428,7 @@ Public Sub UpdateHistoricalTicksBidAsk(ByVal reqId As Long, ByVal ticks As TwsLi
 End Sub
 
 ' update historical data table with historical ticks
-Public Sub UpdateHistoricalTicks(ByVal reqId As Long, ByVal ticks As TwsLib.IHistoricalTickList, ByVal done As Boolean)
+Public Sub UpdateHistoricalTicks(ByVal reqId As Long, ByVal ticks As TWSLib.IHistoricalTickList, ByVal done As Boolean)
     reqId = reqId - ID_HISTDATA
     
     Dim sheetName As String
@@ -442,7 +442,7 @@ Public Sub UpdateHistoricalTicks(ByVal reqId As Long, ByVal ticks As TwsLib.IHis
     If needsInitialising Then InitialiseHistTicksSheet sheet
     
     Dim i As Integer
-    Dim histTick As TwsLib.ComHistoricalTick
+    Dim histTick As TWSLib.ComHistoricalTick
     For i = 1 To ticks.Count
         Set histTick = ticks.Item(i - 1)
     
@@ -463,7 +463,7 @@ Public Sub UpdateHistoricalTicks(ByVal reqId As Long, ByVal ticks As TwsLib.IHis
 End Sub
 
 ' update historical data table with historical ticks
-Public Sub UpdateHistoricalSchedule(ByVal reqId As Long, ByVal startDateTime As String, ByVal endDateTime As String, ByVal timeZone As String, ByVal sessions As TwsLib.IHistoricalSessionList)
+Public Sub UpdateHistoricalSchedule(ByVal reqId As Long, ByVal startDateTime As String, ByVal endDateTime As String, ByVal timeZone As String, ByVal sessions As TWSLib.IHistoricalSessionList)
     reqId = reqId - ID_HISTDATA
     
     Dim sheetName As String
@@ -489,7 +489,7 @@ Public Sub UpdateHistoricalSchedule(ByVal reqId As Long, ByVal startDateTime As 
     
     Dim i As Integer
     
-    Dim histSession As TwsLib.ComHistoricalSession
+    Dim histSession As TWSLib.ComHistoricalSession
     For i = 1 To sessions.Count
         Set histSession = sessions.Item(i - 1)
         sheet.Cells(5 + i, 1).value = histSession.startDateTime

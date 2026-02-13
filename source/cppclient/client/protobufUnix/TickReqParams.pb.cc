@@ -48,13 +48,17 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_TickReqParams_2eproto::offsets
   PROTOBUF_FIELD_OFFSET(::protobuf::TickReqParams, mintick_),
   PROTOBUF_FIELD_OFFSET(::protobuf::TickReqParams, bboexchange_),
   PROTOBUF_FIELD_OFFSET(::protobuf::TickReqParams, snapshotpermissions_),
-  2,
+  PROTOBUF_FIELD_OFFSET(::protobuf::TickReqParams, lastpriceprecision_),
+  PROTOBUF_FIELD_OFFSET(::protobuf::TickReqParams, lastsizeprecision_),
+  4,
   0,
   1,
+  5,
+  2,
   3,
 };
 static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
-  { 0, 9, sizeof(::protobuf::TickReqParams)},
+  { 0, 11, sizeof(::protobuf::TickReqParams)},
 };
 
 static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
@@ -62,14 +66,16 @@ static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] =
 };
 
 const char descriptor_table_protodef_TickReqParams_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
-  "\n\023TickReqParams.proto\022\010protobuf\"\263\001\n\rTick"
+  "\n\023TickReqParams.proto\022\010protobuf\"\241\002\n\rTick"
   "ReqParams\022\022\n\005reqId\030\001 \001(\005H\000\210\001\001\022\024\n\007minTick"
   "\030\002 \001(\tH\001\210\001\001\022\030\n\013bboExchange\030\003 \001(\tH\002\210\001\001\022 \n"
-  "\023snapshotPermissions\030\004 \001(\005H\003\210\001\001B\010\n\006_reqI"
-  "dB\n\n\010_minTickB\016\n\014_bboExchangeB\026\n\024_snapsh"
-  "otPermissionsB=\n\026com.ib.client.protobufB"
-  "\022TickReqParamsProto\252\002\016IBApi.protobufb\006pr"
-  "oto3"
+  "\023snapshotPermissions\030\004 \001(\005H\003\210\001\001\022\037\n\022lastP"
+  "ricePrecision\030\005 \001(\tH\004\210\001\001\022\036\n\021lastSizePrec"
+  "ision\030\006 \001(\tH\005\210\001\001B\010\n\006_reqIdB\n\n\010_minTickB\016"
+  "\n\014_bboExchangeB\026\n\024_snapshotPermissionsB\025"
+  "\n\023_lastPricePrecisionB\024\n\022_lastSizePrecis"
+  "ionB=\n\026com.ib.client.protobufB\022TickReqPa"
+  "ramsProto\252\002\016IBApi.protobufb\006proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_TickReqParams_2eproto_deps[1] = {
 };
@@ -78,7 +84,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_Tic
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_TickReqParams_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_TickReqParams_2eproto = {
-  false, false, descriptor_table_protodef_TickReqParams_2eproto, "TickReqParams.proto", 284,
+  false, false, descriptor_table_protodef_TickReqParams_2eproto, "TickReqParams.proto", 394,
   &descriptor_table_TickReqParams_2eproto_once, descriptor_table_TickReqParams_2eproto_sccs, descriptor_table_TickReqParams_2eproto_deps, 1, 0,
   schemas, file_default_instances, TableStruct_TickReqParams_2eproto::offsets,
   file_level_metadata_TickReqParams_2eproto, 1, file_level_enum_descriptors_TickReqParams_2eproto, file_level_service_descriptors_TickReqParams_2eproto,
@@ -96,7 +102,7 @@ class TickReqParams::_Internal {
  public:
   using HasBits = decltype(std::declval<TickReqParams>()._has_bits_);
   static void set_has_reqid(HasBits* has_bits) {
-    (*has_bits)[0] |= 4u;
+    (*has_bits)[0] |= 16u;
   }
   static void set_has_mintick(HasBits* has_bits) {
     (*has_bits)[0] |= 1u;
@@ -105,6 +111,12 @@ class TickReqParams::_Internal {
     (*has_bits)[0] |= 2u;
   }
   static void set_has_snapshotpermissions(HasBits* has_bits) {
+    (*has_bits)[0] |= 32u;
+  }
+  static void set_has_lastpriceprecision(HasBits* has_bits) {
+    (*has_bits)[0] |= 4u;
+  }
+  static void set_has_lastsizeprecision(HasBits* has_bits) {
     (*has_bits)[0] |= 8u;
   }
 };
@@ -129,6 +141,16 @@ TickReqParams::TickReqParams(const TickReqParams& from)
     bboexchange_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_bboexchange(),
       GetArena());
   }
+  lastpriceprecision_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (from._internal_has_lastpriceprecision()) {
+    lastpriceprecision_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_lastpriceprecision(),
+      GetArena());
+  }
+  lastsizeprecision_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (from._internal_has_lastsizeprecision()) {
+    lastsizeprecision_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_lastsizeprecision(),
+      GetArena());
+  }
   ::memcpy(&reqid_, &from.reqid_,
     static_cast<size_t>(reinterpret_cast<char*>(&snapshotpermissions_) -
     reinterpret_cast<char*>(&reqid_)) + sizeof(snapshotpermissions_));
@@ -139,6 +161,8 @@ void TickReqParams::SharedCtor() {
   ::PROTOBUF_NAMESPACE_ID::internal::InitSCC(&scc_info_TickReqParams_TickReqParams_2eproto.base);
   mintick_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   bboexchange_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  lastpriceprecision_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  lastsizeprecision_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   ::memset(&reqid_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&snapshotpermissions_) -
       reinterpret_cast<char*>(&reqid_)) + sizeof(snapshotpermissions_));
@@ -154,6 +178,8 @@ void TickReqParams::SharedDtor() {
   GOOGLE_DCHECK(GetArena() == nullptr);
   mintick_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   bboexchange_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  lastpriceprecision_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  lastsizeprecision_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
 }
 
 void TickReqParams::ArenaDtor(void* object) {
@@ -178,15 +204,21 @@ void TickReqParams::Clear() {
   (void) cached_has_bits;
 
   cached_has_bits = _has_bits_[0];
-  if (cached_has_bits & 0x00000003u) {
+  if (cached_has_bits & 0x0000000fu) {
     if (cached_has_bits & 0x00000001u) {
       mintick_.ClearNonDefaultToEmpty();
     }
     if (cached_has_bits & 0x00000002u) {
       bboexchange_.ClearNonDefaultToEmpty();
     }
+    if (cached_has_bits & 0x00000004u) {
+      lastpriceprecision_.ClearNonDefaultToEmpty();
+    }
+    if (cached_has_bits & 0x00000008u) {
+      lastsizeprecision_.ClearNonDefaultToEmpty();
+    }
   }
-  if (cached_has_bits & 0x0000000cu) {
+  if (cached_has_bits & 0x00000030u) {
     ::memset(&reqid_, 0, static_cast<size_t>(
         reinterpret_cast<char*>(&snapshotpermissions_) -
         reinterpret_cast<char*>(&reqid_)) + sizeof(snapshotpermissions_));
@@ -235,6 +267,24 @@ const char* TickReqParams::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_
         if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 32)) {
           _Internal::set_has_snapshotpermissions(&has_bits);
           snapshotpermissions_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // string lastPricePrecision = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 42)) {
+          auto str = _internal_mutable_lastpriceprecision();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "protobuf.TickReqParams.lastPricePrecision"));
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // string lastSizePrecision = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 50)) {
+          auto str = _internal_mutable_lastsizeprecision();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "protobuf.TickReqParams.lastSizePrecision"));
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -299,6 +349,26 @@ failure:
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(4, this->_internal_snapshotpermissions(), target);
   }
 
+  // string lastPricePrecision = 5;
+  if (_internal_has_lastpriceprecision()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_lastpriceprecision().data(), static_cast<int>(this->_internal_lastpriceprecision().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "protobuf.TickReqParams.lastPricePrecision");
+    target = stream->WriteStringMaybeAliased(
+        5, this->_internal_lastpriceprecision(), target);
+  }
+
+  // string lastSizePrecision = 6;
+  if (_internal_has_lastsizeprecision()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_lastsizeprecision().data(), static_cast<int>(this->_internal_lastsizeprecision().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "protobuf.TickReqParams.lastSizePrecision");
+    target = stream->WriteStringMaybeAliased(
+        6, this->_internal_lastsizeprecision(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -316,7 +386,7 @@ size_t TickReqParams::ByteSizeLong() const {
   (void) cached_has_bits;
 
   cached_has_bits = _has_bits_[0];
-  if (cached_has_bits & 0x0000000fu) {
+  if (cached_has_bits & 0x0000003fu) {
     // string minTick = 2;
     if (cached_has_bits & 0x00000001u) {
       total_size += 1 +
@@ -331,15 +401,29 @@ size_t TickReqParams::ByteSizeLong() const {
           this->_internal_bboexchange());
     }
 
-    // int32 reqId = 1;
+    // string lastPricePrecision = 5;
     if (cached_has_bits & 0x00000004u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_lastpriceprecision());
+    }
+
+    // string lastSizePrecision = 6;
+    if (cached_has_bits & 0x00000008u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_lastsizeprecision());
+    }
+
+    // int32 reqId = 1;
+    if (cached_has_bits & 0x00000010u) {
       total_size += 1 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_reqid());
     }
 
     // int32 snapshotPermissions = 4;
-    if (cached_has_bits & 0x00000008u) {
+    if (cached_has_bits & 0x00000020u) {
       total_size += 1 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_snapshotpermissions());
@@ -378,7 +462,7 @@ void TickReqParams::MergeFrom(const TickReqParams& from) {
   (void) cached_has_bits;
 
   cached_has_bits = from._has_bits_[0];
-  if (cached_has_bits & 0x0000000fu) {
+  if (cached_has_bits & 0x0000003fu) {
     if (cached_has_bits & 0x00000001u) {
       _internal_set_mintick(from._internal_mintick());
     }
@@ -386,9 +470,15 @@ void TickReqParams::MergeFrom(const TickReqParams& from) {
       _internal_set_bboexchange(from._internal_bboexchange());
     }
     if (cached_has_bits & 0x00000004u) {
-      reqid_ = from.reqid_;
+      _internal_set_lastpriceprecision(from._internal_lastpriceprecision());
     }
     if (cached_has_bits & 0x00000008u) {
+      _internal_set_lastsizeprecision(from._internal_lastsizeprecision());
+    }
+    if (cached_has_bits & 0x00000010u) {
+      reqid_ = from.reqid_;
+    }
+    if (cached_has_bits & 0x00000020u) {
       snapshotpermissions_ = from.snapshotpermissions_;
     }
     _has_bits_[0] |= cached_has_bits;
@@ -419,6 +509,8 @@ void TickReqParams::InternalSwap(TickReqParams* other) {
   swap(_has_bits_[0], other->_has_bits_[0]);
   mintick_.Swap(&other->mintick_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   bboexchange_.Swap(&other->bboexchange_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  lastpriceprecision_.Swap(&other->lastpriceprecision_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  lastsizeprecision_.Swap(&other->lastsizeprecision_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(TickReqParams, snapshotpermissions_)
       + sizeof(TickReqParams::snapshotpermissions_)

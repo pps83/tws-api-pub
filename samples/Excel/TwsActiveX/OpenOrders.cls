@@ -177,7 +177,7 @@ End Sub
 ' public methods
 '=================
 ' update open orders table with new values
-Sub UpdateOpenOrder(orderId As Long, contract As TwsLib.IContract, order As TwsLib.IOrder, orderState As TwsLib.IOrderState)
+Sub UpdateOpenOrder(orderId As Long, contract As TWSLib.IContract, order As TWSLib.IOrder, orderState As TWSLib.IOrderState)
     
     Dim tempStr As String
     Dim i As Integer

@@ -9,6 +9,7 @@ import java.util.Map.Entry;
 import java.util.Set;
 import com.ib.client.Types.SecType;
 import com.ib.client.protobuf.ConfigResponseProto;
+import com.ib.client.protobuf.TickReqParamsProto;
 import com.ib.client.protobuf.UpdateConfigResponseProto;
 
 public class EWrapperMsgGenerator {
@@ -140,6 +141,8 @@ public class EWrapperMsgGenerator {
         + "sizeIncrement = " + contractDetails.sizeIncrement() + "\n"
         + "suggestedSizeIncrement = " + contractDetails.suggestedSizeIncrement() + "\n"
         + "minAlgoSize = " + contractDetails.minAlgoSize() + "\n"
+        + "lastPricePrecision = " + contractDetails.lastPricePrecision() + "\n"
+        + "lastSizePrecision = " + contractDetails.lastSizePrecision() + "\n"
         + contractDetailsFundData(contractDetails)
         + contractDetailsSecIdList(contractDetails) 
         + contractDetailsIneligibilityReasons(contractDetails)
@@ -1083,6 +1086,17 @@ public class EWrapperMsgGenerator {
         sb.append("==== Update Config Response Begin ====\n");
         sb.append(updateConfigResponseProto.toString());
         sb.append("==== Update Config Response End ====\n");
+        return sb.toString();
+    }
+
+    public static String tickReqParamsProtoBuf(TickReqParamsProto.TickReqParams tickReqParamsProto) {
+        StringBuilder sb = new StringBuilder();
+        if (tickReqParamsProto.hasReqId()) sb.append("id=").append(tickReqParamsProto.getReqId()).append(" ");
+        if (tickReqParamsProto.hasMinTick()) sb.append("minTick=").append(tickReqParamsProto.getMinTick()).append(" ");
+        if (tickReqParamsProto.hasBboExchange()) sb.append("bboExchange=").append(tickReqParamsProto.getBboExchange()).append(" ");
+        if (tickReqParamsProto.hasSnapshotPermissions()) sb.append("snapshotPermissions=").append(tickReqParamsProto.getSnapshotPermissions()).append(" ");
+        if (tickReqParamsProto.hasLastPricePrecision()) sb.append("lastPricePrecision=").append(tickReqParamsProto.getLastPricePrecision()).append(" ");
+        if (tickReqParamsProto.hasLastSizePrecision()) sb.append("lastSizePrecision=").append(tickReqParamsProto.getLastSizePrecision());
         return sb.toString();
     }
 

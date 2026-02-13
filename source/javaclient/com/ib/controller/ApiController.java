@@ -557,6 +557,7 @@ public class ApiController implements EWrapper {
 		void tickSnapshotEnd();
 		void marketDataType(int marketDataType);
 		void tickReqParams(int tickerId, double minTick, String bboExchange, int snapshotPermissions);
+		void tickReqParamsProtoBuf(TickReqParamsProto.TickReqParams tickReqParamsProto);
 	}
 
 	public interface IEfpHandler extends ITopMktDataHandler {
@@ -579,6 +580,8 @@ public class ApiController implements EWrapper {
 		@Override public void marketDataType(int marketDataType) {
 		}
 		@Override public void tickReqParams(int tickerId, double minTick, String bboExchange, int snapshotPermissions) {
+		}
+		@Override public void tickReqParamsProtoBuf(TickReqParamsProto.TickReqParams tickReqParamsProto) {
 		}
 	}
 
@@ -2278,7 +2281,14 @@ public class ApiController implements EWrapper {
     @Override public void updateMarketDepthProtoBuf(MarketDepthProto.MarketDepth marketDepthProto) { }
     @Override public void updateMarketDepthL2ProtoBuf(MarketDepthL2Proto.MarketDepthL2 marketDepthL2Proto) { }
     @Override public void marketDataTypeProtoBuf(MarketDataTypeProto.MarketDataType marketDataTypeProto) { }
-    @Override public void tickReqParamsProtoBuf(TickReqParamsProto.TickReqParams tickReqParamsProto) { }
+    @Override public void tickReqParamsProtoBuf(TickReqParamsProto.TickReqParams tickReqParamsProto) {
+        int reqId = tickReqParamsProto.hasReqId() ? tickReqParamsProto.getReqId() : EClientErrors.NO_VALID_ID;
+        ITopMktDataHandler handler = m_topMktDataMap.get(reqId);
+        if (handler != null) {
+            handler.tickReqParamsProtoBuf(tickReqParamsProto);
+        }
+        recEOM();
+    }
     @Override public void updateAccountValueProtoBuf(AccountValueProto.AccountValue accounValueProto) { }
     @Override public void updatePortfolioProtoBuf(PortfolioValueProto.PortfolioValue portfolioValueProto) { }
     @Override public void updateAccountTimeProtoBuf(AccountUpdateTimeProto.AccountUpdateTime accountUpdateTimeProto) { }

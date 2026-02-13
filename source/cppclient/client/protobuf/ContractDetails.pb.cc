@@ -193,6 +193,12 @@ inline constexpr ContractDetails::Impl_::Impl_(
         minalgosize_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
+        lastpriceprecision_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        lastsizeprecision_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
         pricemagnifier_{0},
         underconid_{0},
         evmultiplier_{0},
@@ -315,12 +321,14 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::protobuf::ContractDetails, _impl_.eventcontractdescription1_),
         PROTOBUF_FIELD_OFFSET(::protobuf::ContractDetails, _impl_.eventcontractdescription2_),
         PROTOBUF_FIELD_OFFSET(::protobuf::ContractDetails, _impl_.minalgosize_),
+        PROTOBUF_FIELD_OFFSET(::protobuf::ContractDetails, _impl_.lastpriceprecision_),
+        PROTOBUF_FIELD_OFFSET(::protobuf::ContractDetails, _impl_.lastsizeprecision_),
         0,
         1,
         2,
         3,
-        48,
-        49,
+        50,
+        51,
         4,
         5,
         6,
@@ -330,9 +338,9 @@ const ::uint32_t
         10,
         11,
         12,
-        50,
+        52,
         ~0u,
-        51,
+        53,
         13,
         14,
         15,
@@ -348,9 +356,9 @@ const ::uint32_t
         25,
         26,
         27,
-        52,
-        53,
         54,
+        55,
+        56,
         28,
         29,
         30,
@@ -362,27 +370,29 @@ const ::uint32_t
         36,
         37,
         38,
-        56,
-        39,
-        55,
-        57,
         58,
+        39,
+        57,
+        59,
+        60,
         40,
         41,
         42,
-        59,
+        61,
         43,
         ~0u,
         44,
         45,
         46,
         47,
+        48,
+        49,
 };
 
 static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
         {0, 10, -1, sizeof(::protobuf::ContractDetails_SecIdListEntry_DoNotUse)},
-        {12, 82, -1, sizeof(::protobuf::ContractDetails)},
+        {12, 84, -1, sizeof(::protobuf::ContractDetails)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::protobuf::_ContractDetails_SecIdListEntry_DoNotUse_default_instance_._instance,
@@ -391,7 +401,7 @@ static const ::_pb::Message* const file_default_instances[] = {
 const char descriptor_table_protodef_ContractDetails_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
     "\n\025ContractDetails.proto\022\010protobuf\032\031Ineli"
-    "gibilityReason.proto\"\234\027\n\017ContractDetails"
+    "gibilityReason.proto\"\212\030\n\017ContractDetails"
     "\022\027\n\nmarketName\030\001 \001(\tH\000\210\001\001\022\024\n\007minTick\030\002 \001"
     "(\tH\001\210\001\001\022\027\n\norderTypes\030\003 \001(\tH\002\210\001\001\022\033\n\016vali"
     "dExchanges\030\004 \001(\tH\003\210\001\001\022\033\n\016priceMagnifier\030"
@@ -437,37 +447,40 @@ const char descriptor_table_protodef_ContractDetails_2eproto[] ABSL_ATTRIBUTE_SE
     "\022\033\n\016eventContract1\030; \001(\tH8\210\001\001\022&\n\031eventCo"
     "ntractDescription1\030< \001(\tH9\210\001\001\022&\n\031eventCo"
     "ntractDescription2\030= \001(\tH:\210\001\001\022\030\n\013minAlgo"
-    "Size\030> \001(\tH;\210\001\001\0320\n\016SecIdListEntry\022\013\n\003key"
-    "\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001B\r\n\013_marketName"
-    "B\n\n\010_minTickB\r\n\013_orderTypesB\021\n\017_validExc"
-    "hangesB\021\n\017_priceMagnifierB\r\n\013_underConId"
-    "B\013\n\t_longNameB\020\n\016_contractMonthB\013\n\t_indu"
-    "stryB\013\n\t_categoryB\016\n\014_subcategoryB\r\n\013_ti"
-    "meZoneIdB\017\n\r_tradingHoursB\016\n\014_liquidHour"
-    "sB\t\n\007_evRuleB\017\n\r_evMultiplierB\013\n\t_aggGro"
-    "upB\016\n\014_underSymbolB\017\n\r_underSecTypeB\020\n\016_"
-    "marketRuleIdsB\025\n\023_realExpirationDateB\014\n\n"
-    "_stockTypeB\n\n\010_minSizeB\020\n\016_sizeIncrement"
-    "B\031\n\027_suggestedSizeIncrementB\013\n\t_fundName"
-    "B\r\n\013_fundFamilyB\013\n\t_fundTypeB\020\n\016_fundFro"
-    "ntLoadB\017\n\r_fundBackLoadB\033\n\031_fundBackLoad"
-    "TimeIntervalB\024\n\022_fundManagementFeeB\r\n\013_f"
-    "undClosedB\034\n\032_fundClosedForNewInvestorsB"
-    "\030\n\026_fundClosedForNewMoneyB\023\n\021_fundNotify"
-    "AmountB\035\n\033_fundMinimumInitialPurchaseB \n"
-    "\036_fundMinimumSubsequentPurchaseB\024\n\022_fund"
-    "BlueSkyStatesB\031\n\027_fundBlueSkyTerritories"
-    "B\"\n _fundDistributionPolicyIndicatorB\020\n\016"
-    "_fundAssetTypeB\010\n\006_cusipB\014\n\n_issueDateB\n"
-    "\n\010_ratingsB\013\n\t_bondTypeB\t\n\007_couponB\r\n\013_c"
-    "ouponTypeB\016\n\014_convertibleB\013\n\t_callableB\013"
-    "\n\t_puttableB\r\n\013_descAppendB\021\n\017_nextOptio"
-    "nDateB\021\n\017_nextOptionTypeB\024\n\022_nextOptionP"
-    "artialB\014\n\n_bondNotesB\021\n\017_eventContract1B"
-    "\034\n\032_eventContractDescription1B\034\n\032_eventC"
-    "ontractDescription2B\016\n\014_minAlgoSizeB\?\n\026c"
-    "om.ib.client.protobufB\024ContractDetailsPr"
-    "oto\252\002\016IBApi.protobufb\006proto3"
+    "Size\030> \001(\tH;\210\001\001\022\037\n\022lastPricePrecision\030\? "
+    "\001(\tH<\210\001\001\022\036\n\021lastSizePrecision\030@ \001(\tH=\210\001\001"
+    "\0320\n\016SecIdListEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value"
+    "\030\002 \001(\t:\0028\001B\r\n\013_marketNameB\n\n\010_minTickB\r\n"
+    "\013_orderTypesB\021\n\017_validExchangesB\021\n\017_pric"
+    "eMagnifierB\r\n\013_underConIdB\013\n\t_longNameB\020"
+    "\n\016_contractMonthB\013\n\t_industryB\013\n\t_catego"
+    "ryB\016\n\014_subcategoryB\r\n\013_timeZoneIdB\017\n\r_tr"
+    "adingHoursB\016\n\014_liquidHoursB\t\n\007_evRuleB\017\n"
+    "\r_evMultiplierB\013\n\t_aggGroupB\016\n\014_underSym"
+    "bolB\017\n\r_underSecTypeB\020\n\016_marketRuleIdsB\025"
+    "\n\023_realExpirationDateB\014\n\n_stockTypeB\n\n\010_"
+    "minSizeB\020\n\016_sizeIncrementB\031\n\027_suggestedS"
+    "izeIncrementB\013\n\t_fundNameB\r\n\013_fundFamily"
+    "B\013\n\t_fundTypeB\020\n\016_fundFrontLoadB\017\n\r_fund"
+    "BackLoadB\033\n\031_fundBackLoadTimeIntervalB\024\n"
+    "\022_fundManagementFeeB\r\n\013_fundClosedB\034\n\032_f"
+    "undClosedForNewInvestorsB\030\n\026_fundClosedF"
+    "orNewMoneyB\023\n\021_fundNotifyAmountB\035\n\033_fund"
+    "MinimumInitialPurchaseB \n\036_fundMinimumSu"
+    "bsequentPurchaseB\024\n\022_fundBlueSkyStatesB\031"
+    "\n\027_fundBlueSkyTerritoriesB\"\n _fundDistri"
+    "butionPolicyIndicatorB\020\n\016_fundAssetTypeB"
+    "\010\n\006_cusipB\014\n\n_issueDateB\n\n\010_ratingsB\013\n\t_"
+    "bondTypeB\t\n\007_couponB\r\n\013_couponTypeB\016\n\014_c"
+    "onvertibleB\013\n\t_callableB\013\n\t_puttableB\r\n\013"
+    "_descAppendB\021\n\017_nextOptionDateB\021\n\017_nextO"
+    "ptionTypeB\024\n\022_nextOptionPartialB\014\n\n_bond"
+    "NotesB\021\n\017_eventContract1B\034\n\032_eventContra"
+    "ctDescription1B\034\n\032_eventContractDescript"
+    "ion2B\016\n\014_minAlgoSizeB\025\n\023_lastPricePrecis"
+    "ionB\024\n\022_lastSizePrecisionB\?\n\026com.ib.clie"
+    "nt.protobufB\024ContractDetailsProto\252\002\016IBAp"
+    "i.protobufb\006proto3"
 };
 static const ::_pbi::DescriptorTable* const descriptor_table_ContractDetails_2eproto_deps[1] =
     {
@@ -477,7 +490,7 @@ static ::absl::once_flag descriptor_table_ContractDetails_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_ContractDetails_2eproto = {
     false,
     false,
-    3108,
+    3218,
     descriptor_table_protodef_ContractDetails_2eproto,
     "ContractDetails.proto",
     &descriptor_table_ContractDetails_2eproto_once,
@@ -659,7 +672,9 @@ inline PROTOBUF_NDEBUG_INLINE ContractDetails::Impl_::Impl_(
         eventcontract1_(arena, from.eventcontract1_),
         eventcontractdescription1_(arena, from.eventcontractdescription1_),
         eventcontractdescription2_(arena, from.eventcontractdescription2_),
-        minalgosize_(arena, from.minalgosize_) {}
+        minalgosize_(arena, from.minalgosize_),
+        lastpriceprecision_(arena, from.lastpriceprecision_),
+        lastsizeprecision_(arena, from.lastsizeprecision_) {}
 
 ContractDetails::ContractDetails(
     ::google::protobuf::Arena* arena,
@@ -737,7 +752,9 @@ inline PROTOBUF_NDEBUG_INLINE ContractDetails::Impl_::Impl_(
         eventcontract1_(arena),
         eventcontractdescription1_(arena),
         eventcontractdescription2_(arena),
-        minalgosize_(arena) {}
+        minalgosize_(arena),
+        lastpriceprecision_(arena),
+        lastsizeprecision_(arena) {}
 
 inline void ContractDetails::SharedCtor(::_pb::Arena* arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
@@ -804,6 +821,8 @@ inline void ContractDetails::SharedDtor(MessageLite& self) {
   this_._impl_.eventcontractdescription1_.Destroy();
   this_._impl_.eventcontractdescription2_.Destroy();
   this_._impl_.minalgosize_.Destroy();
+  this_._impl_.lastpriceprecision_.Destroy();
+  this_._impl_.lastsizeprecision_.Destroy();
   this_._impl_.~Impl_();
 }
 
@@ -863,15 +882,15 @@ const ::google::protobuf::internal::ClassData* ContractDetails::GetClassData() c
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<5, 62, 2, 738, 9> ContractDetails::_table_ = {
+const ::_pbi::TcParseTable<5, 64, 2, 781, 9> ContractDetails::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_._has_bits_),
     0, // no _extensions_
-    62, 248,  // max_field_number, fast_idx_mask
+    64, 248,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
     0,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    62,  // num_field_entries
+    64,  // num_field_entries
     2,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     _class_data_.base(),
@@ -971,7 +990,7 @@ const ::_pbi::TcParseTable<5, 62, 2, 738, 9> ContractDetails::_table_ = {
      {506, 25, 0, PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.fundbackload_)}},
   }}, {{
     33, 0, 2,
-    0, 32, 49152, 48,
+    0, 32, 0, 48,
     65535, 65535
   }}, {{
     // optional string marketName = 1;
@@ -987,10 +1006,10 @@ const ::_pbi::TcParseTable<5, 62, 2, 738, 9> ContractDetails::_table_ = {
     {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.validexchanges_), _Internal::kHasBitsOffset + 3, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // optional int32 priceMagnifier = 5;
-    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.pricemagnifier_), _Internal::kHasBitsOffset + 48, 0,
+    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.pricemagnifier_), _Internal::kHasBitsOffset + 50, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // optional int32 underConId = 6;
-    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.underconid_), _Internal::kHasBitsOffset + 49, 0,
+    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.underconid_), _Internal::kHasBitsOffset + 51, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // optional string longName = 7;
     {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.longname_), _Internal::kHasBitsOffset + 4, 0,
@@ -1020,13 +1039,13 @@ const ::_pbi::TcParseTable<5, 62, 2, 738, 9> ContractDetails::_table_ = {
     {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.evrule_), _Internal::kHasBitsOffset + 12, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // optional double evMultiplier = 16;
-    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.evmultiplier_), _Internal::kHasBitsOffset + 50, 0,
+    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.evmultiplier_), _Internal::kHasBitsOffset + 52, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
     // map<string, string> secIdList = 17;
     {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.secidlist_), -1, 1,
     (0 | ::_fl::kFcRepeated | ::_fl::kMap)},
     // optional int32 aggGroup = 18;
-    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.agggroup_), _Internal::kHasBitsOffset + 51, 0,
+    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.agggroup_), _Internal::kHasBitsOffset + 53, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // optional string underSymbol = 19;
     {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.undersymbol_), _Internal::kHasBitsOffset + 13, 0,
@@ -1074,13 +1093,13 @@ const ::_pbi::TcParseTable<5, 62, 2, 738, 9> ContractDetails::_table_ = {
     {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.fundmanagementfee_), _Internal::kHasBitsOffset + 27, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // optional bool fundClosed = 34;
-    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.fundclosed_), _Internal::kHasBitsOffset + 52, 0,
+    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.fundclosed_), _Internal::kHasBitsOffset + 54, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // optional bool fundClosedForNewInvestors = 35;
-    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.fundclosedfornewinvestors_), _Internal::kHasBitsOffset + 53, 0,
+    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.fundclosedfornewinvestors_), _Internal::kHasBitsOffset + 55, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // optional bool fundClosedForNewMoney = 36;
-    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.fundclosedfornewmoney_), _Internal::kHasBitsOffset + 54, 0,
+    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.fundclosedfornewmoney_), _Internal::kHasBitsOffset + 56, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // optional string fundNotifyAmount = 37;
     {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.fundnotifyamount_), _Internal::kHasBitsOffset + 28, 0,
@@ -1116,19 +1135,19 @@ const ::_pbi::TcParseTable<5, 62, 2, 738, 9> ContractDetails::_table_ = {
     {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.bondtype_), _Internal::kHasBitsOffset + 38, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // optional double coupon = 48;
-    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.coupon_), _Internal::kHasBitsOffset + 56, 0,
+    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.coupon_), _Internal::kHasBitsOffset + 58, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
     // optional string couponType = 49;
     {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.coupontype_), _Internal::kHasBitsOffset + 39, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // optional bool convertible = 50;
-    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.convertible_), _Internal::kHasBitsOffset + 55, 0,
+    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.convertible_), _Internal::kHasBitsOffset + 57, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // optional bool callable = 51;
-    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.callable_), _Internal::kHasBitsOffset + 57, 0,
+    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.callable_), _Internal::kHasBitsOffset + 59, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // optional bool puttable = 52;
-    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.puttable_), _Internal::kHasBitsOffset + 58, 0,
+    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.puttable_), _Internal::kHasBitsOffset + 60, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // optional string descAppend = 53;
     {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.descappend_), _Internal::kHasBitsOffset + 40, 0,
@@ -1140,7 +1159,7 @@ const ::_pbi::TcParseTable<5, 62, 2, 738, 9> ContractDetails::_table_ = {
     {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.nextoptiontype_), _Internal::kHasBitsOffset + 42, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // optional bool nextOptionPartial = 56;
-    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.nextoptionpartial_), _Internal::kHasBitsOffset + 59, 0,
+    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.nextoptionpartial_), _Internal::kHasBitsOffset + 61, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // optional string bondNotes = 57;
     {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.bondnotes_), _Internal::kHasBitsOffset + 43, 0,
@@ -1160,6 +1179,12 @@ const ::_pbi::TcParseTable<5, 62, 2, 738, 9> ContractDetails::_table_ = {
     // optional string minAlgoSize = 62;
     {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.minalgosize_), _Internal::kHasBitsOffset + 47, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // optional string lastPricePrecision = 63;
+    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.lastpriceprecision_), _Internal::kHasBitsOffset + 48, 0,
+    (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // optional string lastSizePrecision = 64;
+    {PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.lastsizeprecision_), _Internal::kHasBitsOffset + 49, 0,
+    (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }}, {{
     {::_pbi::TcParser::GetTable<::protobuf::IneligibilityReason>()},
     {::_pbi::TcParser::GetMapAuxInfo<
@@ -1167,7 +1192,7 @@ const ::_pbi::TcParseTable<5, 62, 2, 738, 9> ContractDetails::_table_ = {
         1, 0, 0, 9,
         9)},
   }}, {{
-    "\30\12\7\12\16\0\0\10\15\10\10\13\12\14\13\6\0\11\0\13\14\15\22\11\7\15\26\10\12\10\15\14\30\21\0\0\0\20\32\35\21\26\37\15\5\11\7\10\0\12\0\0\0\12\16\16\0\11\0\16\31\31\13\0"
+    "\30\12\7\12\16\0\0\10\15\10\10\13\12\14\13\6\0\11\0\13\14\15\22\11\7\15\26\10\12\10\15\14\30\21\0\0\0\20\32\35\21\26\37\15\5\11\7\10\0\12\0\0\0\12\16\16\0\11\0\16\31\31\13\22\21\0\0\0\0\0\0\0"
     "protobuf.ContractDetails"
     "marketName"
     "minTick"
@@ -1218,6 +1243,8 @@ const ::_pbi::TcParseTable<5, 62, 2, 738, 9> ContractDetails::_table_ = {
     "eventContractDescription1"
     "eventContractDescription2"
     "minAlgoSize"
+    "lastPricePrecision"
+    "lastSizePrecision"
   }},
 };
 
@@ -1388,15 +1415,23 @@ PROTOBUF_NOINLINE void ContractDetails::Clear() {
       _impl_.minalgosize_.ClearNonDefaultToEmpty();
     }
   }
-  if (cached_has_bits & 0x00ff0000u) {
-    ::memset(&_impl_.pricemagnifier_, 0, static_cast<::size_t>(
-        reinterpret_cast<char*>(&_impl_.convertible_) -
-        reinterpret_cast<char*>(&_impl_.pricemagnifier_)) + sizeof(_impl_.convertible_));
+  if (cached_has_bits & 0x00030000u) {
+    if (cached_has_bits & 0x00010000u) {
+      _impl_.lastpriceprecision_.ClearNonDefaultToEmpty();
+    }
+    if (cached_has_bits & 0x00020000u) {
+      _impl_.lastsizeprecision_.ClearNonDefaultToEmpty();
+    }
   }
-  if (cached_has_bits & 0x0f000000u) {
-    ::memset(&_impl_.coupon_, 0, static_cast<::size_t>(
+  if (cached_has_bits & 0x00fc0000u) {
+    ::memset(&_impl_.pricemagnifier_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.fundclosedfornewinvestors_) -
+        reinterpret_cast<char*>(&_impl_.pricemagnifier_)) + sizeof(_impl_.fundclosedfornewinvestors_));
+  }
+  if (cached_has_bits & 0x3f000000u) {
+    ::memset(&_impl_.fundclosedfornewmoney_, 0, static_cast<::size_t>(
         reinterpret_cast<char*>(&_impl_.nextoptionpartial_) -
-        reinterpret_cast<char*>(&_impl_.coupon_)) + sizeof(_impl_.nextoptionpartial_));
+        reinterpret_cast<char*>(&_impl_.fundclosedfornewmoney_)) + sizeof(_impl_.nextoptionpartial_));
   }
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
@@ -1452,14 +1487,14 @@ PROTOBUF_NOINLINE void ContractDetails::Clear() {
 
           cached_has_bits = this_._impl_._has_bits_[1];
           // optional int32 priceMagnifier = 5;
-          if (cached_has_bits & 0x00010000u) {
+          if (cached_has_bits & 0x00040000u) {
             target = ::google::protobuf::internal::WireFormatLite::
                 WriteInt32ToArrayWithField<5>(
                     stream, this_._internal_pricemagnifier(), target);
           }
 
           // optional int32 underConId = 6;
-          if (cached_has_bits & 0x00020000u) {
+          if (cached_has_bits & 0x00080000u) {
             target = ::google::protobuf::internal::WireFormatLite::
                 WriteInt32ToArrayWithField<6>(
                     stream, this_._internal_underconid(), target);
@@ -1540,7 +1575,7 @@ PROTOBUF_NOINLINE void ContractDetails::Clear() {
 
           cached_has_bits = this_._impl_._has_bits_[1];
           // optional double evMultiplier = 16;
-          if (cached_has_bits & 0x00040000u) {
+          if (cached_has_bits & 0x00100000u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteDoubleToArray(
                 16, this_._internal_evmultiplier(), target);
@@ -1580,7 +1615,7 @@ PROTOBUF_NOINLINE void ContractDetails::Clear() {
           }
 
           // optional int32 aggGroup = 18;
-          if (cached_has_bits & 0x00080000u) {
+          if (cached_has_bits & 0x00200000u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteInt32ToArray(
                 18, this_._internal_agggroup(), target);
@@ -1709,21 +1744,21 @@ PROTOBUF_NOINLINE void ContractDetails::Clear() {
 
           cached_has_bits = this_._impl_._has_bits_[1];
           // optional bool fundClosed = 34;
-          if (cached_has_bits & 0x00100000u) {
+          if (cached_has_bits & 0x00400000u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteBoolToArray(
                 34, this_._internal_fundclosed(), target);
           }
 
           // optional bool fundClosedForNewInvestors = 35;
-          if (cached_has_bits & 0x00200000u) {
+          if (cached_has_bits & 0x00800000u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteBoolToArray(
                 35, this_._internal_fundclosedfornewinvestors(), target);
           }
 
           // optional bool fundClosedForNewMoney = 36;
-          if (cached_has_bits & 0x00400000u) {
+          if (cached_has_bits & 0x01000000u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteBoolToArray(
                 36, this_._internal_fundclosedfornewmoney(), target);
@@ -1820,7 +1855,7 @@ PROTOBUF_NOINLINE void ContractDetails::Clear() {
           }
 
           // optional double coupon = 48;
-          if (cached_has_bits & 0x01000000u) {
+          if (cached_has_bits & 0x04000000u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteDoubleToArray(
                 48, this_._internal_coupon(), target);
@@ -1835,21 +1870,21 @@ PROTOBUF_NOINLINE void ContractDetails::Clear() {
           }
 
           // optional bool convertible = 50;
-          if (cached_has_bits & 0x00800000u) {
+          if (cached_has_bits & 0x02000000u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteBoolToArray(
                 50, this_._internal_convertible(), target);
           }
 
           // optional bool callable = 51;
-          if (cached_has_bits & 0x02000000u) {
+          if (cached_has_bits & 0x08000000u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteBoolToArray(
                 51, this_._internal_callable(), target);
           }
 
           // optional bool puttable = 52;
-          if (cached_has_bits & 0x04000000u) {
+          if (cached_has_bits & 0x10000000u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteBoolToArray(
                 52, this_._internal_puttable(), target);
@@ -1880,7 +1915,7 @@ PROTOBUF_NOINLINE void ContractDetails::Clear() {
           }
 
           // optional bool nextOptionPartial = 56;
-          if (cached_has_bits & 0x08000000u) {
+          if (cached_has_bits & 0x20000000u) {
             target = stream->EnsureSpace(target);
             target = ::_pbi::WireFormatLite::WriteBoolToArray(
                 56, this_._internal_nextoptionpartial(), target);
@@ -1935,6 +1970,22 @@ PROTOBUF_NOINLINE void ContractDetails::Clear() {
             ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
                 _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "protobuf.ContractDetails.minAlgoSize");
             target = stream->WriteStringMaybeAliased(62, _s, target);
+          }
+
+          // optional string lastPricePrecision = 63;
+          if (cached_has_bits & 0x00010000u) {
+            const std::string& _s = this_._internal_lastpriceprecision();
+            ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+                _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "protobuf.ContractDetails.lastPricePrecision");
+            target = stream->WriteStringMaybeAliased(63, _s, target);
+          }
+
+          // optional string lastSizePrecision = 64;
+          if (cached_has_bits & 0x00020000u) {
+            const std::string& _s = this_._internal_lastsizeprecision();
+            ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+                _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "protobuf.ContractDetails.lastSizePrecision");
+            target = stream->WriteStringMaybeAliased(64, _s, target);
           }
 
           if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
@@ -2235,57 +2286,67 @@ PROTOBUF_NOINLINE void ContractDetails::Clear() {
             }
           }
           if (cached_has_bits & 0x00ff0000u) {
-            // optional int32 priceMagnifier = 5;
+            // optional string lastPricePrecision = 63;
             if (cached_has_bits & 0x00010000u) {
+              total_size += 2 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                              this_._internal_lastpriceprecision());
+            }
+            // optional string lastSizePrecision = 64;
+            if (cached_has_bits & 0x00020000u) {
+              total_size += 2 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                              this_._internal_lastsizeprecision());
+            }
+            // optional int32 priceMagnifier = 5;
+            if (cached_has_bits & 0x00040000u) {
               total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
                   this_._internal_pricemagnifier());
             }
             // optional int32 underConId = 6;
-            if (cached_has_bits & 0x00020000u) {
+            if (cached_has_bits & 0x00080000u) {
               total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
                   this_._internal_underconid());
             }
             // optional double evMultiplier = 16;
-            if (cached_has_bits & 0x00040000u) {
+            if (cached_has_bits & 0x00100000u) {
               total_size += 10;
             }
             // optional int32 aggGroup = 18;
-            if (cached_has_bits & 0x00080000u) {
+            if (cached_has_bits & 0x00200000u) {
               total_size += 2 + ::_pbi::WireFormatLite::Int32Size(
                                               this_._internal_agggroup());
             }
             // optional bool fundClosed = 34;
-            if (cached_has_bits & 0x00100000u) {
-              total_size += 3;
-            }
-            // optional bool fundClosedForNewInvestors = 35;
-            if (cached_has_bits & 0x00200000u) {
-              total_size += 3;
-            }
-            // optional bool fundClosedForNewMoney = 36;
             if (cached_has_bits & 0x00400000u) {
               total_size += 3;
             }
-            // optional bool convertible = 50;
+            // optional bool fundClosedForNewInvestors = 35;
             if (cached_has_bits & 0x00800000u) {
               total_size += 3;
             }
           }
-          if (cached_has_bits & 0x0f000000u) {
-            // optional double coupon = 48;
+          if (cached_has_bits & 0x3f000000u) {
+            // optional bool fundClosedForNewMoney = 36;
             if (cached_has_bits & 0x01000000u) {
-              total_size += 10;
+              total_size += 3;
             }
-            // optional bool callable = 51;
+            // optional bool convertible = 50;
             if (cached_has_bits & 0x02000000u) {
               total_size += 3;
             }
-            // optional bool puttable = 52;
+            // optional double coupon = 48;
             if (cached_has_bits & 0x04000000u) {
+              total_size += 10;
+            }
+            // optional bool callable = 51;
+            if (cached_has_bits & 0x08000000u) {
+              total_size += 3;
+            }
+            // optional bool puttable = 52;
+            if (cached_has_bits & 0x10000000u) {
               total_size += 3;
             }
             // optional bool nextOptionPartial = 56;
-            if (cached_has_bits & 0x08000000u) {
+            if (cached_has_bits & 0x20000000u) {
               total_size += 3;
             }
           }
@@ -2464,41 +2525,47 @@ void ContractDetails::MergeImpl(::google::protobuf::MessageLite& to_msg, const :
   }
   if (cached_has_bits & 0x00ff0000u) {
     if (cached_has_bits & 0x00010000u) {
-      _this->_impl_.pricemagnifier_ = from._impl_.pricemagnifier_;
+      _this->_internal_set_lastpriceprecision(from._internal_lastpriceprecision());
     }
     if (cached_has_bits & 0x00020000u) {
-      _this->_impl_.underconid_ = from._impl_.underconid_;
+      _this->_internal_set_lastsizeprecision(from._internal_lastsizeprecision());
     }
     if (cached_has_bits & 0x00040000u) {
-      _this->_impl_.evmultiplier_ = from._impl_.evmultiplier_;
+      _this->_impl_.pricemagnifier_ = from._impl_.pricemagnifier_;
     }
     if (cached_has_bits & 0x00080000u) {
-      _this->_impl_.agggroup_ = from._impl_.agggroup_;
+      _this->_impl_.underconid_ = from._impl_.underconid_;
     }
     if (cached_has_bits & 0x00100000u) {
-      _this->_impl_.fundclosed_ = from._impl_.fundclosed_;
+      _this->_impl_.evmultiplier_ = from._impl_.evmultiplier_;
     }
     if (cached_has_bits & 0x00200000u) {
-      _this->_impl_.fundclosedfornewinvestors_ = from._impl_.fundclosedfornewinvestors_;
+      _this->_impl_.agggroup_ = from._impl_.agggroup_;
     }
     if (cached_has_bits & 0x00400000u) {
-      _this->_impl_.fundclosedfornewmoney_ = from._impl_.fundclosedfornewmoney_;
+      _this->_impl_.fundclosed_ = from._impl_.fundclosed_;
     }
     if (cached_has_bits & 0x00800000u) {
-      _this->_impl_.convertible_ = from._impl_.convertible_;
+      _this->_impl_.fundclosedfornewinvestors_ = from._impl_.fundclosedfornewinvestors_;
     }
   }
-  if (cached_has_bits & 0x0f000000u) {
+  if (cached_has_bits & 0x3f000000u) {
     if (cached_has_bits & 0x01000000u) {
-      _this->_impl_.coupon_ = from._impl_.coupon_;
+      _this->_impl_.fundclosedfornewmoney_ = from._impl_.fundclosedfornewmoney_;
     }
     if (cached_has_bits & 0x02000000u) {
-      _this->_impl_.callable_ = from._impl_.callable_;
+      _this->_impl_.convertible_ = from._impl_.convertible_;
     }
     if (cached_has_bits & 0x04000000u) {
-      _this->_impl_.puttable_ = from._impl_.puttable_;
+      _this->_impl_.coupon_ = from._impl_.coupon_;
     }
     if (cached_has_bits & 0x08000000u) {
+      _this->_impl_.callable_ = from._impl_.callable_;
+    }
+    if (cached_has_bits & 0x10000000u) {
+      _this->_impl_.puttable_ = from._impl_.puttable_;
+    }
+    if (cached_has_bits & 0x20000000u) {
       _this->_impl_.nextoptionpartial_ = from._impl_.nextoptionpartial_;
     }
   }
@@ -2571,6 +2638,8 @@ void ContractDetails::InternalSwap(ContractDetails* PROTOBUF_RESTRICT other) {
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.eventcontractdescription1_, &other->_impl_.eventcontractdescription1_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.eventcontractdescription2_, &other->_impl_.eventcontractdescription2_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.minalgosize_, &other->_impl_.minalgosize_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.lastpriceprecision_, &other->_impl_.lastpriceprecision_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.lastsizeprecision_, &other->_impl_.lastsizeprecision_, arena);
   ::google::protobuf::internal::memswap<
       PROTOBUF_FIELD_OFFSET(ContractDetails, _impl_.nextoptionpartial_)
       + sizeof(ContractDetails::_impl_.nextoptionpartial_)

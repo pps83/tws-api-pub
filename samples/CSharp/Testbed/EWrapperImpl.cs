@@ -406,6 +406,8 @@ namespace Samples
             Console.WriteLine("\tSizeIncrement: " + Util.DecimalMaxString(contractDetails.SizeIncrement));
             Console.WriteLine("\tSuggestedSizeIncrement: " + Util.DecimalMaxString(contractDetails.SuggestedSizeIncrement));
             Console.WriteLine("\tMinAlgoSize: " + Util.DecimalMaxString(contractDetails.MinAlgoSize));
+            Console.WriteLine("\tLastPricePrecision: " + Util.DecimalMaxString(contractDetails.LastPricePrecision));
+            Console.WriteLine("\tLastSizePrecision: " + Util.DecimalMaxString(contractDetails.LastSizePrecision));
             Console.WriteLine("\tEventContract1: " + contractDetails.EventContract1);
             Console.WriteLine("\tEventContractDescription1: " + contractDetails.EventContractDescription1);
             Console.WriteLine("\tEventContractDescription2: " + contractDetails.EventContractDescription2);
@@ -822,12 +824,7 @@ namespace Samples
         //! [smartcomponents]
 
         //! [tickReqParams]
-        public void tickReqParams(int tickerId, double minTick, string bboExchange, int snapshotPermissions)
-        {
-            Console.WriteLine("id={0} minTick = {1} bboExchange = {2} snapshotPermissions = {3}", tickerId, Util.DoubleMaxString(minTick), bboExchange, Util.IntMaxString(snapshotPermissions));
-
-            BboExchange = bboExchange;
-        }
+        public void tickReqParams(int tickerId, double minTick, string bboExchange, int snapshotPermissions) { }
         //! [tickReqParams]
 
         //! [newsProviders]
@@ -1091,7 +1088,21 @@ namespace Samples
         public virtual void updateMarketDepthProtoBuf(IBApi.protobuf.MarketDepth marketDepthProto) { }
         public virtual void updateMarketDepthL2ProtoBuf(IBApi.protobuf.MarketDepthL2 marketDepthL2Proto) { }
         public virtual void marketDataTypeProtoBuf(IBApi.protobuf.MarketDataType marketDataTypeProto) { }
-        public virtual void tickReqParamsProtoBuf(IBApi.protobuf.TickReqParams tickReqParamsProto) { }
+        public virtual void tickReqParamsProtoBuf(IBApi.protobuf.TickReqParams tickReqParamsProto) {
+            StringBuilder sb = new StringBuilder();
+            sb.Append("Tick Req Params. ");
+            if (tickReqParamsProto.HasReqId) sb.Append("Ticker Id: ").Append(tickReqParamsProto.ReqId).Append(", ");
+            if (tickReqParamsProto.HasMinTick) sb.Append("MinTick: ").Append(tickReqParamsProto.MinTick).Append(", ");
+            if (tickReqParamsProto.HasBboExchange)
+            {
+                sb.Append("BboExchange: ").Append(tickReqParamsProto.BboExchange).Append(", ");
+                BboExchange = tickReqParamsProto.BboExchange;
+            }
+            if (tickReqParamsProto.HasSnapshotPermissions) sb.Append("SnapshotPermissions: ").Append(tickReqParamsProto.SnapshotPermissions).Append(", ");
+            if (tickReqParamsProto.HasLastPricePrecision) sb.Append("LastPricePrecision: ").Append(tickReqParamsProto.LastPricePrecision).Append(", ");
+            if (tickReqParamsProto.HasLastSizePrecision) sb.Append("LastSizePrecision: ").Append(tickReqParamsProto.LastSizePrecision);
+            Console.WriteLine(sb.ToString());
+        }
         public virtual void updateAccountValueProtoBuf(IBApi.protobuf.AccountValue accountValueProto) { }
         public virtual void updatePortfolioProtoBuf(IBApi.protobuf.PortfolioValue portfolioValueProto) { }
         public virtual void updateAccountTimeProtoBuf(IBApi.protobuf.AccountUpdateTime accountUpdateTimeProto) { }

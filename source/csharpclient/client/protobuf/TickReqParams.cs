@@ -24,17 +24,19 @@ namespace IBApi.protobuf {
     static TickReqParamsReflection() {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
-            "ChNUaWNrUmVxUGFyYW1zLnByb3RvEghwcm90b2J1ZiKzAQoNVGlja1JlcVBh",
+            "ChNUaWNrUmVxUGFyYW1zLnByb3RvEghwcm90b2J1ZiKhAgoNVGlja1JlcVBh",
             "cmFtcxISCgVyZXFJZBgBIAEoBUgAiAEBEhQKB21pblRpY2sYAiABKAlIAYgB",
             "ARIYCgtiYm9FeGNoYW5nZRgDIAEoCUgCiAEBEiAKE3NuYXBzaG90UGVybWlz",
-            "c2lvbnMYBCABKAVIA4gBAUIICgZfcmVxSWRCCgoIX21pblRpY2tCDgoMX2Ji",
-            "b0V4Y2hhbmdlQhYKFF9zbmFwc2hvdFBlcm1pc3Npb25zQj0KFmNvbS5pYi5j",
-            "bGllbnQucHJvdG9idWZCElRpY2tSZXFQYXJhbXNQcm90b6oCDklCQXBpLnBy",
-            "b3RvYnVmYgZwcm90bzM="));
+            "c2lvbnMYBCABKAVIA4gBARIfChJsYXN0UHJpY2VQcmVjaXNpb24YBSABKAlI",
+            "BIgBARIeChFsYXN0U2l6ZVByZWNpc2lvbhgGIAEoCUgFiAEBQggKBl9yZXFJ",
+            "ZEIKCghfbWluVGlja0IOCgxfYmJvRXhjaGFuZ2VCFgoUX3NuYXBzaG90UGVy",
+            "bWlzc2lvbnNCFQoTX2xhc3RQcmljZVByZWNpc2lvbkIUChJfbGFzdFNpemVQ",
+            "cmVjaXNpb25CPQoWY29tLmliLmNsaWVudC5wcm90b2J1ZkISVGlja1JlcVBh",
+            "cmFtc1Byb3RvqgIOSUJBcGkucHJvdG9idWZiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::IBApi.protobuf.TickReqParams), global::IBApi.protobuf.TickReqParams.Parser, new[]{ "ReqId", "MinTick", "BboExchange", "SnapshotPermissions" }, new[]{ "ReqId", "MinTick", "BboExchange", "SnapshotPermissions" }, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::IBApi.protobuf.TickReqParams), global::IBApi.protobuf.TickReqParams.Parser, new[]{ "ReqId", "MinTick", "BboExchange", "SnapshotPermissions", "LastPricePrecision", "LastSizePrecision" }, new[]{ "ReqId", "MinTick", "BboExchange", "SnapshotPermissions", "LastPricePrecision", "LastSizePrecision" }, null, null, null)
           }));
     }
     #endregion
@@ -82,6 +84,8 @@ namespace IBApi.protobuf {
       minTick_ = other.minTick_;
       bboExchange_ = other.bboExchange_;
       snapshotPermissions_ = other.snapshotPermissions_;
+      lastPricePrecision_ = other.lastPricePrecision_;
+      lastSizePrecision_ = other.lastSizePrecision_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -197,6 +201,58 @@ namespace IBApi.protobuf {
       _hasBits0 &= ~2;
     }
 
+    /// <summary>Field number for the "lastPricePrecision" field.</summary>
+    public const int LastPricePrecisionFieldNumber = 5;
+    private readonly static string LastPricePrecisionDefaultValue = "";
+
+    private string lastPricePrecision_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string LastPricePrecision {
+      get { return lastPricePrecision_ ?? LastPricePrecisionDefaultValue; }
+      set {
+        lastPricePrecision_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+    /// <summary>Gets whether the "lastPricePrecision" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasLastPricePrecision {
+      get { return lastPricePrecision_ != null; }
+    }
+    /// <summary>Clears the value of the "lastPricePrecision" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearLastPricePrecision() {
+      lastPricePrecision_ = null;
+    }
+
+    /// <summary>Field number for the "lastSizePrecision" field.</summary>
+    public const int LastSizePrecisionFieldNumber = 6;
+    private readonly static string LastSizePrecisionDefaultValue = "";
+
+    private string lastSizePrecision_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string LastSizePrecision {
+      get { return lastSizePrecision_ ?? LastSizePrecisionDefaultValue; }
+      set {
+        lastSizePrecision_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+    /// <summary>Gets whether the "lastSizePrecision" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasLastSizePrecision {
+      get { return lastSizePrecision_ != null; }
+    }
+    /// <summary>Clears the value of the "lastSizePrecision" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearLastSizePrecision() {
+      lastSizePrecision_ = null;
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -216,6 +272,8 @@ namespace IBApi.protobuf {
       if (MinTick != other.MinTick) return false;
       if (BboExchange != other.BboExchange) return false;
       if (SnapshotPermissions != other.SnapshotPermissions) return false;
+      if (LastPricePrecision != other.LastPricePrecision) return false;
+      if (LastSizePrecision != other.LastSizePrecision) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -227,6 +285,8 @@ namespace IBApi.protobuf {
       if (HasMinTick) hash ^= MinTick.GetHashCode();
       if (HasBboExchange) hash ^= BboExchange.GetHashCode();
       if (HasSnapshotPermissions) hash ^= SnapshotPermissions.GetHashCode();
+      if (HasLastPricePrecision) hash ^= LastPricePrecision.GetHashCode();
+      if (HasLastSizePrecision) hash ^= LastSizePrecision.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -261,6 +321,14 @@ namespace IBApi.protobuf {
         output.WriteRawTag(32);
         output.WriteInt32(SnapshotPermissions);
       }
+      if (HasLastPricePrecision) {
+        output.WriteRawTag(42);
+        output.WriteString(LastPricePrecision);
+      }
+      if (HasLastSizePrecision) {
+        output.WriteRawTag(50);
+        output.WriteString(LastSizePrecision);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -287,6 +355,14 @@ namespace IBApi.protobuf {
         output.WriteRawTag(32);
         output.WriteInt32(SnapshotPermissions);
       }
+      if (HasLastPricePrecision) {
+        output.WriteRawTag(42);
+        output.WriteString(LastPricePrecision);
+      }
+      if (HasLastSizePrecision) {
+        output.WriteRawTag(50);
+        output.WriteString(LastSizePrecision);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -308,6 +384,12 @@ namespace IBApi.protobuf {
       }
       if (HasSnapshotPermissions) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(SnapshotPermissions);
+      }
+      if (HasLastPricePrecision) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(LastPricePrecision);
+      }
+      if (HasLastSizePrecision) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(LastSizePrecision);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -332,6 +414,12 @@ namespace IBApi.protobuf {
       }
       if (other.HasSnapshotPermissions) {
         SnapshotPermissions = other.SnapshotPermissions;
+      }
+      if (other.HasLastPricePrecision) {
+        LastPricePrecision = other.LastPricePrecision;
+      }
+      if (other.HasLastSizePrecision) {
+        LastSizePrecision = other.LastSizePrecision;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -368,6 +456,14 @@ namespace IBApi.protobuf {
             SnapshotPermissions = input.ReadInt32();
             break;
           }
+          case 42: {
+            LastPricePrecision = input.ReadString();
+            break;
+          }
+          case 50: {
+            LastSizePrecision = input.ReadString();
+            break;
+          }
         }
       }
     #endif
@@ -401,6 +497,14 @@ namespace IBApi.protobuf {
           }
           case 32: {
             SnapshotPermissions = input.ReadInt32();
+            break;
+          }
+          case 42: {
+            LastPricePrecision = input.ReadString();
+            break;
+          }
+          case 50: {
+            LastSizePrecision = input.ReadString();
             break;
           }
         }

@@ -323,7 +323,7 @@ Public Function ConvertLongStrToDateStr(ByVal longTimeStr As String) As String
     End If
 End Function
 
-Public Function GenerateContractIdentifier(contractInfo As TwsLib.IContract)
+Public Function GenerateContractIdentifier(contractInfo As TWSLib.IContract)
     Dim s As String
     s = IIf(contractInfo.Symbol <> "", "_" & contractInfo.Symbol, "")
     s = s & IIf(contractInfo.SecType <> "", "_" & contractInfo.SecType, "")
@@ -356,7 +356,7 @@ sheet.Cells(1, 200) = initialRowId
 End Sub
 
 ' parse combo legs string and fill combolegs list
-Public Sub ParseComboLegsIntoStruct(ByVal tempStr As String, ByRef cmbStruct As TwsLib.IComboLegList, ByRef orderCmbStruct As TwsLib.IOrderComboLegList)
+Public Sub ParseComboLegsIntoStruct(ByVal tempStr As String, ByRef cmbStruct As TWSLib.IComboLegList, ByRef orderCmbStruct As TWSLib.IOrderComboLegList)
     On Error GoTo ComboLegsParserError
     
     Dim numLegs As Long
@@ -366,8 +366,8 @@ Public Sub ParseComboLegsIntoStruct(ByVal tempStr As String, ByRef cmbStruct As 
     numLegs = Val(Left(tempStr, 1))
     tempStr = Right(tempStr, Len(tempStr) - InStr(tempStr, STR_UNDERSCORE))
     
-    Dim comboLeg As TwsLib.IComboLeg
-    Dim orderComboLeg As TwsLib.IOrderComboLeg
+    Dim comboLeg As TWSLib.IComboLeg
+    Dim orderComboLeg As TWSLib.IOrderComboLeg
     
     ' fill combo legs structure
     For i = 1 To numLegs
@@ -419,12 +419,12 @@ ComboLegsParserError:
 End Sub
 
 ' parse smart combo routing params
-Public Sub ParseSmartComboRoutingParamsIntoStruct(ByVal tempStr As String, ByRef paramsList As TwsLib.ITagValueList)
+Public Sub ParseSmartComboRoutingParamsIntoStruct(ByVal tempStr As String, ByRef paramsList As TWSLib.ITagValueList)
     On Error GoTo SmartComboRoutingParamsParserError
     
     Dim numParams As Long
     Dim i As Long
-    Dim param As TwsLib.ITagValue
+    Dim param As TWSLib.ITagValue
     
     numParams = Val(Left(tempStr, InStr(tempStr, STR_SEMICOLON) - 1))
     tempStr = Right(tempStr, Len(tempStr) - InStr(tempStr, STR_SEMICOLON))
@@ -451,7 +451,7 @@ SmartComboRoutingParamsParserError:
 End Sub
 
 ' parse deltaNeutralContract string into struct
-Public Sub ParseDeltaNeutralContractIntoStruct(ByVal tempStr As String, ByRef deltaNeutralContractStruct As TwsLib.IDeltaNeutralContract)
+Public Sub ParseDeltaNeutralContractIntoStruct(ByVal tempStr As String, ByRef deltaNeutralContractStruct As TWSLib.IDeltaNeutralContract)
     On Error GoTo DeltaNeutralContractParserError
     
     tempStr = Right(tempStr, Len(tempStr) - InStr(tempStr, STR_UNDERSCORE))
@@ -499,7 +499,7 @@ Public Function DblMaxStr(dblVal As Double) As String
     End If
 End Function
 
-Public Sub FillContractObject(lContractInfo As TwsLib.IContract, contractTable As Range, id As Long)
+Public Sub FillContractObject(lContractInfo As TWSLib.IContract, contractTable As Range, id As Long)
     With lContractInfo
         .Symbol = UCase(contractTable(id, Col_SYMBOL).value)
         .SecType = UCase(contractTable(id, Col_SECTYPE).value)
@@ -515,7 +515,7 @@ Public Sub FillContractObject(lContractInfo As TwsLib.IContract, contractTable A
     End With
 End Sub
 
-Public Function comboLegsToStr(contract As TwsLib.IContract) As String
+Public Function comboLegsToStr(contract As TWSLib.IContract) As String
     Dim tempStr
     Dim i
     tempStr = ""
@@ -534,7 +534,7 @@ Public Function comboLegsToStr(contract As TwsLib.IContract) As String
     comboLegsToStr = tempStr
 End Function
 
-Public Function deltaNeutralToStr(contract As TwsLib.IContract) As String
+Public Function deltaNeutralToStr(contract As TWSLib.IContract) As String
     Dim tempStr
     tempStr = ""
     With contract
