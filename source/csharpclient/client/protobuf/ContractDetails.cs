@@ -25,7 +25,7 @@ namespace IBApi.protobuf {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
             "ChVDb250cmFjdERldGFpbHMucHJvdG8SCHByb3RvYnVmGhlJbmVsaWdpYmls",
-            "aXR5UmVhc29uLnByb3RvIpwXCg9Db250cmFjdERldGFpbHMSFwoKbWFya2V0",
+            "aXR5UmVhc29uLnByb3RvIooYCg9Db250cmFjdERldGFpbHMSFwoKbWFya2V0",
             "TmFtZRgBIAEoCUgAiAEBEhQKB21pblRpY2sYAiABKAlIAYgBARIXCgpvcmRl",
             "clR5cGVzGAMgASgJSAKIAQESGwoOdmFsaWRFeGNoYW5nZXMYBCABKAlIA4gB",
             "ARIbCg5wcmljZU1hZ25pZmllchgFIAEoBUgEiAEBEhcKCnVuZGVyQ29uSWQY",
@@ -66,38 +66,40 @@ namespace IBApi.protobuf {
             "ZWFzb24SGwoOZXZlbnRDb250cmFjdDEYOyABKAlIOIgBARImChlldmVudENv",
             "bnRyYWN0RGVzY3JpcHRpb24xGDwgASgJSDmIAQESJgoZZXZlbnRDb250cmFj",
             "dERlc2NyaXB0aW9uMhg9IAEoCUg6iAEBEhgKC21pbkFsZ29TaXplGD4gASgJ",
-            "SDuIAQEaMAoOU2VjSWRMaXN0RW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVl",
-            "GAIgASgJOgI4AUINCgtfbWFya2V0TmFtZUIKCghfbWluVGlja0INCgtfb3Jk",
-            "ZXJUeXBlc0IRCg9fdmFsaWRFeGNoYW5nZXNCEQoPX3ByaWNlTWFnbmlmaWVy",
-            "Qg0KC191bmRlckNvbklkQgsKCV9sb25nTmFtZUIQCg5fY29udHJhY3RNb250",
-            "aEILCglfaW5kdXN0cnlCCwoJX2NhdGVnb3J5Qg4KDF9zdWJjYXRlZ29yeUIN",
-            "CgtfdGltZVpvbmVJZEIPCg1fdHJhZGluZ0hvdXJzQg4KDF9saXF1aWRIb3Vy",
-            "c0IJCgdfZXZSdWxlQg8KDV9ldk11bHRpcGxpZXJCCwoJX2FnZ0dyb3VwQg4K",
-            "DF91bmRlclN5bWJvbEIPCg1fdW5kZXJTZWNUeXBlQhAKDl9tYXJrZXRSdWxl",
-            "SWRzQhUKE19yZWFsRXhwaXJhdGlvbkRhdGVCDAoKX3N0b2NrVHlwZUIKCghf",
-            "bWluU2l6ZUIQCg5fc2l6ZUluY3JlbWVudEIZChdfc3VnZ2VzdGVkU2l6ZUlu",
-            "Y3JlbWVudEILCglfZnVuZE5hbWVCDQoLX2Z1bmRGYW1pbHlCCwoJX2Z1bmRU",
-            "eXBlQhAKDl9mdW5kRnJvbnRMb2FkQg8KDV9mdW5kQmFja0xvYWRCGwoZX2Z1",
-            "bmRCYWNrTG9hZFRpbWVJbnRlcnZhbEIUChJfZnVuZE1hbmFnZW1lbnRGZWVC",
-            "DQoLX2Z1bmRDbG9zZWRCHAoaX2Z1bmRDbG9zZWRGb3JOZXdJbnZlc3RvcnNC",
-            "GAoWX2Z1bmRDbG9zZWRGb3JOZXdNb25leUITChFfZnVuZE5vdGlmeUFtb3Vu",
-            "dEIdChtfZnVuZE1pbmltdW1Jbml0aWFsUHVyY2hhc2VCIAoeX2Z1bmRNaW5p",
-            "bXVtU3Vic2VxdWVudFB1cmNoYXNlQhQKEl9mdW5kQmx1ZVNreVN0YXRlc0IZ",
-            "ChdfZnVuZEJsdWVTa3lUZXJyaXRvcmllc0IiCiBfZnVuZERpc3RyaWJ1dGlv",
-            "blBvbGljeUluZGljYXRvckIQCg5fZnVuZEFzc2V0VHlwZUIICgZfY3VzaXBC",
-            "DAoKX2lzc3VlRGF0ZUIKCghfcmF0aW5nc0ILCglfYm9uZFR5cGVCCQoHX2Nv",
-            "dXBvbkINCgtfY291cG9uVHlwZUIOCgxfY29udmVydGlibGVCCwoJX2NhbGxh",
-            "YmxlQgsKCV9wdXR0YWJsZUINCgtfZGVzY0FwcGVuZEIRCg9fbmV4dE9wdGlv",
-            "bkRhdGVCEQoPX25leHRPcHRpb25UeXBlQhQKEl9uZXh0T3B0aW9uUGFydGlh",
-            "bEIMCgpfYm9uZE5vdGVzQhEKD19ldmVudENvbnRyYWN0MUIcChpfZXZlbnRD",
-            "b250cmFjdERlc2NyaXB0aW9uMUIcChpfZXZlbnRDb250cmFjdERlc2NyaXB0",
-            "aW9uMkIOCgxfbWluQWxnb1NpemVCPwoWY29tLmliLmNsaWVudC5wcm90b2J1",
-            "ZkIUQ29udHJhY3REZXRhaWxzUHJvdG+qAg5JQkFwaS5wcm90b2J1ZmIGcHJv",
-            "dG8z"));
+            "SDuIAQESHwoSbGFzdFByaWNlUHJlY2lzaW9uGD8gASgJSDyIAQESHgoRbGFz",
+            "dFNpemVQcmVjaXNpb24YQCABKAlIPYgBARowCg5TZWNJZExpc3RFbnRyeRIL",
+            "CgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQg0KC19tYXJrZXROYW1l",
+            "QgoKCF9taW5UaWNrQg0KC19vcmRlclR5cGVzQhEKD192YWxpZEV4Y2hhbmdl",
+            "c0IRCg9fcHJpY2VNYWduaWZpZXJCDQoLX3VuZGVyQ29uSWRCCwoJX2xvbmdO",
+            "YW1lQhAKDl9jb250cmFjdE1vbnRoQgsKCV9pbmR1c3RyeUILCglfY2F0ZWdv",
+            "cnlCDgoMX3N1YmNhdGVnb3J5Qg0KC190aW1lWm9uZUlkQg8KDV90cmFkaW5n",
+            "SG91cnNCDgoMX2xpcXVpZEhvdXJzQgkKB19ldlJ1bGVCDwoNX2V2TXVsdGlw",
+            "bGllckILCglfYWdnR3JvdXBCDgoMX3VuZGVyU3ltYm9sQg8KDV91bmRlclNl",
+            "Y1R5cGVCEAoOX21hcmtldFJ1bGVJZHNCFQoTX3JlYWxFeHBpcmF0aW9uRGF0",
+            "ZUIMCgpfc3RvY2tUeXBlQgoKCF9taW5TaXplQhAKDl9zaXplSW5jcmVtZW50",
+            "QhkKF19zdWdnZXN0ZWRTaXplSW5jcmVtZW50QgsKCV9mdW5kTmFtZUINCgtf",
+            "ZnVuZEZhbWlseUILCglfZnVuZFR5cGVCEAoOX2Z1bmRGcm9udExvYWRCDwoN",
+            "X2Z1bmRCYWNrTG9hZEIbChlfZnVuZEJhY2tMb2FkVGltZUludGVydmFsQhQK",
+            "El9mdW5kTWFuYWdlbWVudEZlZUINCgtfZnVuZENsb3NlZEIcChpfZnVuZENs",
+            "b3NlZEZvck5ld0ludmVzdG9yc0IYChZfZnVuZENsb3NlZEZvck5ld01vbmV5",
+            "QhMKEV9mdW5kTm90aWZ5QW1vdW50Qh0KG19mdW5kTWluaW11bUluaXRpYWxQ",
+            "dXJjaGFzZUIgCh5fZnVuZE1pbmltdW1TdWJzZXF1ZW50UHVyY2hhc2VCFAoS",
+            "X2Z1bmRCbHVlU2t5U3RhdGVzQhkKF19mdW5kQmx1ZVNreVRlcnJpdG9yaWVz",
+            "QiIKIF9mdW5kRGlzdHJpYnV0aW9uUG9saWN5SW5kaWNhdG9yQhAKDl9mdW5k",
+            "QXNzZXRUeXBlQggKBl9jdXNpcEIMCgpfaXNzdWVEYXRlQgoKCF9yYXRpbmdz",
+            "QgsKCV9ib25kVHlwZUIJCgdfY291cG9uQg0KC19jb3Vwb25UeXBlQg4KDF9j",
+            "b252ZXJ0aWJsZUILCglfY2FsbGFibGVCCwoJX3B1dHRhYmxlQg0KC19kZXNj",
+            "QXBwZW5kQhEKD19uZXh0T3B0aW9uRGF0ZUIRCg9fbmV4dE9wdGlvblR5cGVC",
+            "FAoSX25leHRPcHRpb25QYXJ0aWFsQgwKCl9ib25kTm90ZXNCEQoPX2V2ZW50",
+            "Q29udHJhY3QxQhwKGl9ldmVudENvbnRyYWN0RGVzY3JpcHRpb24xQhwKGl9l",
+            "dmVudENvbnRyYWN0RGVzY3JpcHRpb24yQg4KDF9taW5BbGdvU2l6ZUIVChNf",
+            "bGFzdFByaWNlUHJlY2lzaW9uQhQKEl9sYXN0U2l6ZVByZWNpc2lvbkI/ChZj",
+            "b20uaWIuY2xpZW50LnByb3RvYnVmQhRDb250cmFjdERldGFpbHNQcm90b6oC",
+            "DklCQXBpLnByb3RvYnVmYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::IBApi.protobuf.IneligibilityReasonReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::IBApi.protobuf.ContractDetails), global::IBApi.protobuf.ContractDetails.Parser, new[]{ "MarketName", "MinTick", "OrderTypes", "ValidExchanges", "PriceMagnifier", "UnderConId", "LongName", "ContractMonth", "Industry", "Category", "Subcategory", "TimeZoneId", "TradingHours", "LiquidHours", "EvRule", "EvMultiplier", "SecIdList", "AggGroup", "UnderSymbol", "UnderSecType", "MarketRuleIds", "RealExpirationDate", "StockType", "MinSize", "SizeIncrement", "SuggestedSizeIncrement", "FundName", "FundFamily", "FundType", "FundFrontLoad", "FundBackLoad", "FundBackLoadTimeInterval", "FundManagementFee", "FundClosed", "FundClosedForNewInvestors", "FundClosedForNewMoney", "FundNotifyAmount", "FundMinimumInitialPurchase", "FundMinimumSubsequentPurchase", "FundBlueSkyStates", "FundBlueSkyTerritories", "FundDistributionPolicyIndicator", "FundAssetType", "Cusip", "IssueDate", "Ratings", "BondType", "Coupon", "CouponType", "Convertible", "Callable", "Puttable", "DescAppend", "NextOptionDate", "NextOptionType", "NextOptionPartial", "BondNotes", "IneligibilityReasonList", "EventContract1", "EventContractDescription1", "EventContractDescription2", "MinAlgoSize" }, new[]{ "MarketName", "MinTick", "OrderTypes", "ValidExchanges", "PriceMagnifier", "UnderConId", "LongName", "ContractMonth", "Industry", "Category", "Subcategory", "TimeZoneId", "TradingHours", "LiquidHours", "EvRule", "EvMultiplier", "AggGroup", "UnderSymbol", "UnderSecType", "MarketRuleIds", "RealExpirationDate", "StockType", "MinSize", "SizeIncrement", "SuggestedSizeIncrement", "FundName", "FundFamily", "FundType", "FundFrontLoad", "FundBackLoad", "FundBackLoadTimeInterval", "FundManagementFee", "FundClosed", "FundClosedForNewInvestors", "FundClosedForNewMoney", "FundNotifyAmount", "FundMinimumInitialPurchase", "FundMinimumSubsequentPurchase", "FundBlueSkyStates", "FundBlueSkyTerritories", "FundDistributionPolicyIndicator", "FundAssetType", "Cusip", "IssueDate", "Ratings", "BondType", "Coupon", "CouponType", "Convertible", "Callable", "Puttable", "DescAppend", "NextOptionDate", "NextOptionType", "NextOptionPartial", "BondNotes", "EventContract1", "EventContractDescription1", "EventContractDescription2", "MinAlgoSize" }, null, null, new pbr::GeneratedClrTypeInfo[] { null, })
+            new pbr::GeneratedClrTypeInfo(typeof(global::IBApi.protobuf.ContractDetails), global::IBApi.protobuf.ContractDetails.Parser, new[]{ "MarketName", "MinTick", "OrderTypes", "ValidExchanges", "PriceMagnifier", "UnderConId", "LongName", "ContractMonth", "Industry", "Category", "Subcategory", "TimeZoneId", "TradingHours", "LiquidHours", "EvRule", "EvMultiplier", "SecIdList", "AggGroup", "UnderSymbol", "UnderSecType", "MarketRuleIds", "RealExpirationDate", "StockType", "MinSize", "SizeIncrement", "SuggestedSizeIncrement", "FundName", "FundFamily", "FundType", "FundFrontLoad", "FundBackLoad", "FundBackLoadTimeInterval", "FundManagementFee", "FundClosed", "FundClosedForNewInvestors", "FundClosedForNewMoney", "FundNotifyAmount", "FundMinimumInitialPurchase", "FundMinimumSubsequentPurchase", "FundBlueSkyStates", "FundBlueSkyTerritories", "FundDistributionPolicyIndicator", "FundAssetType", "Cusip", "IssueDate", "Ratings", "BondType", "Coupon", "CouponType", "Convertible", "Callable", "Puttable", "DescAppend", "NextOptionDate", "NextOptionType", "NextOptionPartial", "BondNotes", "IneligibilityReasonList", "EventContract1", "EventContractDescription1", "EventContractDescription2", "MinAlgoSize", "LastPricePrecision", "LastSizePrecision" }, new[]{ "MarketName", "MinTick", "OrderTypes", "ValidExchanges", "PriceMagnifier", "UnderConId", "LongName", "ContractMonth", "Industry", "Category", "Subcategory", "TimeZoneId", "TradingHours", "LiquidHours", "EvRule", "EvMultiplier", "AggGroup", "UnderSymbol", "UnderSecType", "MarketRuleIds", "RealExpirationDate", "StockType", "MinSize", "SizeIncrement", "SuggestedSizeIncrement", "FundName", "FundFamily", "FundType", "FundFrontLoad", "FundBackLoad", "FundBackLoadTimeInterval", "FundManagementFee", "FundClosed", "FundClosedForNewInvestors", "FundClosedForNewMoney", "FundNotifyAmount", "FundMinimumInitialPurchase", "FundMinimumSubsequentPurchase", "FundBlueSkyStates", "FundBlueSkyTerritories", "FundDistributionPolicyIndicator", "FundAssetType", "Cusip", "IssueDate", "Ratings", "BondType", "Coupon", "CouponType", "Convertible", "Callable", "Puttable", "DescAppend", "NextOptionDate", "NextOptionType", "NextOptionPartial", "BondNotes", "EventContract1", "EventContractDescription1", "EventContractDescription2", "MinAlgoSize", "LastPricePrecision", "LastSizePrecision" }, null, null, new pbr::GeneratedClrTypeInfo[] { null, })
           }));
     }
     #endregion
@@ -203,6 +205,8 @@ namespace IBApi.protobuf {
       eventContractDescription1_ = other.eventContractDescription1_;
       eventContractDescription2_ = other.eventContractDescription2_;
       minAlgoSize_ = other.minAlgoSize_;
+      lastPricePrecision_ = other.lastPricePrecision_;
+      lastSizePrecision_ = other.lastSizePrecision_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1815,6 +1819,58 @@ namespace IBApi.protobuf {
       minAlgoSize_ = null;
     }
 
+    /// <summary>Field number for the "lastPricePrecision" field.</summary>
+    public const int LastPricePrecisionFieldNumber = 63;
+    private readonly static string LastPricePrecisionDefaultValue = "";
+
+    private string lastPricePrecision_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string LastPricePrecision {
+      get { return lastPricePrecision_ ?? LastPricePrecisionDefaultValue; }
+      set {
+        lastPricePrecision_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+    /// <summary>Gets whether the "lastPricePrecision" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasLastPricePrecision {
+      get { return lastPricePrecision_ != null; }
+    }
+    /// <summary>Clears the value of the "lastPricePrecision" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearLastPricePrecision() {
+      lastPricePrecision_ = null;
+    }
+
+    /// <summary>Field number for the "lastSizePrecision" field.</summary>
+    public const int LastSizePrecisionFieldNumber = 64;
+    private readonly static string LastSizePrecisionDefaultValue = "";
+
+    private string lastSizePrecision_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string LastSizePrecision {
+      get { return lastSizePrecision_ ?? LastSizePrecisionDefaultValue; }
+      set {
+        lastSizePrecision_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+    /// <summary>Gets whether the "lastSizePrecision" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasLastSizePrecision {
+      get { return lastSizePrecision_ != null; }
+    }
+    /// <summary>Clears the value of the "lastSizePrecision" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearLastSizePrecision() {
+      lastSizePrecision_ = null;
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -1892,6 +1948,8 @@ namespace IBApi.protobuf {
       if (EventContractDescription1 != other.EventContractDescription1) return false;
       if (EventContractDescription2 != other.EventContractDescription2) return false;
       if (MinAlgoSize != other.MinAlgoSize) return false;
+      if (LastPricePrecision != other.LastPricePrecision) return false;
+      if (LastSizePrecision != other.LastSizePrecision) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1961,6 +2019,8 @@ namespace IBApi.protobuf {
       if (HasEventContractDescription1) hash ^= EventContractDescription1.GetHashCode();
       if (HasEventContractDescription2) hash ^= EventContractDescription2.GetHashCode();
       if (HasMinAlgoSize) hash ^= MinAlgoSize.GetHashCode();
+      if (HasLastPricePrecision) hash ^= LastPricePrecision.GetHashCode();
+      if (HasLastSizePrecision) hash ^= LastSizePrecision.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -2221,6 +2281,14 @@ namespace IBApi.protobuf {
         output.WriteRawTag(242, 3);
         output.WriteString(MinAlgoSize);
       }
+      if (HasLastPricePrecision) {
+        output.WriteRawTag(250, 3);
+        output.WriteString(LastPricePrecision);
+      }
+      if (HasLastSizePrecision) {
+        output.WriteRawTag(130, 4);
+        output.WriteString(LastSizePrecision);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -2473,6 +2541,14 @@ namespace IBApi.protobuf {
         output.WriteRawTag(242, 3);
         output.WriteString(MinAlgoSize);
       }
+      if (HasLastPricePrecision) {
+        output.WriteRawTag(250, 3);
+        output.WriteString(LastPricePrecision);
+      }
+      if (HasLastSizePrecision) {
+        output.WriteRawTag(130, 4);
+        output.WriteString(LastSizePrecision);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -2664,6 +2740,12 @@ namespace IBApi.protobuf {
       }
       if (HasMinAlgoSize) {
         size += 2 + pb::CodedOutputStream.ComputeStringSize(MinAlgoSize);
+      }
+      if (HasLastPricePrecision) {
+        size += 2 + pb::CodedOutputStream.ComputeStringSize(LastPricePrecision);
+      }
+      if (HasLastSizePrecision) {
+        size += 2 + pb::CodedOutputStream.ComputeStringSize(LastSizePrecision);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -2858,6 +2940,12 @@ namespace IBApi.protobuf {
       }
       if (other.HasMinAlgoSize) {
         MinAlgoSize = other.MinAlgoSize;
+      }
+      if (other.HasLastPricePrecision) {
+        LastPricePrecision = other.LastPricePrecision;
+      }
+      if (other.HasLastSizePrecision) {
+        LastSizePrecision = other.LastSizePrecision;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -3126,6 +3214,14 @@ namespace IBApi.protobuf {
             MinAlgoSize = input.ReadString();
             break;
           }
+          case 506: {
+            LastPricePrecision = input.ReadString();
+            break;
+          }
+          case 514: {
+            LastSizePrecision = input.ReadString();
+            break;
+          }
         }
       }
     #endif
@@ -3391,6 +3487,14 @@ namespace IBApi.protobuf {
           }
           case 498: {
             MinAlgoSize = input.ReadString();
+            break;
+          }
+          case 506: {
+            LastPricePrecision = input.ReadString();
+            break;
+          }
+          case 514: {
+            LastSizePrecision = input.ReadString();
             break;
           }
         }

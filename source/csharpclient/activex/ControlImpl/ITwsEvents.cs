@@ -221,5 +221,7 @@ namespace TWSLib
         void orderStatus2(int id, string status, object filled, object remaining, double avgFillPrice, string permId, int parentId, double lastFillPrice, int clientId, string whyHeld, double mktCapPrice);
         [DispId(161)]
         void currentTimeInMillis(string timeInMillis);
+        [DispId(162)]
+        void tickReqParamsEx(ITickReqParams tickReqParams);
     }
 }

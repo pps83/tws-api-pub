@@ -1490,8 +1490,6 @@ class TestApp(TestWrapper, TestClient):
     def tickReqParams(self, tickerId:int, minTick:float,
                       bboExchange:str, snapshotPermissions:int):
         super().tickReqParams(tickerId, minTick, bboExchange, snapshotPermissions)
-        print("TickReqParams. TickerId:", tickerId, "MinTick:", floatMaxString(minTick),
-              "BboExchange:", bboExchange, "SnapshotPermissions:", intMaxString(snapshotPermissions))
     # ! [tickReqParams]
 
     @iswrapper
@@ -2424,7 +2422,16 @@ class TestApp(TestWrapper, TestClient):
     @iswrapper
     def tickReqParamsProtoBuf(self, tickReqParamsProto: TickReqParamsProto):
         super().tickReqParamsProtoBuf(tickReqParamsProto)
-        print("TickReqParamsProtoBuf")
+        parts = [
+            f"TickerId: {tickReqParamsProto.reqId}" if tickReqParamsProto.HasField('reqId') else None,
+            f"MinTick: {tickReqParamsProto.minTick}" if tickReqParamsProto.HasField('minTick') else None,
+            f"BboExchange: {tickReqParamsProto.bboExchange}" if tickReqParamsProto.HasField('bboExchange') else None,
+            f"SnapshotPermissions: {tickReqParamsProto.snapshotPermissions}" if tickReqParamsProto.HasField('snapshotPermissions') else None,
+            f"LastPricePrecision: {tickReqParamsProto.lastPricePrecision}" if tickReqParamsProto.HasField('lastPricePrecision') else None,
+            f"LastSizePrecision: {tickReqParamsProto.lastSizePrecision}" if tickReqParamsProto.HasField('lastSizePrecision') else None,
+        ]
+        tickReqParamsStr = " ".join(filter(None, parts))
+        print("TickReqParams.", tickReqParamsStr)
     # ! [tickreqparams_protobuf]
 
     # ! [updateaccountvalue_protobuf]

@@ -499,6 +499,8 @@ def decodeContractDetails(contractProto: ContractProto, contractDetailsProto: Co
     if contractDetailsProto.HasField('sizeIncrement'): contractDetails.sizeIncrement = Decimal(contractDetailsProto.sizeIncrement)
     if contractDetailsProto.HasField('suggestedSizeIncrement'): contractDetails.suggestedSizeIncrement = Decimal(contractDetailsProto.suggestedSizeIncrement)
     if contractDetailsProto.HasField('minAlgoSize'): contractDetails.minAlgoSize = Decimal(contractDetailsProto.minAlgoSize)
+    if contractDetailsProto.HasField('lastPricePrecision'): contractDetails.lastPricePrecision = Decimal(contractDetailsProto.lastPricePrecision)
+    if contractDetailsProto.HasField('lastSizePrecision'): contractDetails.lastSizePrecision = Decimal(contractDetailsProto.lastSizePrecision)
 
     setLastTradeDate(contract.lastTradeDateOrContractMonth, contractDetails, isBond);
 

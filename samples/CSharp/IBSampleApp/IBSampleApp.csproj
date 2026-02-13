@@ -162,8 +162,8 @@
     </Compile>
     <Compile Include="ui\PnLManager.cs" />
     <Compile Include="ui\NewsManager.cs" />
-    <Compile Include="ui\SmartComponentsMessage.cs" />
-    <Compile Include="ui\SymbolSamplesManager.cs" />
+    <Compile Include="messages\SmartComponentsMessage.cs" />
+    <Compile Include="messages\SymbolSamplesManager.cs" />
     <Compile Include="ui\MarginDialog.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -202,7 +202,7 @@
     <Compile Include="messages\SecurityDefinitionOptionParameterMessage.cs" />
     <Compile Include="ui\SecurityDefinitionOptionParameterKey.cs" />
     <Compile Include="messages\SoftDollarTiersMessage.cs" />
-    <Compile Include="ui\TickReqParamsMessage.cs" />
+    <Compile Include="messages\TickReqParamsMessage.cs" />
     <Compile Include="ui\WshManager.cs" />
     <Compile Include="util\Utils.cs" />
     <Compile Include="util\XmlHelper.cs" />

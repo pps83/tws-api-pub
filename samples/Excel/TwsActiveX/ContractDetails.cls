@@ -37,7 +37,7 @@ Public Sub RequestContractDetails_Click()
     Dim id As Integer
     
     ' create contract structure
-    Dim lContractInfo As TwsLib.IContract
+    Dim lContractInfo As TWSLib.IContract
     Set lContractInfo = Api.Tws.createContract()
     
     id = ActiveCell.row - contractTable.Rows(1).row + 1
@@ -73,7 +73,7 @@ Public Sub RequestContractDetails_Click()
 End Sub
 
 ' update contract details
-Public Sub UpdateContractDetails(ByVal reqId As Long, ByVal ContractDetails As TwsLib.IContractDetails)
+Public Sub UpdateContractDetails(ByVal reqId As Long, ByVal ContractDetails As TWSLib.IContractDetails)
         
     reqId = reqId - ID_CONTRACTDETAILS
     
@@ -90,12 +90,12 @@ Public Sub UpdateContractDetails(ByVal reqId As Long, ByVal ContractDetails As T
     Dim rowId As Long
     rowId = GetSheetRowId(sheet)
     
-    Dim contract As TwsLib.IContract
+    Dim contract As TWSLib.IContract
     Set contract = ContractDetails.contract
     Dim i As Integer
-    Dim ineligibilityReason As TwsLib.ComIneligibilityReason
+    Dim ineligibilityReason As TWSLib.ComIneligibilityReason
     Dim ineligibilityReasons As String
-    Dim secIdTagValue As TwsLib.ComTagValue
+    Dim secIdTagValue As TWSLib.ComTagValue
     Dim secIdListStr As String
     
     With sheet.Rows(rowId)
@@ -145,31 +145,33 @@ Public Sub UpdateContractDetails(ByVal reqId As Long, ByVal ContractDetails As T
         .Cells(38).value = Util.DecimalToString(ContractDetails.sizeIncrement)
         .Cells(39).value = Util.DecimalToString(ContractDetails.suggestedSizeIncrement)
         .Cells(40).value = Util.DecimalToString(ContractDetails.minAlgoSize)
-        .Cells(41).value = ContractDetails.fundName
-        .Cells(42).value = ContractDetails.fundFamily
-        .Cells(43).value = ContractDetails.fundType
-        .Cells(44).value = ContractDetails.fundFrontLoad
-        .Cells(45).value = ContractDetails.fundBackLoad
-        .Cells(46).value = ContractDetails.fundBackLoadTimeInterval
-        .Cells(47).value = ContractDetails.fundManagementFee
-        .Cells(48).value = ContractDetails.fundClosed
-        .Cells(49).value = ContractDetails.fundClosedForNewInvestors
-        .Cells(50).value = ContractDetails.fundClosedForNewMoney
-        .Cells(51).value = ContractDetails.fundNotifyAmount
-        .Cells(52).value = ContractDetails.fundMinimumInitialPurchase
-        .Cells(53).value = ContractDetails.fundSubsequentMinimumPurchase
-        .Cells(54).value = ContractDetails.fundBlueSkyStates
-        .Cells(55).value = ContractDetails.fundBlueSkyTerritories
-        .Cells(56).value = ContractDetails.FundDistributionPolicyIndicator
-        .Cells(57).value = ContractDetails.FundAssetType
+        .Cells(41).value = Util.DecimalToString(ContractDetails.lastPricePrecision)
+        .Cells(42).value = Util.DecimalToString(ContractDetails.lastSizePrecision)
+        .Cells(43).value = ContractDetails.fundName
+        .Cells(44).value = ContractDetails.fundFamily
+        .Cells(45).value = ContractDetails.fundType
+        .Cells(46).value = ContractDetails.fundFrontLoad
+        .Cells(47).value = ContractDetails.fundBackLoad
+        .Cells(48).value = ContractDetails.fundBackLoadTimeInterval
+        .Cells(49).value = ContractDetails.fundManagementFee
+        .Cells(50).value = ContractDetails.fundClosed
+        .Cells(51).value = ContractDetails.fundClosedForNewInvestors
+        .Cells(52).value = ContractDetails.fundClosedForNewMoney
+        .Cells(53).value = ContractDetails.fundNotifyAmount
+        .Cells(54).value = ContractDetails.fundMinimumInitialPurchase
+        .Cells(55).value = ContractDetails.fundSubsequentMinimumPurchase
+        .Cells(56).value = ContractDetails.fundBlueSkyStates
+        .Cells(57).value = ContractDetails.fundBlueSkyTerritories
+        .Cells(58).value = ContractDetails.FundDistributionPolicyIndicator
+        .Cells(59).value = ContractDetails.FundAssetType
         For i = 1 To ContractDetails.ineligibilityReasonList.Count
             Set ineligibilityReason = ContractDetails.ineligibilityReasonList.Item(i - 1)
             ineligibilityReasons = ineligibilityReasons & "[id: " & ineligibilityReason.id & ", description: " & ineligibilityReason.Description & "];"
         Next
-        .Cells(58).value = ineligibilityReasons
-        .Cells(59).value = ContractDetails.eventContract1
-        .Cells(60).value = ContractDetails.eventContractDescription1
-        .Cells(61).value = ContractDetails.eventContractDescription2
+        .Cells(60).value = ineligibilityReasons
+        .Cells(61).value = ContractDetails.eventContract1
+        .Cells(62).value = ContractDetails.eventContractDescription1
+        .Cells(63).value = ContractDetails.eventContractDescription2
     End With
     
     IncrementSheetRowId sheet
@@ -221,27 +223,29 @@ Private Sub InitialiseSheet(sheet As Worksheet)
     sheet.Cells(2, 38).value = "Size Incr"
     sheet.Cells(2, 39).value = "Sugg Size Incr"
     sheet.Cells(2, 40).value = "Min Algo Size"
-    sheet.Cells(2, 41).value = "Fund Name"
-    sheet.Cells(2, 42).value = "Fund Family"
-    sheet.Cells(2, 43).value = "Fund Type"
-    sheet.Cells(2, 44).value = "Fund Front Load"
-    sheet.Cells(2, 45).value = "Fund Back Load"
-    sheet.Cells(2, 46).value = "Fund Back Load Time Interval"
-    sheet.Cells(2, 47).value = "Fund Management Fee"
-    sheet.Cells(2, 48).value = "Fund Closed"
-    sheet.Cells(2, 49).value = "Fund Closed For New Investors"
-    sheet.Cells(2, 50).value = "Fund Closed For New Money"
-    sheet.Cells(2, 51).value = "Fund Notify Amount"
-    sheet.Cells(2, 52).value = "Fund Minimum Initial Purchase"
-    sheet.Cells(2, 53).value = "Fund Subsequent Minimum Purchase"
-    sheet.Cells(2, 54).value = "Fund Blue Sky States"
-    sheet.Cells(2, 55).value = "Fund Blue Sky Territories"
-    sheet.Cells(2, 56).value = "Fund Distribution Policy Indicator"
-    sheet.Cells(2, 57).value = "Fund Asset Type"
-    sheet.Cells(2, 58).value = "Ineligibility Reasons"
-    sheet.Cells(2, 59).value = "Event Contract 1"
-    sheet.Cells(2, 60).value = "Event Contract Description 1"
-    sheet.Cells(2, 61).value = "Event Contract Description 2"
+    sheet.Cells(2, 41).value = "Last Price Precision"
+    sheet.Cells(2, 42).value = "Last Size Precision"
+    sheet.Cells(2, 43).value = "Fund Name"
+    sheet.Cells(2, 44).value = "Fund Family"
+    sheet.Cells(2, 45).value = "Fund Type"
+    sheet.Cells(2, 46).value = "Fund Front Load"
+    sheet.Cells(2, 47).value = "Fund Back Load"
+    sheet.Cells(2, 48).value = "Fund Back Load Time Interval"
+    sheet.Cells(2, 49).value = "Fund Management Fee"
+    sheet.Cells(2, 50).value = "Fund Closed"
+    sheet.Cells(2, 51).value = "Fund Closed For New Investors"
+    sheet.Cells(2, 52).value = "Fund Closed For New Money"
+    sheet.Cells(2, 53).value = "Fund Notify Amount"
+    sheet.Cells(2, 54).value = "Fund Minimum Initial Purchase"
+    sheet.Cells(2, 55).value = "Fund Subsequent Minimum Purchase"
+    sheet.Cells(2, 56).value = "Fund Blue Sky States"
+    sheet.Cells(2, 57).value = "Fund Blue Sky Territories"
+    sheet.Cells(2, 58).value = "Fund Distribution Policy Indicator"
+    sheet.Cells(2, 59).value = "Fund Asset Type"
+    sheet.Cells(2, 60).value = "Ineligibility Reasons"
+    sheet.Cells(2, 61).value = "Event Contract 1"
+    sheet.Cells(2, 62).value = "Event Contract Description 1"
+    sheet.Cells(2, 63).value = "Event Contract Description 2"
 End Sub
 
 
@@ -269,7 +273,7 @@ Public Sub ProcessError(ByVal id As Long, ByVal errorTime As String, ByVal error
         
 End Sub
 
-Private Function GenerateSheetName(contractInfo As TwsLib.IContract)
+Private Function GenerateSheetName(contractInfo As TWSLib.IContract)
     Dim s As String
     s = "Details" & GenerateContractIdentifier(contractInfo)
     GenerateSheetName = Left(s, 31)

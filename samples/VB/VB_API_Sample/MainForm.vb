@@ -2592,6 +2592,8 @@ Friend Class MainForm
         m_utils.addListItem(Utils.ListType.ServerResponses, "  sizeIncrement = " & Util.DecimalMaxString(contractDetails.SizeIncrement))
         m_utils.addListItem(Utils.ListType.ServerResponses, "  suggestedSizeIncrement = " & Util.DecimalMaxString(contractDetails.SuggestedSizeIncrement))
         m_utils.addListItem(Utils.ListType.ServerResponses, "  minAlgoSize = " & Util.DecimalMaxString(contractDetails.MinAlgoSize))
+        m_utils.addListItem(Utils.ListType.ServerResponses, "  lastPricePrecision = " & Util.DecimalMaxString(contractDetails.LastPricePrecision))
+        m_utils.addListItem(Utils.ListType.ServerResponses, "  lastSizePrecision = " & Util.DecimalMaxString(contractDetails.LastSizePrecision))
         m_utils.addListItem(Utils.ListType.ServerResponses, "  eventContract1 = " & contractDetails.EventContract1)
         m_utils.addListItem(Utils.ListType.ServerResponses, "  eventContractDescription1 = " & contractDetails.EventContractDescription1)
         m_utils.addListItem(Utils.ListType.ServerResponses, "  eventContractDescription2 = " & contractDetails.EventContractDescription2)
@@ -3252,15 +3254,6 @@ Friend Class MainForm
         lstServerResponses.TopIndex = offset
     End Sub
 
-    Private Sub Api_TickReqParams(sender As Object, e As TickReqParamsEventArgs) Handles m_apiEvents.TickReqParams
-        m_utils.addListItem(Utils.ListType.ServerResponses, " ---- Tick Req Params Begin ----")
-        m_utils.addListItem(Utils.ListType.ServerResponses, "tickerId=" & e.tickerId)
-        m_utils.addListItem(Utils.ListType.ServerResponses, "minTick=" & Util.DoubleMaxString(e.minTick))
-        m_utils.addListItem(Utils.ListType.ServerResponses, "bboExchange=" & e.bboExchange)
-        m_utils.addListItem(Utils.ListType.ServerResponses, "snapshotPermissions=" & Util.IntMaxString(e.snapshotPermissions))
-        m_utils.addListItem(Utils.ListType.ServerResponses, " ---- Tick Req Params End ----")
-    End Sub
-
     Private Sub Api_SmartComponents(sender As ApiEventSource, e As SmartComponentsEventArgs) Handles m_apiEvents.SmartComponents
         m_utils.addListItem(Utils.ListType.ServerResponses, " ---- Smart Components Begin ----")
 
@@ -3473,6 +3466,29 @@ Friend Class MainForm
         m_utils.addListItem(Utils.ListType.ServerResponses, "==== Update Config Response Begin ====")
         m_utils.addListItem(Utils.ListType.ServerResponses, updateConfigResponseText)
         m_utils.addListItem(Utils.ListType.ServerResponses, "==== Update Config Response End ====")
+    End Sub
+
+    Private Sub m_apiEvents_TickReqParamsProtoBuf(sender As Object, e As TickReqParamsProtoBufEventArgs) Handles m_apiEvents.TickReqParamsProtoBuf
+        m_utils.addListItem(Utils.ListType.ServerResponses, " ---- Tick Req Params Begin ----")
+        If (e.TickReqParamsProto.HasReqId) Then
+            m_utils.addListItem(Utils.ListType.ServerResponses, "tickerId=" & e.TickReqParamsProto.ReqId)
+        End If
+        If (e.TickReqParamsProto.HasMinTick) Then
+            m_utils.addListItem(Utils.ListType.ServerResponses, "minTick=" & e.TickReqParamsProto.MinTick)
+        End If
+        If (e.TickReqParamsProto.HasBboExchange) Then
+            m_utils.addListItem(Utils.ListType.ServerResponses, "bboExchange=" & e.TickReqParamsProto.BboExchange)
+        End If
+        If (e.TickReqParamsProto.HasSnapshotPermissions) Then
+            m_utils.addListItem(Utils.ListType.ServerResponses, "snapshotPermissions=" & e.TickReqParamsProto.SnapshotPermissions)
+        End If
+        If (e.TickReqParamsProto.HasLastPricePrecision) Then
+            m_utils.addListItem(Utils.ListType.ServerResponses, "lastPricePrecision=" & e.TickReqParamsProto.LastPricePrecision)
+        End If
+        If (e.TickReqParamsProto.HasLastSizePrecision) Then
+            m_utils.addListItem(Utils.ListType.ServerResponses, "lastSizePrecision=" & e.TickReqParamsProto.LastSizePrecision)
+        End If
+        m_utils.addListItem(Utils.ListType.ServerResponses, " ---- Tick Req Params End ----")
     End Sub
 
 #End Region

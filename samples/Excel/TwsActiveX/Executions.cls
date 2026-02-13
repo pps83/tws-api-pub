@@ -67,13 +67,13 @@ Private Sub RequestExecutions_Click()
     Clear
     
     ' apply execution filter
-    Dim lExecFilter As TwsLib.IExecutionFilter
+    Dim lExecFilter As TWSLib.IExecutionFilter
     Set lExecFilter = Api.Tws.createExecutionFilter()
     
     Dim arrSpecificDatesStr() As String
     arrSpecificDatesStr = Split(Range(CELL_EXECFILTER_SPECIFICDATES).value, ",")
     
-    Dim arrSpecificDatesLong As TwsLib.IIntegerList
+    Dim arrSpecificDatesLong As TWSLib.IIntegerList
     Set arrSpecificDatesLong = Api.Tws.createIntegerList()
     Dim i As Integer
     For i = LBound(arrSpecificDatesStr) To UBound(arrSpecificDatesStr)
@@ -112,7 +112,7 @@ End Sub
 ' public methods
 '=================
 ' update execution table
-Public Sub UpdateExecution(ByVal orderId As Long, ByVal contract As TwsLib.IContract, ByVal execution As TwsLib.IExecution)
+Public Sub UpdateExecution(ByVal orderId As Long, ByVal contract As TWSLib.IContract, ByVal execution As TWSLib.IExecution)
     
     If rowId <= contractTable.Rows.Count Then
         ' contract details

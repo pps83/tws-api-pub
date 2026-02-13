@@ -542,10 +542,7 @@ public class EWrapperImpl implements EWrapper {
 	//! [smartcomponents]
 
 	//! [tickReqParams]
-	@Override
-	public void tickReqParams(int tickerId, double minTick, String bboExchange, int snapshotPermissions) {
-		System.out.println("Tick req params: " + EWrapperMsgGenerator.tickReqParams(tickerId, minTick, bboExchange, snapshotPermissions));
-	}
+	@Override public void tickReqParams(int tickerId, double minTick, String bboExchange, int snapshotPermissions) { }
 	//! [tickReqParams]
 
 	//! [newsProviders]
@@ -833,7 +830,9 @@ public class EWrapperImpl implements EWrapper {
     //! [marketDataType]
 
     //! [tickReqParams]
-    @Override public void tickReqParamsProtoBuf(TickReqParamsProto.TickReqParams tickReqParamsProto) { }
+    @Override public void tickReqParamsProtoBuf(TickReqParamsProto.TickReqParams tickReqParamsProto) { 
+        System.out.println("Tick req params: " + EWrapperMsgGenerator.tickReqParamsProtoBuf(tickReqParamsProto));
+    }
     //! [tickReqParams]
 
     //! [updateAccountValue]

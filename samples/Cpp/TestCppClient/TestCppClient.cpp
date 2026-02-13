@@ -37,6 +37,7 @@
 #include <ctime>
 #include <fstream>
 #include <cstdint>
+#include <sstream>
 
 const int PING_DEADLINE = 2; // seconds
 const int SLEEP_BETWEEN_PINGS = 30; // seconds
@@ -1877,6 +1878,8 @@ void TestCppClient::printContractDetailsMsg(const ContractDetails& contractDetai
 	printf("\tSizeIncrement: %s\n", DecimalFunctions::decimalStringToDisplay(contractDetails.sizeIncrement).c_str());
 	printf("\tSuggestedSizeIncrement: %s\n", DecimalFunctions::decimalStringToDisplay(contractDetails.suggestedSizeIncrement).c_str());
 	printf("\tMinAlgoSize: %s\n", DecimalFunctions::decimalStringToDisplay(contractDetails.minAlgoSize).c_str());
+	printf("\tLastPricePrecision: %s\n", DecimalFunctions::decimalStringToDisplay(contractDetails.lastPricePrecision).c_str());
+	printf("\tLastSizePrecision: %s\n", DecimalFunctions::decimalStringToDisplay(contractDetails.lastSizePrecision).c_str());
 	printf("\tEventContract1: %s\n", contractDetails.eventContract1.c_str());
 	printf("\tEventContractDescription1: %s\n", contractDetails.eventContractDescription1.c_str());
 	printf("\tEventContractDescription2: %s\n", contractDetails.eventContractDescription2.c_str());
@@ -2346,11 +2349,7 @@ void TestCppClient::smartComponents(int reqId, const SmartComponentsMap& theMap)
 //! [smartcomponents]
 
 //! [tickReqParams]
-void TestCppClient::tickReqParams(int tickerId, double minTick, const std::string& bboExchange, int snapshotPermissions) {
-    printf("tickerId: %d, minTick: %s, bboExchange: %s, snapshotPermissions: %u\n", tickerId, Utils::doubleMaxString(minTick).c_str(), bboExchange.c_str(), snapshotPermissions);
-
-	m_bboExchange = bboExchange;
-}
+void TestCppClient::tickReqParams(int tickerId, double minTick, const std::string& bboExchange, int snapshotPermissions) { }
 //! [tickReqParams]
 
 //! [newsProviders]
@@ -2648,7 +2647,19 @@ void TestCppClient::tickSnapshotEndProtoBuf(const protobuf::TickSnapshotEnd& tic
 void TestCppClient::updateMarketDepthProtoBuf(const protobuf::MarketDepth& marketDepthProto) {}
 void TestCppClient::updateMarketDepthL2ProtoBuf(const protobuf::MarketDepthL2& marketDepthL2Proto) {}
 void TestCppClient::marketDataTypeProtoBuf(const protobuf::MarketDataType& marketDataTypeProto) {}
-void TestCppClient::tickReqParamsProtoBuf(const protobuf::TickReqParams& tickReqParamnsProto) {}
+void TestCppClient::tickReqParamsProtoBuf(const protobuf::TickReqParams& tickReqParamsProto) {
+    std::ostringstream oss;
+    if (tickReqParamsProto.has_reqid()) oss << "Ticker Id: " << tickReqParamsProto.reqid() << ", ";
+    if (tickReqParamsProto.has_mintick()) oss << " MinTick: " << tickReqParamsProto.mintick() << ", ";
+    if (tickReqParamsProto.has_bboexchange()) {
+        oss << "BboExchange: " << tickReqParamsProto.bboexchange() << ", ";
+        m_bboExchange = tickReqParamsProto.bboexchange();
+    }
+    if (tickReqParamsProto.has_snapshotpermissions()) oss << "SnapshotPermissions: " << tickReqParamsProto.snapshotpermissions() << ", ";
+    if (tickReqParamsProto.has_lastpriceprecision()) oss << "LastPricePrecision: " << tickReqParamsProto.lastpriceprecision() << ", ";
+    if (tickReqParamsProto.has_lastsizeprecision()) oss << "lastSizePrecision: " << tickReqParamsProto.lastsizeprecision();
+    printf("Tick Req Params. %s\n", oss.str().c_str());
+}
 void TestCppClient::updateAccountValueProtoBuf(const protobuf::AccountValue& accountValueProto) {}
 void TestCppClient::updatePortfolioProtoBuf(const protobuf::PortfolioValue& portfolioValueProto) {}
 void TestCppClient::updateAccountTimeProtoBuf(const protobuf::AccountUpdateTime& accountUpdateTimeProto) {}

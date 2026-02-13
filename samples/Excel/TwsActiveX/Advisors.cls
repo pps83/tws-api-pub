@@ -59,7 +59,7 @@ Public Sub UpdateOrderStatus(id As Long, status As String, filled As Variant, re
     OrderUtils.UpdateOrderStatus orderStatusTable, id, status, filled, remaining, avgFillPrice, parentId, lastFillPrice
 End Sub
 
-Public Sub UpdateWhatIfInfo(orderId As Long, contract As TwsLib.IContract, order As TwsLib.IOrder, orderState As TwsLib.IOrderState)
+Public Sub UpdateWhatIfInfo(orderId As Long, contract As TWSLib.IContract, order As TWSLib.IOrder, orderState As TWSLib.IOrderState)
     OrderUtils.UpdateWhatIfInfo orderStatusTable, commissionAndFeesMarginTable, orderId, contract, order, orderState
 End Sub
 

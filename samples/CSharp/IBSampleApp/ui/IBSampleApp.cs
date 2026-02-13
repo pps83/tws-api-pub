@@ -219,7 +219,6 @@ namespace IBSampleApp
             ibClient.SymbolSamples += UpdateUI;
             ibClient.MktDepthExchanges += depthMktDataDescriptions => deepBookManager.HandleMktDepthExchangesMessage(new MktDepthExchangesMessage(depthMktDataDescriptions));
             ibClient.TickNews += newsManager.UpdateUI;
-            ibClient.TickReqParams += UpdateUI;
             ibClient.SmartComponents += (reqId, theMap) => theMap.ToList().ForEach(i => dataGridViewSmartComponents.Rows.Add(new object[] { i.Key, i.Value.Key, i.Value.Value }));
             ibClient.NewsProviders += newsProviders => newsManager.HandleNewsProviders(new NewsProvidersMessage(newsProviders));
             ibClient.NewsArticle += newsManager.UpdateUI;
@@ -248,6 +247,7 @@ namespace IBSampleApp
             ibClient.CurrentTimeInMillis += timeInMillis => addTextToBox("Current Time In Millis: " + timeInMillis + " - " + Util.UnixMilliSecondsToString(timeInMillis, "MMM dd, yyyy HH:mm:ss.FFF") + Environment.NewLine);
             ibClient.ConfigResponseProtoBuf += configResponseMessageProto => configManager.HandleConfigResponseMessage(new ConfigResponseMessage(configResponseMessageProto));
             ibClient.UpdateConfigResponseProtoBuf += updateConfigResponseMessageProto => configManager.HandleUpdateConfigResponseMessage(new UpdateConfigResponseMessage(updateConfigResponseMessageProto));
+            ibClient.TickReqParamsProtoBuf += UpdateUI;
         }
 
         private void UpdateUi(string xml)
@@ -454,12 +454,14 @@ namespace IBSampleApp
             }
         }
 
-        private void UpdateUI(TickReqParamsMessage message)
+        private void UpdateUI(IBApi.protobuf.TickReqParams tickReqParamsProto)
         {
-            bboExchange_comboBox.BindingContext[bboExchangeList].SuspendBinding();
-            bboExchangeList.Add(message.BboExchange);
-            bboExchange_comboBox.BindingContext[bboExchangeList].ResumeBinding();
-
+            if (tickReqParamsProto.HasBboExchange)
+            {
+                bboExchange_comboBox.BindingContext[bboExchangeList].SuspendBinding();
+                bboExchangeList.Add(tickReqParamsProto.BboExchange);
+                bboExchange_comboBox.BindingContext[bboExchangeList].ResumeBinding();
+            }
             ReqSmartComponents_Button.Enabled = bboExchange_comboBox.Items.Count > 0;
         }
 

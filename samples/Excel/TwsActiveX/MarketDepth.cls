@@ -275,7 +275,7 @@ Private Sub RequestMarketDepth_Click()
     If contractTable(id, Col_SECTYPE).value <> STR_EMPTY Then
     
         ' create contract structure
-        Dim lContractInfo As TwsLib.IContract
+        Dim lContractInfo As TWSLib.IContract
         Set lContractInfo = Api.Tws.createContract()
 
         With lContractInfo
@@ -300,7 +300,7 @@ Private Sub RequestMarketDepth_Click()
         End If
         
         ' mkt depth options
-        Dim mktDepthOptions As TwsLib.ITagValueList
+        Dim mktDepthOptions As TWSLib.ITagValueList
         Set mktDepthOptions = Api.Tws.createTagValueList()
         
         Api.Tws.ReqMktDepthEx id + ID_MKTDEPTH, lContractInfo, MKT_DEPTH_NUM_ROWS, checkBoxSmartDepth.value, mktDepthOptions
@@ -469,9 +469,9 @@ Private Sub ClearMktDepthExchanges_Click()
     exchangesTable.ClearContents
 End Sub
 
-Sub MktDepthExchanges(ByVal depthMktDataDescriptions As TwsLib.IDepthMktDataDescriptionList)
+Sub MktDepthExchanges(ByVal depthMktDataDescriptions As TWSLib.IDepthMktDataDescriptionList)
     exchangesTable.ClearContents
-    Dim depthMktDataDescription As TwsLib.ComDepthMktDataDescription
+    Dim depthMktDataDescription As TWSLib.ComDepthMktDataDescription
     
     Dim i As Long
     For i = 1 To depthMktDataDescriptions.Count

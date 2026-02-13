@@ -1844,12 +1844,7 @@ class SampleFrame extends JFrame implements EWrapper {
 		m_TWS.add(msg);
 	}
 
-	@Override
-	public void tickReqParams(int tickerId, double minTick, String bboExchange, int snapshotPermissions) {
-		String msg = EWrapperMsgGenerator.tickReqParams(tickerId, minTick, bboExchange, snapshotPermissions);
-		
-		m_tickers.add(msg);
-	}
+	@Override public void tickReqParams(int tickerId, double minTick, String bboExchange, int snapshotPermissions) { }
 
 	@Override
 	public void newsProviders(NewsProvider[] newsProviders) {
@@ -2074,7 +2069,10 @@ class SampleFrame extends JFrame implements EWrapper {
     @Override public void updateMarketDepthProtoBuf(MarketDepthProto.MarketDepth marketDepthProto) { }
     @Override public void updateMarketDepthL2ProtoBuf(MarketDepthL2Proto.MarketDepthL2 marketDepthL2Proto) { }
     @Override public void marketDataTypeProtoBuf(MarketDataTypeProto.MarketDataType marketDataTypeProto) { }
-    @Override public void tickReqParamsProtoBuf(TickReqParamsProto.TickReqParams tickReqParamsProto) { }
+    @Override public void tickReqParamsProtoBuf(TickReqParamsProto.TickReqParams tickReqParamsProto) {
+        String msg = EWrapperMsgGenerator.tickReqParamsProtoBuf(tickReqParamsProto);
+        m_tickers.add(msg);
+    }
     @Override public void updateAccountValueProtoBuf(AccountValueProto.AccountValue accounValueProto) { }
     @Override public void updatePortfolioProtoBuf(PortfolioValueProto.PortfolioValue portfolioValueProto) { }
     @Override public void updateAccountTimeProtoBuf(AccountUpdateTimeProto.AccountUpdateTime accountUpdateTimeProto) { }

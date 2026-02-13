@@ -45,7 +45,7 @@ End Sub
 ' public methods
 '=================
 ' update commission and fees reports table
-Public Sub UpdateCommissionAndFeesReports(ByVal commissionAndFeesReport As TwsLib.ICommissionAndFeesReport)
+Public Sub UpdateCommissionAndFeesReports(ByVal commissionAndFeesReport As TWSLib.ICommissionAndFeesReport)
     If rowId <= commissionAndFeesReportsTable.Rows.Count Then
         ' commission and fees report
         With commissionAndFeesReport
