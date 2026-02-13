@@ -411,7 +411,7 @@ def decodeTagValueList(protoMap: dict[str, str]) -> list[TagValue]:
 def decodeOrderState(orderStateProto: OrderStateProto) -> OrderState:
     orderState = OrderState()
     if orderStateProto.HasField('status'): orderState.status = orderStateProto.status
-    if orderStateProto.HasField('initMarginBefore'): orderState.initMarginBefore = orderStateProto.initMarginBefore
+    if orderStateProto.HasField('initMarginBefore'): orderState.initMarginBefore = decimalMaxString(orderStateProto.initMarginBefore)
     if orderStateProto.HasField('maintMarginBefore'): orderState.maintMarginBefore = decimalMaxString(orderStateProto.maintMarginBefore)
     if orderStateProto.HasField('equityWithLoanBefore'): orderState.equityWithLoanBefore = decimalMaxString(orderStateProto.equityWithLoanBefore)
     if orderStateProto.HasField('initMarginChange'): orderState.initMarginChange = decimalMaxString(orderStateProto.initMarginChange)

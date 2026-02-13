@@ -6226,7 +6226,7 @@ class EClient(object):
             if self.serverVersion() >= MIN_SERVER_VER_NEWS_QUERY_ORIGINS:
                 historicalNewsOptionsStr = ""
                 if historicalNewsOptions:
-                    for tagValue in historicalNewsOptionsStr:
+                    for tagValue in historicalNewsOptions:
                         historicalNewsOptionsStr += str(tagValue)
                 flds += [
                     make_field(historicalNewsOptionsStr),

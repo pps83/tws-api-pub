@@ -2784,7 +2784,7 @@ class Decoder(Object):
             if handleInfo.processMeth is not None:
                 handleInfo.processMeth(self, protoBuf)
         except BadMessage:
-            theBadMsg = ",".join(protoBuf)
+            theBadMsg = repr(protoBuf)
             self.wrapper.error(
                 NO_VALID_ID, currentTimeMillis(), BAD_MESSAGE.code(), BAD_MESSAGE.msg() + theBadMsg
             )
