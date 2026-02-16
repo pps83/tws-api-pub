@@ -78,7 +78,7 @@ def decodeComboLegs(contractProto: ContractProto) -> list[ComboLeg]:
             if comboLegProto.HasField('action'): comboLeg.action = comboLegProto.action
             if comboLegProto.HasField('exchange'): comboLeg.exchange = comboLegProto.exchange
             if comboLegProto.HasField('openClose'): comboLeg.openClose = comboLegProto.openClose
-            if comboLegProto.HasField('shortSalesSlot'): comboLeg.shortSalesSlot = comboLegProto.shortSalesSlot
+            if comboLegProto.HasField('shortSalesSlot'): comboLeg.shortSaleSlot = comboLegProto.shortSalesSlot
             if comboLegProto.HasField('designatedLocation'): comboLeg.designatedLocation = comboLegProto.designatedLocation
             if comboLegProto.HasField('exemptCode'): comboLeg.exemptCode = comboLegProto.exemptCode
             comboLegs.append(comboLeg)
@@ -188,7 +188,7 @@ def decodeOrder(orderId: int, contractProto: ContractProto, orderProto: OrderPro
     if orderProto.HasField('deltaNeutralOrderType'): order.deltaNeutralOrderType = orderProto.deltaNeutralOrderType
     if orderProto.HasField('deltaNeutralAuxPrice'): order.deltaNeutralAuxPrice = orderProto.deltaNeutralAuxPrice
     if orderProto.HasField('deltaNeutralConId'): order.deltaNeutralConId = orderProto.deltaNeutralConId
-    if orderProto.HasField('deltaNeutralSettlingFirm'): order.ddeltaNeutralSettlingFirm = orderProto.deltaNeutralSettlingFirm
+    if orderProto.HasField('deltaNeutralSettlingFirm'): order.deltaNeutralSettlingFirm = orderProto.deltaNeutralSettlingFirm
     if orderProto.HasField('deltaNeutralClearingAccount'): order.deltaNeutralClearingAccount = orderProto.deltaNeutralClearingAccount
     if orderProto.HasField('deltaNeutralClearingIntent'): order.deltaNeutralClearingIntent = orderProto.deltaNeutralClearingIntent
     if orderProto.HasField('deltaNeutralOpenClose'): order.deltaNeutralOpenClose = orderProto.deltaNeutralOpenClose
