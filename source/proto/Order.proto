@@ -28,13 +28,13 @@ message Order {
     optional double lmtPrice = 9;
     optional double auxPrice = 10;
     optional string tif = 11;
-    
+
     // clearing info
     optional string account = 12;
     optional string settlingFirm = 13;
     optional string clearingAccount = 14;
     optional string clearingIntent = 15;
-    
+
     // secondary attributes
     optional bool allOrNone = 16;
     optional bool blockOrder = 17;
@@ -52,11 +52,11 @@ message Order {
     optional string rule80A = 29;
     optional int32 ocaType = 30;
     optional int32 triggerMethod = 31;
-    
+
     // extended order fields
     optional string activeStartTime = 32;
     optional string activeStopTime = 33;
-    
+
     // advisor allocation orders
     optional string faGroup = 34;
     optional string faMethod = 35;
@@ -153,18 +153,18 @@ message Order {
     optional double adjustedTrailingAmount = 97;
     optional int32 adjustableTrailingUnit = 98;
     optional double lmtPriceOffset = 99;
-    
+
     repeated OrderCondition conditions = 100;
     optional bool conditionsCancelOrder = 101;
     optional bool conditionsIgnoreRth = 102;
 
     // models
     optional string modelCode = 103;
-    
+
     optional string extOperator = 104;
-    
+
     optional SoftDollarTier softDollarTier = 105;
-    
+
     // native cash quantity
     optional double cashQty = 106;
 

@@ -32,10 +32,10 @@ public:
 
 	virtual std::string toString();
 	bool conjunctionConnection() const;
-	void conjunctionConnection(bool isConjunctionConnection);	
+	void conjunctionConnection(bool isConjunctionConnection);
 	OrderConditionType type();
 	std::string typeName();
-	
+
 	static OrderCondition *create(OrderConditionType type);
 };
 

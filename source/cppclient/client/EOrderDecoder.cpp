@@ -67,7 +67,7 @@ bool EOrderDecoder::decodeOrderType(const char*& ptr, const char* endPtr) {
 }
 
 bool EOrderDecoder::decodeLmtPrice(const char*& ptr, const char* endPtr) {
-    if (m_version < 29) { 
+    if (m_version < 29) {
         DECODE_FIELD( m_order->lmtPrice);
     } else {
         DECODE_FIELD_MAX( m_order->lmtPrice);
@@ -77,7 +77,7 @@ bool EOrderDecoder::decodeLmtPrice(const char*& ptr, const char* endPtr) {
 }
 
 bool EOrderDecoder::decodeAuxPrice(const char*& ptr, const char* endPtr) {
-    if (m_version < 30) { 
+    if (m_version < 30) {
         DECODE_FIELD( m_order->auxPrice);
     } else {
         DECODE_FIELD_MAX( m_order->auxPrice);

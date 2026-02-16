@@ -429,11 +429,11 @@ const char* EDecoder::processOrderStatusMsg(const char* ptr, const char* endPtr)
 	int clientId;
 	std::string whyHeld;
 
-    if (m_serverVersion < MIN_SERVER_VER_MARKET_CAP_PRICE) 
+    if (m_serverVersion < MIN_SERVER_VER_MARKET_CAP_PRICE)
     {
 	    DECODE_FIELD( version);
     }
-	
+
     DECODE_FIELD( orderId);
 	DECODE_FIELD( status);
 	DECODE_FIELD( filled);
@@ -495,7 +495,7 @@ const char* EDecoder::processErrMsgMsg(const char* ptr, const char* endPtr) {
 
 	if (m_serverVersion < MIN_SERVER_VER_ERROR_TIME) {
 		DECODE_FIELD( version);
-	}	
+	}
 
 	DECODE_FIELD( id);
 	DECODE_FIELD( errorCode);
@@ -643,7 +643,7 @@ const char* EDecoder::processOpenOrderMsg(const char* ptr, const char* endPtr) {
 	m_pEWrapper->openOrder((OrderId)order.orderId, contract, order, orderState);
 
 	return ptr;
-} 
+}
 
 
 const char* EDecoder::processOpenOrderMsgProtoBuf(const char* ptr, const char* endPtr) {
@@ -2580,7 +2580,7 @@ const char* EDecoder::processSecurityDefinitionOptionParameterEndMsgProtoBuf(con
 	return ptr;
 }
 
-const char* EDecoder::processSoftDollarTiersMsg(const char* ptr, const char* endPtr) 
+const char* EDecoder::processSoftDollarTiersMsg(const char* ptr, const char* endPtr)
 {
 	int reqId;
 	int nTiers;
@@ -2588,7 +2588,7 @@ const char* EDecoder::processSoftDollarTiersMsg(const char* ptr, const char* end
 	DECODE_FIELD(reqId);
 	DECODE_FIELD(nTiers);
 
-	std::vector<SoftDollarTier> tiers(nTiers); 
+	std::vector<SoftDollarTier> tiers(nTiers);
 
 	for (int i = 0; i < nTiers; i++) {
 		std::string name, value, dislplayName;
@@ -2597,7 +2597,7 @@ const char* EDecoder::processSoftDollarTiersMsg(const char* ptr, const char* end
 		DECODE_FIELD(value);
 		DECODE_FIELD(dislplayName);
 
-		tiers[i] = SoftDollarTier(name, value, dislplayName); 
+		tiers[i] = SoftDollarTier(name, value, dislplayName);
 	}
 
 	m_pEWrapper->softDollarTiers(reqId, tiers);
@@ -2627,7 +2627,7 @@ const char* EDecoder::processSoftDollarTiersMsgProtoBuf(const char* ptr, const c
 	return ptr;
 }
 
-const char* EDecoder::processFamilyCodesMsg(const char* ptr, const char* endPtr) 
+const char* EDecoder::processFamilyCodesMsg(const char* ptr, const char* endPtr)
 {
 	typedef std::vector<FamilyCode> FamilyCodeList;
 	FamilyCodeList familyCodes;
@@ -2669,7 +2669,7 @@ const char* EDecoder::processFamilyCodesMsgProtoBuf(const char* ptr, const char*
 	return ptr;
 }
 
-const char* EDecoder::processSymbolSamplesMsg(const char* ptr, const char* endPtr) 
+const char* EDecoder::processSymbolSamplesMsg(const char* ptr, const char* endPtr)
 {
 	int reqId;
 	typedef std::vector<ContractDescription> ContractDescriptionList;
@@ -2748,7 +2748,7 @@ const char* EDecoder::processSymbolSamplesMsgProtoBuf(const char* ptr, const cha
 	return ptr;
 }
 
-const char* EDecoder::processMktDepthExchangesMsg(const char* ptr, const char* endPtr) 
+const char* EDecoder::processMktDepthExchangesMsg(const char* ptr, const char* endPtr)
 {
 	typedef std::vector<DepthMktDataDescription> DepthMktDataDescriptionList;
 	DepthMktDataDescriptionList depthMktDataDescriptions;
@@ -2802,7 +2802,7 @@ const char* EDecoder::processMktDepthExchangesMsgProtoBuf(const char* ptr, const
 	return ptr;
 }
 
-const char* EDecoder::processTickNewsMsg(const char* ptr, const char* endPtr) 
+const char* EDecoder::processTickNewsMsg(const char* ptr, const char* endPtr)
 {
 	int tickerId;
 	time_t timeStamp;
@@ -2844,7 +2844,7 @@ const char* EDecoder::processTickNewsMsgProtoBuf(const char* ptr, const char* en
 	return ptr;
 }
 
-const char* EDecoder::processNewsProvidersMsg(const char* ptr, const char* endPtr) 
+const char* EDecoder::processNewsProvidersMsg(const char* ptr, const char* endPtr)
 {
 	typedef std::vector<NewsProvider> NewsProviderList;
 	NewsProviderList newsProviders;
@@ -2888,7 +2888,7 @@ const char* EDecoder::processNewsProvidersMsgProtoBuf(const char* ptr, const cha
 	return ptr;
 }
 
-const char* EDecoder::processNewsArticleMsg(const char* ptr, const char* endPtr) 
+const char* EDecoder::processNewsArticleMsg(const char* ptr, const char* endPtr)
 {
 	int requestId;
 	int articleType;
@@ -2921,7 +2921,7 @@ const char* EDecoder::processNewsArticleMsgProtoBuf(const char* ptr, const char*
 	return ptr;
 }
 
-const char* EDecoder::processHistoricalNewsMsg(const char* ptr, const char* endPtr) 
+const char* EDecoder::processHistoricalNewsMsg(const char* ptr, const char* endPtr)
 {
 	int requestId;
 	std::string time;
@@ -2960,7 +2960,7 @@ const char* EDecoder::processHistoricalNewsMsgProtoBuf(const char* ptr, const ch
 	return ptr;
 }
 
-const char* EDecoder::processHistoricalNewsEndMsg(const char* ptr, const char* endPtr) 
+const char* EDecoder::processHistoricalNewsEndMsg(const char* ptr, const char* endPtr)
 {
 	int requestId;
 	bool hasMore;
@@ -3092,7 +3092,7 @@ const char* EDecoder::processSmartComponentsMsg(const char* ptr, const char* end
 	}
 
 	m_pEWrapper->smartComponents(reqId, theMap);
-	
+
 	return ptr;
 }
 
@@ -3125,7 +3125,7 @@ const char* EDecoder::processTickReqParamsMsg(const char* ptr, const char* endPt
 	DECODE_FIELD(snapshotPermissions);
 
 	m_pEWrapper->tickReqParams(tickerId, minTick, bboExchange, snapshotPermissions);
-	
+
 	return ptr;
 }
 
@@ -3156,7 +3156,7 @@ const char* EDecoder::processHeadTimestampMsg(const char* ptr, const char* endPt
 	DECODE_FIELD(headTimestamp);
 
 	m_pEWrapper->headTimestamp(reqId, headTimestamp);
-	
+
 	return ptr;
 }
 
@@ -3194,7 +3194,7 @@ const char* EDecoder::processHistogramDataMsg(const char* ptr, const char* endPt
 	}
 
 	m_pEWrapper->histogramData(reqId, data);
-	
+
 	return ptr;
 }
 
@@ -3231,7 +3231,7 @@ const char* EDecoder::processRerouteMktDataReqMsg(const char* ptr, const char* e
 	DECODE_FIELD(exchange);
 
 	m_pEWrapper->rerouteMktDataReq(reqId, conId, exchange);
-	
+
 	return ptr;
 }
 
@@ -3263,7 +3263,7 @@ const char* EDecoder::processRerouteMktDepthReqMsg(const char* ptr, const char* 
 	DECODE_FIELD(exchange);
 
 	m_pEWrapper->rerouteMktDepthReq(reqId, conId, exchange);
-	
+
 	return ptr;
 }
 
@@ -3303,7 +3303,7 @@ const char* EDecoder::processPnLMsg(const char* ptr, const char* endPtr) {
     }
 
     m_pEWrapper->pnl(reqId, dailyPnL, unrealizedPnL, realizedPnL);
-    
+
     return ptr;
 }
 
@@ -3670,7 +3670,7 @@ const char* EDecoder::processOrderBoundMsgProtoBuf(const char* ptr, const char* 
 	return ptr;
 }
 
-const char* EDecoder::processCompletedOrderMsg(const char* ptr, const char* endPtr) 
+const char* EDecoder::processCompletedOrderMsg(const char* ptr, const char* endPtr)
 {
 	Order order;
 	Contract contract;
@@ -3779,7 +3779,7 @@ const char* EDecoder::processCompletedOrderMsgProtoBuf(const char* ptr, const ch
 	return ptr;
 }
 
-const char* EDecoder::processCompletedOrdersEndMsg(const char* ptr, const char* endPtr) 
+const char* EDecoder::processCompletedOrdersEndMsg(const char* ptr, const char* endPtr)
 {
 	m_pEWrapper->completedOrdersEnd();
 	return ptr;
