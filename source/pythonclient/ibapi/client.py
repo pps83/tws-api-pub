@@ -6226,7 +6226,7 @@ class EClient(object):
             if self.serverVersion() >= MIN_SERVER_VER_NEWS_QUERY_ORIGINS:
                 historicalNewsOptionsStr = ""
                 if historicalNewsOptions:
-                    for tagValue in historicalNewsOptionsStr:
+                    for tagValue in historicalNewsOptions:
                         historicalNewsOptionsStr += str(tagValue)
                 flds += [
                     make_field(historicalNewsOptionsStr),
@@ -7145,7 +7145,6 @@ class EClient(object):
         if self.serverVersion() < MIN_SERVER_VER_WSHE_CALENDAR:
             self.wrapper.error(
                 NO_VALID_ID,
-                currentTimeMillis(),
                 currentTimeMillis(),
                 UPDATE_TWS.code(),
                 UPDATE_TWS.msg() + " It does not support WSHE Calendar API.",
