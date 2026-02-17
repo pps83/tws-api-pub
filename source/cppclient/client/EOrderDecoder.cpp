@@ -486,15 +486,14 @@ bool EOrderDecoder::decodeNotHeld(const char*& ptr, const char* endPtr) {
 }
 
 bool EOrderDecoder::decodeDeltaNeutral(const char*& ptr, const char* endPtr) {
-    DeltaNeutralContract deltaNeutralContract;
     if( m_version >= 20) {
         bool deltaNeutralContractPresent = false;
         DECODE_FIELD(deltaNeutralContractPresent);
         if( deltaNeutralContractPresent){
-            DECODE_FIELD(deltaNeutralContract.conId);
-            DECODE_FIELD(deltaNeutralContract.delta);
-            DECODE_FIELD(deltaNeutralContract.price);
-            m_contract->deltaNeutralContract = &deltaNeutralContract;
+            m_contract->deltaNeutralContract = new DeltaNeutralContract();
+            DECODE_FIELD(m_contract->deltaNeutralContract->conId);
+            DECODE_FIELD(m_contract->deltaNeutralContract->delta);
+            DECODE_FIELD(m_contract->deltaNeutralContract->price);
         }
     }
 
