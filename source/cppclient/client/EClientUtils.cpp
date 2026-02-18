@@ -36,7 +36,7 @@ protobuf::ExecutionRequest EClientUtils::createExecutionRequestProto(int reqId, 
     return executionRequestProto;
 }
 
-protobuf::PlaceOrderRequest EClientUtils::createPlaceOrderRequestProto(OrderId orderId, const Contract& contract, const Order& order) {
+protobuf::PlaceOrderRequest EClientUtils::createPlaceOrderRequestProto(int orderId, const Contract& contract, const Order& order) {
     protobuf::PlaceOrderRequest placeOrderRequestProto;
     if (Utils::isValidValue(orderId)) placeOrderRequestProto.set_orderid(orderId);
     placeOrderRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
@@ -470,7 +470,7 @@ protobuf::ComboLeg EClientUtils::createComboLegProto(const ComboLeg& comboLeg, d
     return comboLegProto;
 }
 
-protobuf::CancelOrderRequest EClientUtils::createCancelOrderRequestProto(OrderId orderId, const OrderCancel& orderCancel) {
+protobuf::CancelOrderRequest EClientUtils::createCancelOrderRequestProto(int orderId, const OrderCancel& orderCancel) {
     protobuf::CancelOrderRequest cancelOrderRequestProto;
     if (Utils::isValidValue(orderId)) cancelOrderRequestProto.set_orderid(orderId);
     cancelOrderRequestProto.mutable_ordercancel()->CopyFrom(createOrderCancelProto(orderCancel));

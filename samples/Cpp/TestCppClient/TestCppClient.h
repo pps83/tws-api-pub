@@ -207,7 +207,7 @@ private:
 	State m_state;
 	time_t m_sleepDeadline;
 
-	OrderId m_orderId;
+	int m_orderId;
 	std::unique_ptr<EReader> m_pReader;
     bool m_extraAuth;
 	std::string m_bboExchange;

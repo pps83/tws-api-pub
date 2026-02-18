@@ -100,7 +100,7 @@ class EClientUtils {
 
 public:
 	static protobuf::ExecutionRequest createExecutionRequestProto(int reqId, const ExecutionFilter& filter);
-	static protobuf::PlaceOrderRequest createPlaceOrderRequestProto(OrderId id, const Contract& contract, const Order& order);
+	static protobuf::PlaceOrderRequest createPlaceOrderRequestProto(int id, const Contract& contract, const Order& order);
 	static protobuf::Order createOrderProto(const Order& order);
 	static protobuf::AttachedOrders createAttachedOrdersProto(const Order& order);
 	static std::list<protobuf::OrderCondition> createConditionsProto(Order order);
@@ -119,7 +119,7 @@ public:
 	static protobuf::DeltaNeutralContract* createDeltaNeutralContractProto(const Contract& contract);
 	static std::list<protobuf::ComboLeg> createComboLegProtoList(const Contract& contract, const Order& order);
 	static protobuf::ComboLeg createComboLegProto(const ComboLeg& comboLeg, double perLegPrice);
-	static protobuf::CancelOrderRequest createCancelOrderRequestProto(OrderId id, const OrderCancel& orderCancel);
+	static protobuf::CancelOrderRequest createCancelOrderRequestProto(int id, const OrderCancel& orderCancel);
 	static protobuf::GlobalCancelRequest createGlobalCancelRequestProto(const OrderCancel& orderCancel);
 	static protobuf::OrderCancel createOrderCancelProto(const OrderCancel& orderCancel);
 	static protobuf::AllOpenOrdersRequest createAllOpenOrdersRequestProto();

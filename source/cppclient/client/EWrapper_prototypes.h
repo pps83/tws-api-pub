@@ -7,18 +7,18 @@
 # define EWRAPPER_VIRTUAL_IMPL
 #endif
 
-virtual void tickPrice( TickerId tickerId, TickType field, double price, const TickAttrib& attrib) EWRAPPER_VIRTUAL_IMPL;
-virtual void tickSize(TickerId tickerId, TickType field, Decimal size) EWRAPPER_VIRTUAL_IMPL;
-virtual void tickOptionComputation( TickerId tickerId, TickType tickType, int tickAttrib, double impliedVol, double delta,
+virtual void tickPrice(int reqId, TickType field, double price, const TickAttrib& attrib) EWRAPPER_VIRTUAL_IMPL;
+virtual void tickSize(int reqId, TickType field, Decimal size) EWRAPPER_VIRTUAL_IMPL;
+virtual void tickOptionComputation(int reqId, TickType tickType, int tickAttrib, double impliedVol, double delta,
 	double optPrice, double pvDividend, double gamma, double vega, double theta, double undPrice) EWRAPPER_VIRTUAL_IMPL;
-virtual void tickGeneric(TickerId tickerId, TickType tickType, double value) EWRAPPER_VIRTUAL_IMPL;
-virtual void tickString(TickerId tickerId, TickType tickType, const std::string& value) EWRAPPER_VIRTUAL_IMPL;
-virtual void tickEFP(TickerId tickerId, TickType tickType, double basisPoints, const std::string& formattedBasisPoints,
+virtual void tickGeneric(int reqId, TickType tickType, double value) EWRAPPER_VIRTUAL_IMPL;
+virtual void tickString(int reqId, TickType tickType, const std::string& value) EWRAPPER_VIRTUAL_IMPL;
+virtual void tickEFP(int reqId, TickType tickType, double basisPoints, const std::string& formattedBasisPoints,
 	double totalDividends, int holdDays, const std::string& futureLastTradeDate, double dividendImpact, double dividendsToLastTradeDate) EWRAPPER_VIRTUAL_IMPL;
-virtual void orderStatus( OrderId orderId, const std::string& status, Decimal filled,
+virtual void orderStatus(int orderId, const std::string& status, Decimal filled,
 	Decimal remaining, double avgFillPrice, long long permId, int parentId,
 	double lastFillPrice, int clientId, const std::string& whyHeld, double mktCapPrice) EWRAPPER_VIRTUAL_IMPL;
-virtual void openOrder( OrderId orderId, const Contract&, const Order&, const OrderState&) EWRAPPER_VIRTUAL_IMPL;
+virtual void openOrder(int orderId, const Contract&, const Order&, const OrderState&) EWRAPPER_VIRTUAL_IMPL;
 virtual void openOrderEnd() EWRAPPER_VIRTUAL_IMPL;
 virtual void winError( const std::string& str, int lastError) EWRAPPER_VIRTUAL_IMPL;
 virtual void connectionClosed() EWRAPPER_VIRTUAL_IMPL;
@@ -29,34 +29,34 @@ virtual void updatePortfolio( const Contract& contract, Decimal position,
 	double unrealizedPNL, double realizedPNL, const std::string& accountName) EWRAPPER_VIRTUAL_IMPL;
 virtual void updateAccountTime(const std::string& timeStamp) EWRAPPER_VIRTUAL_IMPL;
 virtual void accountDownloadEnd(const std::string& accountName) EWRAPPER_VIRTUAL_IMPL;
-virtual void nextValidId( OrderId orderId) EWRAPPER_VIRTUAL_IMPL;
+virtual void nextValidId(int orderId) EWRAPPER_VIRTUAL_IMPL;
 virtual void contractDetails( int reqId, const ContractDetails& contractDetails) EWRAPPER_VIRTUAL_IMPL;
 virtual void bondContractDetails( int reqId, const ContractDetails& contractDetails) EWRAPPER_VIRTUAL_IMPL;
 virtual void contractDetailsEnd( int reqId) EWRAPPER_VIRTUAL_IMPL;
 virtual void execDetails( int reqId, const Contract& contract, const Execution& execution) EWRAPPER_VIRTUAL_IMPL;
 virtual void execDetailsEnd( int reqId) EWRAPPER_VIRTUAL_IMPL;
 virtual void error(int id, time_t errorTime, int errorCode,const std::string& errorString, const std::string& advancedOrderRejectJson) EWRAPPER_VIRTUAL_IMPL;
-virtual void updateMktDepth(TickerId id, int position, int operation, int side,
+virtual void updateMktDepth(int reqId, int position, int operation, int side,
 	double price, Decimal size) EWRAPPER_VIRTUAL_IMPL;
-virtual void updateMktDepthL2(TickerId id, int position, const std::string& marketMaker, int operation,
+virtual void updateMktDepthL2(int reqId, int position, const std::string& marketMaker, int operation,
 	int side, double price, Decimal size, bool isSmartDepth) EWRAPPER_VIRTUAL_IMPL;
 virtual void updateNewsBulletin(int msgId, int msgType, const std::string& newsMessage, const std::string& originExch) EWRAPPER_VIRTUAL_IMPL;
 virtual void managedAccounts( const std::string& accountsList) EWRAPPER_VIRTUAL_IMPL;
 virtual void receiveFA(faDataType pFaDataType, const std::string& cxml) EWRAPPER_VIRTUAL_IMPL;
-virtual void historicalData(TickerId reqId, const Bar& bar) EWRAPPER_VIRTUAL_IMPL;
+virtual void historicalData(int reqId, const Bar& bar) EWRAPPER_VIRTUAL_IMPL;
 virtual void historicalDataEnd(int reqId, const std::string& startDateStr, const std::string& endDateStr) EWRAPPER_VIRTUAL_IMPL;
 virtual void scannerParameters(const std::string& xml) EWRAPPER_VIRTUAL_IMPL;
 virtual void scannerData(int reqId, int rank, const ContractDetails& contractDetails,
 	const std::string& distance, const std::string& benchmark, const std::string& projection,
 	const std::string& legsStr) EWRAPPER_VIRTUAL_IMPL;
 virtual void scannerDataEnd(int reqId) EWRAPPER_VIRTUAL_IMPL;
-virtual void realtimeBar(TickerId reqId, long time, double open, double high, double low, double close,
+virtual void realtimeBar(int reqId, long time, double open, double high, double low, double close,
 	Decimal volume, Decimal wap, int count) EWRAPPER_VIRTUAL_IMPL;
 virtual void currentTime(long time) EWRAPPER_VIRTUAL_IMPL;
-virtual void fundamentalData(TickerId reqId, const std::string& data) EWRAPPER_VIRTUAL_IMPL;
+virtual void fundamentalData(int reqId, const std::string& data) EWRAPPER_VIRTUAL_IMPL;
 virtual void deltaNeutralValidation(int reqId, const DeltaNeutralContract& deltaNeutralContract) EWRAPPER_VIRTUAL_IMPL;
 virtual void tickSnapshotEnd( int reqId) EWRAPPER_VIRTUAL_IMPL;
-virtual void marketDataType( TickerId reqId, int marketDataType) EWRAPPER_VIRTUAL_IMPL;
+virtual void marketDataType(int reqId, int marketDataType) EWRAPPER_VIRTUAL_IMPL;
 virtual void commissionAndFeesReport( const CommissionAndFeesReport& commissionAndFeesReport) EWRAPPER_VIRTUAL_IMPL;
 virtual void position( const std::string& account, const Contract& contract, Decimal position, double avgCost) EWRAPPER_VIRTUAL_IMPL;
 virtual void positionEnd() EWRAPPER_VIRTUAL_IMPL;
@@ -80,16 +80,16 @@ virtual void softDollarTiers(int reqId, const std::vector<SoftDollarTier> &tiers
 virtual void familyCodes(const std::vector<FamilyCode> &familyCodes) EWRAPPER_VIRTUAL_IMPL;
 virtual void symbolSamples(int reqId, const std::vector<ContractDescription> &contractDescriptions) EWRAPPER_VIRTUAL_IMPL;
 virtual void mktDepthExchanges(const std::vector<DepthMktDataDescription> &depthMktDataDescriptions) EWRAPPER_VIRTUAL_IMPL;
-virtual void tickNews(int tickerId, time_t timeStamp, const std::string& providerCode, const std::string& articleId, const std::string& headline, const std::string& extraData) EWRAPPER_VIRTUAL_IMPL;
+virtual void tickNews(int reqId, time_t timeStamp, const std::string& providerCode, const std::string& articleId, const std::string& headline, const std::string& extraData) EWRAPPER_VIRTUAL_IMPL;
 virtual void smartComponents(int reqId, const SmartComponentsMap& theMap) EWRAPPER_VIRTUAL_IMPL;
-virtual void tickReqParams(int tickerId, double minTick, const std::string& bboExchange, int snapshotPermissions) EWRAPPER_VIRTUAL_IMPL;
+virtual void tickReqParams(int reqId, double minTick, const std::string& bboExchange, int snapshotPermissions) EWRAPPER_VIRTUAL_IMPL;
 virtual void newsProviders(const std::vector<NewsProvider> &newsProviders) EWRAPPER_VIRTUAL_IMPL;
 virtual void newsArticle(int requestId, int articleType, const std::string& articleText) EWRAPPER_VIRTUAL_IMPL;
 virtual void historicalNews(int requestId, const std::string& time, const std::string& providerCode, const std::string& articleId, const std::string& headline) EWRAPPER_VIRTUAL_IMPL;
 virtual void historicalNewsEnd(int requestId, bool hasMore) EWRAPPER_VIRTUAL_IMPL;
 virtual void headTimestamp(int reqId, const std::string& headTimestamp) EWRAPPER_VIRTUAL_IMPL;
 virtual void histogramData(int reqId, const HistogramDataVector& data) EWRAPPER_VIRTUAL_IMPL;
-virtual void historicalDataUpdate(TickerId reqId, const Bar& bar) EWRAPPER_VIRTUAL_IMPL;
+virtual void historicalDataUpdate(int reqId, const Bar& bar) EWRAPPER_VIRTUAL_IMPL;
 virtual void rerouteMktDataReq(int reqId, int conid, const std::string& exchange) EWRAPPER_VIRTUAL_IMPL;
 virtual void rerouteMktDepthReq(int reqId, int conid, const std::string& exchange) EWRAPPER_VIRTUAL_IMPL;
 virtual void marketRule(int marketRuleId, const std::vector<PriceIncrement> &priceIncrements) EWRAPPER_VIRTUAL_IMPL;
