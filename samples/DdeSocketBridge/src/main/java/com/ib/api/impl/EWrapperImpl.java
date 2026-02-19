@@ -919,14 +919,7 @@ public class EWrapperImpl implements EWrapper {
         m_twsService.updatePriceIncrements(0, priceIncrements);
     }
     
-    @Override
-    public void tickReqParams(int tickerId, double minTick, String bboExchange, int snapshotPermissions) {
-        System.out.println("tickReqParams TickerId [" + tickerId + "] MinTick [" + minTick + "]"
-                + " BboExchange [" + bboExchange + "] SnapshotPermissions [" + snapshotPermissions + "]");
-        m_twsService.updateMarketData(tickerId, Utils.MIN_TICK, minTick, DdeRequestStatus.SUBSCRIBED);
-        m_twsService.updateMarketData(tickerId, Utils.BBO_EXCHANGE, bboExchange, DdeRequestStatus.SUBSCRIBED);
-        m_twsService.updateMarketData(tickerId, Utils.SNAPSHOT_PERMISSIONS, snapshotPermissions, DdeRequestStatus.SUBSCRIBED);
-    }
+    @Override public void tickReqParams(int tickerId, double minTick, String bboExchange, int snapshotPermissions) { }
 
     @Override
     public void smartComponents(int reqId, Map<Integer, Entry<String, Character>> theMap) {
@@ -1071,7 +1064,35 @@ public class EWrapperImpl implements EWrapper {
     @Override public void updateMarketDepthProtoBuf(MarketDepthProto.MarketDepth marketDepthProto) { }
     @Override public void updateMarketDepthL2ProtoBuf(MarketDepthL2Proto.MarketDepthL2 marketDepthL2Proto) { }
     @Override public void marketDataTypeProtoBuf(MarketDataTypeProto.MarketDataType marketDataTypeProto) { }
-    @Override public void tickReqParamsProtoBuf(TickReqParamsProto.TickReqParams tickReqParamsProto) { }
+    @Override public void tickReqParamsProtoBuf(TickReqParamsProto.TickReqParams tickReqParamsProto) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("tickReqParams ");
+        if (tickReqParamsProto.hasReqId()) {
+            int tickerId = tickReqParamsProto.getReqId();
+            sb.append("TickerId [").append(tickerId).append("] ");
+            if (tickReqParamsProto.hasMinTick()) {
+                sb.append("MinTick [").append(tickReqParamsProto.getMinTick()).append("] ");
+                m_twsService.updateMarketData(tickerId, Utils.MIN_TICK, tickReqParamsProto.getMinTick(), DdeRequestStatus.SUBSCRIBED);
+            }
+            if (tickReqParamsProto.hasBboExchange()) {
+                sb.append("BboExchange [").append(tickReqParamsProto.getBboExchange()).append("] ");
+                m_twsService.updateMarketData(tickerId, Utils.BBO_EXCHANGE, tickReqParamsProto.getBboExchange(), DdeRequestStatus.SUBSCRIBED);
+            }
+            if (tickReqParamsProto.hasSnapshotPermissions()) {
+                sb.append("SnapshotPermissions [").append(tickReqParamsProto.getSnapshotPermissions()).append("] ");
+                m_twsService.updateMarketData(tickerId, Utils.SNAPSHOT_PERMISSIONS, tickReqParamsProto.getSnapshotPermissions(), DdeRequestStatus.SUBSCRIBED);
+            }
+            if (tickReqParamsProto.hasLastPricePrecision()) {
+                sb.append("LastPricePrecision [").append(tickReqParamsProto.getLastPricePrecision()).append("] ");
+                m_twsService.updateMarketData(tickerId, Utils.LAST_PRICE_PRECISION, tickReqParamsProto.getLastPricePrecision(), DdeRequestStatus.SUBSCRIBED);
+            }
+            if (tickReqParamsProto.hasLastSizePrecision()) {
+                sb.append("LastSizePrecision [").append(tickReqParamsProto.getLastSizePrecision()).append("]");
+                m_twsService.updateMarketData(tickerId, Utils.LAST_SIZE_PRECISION, tickReqParamsProto.getLastSizePrecision(), DdeRequestStatus.SUBSCRIBED);
+            }
+        }
+        System.out.println(sb.toString());
+    }
     @Override public void updateAccountValueProtoBuf(AccountValueProto.AccountValue accounValueProto) { }
     @Override public void updatePortfolioProtoBuf(PortfolioValueProto.PortfolioValue portfolioValueProto) { }
     @Override public void updateAccountTimeProtoBuf(AccountUpdateTimeProto.AccountUpdateTime accountUpdateTimeProto) { }

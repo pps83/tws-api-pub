@@ -55,7 +55,7 @@ Public Sub RequestHeadTimestamp_Click()
         If contractTable(id, Col_SECTYPE).value <> STR_EMPTY Then
 
             ' create contract
-            Dim lContractInfo As TwsLib.IContract
+            Dim lContractInfo As TWSLib.IContract
             Set lContractInfo = Api.Tws.createContract()
     
             ' fill contract structure

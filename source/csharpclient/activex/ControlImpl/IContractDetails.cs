@@ -147,5 +147,9 @@ namespace TWSLib
         string eventContractDescription2 { get; }
         [DispId(70)]
         object minAlgoSize { get; }
+        [DispId(71)]
+        object lastPricePrecision { get; }
+        [DispId(72)]
+        object lastSizePrecision { get; }
     }
 }

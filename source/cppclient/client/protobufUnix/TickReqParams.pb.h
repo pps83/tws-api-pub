@@ -181,6 +181,8 @@ class TickReqParams PROTOBUF_FINAL :
   enum : int {
     kMinTickFieldNumber = 2,
     kBboExchangeFieldNumber = 3,
+    kLastPricePrecisionFieldNumber = 5,
+    kLastSizePrecisionFieldNumber = 6,
     kReqIdFieldNumber = 1,
     kSnapshotPermissionsFieldNumber = 4,
   };
@@ -242,6 +244,64 @@ class TickReqParams PROTOBUF_FINAL :
   std::string* _internal_mutable_bboexchange();
   public:
 
+  // string lastPricePrecision = 5;
+  bool has_lastpriceprecision() const;
+  private:
+  bool _internal_has_lastpriceprecision() const;
+  public:
+  void clear_lastpriceprecision();
+  const std::string& lastpriceprecision() const;
+  void set_lastpriceprecision(const std::string& value);
+  void set_lastpriceprecision(std::string&& value);
+  void set_lastpriceprecision(const char* value);
+  void set_lastpriceprecision(const char* value, size_t size);
+  std::string* mutable_lastpriceprecision();
+  std::string* release_lastpriceprecision();
+  void set_allocated_lastpriceprecision(std::string* lastpriceprecision);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_lastpriceprecision();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_lastpriceprecision(
+      std::string* lastpriceprecision);
+  private:
+  const std::string& _internal_lastpriceprecision() const;
+  void _internal_set_lastpriceprecision(const std::string& value);
+  std::string* _internal_mutable_lastpriceprecision();
+  public:
+
+  // string lastSizePrecision = 6;
+  bool has_lastsizeprecision() const;
+  private:
+  bool _internal_has_lastsizeprecision() const;
+  public:
+  void clear_lastsizeprecision();
+  const std::string& lastsizeprecision() const;
+  void set_lastsizeprecision(const std::string& value);
+  void set_lastsizeprecision(std::string&& value);
+  void set_lastsizeprecision(const char* value);
+  void set_lastsizeprecision(const char* value, size_t size);
+  std::string* mutable_lastsizeprecision();
+  std::string* release_lastsizeprecision();
+  void set_allocated_lastsizeprecision(std::string* lastsizeprecision);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_lastsizeprecision();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_lastsizeprecision(
+      std::string* lastsizeprecision);
+  private:
+  const std::string& _internal_lastsizeprecision() const;
+  void _internal_set_lastsizeprecision(const std::string& value);
+  std::string* _internal_mutable_lastsizeprecision();
+  public:
+
   // int32 reqId = 1;
   bool has_reqid() const;
   private:
@@ -279,6 +339,8 @@ class TickReqParams PROTOBUF_FINAL :
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr mintick_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr bboexchange_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr lastpriceprecision_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr lastsizeprecision_;
   ::PROTOBUF_NAMESPACE_ID::int32 reqid_;
   ::PROTOBUF_NAMESPACE_ID::int32 snapshotpermissions_;
   friend struct ::TableStruct_TickReqParams_2eproto;
@@ -296,7 +358,7 @@ class TickReqParams PROTOBUF_FINAL :
 
 // int32 reqId = 1;
 inline bool TickReqParams::_internal_has_reqid() const {
-  bool value = (_has_bits_[0] & 0x00000004u) != 0;
+  bool value = (_has_bits_[0] & 0x00000010u) != 0;
   return value;
 }
 inline bool TickReqParams::has_reqid() const {
@@ -304,7 +366,7 @@ inline bool TickReqParams::has_reqid() const {
 }
 inline void TickReqParams::clear_reqid() {
   reqid_ = 0;
-  _has_bits_[0] &= ~0x00000004u;
+  _has_bits_[0] &= ~0x00000010u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::int32 TickReqParams::_internal_reqid() const {
   return reqid_;
@@ -314,7 +376,7 @@ inline ::PROTOBUF_NAMESPACE_ID::int32 TickReqParams::reqid() const {
   return _internal_reqid();
 }
 inline void TickReqParams::_internal_set_reqid(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _has_bits_[0] |= 0x00000004u;
+  _has_bits_[0] |= 0x00000010u;
   reqid_ = value;
 }
 inline void TickReqParams::set_reqid(::PROTOBUF_NAMESPACE_ID::int32 value) {
@@ -510,7 +572,7 @@ inline void TickReqParams::unsafe_arena_set_allocated_bboexchange(
 
 // int32 snapshotPermissions = 4;
 inline bool TickReqParams::_internal_has_snapshotpermissions() const {
-  bool value = (_has_bits_[0] & 0x00000008u) != 0;
+  bool value = (_has_bits_[0] & 0x00000020u) != 0;
   return value;
 }
 inline bool TickReqParams::has_snapshotpermissions() const {
@@ -518,7 +580,7 @@ inline bool TickReqParams::has_snapshotpermissions() const {
 }
 inline void TickReqParams::clear_snapshotpermissions() {
   snapshotpermissions_ = 0;
-  _has_bits_[0] &= ~0x00000008u;
+  _has_bits_[0] &= ~0x00000020u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::int32 TickReqParams::_internal_snapshotpermissions() const {
   return snapshotpermissions_;
@@ -528,12 +590,198 @@ inline ::PROTOBUF_NAMESPACE_ID::int32 TickReqParams::snapshotpermissions() const
   return _internal_snapshotpermissions();
 }
 inline void TickReqParams::_internal_set_snapshotpermissions(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _has_bits_[0] |= 0x00000008u;
+  _has_bits_[0] |= 0x00000020u;
   snapshotpermissions_ = value;
 }
 inline void TickReqParams::set_snapshotpermissions(::PROTOBUF_NAMESPACE_ID::int32 value) {
   _internal_set_snapshotpermissions(value);
   // @@protoc_insertion_point(field_set:protobuf.TickReqParams.snapshotPermissions)
+}
+
+// string lastPricePrecision = 5;
+inline bool TickReqParams::_internal_has_lastpriceprecision() const {
+  bool value = (_has_bits_[0] & 0x00000004u) != 0;
+  return value;
+}
+inline bool TickReqParams::has_lastpriceprecision() const {
+  return _internal_has_lastpriceprecision();
+}
+inline void TickReqParams::clear_lastpriceprecision() {
+  lastpriceprecision_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  _has_bits_[0] &= ~0x00000004u;
+}
+inline const std::string& TickReqParams::lastpriceprecision() const {
+  // @@protoc_insertion_point(field_get:protobuf.TickReqParams.lastPricePrecision)
+  return _internal_lastpriceprecision();
+}
+inline void TickReqParams::set_lastpriceprecision(const std::string& value) {
+  _internal_set_lastpriceprecision(value);
+  // @@protoc_insertion_point(field_set:protobuf.TickReqParams.lastPricePrecision)
+}
+inline std::string* TickReqParams::mutable_lastpriceprecision() {
+  // @@protoc_insertion_point(field_mutable:protobuf.TickReqParams.lastPricePrecision)
+  return _internal_mutable_lastpriceprecision();
+}
+inline const std::string& TickReqParams::_internal_lastpriceprecision() const {
+  return lastpriceprecision_.Get();
+}
+inline void TickReqParams::_internal_set_lastpriceprecision(const std::string& value) {
+  _has_bits_[0] |= 0x00000004u;
+  lastpriceprecision_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void TickReqParams::set_lastpriceprecision(std::string&& value) {
+  _has_bits_[0] |= 0x00000004u;
+  lastpriceprecision_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:protobuf.TickReqParams.lastPricePrecision)
+}
+inline void TickReqParams::set_lastpriceprecision(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _has_bits_[0] |= 0x00000004u;
+  lastpriceprecision_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:protobuf.TickReqParams.lastPricePrecision)
+}
+inline void TickReqParams::set_lastpriceprecision(const char* value,
+    size_t size) {
+  _has_bits_[0] |= 0x00000004u;
+  lastpriceprecision_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:protobuf.TickReqParams.lastPricePrecision)
+}
+inline std::string* TickReqParams::_internal_mutable_lastpriceprecision() {
+  _has_bits_[0] |= 0x00000004u;
+  return lastpriceprecision_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* TickReqParams::release_lastpriceprecision() {
+  // @@protoc_insertion_point(field_release:protobuf.TickReqParams.lastPricePrecision)
+  if (!_internal_has_lastpriceprecision()) {
+    return nullptr;
+  }
+  _has_bits_[0] &= ~0x00000004u;
+  return lastpriceprecision_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void TickReqParams::set_allocated_lastpriceprecision(std::string* lastpriceprecision) {
+  if (lastpriceprecision != nullptr) {
+    _has_bits_[0] |= 0x00000004u;
+  } else {
+    _has_bits_[0] &= ~0x00000004u;
+  }
+  lastpriceprecision_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), lastpriceprecision,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:protobuf.TickReqParams.lastPricePrecision)
+}
+inline std::string* TickReqParams::unsafe_arena_release_lastpriceprecision() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:protobuf.TickReqParams.lastPricePrecision)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  _has_bits_[0] &= ~0x00000004u;
+  return lastpriceprecision_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void TickReqParams::unsafe_arena_set_allocated_lastpriceprecision(
+    std::string* lastpriceprecision) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (lastpriceprecision != nullptr) {
+    _has_bits_[0] |= 0x00000004u;
+  } else {
+    _has_bits_[0] &= ~0x00000004u;
+  }
+  lastpriceprecision_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      lastpriceprecision, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:protobuf.TickReqParams.lastPricePrecision)
+}
+
+// string lastSizePrecision = 6;
+inline bool TickReqParams::_internal_has_lastsizeprecision() const {
+  bool value = (_has_bits_[0] & 0x00000008u) != 0;
+  return value;
+}
+inline bool TickReqParams::has_lastsizeprecision() const {
+  return _internal_has_lastsizeprecision();
+}
+inline void TickReqParams::clear_lastsizeprecision() {
+  lastsizeprecision_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  _has_bits_[0] &= ~0x00000008u;
+}
+inline const std::string& TickReqParams::lastsizeprecision() const {
+  // @@protoc_insertion_point(field_get:protobuf.TickReqParams.lastSizePrecision)
+  return _internal_lastsizeprecision();
+}
+inline void TickReqParams::set_lastsizeprecision(const std::string& value) {
+  _internal_set_lastsizeprecision(value);
+  // @@protoc_insertion_point(field_set:protobuf.TickReqParams.lastSizePrecision)
+}
+inline std::string* TickReqParams::mutable_lastsizeprecision() {
+  // @@protoc_insertion_point(field_mutable:protobuf.TickReqParams.lastSizePrecision)
+  return _internal_mutable_lastsizeprecision();
+}
+inline const std::string& TickReqParams::_internal_lastsizeprecision() const {
+  return lastsizeprecision_.Get();
+}
+inline void TickReqParams::_internal_set_lastsizeprecision(const std::string& value) {
+  _has_bits_[0] |= 0x00000008u;
+  lastsizeprecision_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void TickReqParams::set_lastsizeprecision(std::string&& value) {
+  _has_bits_[0] |= 0x00000008u;
+  lastsizeprecision_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:protobuf.TickReqParams.lastSizePrecision)
+}
+inline void TickReqParams::set_lastsizeprecision(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _has_bits_[0] |= 0x00000008u;
+  lastsizeprecision_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:protobuf.TickReqParams.lastSizePrecision)
+}
+inline void TickReqParams::set_lastsizeprecision(const char* value,
+    size_t size) {
+  _has_bits_[0] |= 0x00000008u;
+  lastsizeprecision_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:protobuf.TickReqParams.lastSizePrecision)
+}
+inline std::string* TickReqParams::_internal_mutable_lastsizeprecision() {
+  _has_bits_[0] |= 0x00000008u;
+  return lastsizeprecision_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* TickReqParams::release_lastsizeprecision() {
+  // @@protoc_insertion_point(field_release:protobuf.TickReqParams.lastSizePrecision)
+  if (!_internal_has_lastsizeprecision()) {
+    return nullptr;
+  }
+  _has_bits_[0] &= ~0x00000008u;
+  return lastsizeprecision_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void TickReqParams::set_allocated_lastsizeprecision(std::string* lastsizeprecision) {
+  if (lastsizeprecision != nullptr) {
+    _has_bits_[0] |= 0x00000008u;
+  } else {
+    _has_bits_[0] &= ~0x00000008u;
+  }
+  lastsizeprecision_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), lastsizeprecision,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:protobuf.TickReqParams.lastSizePrecision)
+}
+inline std::string* TickReqParams::unsafe_arena_release_lastsizeprecision() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:protobuf.TickReqParams.lastSizePrecision)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  _has_bits_[0] &= ~0x00000008u;
+  return lastsizeprecision_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void TickReqParams::unsafe_arena_set_allocated_lastsizeprecision(
+    std::string* lastsizeprecision) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (lastsizeprecision != nullptr) {
+    _has_bits_[0] |= 0x00000008u;
+  } else {
+    _has_bits_[0] &= ~0x00000008u;
+  }
+  lastsizeprecision_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      lastsizeprecision, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:protobuf.TickReqParams.lastSizePrecision)
 }
 
 #ifdef __GNUC__

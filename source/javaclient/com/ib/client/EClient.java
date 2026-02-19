@@ -436,9 +436,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_CONFIG = 219;
     protected static final int MIN_SERVER_VER_MARKET_DATA_VOLUMES_IN_SHARES = 220;
     protected static final int MIN_SERVER_VER_UPDATE_CONFIG = 221;
+    protected static final int MIN_SERVER_VER_FRACTIONAL_LAST_SIZE = 222;
 
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_UPDATE_CONFIG; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_FRACTIONAL_LAST_SIZE; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();

@@ -1995,15 +1995,7 @@ namespace TWSLib
                 sc.Post(state => tmp(reqId, new ComSmartComponentList(theMap)), null);
         }
 
-        public delegate void tickReqParamsDelegate(int tickerId, double minTick, string bboExchange, int snapshotPermissions);
-        public event tickReqParamsDelegate tickReqParams;
-        void EWrapper.tickReqParams(int tickerId, double minTick, string bboExchange, int snapshotPermissions)
-        {
-            var tmp = this.tickReqParams;
-
-            if (tmp != null)
-                sc.Post(state => tmp(tickerId, minTick, bboExchange, snapshotPermissions), null);
-        }
+        void EWrapper.tickReqParams(int tickerId, double minTick, string bboExchange, int snapshotPermissions) { }
 
         public delegate void newsProvidersDelegate(INewsProviderList newsProviders);
         public event newsProvidersDelegate newsProviders;
@@ -2296,7 +2288,17 @@ namespace TWSLib
         void EWrapper.updateMarketDepthProtoBuf(IBApi.protobuf.MarketDepth marketDepthProto) { }
         void EWrapper.updateMarketDepthL2ProtoBuf(IBApi.protobuf.MarketDepthL2 marketDepthL2Proto) { }
         void EWrapper.marketDataTypeProtoBuf(IBApi.protobuf.MarketDataType marketDataTypeProto) { }
-        void EWrapper.tickReqParamsProtoBuf(IBApi.protobuf.TickReqParams tickReqParamsProto) { }
+
+        public delegate void tickReqParamsExDelegate(ITickReqParams tickReqParams);
+        public event tickReqParamsExDelegate tickReqParamsEx;
+        void EWrapper.tickReqParamsProtoBuf(IBApi.protobuf.TickReqParams tickReqParamsProto)
+        {
+            var tmp = this.tickReqParamsEx;
+
+            if (tmp != null)
+                sc.Post(state => tmp(new ComTickReqParams(tickReqParamsProto)), null);
+        }
+
         void EWrapper.updateAccountValueProtoBuf(IBApi.protobuf.AccountValue accountValueProto) { }
         void EWrapper.updatePortfolioProtoBuf(IBApi.protobuf.PortfolioValue portfolioValueProto) { }
         void EWrapper.updateAccountTimeProtoBuf(IBApi.protobuf.AccountUpdateTime accountUpdateTimeProto) { }

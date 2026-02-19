@@ -174,5 +174,6 @@ namespace IBApi
         public const int MIN_SERVER_VER_CONFIG = 219;
         public const int MIN_SERVER_VER_MARKET_DATA_VOLUMES_IN_SHARES = 220;
         public const int MIN_SERVER_VER_UPDATE_CONFIG = 221;
+        public const int MIN_SERVER_VER_FRACTIONAL_LAST_SIZE = 222;
     }
 }

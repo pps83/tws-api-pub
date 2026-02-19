@@ -15,7 +15,7 @@ Option Explicit
 Const STR_CONNECTION_CLOSED = "Connection to TWS is closed"
 
 ' data members
-Private WithEvents m_Tws As TwsLib.Tws
+Private WithEvents m_Tws As TWSLib.Tws
 Attribute m_Tws.VB_VarHelpID = -1
 Private m_orderId As Long
 
@@ -23,7 +23,7 @@ Private m_orderId As Long
 ' constructor
 '===============
 Private Sub Class_Initialize()
-    Set m_Tws = New TwsLib.Tws
+    Set m_Tws = New TWSLib.Tws
    
     General.SetDisconnected
 End Sub
@@ -35,7 +35,7 @@ Private Sub Class_Terminate()
     Set m_Tws = Nothing
 End Sub
 
-Public Property Get Tws() As TwsLib.Tws
+Public Property Get Tws() As TWSLib.Tws
 Set Tws = m_Tws
 End Property
 
@@ -125,7 +125,7 @@ Private Sub m_Tws_headTimestamp(ByVal reqId As Long, ByVal timeStamp As String)
     HeadTimestamp.UpdateHeadTimestamp reqId, timeStamp
 End Sub
 
-Private Sub m_Tws_histogramData(ByVal reqId As Long, ByVal data As TwsLib.IHistogramEntry)
+Private Sub m_Tws_histogramData(ByVal reqId As Long, ByVal data As TWSLib.IHistogramEntry)
     On Error Resume Next
     Histogram.UpdateHistogramData reqId, data.price, data.Size
 End Sub
@@ -154,7 +154,7 @@ Private Sub m_Tws_newsArticle(ByVal requestId As Long, ByVal articleType As Long
     News.newsArticle requestId, articleType, articleText
 End Sub
 
-Private Sub m_Tws_newsProviders(ByVal newsProviders As TwsLib.INewsProviderList)
+Private Sub m_Tws_newsProviders(ByVal newsProviders As TWSLib.INewsProviderList)
     News.newsProviders newsProviders
 End Sub
 
@@ -189,7 +189,7 @@ Private Sub m_Tws_orderStatus2(ByVal id As Long, ByVal status As String, ByVal f
     OpenOrders.UpdateOrderStatus id, status, filled, remaining, avgFillPrice, parentId, permId, lastFillPrice
 End Sub
 
-Private Sub m_Tws_openOrderEx(ByVal orderId As Long, ByVal contract As TwsLib.IContract, ByVal order As TwsLib.IOrder, ByVal orderState As TwsLib.IOrderState)
+Private Sub m_Tws_openOrderEx(ByVal orderId As Long, ByVal contract As TWSLib.IContract, ByVal order As TWSLib.IOrder, ByVal orderState As TWSLib.IOrderState)
     On Error Resume Next
     If order.WhatIf Then
         ' update order status (WhatIf) in Basic Orders/Advance Orders sheet
@@ -238,7 +238,7 @@ Private Sub m_Tws_securityDefinitionOptionParameter(ByVal reqId As Long, ByVal E
     
 End Sub
 
-Private Sub m_Tws_smartComponents(ByVal reqId As Long, ByVal theMap As TwsLib.IComList)
+Private Sub m_Tws_smartComponents(ByVal reqId As Long, ByVal theMap As TWSLib.IComList)
     Dim i As Long
     Dim component As ISmartComponent
     
@@ -249,7 +249,7 @@ Private Sub m_Tws_smartComponents(ByVal reqId As Long, ByVal theMap As TwsLib.IC
     Next
 End Sub
 
-Private Sub m_Tws_softDollarTiers(ByVal reqId As Long, ByVal tiers As TwsLib.IComList)
+Private Sub m_Tws_softDollarTiers(ByVal reqId As Long, ByVal tiers As TWSLib.IComList)
     Dim i As Long
     Dim tier As ISoftDollarTier
     
@@ -350,7 +350,7 @@ Private Sub m_Tws_updateAccountValue(ByVal accountKey As String, ByVal accountVa
     Account.UpdateAccountValue accountKey, accountValue, accountCurrency, accountName
 End Sub
 
-Private Sub m_Tws_updatePortfolioEx(ByVal contract As TwsLib.IContract, ByVal position As Variant, ByVal marketPrice As Double, ByVal marketValue As Double, ByVal averageCost As Double, ByVal unrealizedPNL As Double, ByVal realizedPNL As Double, ByVal accountName As String)
+Private Sub m_Tws_updatePortfolioEx(ByVal contract As TWSLib.IContract, ByVal position As Variant, ByVal marketPrice As Double, ByVal marketValue As Double, ByVal averageCost As Double, ByVal unrealizedPNL As Double, ByVal realizedPNL As Double, ByVal accountName As String)
     On Error Resume Next
     Portfolio.UpdatePortfolio contract, position, marketPrice, marketValue, averageCost, unrealizedPNL, realizedPNL, accountName
 End Sub
@@ -366,7 +366,7 @@ End Sub
 '-----------------------------
 ' execution events
 '-----------------------------
-Private Sub m_Tws_execDetailsEx(ByVal reqId As Long, ByVal contract As TwsLib.IContract, ByVal execution As TwsLib.IExecution)
+Private Sub m_Tws_execDetailsEx(ByVal reqId As Long, ByVal contract As TWSLib.IContract, ByVal execution As TWSLib.IExecution)
     On Error Resume Next
     Executions.UpdateExecution reqId, contract, execution
 End Sub
@@ -382,12 +382,12 @@ End Sub
 '---------------------------------------
 ' contractbond contract details events
 '---------------------------------------
-Private Sub m_Tws_contractDetailsEx(ByVal reqId As Long, ByVal conDetails As TwsLib.IContractDetails)
+Private Sub m_Tws_contractDetailsEx(ByVal reqId As Long, ByVal conDetails As TWSLib.IContractDetails)
     On Error Resume Next
     ContractDetails.UpdateContractDetails reqId, conDetails
 End Sub
 
-Private Sub m_Tws_bondContractDetailsEx(ByVal reqId As Long, ByVal ContractDetails As TwsLib.IContractDetails)
+Private Sub m_Tws_bondContractDetailsEx(ByVal reqId As Long, ByVal ContractDetails As TWSLib.IContractDetails)
     On Error Resume Next
     BondContractDetails.UpdateBondContractDetails reqId, ContractDetails
 End Sub
@@ -426,7 +426,7 @@ Private Sub m_Tws_scannerParameters(ByVal xml As String)
     MarketScanner.UpdateScannerParameters xml
 End Sub
 
-Private Sub m_Tws_scannerDataEx(ByVal reqId As Long, ByVal rank As Long, ByVal ContractDetails As TwsLib.IContractDetails, ByVal distance As String, ByVal benchmark As String, ByVal projection As String, ByVal legsStr As String)
+Private Sub m_Tws_scannerDataEx(ByVal reqId As Long, ByVal rank As Long, ByVal ContractDetails As TWSLib.IContractDetails, ByVal distance As String, ByVal benchmark As String, ByVal projection As String, ByVal legsStr As String)
     On Error Resume Next
     MarketScanner.UpdateScannerData reqId, rank, ContractDetails, distance, benchmark, projection, legsStr
 End Sub
@@ -447,7 +447,7 @@ End Sub
 '-----------------------------
 ' commission and fees reports
 '-----------------------------
-Private Sub m_Tws_commissionAndFeesReport(ByVal commissionAndFeesReport As TwsLib.ICommissionAndFeesReport)
+Private Sub m_Tws_commissionAndFeesReport(ByVal commissionAndFeesReport As TWSLib.ICommissionAndFeesReport)
     On Error Resume Next
     CommissionAndFeesReports.UpdateCommissionAndFeesReports commissionAndFeesReport
 End Sub
@@ -463,7 +463,7 @@ End Sub
 '-----------------------------
 ' positions  multi
 '-----------------------------
-Private Sub m_Tws_positionMulti(ByVal requestId As Long, ByVal Account As String, ByVal modelCode As String, ByVal contract As TwsLib.IContract, ByVal position As Variant, ByVal avgCost As Double)
+Private Sub m_Tws_positionMulti(ByVal requestId As Long, ByVal Account As String, ByVal modelCode As String, ByVal contract As TWSLib.IContract, ByVal position As Variant, ByVal avgCost As Double)
     On Error Resume Next
     PositionsMulti.PositionMulti requestId, Account, modelCode, contract, position, avgCost
 End Sub
@@ -471,7 +471,7 @@ End Sub
 '-----------------------------
 ' family codes
 '-----------------------------
-Private Sub m_Tws_familyCodes(ByVal famCodes As TwsLib.IFamilyCodeList)
+Private Sub m_Tws_familyCodes(ByVal famCodes As TWSLib.IFamilyCodeList)
     On Error Resume Next
     FamilyCodes.FamilyCodes famCodes
 End Sub
@@ -479,7 +479,7 @@ End Sub
 '-----------------------------
 ' symbol samples
 '-----------------------------
-Private Sub m_Tws_symbolSamples(ByVal reqId As Long, ByVal contractDescriptions As TwsLib.IContractDescriptionList)
+Private Sub m_Tws_symbolSamples(ByVal reqId As Long, ByVal contractDescriptions As TWSLib.IContractDescriptionList)
     On Error Resume Next
     SymbolSamples.SymbolSamples reqId, contractDescriptions
 End Sub
@@ -487,7 +487,7 @@ End Sub
 '-----------------------------
 ' mkt depth exchanges
 '-----------------------------
-Private Sub m_Tws_mktDepthExchanges(ByVal depthMktDataDescriptions As TwsLib.IDepthMktDataDescriptionList)
+Private Sub m_Tws_mktDepthExchanges(ByVal depthMktDataDescriptions As TWSLib.IDepthMktDataDescriptionList)
     On Error Resume Next
     MarketDepth.MktDepthExchanges depthMktDataDescriptions
 End Sub
@@ -495,7 +495,7 @@ End Sub
 '-----------------------------
 ' tick-by-tick all last
 '-----------------------------
-Private Sub m_Tws_tickByTickAllLast(ByVal reqId As Long, ByVal tickType As Long, ByVal time As String, ByVal price As Double, ByVal Size As Variant, ByVal tickAttribLast As TwsLib.ITickAttribLast, ByVal Exchange As String, ByVal specialConditions As String)
+Private Sub m_Tws_tickByTickAllLast(ByVal reqId As Long, ByVal tickType As Long, ByVal time As String, ByVal price As Double, ByVal Size As Variant, ByVal tickAttribLast As TWSLib.ITickAttribLast, ByVal Exchange As String, ByVal specialConditions As String)
     On Error Resume Next
     TickByTick.TickByTickAllLast reqId, tickType, time, price, Size, tickAttribLast, Exchange, specialConditions
 End Sub
@@ -503,7 +503,7 @@ End Sub
 '-----------------------------
 ' tick-by-tick bid ask
 '-----------------------------
-Private Sub m_Tws_tickByTickBidAsk(ByVal reqId As Long, ByVal time As String, ByVal bidPrice As Double, ByVal askPrice As Double, ByVal bidSize As Variant, ByVal askSize As Variant, ByVal tickAttribBidAsk As TwsLib.ITickAttribBidAsk)
+Private Sub m_Tws_tickByTickBidAsk(ByVal reqId As Long, ByVal time As String, ByVal bidPrice As Double, ByVal askPrice As Double, ByVal bidSize As Variant, ByVal askSize As Variant, ByVal tickAttribBidAsk As TWSLib.ITickAttribBidAsk)
     On Error Resume Next
     TickByTick.TickByTickBidAsk reqId, time, bidPrice, askPrice, bidSize, askSize, tickAttribBidAsk
 End Sub
@@ -519,7 +519,7 @@ End Sub
 '-----------------------------
 ' historical ticks last
 '-----------------------------
-Private Sub m_Tws_historicalTicksLast(ByVal reqId As Long, ByVal ticks As TwsLib.IHistoricalTickLastList, ByVal done As Boolean)
+Private Sub m_Tws_historicalTicksLast(ByVal reqId As Long, ByVal ticks As TWSLib.IHistoricalTickLastList, ByVal done As Boolean)
     On Error Resume Next
     If Not ticks Is Nothing Then
         HistoricalData.UpdateHistoricalTicksLast reqId, ticks, done
@@ -529,7 +529,7 @@ End Sub
 '-----------------------------
 ' historical ticks bid/ask
 '-----------------------------
-Private Sub m_Tws_historicalTicksBidAsk(ByVal reqId As Long, ByVal ticks As TwsLib.IHistoricalTickBidAskList, ByVal done As Boolean)
+Private Sub m_Tws_historicalTicksBidAsk(ByVal reqId As Long, ByVal ticks As TWSLib.IHistoricalTickBidAskList, ByVal done As Boolean)
     On Error Resume Next
     If Not ticks Is Nothing Then
         HistoricalData.UpdateHistoricalTicksBidAsk reqId, ticks, done
@@ -539,7 +539,7 @@ End Sub
 '-----------------------------
 ' historical ticks
 '-----------------------------
-Private Sub m_Tws_historicalTicks(ByVal reqId As Long, ByVal ticks As TwsLib.IHistoricalTickList, ByVal done As Boolean)
+Private Sub m_Tws_historicalTicks(ByVal reqId As Long, ByVal ticks As TWSLib.IHistoricalTickList, ByVal done As Boolean)
     On Error Resume Next
     If Not ticks Is Nothing Then
         HistoricalData.UpdateHistoricalTicks reqId, ticks, done
@@ -550,7 +550,7 @@ End Sub
 '-----------------------------
 ' completed order
 '-----------------------------
-Private Sub m_Tws_completedOrder(ByVal contract As TwsLib.IContract, ByVal order As TwsLib.IOrder, ByVal orderState As TwsLib.IOrderState)
+Private Sub m_Tws_completedOrder(ByVal contract As TWSLib.IContract, ByVal order As TWSLib.IOrder, ByVal orderState As TWSLib.IOrderState)
     On Error Resume Next
     CompletedOrders.UpdateCompletedOrder contract, order, orderState
 End Sub
@@ -558,7 +558,7 @@ End Sub
 '-----------------------------
 ' historical schedule
 '-----------------------------
-Private Sub m_Tws_historicalSchedule(ByVal reqId As Long, ByVal startDateTime As String, ByVal endDateTime As String, ByVal timeZone As String, ByVal sessions As TwsLib.IHistoricalSessionList)
+Private Sub m_Tws_historicalSchedule(ByVal reqId As Long, ByVal startDateTime As String, ByVal endDateTime As String, ByVal timeZone As String, ByVal sessions As TWSLib.IHistoricalSessionList)
     On Error Resume Next
     HistoricalData.UpdateHistoricalSchedule reqId, startDateTime, endDateTime, timeZone, sessions
 End Sub
@@ -569,5 +569,13 @@ End Sub
 Private Sub m_Tws_userInfo(ByVal reqId As Long, ByVal whiteBrandingId As String)
     On Error Resume Next
     Account.UserInfo reqId, whiteBrandingId
+End Sub
+
+'-----------------------------
+' tick req params
+'-----------------------------
+Private Sub m_Tws_tickReqParamsEx(ByVal tickReqParams As TWSLib.ITickReqParams)
+    On Error Resume Next
+    Tickers.UpdateTickersSheetWithTickReqParams tickReqParams
 End Sub
 

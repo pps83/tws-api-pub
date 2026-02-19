@@ -622,6 +622,24 @@ namespace TWSLib
             set { if (data != null) data.MinAlgoSize = Util.GetDecimal(value); }
         }
 
+        /**
+        * @brief Precision of Last Price
+        */
+        object LastPricePrecision
+        {
+            get { return data != null ? data.LastPricePrecision : default(object); }
+            set { if (data != null) data.LastPricePrecision = Util.GetDecimal(value); }
+        }
+
+        /**
+        * @brief Precision of Last Size
+        */
+        object LastSizePrecision
+        {
+            get { return data != null ? data.LastSizePrecision : default(object); }
+            set { if (data != null) data.LastSizePrecision = Util.GetDecimal(value); }
+        }
+
         string TWSLib.IContractDetails.marketName
         {
             get { return MarketName; }
@@ -945,6 +963,16 @@ namespace TWSLib
         object TWSLib.IContractDetails.minAlgoSize
         {
             get { return MinAlgoSize; }
+        }
+
+        object IContractDetails.lastPricePrecision
+        {
+            get { return LastPricePrecision; }
+        }
+
+        object IContractDetails.lastSizePrecision
+        {
+            get { return LastSizePrecision; }
         }
 
         public static explicit operator ComContractDetails(ContractDetails cd)

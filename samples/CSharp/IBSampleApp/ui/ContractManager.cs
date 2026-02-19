@@ -124,6 +124,8 @@ namespace IBSampleApp.ui
             ContractDetailsGrid[27, ContractDetailsGrid.Rows.Count - 1].Value = contractDetailsMessage.ContractDetails.EventContractDescription1;
             ContractDetailsGrid[28, ContractDetailsGrid.Rows.Count - 1].Value = contractDetailsMessage.ContractDetails.EventContractDescription2;
             ContractDetailsGrid[29, ContractDetailsGrid.Rows.Count - 1].Value = Util.DecimalMaxString(contractDetailsMessage.ContractDetails.MinAlgoSize);
+            ContractDetailsGrid[30, ContractDetailsGrid.Rows.Count - 1].Value = Util.DecimalMaxString(contractDetailsMessage.ContractDetails.LastPricePrecision);
+            ContractDetailsGrid[31, ContractDetailsGrid.Rows.Count - 1].Value = Util.DecimalMaxString(contractDetailsMessage.ContractDetails.LastSizePrecision);
 
             UpdateMakretRuleIdsComboBox(contractDetailsMessage.ContractDetails.MarketRuleIds);
         }

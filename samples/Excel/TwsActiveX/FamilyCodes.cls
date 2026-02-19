@@ -42,8 +42,8 @@ End Sub
 ' public methods
 '=================
 ' family codes
-Public Sub FamilyCodes(ByVal FamilyCodes As TwsLib.IFamilyCodeList)
-    Dim fc As TwsLib.ComFamilyCode
+Public Sub FamilyCodes(ByVal FamilyCodes As TWSLib.IFamilyCodeList)
+    Dim fc As TWSLib.ComFamilyCode
     
     Dim i As Long
     For i = 1 To FamilyCodes.Count

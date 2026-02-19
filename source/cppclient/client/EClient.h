@@ -289,7 +289,7 @@ const int EXCHANGE_AVAIL_MSG    = 2;    // control message specifying that an ex
 const int EXCHANGE_UNAVAIL_MSG  = 3;    // control message specifying that an exchange is unavailable for trading
 
 const int PROTOBUF_MSG_ID = 200;
-const std::map<int, int> PROTOBUF_MSG_IDS = { 
+const std::map<int, int> PROTOBUF_MSG_IDS = {
 	{REQ_EXECUTIONS, MIN_SERVER_VER_PROTOBUF},
 	{PLACE_ORDER, MIN_SERVER_VER_PROTOBUF_PLACE_ORDER},
 	{CANCEL_ORDER, MIN_SERVER_VER_PROTOBUF_PLACE_ORDER},
@@ -519,7 +519,7 @@ public:
 	void reqSmartComponents(int reqId, std::string bboExchange);
 	void reqNewsProviders();
 	void reqNewsArticle(int requestId, const std::string& providerCode, const std::string& articleId, const TagValueListSPtr& newsArticleOptions);
-	void reqHistoricalNews(int requestId, int conId, const std::string& providerCodes, const std::string& startDateTime, const std::string& endDateTime, int totalResults, 
+	void reqHistoricalNews(int requestId, int conId, const std::string& providerCodes, const std::string& startDateTime, const std::string& endDateTime, int totalResults,
 		const TagValueListSPtr& historicalNewsOptions);
 	void reqHeadTimestamp(int reqId, const Contract &contract, const std::string& whatToShow, int useRTH, int formatDate);
 	void cancelHeadTimestamp(int reqId);

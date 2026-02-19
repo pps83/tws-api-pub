@@ -83,6 +83,8 @@ public class ContractDetailsUtils {
         item.add(Utils.toString(contractDetails.sizeIncrement()));
         item.add(Utils.toString(contractDetails.suggestedSizeIncrement()));
         item.add(Utils.toString(contractDetails.minAlgoSize()));
+        item.add(Utils.toString(contractDetails.lastPricePrecision()));
+        item.add(Utils.toString(contractDetails.lastSizePrecision()));
         item.add(Utils.toString(contractDetails.eventContract1()));
         item.add(Utils.toString(contractDetails.eventContractDescription1()));
         item.add(Utils.toString(contractDetails.eventContractDescription2()));

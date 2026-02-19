@@ -636,7 +636,7 @@ protobuf::CancelAccountUpdatesMulti EClientUtils::createCancelAccountUpdatesMult
     return cancelAccountUpdatesMultiProto;
 }
 
-protobuf::HistoricalDataRequest EClientUtils::createHistoricalDataRequestProto(int reqId, const Contract& contract, const std::string& endDateTime, const std::string& duration, 
+protobuf::HistoricalDataRequest EClientUtils::createHistoricalDataRequestProto(int reqId, const Contract& contract, const std::string& endDateTime, const std::string& duration,
     const std::string& barSizeSetting, const std::string& whatToShow, bool useRTH, int formatDate, bool keepUpToDate, const TagValueListSPtr& chartOptionsList) {
 
     protobuf::HistoricalDataRequest historicalDataRequestProto;
@@ -659,7 +659,7 @@ protobuf::HistoricalDataRequest EClientUtils::createHistoricalDataRequestProto(i
     return historicalDataRequestProto;
 }
 
-protobuf::RealTimeBarsRequest EClientUtils::createRealTimeBarsRequestProto(int reqId, const Contract& contract, int barSize, const std::string& whatToShow, bool useRTH, 
+protobuf::RealTimeBarsRequest EClientUtils::createRealTimeBarsRequestProto(int reqId, const Contract& contract, int barSize, const std::string& whatToShow, bool useRTH,
     const TagValueListSPtr& realTimeBarsOptionsList) {
 
     protobuf::RealTimeBarsRequest realTimeBarsRequestProto;
@@ -701,7 +701,7 @@ protobuf::HistogramDataRequest EClientUtils::createHistogramDataRequestProto(int
     return histogramDataRequestProto;
 }
 
-protobuf::HistoricalTicksRequest EClientUtils::createHistoricalTicksRequestProto(int reqId, const Contract& contract, const std::string& startDateTime, 
+protobuf::HistoricalTicksRequest EClientUtils::createHistoricalTicksRequestProto(int reqId, const Contract& contract, const std::string& startDateTime,
     const std::string& endDateTime, int numberOfTicks, const std::string& whatToShow, bool useRTH, bool ignoreSize, const TagValueListSPtr& miscOptionsList) {
 
     protobuf::HistoricalTicksRequest historicalTicksRequestProto;
@@ -833,7 +833,7 @@ protobuf::WshEventDataRequest EClientUtils::createWshEventDataRequestProto(int r
     if (!Utils::stringIsEmpty(wshEventData.startDate)) wshEventDataRequestProto.set_startdate(wshEventData.startDate);
     if (!Utils::stringIsEmpty(wshEventData.endDate)) wshEventDataRequestProto.set_enddate(wshEventData.endDate);
     if (Utils::isValidValue(wshEventData.totalLimit)) wshEventDataRequestProto.set_totallimit(wshEventData.totalLimit);
-    
+
     return wshEventDataRequestProto;
 }
 

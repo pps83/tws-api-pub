@@ -208,7 +208,7 @@ Public Sub CancelOrders(orderStatusTable As Range, extendedOrderAttributesTable 
     
     Dim i As Long
     Dim row As Object
-    Dim orderCancel As TwsLib.IOrderCancel
+    Dim orderCancel As TWSLib.IOrderCancel
     Set orderCancel = Api.Tws.createOrderCancel()
     
     For Each row In Selection.Rows
@@ -301,11 +301,11 @@ Private Sub PlaceModifyOrder( _
     Dim orderId As Long
     
     ' create contract structure
-    Dim lContractInfo As TwsLib.IContract
+    Dim lContractInfo As TWSLib.IContract
     Set lContractInfo = Api.Tws.createContract()
     
     ' create order structure
-    Dim lOrderInfo As TwsLib.IOrder
+    Dim lOrderInfo As TWSLib.IOrder
     Set lOrderInfo = Api.Tws.createOrder()
     
     ' orderIndex - place or modify order
@@ -568,7 +568,7 @@ Public Sub UpdateOrderStatus(orderStatusTable As Range, orderId As Long, status 
     End If
 End Sub
 
-Public Sub UpdateWhatIfInfo(orderStatusTable As Range, commissionAndFeesMarginTable As Range, orderId As Long, contract As TwsLib.IContract, order As TwsLib.IOrder, orderState As TwsLib.IOrderState)
+Public Sub UpdateWhatIfInfo(orderStatusTable As Range, commissionAndFeesMarginTable As Range, orderId As Long, contract As TWSLib.IContract, order As TWSLib.IOrder, orderState As TWSLib.IOrderState)
     ' find row to update by using orderId
     Dim i As Long
     i = FindOrderRowIndex(orderId, orderStatusTable)

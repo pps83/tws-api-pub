@@ -106,6 +106,8 @@ public class Utils {
     public static final String MIN_TICK = "minTick";
     public static final String BBO_EXCHANGE = "bboExchange";
     public static final String SNAPSHOT_PERMISSIONS = "snapshotPermissions";
+    public static final String LAST_PRICE_PRECISION = "lastPricePrecision";
+    public static final String LAST_SIZE_PRECISION = "lastSizePrecision";
     
     public static final String LONGVALUE = "LONGVALUE";
     
