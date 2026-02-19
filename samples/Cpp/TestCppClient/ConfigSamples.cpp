@@ -10,7 +10,7 @@ protobuf::UpdateConfigRequest ConfigSamples::UpdateConfigApiSettings(int reqId)
     protobuf::UpdateConfigRequest updateConfigRequestProto;
     protobuf::ApiConfig apiConfigProto;
     protobuf::ApiSettingsConfig apiSettingsConfigProto;
-    
+
     apiSettingsConfigProto.set_totalquantityformutualfunds(true);
     apiSettingsConfigProto.set_downloadopenordersonconnection(true);
     apiSettingsConfigProto.set_includevirtualfxpositions(true);

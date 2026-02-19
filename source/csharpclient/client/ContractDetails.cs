@@ -542,6 +542,28 @@ namespace IBApi
             //! @endcond
         }
 
+        /**
+         * @brief Precision of Last Price
+         */
+        public decimal LastPricePrecision
+        {
+            //! @cond
+            get;
+            set;
+            //! @endcond
+        }
+
+        /**
+         * @brief Precision of Last Size
+         */
+        public decimal LastSizePrecision
+        {
+            //! @cond
+            get;
+            set;
+            //! @endcond
+        }
+
         // FUND values
 
         /**
@@ -659,6 +681,8 @@ namespace IBApi
             SizeIncrement = decimal.MaxValue;
             SuggestedSizeIncrement = decimal.MaxValue;
             MinAlgoSize = decimal.MaxValue;
+            LastPricePrecision = decimal.MaxValue;
+            LastSizePrecision = decimal.MaxValue;
         }
     }
 

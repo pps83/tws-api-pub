@@ -5,7 +5,7 @@
 #ifndef TWS_API_CLIENT_EXECUTION_H
 #define TWS_API_CLIENT_EXECUTION_H
 
-#include <list>  
+#include <list>
 #include <string>
 #include "Decimal.h"
 #include "CommonDefs.h"

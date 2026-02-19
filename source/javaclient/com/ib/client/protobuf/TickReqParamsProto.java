@@ -84,6 +84,40 @@ public final class TickReqParamsProto {
      * @return The snapshotPermissions.
      */
     int getSnapshotPermissions();
+
+    /**
+     * <code>optional string lastPricePrecision = 5;</code>
+     * @return Whether the lastPricePrecision field is set.
+     */
+    boolean hasLastPricePrecision();
+    /**
+     * <code>optional string lastPricePrecision = 5;</code>
+     * @return The lastPricePrecision.
+     */
+    java.lang.String getLastPricePrecision();
+    /**
+     * <code>optional string lastPricePrecision = 5;</code>
+     * @return The bytes for lastPricePrecision.
+     */
+    com.google.protobuf.ByteString
+        getLastPricePrecisionBytes();
+
+    /**
+     * <code>optional string lastSizePrecision = 6;</code>
+     * @return Whether the lastSizePrecision field is set.
+     */
+    boolean hasLastSizePrecision();
+    /**
+     * <code>optional string lastSizePrecision = 6;</code>
+     * @return The lastSizePrecision.
+     */
+    java.lang.String getLastSizePrecision();
+    /**
+     * <code>optional string lastSizePrecision = 6;</code>
+     * @return The bytes for lastSizePrecision.
+     */
+    com.google.protobuf.ByteString
+        getLastSizePrecisionBytes();
   }
   /**
    * Protobuf type {@code protobuf.TickReqParams}
@@ -109,6 +143,8 @@ public final class TickReqParamsProto {
     private TickReqParams() {
       minTick_ = "";
       bboExchange_ = "";
+      lastPricePrecision_ = "";
+      lastSizePrecision_ = "";
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -257,6 +293,100 @@ public final class TickReqParamsProto {
       return snapshotPermissions_;
     }
 
+    public static final int LASTPRICEPRECISION_FIELD_NUMBER = 5;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object lastPricePrecision_ = "";
+    /**
+     * <code>optional string lastPricePrecision = 5;</code>
+     * @return Whether the lastPricePrecision field is set.
+     */
+    @java.lang.Override
+    public boolean hasLastPricePrecision() {
+      return ((bitField0_ & 0x00000010) != 0);
+    }
+    /**
+     * <code>optional string lastPricePrecision = 5;</code>
+     * @return The lastPricePrecision.
+     */
+    @java.lang.Override
+    public java.lang.String getLastPricePrecision() {
+      java.lang.Object ref = lastPricePrecision_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        lastPricePrecision_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>optional string lastPricePrecision = 5;</code>
+     * @return The bytes for lastPricePrecision.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getLastPricePrecisionBytes() {
+      java.lang.Object ref = lastPricePrecision_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        lastPricePrecision_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int LASTSIZEPRECISION_FIELD_NUMBER = 6;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object lastSizePrecision_ = "";
+    /**
+     * <code>optional string lastSizePrecision = 6;</code>
+     * @return Whether the lastSizePrecision field is set.
+     */
+    @java.lang.Override
+    public boolean hasLastSizePrecision() {
+      return ((bitField0_ & 0x00000020) != 0);
+    }
+    /**
+     * <code>optional string lastSizePrecision = 6;</code>
+     * @return The lastSizePrecision.
+     */
+    @java.lang.Override
+    public java.lang.String getLastSizePrecision() {
+      java.lang.Object ref = lastSizePrecision_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        lastSizePrecision_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>optional string lastSizePrecision = 6;</code>
+     * @return The bytes for lastSizePrecision.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getLastSizePrecisionBytes() {
+      java.lang.Object ref = lastSizePrecision_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        lastSizePrecision_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -283,6 +413,12 @@ public final class TickReqParamsProto {
       if (((bitField0_ & 0x00000008) != 0)) {
         output.writeInt32(4, snapshotPermissions_);
       }
+      if (((bitField0_ & 0x00000010) != 0)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 5, lastPricePrecision_);
+      }
+      if (((bitField0_ & 0x00000020) != 0)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 6, lastSizePrecision_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -305,6 +441,12 @@ public final class TickReqParamsProto {
       if (((bitField0_ & 0x00000008) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(4, snapshotPermissions_);
+      }
+      if (((bitField0_ & 0x00000010) != 0)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(5, lastPricePrecision_);
+      }
+      if (((bitField0_ & 0x00000020) != 0)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(6, lastSizePrecision_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -341,6 +483,16 @@ public final class TickReqParamsProto {
         if (getSnapshotPermissions()
             != other.getSnapshotPermissions()) return false;
       }
+      if (hasLastPricePrecision() != other.hasLastPricePrecision()) return false;
+      if (hasLastPricePrecision()) {
+        if (!getLastPricePrecision()
+            .equals(other.getLastPricePrecision())) return false;
+      }
+      if (hasLastSizePrecision() != other.hasLastSizePrecision()) return false;
+      if (hasLastSizePrecision()) {
+        if (!getLastSizePrecision()
+            .equals(other.getLastSizePrecision())) return false;
+      }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -367,6 +519,14 @@ public final class TickReqParamsProto {
       if (hasSnapshotPermissions()) {
         hash = (37 * hash) + SNAPSHOTPERMISSIONS_FIELD_NUMBER;
         hash = (53 * hash) + getSnapshotPermissions();
+      }
+      if (hasLastPricePrecision()) {
+        hash = (37 * hash) + LASTPRICEPRECISION_FIELD_NUMBER;
+        hash = (53 * hash) + getLastPricePrecision().hashCode();
+      }
+      if (hasLastSizePrecision()) {
+        hash = (37 * hash) + LASTSIZEPRECISION_FIELD_NUMBER;
+        hash = (53 * hash) + getLastSizePrecision().hashCode();
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -503,6 +663,8 @@ public final class TickReqParamsProto {
         minTick_ = "";
         bboExchange_ = "";
         snapshotPermissions_ = 0;
+        lastPricePrecision_ = "";
+        lastSizePrecision_ = "";
         return this;
       }
 
@@ -553,6 +715,14 @@ public final class TickReqParamsProto {
           result.snapshotPermissions_ = snapshotPermissions_;
           to_bitField0_ |= 0x00000008;
         }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.lastPricePrecision_ = lastPricePrecision_;
+          to_bitField0_ |= 0x00000010;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.lastSizePrecision_ = lastSizePrecision_;
+          to_bitField0_ |= 0x00000020;
+        }
         result.bitField0_ |= to_bitField0_;
       }
 
@@ -583,6 +753,16 @@ public final class TickReqParamsProto {
         }
         if (other.hasSnapshotPermissions()) {
           setSnapshotPermissions(other.getSnapshotPermissions());
+        }
+        if (other.hasLastPricePrecision()) {
+          lastPricePrecision_ = other.lastPricePrecision_;
+          bitField0_ |= 0x00000010;
+          onChanged();
+        }
+        if (other.hasLastSizePrecision()) {
+          lastSizePrecision_ = other.lastSizePrecision_;
+          bitField0_ |= 0x00000020;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -630,6 +810,16 @@ public final class TickReqParamsProto {
                 bitField0_ |= 0x00000008;
                 break;
               } // case 32
+              case 42: {
+                lastPricePrecision_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 42
+              case 50: {
+                lastSizePrecision_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 50
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -885,6 +1075,164 @@ public final class TickReqParamsProto {
         return this;
       }
 
+      private java.lang.Object lastPricePrecision_ = "";
+      /**
+       * <code>optional string lastPricePrecision = 5;</code>
+       * @return Whether the lastPricePrecision field is set.
+       */
+      public boolean hasLastPricePrecision() {
+        return ((bitField0_ & 0x00000010) != 0);
+      }
+      /**
+       * <code>optional string lastPricePrecision = 5;</code>
+       * @return The lastPricePrecision.
+       */
+      public java.lang.String getLastPricePrecision() {
+        java.lang.Object ref = lastPricePrecision_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          lastPricePrecision_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string lastPricePrecision = 5;</code>
+       * @return The bytes for lastPricePrecision.
+       */
+      public com.google.protobuf.ByteString
+          getLastPricePrecisionBytes() {
+        java.lang.Object ref = lastPricePrecision_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          lastPricePrecision_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string lastPricePrecision = 5;</code>
+       * @param value The lastPricePrecision to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLastPricePrecision(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        lastPricePrecision_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string lastPricePrecision = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearLastPricePrecision() {
+        lastPricePrecision_ = getDefaultInstance().getLastPricePrecision();
+        bitField0_ = (bitField0_ & ~0x00000010);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string lastPricePrecision = 5;</code>
+       * @param value The bytes for lastPricePrecision to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLastPricePrecisionBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        lastPricePrecision_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object lastSizePrecision_ = "";
+      /**
+       * <code>optional string lastSizePrecision = 6;</code>
+       * @return Whether the lastSizePrecision field is set.
+       */
+      public boolean hasLastSizePrecision() {
+        return ((bitField0_ & 0x00000020) != 0);
+      }
+      /**
+       * <code>optional string lastSizePrecision = 6;</code>
+       * @return The lastSizePrecision.
+       */
+      public java.lang.String getLastSizePrecision() {
+        java.lang.Object ref = lastSizePrecision_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          lastSizePrecision_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string lastSizePrecision = 6;</code>
+       * @return The bytes for lastSizePrecision.
+       */
+      public com.google.protobuf.ByteString
+          getLastSizePrecisionBytes() {
+        java.lang.Object ref = lastSizePrecision_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          lastSizePrecision_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string lastSizePrecision = 6;</code>
+       * @param value The lastSizePrecision to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLastSizePrecision(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        lastSizePrecision_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string lastSizePrecision = 6;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearLastSizePrecision() {
+        lastSizePrecision_ = getDefaultInstance().getLastSizePrecision();
+        bitField0_ = (bitField0_ & ~0x00000020);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string lastSizePrecision = 6;</code>
+       * @param value The bytes for lastSizePrecision to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLastSizePrecisionBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        lastSizePrecision_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:protobuf.TickReqParams)
     }
 
@@ -950,14 +1298,16 @@ public final class TickReqParamsProto {
       descriptor;
   static {
     java.lang.String[] descriptorData = {
-      "\n\023TickReqParams.proto\022\010protobuf\"\263\001\n\rTick" +
+      "\n\023TickReqParams.proto\022\010protobuf\"\241\002\n\rTick" +
       "ReqParams\022\022\n\005reqId\030\001 \001(\005H\000\210\001\001\022\024\n\007minTick" +
       "\030\002 \001(\tH\001\210\001\001\022\030\n\013bboExchange\030\003 \001(\tH\002\210\001\001\022 \n" +
-      "\023snapshotPermissions\030\004 \001(\005H\003\210\001\001B\010\n\006_reqI" +
-      "dB\n\n\010_minTickB\016\n\014_bboExchangeB\026\n\024_snapsh" +
-      "otPermissionsB=\n\026com.ib.client.protobufB" +
-      "\022TickReqParamsProto\252\002\016IBApi.protobufb\006pr" +
-      "oto3"
+      "\023snapshotPermissions\030\004 \001(\005H\003\210\001\001\022\037\n\022lastP" +
+      "ricePrecision\030\005 \001(\tH\004\210\001\001\022\036\n\021lastSizePrec" +
+      "ision\030\006 \001(\tH\005\210\001\001B\010\n\006_reqIdB\n\n\010_minTickB\016" +
+      "\n\014_bboExchangeB\026\n\024_snapshotPermissionsB\025" +
+      "\n\023_lastPricePrecisionB\024\n\022_lastSizePrecis" +
+      "ionB=\n\026com.ib.client.protobufB\022TickReqPa" +
+      "ramsProto\252\002\016IBApi.protobufb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -968,7 +1318,7 @@ public final class TickReqParamsProto {
     internal_static_protobuf_TickReqParams_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_protobuf_TickReqParams_descriptor,
-        new java.lang.String[] { "ReqId", "MinTick", "BboExchange", "SnapshotPermissions", });
+        new java.lang.String[] { "ReqId", "MinTick", "BboExchange", "SnapshotPermissions", "LastPricePrecision", "LastSizePrecision", });
     descriptor.resolveAllFeaturesImmutable();
   }
 

@@ -206,6 +206,13 @@ Public Enum TickerColumns
     Col_EFPCLOSEFORMATTEDBASISPOINTS
     Col_EFPCLOSETOTALDIVIDENDS
     Col_EFPCLOSEDIVIDENDIMPACT
+    
+' Tick Req Params columns
+    Col_MINTICK
+    Col_BBOEXCHANGE
+    Col_SNAPSHOTPERMISSIONS
+    Col_LASTPRICEPRECISION
+    Col_LASTSIZEPRECISION
 End Enum
 
 ' MktDataRecord (tickers)
@@ -235,7 +242,7 @@ Private Type MktDataRecord
     ' tick size
     bidSize As Variant
     askSize As Variant
-    LastSize As Variant
+    lastSize As Variant
     VolumeTick As Variant
     AvgVolume As Variant
     OptCallOpenInterest As Variant
@@ -354,6 +361,14 @@ Private Type MktDataRecord
     BidYield As Double
     AskYield As Double
     LastYield As Double
+    
+    ' tick req params
+    minTick As String
+    bboExchange As String
+    snapshotPermissions As Integer
+    lastPricePrecision As String
+    lastSizePrecision As String
+    
 End Type
 
 ' variables
@@ -383,7 +398,7 @@ Private Sub RefreshInactive_Click()
 End Sub
 
 Public Sub Initialise()
-    Set tickerDataTable = Tickers.Range("$Q$11:$EU$128")
+    Set tickerDataTable = Tickers.Range("$Q$11:$FM$128")
     Set contractTable = Tickers.Range("$A$11:$P$128")
 End Sub
 
@@ -475,8 +490,8 @@ Private Sub RepaintMktDataRow(ByVal i As Long)
         If tickerDataTable(i, Col_OPENPRICE).value <> .OpenPrice Then
             tickerDataTable(i, Col_OPENPRICE).value = .OpenPrice
         End If
-        If tickerDataTable(i, Col_LASTSIZE).value <> Util.DecimalToString(.LastSize) Then
-            tickerDataTable(i, Col_LASTSIZE).value = Util.DecimalToString(.LastSize)
+        If tickerDataTable(i, Col_LASTSIZE).value <> Util.DecimalToString(.lastSize) Then
+            tickerDataTable(i, Col_LASTSIZE).value = Util.DecimalToString(.lastSize)
         End If
         If tickerDataTable(i, Col_VOLUME).value <> Util.DecimalToString(.VolumeTick) Then
             tickerDataTable(i, Col_VOLUME).value = Util.DecimalToString(.VolumeTick)
@@ -986,6 +1001,22 @@ Private Sub RepaintMktDataRow(ByVal i As Long)
             End If
         End If
     
+        If tickerDataTable(i, Col_MINTICK).value <> .minTick Then
+            tickerDataTable(i, Col_MINTICK).value = .minTick
+        End If
+        If tickerDataTable(i, Col_BBOEXCHANGE).value <> .bboExchange Then
+            tickerDataTable(i, Col_BBOEXCHANGE).value = .bboExchange
+        End If
+        If tickerDataTable(i, Col_SNAPSHOTPERMISSIONS).value <> .snapshotPermissions Then
+            tickerDataTable(i, Col_SNAPSHOTPERMISSIONS).value = .snapshotPermissions
+        End If
+        If tickerDataTable(i, Col_LASTPRICEPRECISION).value <> .lastPricePrecision Then
+            tickerDataTable(i, Col_LASTPRICEPRECISION).value = .lastPricePrecision
+        End If
+        If tickerDataTable(i, Col_LASTSIZEPRECISION).value <> .lastSizePrecision Then
+            tickerDataTable(i, Col_LASTSIZEPRECISION).value = .lastSizePrecision
+        End If
+    
     End With
 End Sub
 
@@ -1029,7 +1060,7 @@ Private Sub CalculateImpliedVolatility_Click()
             And tickerDataTable(index, Col_CALCIMPLVOLSTATUS).value <> STR_CALCULATED Then
             
             ' create contract
-            Dim lContractInfo As TwsLib.IContract
+            Dim lContractInfo As TWSLib.IContract
             Set lContractInfo = Api.Tws.createContract()
 
             ' fill contract structure
@@ -1080,7 +1111,7 @@ Private Sub CalculateOptionPrice_Click()
             And tickerDataTable(id, Col_CALCOPTPRICESTATUS).value <> STR_CALCULATED Then
 
             ' create contract
-            Dim lContractInfo As TwsLib.IContract
+            Dim lContractInfo As TWSLib.IContract
             Set lContractInfo = Api.Tws.createContract()
 
             ' fill contract structure
@@ -1285,6 +1316,11 @@ Private Sub ClearMarketDataCells(ByVal row As Integer)
     tickerDataTable(row, Col_ETFFROZENNAVLAST).value = STR_EMPTY
     tickerDataTable(row, Col_ETFNAVHIGH).value = STR_EMPTY
     tickerDataTable(row, Col_ETFNAVLOW).value = STR_EMPTY
+    tickerDataTable(row, Col_MINTICK).value = STR_EMPTY
+    tickerDataTable(row, Col_BBOEXCHANGE).value = STR_EMPTY
+    tickerDataTable(row, Col_SNAPSHOTPERMISSIONS).value = STR_EMPTY
+    tickerDataTable(row, Col_LASTPRICEPRECISION).value = STR_EMPTY
+    tickerDataTable(row, Col_LASTSIZEPRECISION).value = STR_EMPTY
 End Sub
 
 ' cancel calculate option price click
@@ -1356,7 +1392,7 @@ Sub RequestMarketData_Click()
         If contractTable(id, Col_SECTYPE).value <> STR_EMPTY Or contractTable(id, Col_CONID).value <> STR_EMPTY Then
 
             ' create contract
-            Dim lContractInfo As TwsLib.IContract
+            Dim lContractInfo As TWSLib.IContract
             Set lContractInfo = Api.Tws.createContract()
 
             ' fill contract structure
@@ -1419,7 +1455,7 @@ Sub RequestMarketData_Click()
             End With
             
             ' mkt data options
-            Dim mktDataOptions As TwsLib.ITagValueList
+            Dim mktDataOptions As TWSLib.ITagValueList
             Set mktDataOptions = Api.Tws.createTagValueList()
             
             Api.Tws.reqMktDataEx id + ID_TICKERS, lContractInfo, genericTickList, Snapshot.value, False, mktDataOptions
@@ -1482,7 +1518,7 @@ Private Sub CancelMarketDataSubscription(ByVal tickerIndex As Long)
 
         .bidSize = 0
         .askSize = 0
-        .LastSize = 0
+        .lastSize = 0
         .VolumeTick = 0
         .AvgVolume = 0
         .OptCallOpenInterest = 0
@@ -1592,6 +1628,11 @@ Private Sub CancelMarketDataSubscription(ByVal tickerIndex As Long)
         .TradeRate = 0
         .VolumeRate = 0
         .LastRTHTrade = 0
+        .minTick = STR_EMPTY
+        .bboExchange = STR_EMPTY
+        .snapshotPermissions = 0
+        .lastPricePrecision = STR_EMPTY
+        .lastSizePrecision = STR_EMPTY
     End With
 
     ' clear appropriate cells
@@ -1732,7 +1773,7 @@ Public Sub UpdateTickersSheetWithSize(id As Long, tickType As Long, Size As Vari
             Case ASK_SIZE
                 .askSize = Size
             Case LAST_SIZE
-                .LastSize = Size
+                .lastSize = Size
             Case VOLUME_TICK
                 .VolumeTick = Size
             Case AVG_VOLUME
@@ -1756,7 +1797,7 @@ Public Sub UpdateTickersSheetWithSize(id As Long, tickType As Long, Size As Vari
             Case DELAYED_ASK_SIZE
                 .askSize = Size
             Case DELAYED_LAST_SIZE
-                .LastSize = Size
+                .lastSize = Size
             Case DELAYED_VOLUME
                 .VolumeTick = Size
             Case AVG_OPT_VOLUME
@@ -2142,6 +2183,23 @@ Public Sub UpdateMarketDataType(ByVal id As Long, ByVal marketDataType As Long)
     End If
 End Sub
 
+        
+'update tick req params
+Public Sub UpdateTickersSheetWithTickReqParams(ByVal tickReqParams As TWSLib.ITickReqParams)
+    Dim id As Integer
+    
+    id = tickReqParams.reqId - ID_TICKERS
 
+    With arMktData(id)
+        .minTick = tickReqParams.minTick
+        .bboExchange = tickReqParams.bboExchange
+        .snapshotPermissions = tickReqParams.snapshotPermissions
+        .lastPricePrecision = tickReqParams.lastPricePrecision
+        .lastSizePrecision = tickReqParams.lastSizePrecision
+    End With
 
+    If Not timerIsArmed Then
+        ArmTimer
+    End If
 
+End Sub

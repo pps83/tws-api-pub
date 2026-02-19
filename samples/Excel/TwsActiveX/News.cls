@@ -175,7 +175,7 @@ Private Sub reqNewsTicks_Click()
     End With
             
     ' mkt data options
-    Dim mktDataOptions As TwsLib.ITagValueList
+    Dim mktDataOptions As TWSLib.ITagValueList
     Set mktDataOptions = Api.Tws.createTagValueList()
             
     Api.Tws.reqMktDataEx tickNewsActiveReqId + ID_TICK_NEWS, contractInfo, "mdoff,292", False, False, mktDataOptions
@@ -241,8 +241,8 @@ Public Sub TickNews(ByVal tickerId As Long, ByVal timeStamp As String, ByVal pro
 End Sub
 
 ' news providers
-Public Sub newsProviders(ByVal newsProviders As TwsLib.INewsProviderList)
-    Dim np As TwsLib.ComNewsProvider
+Public Sub newsProviders(ByVal newsProviders As TWSLib.INewsProviderList)
+    Dim np As TWSLib.ComNewsProvider
     Dim i As Long
     For i = 1 To newsProviders.Count
         Set np = newsProviders.Item(i - 1)

@@ -216,6 +216,8 @@ class TickReqParams final : public ::google::protobuf::Message
   enum : int {
     kMinTickFieldNumber = 2,
     kBboExchangeFieldNumber = 3,
+    kLastPricePrecisionFieldNumber = 5,
+    kLastSizePrecisionFieldNumber = 6,
     kReqIdFieldNumber = 1,
     kSnapshotPermissionsFieldNumber = 4,
   };
@@ -253,6 +255,40 @@ class TickReqParams final : public ::google::protobuf::Message
   std::string* _internal_mutable_bboexchange();
 
   public:
+  // optional string lastPricePrecision = 5;
+  bool has_lastpriceprecision() const;
+  void clear_lastpriceprecision() ;
+  const std::string& lastpriceprecision() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_lastpriceprecision(Arg_&& arg, Args_... args);
+  std::string* mutable_lastpriceprecision();
+  PROTOBUF_NODISCARD std::string* release_lastpriceprecision();
+  void set_allocated_lastpriceprecision(std::string* value);
+
+  private:
+  const std::string& _internal_lastpriceprecision() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_lastpriceprecision(
+      const std::string& value);
+  std::string* _internal_mutable_lastpriceprecision();
+
+  public:
+  // optional string lastSizePrecision = 6;
+  bool has_lastsizeprecision() const;
+  void clear_lastsizeprecision() ;
+  const std::string& lastsizeprecision() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_lastsizeprecision(Arg_&& arg, Args_... args);
+  std::string* mutable_lastsizeprecision();
+  PROTOBUF_NODISCARD std::string* release_lastsizeprecision();
+  void set_allocated_lastsizeprecision(std::string* value);
+
+  private:
+  const std::string& _internal_lastsizeprecision() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_lastsizeprecision(
+      const std::string& value);
+  std::string* _internal_mutable_lastsizeprecision();
+
+  public:
   // optional int32 reqId = 1;
   bool has_reqid() const;
   void clear_reqid() ;
@@ -280,8 +316,8 @@ class TickReqParams final : public ::google::protobuf::Message
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      2, 4, 0,
-      49, 2>
+      3, 6, 0,
+      84, 2>
       _table_;
 
   friend class ::google::protobuf::MessageLite;
@@ -302,6 +338,8 @@ class TickReqParams final : public ::google::protobuf::Message
     ::google::protobuf::internal::CachedSize _cached_size_;
     ::google::protobuf::internal::ArenaStringPtr mintick_;
     ::google::protobuf::internal::ArenaStringPtr bboexchange_;
+    ::google::protobuf::internal::ArenaStringPtr lastpriceprecision_;
+    ::google::protobuf::internal::ArenaStringPtr lastsizeprecision_;
     ::int32_t reqid_;
     ::int32_t snapshotpermissions_;
     PROTOBUF_TSAN_DECLARE_MEMBER
@@ -328,13 +366,13 @@ class TickReqParams final : public ::google::protobuf::Message
 
 // optional int32 reqId = 1;
 inline bool TickReqParams::has_reqid() const {
-  bool value = (_impl_._has_bits_[0] & 0x00000004u) != 0;
+  bool value = (_impl_._has_bits_[0] & 0x00000010u) != 0;
   return value;
 }
 inline void TickReqParams::clear_reqid() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.reqid_ = 0;
-  _impl_._has_bits_[0] &= ~0x00000004u;
+  _impl_._has_bits_[0] &= ~0x00000010u;
 }
 inline ::int32_t TickReqParams::reqid() const {
   // @@protoc_insertion_point(field_get:protobuf.TickReqParams.reqId)
@@ -342,7 +380,7 @@ inline ::int32_t TickReqParams::reqid() const {
 }
 inline void TickReqParams::set_reqid(::int32_t value) {
   _internal_set_reqid(value);
-  _impl_._has_bits_[0] |= 0x00000004u;
+  _impl_._has_bits_[0] |= 0x00000010u;
   // @@protoc_insertion_point(field_set:protobuf.TickReqParams.reqId)
 }
 inline ::int32_t TickReqParams::_internal_reqid() const {
@@ -494,13 +532,13 @@ inline void TickReqParams::set_allocated_bboexchange(std::string* value) {
 
 // optional int32 snapshotPermissions = 4;
 inline bool TickReqParams::has_snapshotpermissions() const {
-  bool value = (_impl_._has_bits_[0] & 0x00000008u) != 0;
+  bool value = (_impl_._has_bits_[0] & 0x00000020u) != 0;
   return value;
 }
 inline void TickReqParams::clear_snapshotpermissions() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.snapshotpermissions_ = 0;
-  _impl_._has_bits_[0] &= ~0x00000008u;
+  _impl_._has_bits_[0] &= ~0x00000020u;
 }
 inline ::int32_t TickReqParams::snapshotpermissions() const {
   // @@protoc_insertion_point(field_get:protobuf.TickReqParams.snapshotPermissions)
@@ -508,7 +546,7 @@ inline ::int32_t TickReqParams::snapshotpermissions() const {
 }
 inline void TickReqParams::set_snapshotpermissions(::int32_t value) {
   _internal_set_snapshotpermissions(value);
-  _impl_._has_bits_[0] |= 0x00000008u;
+  _impl_._has_bits_[0] |= 0x00000020u;
   // @@protoc_insertion_point(field_set:protobuf.TickReqParams.snapshotPermissions)
 }
 inline ::int32_t TickReqParams::_internal_snapshotpermissions() const {
@@ -518,6 +556,144 @@ inline ::int32_t TickReqParams::_internal_snapshotpermissions() const {
 inline void TickReqParams::_internal_set_snapshotpermissions(::int32_t value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.snapshotpermissions_ = value;
+}
+
+// optional string lastPricePrecision = 5;
+inline bool TickReqParams::has_lastpriceprecision() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000004u) != 0;
+  return value;
+}
+inline void TickReqParams::clear_lastpriceprecision() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.lastpriceprecision_.ClearToEmpty();
+  _impl_._has_bits_[0] &= ~0x00000004u;
+}
+inline const std::string& TickReqParams::lastpriceprecision() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:protobuf.TickReqParams.lastPricePrecision)
+  return _internal_lastpriceprecision();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void TickReqParams::set_lastpriceprecision(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[0] |= 0x00000004u;
+  _impl_.lastpriceprecision_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:protobuf.TickReqParams.lastPricePrecision)
+}
+inline std::string* TickReqParams::mutable_lastpriceprecision() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_lastpriceprecision();
+  // @@protoc_insertion_point(field_mutable:protobuf.TickReqParams.lastPricePrecision)
+  return _s;
+}
+inline const std::string& TickReqParams::_internal_lastpriceprecision() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.lastpriceprecision_.Get();
+}
+inline void TickReqParams::_internal_set_lastpriceprecision(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[0] |= 0x00000004u;
+  _impl_.lastpriceprecision_.Set(value, GetArena());
+}
+inline std::string* TickReqParams::_internal_mutable_lastpriceprecision() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[0] |= 0x00000004u;
+  return _impl_.lastpriceprecision_.Mutable( GetArena());
+}
+inline std::string* TickReqParams::release_lastpriceprecision() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:protobuf.TickReqParams.lastPricePrecision)
+  if ((_impl_._has_bits_[0] & 0x00000004u) == 0) {
+    return nullptr;
+  }
+  _impl_._has_bits_[0] &= ~0x00000004u;
+  auto* released = _impl_.lastpriceprecision_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.lastpriceprecision_.Set("", GetArena());
+  }
+  return released;
+}
+inline void TickReqParams::set_allocated_lastpriceprecision(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    _impl_._has_bits_[0] |= 0x00000004u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000004u;
+  }
+  _impl_.lastpriceprecision_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.lastpriceprecision_.IsDefault()) {
+    _impl_.lastpriceprecision_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:protobuf.TickReqParams.lastPricePrecision)
+}
+
+// optional string lastSizePrecision = 6;
+inline bool TickReqParams::has_lastsizeprecision() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000008u) != 0;
+  return value;
+}
+inline void TickReqParams::clear_lastsizeprecision() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.lastsizeprecision_.ClearToEmpty();
+  _impl_._has_bits_[0] &= ~0x00000008u;
+}
+inline const std::string& TickReqParams::lastsizeprecision() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:protobuf.TickReqParams.lastSizePrecision)
+  return _internal_lastsizeprecision();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void TickReqParams::set_lastsizeprecision(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[0] |= 0x00000008u;
+  _impl_.lastsizeprecision_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:protobuf.TickReqParams.lastSizePrecision)
+}
+inline std::string* TickReqParams::mutable_lastsizeprecision() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_lastsizeprecision();
+  // @@protoc_insertion_point(field_mutable:protobuf.TickReqParams.lastSizePrecision)
+  return _s;
+}
+inline const std::string& TickReqParams::_internal_lastsizeprecision() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.lastsizeprecision_.Get();
+}
+inline void TickReqParams::_internal_set_lastsizeprecision(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[0] |= 0x00000008u;
+  _impl_.lastsizeprecision_.Set(value, GetArena());
+}
+inline std::string* TickReqParams::_internal_mutable_lastsizeprecision() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[0] |= 0x00000008u;
+  return _impl_.lastsizeprecision_.Mutable( GetArena());
+}
+inline std::string* TickReqParams::release_lastsizeprecision() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:protobuf.TickReqParams.lastSizePrecision)
+  if ((_impl_._has_bits_[0] & 0x00000008u) == 0) {
+    return nullptr;
+  }
+  _impl_._has_bits_[0] &= ~0x00000008u;
+  auto* released = _impl_.lastsizeprecision_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.lastsizeprecision_.Set("", GetArena());
+  }
+  return released;
+}
+inline void TickReqParams::set_allocated_lastsizeprecision(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    _impl_._has_bits_[0] |= 0x00000008u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000008u;
+  }
+  _impl_.lastsizeprecision_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.lastsizeprecision_.IsDefault()) {
+    _impl_.lastsizeprecision_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:protobuf.TickReqParams.lastSizePrecision)
 }
 
 #ifdef __GNUC__

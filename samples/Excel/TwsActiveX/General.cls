@@ -45,7 +45,7 @@ End Sub
 Private Sub RequestGlobalCancel_Click()
     If Not CheckConnected Then Exit Sub
     
-    Dim orderCancel As TwsLib.IOrderCancel
+    Dim orderCancel As TWSLib.IOrderCancel
     Set orderCancel = Api.Tws.createOrderCancel()
     
     orderCancel.extOperator = Util.SetNonEmptyValue(Range(CELL_GLOBAL_CANCEL_EXT_OPERATOR).value, orderCancel.extOperator)

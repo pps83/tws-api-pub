@@ -55,7 +55,7 @@ void EClient::EncodeField<double>(std::ostream& os, double doubleValue)
 
     if (doubleValue == INFINITY) {
         snprintf(str, sizeof(str), "%s", INFINITY_STR.c_str());
-    } 
+    }
     else {
         snprintf(str, sizeof(str), "%.14g", doubleValue);
     }
@@ -77,7 +77,7 @@ void EClient::EncodeField(std::ostream& os, T value)
 {
     os << value << '\0';
 }
-template<> 
+template<>
 void EClient::EncodeField<std::string>(std::ostream& os, std::string value)
 {
     if (!value.empty() && !isAsciiPrintable(value)) {
@@ -90,7 +90,7 @@ void EClient::EncodeField<std::string>(std::ostream& os, std::string value)
 bool EClient::isAsciiPrintable(const std::string& s)
 {
     return std::all_of(s.begin(), s.end(), [](char c) {
-        return (static_cast<unsigned char>(c) >= 32 && static_cast<unsigned char>(c) < 127) || 
+        return (static_cast<unsigned char>(c) >= 32 && static_cast<unsigned char>(c) < 127) ||
             static_cast<unsigned char>(c) == 9 || static_cast<unsigned char>(c) == 10 || static_cast<unsigned char>(c) == 13;
     });
 }
@@ -112,7 +112,7 @@ void EClient::EncodeContract(std::ostream& os, const Contract &contract)
     EncodeField(os, contract.includeExpired);
 }
 
-void EClient::EncodeTagValueList(std::ostream& os, const TagValueListSPtr &tagValueList) 
+void EClient::EncodeTagValueList(std::ostream& os, const TagValueListSPtr &tagValueList)
 {
     std::string tagValueListStr("");
     const int tagValueListCount = tagValueList.get() ? tagValueList->size() : 0;
@@ -1163,7 +1163,7 @@ void EClient::cancelScannerSubscriptionProtoBuf(const protobuf::CancelScannerSub
     closeAndSend(msg.str());
 }
 
-void EClient::reqFundamentalData(int reqId, const Contract& contract, 
+void EClient::reqFundamentalData(int reqId, const Contract& contract,
                                  const std::string& reportType,
                                  //reserved for future use, must be blank
                                  const TagValueListSPtr& fundamentalDataOptions)
@@ -1314,7 +1314,7 @@ void EClient::cancelFundamentalsDataProtoBuf(const protobuf::CancelFundamentalsD
 
 void EClient::calculateImpliedVolatility(int reqId, const Contract& contract, double optionPrice, double underPrice,
                                         //reserved for future use, must be blank
-                                        const TagValueListSPtr& miscOptions) 
+                                        const TagValueListSPtr& miscOptions)
 {
     if (useProtoBuf(REQ_CALC_IMPLIED_VOLAT)) {
         calculateImpliedVolatilityProtoBuf(EClientUtils::createCalculateImpliedVolatilityRequestProto(reqId, contract, optionPrice, underPrice, miscOptions));
@@ -1412,7 +1412,7 @@ void EClient::calculateImpliedVolatilityProtoBuf(const protobuf::CalculateImplie
     closeAndSend(msg.str());
 }
 
-void EClient::cancelCalculateImpliedVolatility(int reqId) 
+void EClient::cancelCalculateImpliedVolatility(int reqId)
 {
     if (useProtoBuf(CANCEL_CALC_IMPLIED_VOLAT)) {
         cancelCalculateImpliedVolatilityProtoBuf(EClientUtils::createCancelCalculateImpliedVolatilityProto(reqId));
@@ -1471,9 +1471,9 @@ void EClient::cancelCalculateImpliedVolatilityProtoBuf(const protobuf::CancelCal
     closeAndSend(msg.str());
 }
 
-void EClient::calculateOptionPrice(int reqId, const Contract& contract, double volatility, double underPrice, 
+void EClient::calculateOptionPrice(int reqId, const Contract& contract, double volatility, double underPrice,
                                    //reserved for future use, must be blank
-                                   const TagValueListSPtr& miscOptions) 
+                                   const TagValueListSPtr& miscOptions)
 {
     if (useProtoBuf(REQ_CALC_OPTION_PRICE)) {
         calculateOptionPriceProtoBuf(EClientUtils::createCalculateOptionPriceRequestProto(reqId, contract, volatility, underPrice, miscOptions));
@@ -1571,7 +1571,7 @@ void EClient::calculateOptionPriceProtoBuf(const protobuf::CalculateOptionPriceR
     closeAndSend(msg.str());
 }
 
-void EClient::cancelCalculateOptionPrice(int reqId) 
+void EClient::cancelCalculateOptionPrice(int reqId)
 {
     if (useProtoBuf(CANCEL_CALC_OPTION_PRICE)) {
         cancelCalculateOptionPriceProtoBuf(EClientUtils::createCancelCalculateOptionPriceProto(reqId));
@@ -1962,7 +1962,7 @@ void EClient::placeOrder(int id, const Contract& contract, const Order& order)
     }
 
     if (m_serverVersion < MIN_SERVER_VER_DELTA_NEUTRAL_CONID) {
-        if (order.deltaNeutralConId > 0 
+        if (order.deltaNeutralConId > 0
             || !order.deltaNeutralSettlingFirm.empty()
             || !order.deltaNeutralClearingAccount.empty()
             || !order.deltaNeutralClearingIntent.empty()
@@ -1976,7 +1976,7 @@ void EClient::placeOrder(int id, const Contract& contract, const Order& order)
     if (m_serverVersion < MIN_SERVER_VER_DELTA_NEUTRAL_OPEN_CLOSE) {
         if (!order.deltaNeutralOpenClose.empty()
             || order.deltaNeutralShortSale
-            || order.deltaNeutralShortSaleSlot > 0 
+            || order.deltaNeutralShortSaleSlot > 0
             || !order.deltaNeutralDesignatedLocation.empty()
             ) {
                 m_pEWrapper->error(id, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
@@ -1987,12 +1987,12 @@ void EClient::placeOrder(int id, const Contract& contract, const Order& order)
 
     if (m_serverVersion < MIN_SERVER_VER_SCALE_ORDERS3) {
         if (order.scalePriceIncrement > 0 && order.scalePriceIncrement != UNSET_DOUBLE) {
-            if (order.scalePriceAdjustValue != UNSET_DOUBLE 
-                || order.scalePriceAdjustInterval != UNSET_INTEGER 
-                || order.scaleProfitOffset != UNSET_DOUBLE 
-                || order.scaleAutoReset 
-                || order.scaleInitPosition != UNSET_INTEGER 
-                || order.scaleInitFillQty != UNSET_INTEGER 
+            if (order.scalePriceAdjustValue != UNSET_DOUBLE
+                || order.scalePriceAdjustInterval != UNSET_INTEGER
+                || order.scaleProfitOffset != UNSET_DOUBLE
+                || order.scaleAutoReset
+                || order.scaleInitPosition != UNSET_INTEGER
+                || order.scaleInitFillQty != UNSET_INTEGER
                 || order.scaleRandomPercent) {
                     m_pEWrapper->error(id, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
                         "  It does not support Scale order parameters: PriceAdjustValue, PriceAdjustInterval, " +
@@ -2072,7 +2072,7 @@ void EClient::placeOrder(int id, const Contract& contract, const Order& order)
         }
     }
 
-    if (m_serverVersion < MIN_SERVER_VER_SOFT_DOLLAR_TIER) 
+    if (m_serverVersion < MIN_SERVER_VER_SOFT_DOLLAR_TIER)
     {
         if (!order.softDollarTier.name().empty() || !order.softDollarTier.val().empty())
         {
@@ -2113,14 +2113,14 @@ void EClient::placeOrder(int id, const Contract& contract, const Order& order)
             return;
     }
 
-    if (m_serverVersion < MIN_SERVER_VER_ORDER_CONTAINER 
+    if (m_serverVersion < MIN_SERVER_VER_ORDER_CONTAINER
         && order.isOmsContainer) {
             m_pEWrapper->error(id, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
                 " It does not support oms container parameter", "");
             return;
     }
 
-    if (m_serverVersion < MIN_SERVER_VER_D_PEG_ORDERS 
+    if (m_serverVersion < MIN_SERVER_VER_D_PEG_ORDERS
         && order.discretionaryUpToLimitPrice) {
             m_pEWrapper->error(id, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
                 " It does not support D-Peg orders", "");
@@ -2309,7 +2309,7 @@ void EClient::placeOrder(int id, const Contract& contract, const Order& order)
 
                     ENCODE_FIELD( comboLeg->shortSaleSlot); // srv v35 and above
                     ENCODE_FIELD( comboLeg->designatedLocation); // srv v35 and above
-                    if (m_serverVersion >= MIN_SERVER_VER_SSHORTX_OLD) { 
+                    if (m_serverVersion >= MIN_SERVER_VER_SSHORTX_OLD) {
                         ENCODE_FIELD( comboLeg->exemptCode);
                     }
                 }
@@ -2329,7 +2329,7 @@ void EClient::placeOrder(int id, const Contract& contract, const Order& order)
                     ENCODE_FIELD_MAX( orderComboLeg->price);
                 }
             }
-        }	
+        }
 
         if( m_serverVersion >= MIN_SERVER_VER_SMART_COMBO_ROUTING_PARAMS && contract.secType == "BAG") {
             const TagValueList* const smartComboRoutingParams = order.smartComboRoutingParams.get();
@@ -2379,7 +2379,7 @@ void EClient::placeOrder(int id, const Contract& contract, const Order& order)
         // institutional short saleslot data (srv v18 and above)
         ENCODE_FIELD( order.shortSaleSlot);      // 0 for retail, 1 or 2 for institutions
         ENCODE_FIELD( order.designatedLocation); // populate only when shortSaleSlot = 2.
-        if (m_serverVersion >= MIN_SERVER_VER_SSHORTX_OLD) { 
+        if (m_serverVersion >= MIN_SERVER_VER_SSHORTX_OLD) {
             ENCODE_FIELD( order.exemptCode);
         }
 
@@ -2464,7 +2464,7 @@ void EClient::placeOrder(int id, const Contract& contract, const Order& order)
 
         ENCODE_FIELD_MAX( order.scalePriceIncrement);
 
-        if( m_serverVersion >= MIN_SERVER_VER_SCALE_ORDERS3 
+        if( m_serverVersion >= MIN_SERVER_VER_SCALE_ORDERS3
             && order.scalePriceIncrement > 0.0 && order.scalePriceIncrement != UNSET_DOUBLE) {
                 ENCODE_FIELD_MAX( order.scalePriceAdjustValue);
                 ENCODE_FIELD_MAX( order.scalePriceAdjustInterval);
@@ -2653,7 +2653,7 @@ void EClient::placeOrder(int id, const Contract& contract, const Order& order)
                 if (order.competeAgainstBestOffset == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID) {
                     sendMidOffsets = true;
                 }
-            } 
+            }
             else if (Utils::isPegMidOrder(order.orderType)) {
                 sendMidOffsets = true;
             }
@@ -2679,7 +2679,7 @@ void EClient::placeOrder(int id, const Contract& contract, const Order& order)
         if (m_serverVersion >= MIN_SERVER_VER_INCLUDE_OVERNIGHT) {
             ENCODE_FIELD(order.includeOvernight);
         }
-        
+
         if (m_serverVersion >= MIN_SERVER_VER_CME_TAGGING_FIELDS) {
             ENCODE_FIELD(order.manualOrderIndicator);
         }
@@ -2828,7 +2828,7 @@ void EClient::cancelOrder(int id, const OrderCancel& orderCancel)
             ENCODE_FIELD("");
             ENCODE_FIELD(UNSET_INTEGER);
         }
-        
+
         if (m_serverVersion >= MIN_SERVER_VER_CME_TAGGING_FIELDS) {
             ENCODE_FIELD(orderCancel.extOperator);
             ENCODE_FIELD(orderCancel.manualOrderIndicator);
@@ -2903,7 +2903,7 @@ void EClient::reqAccountUpdatesProtoBuf(const protobuf::AccountDataRequest& acco
     closeAndSend(msg.str());
 }
 
-void EClient::reqOpenOrdersProtoBuf(const protobuf::OpenOrdersRequest& openOrdersRequestProto) 
+void EClient::reqOpenOrdersProtoBuf(const protobuf::OpenOrdersRequest& openOrdersRequestProto)
 {
     GOOGLE_PROTOBUF_VERIFY_VERSION;
 
@@ -2948,7 +2948,7 @@ void EClient::reqOpenOrders()
     closeAndSend( msg.str());
 }
 
-void EClient::reqAutoOpenOrdersProtoBuf(const protobuf::AutoOpenOrdersRequest& autoOpenOrdersRequestProto) 
+void EClient::reqAutoOpenOrdersProtoBuf(const protobuf::AutoOpenOrdersRequest& autoOpenOrdersRequestProto)
 {
     GOOGLE_PROTOBUF_VERIFY_VERSION;
 
@@ -2994,7 +2994,7 @@ void EClient::reqAutoOpenOrders(bool bAutoBind)
     closeAndSend( msg.str());
 }
 
-void EClient::reqAllOpenOrdersProtoBuf(const protobuf::AllOpenOrdersRequest& allOpenOrdersRequestProto) 
+void EClient::reqAllOpenOrdersProtoBuf(const protobuf::AllOpenOrdersRequest& allOpenOrdersRequestProto)
 {
     GOOGLE_PROTOBUF_VERIFY_VERSION;
 
@@ -4787,7 +4787,7 @@ void EClient::reqSecDefOptParams(int reqId, const std::string& underlyingSymbol,
     try {
         ENCODE_MSG_ID(REQ_SEC_DEF_OPT_PARAMS);
         ENCODE_FIELD(reqId);
-        ENCODE_FIELD(underlyingSymbol); 
+        ENCODE_FIELD(underlyingSymbol);
         ENCODE_FIELD(futFopExchange);
         ENCODE_FIELD(underlyingSecType);
         ENCODE_FIELD(underlyingConId);
@@ -5045,7 +5045,7 @@ void EClient::reqMarketDepthExchangesProtoBuf(const protobuf::MarketDepthExchang
     closeAndSend(msg.str());
 }
 
-void EClient::reqSmartComponents(int reqId, std::string bboExchange) 
+void EClient::reqSmartComponents(int reqId, std::string bboExchange)
 {
     if (useProtoBuf(REQ_SMART_COMPONENTS)) {
         reqSmartComponentsProtoBuf(EClientUtils::createSmartComponentsRequestProto(reqId, bboExchange));
@@ -5332,7 +5332,7 @@ void EClient::reqHeadTimestamp(int reqId, const Contract &contract, const std::s
         ENCODE_FIELD(contract.tradingClass);
         ENCODE_FIELD(contract.includeExpired);
         ENCODE_FIELD(useRTH);
-        ENCODE_FIELD(whatToShow);          
+        ENCODE_FIELD(whatToShow);
         ENCODE_FIELD(formatDate);
     }
     catch (EClientException& ex) {
@@ -5444,7 +5444,7 @@ void EClient::reqHistogramData(int reqId, const Contract &contract, bool useRTH,
         ENCODE_FIELD(reqId);
         ENCODE_CONTRACT(contract);
         ENCODE_FIELD(useRTH);
-        ENCODE_FIELD(timePeriod);          
+        ENCODE_FIELD(timePeriod);
     }
     catch (EClientException& ex) {
         m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
@@ -5503,7 +5503,7 @@ void EClient::cancelHistogramData(int reqId) {
     prepareBuffer(msg);
 
     ENCODE_MSG_ID(CANCEL_HISTOGRAM_DATA);
-    ENCODE_FIELD(reqId);      
+    ENCODE_FIELD(reqId);
 
     closeAndSend(msg.str());
 }
@@ -5584,7 +5584,7 @@ void EClient::reqMarketRuleProtoBuf(const protobuf::MarketRuleRequest& marketRul
     closeAndSend(msg.str());
 }
 
-void EClient::reqPnL(int reqId, const std::string& account, const std::string& modelCode) 
+void EClient::reqPnL(int reqId, const std::string& account, const std::string& modelCode)
 {
     if (useProtoBuf(REQ_PNL)) {
         reqPnLProtoBuf(EClientUtils::createPnLRequestProto(reqId, account, modelCode));
@@ -5647,7 +5647,7 @@ void EClient::reqPnLProtoBuf(const protobuf::PnLRequest& pnlRequestProto)
     }
 }
 
-void EClient::cancelPnL(int reqId) 
+void EClient::cancelPnL(int reqId)
 {
     if (useProtoBuf(CANCEL_PNL)) {
         cancelPnLProtoBuf(EClientUtils::createCancelPnLProto(reqId));
@@ -5696,7 +5696,7 @@ void EClient::cancelPnLProtoBuf(const protobuf::CancelPnL& cancelPnLProto)
     closeAndSend(msg.str());
 }
 
-void EClient::reqPnLSingle(int reqId, const std::string& account, const std::string& modelCode, int conId) 
+void EClient::reqPnLSingle(int reqId, const std::string& account, const std::string& modelCode, int conId)
 {
     if (useProtoBuf(REQ_PNL_SINGLE)) {
         reqPnLSingleProtoBuf(EClientUtils::createPnLSingleRequestProto(reqId, account, modelCode, conId));
@@ -5760,7 +5760,7 @@ void EClient::reqPnLSingleProtoBuf(const protobuf::PnLSingleRequest& pnlSingleRe
     }
 }
 
-void EClient::cancelPnLSingle(int reqId) 
+void EClient::cancelPnLSingle(int reqId)
 {
     if (useProtoBuf(CANCEL_PNL_SINGLE)) {
         cancelPnLSingleProtoBuf(EClientUtils::createCancelPnLSingleProto(reqId));
@@ -5933,7 +5933,7 @@ void EClient::reqTickByTickData(int reqId, const Contract &contract, const std::
         return;
     }
 
-    closeAndSend(msg.str());    
+    closeAndSend(msg.str());
 }
 
 void EClient::reqTickByTickDataProtoBuf(const protobuf::TickByTickRequest& tickByTickRequestProto)
@@ -5987,7 +5987,7 @@ void EClient::cancelTickByTickData(int reqId) {
     ENCODE_MSG_ID(CANCEL_TICK_BY_TICK_DATA);
     ENCODE_FIELD(reqId);
 
-    closeAndSend(msg.str());    
+    closeAndSend(msg.str());
 }
 
 void EClient::cancelTickByTickDataProtoBuf(const protobuf::CancelTickByTick& cancelTickByTickProto)
@@ -6012,7 +6012,7 @@ void EClient::cancelTickByTickDataProtoBuf(const protobuf::CancelTickByTick& can
     closeAndSend(msg.str());
 }
 
-void EClient::reqCompletedOrdersProtoBuf(const protobuf::CompletedOrdersRequest& completedOrdersRequestProto) 
+void EClient::reqCompletedOrdersProtoBuf(const protobuf::CompletedOrdersRequest& completedOrdersRequestProto)
 {
     GOOGLE_PROTOBUF_VERIFY_VERSION;
 
@@ -6032,7 +6032,7 @@ void EClient::reqCompletedOrdersProtoBuf(const protobuf::CompletedOrdersRequest&
     closeAndSend(msg.str());
 }
 
-void EClient::reqCompletedOrders(bool apiOnly) 
+void EClient::reqCompletedOrders(bool apiOnly)
 {
     if (useProtoBuf(REQ_COMPLETED_ORDERS)) {
         reqCompletedOrdersProtoBuf(EClientUtils::createCompletedOrdersRequestProto(apiOnly));
@@ -6057,7 +6057,7 @@ void EClient::reqCompletedOrders(bool apiOnly)
     ENCODE_MSG_ID(REQ_COMPLETED_ORDERS);
     ENCODE_FIELD(apiOnly);
 
-    closeAndSend(msg.str());    
+    closeAndSend(msg.str());
 }
 
 void EClient::reqWshMetaData(int reqId) {
