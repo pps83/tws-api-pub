@@ -2065,7 +2065,7 @@ void TestCppClient::execDetailsEnd( int reqId) {
 //! [updatemktdepth]
 void TestCppClient::updateMktDepth(int reqId, int position, int operation, int side,
                                    double price, Decimal size) {
-    printf( "UpdateMarketDepth. %ld - Position: %s, Operation: %d, Side: %d, Price: %s, Size: %s\n", id, Utils::intMaxString(position).c_str(), operation, side,
+    printf( "UpdateMarketDepth. %d - Position: %s, Operation: %d, Side: %d, Price: %s, Size: %s\n", reqId, Utils::intMaxString(position).c_str(), operation, side,
         Utils::doubleMaxString(price).c_str(), DecimalFunctions::decimalStringToDisplay(size).c_str());
 }
 //! [updatemktdepth]
@@ -2073,7 +2073,7 @@ void TestCppClient::updateMktDepth(int reqId, int position, int operation, int s
 //! [updatemktdepthl2]
 void TestCppClient::updateMktDepthL2(int reqId, int position, const std::string& marketMaker, int operation,
                                      int side, double price, Decimal size, bool isSmartDepth) {
-    printf( "UpdateMarketDepthL2. %ld - Position: %s, Operation: %d, Side: %d, Price: %s, Size: %s, isSmartDepth: %d\n", id, Utils::intMaxString(position).c_str(), operation, side,
+    printf( "UpdateMarketDepthL2. %d - Position: %s, Operation: %d, Side: %d, Price: %s, Size: %s, isSmartDepth: %d\n", reqId, Utils::intMaxString(position).c_str(), operation, side,
         Utils::doubleMaxString(price).c_str(), DecimalFunctions::decimalStringToDisplay(size).c_str(), isSmartDepth);
 }
 //! [updatemktdepthl2]
