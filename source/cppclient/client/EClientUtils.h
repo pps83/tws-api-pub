@@ -116,7 +116,7 @@ public:
 	static protobuf::SoftDollarTier createSoftDollarTierProto(Order order);
 	static std::map<std::string, std::string> createStringStringMap(TagValueListSPtr tagValueListSPtr);
 	static protobuf::Contract createContractProto(const Contract& contract, const Order& order);
-	static protobuf::DeltaNeutralContract* createDeltaNeutralContractProto(const Contract& contract);
+	static protobuf::DeltaNeutralContract createDeltaNeutralContractProto(const DeltaNeutralContract& deltaNeutralContract);
 	static std::list<protobuf::ComboLeg> createComboLegProtoList(const Contract& contract, const Order& order);
 	static protobuf::ComboLeg createComboLegProto(const ComboLeg& comboLeg, double perLegPrice);
 	static protobuf::CancelOrderRequest createCancelOrderRequestProto(int id, const OrderCancel& orderCancel);
