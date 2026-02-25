@@ -1727,7 +1727,7 @@ void TestCppClient::openOrder( OrderId orderId, const Contract& contract, const 
 	printTagValueList(order.algoParams, "AlgoParams");
 	printComboLegs(contract.comboLegs);
 	printOrderComboLegs(order.orderComboLegs);
-	printDeltaNeutralContract(contract.deltaNeutralContract);
+	printDeltaNeutralContract(contract.deltaNeutralContract.get());
 	printTagValueList(order.smartComboRoutingParams, "SmatComboRoutingParams");
 	printConditions(order.conditions);
 	printSoftDollarTier(order.softDollarTier);
@@ -1949,7 +1949,7 @@ void TestCppClient::printSoftDollarTier(const SoftDollarTier& softDollarTier) {
 	printf("\tSoftDollarTier:{name=%s, val=%s, displayName=%s}\n", softDollarTier.name().c_str(), softDollarTier.val().c_str(), softDollarTier.displayName().c_str());
 }
 
-void TestCppClient::printDeltaNeutralContract(DeltaNeutralContract* deltaNeutralContract) {
+void TestCppClient::printDeltaNeutralContract(const DeltaNeutralContract* deltaNeutralContract) {
 	if (deltaNeutralContract != NULL) {
 		printf("\tDeltaNeutralContract:{conid=%s, delta=%s, price=%s}\n", Utils::intMaxString(deltaNeutralContract->conId).c_str(), Utils::doubleMaxString(deltaNeutralContract->delta).c_str(), Utils::doubleMaxString(deltaNeutralContract->price).c_str());
 	}

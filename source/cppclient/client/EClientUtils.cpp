@@ -423,7 +423,7 @@ protobuf::DeltaNeutralContract* EClientUtils::createDeltaNeutralContractProto(co
     if (contract.deltaNeutralContract == NULL) {
         return NULL;
     }
-    DeltaNeutralContract* deltaNeutralContract = contract.deltaNeutralContract;
+    const DeltaNeutralContract* deltaNeutralContract = contract.deltaNeutralContract.get();
     protobuf::DeltaNeutralContract* deltaNeutralContractProto = new protobuf::DeltaNeutralContract();
     if (Utils::isValidValue(deltaNeutralContract->conId)) deltaNeutralContractProto->set_conid(deltaNeutralContract->conId);
     if (Utils::isValidValue(deltaNeutralContract->delta)) deltaNeutralContractProto->set_delta(deltaNeutralContract->delta);

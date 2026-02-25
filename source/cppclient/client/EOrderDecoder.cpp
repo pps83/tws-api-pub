@@ -490,7 +490,7 @@ bool EOrderDecoder::decodeDeltaNeutral(const char*& ptr, const char* endPtr) {
         bool deltaNeutralContractPresent = false;
         DECODE_FIELD(deltaNeutralContractPresent);
         if( deltaNeutralContractPresent){
-            m_contract->deltaNeutralContract = new DeltaNeutralContract();
+            m_contract->deltaNeutralContract.reset(new DeltaNeutralContract());
             DECODE_FIELD(m_contract->deltaNeutralContract->conId);
             DECODE_FIELD(m_contract->deltaNeutralContract->delta);
             DECODE_FIELD(m_contract->deltaNeutralContract->price);

@@ -197,7 +197,7 @@ private:
 	void printOrderComboLegs(const Order::OrderComboLegListSPtr& orderComboLegList);
 	void printConditions(const std::vector<std::shared_ptr<OrderCondition>> conditions);
 	void printSoftDollarTier(const SoftDollarTier& softDollarTier);
-	void printDeltaNeutralContract(DeltaNeutralContract* deltaNeutralContract);
+	void printDeltaNeutralContract(const DeltaNeutralContract* deltaNeutralContract);
 
 private:
 	//! [socket_declare]

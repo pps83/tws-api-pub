@@ -47,7 +47,7 @@ public:
     static Contract decodeContract(const protobuf::Contract& contractProto);
     static Contract::ComboLegListSPtr decodeComboLegs(const protobuf::Contract& contractProto);
     static Order::OrderComboLegListSPtr decodeOrderComboLegs(const protobuf::Contract& contractProto);
-    static DeltaNeutralContract* decodeDeltaNeutralContract(const protobuf::Contract& contractProto);
+    static std::unique_ptr<DeltaNeutralContract> decodeDeltaNeutralContract(const protobuf::Contract& contractProto);
     static Execution decodeExecution(const protobuf::Execution& executionProto);
     static Order decodeOrder(int orderId, const protobuf::Contract& contractProto, const protobuf::Order& orderProto);
     static std::vector<std::shared_ptr<OrderCondition>> decodeConditions(const protobuf::Order& order);

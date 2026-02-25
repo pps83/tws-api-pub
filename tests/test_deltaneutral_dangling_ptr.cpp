@@ -18,6 +18,7 @@
 #include <cassert>
 #include <cstdio>
 #include <cstring>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -151,7 +152,7 @@ static int testContractCopyDeepCopies() {
     printf("TEST: Contract copy constructor deep-copies deltaNeutralContract ... ");
 
     Contract original;
-    original.deltaNeutralContract = new DeltaNeutralContract();
+    original.deltaNeutralContract = std::unique_ptr<DeltaNeutralContract>(new DeltaNeutralContract());
     original.deltaNeutralContract->conId = 999;
     original.deltaNeutralContract->delta = 0.75;
     original.deltaNeutralContract->price = 50.0;
@@ -179,7 +180,7 @@ static int testContractCopyAssignment() {
     printf("TEST: Contract copy-assignment deep-copies deltaNeutralContract ... ");
 
     Contract original;
-    original.deltaNeutralContract = new DeltaNeutralContract();
+    original.deltaNeutralContract = std::unique_ptr<DeltaNeutralContract>(new DeltaNeutralContract());
     original.deltaNeutralContract->conId = 42;
     original.deltaNeutralContract->delta = 1.0;
     original.deltaNeutralContract->price = 200.0;
@@ -211,7 +212,7 @@ static int testContractCopyNullPointer() {
     assert(copy.deltaNeutralContract == nullptr);
 
     Contract assigned;
-    assigned.deltaNeutralContract = new DeltaNeutralContract();
+    assigned.deltaNeutralContract = std::unique_ptr<DeltaNeutralContract>(new DeltaNeutralContract());
     assigned = original;  // should delete old and set to null
     assert(assigned.deltaNeutralContract == nullptr);
 
@@ -226,7 +227,7 @@ static int testContractDestructorFreesMemory() {
     // or double-free would be caught.
     {
         Contract c;
-        c.deltaNeutralContract = new DeltaNeutralContract();
+        c.deltaNeutralContract = std::unique_ptr<DeltaNeutralContract>(new DeltaNeutralContract());
         c.deltaNeutralContract->conId = 1;
     }
     // If we get here without crashing, the destructor worked.

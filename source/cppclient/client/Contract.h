@@ -10,6 +10,7 @@
 #include "CommonDefs.h"
 #include "IneligibilityReason.h"
 #include <cfloat>
+#include <memory>
 
 /*
 	SAME_POS    = open/close leg value is same as combo
@@ -77,13 +78,7 @@ struct Contract
 		, strike(UNSET_DOUBLE)
 		, includeExpired(false)
 		, comboLegs(NULL)
-		, deltaNeutralContract(NULL)
 	{
-	}
-
-	~Contract()
-	{
-		delete deltaNeutralContract;
 	}
 
 	Contract(const Contract& other)
@@ -108,7 +103,7 @@ struct Contract
 		, comboLegsDescrip(other.comboLegsDescrip)
 		, comboLegs(other.comboLegs)
 		, deltaNeutralContract(other.deltaNeutralContract
-			? new DeltaNeutralContract(*other.deltaNeutralContract)
+			? std::unique_ptr<DeltaNeutralContract>(new DeltaNeutralContract(*other.deltaNeutralContract))
 			: nullptr)
 	{
 	}
@@ -137,9 +132,8 @@ struct Contract
 			comboLegsDescrip = other.comboLegsDescrip;
 			comboLegs = other.comboLegs;
 
-			delete deltaNeutralContract;
 			deltaNeutralContract = other.deltaNeutralContract
-				? new DeltaNeutralContract(*other.deltaNeutralContract)
+				? std::unique_ptr<DeltaNeutralContract>(new DeltaNeutralContract(*other.deltaNeutralContract))
 				: nullptr;
 		}
 		return *this;
@@ -174,7 +168,7 @@ struct Contract
 	ComboLegListSPtr comboLegs;
 
 	// delta neutral contract
-	DeltaNeutralContract* deltaNeutralContract;
+	std::unique_ptr<DeltaNeutralContract> deltaNeutralContract;
 
 public:
 
