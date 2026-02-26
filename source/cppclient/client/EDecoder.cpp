@@ -1688,7 +1688,7 @@ const char* EDecoder::processScannerParametersMsgProtoBuf(const char* ptr, const
 
 const char* EDecoder::processCurrentTimeMsg(const char* ptr, const char* endPtr) {
 	int version;
-	int time;
+	long long time;
 
 	DECODE_FIELD(version);
 	DECODE_FIELD(time);
@@ -1707,7 +1707,7 @@ const char* EDecoder::processCurrentTimeMsgProtoBuf(const char* ptr, const char*
 	m_pEWrapper->currentTimeProtoBuf(currentTimeProto);
 #endif
 
-	long time = currentTimeProto.has_currenttime() ? currentTimeProto.currenttime() : 0;
+	long long time = currentTimeProto.has_currenttime() ? currentTimeProto.currenttime() : 0;
 
 	m_pEWrapper->currentTime(time);
 
@@ -1717,7 +1717,7 @@ const char* EDecoder::processCurrentTimeMsgProtoBuf(const char* ptr, const char*
 const char* EDecoder::processRealTimeBarsMsg(const char* ptr, const char* endPtr) {
 	int version;
 	int reqId;
-	int time;
+	long long time;
 	double open;
 	double high;
 	double low;
