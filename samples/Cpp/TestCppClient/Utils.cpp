@@ -102,8 +102,10 @@ std::string Utils::getFundDistributionPolicyIndicatorName(FundDistributionPolicy
         return "Accumulation Fund";
     case FundDistributionPolicyIndicator::IncomeFund:
         return "Income Fund";
+    case FundDistributionPolicyIndicator::None:
+        return "None";
     }
-    return "None";
+    return "";
 }
 
 std::string Utils::getFundAssetTypeName(FundAssetType fundAssetType) {
@@ -124,8 +126,10 @@ std::string Utils::getFundAssetTypeName(FundAssetType fundAssetType) {
         return "Guaranteed";
     case FundAssetType::Alternative:
         return "Alternative";
+    case FundAssetType::None:
+        return "None";
     }
-    return "None";
+    return "";
 }
 
 std::string Utils::getOptionExerciseTypeName(OptionExerciseType optionExerciseType) {
