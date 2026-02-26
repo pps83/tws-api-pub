@@ -56,8 +56,8 @@ typedef std::shared_ptr<OrderComboLeg> OrderComboLegSPtr;
 struct Order
 {
 	// order identifier
-	long     orderId = 0;
-	long     clientId = 0;
+	int      orderId = 0;
+	int      clientId = 0;
 	long long permId = 0;
 
 	// main order fields
@@ -75,7 +75,7 @@ struct Order
 	int      ocaType = 0;       // 1 = CANCEL_WITH_BLOCK, 2 = REDUCE_WITH_BLOCK, 3 = REDUCE_NON_BLOCK
 	std::string orderRef;      // order reference
 	bool     transmit = true;      // if false, order will be created but not transmitted
-	long     parentId = 0;      // Parent order Id, to associate Auto STP or TRAIL orders with the original order.
+	int      parentId = 0;      // Parent order Id, to associate Auto STP or TRAIL orders with the original order.
 	bool     blockOrder = false;
 	bool     sweepToFill = false;
 	int      displaySize = 0;
@@ -126,7 +126,7 @@ struct Order
 	int      volatilityType = UNSET_INTEGER;     // 1=daily, 2=annual
 	std::string deltaNeutralOrderType = "";
 	double   deltaNeutralAuxPrice = UNSET_DOUBLE;
-	long     deltaNeutralConId = 0;
+	int      deltaNeutralConId = 0;
 	std::string deltaNeutralSettlingFirm = "";
 	std::string deltaNeutralClearingAccount = "";
 	std::string deltaNeutralClearingIntent = "";

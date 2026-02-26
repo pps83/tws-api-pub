@@ -12,10 +12,6 @@ bool Utils::isValidValue(int value) {
     return value != UNSET_INTEGER;
 }
 
-bool Utils::isValidValue(long value) {
-    return value != UNSET_LONG;
-}
-
 bool Utils::isValidValue(long long value) {
     return value != UNSET_LLONG;
 }

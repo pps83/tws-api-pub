@@ -14,7 +14,6 @@ class Utils {
 public:
     static bool stringIsEmpty(std::string str);
     static bool isValidValue(int value);
-    static bool isValidValue(long value);
     static bool isValidValue(long long value);
     static bool isValidValue(double value);
     static bool isValidValue(Decimal value);
@@ -25,6 +24,9 @@ public:
     static FundAssetType getFundAssetType(std::string value);
     static time_t currentTimeMillis();
     static OptionExerciseType getOptionExerciseType(int val);
+
+private:
+    static bool isValidValue(long value);
 };
 
 #endif

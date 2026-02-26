@@ -3661,7 +3661,7 @@ const char* EDecoder::processOrderBoundMsgProtoBuf(const char* ptr, const char* 
 	m_pEWrapper->orderBoundProtoBuf(orderBoundProto);
 #endif
 
-	long permId = orderBoundProto.has_permid() ? orderBoundProto.permid() : UNSET_LONG;
+	long long permId = orderBoundProto.has_permid() ? orderBoundProto.permid() : UNSET_LLONG;
 	int clientId = orderBoundProto.has_clientid() ? orderBoundProto.clientid() : UNSET_INTEGER;
 	int orderId = orderBoundProto.has_orderid() ? orderBoundProto.orderid() : UNSET_INTEGER;
 

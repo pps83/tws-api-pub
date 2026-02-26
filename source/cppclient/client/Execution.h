@@ -58,7 +58,7 @@ struct ExecutionFilter
 	}
 
 	// Filter fields
-	long		m_clientId;
+	int 		m_clientId;
 	std::string	m_acctCode;
 	std::string	m_time;
 	std::string	m_symbol;
@@ -66,7 +66,7 @@ struct ExecutionFilter
 	std::string	m_exchange;
 	std::string	m_side;
 	int         m_lastNDays = UNSET_INTEGER;
-	std::list<long> m_specificDates;
+	std::list<int> m_specificDates;
 };
 
 #endif // execution_def

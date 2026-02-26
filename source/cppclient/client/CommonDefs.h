@@ -9,7 +9,6 @@
 
 #define UNSET_INTEGER INT_MAX
 #define UNSET_DOUBLE DBL_MAX
-#define UNSET_LONG LONG_MAX
 #define UNSET_LLONG LLONG_MAX
 
 enum faDataType { GROUPS=1, ALIASES=3 } ;

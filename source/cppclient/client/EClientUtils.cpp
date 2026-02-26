@@ -29,7 +29,7 @@ protobuf::ExecutionRequest EClientUtils::createExecutionRequestProto(int reqId, 
     if (!Utils::stringIsEmpty(filter.m_side)) executionFilterProto->set_side(filter.m_side);
     if (Utils::isValidValue(filter.m_lastNDays)) executionFilterProto->set_lastndays(filter.m_lastNDays);
     if (!filter.m_specificDates.empty()) {
-        for (long specificDate : filter.m_specificDates) {
+        for (int specificDate : filter.m_specificDates) {
             executionFilterProto->add_specificdates(specificDate);
         }
     }
