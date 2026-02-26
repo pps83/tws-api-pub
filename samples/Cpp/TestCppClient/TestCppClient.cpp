@@ -1794,7 +1794,7 @@ void TestCppClient::printContractMsg(const Contract& contract) {
 void TestCppClient::printContractDetailsMsg(const ContractDetails& contractDetails) {
 	printf("\tMarketName: %s\n", contractDetails.marketName.c_str());
 	printf("\tMinTick: %s\n", Utils::doubleMaxString(contractDetails.minTick).c_str());
-	printf("\tPriceMagnifier: %s\n", Utils::longMaxString(contractDetails.priceMagnifier).c_str());
+	printf("\tPriceMagnifier: %s\n", Utils::intMaxString(contractDetails.priceMagnifier).c_str());
 	printf("\tOrderTypes: %s\n", contractDetails.orderTypes.c_str());
 	printf("\tValidExchanges: %s\n", contractDetails.validExchanges.c_str());
 	printf("\tUnderConId: %s\n", Utils::intMaxString(contractDetails.underConId).c_str());
@@ -1894,7 +1894,7 @@ void TestCppClient::printBondContractDetailsMsg(const ContractDetails& contractD
 	printf("\tCurrency: %s\n", contractDetails.contract.currency.c_str());
 	printf("\tMarketName: %s\n", contractDetails.marketName.c_str());
 	printf("\tTradingClass: %s\n", contractDetails.contract.tradingClass.c_str());
-	printf("\tConId: %s\n", Utils::longMaxString(contractDetails.contract.conId).c_str());
+	printf("\tConId: %s\n", Utils::intMaxString(contractDetails.contract.conId).c_str());
 	printf("\tMinTick: %s\n", Utils::doubleMaxString(contractDetails.minTick).c_str());
 	printf("\tOrderTypes: %s\n", contractDetails.orderTypes.c_str());
 	printf("\tValidExchanges: %s\n", contractDetails.validExchanges.c_str());
@@ -1933,9 +1933,9 @@ void TestCppClient::execDetails( int reqId, const Contract& contract, const Exec
 		"OptExerciseOrLapseType: %s\n",
 		reqId, contract.conId, contract.symbol.c_str(), contract.secType.c_str(), contract.lastTradeDateOrContractMonth.c_str(), Utils::doubleMaxString(contract.strike).c_str(),
 		contract.right.c_str(), contract.multiplier.c_str(), contract.exchange.c_str(),	contract.currency.c_str(), contract.localSymbol.c_str(), contract.tradingClass.c_str(),
-		Utils::longMaxString(execution.orderId).c_str(), execution.execId.c_str(), execution.time.c_str(), execution.acctNumber.c_str(), execution.exchange.c_str(),
+		Utils::intMaxString(execution.orderId).c_str(), execution.execId.c_str(), execution.time.c_str(), execution.acctNumber.c_str(), execution.exchange.c_str(),
 		execution.side.c_str(), DecimalFunctions::decimalStringToDisplay(execution.shares).c_str(), Utils::doubleMaxString(execution.price).c_str(), Utils::llongMaxString(execution.permId).c_str(),
-		Utils::longMaxString(execution.clientId).c_str(), execution.liquidation == 1 ? "true" : "false", DecimalFunctions::decimalStringToDisplay(execution.cumQty).c_str(),
+		Utils::intMaxString(execution.clientId).c_str(), execution.liquidation == 1 ? "true" : "false", DecimalFunctions::decimalStringToDisplay(execution.cumQty).c_str(),
 		Utils::doubleMaxString(execution.avgPrice).c_str(), execution.orderRef.c_str(), execution.evRule.c_str(), Utils::doubleMaxString(execution.evMultiplier).c_str(),
 		execution.modelCode.c_str(), Utils::intMaxString(execution.lastLiquidity).c_str(), (execution.pendingPriceRevision ? "yes" : "no"), execution.submitter.c_str(),
 		Utils::getOptionExerciseTypeName(execution.optExerciseOrLapseType).c_str());
@@ -2019,7 +2019,7 @@ void TestCppClient::scannerDataEnd(int reqId) {
 //! [realtimebar]
 void TestCppClient::realtimeBar(int reqId, long time, double open, double high, double low, double close,
                                 Decimal volume, Decimal wap, int count) {
-    printf( "RealTimeBars. %d - Time: %s, Open: %s, High: %s, Low: %s, Close: %s, Volume: %s, Count: %s, WAP: %s\n", reqId, Utils::longMaxString(time).c_str(),
+    printf( "RealTimeBars. %d - Time: %s, Open: %s, High: %s, Low: %s, Close: %s, Volume: %s, Count: %s, WAP: %s\n", reqId, Utils::llongMaxString(time).c_str(),
         Utils::doubleMaxString(open).c_str(), Utils::doubleMaxString(high).c_str(), Utils::doubleMaxString(low).c_str(), Utils::doubleMaxString(close).c_str(),
 		DecimalFunctions::decimalStringToDisplay(volume).c_str(), Utils::intMaxString(count).c_str(), DecimalFunctions::decimalStringToDisplay(wap).c_str());
 }

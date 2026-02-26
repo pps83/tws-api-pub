@@ -84,10 +84,6 @@ std::string Utils::intMaxString(int value) {
     return value == INT_MAX ? "" : std::to_string(value);
 }
 
-std::string Utils::longMaxString(long value) {
-    return value == LONG_MAX ? "" : std::to_string(value);
-}
-
 std::string Utils::llongMaxString(long long value) {
     return value == LLONG_MAX ? "" : std::to_string(value);
 }

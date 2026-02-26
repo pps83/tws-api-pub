@@ -18,12 +18,14 @@ public:
     static std::string doubleMaxString(double d, std::string def);
     static std::string doubleMaxString(double d);
     static std::string intMaxString(int value);
-    static std::string longMaxString(long value);
     static std::string llongMaxString(long long value);
 
     static std::string getFundDistributionPolicyIndicatorName(FundDistributionPolicyIndicator fundDistributionPolicyIndicator);
     static std::string getFundAssetTypeName(FundAssetType fundAssetType);
     static std::string getOptionExerciseTypeName(OptionExerciseType optionExerciseType);
+
+private:
+    static std::string longMaxString(long value);
 };
 
 #endif

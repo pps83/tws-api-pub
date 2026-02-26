@@ -35,8 +35,8 @@ struct Execution
 	Decimal 	shares;
 	double		price;
 	long long	permId;
-	long		clientId;
-	long		orderId;
+	int 		clientId;
+	int 		orderId;
 	int			liquidation;
 	Decimal		cumQty;
 	double		avgPrice;

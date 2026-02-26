@@ -4819,19 +4819,6 @@ bool EDecoder::DecodeField(long long& longLongValue, const char*& ptr, const cha
 	return true;
 }
 
-bool EDecoder::DecodeField(long& longValue, const char*& ptr, const char* endPtr)
-{
-	if( !CheckOffset(ptr, endPtr))
-		return false;
-	const char* fieldBeg = ptr;
-	const char* fieldEnd = FindFieldEnd(fieldBeg, endPtr);
-	if( !fieldEnd)
-		return false;
-	longValue = atol(fieldBeg);
-	ptr = ++fieldEnd;
-	return true;
-}
-
 bool EDecoder::DecodeField(double& doubleValue, const char*& ptr, const char* endPtr)
 {
 	if( !CheckOffset(ptr, endPtr))
@@ -4892,15 +4879,6 @@ bool EDecoder::DecodeFieldMax(int& intValue, const char*& ptr, const char* endPt
 	if( !DecodeField(stringValue, ptr, endPtr))
 		return false;
 	intValue = stringValue.empty() ? UNSET_INTEGER : atoi(stringValue.c_str());
-	return true;
-}
-
-bool EDecoder::DecodeFieldMax(long& longValue, const char*& ptr, const char* endPtr)
-{
-	int intValue;
-	if( !DecodeFieldMax(intValue, ptr, endPtr))
-		return false;
-	longValue = intValue;
 	return true;
 }
 

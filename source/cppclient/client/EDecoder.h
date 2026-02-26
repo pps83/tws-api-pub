@@ -507,7 +507,6 @@ public:
     // decoders
     static bool DecodeField(bool&, const char*& ptr, const char* endPtr);
     static bool DecodeField(int&, const char*& ptr, const char* endPtr);
-    static bool DecodeField(long&, const char*& ptr, const char* endPtr);
     static bool DecodeField(long long&, const char*& ptr, const char* endPtr);
     static bool DecodeField(double&, const char*& ptr, const char* endPtr);
     static bool DecodeField(std::string&, const char*& ptr, const char* endPtr);
@@ -517,13 +516,16 @@ public:
     static bool DecodeFieldTime(time_t&, const char*& ptr, const char* endPtr);
 
     static bool DecodeFieldMax(int&, const char*& ptr, const char* endPtr);
-    static bool DecodeFieldMax(long&, const char*& ptr, const char* endPtr);
     static bool DecodeFieldMax(double&, const char*& ptr, const char* endPtr);
     static bool DecodeRawInt(int&, const char*& ptr, const char* endPtr);
 
     EDecoder(int serverVersion, EWrapper *callback, EClientMsgSink *clientMsgSink = 0);
 
     int parseAndProcessMsg(const char*& beginPtr, const char* endPtr);
+
+private:
+    static bool DecodeField(long&, const char*& ptr, const char* endPtr);
+    static bool DecodeFieldMax(long&, const char*& ptr, const char* endPtr);
 };
 
 #define DECODE_FIELD(x) if (!EDecoder::DecodeField(x, ptr, endPtr)) return 0;
