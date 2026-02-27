@@ -10,6 +10,7 @@
 #include "CommonDefs.h"
 #include "IneligibilityReason.h"
 #include <cfloat>
+#include <memory>
 
 /*
 	SAME_POS    = open/close leg value is same as combo
@@ -77,8 +78,65 @@ struct Contract
 		, strike(UNSET_DOUBLE)
 		, includeExpired(false)
 		, comboLegs(NULL)
-		, deltaNeutralContract(NULL)
 	{
+	}
+
+	Contract(const Contract& other)
+		: conId(other.conId)
+		, symbol(other.symbol)
+		, secType(other.secType)
+		, lastTradeDateOrContractMonth(other.lastTradeDateOrContractMonth)
+		, lastTradeDate(other.lastTradeDate)
+		, strike(other.strike)
+		, right(other.right)
+		, multiplier(other.multiplier)
+		, exchange(other.exchange)
+		, primaryExchange(other.primaryExchange)
+		, currency(other.currency)
+		, localSymbol(other.localSymbol)
+		, tradingClass(other.tradingClass)
+		, includeExpired(other.includeExpired)
+		, secIdType(other.secIdType)
+		, secId(other.secId)
+		, description(other.description)
+		, issuerId(other.issuerId)
+		, comboLegsDescrip(other.comboLegsDescrip)
+		, comboLegs(other.comboLegs)
+		, deltaNeutralContract(other.deltaNeutralContract
+			? std::unique_ptr<DeltaNeutralContract>(new DeltaNeutralContract(*other.deltaNeutralContract))
+			: nullptr)
+	{
+	}
+
+	Contract& operator=(const Contract& other)
+	{
+		if (this != &other) {
+			conId = other.conId;
+			symbol = other.symbol;
+			secType = other.secType;
+			lastTradeDateOrContractMonth = other.lastTradeDateOrContractMonth;
+			lastTradeDate = other.lastTradeDate;
+			strike = other.strike;
+			right = other.right;
+			multiplier = other.multiplier;
+			exchange = other.exchange;
+			primaryExchange = other.primaryExchange;
+			currency = other.currency;
+			localSymbol = other.localSymbol;
+			tradingClass = other.tradingClass;
+			includeExpired = other.includeExpired;
+			secIdType = other.secIdType;
+			secId = other.secId;
+			description = other.description;
+			issuerId = other.issuerId;
+			comboLegsDescrip = other.comboLegsDescrip;
+			comboLegs = other.comboLegs;
+
+			deltaNeutralContract = other.deltaNeutralContract
+				? std::unique_ptr<DeltaNeutralContract>(new DeltaNeutralContract(*other.deltaNeutralContract))
+				: nullptr;
+		}
+		return *this;
 	}
 
 	long		conId;
@@ -110,7 +168,7 @@ struct Contract
 	ComboLegListSPtr comboLegs;
 
 	// delta neutral contract
-	DeltaNeutralContract* deltaNeutralContract;
+	std::unique_ptr<DeltaNeutralContract> deltaNeutralContract;
 
 public:
 
