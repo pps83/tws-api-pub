@@ -974,9 +974,9 @@ void TestCppClient::orderOperations()
 	//! [zero_strike_opt_order]
 
 	//! [limit_order_with_stop_loss_and_profit_taker]
-	OrderId orderId = m_orderId++;
-	OrderId slOrderId = m_orderId++;
-	OrderId ptOrderId = m_orderId++;
+	int orderId = m_orderId++;
+	int slOrderId = m_orderId++;
+	int ptOrderId = m_orderId++;
 	m_pClient->placeOrder(orderId, ContractSamples::USStockAtSmart(), OrderSamples::LimitOrderWithStopLossAndProfitTaker("BUY", DecimalFunctions::stringToDecimal("100"), 40, slOrderId, ptOrderId));
 	//! [limit_order_with_stop_loss_and_profit_taker]
 
@@ -1555,9 +1555,9 @@ void TestCppClient::configOperations() {
 }
 
 //! [nextvalidid]
-void TestCppClient::nextValidId( OrderId orderId)
+void TestCppClient::nextValidId(int orderId)
 {
-	printf("Next Valid Id: %ld\n", orderId);
+	printf("Next Valid Id: %d\n", orderId);
 	m_orderId = orderId;
 	//! [nextvalidid]
 
@@ -1656,58 +1656,58 @@ void TestCppClient::error(int id, time_t errorTime, int errorCode, const std::st
 //! [error]
 
 //! [tickprice]
-void TestCppClient::tickPrice( TickerId tickerId, TickType field, double price, const TickAttrib& attribs) {
-    printf( "Tick Price. Ticker Id: %ld, Field: %d, Price: %s, CanAutoExecute: %d, PastLimit: %d, PreOpen: %d\n", tickerId, (int)field, Utils::doubleMaxString(price).c_str(), attribs.canAutoExecute, attribs.pastLimit, attribs.preOpen);
+void TestCppClient::tickPrice(int reqId, TickType field, double price, const TickAttrib& attribs) {
+    printf( "Tick Price. Ticker Id: %d, Field: %d, Price: %s, CanAutoExecute: %d, PastLimit: %d, PreOpen: %d\n", reqId, (int)field, Utils::doubleMaxString(price).c_str(), attribs.canAutoExecute, attribs.pastLimit, attribs.preOpen);
 }
 //! [tickprice]
 
 //! [ticksize]
-void TestCppClient::tickSize( TickerId tickerId, TickType field, Decimal size) {
-	printf( "Tick Size. Ticker Id: %ld, Field: %d, Size: %s\n", tickerId, (int)field, DecimalFunctions::decimalStringToDisplay(size).c_str());
+void TestCppClient::tickSize(int reqId, TickType field, Decimal size) {
+	printf( "Tick Size. Ticker Id: %d, Field: %d, Size: %s\n", reqId, (int)field, DecimalFunctions::decimalStringToDisplay(size).c_str());
 }
 //! [ticksize]
 
 //! [tickoptioncomputation]
-void TestCppClient::tickOptionComputation( TickerId tickerId, TickType tickType, int tickAttrib, double impliedVol, double delta,
+void TestCppClient::tickOptionComputation(int reqId, TickType tickType, int tickAttrib, double impliedVol, double delta,
                                           double optPrice, double pvDividend,
                                           double gamma, double vega, double theta, double undPrice) {
-    printf( "TickOptionComputation. Ticker Id: %ld, Type: %d, TickAttrib: %s, ImpliedVolatility: %s, Delta: %s, OptionPrice: %s, pvDividend: %s, Gamma: %s, Vega: %s, Theta: %s, Underlying Price: %s\n",
-        tickerId, (int)tickType, Utils::intMaxString(tickAttrib).c_str(), Utils::doubleMaxString(impliedVol).c_str(), Utils::doubleMaxString(delta).c_str(), Utils::doubleMaxString(optPrice).c_str(),
+    printf( "TickOptionComputation. Ticker Id: %d, Type: %d, TickAttrib: %s, ImpliedVolatility: %s, Delta: %s, OptionPrice: %s, pvDividend: %s, Gamma: %s, Vega: %s, Theta: %s, Underlying Price: %s\n",
+        reqId, (int)tickType, Utils::intMaxString(tickAttrib).c_str(), Utils::doubleMaxString(impliedVol).c_str(), Utils::doubleMaxString(delta).c_str(), Utils::doubleMaxString(optPrice).c_str(),
         Utils::doubleMaxString(pvDividend).c_str(), Utils::doubleMaxString(gamma).c_str(), Utils::doubleMaxString(vega).c_str(), Utils::doubleMaxString(theta).c_str(), Utils::doubleMaxString(undPrice).c_str());
 }
 //! [tickoptioncomputation]
 
 //! [tickgeneric]
-void TestCppClient::tickGeneric(TickerId tickerId, TickType tickType, double value) {
-    printf( "Tick Generic. Ticker Id: %ld, Type: %d, Value: %s\n", tickerId, (int)tickType, Utils::doubleMaxString(value).c_str());
+void TestCppClient::tickGeneric(int reqId, TickType tickType, double value) {
+    printf( "Tick Generic. Ticker Id: %d, Type: %d, Value: %s\n", reqId, (int)tickType, Utils::doubleMaxString(value).c_str());
 }
 //! [tickgeneric]
 
 //! [tickstring]
-void TestCppClient::tickString(TickerId tickerId, TickType tickType, const std::string& value) {
-	printf( "Tick String. Ticker Id: %ld, Type: %d, Value: %s\n", tickerId, (int)tickType, value.c_str());
+void TestCppClient::tickString(int reqId, TickType tickType, const std::string& value) {
+	printf( "Tick String. Ticker Id: %d, Type: %d, Value: %s\n", reqId, (int)tickType, value.c_str());
 }
 //! [tickstring]
 
-void TestCppClient::tickEFP(TickerId tickerId, TickType tickType, double basisPoints, const std::string& formattedBasisPoints,
+void TestCppClient::tickEFP(int reqId, TickType tickType, double basisPoints, const std::string& formattedBasisPoints,
                             double totalDividends, int holdDays, const std::string& futureLastTradeDate, double dividendImpact, double dividendsToLastTradeDate) {
-    printf( "TickEFP. %ld, Type: %d, BasisPoints: %s, FormattedBasisPoints: %s, Total Dividends: %s, HoldDays: %s, Future Last Trade Date: %s, Dividend Impact: %s, Dividends To Last Trade Date: %s\n",
-        tickerId, (int)tickType, Utils::doubleMaxString(basisPoints).c_str(), formattedBasisPoints.c_str(), Utils::doubleMaxString(totalDividends).c_str(), Utils::intMaxString(holdDays).c_str(),
+    printf( "TickEFP. %d, Type: %d, BasisPoints: %s, FormattedBasisPoints: %s, Total Dividends: %s, HoldDays: %s, Future Last Trade Date: %s, Dividend Impact: %s, Dividends To Last Trade Date: %s\n",
+        reqId, (int)tickType, Utils::doubleMaxString(basisPoints).c_str(), formattedBasisPoints.c_str(), Utils::doubleMaxString(totalDividends).c_str(), Utils::intMaxString(holdDays).c_str(),
         futureLastTradeDate.c_str(), Utils::doubleMaxString(dividendImpact).c_str(), Utils::doubleMaxString(dividendsToLastTradeDate).c_str());
 }
 
 //! [orderstatus]
-void TestCppClient::orderStatus(OrderId orderId, const std::string& status, Decimal filled,
+void TestCppClient::orderStatus(int orderId, const std::string& status, Decimal filled,
 		Decimal remaining, double avgFillPrice, long long permId, int parentId,
 		double lastFillPrice, int clientId, const std::string& whyHeld, double mktCapPrice){
-    printf("OrderStatus. Id: %ld, Status: %s, Filled: %s, Remaining: %s, AvgFillPrice: %s, PermId: %s, LastFillPrice: %s, ClientId: %s, WhyHeld: %s, MktCapPrice: %s\n",
+    printf("OrderStatus. Id: %d, Status: %s, Filled: %s, Remaining: %s, AvgFillPrice: %s, PermId: %s, LastFillPrice: %s, ClientId: %s, WhyHeld: %s, MktCapPrice: %s\n",
         orderId, status.c_str(), DecimalFunctions::decimalStringToDisplay(filled).c_str(), DecimalFunctions::decimalStringToDisplay(remaining).c_str(), Utils::doubleMaxString(avgFillPrice).c_str(), Utils::llongMaxString(permId).c_str(),
         Utils::doubleMaxString(lastFillPrice).c_str(), Utils::intMaxString(clientId).c_str(), whyHeld.c_str(), Utils::doubleMaxString(mktCapPrice).c_str());
 }
 //! [orderstatus]
 
 //! [openorder]
-void TestCppClient::openOrder( OrderId orderId, const Contract& contract, const Order& order, const OrderState& orderState) {
+void TestCppClient::openOrder(int orderId, const Contract& contract, const Order& order, const OrderState& orderState) {
     printf( "OpenOrder. PermId: %s, ClientId: %s, OrderId: %s, Account: %s, Symbol: %s, SecType: %s, Exchange: %s:, Strike: %s, Action: %s, OrderType:%s, TotalQty: %s, CashQty: %s, "
         "LmtPrice: %s, AuxPrice: %s, Status: %s, MinTradeQty: %s, MinCompeteSize: %s, CompeteAgainstBestOffset: %s, MidOffsetAtWhole: %s, MidOffsetAtHalf: %s, "
         "FAGroup: %s, FAMethod: %s, CustomerAccount: %s, ProfessionalCustomer: %s, BondAccruedInterest: %s, IncludeOvernight: %s, ExtOperator:%s, ManualOrderIndicator: %s, "
@@ -2063,17 +2063,17 @@ void TestCppClient::execDetailsEnd( int reqId) {
 //! [execdetailsend]
 
 //! [updatemktdepth]
-void TestCppClient::updateMktDepth(TickerId id, int position, int operation, int side,
+void TestCppClient::updateMktDepth(int reqId, int position, int operation, int side,
                                    double price, Decimal size) {
-    printf( "UpdateMarketDepth. %ld - Position: %s, Operation: %d, Side: %d, Price: %s, Size: %s\n", id, Utils::intMaxString(position).c_str(), operation, side,
+    printf( "UpdateMarketDepth. %d - Position: %s, Operation: %d, Side: %d, Price: %s, Size: %s\n", reqId, Utils::intMaxString(position).c_str(), operation, side,
         Utils::doubleMaxString(price).c_str(), DecimalFunctions::decimalStringToDisplay(size).c_str());
 }
 //! [updatemktdepth]
 
 //! [updatemktdepthl2]
-void TestCppClient::updateMktDepthL2(TickerId id, int position, const std::string& marketMaker, int operation,
+void TestCppClient::updateMktDepthL2(int reqId, int position, const std::string& marketMaker, int operation,
                                      int side, double price, Decimal size, bool isSmartDepth) {
-    printf( "UpdateMarketDepthL2. %ld - Position: %s, Operation: %d, Side: %d, Price: %s, Size: %s, isSmartDepth: %d\n", id, Utils::intMaxString(position).c_str(), operation, side,
+    printf( "UpdateMarketDepthL2. %d - Position: %s, Operation: %d, Side: %d, Price: %s, Size: %s, isSmartDepth: %d\n", reqId, Utils::intMaxString(position).c_str(), operation, side,
         Utils::doubleMaxString(price).c_str(), DecimalFunctions::decimalStringToDisplay(size).c_str(), isSmartDepth);
 }
 //! [updatemktdepthl2]
@@ -2097,8 +2097,8 @@ void TestCppClient::receiveFA(faDataType pFaDataType, const std::string& cxml) {
 //! [receivefa]
 
 //! [historicaldata]
-void TestCppClient::historicalData(TickerId reqId, const Bar& bar) {
-    printf( "HistoricalData. ReqId: %ld - Date: %s, Open: %s, High: %s, Low: %s, Close: %s, Volume: %s, Count: %s, WAP: %s\n", reqId, bar.time.c_str(),
+void TestCppClient::historicalData(int reqId, const Bar& bar) {
+    printf( "HistoricalData. ReqId: %d - Date: %s, Open: %s, High: %s, Low: %s, Close: %s, Volume: %s, Count: %s, WAP: %s\n", reqId, bar.time.c_str(),
         Utils::doubleMaxString(bar.open).c_str(), Utils::doubleMaxString(bar.high).c_str(), Utils::doubleMaxString(bar.low).c_str(), Utils::doubleMaxString(bar.close).c_str(),
 		DecimalFunctions::decimalStringToDisplay(bar.volume).c_str(), Utils::intMaxString(bar.count).c_str(), DecimalFunctions::decimalStringToDisplay(bar.wap).c_str());
 }
@@ -2131,17 +2131,17 @@ void TestCppClient::scannerDataEnd(int reqId) {
 //! [scannerdataend]
 
 //! [realtimebar]
-void TestCppClient::realtimeBar(TickerId reqId, long time, double open, double high, double low, double close,
+void TestCppClient::realtimeBar(int reqId, long time, double open, double high, double low, double close,
                                 Decimal volume, Decimal wap, int count) {
-    printf( "RealTimeBars. %ld - Time: %s, Open: %s, High: %s, Low: %s, Close: %s, Volume: %s, Count: %s, WAP: %s\n", reqId, Utils::longMaxString(time).c_str(),
+    printf( "RealTimeBars. %d - Time: %s, Open: %s, High: %s, Low: %s, Close: %s, Volume: %s, Count: %s, WAP: %s\n", reqId, Utils::longMaxString(time).c_str(),
         Utils::doubleMaxString(open).c_str(), Utils::doubleMaxString(high).c_str(), Utils::doubleMaxString(low).c_str(), Utils::doubleMaxString(close).c_str(),
 		DecimalFunctions::decimalStringToDisplay(volume).c_str(), Utils::intMaxString(count).c_str(), DecimalFunctions::decimalStringToDisplay(wap).c_str());
 }
 //! [realtimebar]
 
 //! [fundamentaldata]
-void TestCppClient::fundamentalData(TickerId reqId, const std::string& data) {
-	printf( "FundamentalData. ReqId: %ld, %s\n", reqId, data.c_str());
+void TestCppClient::fundamentalData(int reqId, const std::string& data) {
+	printf( "FundamentalData. ReqId: %d, %s\n", reqId, data.c_str());
 }
 //! [fundamentaldata]
 
@@ -2156,8 +2156,8 @@ void TestCppClient::tickSnapshotEnd(int reqId) {
 //! [ticksnapshotend]
 
 //! [marketdatatype]
-void TestCppClient::marketDataType(TickerId reqId, int marketDataType) {
-	printf( "MarketDataType. ReqId: %ld, Type: %d\n", reqId, marketDataType);
+void TestCppClient::marketDataType(int reqId, int marketDataType) {
+	printf( "MarketDataType. ReqId: %d, Type: %d\n", reqId, marketDataType);
 }
 //! [marketdatatype]
 
@@ -2419,8 +2419,8 @@ void TestCppClient::histogramData(int reqId, const HistogramDataVector& data) {
 //! [histogramData]
 
 //! [historicalDataUpdate]
-void TestCppClient::historicalDataUpdate(TickerId reqId, const Bar& bar) {
-    printf( "HistoricalDataUpdate. ReqId: %ld - Date: %s, Open: %s, High: %s, Low: %s, Close: %s, Volume: %s, Count: %s, WAP: %s\n", reqId, bar.time.c_str(),
+void TestCppClient::historicalDataUpdate(int reqId, const Bar& bar) {
+    printf( "HistoricalDataUpdate. ReqId: %d - Date: %s, Open: %s, High: %s, Low: %s, Close: %s, Volume: %s, Count: %s, WAP: %s\n", reqId, bar.time.c_str(),
         Utils::doubleMaxString(bar.open).c_str(), Utils::doubleMaxString(bar.high).c_str(), Utils::doubleMaxString(bar.low).c_str(), Utils::doubleMaxString(bar.close).c_str(),
 		DecimalFunctions::decimalStringToDisplay(bar.volume).c_str(), Utils::intMaxString(bar.count).c_str(), DecimalFunctions::decimalStringToDisplay(bar.wap).c_str());
 }

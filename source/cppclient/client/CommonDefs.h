@@ -12,9 +12,6 @@
 #define UNSET_LONG LONG_MAX
 #define UNSET_LLONG LLONG_MAX
 
-typedef long TickerId;
-typedef long OrderId;
-
 enum faDataType { GROUPS=1, ALIASES=3 } ;
 
 inline const char* faDataTypeStr ( faDataType pFaDataType )

@@ -640,7 +640,7 @@ const char* EDecoder::processOpenOrderMsg(const char* ptr, const char* endPtr) {
           return nullptr;
         }
 
-	m_pEWrapper->openOrder((OrderId)order.orderId, contract, order, orderState);
+	m_pEWrapper->openOrder(order.orderId, contract, order, orderState);
 
 	return ptr;
 }
@@ -663,7 +663,7 @@ const char* EDecoder::processOpenOrderMsgProtoBuf(const char* ptr, const char* e
 	OrderState orderState;
 	if (openOrderProto.has_orderstate()) orderState = EDecoderUtils::decodeOrderState(openOrderProto.orderstate());
 
-	m_pEWrapper->openOrder((OrderId)orderId, contract, order, orderState);
+	m_pEWrapper->openOrder(orderId, contract, order, orderState);
 
 	return ptr;
 }
