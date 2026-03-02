@@ -72,6 +72,9 @@ void EClient::EncodeField<Decimal>(std::ostream& os, Decimal decimalValue)
     EncodeField<const char*>(os, str);
 }
 
+template<>
+void EClient::EncodeField<long>(std::ostream&, long) = delete;
+
 template<class T>
 void EClient::EncodeField(std::ostream& os, T value)
 {
@@ -2250,7 +2253,7 @@ void EClient::placeOrder(int id, const Contract& contract, const Order& order)
         if (m_serverVersion >= MIN_SERVER_VER_FRACTIONAL_POSITIONS)
             ENCODE_FIELD(order.totalQuantity)
         else
-            ENCODE_FIELD((long)order.totalQuantity)
+            ENCODE_FIELD((long long)order.totalQuantity)
 
         ENCODE_FIELD( order.orderType);
         if( m_serverVersion < MIN_SERVER_VER_ORDER_COMBO_LEGS_PRICE) {
@@ -2562,7 +2565,7 @@ void EClient::placeOrder(int id, const Contract& contract, const Order& order)
                 ENCODE_FIELD(order.referenceExchangeId);
             }
 
-            ENCODE_FIELD((long)order.conditions.size());
+            ENCODE_FIELD(order.conditions.size());
 
             if (order.conditions.size() > 0) {
                 for (std::shared_ptr<OrderCondition> item : order.conditions) {
