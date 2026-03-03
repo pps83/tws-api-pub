@@ -31,15 +31,15 @@ Const orderBaseColumnsEnd = 21 ' index of last column in Order Description
 Const errorColumnIndex = 22 ' index of error column
 Const idColumnIndex = 23 ' index of id column
 Const idCommissionAndFeesIndex = 34 ' index of commission and fees column
-Const idManualOrderCancelTime = 173 ' index of manual order cancel time column
-Const idExtOperator = 158 ' index of ext operator column
-Const idManualOrderIndicator = 182 ' index of manual order indicator column
-Const idSlOrderId = 191 ' stop-loss order id
-Const idSlOrderType = 192 ' stop-loss order type
-Const idPtOrderId = 193 ' profit-taker order id
-Const idPtOrderType = 194 ' profit-taker order type
+Const idManualOrderCancelTime = 174 ' index of manual order cancel time column
+Const idExtOperator = 159 ' index of ext operator column
+Const idManualOrderIndicator = 183 ' index of manual order indicator column
+Const idSlOrderId = 192 ' stop-loss order id
+Const idSlOrderType = 193 ' stop-loss order type
+Const idPtOrderId = 194 ' profit-taker order id
+Const idPtOrderType = 195 ' profit-taker order type
 Const orderExtColumnsStart = 59 ' index of first column in Extended Order Attributes
-Const orderExtColumnsEnd = 194 ' index of last column in Extended Order Attributes
+Const orderExtColumnsEnd = 195 ' index of last column in Extended Order Attributes
 
 ' rows
 Const dataStartRowIndex = 10 ' starting row of data

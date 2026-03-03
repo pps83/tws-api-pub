@@ -6,7 +6,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.Serialization;
 using System.Text;
+using Google.Protobuf;
 
 namespace IBApi
 {
@@ -148,5 +150,9 @@ namespace IBApi
 
         public static int StringToIntMax(string number) => string.IsNullOrEmpty(number) ? int.MaxValue : int.Parse(number);
 
+        public static void printProtoSingleLine(String header, IMessage message)
+        {
+            Console.WriteLine(header + JsonFormatter.Default.Format(message));
+        }
     }
 }

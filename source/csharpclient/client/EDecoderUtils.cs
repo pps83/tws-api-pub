@@ -212,6 +212,7 @@ namespace IBApi
             if (orderProto.HasScaleRandomPercent) order.ScaleRandomPercent = orderProto.ScaleRandomPercent;
             if (orderProto.HasHedgeType) order.HedgeType = orderProto.HedgeType;
             if (orderProto.HasHedgeType && orderProto.HasHedgeParam && !Util.StringIsEmpty(orderProto.HedgeType)) order.HedgeParam = orderProto.HedgeParam;
+            if (orderProto.HasHedgeType && orderProto.HasHedgeMaxSize) order.HedgeMaxSize = orderProto.HedgeMaxSize;
             if (orderProto.HasOptOutSmartRouting) order.OptOutSmartRouting = orderProto.OptOutSmartRouting;
             if (orderProto.HasClearingAccount) order.ClearingAccount = orderProto.ClearingAccount;
             if (orderProto.HasClearingIntent) order.ClearingIntent = orderProto.ClearingIntent;

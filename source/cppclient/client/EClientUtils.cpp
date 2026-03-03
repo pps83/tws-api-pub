@@ -115,6 +115,7 @@ protobuf::Order EClientUtils::createOrderProto(const Order& order) {
     if (!Utils::stringIsEmpty(order.scaleTable)) orderProto.set_scaletable(order.scaleTable);
     if (!Utils::stringIsEmpty(order.hedgeType)) orderProto.set_hedgetype(order.hedgeType);
     if (!Utils::stringIsEmpty(order.hedgeParam)) orderProto.set_hedgeparam(order.hedgeParam);
+    if (Utils::isValidValue(order.hedgeMaxSize)) orderProto.set_hedgemaxsize(order.hedgeMaxSize);
 
     if (!Utils::stringIsEmpty(order.algoStrategy)) {
         orderProto.set_algostrategy(order.algoStrategy);

@@ -178,6 +178,9 @@ Public Enum ExtendedOrderAttributesColumns
     Col_SL_ORDER_TYPE
     Col_PT_ORDER_ID
     Col_PT_ORDER_TYPE
+    Col_HEDGETYPE
+    Col_HEDGEPARAM
+    Col_HEDGEMAXSIZE
 End Enum
 
 ' other constants
@@ -485,6 +488,10 @@ Private Sub PlaceModifyOrder( _
             .ptOrderId = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_PT_ORDER_ID).value, .ptOrderId)
             .ptOrderType = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_PT_ORDER_TYPE).value, .ptOrderType)
         End If
+        
+        .hedgeType = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_HEDGETYPE).value, .hedgeType)
+        .hedgeParam = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_HEDGEPARAM).value, .hedgeParam)
+        .hedgeMaxSize = Util.SetNonEmptyValue(extendedAttributeTable(orderIndex, Col_HEDGEMAXSIZE).value, .hedgeMaxSize)
         
     End With
 

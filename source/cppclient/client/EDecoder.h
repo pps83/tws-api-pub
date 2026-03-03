@@ -180,13 +180,14 @@ const int MIN_SERVER_VER_CONFIG                          = 219;
 const int MIN_SERVER_VER_MARKET_DATA_VOLUMES_IN_SHARES   = 220;
 const int MIN_SERVER_VER_UPDATE_CONFIG                   = 221;
 const int MIN_SERVER_VER_FRACTIONAL_LAST_SIZE            = 222;
+const int MIN_SERVER_VER_HEDGE_MAX_SIZE                  = 223;
 
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_FRACTIONAL_LAST_SIZE;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_HEDGE_MAX_SIZE;
 
 
 // incoming msg id's

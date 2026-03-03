@@ -207,148 +207,14 @@ namespace Samples
         }
         //! [accountdownloadend]
 
-        //! [orderstatus]
-        public virtual void orderStatus(int orderId, string status, decimal filled, decimal remaining, double avgFillPrice, long permId, int parentId, double lastFillPrice, int clientId, string whyHeld, double mktCapPrice)
-        {
-            Console.WriteLine("OrderStatus. Id: " + orderId + ", Status: " + status + ", Filled: " + Util.DecimalMaxString(filled) + ", Remaining: " + Util.DecimalMaxString(remaining)
-                + ", AvgFillPrice: " + Util.DoubleMaxString(avgFillPrice) + ", PermId: " + Util.LongMaxString(permId) + ", ParentId: " + Util.IntMaxString(parentId) + 
-                ", LastFillPrice: " + Util.DoubleMaxString(lastFillPrice) + ", ClientId: " + Util.IntMaxString(clientId) + ", WhyHeld: " + whyHeld + ", MktCapPrice: " + Util.DoubleMaxString(mktCapPrice));
-        }
-        //! [orderstatus]
-
-        //! [openorder]
-        public virtual void openOrder(int orderId, Contract contract, Order order, OrderState orderState)
-        {
-            Console.WriteLine("OpenOrder. PermID: " + Util.LongMaxString(order.PermId) + ", ClientId: " + Util.IntMaxString(order.ClientId) + ", OrderId: " + Util.IntMaxString(orderId) + 
-                ", Account: " + order.Account + ", Symbol: " + contract.Symbol + ", SecType: " + contract.SecType + ", Strike: " + Util.DoubleMaxString(contract.Strike) + " , Exchange: " + contract.Exchange + ", Action: " + order.Action + 
-                ", OrderType: " + order.OrderType + ", TotalQty: " + Util.DecimalMaxString(order.TotalQuantity) + ", CashQty: " + Util.DoubleMaxString(order.CashQty) + 
-                ", LmtPrice: " + Util.DoubleMaxString(order.LmtPrice) + ", AuxPrice: " + Util.DoubleMaxString(order.AuxPrice) + ", Status: " + orderState.Status +
-                ", MinTradeQty: " + Util.IntMaxString(order.MinTradeQty) + ", MinCompeteSize: " + Util.IntMaxString(order.MinCompeteSize) +
-                ", CompeteAgainstBestOffset: " + (order.CompeteAgainstBestOffset == Order.COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID ? "UpToMid" : Util.DoubleMaxString(order.CompeteAgainstBestOffset)) +
-                ", MidOffsetAtWhole: " + Util.DoubleMaxString(order.MidOffsetAtWhole) + ", MidOffsetAtHalf: " + Util.DoubleMaxString(order.MidOffsetAtHalf) +
-                ", FAGroup: " + order.FaGroup + ", FAMethod: " + order.FaMethod + ", CustAcct: " + order.CustomerAccount + ", ProfCust: " + order.ProfessionalCustomer +
-                ", BondAccruedInterest: " + order.BondAccruedInterest + ", IncludeOvernight: " + order.IncludeOvernight + ", ExtOperator: " + order.ExtOperator + 
-                ", ManualOrderIndicator: " + Util.IntMaxString(order.ManualOrderIndicator) + ", Submitter: " + order.Submitter + ", ImbalanceOnly: " + order.ImbalanceOnly +
-                ", AlgoStrategy: " + order.AlgoStrategy + ", PostOnly: " + order.PostOnly + ", AllowPreOpen: " + order.AllowPreOpen + ", IgnoreOpenAuction: " + order.IgnoreOpenAuction +
-                ", Deactivate: " + order.Deactivate + ", ActiveStartTime: " + order.ActiveStartTime + ", ActiveStopTime: " + order.ActiveStopTime + 
-                ", SeekPriceImprovement: " + order.SeekPriceImprovement + ", RouteMarketableToBbo: " + order.RouteMarketableToBbo);
-
-            printTagValueList(order.AlgoParams, "AlgoParams");
-            printComboLegs(contract.ComboLegs);
-            printOrderComboLegs(order.OrderComboLegs);
-            printDeltaNeutralContract(contract.DeltaNeutralContract);
-            printTagValueList(order.SmartComboRoutingParams, "SmatComboRoutingParams");
-            printConditions(order.Conditions);
-            printSoftDollarTier(order.Tier);
-
-
-            if (order.WhatIf)
-            {
-                Console.WriteLine("WhatIf. WhatIfType: " + order.WhatIfType + ", InitMarginBefore: " + orderState.InitMarginBefore + ", MaintMarginBefore: " + orderState.MaintMarginBefore + ", EquityWithLoanBefore: " + orderState.EquityWithLoanBefore +
-                    ", InitMarginChange: " + orderState.InitMarginChange + ", MaintMarginChange: " + orderState.MaintMarginChange + ", EquityWithLoanChange: " + orderState.EquityWithLoanChange +
-                    ", InitMarginAfter: " + orderState.InitMarginAfter + ", MaintMarginAfter: " + orderState.MaintMarginAfter + ", EquityWithLoanAfter: " + orderState.EquityWithLoanAfter +
-                    ", CommissionAndFees: " + Util.DoubleMaxString(orderState.CommissionAndFees) + ", MinCommissionAndFees: " + Util.DoubleMaxString(orderState.MinCommissionAndFees) + ", MaxCommissionAndFees: " + Util.DoubleMaxString(orderState.MaxCommissionAndFees) +
-                    ", CommissionAndFeesCurrency: " + orderState.CommissionAndFeesCurrency + ", MarginCurrency: " + orderState.MarginCurrency +
-                    ", InitMarginBeforeOutsideRTH: " + Util.DoubleMaxString(orderState.InitMarginBeforeOutsideRTH) + ", MaintMarginBeforeOutsideRTH: " + Util.DoubleMaxString(orderState.MaintMarginBeforeOutsideRTH) + ", EquityWithLoanBeforeOutsideRTH: " + Util.DoubleMaxString(orderState.EquityWithLoanBeforeOutsideRTH) +
-                    ", InitMarginChangeOutsideRTH: " + Util.DoubleMaxString(orderState.InitMarginChangeOutsideRTH) + ", MaintMarginChangeOutsideRTH: " + Util.DoubleMaxString(orderState.MaintMarginChangeOutsideRTH) + ", EquityWithLoanChangeOutsideRTH: " + Util.DoubleMaxString(orderState.EquityWithLoanChangeOutsideRTH) +
-                    ", InitMarginAfterOutsideRTH: " + Util.DoubleMaxString(orderState.InitMarginAfterOutsideRTH) + ", MaintMarginAfterOutsideRTH: " + Util.DoubleMaxString(orderState.MaintMarginAfterOutsideRTH) + ", EquityWithLoanAfterOutsideRTH: " + Util.DoubleMaxString(orderState.EquityWithLoanAfterOutsideRTH) +
-                    ", SuggestedSize: " + Util.DecimalMaxString(orderState.SuggestedSize) + ", RejectReason: " + orderState.RejectReason + ", WarningText: " + orderState.WarningText);
-                printOrderAllocationsList(orderState.OrderAllocations);
-            }
-
-        }
-        //! [openorder]
-
-        public void printTagValueList(List<TagValue> tagValueList, string listName) 
-        {
-            if (tagValueList != null && tagValueList.Count > 0) {
-                Console.Write("\t");
-                Console.Write(listName);
-                Console.Write(":{");
-                foreach (TagValue tagValue in tagValueList) 
-                {
-                    Console.Write(tagValue.Tag + "=" + tagValue.Value + ", ");
-                 }
-                Console.WriteLine("}");
-            }
-        }
-
-        public void printConditions(List<OrderCondition> conditions) 
-        {
-            if (conditions != null && conditions.Count > 0)
-            {
-                Console.Write("\tConditions:{");
-                foreach (OrderCondition orderCondition in conditions)
-                {
-                    Console.Write(orderCondition.ToString() + "; ");
-                }
-                Console.WriteLine("}");
-            }
-        }
+        public virtual void orderStatus(int orderId, string status, decimal filled, decimal remaining, double avgFillPrice, long permId, int parentId, double lastFillPrice, int clientId, string whyHeld, double mktCapPrice) {}
+        public virtual void openOrder(int orderId, Contract contract, Order order, OrderState orderState) {}
+        public virtual void openOrderEnd() {}
 
         public void printSoftDollarTier(SoftDollarTier softDollarTier) 
         {
             Console.WriteLine("\tSoftDollarTier:{name=" + softDollarTier.Name + ", val=" + softDollarTier.Value + ", displayName=" + softDollarTier.DisplayName + "}");
         }
-
-        public void printDeltaNeutralContract(DeltaNeutralContract deltaNeutralContract) 
-        {
-            if (deltaNeutralContract != null)
-            {
-                Console.WriteLine("\tDeltaNeutralContract: {conid=" + Util.IntMaxString(deltaNeutralContract.ConId) + ", delta=" + Util.DoubleMaxString(deltaNeutralContract.Delta) +
-                    ", price=" + Util.DoubleMaxString(deltaNeutralContract.Price) + "}");
-            }
-        }
-
-        public void printComboLegs(List<ComboLeg> comboLegList)
-        {
-            if (comboLegList != null && comboLegList.Count > 0)
-            {
-                Console.Write("\tComboLegs:{");
-                foreach (ComboLeg comboLeg in comboLegList)
-                {
-                Console.Write("conId: " + Util.IntMaxString(comboLeg.ConId) + ", action: " + comboLeg.Action + ", ratio: " + Util.IntMaxString(comboLeg.Ratio) + 
-                    ", exchange: " + comboLeg.Exchange + "; ");
-                }
-                Console.WriteLine("}");
-            }
-        }
-
-        public void printOrderComboLegs(List<OrderComboLeg> orderComboLegList) 
-        {
-            if (orderComboLegList != null && orderComboLegList.Count > 0)
-            {
-                Console.Write("\tOrderComboLegs:{");
-                foreach (OrderComboLeg orderComboLeg in orderComboLegList)
-                {
-                    Console.Write("price: " + Util.DoubleMaxString(orderComboLeg.Price) + "; ");
-                }
-                Console.WriteLine("}");
-            }
-        }
-
-        public void printOrderAllocationsList(List<OrderAllocation> orderAllocationList)
-        {
-            if (orderAllocationList != null && orderAllocationList.Count > 0)
-            {
-                Console.Write("\tOrderAllocationList: {");
-                foreach (OrderAllocation orderAllocation in orderAllocationList)
-                {
-                    Console.Write("Account: " + orderAllocation.Account + ", Position: " + Util.DecimalMaxString(orderAllocation.Position) +
-                        ", PositionDesired: " + Util.DecimalMaxString(orderAllocation.PositionDesired) + ", PositionAfter: " + Util.DecimalMaxString(orderAllocation.PositionAfter) +
-                        ", DesiredAllocQty: " + Util.DecimalMaxString(orderAllocation.DesiredAllocQty) + ", AllowedAllocQty: " + Util.DecimalMaxString(orderAllocation.AllowedAllocQty) +
-                        ", IsMonetary: " + orderAllocation.IsMonetary + "; ");
-                }
-                Console.WriteLine("}");
-            }
-        }
-
-        //! [openorderend]
-        public virtual void openOrderEnd()
-        {
-            Console.WriteLine("OpenOrderEnd");
-        }
-        //! [openorderend]
 
         //! [contractdetails]
         public virtual void contractDetails(int reqId, ContractDetails contractDetails)
@@ -995,26 +861,8 @@ namespace Samples
         }
         //! [orderbound]
 
-        //! [completedorder]
-        public virtual void completedOrder(Contract contract, Order order, OrderState orderState)
-        {
-            Console.WriteLine("CompletedOrder. PermID: " + Util.LongMaxString(order.PermId) + ", ParentPermId: " + Util.LongMaxString(order.ParentPermId) + ", Account: " + order.Account + ", Symbol: " + contract.Symbol + ", SecType: " + contract.SecType + 
-                " , Exchange: " + contract.Exchange + ", Action: " + order.Action + ", OrderType: " + order.OrderType + ", TotalQty: " + Util.DecimalMaxString(order.TotalQuantity) + 
-                ", CashQty: " + Util.DoubleMaxString(order.CashQty) + ", FilledQty: " + Util.DecimalMaxString(order.FilledQuantity) + ", LmtPrice: " + Util.DoubleMaxString(order.LmtPrice) + 
-                ", AuxPrice: " + Util.DoubleMaxString(order.AuxPrice) + ", Status: " + orderState.Status + ", CompletedTime: " + orderState.CompletedTime + ", CompletedStatus: " + orderState.CompletedStatus +
-                ", MinTradeQty: " + Util.IntMaxString(order.MinTradeQty) + ", MinCompeteSize: " + Util.IntMaxString(order.MinCompeteSize) +
-                ", CompeteAgainstBestOffset: " + (order.CompeteAgainstBestOffset == Order.COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID ? "UpToMid" : Util.DoubleMaxString(order.CompeteAgainstBestOffset)) +
-                ", MidOffsetAtWhole: " + Util.DoubleMaxString(order.MidOffsetAtWhole) + ", MidOffsetAtHalf: " + Util.DoubleMaxString(order.MidOffsetAtHalf) + ", CustAcct: " + order.CustomerAccount + 
-                ", ProfCust: " + order.ProfessionalCustomer + ", Submitter: " + order.Submitter + ", ImbalanceOnly: " + order.ImbalanceOnly);
-        }
-        //! [completedorder]
-
-        //! [completedordersend]
-        public virtual void completedOrdersEnd()
-        {
-            Console.WriteLine("CompletedOrdersEnd");
-        }
-        //! [completedordersend]
+        public virtual void completedOrder(Contract contract, Order order, OrderState orderState) {}
+        public virtual void completedOrdersEnd() {}
 
         //! [replacefaend]
         public virtual void replaceFAEnd(int reqId, string text)
@@ -1067,14 +915,24 @@ namespace Samples
         /**
          * Protobuf
          */
-        public virtual void orderStatusProtoBuf(IBApi.protobuf.OrderStatus orderStatusProto) { }
-        public virtual void openOrderProtoBuf(IBApi.protobuf.OpenOrder openOrderProto) { }
-        public virtual void openOrdersEndProtoBuf(IBApi.protobuf.OpenOrdersEnd openOrdersEndProto) { }
+        public virtual void orderStatusProtoBuf(IBApi.protobuf.OrderStatus orderStatusProto) {
+            Util.printProtoSingleLine("Order Status: ", orderStatusProto);
+        }
+        public virtual void openOrderProtoBuf(IBApi.protobuf.OpenOrder openOrderProto) {
+            Util.printProtoSingleLine("Open Order: ", openOrderProto);
+        }
+        public virtual void openOrdersEndProtoBuf(IBApi.protobuf.OpenOrdersEnd openOrdersEndProto) {
+            Util.printProtoSingleLine("Open Orders End: ", openOrdersEndProto);
+        }
         public virtual void errorProtoBuf(IBApi.protobuf.ErrorMessage errorMessageProto) { }
         public virtual void execDetailsProtoBuf(IBApi.protobuf.ExecutionDetails executionDetailsProto) { }
         public virtual void execDetailsEndProtoBuf(IBApi.protobuf.ExecutionDetailsEnd executionDetailsEndProto) { }
-        public virtual void completedOrderProtoBuf(IBApi.protobuf.CompletedOrder completedOrderProto) { }
-        public virtual void completedOrdersEndProtoBuf(IBApi.protobuf.CompletedOrdersEnd completedOrdersEndProto) { }
+        public virtual void completedOrderProtoBuf(IBApi.protobuf.CompletedOrder completedOrderProto) {
+            Util.printProtoSingleLine("Completed Order: ", completedOrderProto);
+        }
+        public virtual void completedOrdersEndProtoBuf(IBApi.protobuf.CompletedOrdersEnd completedOrdersEndProto) {
+            Util.printProtoSingleLine("Completed Orders End: ", completedOrdersEndProto);
+        }
         public virtual void orderBoundProtoBuf(IBApi.protobuf.OrderBound orderBoundProto) { }
         public virtual void contractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto) { }
         public virtual void bondContractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto) { }

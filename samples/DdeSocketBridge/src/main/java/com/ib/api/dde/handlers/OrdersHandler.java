@@ -520,7 +520,7 @@ public class OrdersHandler extends BaseHandler {
         /** Method parses order fields */
         private Order parseOrder(ArrayList<String> table) {
             Order order = new Order();
-            if (table.size() < 151) {
+            if (table.size() < 158) {
                 System.out.println("Cannot extract order fields");
                 return null;
             }
@@ -720,236 +720,239 @@ public class OrdersHandler extends BaseHandler {
                 order.hedgeParam(table.get(79));
             }
             if (Utils.isNotNull(table.get(80))) {
-                order.dontUseAutoPriceForHedge(getBooleanFromString(table.get(80)));
+                order.hedgeMaxSize(getIntFromString(table.get(80)));
             }
             if (Utils.isNotNull(table.get(81))) {
-                order.algoStrategy(table.get(81));
+                order.dontUseAutoPriceForHedge(getBooleanFromString(table.get(81)));
             }
             if (Utils.isNotNull(table.get(82))) {
-                order.algoParams(parseTagValueStr(table.get(82)));
+                order.algoStrategy(table.get(82));
             }
             if (Utils.isNotNull(table.get(83))) {
-                order.algoId(table.get(83));
+                order.algoParams(parseTagValueStr(table.get(83)));
             }
             if (Utils.isNotNull(table.get(84))) {
-                order.smartComboRoutingParams(parseTagValueStr(table.get(84)));
+                order.algoId(table.get(84));
             }
             if (Utils.isNotNull(table.get(85))) {
-                order.orderComboLegs(parseOrderComboLegStr(table.get(85)));
+                order.smartComboRoutingParams(parseTagValueStr(table.get(85)));
             }
             if (Utils.isNotNull(table.get(86))) {
-                order.transmit(getBooleanFromString(table.get(86)));
+                order.orderComboLegs(parseOrderComboLegStr(table.get(86)));
             }
             if (Utils.isNotNull(table.get(87))) {
-                order.parentId(getIntFromString(table.get(87)));
+                order.transmit(getBooleanFromString(table.get(87)));
             }
             if (Utils.isNotNull(table.get(88))) {
-                order.overridePercentageConstraints(getBooleanFromString(table.get(88)));
+                order.parentId(getIntFromString(table.get(88)));
             }
             if (Utils.isNotNull(table.get(89))) {
-                order.discretionaryAmt(getDoubleFromString(table.get(89)));
+                order.overridePercentageConstraints(getBooleanFromString(table.get(89)));
             }
             if (Utils.isNotNull(table.get(90))) {
-                order.optOutSmartRouting(getBooleanFromString(table.get(90)));
+                order.discretionaryAmt(getDoubleFromString(table.get(90)));
             }
             if (Utils.isNotNull(table.get(91))) {
-                order.auctionStrategy(getIntFromString(table.get(91)));
+                order.optOutSmartRouting(getBooleanFromString(table.get(91)));
             }
             if (Utils.isNotNull(table.get(92))) {
-                order.startingPrice(getDoubleFromString(table.get(92)));
+                order.auctionStrategy(getIntFromString(table.get(92)));
             }
             if (Utils.isNotNull(table.get(93))) {
-                order.stockRefPrice(getDoubleFromString(table.get(93)));
+                order.startingPrice(getDoubleFromString(table.get(93)));
             }
             if (Utils.isNotNull(table.get(94))) {
-                order.delta(getDoubleFromString(table.get(94)));
+                order.stockRefPrice(getDoubleFromString(table.get(94)));
             }
             if (Utils.isNotNull(table.get(95))) {
-                order.stockRangeLower(getDoubleFromString(table.get(95)));
+                order.delta(getDoubleFromString(table.get(95)));
             }
             if (Utils.isNotNull(table.get(96))) {
-                order.stockRangeUpper(getDoubleFromString(table.get(96)));
+                order.stockRangeLower(getDoubleFromString(table.get(96)));
             }
             if (Utils.isNotNull(table.get(97))) {
-                order.basisPoints(getDoubleFromString(table.get(97)));
+                order.stockRangeUpper(getDoubleFromString(table.get(97)));
             }
             if (Utils.isNotNull(table.get(98))) {
-                order.basisPointsType(getIntFromString(table.get(98)));
+                order.basisPoints(getDoubleFromString(table.get(98)));
             }
             if (Utils.isNotNull(table.get(99))) {
-                order.notHeld(getBooleanFromString(table.get(99)));
+                order.basisPointsType(getIntFromString(table.get(99)));
             }
             if (Utils.isNotNull(table.get(100))) {
-                order.orderMiscOptions(parseTagValueStr(table.get(100)));
+                order.notHeld(getBooleanFromString(table.get(100)));
             }
             if (Utils.isNotNull(table.get(101))) {
-                order.solicited(getBooleanFromString(table.get(101)));
+                order.orderMiscOptions(parseTagValueStr(table.get(101)));
             }
             if (Utils.isNotNull(table.get(102))) {
-                order.randomizeSize(getBooleanFromString(table.get(102)));
+                order.solicited(getBooleanFromString(table.get(102)));
             }
             if (Utils.isNotNull(table.get(103))) {
-                order.randomizePrice(getBooleanFromString(table.get(103)));
+                order.randomizeSize(getBooleanFromString(table.get(103)));
             }
             if (Utils.isNotNull(table.get(104))) {
-                order.referenceContractId(getIntFromString(table.get(104)));
+                order.randomizePrice(getBooleanFromString(table.get(104)));
             }
             if (Utils.isNotNull(table.get(105))) {
-                order.peggedChangeAmount(getDoubleFromString(table.get(105)));
+                order.referenceContractId(getIntFromString(table.get(105)));
             }
             if (Utils.isNotNull(table.get(106))) {
-                order.isPeggedChangeAmountDecrease(getBooleanFromString(table.get(106)));
+                order.peggedChangeAmount(getDoubleFromString(table.get(106)));
             }
             if (Utils.isNotNull(table.get(107))) {
-                order.referenceChangeAmount(getDoubleFromString(table.get(107)));
+                order.isPeggedChangeAmountDecrease(getBooleanFromString(table.get(107)));
             }
             if (Utils.isNotNull(table.get(108))) {
-                order.referenceExchangeId(table.get(108));
+                order.referenceChangeAmount(getDoubleFromString(table.get(108)));
             }
             if (Utils.isNotNull(table.get(109))) {
-                order.adjustedOrderType(OrderType.get(table.get(109)));
+                order.referenceExchangeId(table.get(109));
             }
             if (Utils.isNotNull(table.get(110))) {
-                order.triggerPrice(getDoubleFromString(table.get(110)));
+                order.adjustedOrderType(OrderType.get(table.get(110)));
             }
             if (Utils.isNotNull(table.get(111))) {
-                order.adjustedStopPrice(getDoubleFromString(table.get(111)));
+                order.triggerPrice(getDoubleFromString(table.get(111)));
             }
             if (Utils.isNotNull(table.get(112))) {
-                order.adjustedStopLimitPrice(getDoubleFromString(table.get(112)));
+                order.adjustedStopPrice(getDoubleFromString(table.get(112)));
             }
             if (Utils.isNotNull(table.get(113))) {
-                order.adjustedTrailingAmount(getDoubleFromString(table.get(113)));
+                order.adjustedStopLimitPrice(getDoubleFromString(table.get(113)));
             }
             if (Utils.isNotNull(table.get(114))) {
-                order.adjustableTrailingUnit(getIntFromString(table.get(114)));
+                order.adjustedTrailingAmount(getDoubleFromString(table.get(114)));
             }
             if (Utils.isNotNull(table.get(115))) {
-                order.lmtPriceOffset(getDoubleFromString(table.get(115)));
+                order.adjustableTrailingUnit(getIntFromString(table.get(115)));
             }
             if (Utils.isNotNull(table.get(116))) {
-                order.conditions(parseOrderConditionsStr(table.get(116)));
+                order.lmtPriceOffset(getDoubleFromString(table.get(116)));
             }
             if (Utils.isNotNull(table.get(117))) {
-                order.conditionsIgnoreRth(getBooleanFromString(table.get(117)));
+                order.conditions(parseOrderConditionsStr(table.get(117)));
             }
             if (Utils.isNotNull(table.get(118))) {
-                order.conditionsCancelOrder(getBooleanFromString(table.get(118)));
+                order.conditionsIgnoreRth(getBooleanFromString(table.get(118)));
             }
             if (Utils.isNotNull(table.get(119))) {
-                order.modelCode(table.get(119));
+                order.conditionsCancelOrder(getBooleanFromString(table.get(119)));
             }
             if (Utils.isNotNull(table.get(120))) {
-                order.extOperator(table.get(120));
+                order.modelCode(table.get(120));
             }
             if (Utils.isNotNull(table.get(121))) {
-                order.softDollarTier(parseSoftDollarTierStr(table.get(121)));
+                order.extOperator(table.get(121));
             }
             if (Utils.isNotNull(table.get(122))) {
-                order.cashQty(getDoubleFromString(table.get(122)));
+                order.softDollarTier(parseSoftDollarTierStr(table.get(122)));
             }
             if (Utils.isNotNull(table.get(123))) {
-                order.mifid2DecisionMaker(table.get(123));
+                order.cashQty(getDoubleFromString(table.get(123)));
             }
             if (Utils.isNotNull(table.get(124))) {
-                order.mifid2DecisionAlgo(table.get(124));
+                order.mifid2DecisionMaker(table.get(124));
             }
             if (Utils.isNotNull(table.get(125))) {
-                order.mifid2ExecutionTrader(table.get(125));
+                order.mifid2DecisionAlgo(table.get(125));
             }
             if (Utils.isNotNull(table.get(126))) {
-                order.mifid2ExecutionAlgo(table.get(126));
+                order.mifid2ExecutionTrader(table.get(126));
             }
             if (Utils.isNotNull(table.get(127))) {
-                order.isOmsContainer(getBooleanFromString(table.get(127)));
+                order.mifid2ExecutionAlgo(table.get(127));
             }
             if (Utils.isNotNull(table.get(128))) {
-                order.discretionaryUpToLimitPrice(getBooleanFromString(table.get(128)));
+                order.isOmsContainer(getBooleanFromString(table.get(128)));
             }
             if (Utils.isNotNull(table.get(129))) {
-                order.usePriceMgmtAlgo(getBooleanFromString(table.get(129)));
+                order.discretionaryUpToLimitPrice(getBooleanFromString(table.get(129)));
             }
             if (Utils.isNotNull(table.get(130))) {
-                order.duration(getIntFromString(table.get(130)));
+                order.usePriceMgmtAlgo(getBooleanFromString(table.get(130)));
             }
             if (Utils.isNotNull(table.get(131))) {
-                order.postToAts(getIntFromString(table.get(131)));
+                order.duration(getIntFromString(table.get(131)));
             }
             if (Utils.isNotNull(table.get(132))) {
-                order.autoCancelParent(getBooleanFromString(table.get(132)));
+                order.postToAts(getIntFromString(table.get(132)));
             }
             if (Utils.isNotNull(table.get(133))) {
-                order.advancedErrorOverride(table.get(133));
+                order.autoCancelParent(getBooleanFromString(table.get(133)));
             }
             if (Utils.isNotNull(table.get(134))) {
-                order.manualOrderTime(table.get(134));
+                order.advancedErrorOverride(table.get(134));
             }
             if (Utils.isNotNull(table.get(135))) {
-                // manualOrderCancelTime - not used in placeOrder
+                order.manualOrderTime(table.get(135));
             }
             if (Utils.isNotNull(table.get(136))) {
-                order.minTradeQty(getIntFromString(table.get(136)));
+                // manualOrderCancelTime - not used in placeOrder
             }
             if (Utils.isNotNull(table.get(137))) {
-                order.minCompeteSize(getIntFromString(table.get(137)));
+                order.minTradeQty(getIntFromString(table.get(137)));
             }
-            String competeAgainstBestOffset = table.get(138);
+            if (Utils.isNotNull(table.get(138))) {
+                order.minCompeteSize(getIntFromString(table.get(138)));
+            }
+            String competeAgainstBestOffset = table.get(139);
             if (Utils.isNotNull(competeAgainstBestOffset)) {
                 order.competeAgainstBestOffset(competeAgainstBestOffset.equals(Utils.UP_TO_MID) ? Order.COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID : getDoubleFromString(competeAgainstBestOffset));
             }
-            if (Utils.isNotNull(table.get(139))) {
-                order.midOffsetAtWhole(getDoubleFromString(table.get(139)));
-            }
             if (Utils.isNotNull(table.get(140))) {
-                order.midOffsetAtHalf(getDoubleFromString(table.get(140)));
+                order.midOffsetAtWhole(getDoubleFromString(table.get(140)));
             }
             if (Utils.isNotNull(table.get(141))) {
-                order.customerAccount(table.get(141));
+                order.midOffsetAtHalf(getDoubleFromString(table.get(141)));
             }
             if (Utils.isNotNull(table.get(142))) {
-                order.professionalCustomer(getBooleanFromString(table.get(142)));
+                order.customerAccount(table.get(142));
             }
             if (Utils.isNotNull(table.get(143))) {
-                order.includeOvernight(getBooleanFromString(table.get(143)));
+                order.professionalCustomer(getBooleanFromString(table.get(143)));
             }
             if (Utils.isNotNull(table.get(144))) {
-                order.manualOrderIndicator(getIntFromString(table.get(144)));
+                order.includeOvernight(getBooleanFromString(table.get(144)));
             }
             if (Utils.isNotNull(table.get(145))) {
-                order.imbalanceOnly(getBooleanFromString(table.get(145)));
+                order.manualOrderIndicator(getIntFromString(table.get(145)));
             }
             if (Utils.isNotNull(table.get(146))) {
-                order.postOnly(getBooleanFromString(table.get(146)));
+                order.imbalanceOnly(getBooleanFromString(table.get(146)));
             }
             if (Utils.isNotNull(table.get(147))) {
-                order.allowPreOpen(getBooleanFromString(table.get(147)));
+                order.postOnly(getBooleanFromString(table.get(147)));
             }
             if (Utils.isNotNull(table.get(148))) {
-                order.ignoreOpenAuction(getBooleanFromString(table.get(148)));
+                order.allowPreOpen(getBooleanFromString(table.get(148)));
             }
             if (Utils.isNotNull(table.get(149))) {
-                order.deactivate(getBooleanFromString(table.get(149)));
+                order.ignoreOpenAuction(getBooleanFromString(table.get(149)));
             }
             if (Utils.isNotNull(table.get(150))) {
-                order.seekPriceImprovement(getBooleanFromString(table.get(150)));
+                order.deactivate(getBooleanFromString(table.get(150)));
             }
             if (Utils.isNotNull(table.get(151))) {
-                order.whatIfType(getIntFromString(table.get(151)));
+                order.seekPriceImprovement(getBooleanFromString(table.get(151)));
             }
             if (Utils.isNotNull(table.get(152))) {
-                order.routeMarketableToBbo(getBooleanFromString(table.get(152)));
+                order.whatIfType(getIntFromString(table.get(152)));
             }
             if (Utils.isNotNull(table.get(153))) {
-                order.slOrderId(getIntFromString(table.get(153)));
+                order.routeMarketableToBbo(getBooleanFromString(table.get(153)));
             }
             if (Utils.isNotNull(table.get(154))) {
-                order.slOrderType(table.get(154));
+                order.slOrderId(getIntFromString(table.get(154)));
             }
             if (Utils.isNotNull(table.get(155))) {
-                order.ptOrderId(getIntFromString(table.get(155)));
+                order.slOrderType(table.get(155));
             }
             if (Utils.isNotNull(table.get(156))) {
-                order.ptOrderType(table.get(156));
+                order.ptOrderId(getIntFromString(table.get(156)));
+            }
+            if (Utils.isNotNull(table.get(157))) {
+                order.ptOrderType(table.get(157));
             }
             return order;
         }

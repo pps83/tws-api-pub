@@ -2730,6 +2730,12 @@ std::string EClient::validateOrderParameters(const protobuf::Order& order)
         }
     }
 
+    if (m_serverVersion < MIN_SERVER_VER_HEDGE_MAX_SIZE) {
+        if (order.has_hedgemaxsize()) {
+            return "hedgeMaxSize";
+        }
+    }
+
     return "";
 }
 

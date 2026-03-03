@@ -5626,6 +5626,15 @@ namespace IBApi
                 }
             }
 
+            if (serverVersion < MinServerVer.MIN_SERVER_VER_HEDGE_MAX_SIZE)
+            {
+                if (order.HasHedgeMaxSize)
+                {
+                    ReportError(id, Util.CurrentTimeMillis(), EClientErrors.UPDATE_TWS, errorMsg + " HedgeMaxSize");
+                    return false;
+                }
+            }
+
             return true;
         }
 

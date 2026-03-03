@@ -437,9 +437,10 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_MARKET_DATA_VOLUMES_IN_SHARES = 220;
     protected static final int MIN_SERVER_VER_UPDATE_CONFIG = 221;
     protected static final int MIN_SERVER_VER_FRACTIONAL_LAST_SIZE = 222;
+    protected static final int MIN_SERVER_VER_HEDGE_MAX_SIZE = 223;
 
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_FRACTIONAL_LAST_SIZE; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_HEDGE_MAX_SIZE; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();
@@ -3143,6 +3144,13 @@ public abstract class EClient {
                 return "whatIfType";
             }
         }
+
+        if (m_serverVersion < MIN_SERVER_VER_HEDGE_MAX_SIZE) {
+            if (order.hasHedgeMaxSize()) {
+                return "hedgeMaxSize";
+            }
+        }
+
         return null;
     }
 

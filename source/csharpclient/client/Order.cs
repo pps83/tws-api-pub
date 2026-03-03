@@ -537,6 +537,12 @@ namespace IBApi
         public string HedgeParam { get; set; }
 
         /**
+         * @brief <i>For hedge orders.</i>\n
+         * Hedge Max Size
+         */
+        public int HedgeMaxSize { get; set; }
+
+        /**
          * @brief The account the trade will be allocated to.
          */
         public string Account { get; set; }
@@ -954,6 +960,7 @@ namespace IBApi
             SlOrderType = EMPTY_STR;
             PtOrderId = int.MaxValue;
             PtOrderType = EMPTY_STR;
+            HedgeMaxSize = int.MaxValue;
         }
 
         // Note: Two orders can be 'equivalent' even if all fields do not match. This function is not intended to be used with Order objects returned from TWS.
@@ -1057,7 +1064,8 @@ namespace IBApi
                 SeekPriceImprovement != l_theOther.SeekPriceImprovement ||
                 WhatIfType != l_theOther.WhatIfType ||
                 SlOrderId != l_theOther.SlOrderId ||
-                PtOrderId != l_theOther.PtOrderId)
+                PtOrderId != l_theOther.PtOrderId ||
+                HedgeMaxSize != l_theOther.HedgeMaxSize)
             {
                 return false;
             }
@@ -1203,6 +1211,7 @@ namespace IBApi
             hashCode *= -1521134295 + ScaleRandomPercent.GetHashCode();
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(HedgeType);
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(HedgeParam);
+            hashCode *= -1521134295 + HedgeMaxSize.GetHashCode();
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(Account);
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(SettlingFirm);
             hashCode *= -1521134295 + EqualityComparer<string>.Default.GetHashCode(ClearingAccount);

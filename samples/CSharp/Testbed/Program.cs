@@ -204,7 +204,9 @@ namespace Samples
             /**************/
             /*** Config ***/
             /**************/
-            configOperations(client);
+            //configOperations(client);
+
+            orderParentChildOperations(client, nextValidId);
 
             Thread.Sleep(3000);
             Console.WriteLine("Done");
@@ -1269,5 +1271,17 @@ namespace Samples
 
             Thread.Sleep(1000);
         }
+        
+        private static void orderParentChildOperations(EClientSocket client, int nextOrderId)
+        {
+            //! [beta_hedge_order]
+            int parentOrderId = nextOrderId++;
+            int childOrderId = nextOrderId++;
+            client.placeOrderProtoBuf(OrderSamplesProto.createPlaceOrderRequest(parentOrderId, ContractSamplesProto.IBMStockAtSmart(), OrderSamplesProto.LimitOrder("BUY", 100, 40, false)));
+            Thread.Sleep(1000);
+            client.placeOrderProtoBuf(OrderSamplesProto.createPlaceOrderRequest(childOrderId, ContractSamplesProto.MSFTStockAtSmart(), OrderSamplesProto.BetaHedgeOrder(parentOrderId, "SELL", "0.05", 75, true)));
+            //! [beta_hedge_order]
+        }
+
     }
 }

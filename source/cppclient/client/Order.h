@@ -157,6 +157,7 @@ struct Order
 	// HEDGE ORDERS
 	std::string hedgeType;  // 'D' - delta, 'B' - beta, 'F' - FX, 'P' - pair
 	std::string hedgeParam; // 'beta=X' value for beta hedge, 'ratio=Y' for pair hedge
+	int         hedgeMaxSize = UNSET_INTEGER;
 
 	// Clearing info
 	std::string account; // IB account

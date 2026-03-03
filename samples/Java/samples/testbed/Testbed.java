@@ -9,8 +9,10 @@ import com.ib.client.*;
 import samples.testbed.advisor.FAMethodSamples;
 import samples.testbed.config.ConfigSamples;
 import samples.testbed.contracts.ContractSamples;
+import samples.testbed.contracts.ContractSamplesProto;
 import samples.testbed.orders.AvailableAlgoParams;
 import samples.testbed.orders.OrderSamples;
+import samples.testbed.orders.OrderSamplesProto;
 import samples.testbed.scanner.ScannerSubscriptionSamples;
 
 import com.ib.client.Types.FADataType;
@@ -82,7 +84,8 @@ public class Testbed {
 		//wshCalendarOperations(wrapper.getClient());
 		//miscellaneous(wrapper.getClient());
 		//linkingOperations(wrapper.getClient());
-		configOperations(wrapper.getClient());
+		//configOperations(wrapper.getClient());
+		orderParentChildOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
 
 		Thread.sleep(100000);
 		m_client.eDisconnect();
@@ -1145,5 +1148,15 @@ public class Testbed {
         //! [update_config_request_order_id_reset]
         
         Thread.sleep(1000);
+    }
+    
+    private static void orderParentChildOperations(EClientSocket client, int nextOrderId) throws InterruptedException {
+        //! [beta_hedge_order]
+        int parentOrderId = nextOrderId++;
+        int childOrderId = nextOrderId++;
+        client.placeOrderProtoBuf(OrderSamplesProto.createPlaceOrderRequest(parentOrderId, ContractSamplesProto.IBMStockAtSmart(), OrderSamplesProto.LimitOrder("BUY", Decimal.get(100), 40, false)));
+        Thread.sleep(1000);
+        client.placeOrderProtoBuf(OrderSamplesProto.createPlaceOrderRequest(childOrderId, ContractSamplesProto.MSFTStockAtSmart(), OrderSamplesProto.BetaHedgeOrder(parentOrderId, "SELL", "0.05", 75, true)));
+        //! [beta_hedge_order]
     }
 }

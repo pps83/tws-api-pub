@@ -524,6 +524,7 @@ class TicketDlg extends JDialog {
 
 		final TCombo<HedgeType> m_hedgeType = new TCombo<>( HedgeType.values() );
 		final UpperField m_hedgeParam = new UpperField();
+		final UpperField m_hedgeMaxSize = new UpperField();
 		
 		final JCheckBox m_blockOrder = new JCheckBox();
 		final JCheckBox m_sweepToFill = new JCheckBox();
@@ -560,6 +561,7 @@ class TicketDlg extends JDialog {
 			top.add("Algo Id", m_algoId);
 			top.add("OCA group and type", m_ocaGroup, m_ocaType);
 			top.add("Hedge type and param" , m_hedgeType, m_hedgeParam);
+			top.add("Hedge max size" , m_hedgeMaxSize);
 			top.add("Active Start Time" , m_activeStartTime);
 			top.add("Active Stop Time" , m_activeStopTime);
 			
@@ -612,6 +614,7 @@ class TicketDlg extends JDialog {
 			m_overrideConstraints.setSelected( m_order.overridePercentageConstraints() );
 			m_hedgeType.setSelectedItem( m_order.hedgeType() );
 			m_hedgeParam.setText( m_order.hedgeParam() );
+			m_hedgeMaxSize.setText(m_order.hedgeMaxSize());
 			m_notHeld.setSelected( m_order.notHeld() );
 			m_percentOffset.setText( m_order.percentOffset() );
 			m_trailingStopPrice.setText( m_order.trailStopPrice() );
@@ -660,6 +663,7 @@ class TicketDlg extends JDialog {
 			m_order.overridePercentageConstraints( m_overrideConstraints.isSelected() );
 			m_order.hedgeType( m_hedgeType.getSelectedItem() );
 			m_order.hedgeParam( m_hedgeParam.getText() );
+			m_order.hedgeMaxSize(m_hedgeMaxSize.getInt());
 			m_order.notHeld( m_notHeld.isSelected() );
 			m_order.percentOffset( m_percentOffset.getDouble() );
 			m_order.trailStopPrice( m_trailingStopPrice.getDouble() );

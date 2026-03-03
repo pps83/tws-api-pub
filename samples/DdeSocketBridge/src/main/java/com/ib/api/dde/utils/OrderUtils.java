@@ -151,6 +151,7 @@ public class OrderUtils {
             item.add(Utils.toString(completedOrderData.order().scaleRandomPercent()));
             item.add(Utils.toString(completedOrderData.order().getHedgeType()));
             item.add(Utils.toString(completedOrderData.order().hedgeParam()));
+            item.add(Utils.toString(completedOrderData.order().hedgeMaxSize()));
             item.add(Utils.toString(completedOrderData.order().dontUseAutoPriceForHedge()));
             item.add(Utils.toString(completedOrderData.order().getAlgoStrategy()));
             item.add(Utils.tagValueListToString(completedOrderData.order().algoParams()));
@@ -313,6 +314,7 @@ public class OrderUtils {
             item.add(Utils.toString(openOrderData.order().scaleRandomPercent()));
             item.add(Utils.toString(openOrderData.order().getHedgeType()));
             item.add(Utils.toString(openOrderData.order().hedgeParam()));
+            item.add(Utils.toString(openOrderData.order().hedgeMaxSize()));
             item.add(Utils.toString(openOrderData.order().dontUseAutoPriceForHedge()));
             item.add(Utils.toString(openOrderData.order().getAlgoStrategy()));
             item.add(Utils.tagValueListToString(openOrderData.order().algoParams()));

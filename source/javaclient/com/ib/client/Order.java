@@ -110,6 +110,7 @@ public class Order {
     // hedge orders
     private String  m_hedgeType = "";
     private String  m_hedgeParam; // beta value for beta hedge (in range 0-1), ratio for pair hedge
+    private int     m_hedgeMaxSize;
 
     // algo orders
     private String              m_algoStrategy = "";
@@ -314,6 +315,7 @@ public class Order {
     public String goodAfterTime()                   { return m_goodAfterTime; }
     public String goodTillDate()                    { return m_goodTillDate; }
     public String hedgeParam()                      { return m_hedgeParam; }
+    public int hedgeMaxSize()                       { return m_hedgeMaxSize; }
     public HedgeType hedgeType()                    { return HedgeType.get(m_hedgeType); }
     public String getHedgeType()                    { return m_hedgeType; }
     public String ocaGroup()                        { return m_ocaGroup; }
@@ -444,6 +446,7 @@ public class Order {
     public void hedgeParam(String v)                                    { m_hedgeParam = v; }
     public void hedgeType(HedgeType v)                                  { m_hedgeType = ( v == null ) ? null : v.getApiString(); }
     public void hedgeType(String v)                                     { m_hedgeType = v; }
+    public void hedgeMaxSize(int v)                                     { m_hedgeMaxSize = v; }
     public void hidden(boolean v)                                       { m_hidden = v; }
     public void lmtPrice(double v)                                      { m_lmtPrice = v; }
     public void minQty(int v)                                           { m_minQty = v; }
@@ -645,6 +648,7 @@ public class Order {
         m_slOrderType = EMPTY_STR;
         m_ptOrderId =  Integer.MAX_VALUE;
         m_ptOrderType = EMPTY_STR;
+        m_hedgeMaxSize = Integer.MAX_VALUE;
     }
 
     public List<TagValue> algoParams() {
@@ -764,6 +768,7 @@ public class Order {
             || m_whatIfType != l_theOther.m_whatIfType
             || m_slOrderId != l_theOther.m_slOrderId
             || m_ptOrderId != l_theOther.m_ptOrderId
+            || m_hedgeMaxSize != l_theOther.m_hedgeMaxSize
             ) {
         	return false;
         }

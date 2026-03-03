@@ -90,8 +90,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AvailableAlgoParams.vb" />
+    <Compile Include="ContractSamplesProto.vb" />
     <Compile Include="FaAllocationSamples.vb" />
     <Compile Include="OrderSamples.vb" />
+    <Compile Include="OrderSamplesProto.vb" />
     <Compile Include="RequestContractDetails.vb" />
     <Compile Include="ScannerSubscriptionSamples.vb" />
     <Compile Include="ConfigSamples.vb" />
