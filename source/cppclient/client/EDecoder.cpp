@@ -3538,7 +3538,7 @@ const char* EDecoder::processHistoricalTicksLast(const char* ptr, const char* en
 const char* EDecoder::processTickByTickDataMsg(const char* ptr, const char* endPtr) {
     int reqId;
     int tickType = 0;
-	time_t time;
+    time_t time;
 
     DECODE_FIELD(reqId);
     DECODE_FIELD(tickType);
@@ -4815,6 +4815,19 @@ bool EDecoder::DecodeField(long long& longLongValue, const char*& ptr, const cha
 	if( !fieldEnd)
 		return false;
 	longLongValue = atoll(fieldBeg);
+	ptr = ++fieldEnd;
+	return true;
+}
+
+bool EDecoder::DecodeField(long& longValue, const char*& ptr, const char* endPtr)
+{
+	if( !CheckOffset(ptr, endPtr))
+		return false;
+	const char* fieldBeg = ptr;
+	const char* fieldEnd = FindFieldEnd(fieldBeg, endPtr);
+	if( !fieldEnd)
+		return false;
+	longValue = atol(fieldBeg);
 	ptr = ++fieldEnd;
 	return true;
 }
