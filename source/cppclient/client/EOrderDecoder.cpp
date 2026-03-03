@@ -67,7 +67,7 @@ bool EOrderDecoder::decodeOrderType(const char*& ptr, const char* endPtr) {
 }
 
 bool EOrderDecoder::decodeLmtPrice(const char*& ptr, const char* endPtr) {
-    if (m_version < 29) { 
+    if (m_version < 29) {
         DECODE_FIELD( m_order->lmtPrice);
     } else {
         DECODE_FIELD_MAX( m_order->lmtPrice);
@@ -77,7 +77,7 @@ bool EOrderDecoder::decodeLmtPrice(const char*& ptr, const char* endPtr) {
 }
 
 bool EOrderDecoder::decodeAuxPrice(const char*& ptr, const char* endPtr) {
-    if (m_version < 30) { 
+    if (m_version < 30) {
         DECODE_FIELD( m_order->auxPrice);
     } else {
         DECODE_FIELD_MAX( m_order->auxPrice);
@@ -486,15 +486,14 @@ bool EOrderDecoder::decodeNotHeld(const char*& ptr, const char* endPtr) {
 }
 
 bool EOrderDecoder::decodeDeltaNeutral(const char*& ptr, const char* endPtr) {
-    DeltaNeutralContract deltaNeutralContract;
     if( m_version >= 20) {
         bool deltaNeutralContractPresent = false;
         DECODE_FIELD(deltaNeutralContractPresent);
         if( deltaNeutralContractPresent){
-            DECODE_FIELD(deltaNeutralContract.conId);
-            DECODE_FIELD(deltaNeutralContract.delta);
-            DECODE_FIELD(deltaNeutralContract.price);
-            m_contract->deltaNeutralContract = &deltaNeutralContract;
+            m_contract->deltaNeutralContract.reset(new DeltaNeutralContract());
+            DECODE_FIELD(m_contract->deltaNeutralContract->conId);
+            DECODE_FIELD(m_contract->deltaNeutralContract->delta);
+            DECODE_FIELD(m_contract->deltaNeutralContract->price);
         }
     }
 

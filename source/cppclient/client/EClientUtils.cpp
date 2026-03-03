@@ -36,7 +36,7 @@ protobuf::ExecutionRequest EClientUtils::createExecutionRequestProto(int reqId, 
     return executionRequestProto;
 }
 
-protobuf::PlaceOrderRequest EClientUtils::createPlaceOrderRequestProto(OrderId orderId, const Contract& contract, const Order& order) {
+protobuf::PlaceOrderRequest EClientUtils::createPlaceOrderRequestProto(int orderId, const Contract& contract, const Order& order) {
     protobuf::PlaceOrderRequest placeOrderRequestProto;
     if (Utils::isValidValue(orderId)) placeOrderRequestProto.set_orderid(orderId);
     placeOrderRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
@@ -423,7 +423,7 @@ protobuf::DeltaNeutralContract* EClientUtils::createDeltaNeutralContractProto(co
     if (contract.deltaNeutralContract == NULL) {
         return NULL;
     }
-    DeltaNeutralContract* deltaNeutralContract = contract.deltaNeutralContract;
+    const DeltaNeutralContract* deltaNeutralContract = contract.deltaNeutralContract.get();
     protobuf::DeltaNeutralContract* deltaNeutralContractProto = new protobuf::DeltaNeutralContract();
     if (Utils::isValidValue(deltaNeutralContract->conId)) deltaNeutralContractProto->set_conid(deltaNeutralContract->conId);
     if (Utils::isValidValue(deltaNeutralContract->delta)) deltaNeutralContractProto->set_delta(deltaNeutralContract->delta);
@@ -470,7 +470,7 @@ protobuf::ComboLeg EClientUtils::createComboLegProto(const ComboLeg& comboLeg, d
     return comboLegProto;
 }
 
-protobuf::CancelOrderRequest EClientUtils::createCancelOrderRequestProto(OrderId orderId, const OrderCancel& orderCancel) {
+protobuf::CancelOrderRequest EClientUtils::createCancelOrderRequestProto(int orderId, const OrderCancel& orderCancel) {
     protobuf::CancelOrderRequest cancelOrderRequestProto;
     if (Utils::isValidValue(orderId)) cancelOrderRequestProto.set_orderid(orderId);
     cancelOrderRequestProto.mutable_ordercancel()->CopyFrom(createOrderCancelProto(orderCancel));
@@ -636,7 +636,7 @@ protobuf::CancelAccountUpdatesMulti EClientUtils::createCancelAccountUpdatesMult
     return cancelAccountUpdatesMultiProto;
 }
 
-protobuf::HistoricalDataRequest EClientUtils::createHistoricalDataRequestProto(int reqId, const Contract& contract, const std::string& endDateTime, const std::string& duration, 
+protobuf::HistoricalDataRequest EClientUtils::createHistoricalDataRequestProto(int reqId, const Contract& contract, const std::string& endDateTime, const std::string& duration,
     const std::string& barSizeSetting, const std::string& whatToShow, bool useRTH, int formatDate, bool keepUpToDate, const TagValueListSPtr& chartOptionsList) {
 
     protobuf::HistoricalDataRequest historicalDataRequestProto;
@@ -659,7 +659,7 @@ protobuf::HistoricalDataRequest EClientUtils::createHistoricalDataRequestProto(i
     return historicalDataRequestProto;
 }
 
-protobuf::RealTimeBarsRequest EClientUtils::createRealTimeBarsRequestProto(int reqId, const Contract& contract, int barSize, const std::string& whatToShow, bool useRTH, 
+protobuf::RealTimeBarsRequest EClientUtils::createRealTimeBarsRequestProto(int reqId, const Contract& contract, int barSize, const std::string& whatToShow, bool useRTH,
     const TagValueListSPtr& realTimeBarsOptionsList) {
 
     protobuf::RealTimeBarsRequest realTimeBarsRequestProto;
@@ -701,7 +701,7 @@ protobuf::HistogramDataRequest EClientUtils::createHistogramDataRequestProto(int
     return histogramDataRequestProto;
 }
 
-protobuf::HistoricalTicksRequest EClientUtils::createHistoricalTicksRequestProto(int reqId, const Contract& contract, const std::string& startDateTime, 
+protobuf::HistoricalTicksRequest EClientUtils::createHistoricalTicksRequestProto(int reqId, const Contract& contract, const std::string& startDateTime,
     const std::string& endDateTime, int numberOfTicks, const std::string& whatToShow, bool useRTH, bool ignoreSize, const TagValueListSPtr& miscOptionsList) {
 
     protobuf::HistoricalTicksRequest historicalTicksRequestProto;
@@ -833,7 +833,7 @@ protobuf::WshEventDataRequest EClientUtils::createWshEventDataRequestProto(int r
     if (!Utils::stringIsEmpty(wshEventData.startDate)) wshEventDataRequestProto.set_startdate(wshEventData.startDate);
     if (!Utils::stringIsEmpty(wshEventData.endDate)) wshEventDataRequestProto.set_enddate(wshEventData.endDate);
     if (Utils::isValidValue(wshEventData.totalLimit)) wshEventDataRequestProto.set_totallimit(wshEventData.totalLimit);
-    
+
     return wshEventDataRequestProto;
 }
 

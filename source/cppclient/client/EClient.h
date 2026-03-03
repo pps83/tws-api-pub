@@ -289,7 +289,7 @@ const int EXCHANGE_AVAIL_MSG    = 2;    // control message specifying that an ex
 const int EXCHANGE_UNAVAIL_MSG  = 3;    // control message specifying that an exchange is unavailable for trading
 
 const int PROTOBUF_MSG_ID = 200;
-const std::map<int, int> PROTOBUF_MSG_IDS = { 
+const std::map<int, int> PROTOBUF_MSG_IDS = {
 	{REQ_EXECUTIONS, MIN_SERVER_VER_PROTOBUF},
 	{PLACE_ORDER, MIN_SERVER_VER_PROTOBUF_PLACE_ORDER},
 	{CANCEL_ORDER, MIN_SERVER_VER_PROTOBUF_PLACE_ORDER},
@@ -446,18 +446,18 @@ public:
 	// override virtual funcs from EClient
 	int serverVersion();
 	std::string TwsConnectionTime();
-	void reqMktData(TickerId id, const Contract& contract,
+	void reqMktData(int reqId, const Contract& contract,
 		const std::string& genericTicks, bool snapshot, bool regulatorySnaphsot, const TagValueListSPtr& mktDataOptions);
-	void cancelMktData(TickerId id);
-	void placeOrder(OrderId id, const Contract& contract, const Order& order);
-	void cancelOrder(OrderId id, const OrderCancel& orderCancel);
+	void cancelMktData(int reqId);
+	void placeOrder(int id, const Contract& contract, const Order& order);
+	void cancelOrder(int id, const OrderCancel& orderCancel);
 	void reqOpenOrders();
 	void reqAccountUpdates(bool subscribe, const std::string& acctCode);
 	void reqExecutions(int reqId, const ExecutionFilter& filter);
 	void reqIds(int numIds);
 	void reqContractDetails(int reqId, const Contract& contract);
-	void reqMktDepth(TickerId tickerId, const Contract& contract, int numRows, bool isSmartDepth, const TagValueListSPtr& mktDepthOptions);
-	void cancelMktDepth(TickerId tickerId, bool isSmartDepth);
+	void reqMktDepth(int reqId, const Contract& contract, int numRows, bool isSmartDepth, const TagValueListSPtr& mktDepthOptions);
+	void cancelMktDepth(int reqId, bool isSmartDepth);
 	void reqNewsBulletins(bool allMsgs);
 	void cancelNewsBulletins();
 	void setServerLogLevel(int level);
@@ -466,33 +466,33 @@ public:
 	void reqManagedAccts();
 	void requestFA(faDataType pFaDataType);
 	void replaceFA(int reqId, faDataType pFaDataType, const std::string& cxml);
-	void reqHistoricalData(TickerId id, const Contract& contract,
+	void reqHistoricalData(int reqId, const Contract& contract,
 		const std::string& endDateTime, const std::string& durationStr,
 		const std::string&  barSizeSetting, const std::string& whatToShow,
 		int useRTH, int formatDate, bool keepUpToDate, const TagValueListSPtr& chartOptions);
-	void exerciseOptions(TickerId tickerId, const Contract& contract,
+	void exerciseOptions(int reqId, const Contract& contract,
 		int exerciseAction, int exerciseQuantity,
 		const std::string& account, int override, const std::string& manualOrderTime, const std::string& customerAccount, bool professionalCustomer);
-	void cancelHistoricalData(TickerId tickerId );
-	void reqRealTimeBars(TickerId id, const Contract& contract, int barSize,
+	void cancelHistoricalData(int reqId);
+	void reqRealTimeBars(int reqId, const Contract& contract, int barSize,
 		const std::string& whatToShow, bool useRTH, const TagValueListSPtr& realTimeBarsOptions);
-	void cancelRealTimeBars(TickerId tickerId );
-	void cancelScannerSubscription(int tickerId);
+	void cancelRealTimeBars(int reqId);
+	void cancelScannerSubscription(int reqId);
 	void reqScannerParameters();
-	void reqScannerSubscription(int tickerId, const ScannerSubscription& subscription, const TagValueListSPtr& scannerSubscriptionOptions, const TagValueListSPtr& scannerSubscriptionFilterOptions);
+	void reqScannerSubscription(int reqId, const ScannerSubscription& subscription, const TagValueListSPtr& scannerSubscriptionOptions, const TagValueListSPtr& scannerSubscriptionFilterOptions);
 	void reqCurrentTime();
-	void reqFundamentalData(TickerId reqId, const Contract&, const std::string& reportType,
+	void reqFundamentalData(int reqId, const Contract&, const std::string& reportType,
                                  //reserved for future use, must be blank
                                  const TagValueListSPtr& fundamentalDataOptions);
-	void cancelFundamentalData(TickerId reqId);
-	void calculateImpliedVolatility(TickerId reqId, const Contract& contract, double optionPrice, double underPrice, 
+	void cancelFundamentalData(int reqId);
+	void calculateImpliedVolatility(int reqId, const Contract& contract, double optionPrice, double underPrice,
         //reserved for future use, must be blank
         const TagValueListSPtr& miscOptions);
-	void calculateOptionPrice(TickerId reqId, const Contract& contract, double volatility, double underPrice, 
+	void calculateOptionPrice(int reqId, const Contract& contract, double volatility, double underPrice,
         //reserved for future use, must be blank
         const TagValueListSPtr& miscOptions);
-	void cancelCalculateImpliedVolatility(TickerId reqId);
-	void cancelCalculateOptionPrice(TickerId reqId);
+	void cancelCalculateImpliedVolatility(int reqId);
+	void cancelCalculateOptionPrice(int reqId);
 	void reqGlobalCancel(const OrderCancel& orderCancel);
 	void reqMarketDataType(int marketDataType);
 	void reqPositions();
@@ -519,10 +519,10 @@ public:
 	void reqSmartComponents(int reqId, std::string bboExchange);
 	void reqNewsProviders();
 	void reqNewsArticle(int requestId, const std::string& providerCode, const std::string& articleId, const TagValueListSPtr& newsArticleOptions);
-	void reqHistoricalNews(int requestId, int conId, const std::string& providerCodes, const std::string& startDateTime, const std::string& endDateTime, int totalResults, 
+	void reqHistoricalNews(int requestId, int conId, const std::string& providerCodes, const std::string& startDateTime, const std::string& endDateTime, int totalResults,
 		const TagValueListSPtr& historicalNewsOptions);
-	void reqHeadTimestamp(int tickerId, const Contract &contract, const std::string& whatToShow, int useRTH, int formatDate);
-	void cancelHeadTimestamp(int tickerId);
+	void reqHeadTimestamp(int reqId, const Contract &contract, const std::string& whatToShow, int useRTH, int formatDate);
+	void cancelHeadTimestamp(int reqId);
 	void reqHistogramData(int reqId, const Contract &contract, bool useRTH, const std::string& timePeriod);
 	void cancelHistogramData(int reqId);
 	void reqMarketRule(int marketRuleId);

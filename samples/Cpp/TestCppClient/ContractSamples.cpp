@@ -15,7 +15,7 @@
      *  - Often the quickest way is by looking for it in the TWS and looking at its description there (double click).
      *  - The TWS' symbol corresponds to the API's localSymbol. Keep this in mind when defining Futures or Options.
      *  - The TWS' underlying's symbol can usually be mapped to the API's symbol.
-     *  
+     *
      * Any stock or option symbols displayed are for illustrative purposes only and are not intended to portray a recommendation.
      */
 
@@ -207,7 +207,7 @@ Contract ContractSamples::BondWithCusip() {
 	//! [bondwithcusip]
 	return contract;
 }
-	
+
 Contract ContractSamples::Bond() {
 	//! [bond]
 	Contract contract;
@@ -216,7 +216,7 @@ Contract ContractSamples::Bond() {
 	//! [bond]
 	return contract;
 }
-	
+
 Contract ContractSamples::MutualFund() {
 	//! [fundcontract]
 	Contract contract;
@@ -269,7 +269,7 @@ Contract ContractSamples::OptionAtBox(){
 
 	/*
      * Option contracts require far more information since there are many contracts having the exact same
-     * attributes such as symbol, currency, strike, etc. 
+     * attributes such as symbol, currency, strike, etc.
      */
 Contract ContractSamples::OptionWithTradingClass(){
 	//! [optcontract_tradingclass]
@@ -334,7 +334,7 @@ Contract ContractSamples::SimpleFuture(){
 
 	/*
      * Rather than giving expiration dates we can also provide the local symbol
-     * attributes such as symbol, currency, strike, etc. 
+     * attributes such as symbol, currency, strike, etc.
      */
 Contract ContractSamples::FutureWithLocalSymbol(){
 	//! [futcontract_local_symbol]
@@ -406,7 +406,7 @@ Contract ContractSamples::Warrants(){
 
 	/*
      * It is also possible to define contracts based on their ISIN (IBKR STK sample).
-     * 
+     *
      */
 Contract ContractSamples::ByISIN(){
 	Contract contract;
@@ -778,4 +778,3 @@ Contract ContractSamples::OptForecastxByConId() {
 	return contract;
 }
 
-   

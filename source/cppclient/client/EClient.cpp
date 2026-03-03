@@ -55,7 +55,7 @@ void EClient::EncodeField<double>(std::ostream& os, double doubleValue)
 
     if (doubleValue == INFINITY) {
         snprintf(str, sizeof(str), "%s", INFINITY_STR.c_str());
-    } 
+    }
     else {
         snprintf(str, sizeof(str), "%.14g", doubleValue);
     }
@@ -77,7 +77,7 @@ void EClient::EncodeField(std::ostream& os, T value)
 {
     os << value << '\0';
 }
-template<> 
+template<>
 void EClient::EncodeField<std::string>(std::ostream& os, std::string value)
 {
     if (!value.empty() && !isAsciiPrintable(value)) {
@@ -90,7 +90,7 @@ void EClient::EncodeField<std::string>(std::ostream& os, std::string value)
 bool EClient::isAsciiPrintable(const std::string& s)
 {
     return std::all_of(s.begin(), s.end(), [](char c) {
-        return (static_cast<unsigned char>(c) >= 32 && static_cast<unsigned char>(c) < 127) || 
+        return (static_cast<unsigned char>(c) >= 32 && static_cast<unsigned char>(c) < 127) ||
             static_cast<unsigned char>(c) == 9 || static_cast<unsigned char>(c) == 10 || static_cast<unsigned char>(c) == 13;
     });
 }
@@ -112,7 +112,7 @@ void EClient::EncodeContract(std::ostream& os, const Contract &contract)
     EncodeField(os, contract.includeExpired);
 }
 
-void EClient::EncodeTagValueList(std::ostream& os, const TagValueListSPtr &tagValueList) 
+void EClient::EncodeTagValueList(std::ostream& os, const TagValueListSPtr &tagValueList)
 {
     std::string tagValueListStr("");
     const int tagValueListCount = tagValueList.get() ? tagValueList->size() : 0;
@@ -272,23 +272,23 @@ int EClient::bufferedSend(const std::string& msg) {
     return m_transport->send(&emsg);
 }
 
-void EClient::reqMktData(TickerId tickerId, const Contract& contract,
+void EClient::reqMktData(int reqId, const Contract& contract,
                          const std::string& genericTicks, bool snapshot, bool regulatorySnapshot, const TagValueListSPtr& mktDataOptions)
 {
     if (useProtoBuf(REQ_MKT_DATA)) {
-        reqMarketDataProtoBuf(EClientUtils::createMarketDataRequestProto(tickerId, contract, genericTicks, snapshot, regulatorySnapshot, mktDataOptions));
+        reqMarketDataProtoBuf(EClientUtils::createMarketDataRequestProto(reqId, contract, genericTicks, snapshot, regulatorySnapshot, mktDataOptions));
         return;
     }
 
     // not connected?
     if( !isConnected()) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
     }
 
     if( m_serverVersion < MIN_SERVER_VER_DELTA_NEUTRAL) {
         if( contract.deltaNeutralContract) {
-            m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+            m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
                 "  It does not support delta-neutral orders.", "");
             return;
         }
@@ -296,7 +296,7 @@ void EClient::reqMktData(TickerId tickerId, const Contract& contract,
 
     if (m_serverVersion < MIN_SERVER_VER_REQ_MKT_DATA_CONID) {
         if( contract.conId > 0) {
-            m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+            m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
                 "  It does not support conId parameter.", "");
             return;
         }
@@ -304,7 +304,7 @@ void EClient::reqMktData(TickerId tickerId, const Contract& contract,
 
     if (m_serverVersion < MIN_SERVER_VER_TRADING_CLASS) {
         if( !contract.tradingClass.empty() ) {
-            m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+            m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
                 "  It does not support tradingClass parameter in reqMktData.", "");
             return;
         }
@@ -319,7 +319,7 @@ void EClient::reqMktData(TickerId tickerId, const Contract& contract,
         // send req mkt data msg
         ENCODE_MSG_ID( REQ_MKT_DATA);
         ENCODE_FIELD( VERSION);
-        ENCODE_FIELD( tickerId);
+        ENCODE_FIELD( reqId);
 
         // send contract fields
         if( m_serverVersion >= MIN_SERVER_VER_REQ_MKT_DATA_CONID) {
@@ -386,7 +386,7 @@ void EClient::reqMktData(TickerId tickerId, const Contract& contract,
         }
     }
     catch (EClientException& ex) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
         return;
     }
 
@@ -421,16 +421,16 @@ void EClient::reqMarketDataProtoBuf(const protobuf::MarketDataRequest& marketDat
     closeAndSend(msg.str());
 }
 
-void EClient::cancelMktData(TickerId tickerId)
+void EClient::cancelMktData(int reqId)
 {
     if (useProtoBuf(CANCEL_MKT_DATA)) {
-        cancelMarketDataProtoBuf(EClientUtils::createCancelMarketDataProto(tickerId));
+        cancelMarketDataProtoBuf(EClientUtils::createCancelMarketDataProto(reqId));
         return;
     }
 
     // not connected?
     if( !isConnected()) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
     }
 
@@ -442,7 +442,7 @@ void EClient::cancelMktData(TickerId tickerId)
     // send cancel mkt data msg
     ENCODE_MSG_ID( CANCEL_MKT_DATA);
     ENCODE_FIELD( VERSION);
-    ENCODE_FIELD( tickerId);
+    ENCODE_FIELD(reqId);
 
     closeAndSend( msg.str());
 }
@@ -475,35 +475,35 @@ void EClient::cancelMarketDataProtoBuf(const protobuf::CancelMarketData& cancelM
     closeAndSend(msg.str());
 }
 
-void EClient::reqMktDepth( TickerId tickerId, const Contract& contract, int numRows, bool isSmartDepth, const TagValueListSPtr& mktDepthOptions)
+void EClient::reqMktDepth(int reqId, const Contract& contract, int numRows, bool isSmartDepth, const TagValueListSPtr& mktDepthOptions)
 {
     if (useProtoBuf(REQ_MKT_DEPTH)) {
-        reqMarketDepthProtoBuf(EClientUtils::createMarketDepthRequestProto(tickerId, contract, numRows, isSmartDepth, mktDepthOptions));
+        reqMarketDepthProtoBuf(EClientUtils::createMarketDepthRequestProto(reqId, contract, numRows, isSmartDepth, mktDepthOptions));
         return;
     }
 
     // not connected?
     if( !isConnected()) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
     }
 
     if (m_serverVersion < MIN_SERVER_VER_TRADING_CLASS) {
         if( !contract.tradingClass.empty() || (contract.conId > 0)) {
-            m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+            m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
                 "  It does not support conId and tradingClass parameters in reqMktDepth.", "");
             return;
         }
     }
 
     if (m_serverVersion < MIN_SERVER_VER_SMART_DEPTH && isSmartDepth) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
             "  It does not support SMART depth request.", "");
         return;
     }
 
     if (m_serverVersion < MIN_SERVER_VER_MKT_DEPTH_PRIM_EXCHANGE && !contract.primaryExchange.empty()) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
             "  It does not support primaryExchange parameter in reqMktDepth.", "");
         return;
     }
@@ -517,7 +517,7 @@ void EClient::reqMktDepth( TickerId tickerId, const Contract& contract, int numR
         // send req mkt data msg
         ENCODE_MSG_ID( REQ_MKT_DEPTH);
         ENCODE_FIELD( VERSION);
-        ENCODE_FIELD( tickerId);
+        ENCODE_FIELD(reqId);
 
         // send contract fields
         if( m_serverVersion >= MIN_SERVER_VER_TRADING_CLASS) {
@@ -551,7 +551,7 @@ void EClient::reqMktDepth( TickerId tickerId, const Contract& contract, int numR
         }
     }
     catch (EClientException& ex) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
         return;
     }
 
@@ -586,21 +586,21 @@ void EClient::reqMarketDepthProtoBuf(const protobuf::MarketDepthRequest& marketD
     closeAndSend(msg.str());
 }
 
-void EClient::cancelMktDepth( TickerId tickerId, bool isSmartDepth)
+void EClient::cancelMktDepth(int reqId, bool isSmartDepth)
 {
     if (useProtoBuf(CANCEL_MKT_DEPTH)) {
-        cancelMarketDepthProtoBuf(EClientUtils::createCancelMarketDepthProto(tickerId, isSmartDepth));
+        cancelMarketDepthProtoBuf(EClientUtils::createCancelMarketDepthProto(reqId, isSmartDepth));
         return;
     }
 
     // not connected?
     if( !isConnected()) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
     }
 
     if (m_serverVersion < MIN_SERVER_VER_SMART_DEPTH && isSmartDepth) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
             "  It does not support SMART depth cancel.", "");
         return;
     }
@@ -613,7 +613,7 @@ void EClient::cancelMktDepth( TickerId tickerId, bool isSmartDepth)
     // send cancel mkt data msg
     ENCODE_MSG_ID( CANCEL_MKT_DEPTH);
     ENCODE_FIELD( VERSION);
-    ENCODE_FIELD( tickerId);
+    ENCODE_FIELD(reqId);
 
     if( m_serverVersion >= MIN_SERVER_VER_SMART_DEPTH) {
         ENCODE_FIELD( isSmartDepth);
@@ -650,25 +650,25 @@ void EClient::cancelMarketDepthProtoBuf(const protobuf::CancelMarketDepth& cance
     closeAndSend(msg.str());
 }
 
-void EClient::reqHistoricalData(TickerId tickerId, const Contract& contract,
+void EClient::reqHistoricalData(int reqId, const Contract& contract,
                                 const std::string& endDateTime, const std::string& durationStr,
                                 const std::string&  barSizeSetting, const std::string& whatToShow,
                                 int useRTH, int formatDate, bool keepUpToDate, const TagValueListSPtr& chartOptions)
 {
     if (useProtoBuf(REQ_HISTORICAL_DATA)) {
-        reqHistoricalDataProtoBuf(EClientUtils::createHistoricalDataRequestProto(tickerId, contract, endDateTime, durationStr, barSizeSetting, whatToShow, useRTH, formatDate, keepUpToDate, chartOptions));
+        reqHistoricalDataProtoBuf(EClientUtils::createHistoricalDataRequestProto(reqId, contract, endDateTime, durationStr, barSizeSetting, whatToShow, useRTH, formatDate, keepUpToDate, chartOptions));
         return;
     }
 
     // not connected?
     if (!isConnected()) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
     }
 
     if (m_serverVersion < MIN_SERVER_VER_TRADING_CLASS) {
         if (!contract.tradingClass.empty() || (contract.conId > 0)) {
-            m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+            m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
                 "  It does not support conId and tradingClass parameters in reqHistoricalData.", "");
             return;
         }
@@ -676,7 +676,7 @@ void EClient::reqHistoricalData(TickerId tickerId, const Contract& contract,
 
     if (m_serverVersion < MIN_SERVER_VER_HISTORICAL_SCHEDULE) {
         if (!whatToShow.empty() && !whatToShow.compare("SCHEDULE")) {
-            m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+            m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
                 "  It does not support requesting of historical schedule.", "");
             return;
         }
@@ -694,7 +694,7 @@ void EClient::reqHistoricalData(TickerId tickerId, const Contract& contract,
             ENCODE_FIELD(VERSION);
         }
 
-        ENCODE_FIELD(tickerId);
+        ENCODE_FIELD(reqId);
 
         // send contract fields
         if (m_serverVersion >= MIN_SERVER_VER_TRADING_CLASS) {
@@ -751,7 +751,7 @@ void EClient::reqHistoricalData(TickerId tickerId, const Contract& contract,
         }
     }
     catch (EClientException& ex) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
         return;
     }
 
@@ -786,16 +786,16 @@ void EClient::reqHistoricalDataProtoBuf(const protobuf::HistoricalDataRequest& h
     closeAndSend(msg.str());
 }
 
-void EClient::cancelHistoricalData(TickerId tickerId)
+void EClient::cancelHistoricalData(int reqId)
 {
     if (useProtoBuf(CANCEL_HISTORICAL_DATA)) {
-        cancelHistoricalDataProtoBuf(EClientUtils::createCancelHistoricalDataProto(tickerId));
+        cancelHistoricalDataProtoBuf(EClientUtils::createCancelHistoricalDataProto(reqId));
         return;
     }
 
     // not connected?
     if( !isConnected()) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
     }
 
@@ -806,7 +806,7 @@ void EClient::cancelHistoricalData(TickerId tickerId)
 
     ENCODE_MSG_ID( CANCEL_HISTORICAL_DATA);
     ENCODE_FIELD( VERSION);
-    ENCODE_FIELD( tickerId);
+    ENCODE_FIELD(reqId);
 
     closeAndSend( msg.str());
 }
@@ -833,24 +833,24 @@ void EClient::cancelHistoricalDataProtoBuf(const protobuf::CancelHistoricalData&
     closeAndSend(msg.str());
 }
 
-void EClient::reqRealTimeBars(TickerId tickerId, const Contract& contract,
+void EClient::reqRealTimeBars(int reqId, const Contract& contract,
                               int barSize, const std::string& whatToShow, bool useRTH,
                               const TagValueListSPtr& realTimeBarsOptions)
 {
     if (useProtoBuf(REQ_REAL_TIME_BARS)) {
-        reqRealTimeBarsProtoBuf(EClientUtils::createRealTimeBarsRequestProto(tickerId, contract, barSize, whatToShow, useRTH, realTimeBarsOptions));
+        reqRealTimeBarsProtoBuf(EClientUtils::createRealTimeBarsRequestProto(reqId, contract, barSize, whatToShow, useRTH, realTimeBarsOptions));
         return;
     }
 
     // not connected?
     if( !isConnected()) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
     }
 
     if (m_serverVersion < MIN_SERVER_VER_TRADING_CLASS) {
         if( !contract.tradingClass.empty() || (contract.conId > 0)) {
-            m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+            m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
                 "  It does not support conId and tradingClass parameters in reqRealTimeBars.", "");
             return;
         }
@@ -864,7 +864,7 @@ void EClient::reqRealTimeBars(TickerId tickerId, const Contract& contract,
 
         ENCODE_MSG_ID( REQ_REAL_TIME_BARS);
         ENCODE_FIELD( VERSION);
-        ENCODE_FIELD( tickerId);
+        ENCODE_FIELD(reqId);
 
         // send contract fields
         if( m_serverVersion >= MIN_SERVER_VER_TRADING_CLASS) {
@@ -893,7 +893,7 @@ void EClient::reqRealTimeBars(TickerId tickerId, const Contract& contract,
         }
     }
     catch (EClientException& ex) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
         return;
     }
 
@@ -928,16 +928,16 @@ void EClient::reqRealTimeBarsProtoBuf(const protobuf::RealTimeBarsRequest& realT
     closeAndSend(msg.str());
 }
 
-void EClient::cancelRealTimeBars(TickerId tickerId)
+void EClient::cancelRealTimeBars(int reqId)
 {
     if (useProtoBuf(CANCEL_REAL_TIME_BARS)) {
-        cancelRealTimeBarsProtoBuf(EClientUtils::createCancelRealTimeBarsProto(tickerId));
+        cancelRealTimeBarsProtoBuf(EClientUtils::createCancelRealTimeBarsProto(reqId));
         return;
     }
 
     // not connected?
     if( !isConnected()) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
     }
 
@@ -948,7 +948,7 @@ void EClient::cancelRealTimeBars(TickerId tickerId)
 
     ENCODE_MSG_ID( CANCEL_REAL_TIME_BARS);
     ENCODE_FIELD( VERSION);
-    ENCODE_FIELD( tickerId);
+    ENCODE_FIELD(reqId);
 
     closeAndSend( msg.str());
 }
@@ -1020,17 +1020,17 @@ void EClient::reqScannerParametersProtoBuf(const protobuf::ScannerParametersRequ
     closeAndSend(msg.str());
 }
 
-void EClient::reqScannerSubscription(int tickerId,
+void EClient::reqScannerSubscription(int reqId,
                                      const ScannerSubscription& subscription, const TagValueListSPtr& scannerSubscriptionOptions, const TagValueListSPtr& scannerSubscriptionFilterOptions)
 {
     if (useProtoBuf(REQ_SCANNER_SUBSCRIPTION)) {
-        reqScannerSubscriptionProtoBuf(EClientUtils::createScannerSubscriptionRequestProto(tickerId, subscription, scannerSubscriptionOptions, scannerSubscriptionFilterOptions));
+        reqScannerSubscriptionProtoBuf(EClientUtils::createScannerSubscriptionRequestProto(reqId, subscription, scannerSubscriptionOptions, scannerSubscriptionFilterOptions));
         return;
     }
 
     // not connected?
     if( !isConnected()) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
     }
 
@@ -1046,7 +1046,7 @@ void EClient::reqScannerSubscription(int tickerId,
             ENCODE_FIELD(VERSION);
         }
 
-        ENCODE_FIELD( tickerId);
+        ENCODE_FIELD(reqId);
         ENCODE_FIELD_MAX( subscription.numberOfRows);
         ENCODE_FIELD( subscription.instrument);
         ENCODE_FIELD( subscription.locationCode);
@@ -1079,7 +1079,7 @@ void EClient::reqScannerSubscription(int tickerId,
         }
     }
     catch (EClientException& ex) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
         return;
     }
 
@@ -1115,16 +1115,16 @@ void EClient::reqScannerSubscriptionProtoBuf(const protobuf::ScannerSubscription
     }
 }
 
-void EClient::cancelScannerSubscription(int tickerId)
+void EClient::cancelScannerSubscription(int reqId)
 {
     if (useProtoBuf(CANCEL_SCANNER_SUBSCRIPTION)) {
-        cancelScannerSubscriptionProtoBuf(EClientUtils::createCancelScannerSubscriptionProto(tickerId));
+        cancelScannerSubscriptionProtoBuf(EClientUtils::createCancelScannerSubscriptionProto(reqId));
         return;
     }
 
     // not connected?
     if( !isConnected()) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
         return;
     }
 
@@ -1135,7 +1135,7 @@ void EClient::cancelScannerSubscription(int tickerId)
 
     ENCODE_MSG_ID( CANCEL_SCANNER_SUBSCRIPTION);
     ENCODE_FIELD( VERSION);
-    ENCODE_FIELD( tickerId);
+    ENCODE_FIELD(reqId);
 
     closeAndSend( msg.str());
 }
@@ -1163,7 +1163,7 @@ void EClient::cancelScannerSubscriptionProtoBuf(const protobuf::CancelScannerSub
     closeAndSend(msg.str());
 }
 
-void EClient::reqFundamentalData(TickerId reqId, const Contract& contract, 
+void EClient::reqFundamentalData(int reqId, const Contract& contract,
                                  const std::string& reportType,
                                  //reserved for future use, must be blank
                                  const TagValueListSPtr& fundamentalDataOptions)
@@ -1258,7 +1258,7 @@ void EClient::reqFundamentalsDataProtoBuf(const protobuf::FundamentalsDataReques
     }
 }
 
-void EClient::cancelFundamentalData( TickerId reqId)
+void EClient::cancelFundamentalData(int reqId)
 {
     if (useProtoBuf(CANCEL_FUNDAMENTAL_DATA)) {
         cancelFundamentalsDataProtoBuf(EClientUtils::createCancelFundamentalsDataProto(reqId));
@@ -1312,9 +1312,9 @@ void EClient::cancelFundamentalsDataProtoBuf(const protobuf::CancelFundamentalsD
     closeAndSend(msg.str());
 }
 
-void EClient::calculateImpliedVolatility(TickerId reqId, const Contract& contract, double optionPrice, double underPrice,
+void EClient::calculateImpliedVolatility(int reqId, const Contract& contract, double optionPrice, double underPrice,
                                         //reserved for future use, must be blank
-                                        const TagValueListSPtr& miscOptions) 
+                                        const TagValueListSPtr& miscOptions)
 {
     if (useProtoBuf(REQ_CALC_IMPLIED_VOLAT)) {
         calculateImpliedVolatilityProtoBuf(EClientUtils::createCalculateImpliedVolatilityRequestProto(reqId, contract, optionPrice, underPrice, miscOptions));
@@ -1412,7 +1412,7 @@ void EClient::calculateImpliedVolatilityProtoBuf(const protobuf::CalculateImplie
     closeAndSend(msg.str());
 }
 
-void EClient::cancelCalculateImpliedVolatility(TickerId reqId) 
+void EClient::cancelCalculateImpliedVolatility(int reqId)
 {
     if (useProtoBuf(CANCEL_CALC_IMPLIED_VOLAT)) {
         cancelCalculateImpliedVolatilityProtoBuf(EClientUtils::createCancelCalculateImpliedVolatilityProto(reqId));
@@ -1471,9 +1471,9 @@ void EClient::cancelCalculateImpliedVolatilityProtoBuf(const protobuf::CancelCal
     closeAndSend(msg.str());
 }
 
-void EClient::calculateOptionPrice(TickerId reqId, const Contract& contract, double volatility, double underPrice, 
+void EClient::calculateOptionPrice(int reqId, const Contract& contract, double volatility, double underPrice,
                                    //reserved for future use, must be blank
-                                   const TagValueListSPtr& miscOptions) 
+                                   const TagValueListSPtr& miscOptions)
 {
     if (useProtoBuf(REQ_CALC_OPTION_PRICE)) {
         calculateOptionPriceProtoBuf(EClientUtils::createCalculateOptionPriceRequestProto(reqId, contract, volatility, underPrice, miscOptions));
@@ -1571,7 +1571,7 @@ void EClient::calculateOptionPriceProtoBuf(const protobuf::CalculateOptionPriceR
     closeAndSend(msg.str());
 }
 
-void EClient::cancelCalculateOptionPrice(TickerId reqId) 
+void EClient::cancelCalculateOptionPrice(int reqId)
 {
     if (useProtoBuf(CANCEL_CALC_OPTION_PRICE)) {
         cancelCalculateOptionPriceProtoBuf(EClientUtils::createCancelCalculateOptionPriceProto(reqId));
@@ -1819,7 +1819,7 @@ void EClient::placeOrderProtoBuf(const protobuf::PlaceOrderRequest& placeOrderRe
 {
     GOOGLE_PROTOBUF_VERIFY_VERSION;
 
-    OrderId orderId = placeOrderRequestProto.has_orderid() ? placeOrderRequestProto.orderid() : NO_VALID_ID;
+    int orderId = placeOrderRequestProto.has_orderid() ? placeOrderRequestProto.orderid() : NO_VALID_ID;
 
     // not connected?
     if (!isConnected()) {
@@ -1861,7 +1861,7 @@ void EClient::placeOrderProtoBuf(const protobuf::PlaceOrderRequest& placeOrderRe
     closeAndSend(msg.str());
 }
 
-void EClient::placeOrder( OrderId id, const Contract& contract, const Order& order)
+void EClient::placeOrder(int id, const Contract& contract, const Order& order)
 {
     if (useProtoBuf(PLACE_ORDER)) {
         placeOrderProtoBuf(EClientUtils::createPlaceOrderRequestProto(id, contract, order));
@@ -1962,7 +1962,7 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
     }
 
     if (m_serverVersion < MIN_SERVER_VER_DELTA_NEUTRAL_CONID) {
-        if (order.deltaNeutralConId > 0 
+        if (order.deltaNeutralConId > 0
             || !order.deltaNeutralSettlingFirm.empty()
             || !order.deltaNeutralClearingAccount.empty()
             || !order.deltaNeutralClearingIntent.empty()
@@ -1976,7 +1976,7 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
     if (m_serverVersion < MIN_SERVER_VER_DELTA_NEUTRAL_OPEN_CLOSE) {
         if (!order.deltaNeutralOpenClose.empty()
             || order.deltaNeutralShortSale
-            || order.deltaNeutralShortSaleSlot > 0 
+            || order.deltaNeutralShortSaleSlot > 0
             || !order.deltaNeutralDesignatedLocation.empty()
             ) {
                 m_pEWrapper->error(id, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
@@ -1987,12 +1987,12 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
 
     if (m_serverVersion < MIN_SERVER_VER_SCALE_ORDERS3) {
         if (order.scalePriceIncrement > 0 && order.scalePriceIncrement != UNSET_DOUBLE) {
-            if (order.scalePriceAdjustValue != UNSET_DOUBLE 
-                || order.scalePriceAdjustInterval != UNSET_INTEGER 
-                || order.scaleProfitOffset != UNSET_DOUBLE 
-                || order.scaleAutoReset 
-                || order.scaleInitPosition != UNSET_INTEGER 
-                || order.scaleInitFillQty != UNSET_INTEGER 
+            if (order.scalePriceAdjustValue != UNSET_DOUBLE
+                || order.scalePriceAdjustInterval != UNSET_INTEGER
+                || order.scaleProfitOffset != UNSET_DOUBLE
+                || order.scaleAutoReset
+                || order.scaleInitPosition != UNSET_INTEGER
+                || order.scaleInitFillQty != UNSET_INTEGER
                 || order.scaleRandomPercent) {
                     m_pEWrapper->error(id, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
                         "  It does not support Scale order parameters: PriceAdjustValue, PriceAdjustInterval, " +
@@ -2072,7 +2072,7 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
         }
     }
 
-    if (m_serverVersion < MIN_SERVER_VER_SOFT_DOLLAR_TIER) 
+    if (m_serverVersion < MIN_SERVER_VER_SOFT_DOLLAR_TIER)
     {
         if (!order.softDollarTier.name().empty() || !order.softDollarTier.val().empty())
         {
@@ -2113,14 +2113,14 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
             return;
     }
 
-    if (m_serverVersion < MIN_SERVER_VER_ORDER_CONTAINER 
+    if (m_serverVersion < MIN_SERVER_VER_ORDER_CONTAINER
         && order.isOmsContainer) {
             m_pEWrapper->error(id, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
                 " It does not support oms container parameter", "");
             return;
     }
 
-    if (m_serverVersion < MIN_SERVER_VER_D_PEG_ORDERS 
+    if (m_serverVersion < MIN_SERVER_VER_D_PEG_ORDERS
         && order.discretionaryUpToLimitPrice) {
             m_pEWrapper->error(id, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
                 " It does not support D-Peg orders", "");
@@ -2309,7 +2309,7 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
 
                     ENCODE_FIELD( comboLeg->shortSaleSlot); // srv v35 and above
                     ENCODE_FIELD( comboLeg->designatedLocation); // srv v35 and above
-                    if (m_serverVersion >= MIN_SERVER_VER_SSHORTX_OLD) { 
+                    if (m_serverVersion >= MIN_SERVER_VER_SSHORTX_OLD) {
                         ENCODE_FIELD( comboLeg->exemptCode);
                     }
                 }
@@ -2329,7 +2329,7 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
                     ENCODE_FIELD_MAX( orderComboLeg->price);
                 }
             }
-        }	
+        }
 
         if( m_serverVersion >= MIN_SERVER_VER_SMART_COMBO_ROUTING_PARAMS && contract.secType == "BAG") {
             const TagValueList* const smartComboRoutingParams = order.smartComboRoutingParams.get();
@@ -2379,7 +2379,7 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
         // institutional short saleslot data (srv v18 and above)
         ENCODE_FIELD( order.shortSaleSlot);      // 0 for retail, 1 or 2 for institutions
         ENCODE_FIELD( order.designatedLocation); // populate only when shortSaleSlot = 2.
-        if (m_serverVersion >= MIN_SERVER_VER_SSHORTX_OLD) { 
+        if (m_serverVersion >= MIN_SERVER_VER_SSHORTX_OLD) {
             ENCODE_FIELD( order.exemptCode);
         }
 
@@ -2464,7 +2464,7 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
 
         ENCODE_FIELD_MAX( order.scalePriceIncrement);
 
-        if( m_serverVersion >= MIN_SERVER_VER_SCALE_ORDERS3 
+        if( m_serverVersion >= MIN_SERVER_VER_SCALE_ORDERS3
             && order.scalePriceIncrement > 0.0 && order.scalePriceIncrement != UNSET_DOUBLE) {
                 ENCODE_FIELD_MAX( order.scalePriceAdjustValue);
                 ENCODE_FIELD_MAX( order.scalePriceAdjustInterval);
@@ -2653,7 +2653,7 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
                 if (order.competeAgainstBestOffset == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID) {
                     sendMidOffsets = true;
                 }
-            } 
+            }
             else if (Utils::isPegMidOrder(order.orderType)) {
                 sendMidOffsets = true;
             }
@@ -2679,7 +2679,7 @@ void EClient::placeOrder( OrderId id, const Contract& contract, const Order& ord
         if (m_serverVersion >= MIN_SERVER_VER_INCLUDE_OVERNIGHT) {
             ENCODE_FIELD(order.includeOvernight);
         }
-        
+
         if (m_serverVersion >= MIN_SERVER_VER_CME_TAGGING_FIELDS) {
             ENCODE_FIELD(order.manualOrderIndicator);
         }
@@ -2756,7 +2756,7 @@ void EClient::cancelOrderProtoBuf(const protobuf::CancelOrderRequest& cancelOrde
 {
     GOOGLE_PROTOBUF_VERIFY_VERSION;
 
-    OrderId orderId = cancelOrderRequestProto.has_orderid() ? cancelOrderRequestProto.orderid() : NO_VALID_ID;
+    int orderId = cancelOrderRequestProto.has_orderid() ? cancelOrderRequestProto.orderid() : NO_VALID_ID;
 
     // not connected?
     if (!isConnected()) {
@@ -2780,7 +2780,7 @@ void EClient::cancelOrderProtoBuf(const protobuf::CancelOrderRequest& cancelOrde
     closeAndSend(msg.str());
 }
 
-void EClient::cancelOrder(OrderId id, const OrderCancel& orderCancel)
+void EClient::cancelOrder(int id, const OrderCancel& orderCancel)
 {
     if (useProtoBuf(CANCEL_ORDER)) {
         cancelOrderProtoBuf(EClientUtils::createCancelOrderRequestProto(id, orderCancel));
@@ -2828,7 +2828,7 @@ void EClient::cancelOrder(OrderId id, const OrderCancel& orderCancel)
             ENCODE_FIELD("");
             ENCODE_FIELD(UNSET_INTEGER);
         }
-        
+
         if (m_serverVersion >= MIN_SERVER_VER_CME_TAGGING_FIELDS) {
             ENCODE_FIELD(orderCancel.extOperator);
             ENCODE_FIELD(orderCancel.manualOrderIndicator);
@@ -2903,7 +2903,7 @@ void EClient::reqAccountUpdatesProtoBuf(const protobuf::AccountDataRequest& acco
     closeAndSend(msg.str());
 }
 
-void EClient::reqOpenOrdersProtoBuf(const protobuf::OpenOrdersRequest& openOrdersRequestProto) 
+void EClient::reqOpenOrdersProtoBuf(const protobuf::OpenOrdersRequest& openOrdersRequestProto)
 {
     GOOGLE_PROTOBUF_VERIFY_VERSION;
 
@@ -2948,7 +2948,7 @@ void EClient::reqOpenOrders()
     closeAndSend( msg.str());
 }
 
-void EClient::reqAutoOpenOrdersProtoBuf(const protobuf::AutoOpenOrdersRequest& autoOpenOrdersRequestProto) 
+void EClient::reqAutoOpenOrdersProtoBuf(const protobuf::AutoOpenOrdersRequest& autoOpenOrdersRequestProto)
 {
     GOOGLE_PROTOBUF_VERIFY_VERSION;
 
@@ -2994,7 +2994,7 @@ void EClient::reqAutoOpenOrders(bool bAutoBind)
     closeAndSend( msg.str());
 }
 
-void EClient::reqAllOpenOrdersProtoBuf(const protobuf::AllOpenOrdersRequest& allOpenOrdersRequestProto) 
+void EClient::reqAllOpenOrdersProtoBuf(const protobuf::AllOpenOrdersRequest& allOpenOrdersRequestProto)
 {
     GOOGLE_PROTOBUF_VERIFY_VERSION;
 
@@ -3499,12 +3499,12 @@ void EClient::replaceFAProtoBuf(const protobuf::FAReplace& faReplaceProto)
     closeAndSend(msg.str());
 }
 
-void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
+void EClient::exerciseOptions(int reqId, const Contract& contract,
                               int exerciseAction, int exerciseQuantity,
                               const std::string& account, int override, const std::string& manualOrderTime, const std::string& customerAccount, bool professionalCustomer)
 {
     if (useProtoBuf(EXERCISE_OPTIONS)) {
-        exerciseOptionsProtoBuf(EClientUtils::createExerciseOptionsRequestProto(tickerId, contract, exerciseAction, exerciseQuantity, account, override != 0, manualOrderTime, customerAccount, professionalCustomer));
+        exerciseOptionsProtoBuf(EClientUtils::createExerciseOptionsRequestProto(reqId, contract, exerciseAction, exerciseQuantity, account, override != 0, manualOrderTime, customerAccount, professionalCustomer));
         return;
     }
 
@@ -3516,26 +3516,26 @@ void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
 
     if (m_serverVersion < MIN_SERVER_VER_TRADING_CLASS) {
         if( !contract.tradingClass.empty() || (contract.conId > 0)) {
-            m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+            m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
                 "  It does not support conId, multiplier and tradingClass parameters in exerciseOptions.", "");
             return;
         }
     }
 
     if (m_serverVersion < MIN_SERVER_VER_MANUAL_ORDER_TIME_EXERCISE_OPTIONS && !manualOrderTime.empty()) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
             "  It does not support manual order time parameter in exerciseOptions.", "");
         return;
     }
 
     if (m_serverVersion < MIN_SERVER_VER_CUSTOMER_ACCOUNT && !customerAccount.empty()) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
             "  It does not support customer account parameter in exerciseOptions.", "");
         return;
     }
 
     if (m_serverVersion < MIN_SERVER_VER_PROFESSIONAL_CUSTOMER && professionalCustomer) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), UPDATE_TWS.code(), UPDATE_TWS.msg() +
             "  It does not support professional customer parameter in exerciseOptions.", "");
         return;
     }
@@ -3548,7 +3548,7 @@ void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
 
         ENCODE_MSG_ID( EXERCISE_OPTIONS);
         ENCODE_FIELD( VERSION);
-        ENCODE_FIELD( tickerId);
+        ENCODE_FIELD(reqId);
 
         // send contract fields
         if( m_serverVersion >= MIN_SERVER_VER_TRADING_CLASS) {
@@ -3581,7 +3581,7 @@ void EClient::exerciseOptions( TickerId tickerId, const Contract& contract,
         }
     }
     catch (EClientException& ex) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
         return;
     }
 
@@ -4787,7 +4787,7 @@ void EClient::reqSecDefOptParams(int reqId, const std::string& underlyingSymbol,
     try {
         ENCODE_MSG_ID(REQ_SEC_DEF_OPT_PARAMS);
         ENCODE_FIELD(reqId);
-        ENCODE_FIELD(underlyingSymbol); 
+        ENCODE_FIELD(underlyingSymbol);
         ENCODE_FIELD(futFopExchange);
         ENCODE_FIELD(underlyingSecType);
         ENCODE_FIELD(underlyingConId);
@@ -5045,7 +5045,7 @@ void EClient::reqMarketDepthExchangesProtoBuf(const protobuf::MarketDepthExchang
     closeAndSend(msg.str());
 }
 
-void EClient::reqSmartComponents(int reqId, std::string bboExchange) 
+void EClient::reqSmartComponents(int reqId, std::string bboExchange)
 {
     if (useProtoBuf(REQ_SMART_COMPONENTS)) {
         reqSmartComponentsProtoBuf(EClientUtils::createSmartComponentsRequestProto(reqId, bboExchange));
@@ -5294,10 +5294,10 @@ void EClient::reqHistoricalNewsProtoBuf(const protobuf::HistoricalNewsRequest& h
     closeAndSend(msg.str());
 }
 
-void EClient::reqHeadTimestamp(int tickerId, const Contract &contract, const std::string& whatToShow, int useRTH, int formatDate)
+void EClient::reqHeadTimestamp(int reqId, const Contract &contract, const std::string& whatToShow, int useRTH, int formatDate)
 {
     if (useProtoBuf(REQ_HEAD_TIMESTAMP)) {
-        reqHeadTimestampProtoBuf(EClientUtils::createHeadTimestampRequestProto(tickerId, contract, whatToShow, useRTH != 0, formatDate));
+        reqHeadTimestampProtoBuf(EClientUtils::createHeadTimestampRequestProto(reqId, contract, whatToShow, useRTH != 0, formatDate));
         return;
     }
 
@@ -5317,7 +5317,7 @@ void EClient::reqHeadTimestamp(int tickerId, const Contract &contract, const std
 
     try {
         ENCODE_MSG_ID(REQ_HEAD_TIMESTAMP);
-        ENCODE_FIELD(tickerId);
+        ENCODE_FIELD(reqId);
         ENCODE_FIELD(contract.conId);
         ENCODE_FIELD(contract.symbol);
         ENCODE_FIELD(contract.secType);
@@ -5332,11 +5332,11 @@ void EClient::reqHeadTimestamp(int tickerId, const Contract &contract, const std
         ENCODE_FIELD(contract.tradingClass);
         ENCODE_FIELD(contract.includeExpired);
         ENCODE_FIELD(useRTH);
-        ENCODE_FIELD(whatToShow);          
+        ENCODE_FIELD(whatToShow);
         ENCODE_FIELD(formatDate);
     }
     catch (EClientException& ex) {
-        m_pEWrapper->error(tickerId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
         return;
     }
 
@@ -5371,9 +5371,9 @@ void EClient::reqHeadTimestampProtoBuf(const protobuf::HeadTimestampRequest& hea
     closeAndSend(msg.str());
 }
 
-void EClient::cancelHeadTimestamp(int tickerId) {
+void EClient::cancelHeadTimestamp(int reqId) {
     if (useProtoBuf(CANCEL_HEAD_TIMESTAMP)) {
-        cancelHeadTimestampProtoBuf(EClientUtils::createCancelHeadTimestampProto(tickerId));
+        cancelHeadTimestampProtoBuf(EClientUtils::createCancelHeadTimestampProto(reqId));
         return;
     }
 
@@ -5392,7 +5392,7 @@ void EClient::cancelHeadTimestamp(int tickerId) {
     prepareBuffer(msg);
 
     ENCODE_MSG_ID(CANCEL_HEAD_TIMESTAMP);
-    ENCODE_FIELD(tickerId);
+    ENCODE_FIELD(reqId);
 
     closeAndSend(msg.str());
 }
@@ -5444,7 +5444,7 @@ void EClient::reqHistogramData(int reqId, const Contract &contract, bool useRTH,
         ENCODE_FIELD(reqId);
         ENCODE_CONTRACT(contract);
         ENCODE_FIELD(useRTH);
-        ENCODE_FIELD(timePeriod);          
+        ENCODE_FIELD(timePeriod);
     }
     catch (EClientException& ex) {
         m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
@@ -5503,7 +5503,7 @@ void EClient::cancelHistogramData(int reqId) {
     prepareBuffer(msg);
 
     ENCODE_MSG_ID(CANCEL_HISTOGRAM_DATA);
-    ENCODE_FIELD(reqId);      
+    ENCODE_FIELD(reqId);
 
     closeAndSend(msg.str());
 }
@@ -5584,7 +5584,7 @@ void EClient::reqMarketRuleProtoBuf(const protobuf::MarketRuleRequest& marketRul
     closeAndSend(msg.str());
 }
 
-void EClient::reqPnL(int reqId, const std::string& account, const std::string& modelCode) 
+void EClient::reqPnL(int reqId, const std::string& account, const std::string& modelCode)
 {
     if (useProtoBuf(REQ_PNL)) {
         reqPnLProtoBuf(EClientUtils::createPnLRequestProto(reqId, account, modelCode));
@@ -5647,7 +5647,7 @@ void EClient::reqPnLProtoBuf(const protobuf::PnLRequest& pnlRequestProto)
     }
 }
 
-void EClient::cancelPnL(int reqId) 
+void EClient::cancelPnL(int reqId)
 {
     if (useProtoBuf(CANCEL_PNL)) {
         cancelPnLProtoBuf(EClientUtils::createCancelPnLProto(reqId));
@@ -5696,7 +5696,7 @@ void EClient::cancelPnLProtoBuf(const protobuf::CancelPnL& cancelPnLProto)
     closeAndSend(msg.str());
 }
 
-void EClient::reqPnLSingle(int reqId, const std::string& account, const std::string& modelCode, int conId) 
+void EClient::reqPnLSingle(int reqId, const std::string& account, const std::string& modelCode, int conId)
 {
     if (useProtoBuf(REQ_PNL_SINGLE)) {
         reqPnLSingleProtoBuf(EClientUtils::createPnLSingleRequestProto(reqId, account, modelCode, conId));
@@ -5760,7 +5760,7 @@ void EClient::reqPnLSingleProtoBuf(const protobuf::PnLSingleRequest& pnlSingleRe
     }
 }
 
-void EClient::cancelPnLSingle(int reqId) 
+void EClient::cancelPnLSingle(int reqId)
 {
     if (useProtoBuf(CANCEL_PNL_SINGLE)) {
         cancelPnLSingleProtoBuf(EClientUtils::createCancelPnLSingleProto(reqId));
@@ -5933,7 +5933,7 @@ void EClient::reqTickByTickData(int reqId, const Contract &contract, const std::
         return;
     }
 
-    closeAndSend(msg.str());    
+    closeAndSend(msg.str());
 }
 
 void EClient::reqTickByTickDataProtoBuf(const protobuf::TickByTickRequest& tickByTickRequestProto)
@@ -5987,7 +5987,7 @@ void EClient::cancelTickByTickData(int reqId) {
     ENCODE_MSG_ID(CANCEL_TICK_BY_TICK_DATA);
     ENCODE_FIELD(reqId);
 
-    closeAndSend(msg.str());    
+    closeAndSend(msg.str());
 }
 
 void EClient::cancelTickByTickDataProtoBuf(const protobuf::CancelTickByTick& cancelTickByTickProto)
@@ -6012,7 +6012,7 @@ void EClient::cancelTickByTickDataProtoBuf(const protobuf::CancelTickByTick& can
     closeAndSend(msg.str());
 }
 
-void EClient::reqCompletedOrdersProtoBuf(const protobuf::CompletedOrdersRequest& completedOrdersRequestProto) 
+void EClient::reqCompletedOrdersProtoBuf(const protobuf::CompletedOrdersRequest& completedOrdersRequestProto)
 {
     GOOGLE_PROTOBUF_VERIFY_VERSION;
 
@@ -6032,7 +6032,7 @@ void EClient::reqCompletedOrdersProtoBuf(const protobuf::CompletedOrdersRequest&
     closeAndSend(msg.str());
 }
 
-void EClient::reqCompletedOrders(bool apiOnly) 
+void EClient::reqCompletedOrders(bool apiOnly)
 {
     if (useProtoBuf(REQ_COMPLETED_ORDERS)) {
         reqCompletedOrdersProtoBuf(EClientUtils::createCompletedOrdersRequestProto(apiOnly));
@@ -6057,7 +6057,7 @@ void EClient::reqCompletedOrders(bool apiOnly)
     ENCODE_MSG_ID(REQ_COMPLETED_ORDERS);
     ENCODE_FIELD(apiOnly);
 
-    closeAndSend(msg.str());    
+    closeAndSend(msg.str());
 }
 
 void EClient::reqWshMetaData(int reqId) {

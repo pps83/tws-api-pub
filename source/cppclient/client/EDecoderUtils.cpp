@@ -26,8 +26,7 @@ Contract EDecoderUtils::decodeContract(const protobuf::Contract& contractProto) 
     Contract::ComboLegListSPtr comboLegs = decodeComboLegs(contractProto);
     if (!comboLegs->empty()) contract.comboLegs = comboLegs;
 
-    DeltaNeutralContract* deltaNeutralContract = decodeDeltaNeutralContract(contractProto);
-    if (deltaNeutralContract != NULL) contract.deltaNeutralContract = deltaNeutralContract;
+    contract.deltaNeutralContract = decodeDeltaNeutralContract(contractProto);
 
     if (contractProto.has_lasttradedate()) contract.lastTradeDate = contractProto.lasttradedate();
     if (contractProto.has_primaryexch()) contract.primaryExchange = contractProto.primaryexch();
@@ -76,10 +75,10 @@ Order::OrderComboLegListSPtr EDecoderUtils::decodeOrderComboLegs(const protobuf:
     return orderComboLegs;
 }
 
-DeltaNeutralContract* EDecoderUtils::decodeDeltaNeutralContract(const protobuf::Contract& contractProto) {
-    DeltaNeutralContract* deltaNeutralContract = NULL;
+std::unique_ptr<DeltaNeutralContract> EDecoderUtils::decodeDeltaNeutralContract(const protobuf::Contract& contractProto) {
+    std::unique_ptr<DeltaNeutralContract> deltaNeutralContract;
     if (contractProto.has_deltaneutralcontract()) {
-        deltaNeutralContract = new DeltaNeutralContract();
+        deltaNeutralContract.reset(new DeltaNeutralContract());
         protobuf::DeltaNeutralContract deltaNeutralContractProto = contractProto.deltaneutralcontract();
         if (deltaNeutralContractProto.has_conid()) deltaNeutralContract->conId = deltaNeutralContractProto.conid();
         if (deltaNeutralContractProto.has_delta()) deltaNeutralContract->delta = deltaNeutralContractProto.delta();

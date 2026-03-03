@@ -4,18 +4,18 @@
 #include "StdAfx.h"
 #include "DefaultEWrapper.h"
 
-void DefaultEWrapper::tickPrice( TickerId tickerId, TickType field, double price, const TickAttrib& attribs) { }
-void DefaultEWrapper::tickSize( TickerId tickerId, TickType field, Decimal size) { }
-void DefaultEWrapper::tickOptionComputation( TickerId tickerId, TickType tickType, int tickAttrib, double impliedVol, double delta,
+void DefaultEWrapper::tickPrice(int reqId, TickType field, double price, const TickAttrib& attribs) { }
+void DefaultEWrapper::tickSize(int reqId, TickType field, Decimal size) { }
+void DefaultEWrapper::tickOptionComputation(int reqId, TickType tickType, int tickAttrib, double impliedVol, double delta,
 	   double optPrice, double pvDividend, double gamma, double vega, double theta, double undPrice) { }
-void DefaultEWrapper::tickGeneric(TickerId tickerId, TickType tickType, double value) { }
-void DefaultEWrapper::tickString(TickerId tickerId, TickType tickType, const std::string& value) { }
-void DefaultEWrapper::tickEFP(TickerId tickerId, TickType tickType, double basisPoints, const std::string& formattedBasisPoints,
+void DefaultEWrapper::tickGeneric(int reqId, TickType tickType, double value) { }
+void DefaultEWrapper::tickString(int reqId, TickType tickType, const std::string& value) { }
+void DefaultEWrapper::tickEFP(int reqId, TickType tickType, double basisPoints, const std::string& formattedBasisPoints,
 	   double totalDividends, int holdDays, const std::string& futureLastTradeDate, double dividendImpact, double dividendsToLastTradeDate) { }
-void DefaultEWrapper::orderStatus( OrderId orderId, const std::string& status, Decimal filled,
+void DefaultEWrapper::orderStatus(int orderId, const std::string& status, Decimal filled,
 	   Decimal remaining, double avgFillPrice, long long permId, int parentId,
 	   double lastFillPrice, int clientId, const std::string& whyHeld, double mktCapPrice) { }
-void DefaultEWrapper::openOrder( OrderId orderId, const Contract&, const Order&, const OrderState&) { }
+void DefaultEWrapper::openOrder(int orderId, const Contract&, const Order&, const OrderState&) { }
 void DefaultEWrapper::openOrderEnd() { }
 void DefaultEWrapper::winError( const std::string& str, int lastError) { }
 void DefaultEWrapper::connectionClosed() { }
@@ -26,34 +26,34 @@ void DefaultEWrapper::updatePortfolio( const Contract& contract, Decimal positio
       double unrealizedPNL, double realizedPNL, const std::string& accountName) { }
 void DefaultEWrapper::updateAccountTime(const std::string& timeStamp) { }
 void DefaultEWrapper::accountDownloadEnd(const std::string& accountName) { }
-void DefaultEWrapper::nextValidId( OrderId orderId) { }
+void DefaultEWrapper::nextValidId(int orderId) { }
 void DefaultEWrapper::contractDetails( int reqId, const ContractDetails& contractDetails) { }
 void DefaultEWrapper::bondContractDetails( int reqId, const ContractDetails& contractDetails) { }
 void DefaultEWrapper::contractDetailsEnd( int reqId) { }
 void DefaultEWrapper::execDetails( int reqId, const Contract& contract, const Execution& execution) { }
 void DefaultEWrapper::execDetailsEnd( int reqId) { }
 void DefaultEWrapper::error(int id, time_t errorTime, int errorCode, const std::string& errorString, const std::string& advancedOrderRejectJson) { }
-void DefaultEWrapper::updateMktDepth(TickerId id, int position, int operation, int side,
+void DefaultEWrapper::updateMktDepth(int reqId, int position, int operation, int side,
 	double price, Decimal size) { }
-void DefaultEWrapper::updateMktDepthL2(TickerId id, int position, const std::string& marketMaker, int operation,
+void DefaultEWrapper::updateMktDepthL2(int reqId, int position, const std::string& marketMaker, int operation,
       int side, double price, Decimal size, bool isSmartDepth) { }
 void DefaultEWrapper::updateNewsBulletin(int msgId, int msgType, const std::string& newsMessage, const std::string& originExch) { }
 void DefaultEWrapper::managedAccounts( const std::string& accountsList) { }
 void DefaultEWrapper::receiveFA(faDataType pFaDataType, const std::string& cxml) { }
-void DefaultEWrapper::historicalData(TickerId reqId, const Bar& bar) { }
+void DefaultEWrapper::historicalData(int reqId, const Bar& bar) { }
 void DefaultEWrapper::historicalDataEnd(int reqId, const std::string& startDateStr, const std::string& endDateStr) { }
 void DefaultEWrapper::scannerParameters(const std::string& xml) { }
 void DefaultEWrapper::scannerData(int reqId, int rank, const ContractDetails& contractDetails,
 	   const std::string& distance, const std::string& benchmark, const std::string& projection,
 	   const std::string& legsStr) { }
 void DefaultEWrapper::scannerDataEnd(int reqId) { }
-void DefaultEWrapper::realtimeBar(TickerId reqId, long time, double open, double high, double low, double close,
+void DefaultEWrapper::realtimeBar(int reqId, long time, double open, double high, double low, double close,
 	   Decimal volume, Decimal wap, int count) { }
 void DefaultEWrapper::currentTime(long time) { }
-void DefaultEWrapper::fundamentalData(TickerId reqId, const std::string& data) { }
+void DefaultEWrapper::fundamentalData(int reqId, const std::string& data) { }
 void DefaultEWrapper::deltaNeutralValidation(int reqId, const DeltaNeutralContract& deltaNeutralContract) { }
 void DefaultEWrapper::tickSnapshotEnd( int reqId) { }
-void DefaultEWrapper::marketDataType( TickerId reqId, int marketDataType) { }
+void DefaultEWrapper::marketDataType(int reqId, int marketDataType) { }
 void DefaultEWrapper::commissionAndFeesReport( const CommissionAndFeesReport& commissionAndFeesReport) { }
 void DefaultEWrapper::position( const std::string& account, const Contract& contract, Decimal position, double avgCost) { }
 void DefaultEWrapper::positionEnd() { }
@@ -77,16 +77,16 @@ void DefaultEWrapper::softDollarTiers(int reqId, const std::vector<SoftDollarTie
 void DefaultEWrapper::familyCodes(const std::vector<FamilyCode> &familyCodes) { }
 void DefaultEWrapper::symbolSamples(int reqId, const std::vector<ContractDescription> &contractDescriptions) { }
 void DefaultEWrapper::mktDepthExchanges(const std::vector<DepthMktDataDescription> &depthMktDataDescriptions) { }
-void DefaultEWrapper::tickNews(int tickerId, time_t timeStamp, const std::string& providerCode, const std::string& articleId, const std::string& headline, const std::string& extraData) { }
+void DefaultEWrapper::tickNews(int reqId, time_t timeStamp, const std::string& providerCode, const std::string& articleId, const std::string& headline, const std::string& extraData) { }
 void DefaultEWrapper::smartComponents(int reqId, const SmartComponentsMap& theMap) { }
-void DefaultEWrapper::tickReqParams(int tickerId, double minTick, const std::string& bboExchange, int snapshotPermissions) { }
+void DefaultEWrapper::tickReqParams(int reqId, double minTick, const std::string& bboExchange, int snapshotPermissions) { }
 void DefaultEWrapper::newsProviders(const std::vector<NewsProvider> &newsProviders) { }
 void DefaultEWrapper::newsArticle(int requestId, int articleType, const std::string& articleText) { }
 void DefaultEWrapper::historicalNews(int requestId, const std::string& time, const std::string& providerCode, const std::string& articleId, const std::string& headline) { }
 void DefaultEWrapper::historicalNewsEnd(int requestId, bool hasMore) { }
 void DefaultEWrapper::headTimestamp(int reqId, const std::string& headTimestamp) { }
 void DefaultEWrapper::histogramData(int reqId, const HistogramDataVector& data) { }
-void DefaultEWrapper::historicalDataUpdate(TickerId reqId, const Bar& bar) { }
+void DefaultEWrapper::historicalDataUpdate(int reqId, const Bar& bar) { }
 void DefaultEWrapper::rerouteMktDataReq(int reqId, int conid, const std::string& exchange) { }
 void DefaultEWrapper::rerouteMktDepthReq(int reqId, int conid, const std::string& exchange) { }
 void DefaultEWrapper::marketRule(int marketRuleId, const std::vector<PriceIncrement> &priceIncrements) { }
