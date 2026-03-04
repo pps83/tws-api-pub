@@ -39,9 +39,9 @@ protobuf::ExecutionRequest EClientUtils::createExecutionRequestProto(int reqId, 
 protobuf::PlaceOrderRequest EClientUtils::createPlaceOrderRequestProto(int orderId, const Contract& contract, const Order& order) {
     protobuf::PlaceOrderRequest placeOrderRequestProto;
     if (Utils::isValidValue(orderId)) placeOrderRequestProto.set_orderid(orderId);
-    placeOrderRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
-    placeOrderRequestProto.mutable_order()->CopyFrom(createOrderProto(order));
-    placeOrderRequestProto.mutable_attachedorders()->CopyFrom(createAttachedOrdersProto(order));
+    *placeOrderRequestProto.mutable_contract() = createContractProto(contract, order);
+    *placeOrderRequestProto.mutable_order() = createOrderProto(order);
+    *placeOrderRequestProto.mutable_attachedorders() = createAttachedOrdersProto(order);
     return placeOrderRequestProto;
 }
 
@@ -175,8 +175,8 @@ protobuf::Order EClientUtils::createOrderProto(const Order& order) {
 
     std::list<protobuf::OrderCondition> orderConditionList = createConditionsProto(order);
     if (!orderConditionList.empty()) {
-        for (protobuf::OrderCondition orderConditionProto : orderConditionList) {
-            orderProto.add_conditions()->CopyFrom(orderConditionProto);
+        for (protobuf::OrderCondition& orderConditionProto : orderConditionList) {
+            *orderProto.add_conditions() = std::move(orderConditionProto);
         }
     }
     if (order.conditionsCancelOrder) orderProto.set_conditionscancelorder(order.conditionsCancelOrder);
@@ -185,7 +185,7 @@ protobuf::Order EClientUtils::createOrderProto(const Order& order) {
     if (!Utils::stringIsEmpty(order.modelCode)) orderProto.set_modelcode(order.modelCode);
     if (!Utils::stringIsEmpty(order.extOperator)) orderProto.set_extoperator(order.extOperator);
 
-    orderProto.mutable_softdollartier()->CopyFrom(createSoftDollarTierProto(order));
+    *orderProto.mutable_softdollartier() = createSoftDollarTierProto(order);
 
     if (Utils::isValidValue(order.cashQty)) orderProto.set_cashqty(order.cashQty);
     if (!Utils::stringIsEmpty(order.mifid2DecisionMaker)) orderProto.set_mifid2decisionmaker(order.mifid2DecisionMaker);
@@ -406,8 +406,8 @@ protobuf::Contract EClientUtils::createContractProto(const Contract& contract, c
 
     std::list<protobuf::ComboLeg> comboLegProtoList = createComboLegProtoList(contract, order);
     if (!comboLegProtoList.empty()) {
-        for (protobuf::ComboLeg comboLegProto : comboLegProtoList) {
-            contractProto.add_combolegs()->CopyFrom(comboLegProto);
+        for (protobuf::ComboLeg& comboLegProto : comboLegProtoList) {
+            *contractProto.add_combolegs() = std::move(comboLegProto);
         }
     }
 
@@ -473,13 +473,13 @@ protobuf::ComboLeg EClientUtils::createComboLegProto(const ComboLeg& comboLeg, d
 protobuf::CancelOrderRequest EClientUtils::createCancelOrderRequestProto(int orderId, const OrderCancel& orderCancel) {
     protobuf::CancelOrderRequest cancelOrderRequestProto;
     if (Utils::isValidValue(orderId)) cancelOrderRequestProto.set_orderid(orderId);
-    cancelOrderRequestProto.mutable_ordercancel()->CopyFrom(createOrderCancelProto(orderCancel));
+    *cancelOrderRequestProto.mutable_ordercancel() = createOrderCancelProto(orderCancel);
     return cancelOrderRequestProto;
 }
 
 protobuf::GlobalCancelRequest EClientUtils::createGlobalCancelRequestProto(const OrderCancel& orderCancel) {
     protobuf::GlobalCancelRequest globalCancelRequestProto;
-    globalCancelRequestProto.mutable_ordercancel()->CopyFrom(createOrderCancelProto(orderCancel));
+    *globalCancelRequestProto.mutable_ordercancel() = createOrderCancelProto(orderCancel);
     return globalCancelRequestProto;
 }
 
@@ -517,7 +517,7 @@ protobuf::ContractDataRequest EClientUtils::createContractDataRequestProto(int r
     protobuf::ContractDataRequest contractDataRequestProto;
     if (Utils::isValidValue(reqId)) contractDataRequestProto.set_reqid(reqId);
     Order order;
-    contractDataRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    *contractDataRequestProto.mutable_contract() = createContractProto(contract, order);
     return contractDataRequestProto;
 }
 
@@ -525,7 +525,7 @@ protobuf::MarketDataRequest EClientUtils::createMarketDataRequestProto(int reqId
     protobuf::MarketDataRequest marketDataRequestProto;
     if (Utils::isValidValue(reqId)) marketDataRequestProto.set_reqid(reqId);
     Order order;
-    marketDataRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    *marketDataRequestProto.mutable_contract() = createContractProto(contract, order);
     if (!Utils::stringIsEmpty(genericTickList)) marketDataRequestProto.set_genericticklist(genericTickList);
     if (snapshot) marketDataRequestProto.set_snapshot(snapshot);
     if (regulatorySnapshot) marketDataRequestProto.set_regulatorysnapshot(regulatorySnapshot);
@@ -541,7 +541,7 @@ protobuf::MarketDepthRequest EClientUtils::createMarketDepthRequestProto(int req
     protobuf::MarketDepthRequest marketDepthRequestProto;
     if (Utils::isValidValue(reqId)) marketDepthRequestProto.set_reqid(reqId);
     Order order;
-    marketDepthRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    *marketDepthRequestProto.mutable_contract() = createContractProto(contract, order);
     if (Utils::isValidValue(numRows)) marketDepthRequestProto.set_numrows(numRows);
     if (isSmartDepth) marketDepthRequestProto.set_issmartdepth(isSmartDepth);
 
@@ -642,7 +642,7 @@ protobuf::HistoricalDataRequest EClientUtils::createHistoricalDataRequestProto(i
     protobuf::HistoricalDataRequest historicalDataRequestProto;
     if (Utils::isValidValue(reqId)) historicalDataRequestProto.set_reqid(reqId);
     Order order;
-    historicalDataRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    *historicalDataRequestProto.mutable_contract() = createContractProto(contract, order);
     if (!Utils::stringIsEmpty(endDateTime)) historicalDataRequestProto.set_enddatetime(endDateTime);
     if (!Utils::stringIsEmpty(duration)) historicalDataRequestProto.set_duration(duration);
     if (!Utils::stringIsEmpty(barSizeSetting)) historicalDataRequestProto.set_barsizesetting(barSizeSetting);
@@ -665,7 +665,7 @@ protobuf::RealTimeBarsRequest EClientUtils::createRealTimeBarsRequestProto(int r
     protobuf::RealTimeBarsRequest realTimeBarsRequestProto;
     if (Utils::isValidValue(reqId)) realTimeBarsRequestProto.set_reqid(reqId);
     Order order;
-    realTimeBarsRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    *realTimeBarsRequestProto.mutable_contract() = createContractProto(contract, order);
     if (Utils::isValidValue(barSize)) realTimeBarsRequestProto.set_barsize(barSize);
     if (!Utils::stringIsEmpty(whatToShow)) realTimeBarsRequestProto.set_whattoshow(whatToShow);
     if (useRTH) realTimeBarsRequestProto.set_userth(useRTH);
@@ -682,7 +682,7 @@ protobuf::HeadTimestampRequest EClientUtils::createHeadTimestampRequestProto(int
     protobuf::HeadTimestampRequest headTimestampRequestProto;
     if (Utils::isValidValue(reqId)) headTimestampRequestProto.set_reqid(reqId);
     Order order;
-    headTimestampRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    *headTimestampRequestProto.mutable_contract() = createContractProto(contract, order);
     if (!Utils::stringIsEmpty(whatToShow)) headTimestampRequestProto.set_whattoshow(whatToShow);
     if (useRTH) headTimestampRequestProto.set_userth(useRTH);
     if (Utils::isValidValue(formatDate)) headTimestampRequestProto.set_formatdate(formatDate);
@@ -693,7 +693,7 @@ protobuf::HistogramDataRequest EClientUtils::createHistogramDataRequestProto(int
     protobuf::HistogramDataRequest histogramDataRequestProto;
     if (Utils::isValidValue(reqId)) histogramDataRequestProto.set_reqid(reqId);
     Order order;
-    histogramDataRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    *histogramDataRequestProto.mutable_contract() = createContractProto(contract, order);
 
     if (useRTH) histogramDataRequestProto.set_userth(useRTH);
     if (!Utils::stringIsEmpty(timePeriod)) histogramDataRequestProto.set_timeperiod(timePeriod);
@@ -707,7 +707,7 @@ protobuf::HistoricalTicksRequest EClientUtils::createHistoricalTicksRequestProto
     protobuf::HistoricalTicksRequest historicalTicksRequestProto;
     if (Utils::isValidValue(reqId)) historicalTicksRequestProto.set_reqid(reqId);
     Order order;
-    historicalTicksRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    *historicalTicksRequestProto.mutable_contract() = createContractProto(contract, order);
     if (!Utils::stringIsEmpty(startDateTime)) historicalTicksRequestProto.set_startdatetime(startDateTime);
     if (!Utils::stringIsEmpty(endDateTime)) historicalTicksRequestProto.set_enddatetime(endDateTime);
     if (Utils::isValidValue(numberOfTicks)) historicalTicksRequestProto.set_numberofticks(numberOfTicks);
@@ -727,7 +727,7 @@ protobuf::TickByTickRequest EClientUtils::createTickByTickRequestProto(int reqId
     protobuf::TickByTickRequest tickByTickRequestProto;
     if (Utils::isValidValue(reqId)) tickByTickRequestProto.set_reqid(reqId);
     Order order;
-    tickByTickRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    *tickByTickRequestProto.mutable_contract() = createContractProto(contract, order);
     if (!Utils::stringIsEmpty(tickType)) tickByTickRequestProto.set_ticktype(tickType);
     if (Utils::isValidValue(numberOfTicks)) tickByTickRequestProto.set_numberofticks(numberOfTicks);
     if (ignoreSize) tickByTickRequestProto.set_ignoresize(ignoreSize);
@@ -852,7 +852,7 @@ protobuf::ScannerSubscriptionRequest EClientUtils::createScannerSubscriptionRequ
         const TagValueListSPtr& scannerSubscriptionOptionsList, const TagValueListSPtr& scannerSubscriptionFilterOptionsList) {
     protobuf::ScannerSubscriptionRequest scannerSubscriptionRequestProto;
     if (Utils::isValidValue(reqId)) scannerSubscriptionRequestProto.set_reqid(reqId);
-    scannerSubscriptionRequestProto.mutable_scannersubscription()->CopyFrom(createScannerSubscriptionProto(subscription, scannerSubscriptionOptionsList, scannerSubscriptionFilterOptionsList));
+    *scannerSubscriptionRequestProto.mutable_scannersubscription() = createScannerSubscriptionProto(subscription, scannerSubscriptionOptionsList, scannerSubscriptionFilterOptionsList);
     return scannerSubscriptionRequestProto;
 }
 
@@ -895,7 +895,7 @@ protobuf::FundamentalsDataRequest EClientUtils::createFundamentalsDataRequestPro
     protobuf::FundamentalsDataRequest fundamentalsDataRequestProto;
     if (Utils::isValidValue(reqId)) fundamentalsDataRequestProto.set_reqid(reqId);
     Order order;
-    fundamentalsDataRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    *fundamentalsDataRequestProto.mutable_contract() = createContractProto(contract, order);
     if (!Utils::stringIsEmpty(reportType)) fundamentalsDataRequestProto.set_reporttype(reportType);
 
     std::map<std::string, std::string> fundamentalsDataOptionsMap = createStringStringMap(fundamentalsDataOptionsList);
@@ -964,7 +964,7 @@ protobuf::ExerciseOptionsRequest EClientUtils::createExerciseOptionsRequestProto
     protobuf::ExerciseOptionsRequest exerciseOptionsRequestProto;
     if (Utils::isValidValue(orderId)) exerciseOptionsRequestProto.set_orderid(orderId);
     Order order;
-    exerciseOptionsRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    *exerciseOptionsRequestProto.mutable_contract() = createContractProto(contract, order);
     if (Utils::isValidValue(exerciseAction)) exerciseOptionsRequestProto.set_exerciseaction(exerciseAction);
     if (Utils::isValidValue(exerciseQuantity)) exerciseOptionsRequestProto.set_exercisequantity(exerciseQuantity);
     if (!Utils::stringIsEmpty(account)) exerciseOptionsRequestProto.set_account(account);
@@ -979,7 +979,7 @@ protobuf::CalculateImpliedVolatilityRequest EClientUtils::createCalculateImplied
     protobuf::CalculateImpliedVolatilityRequest calculateImpliedVolatilityRequestProto;
     if (Utils::isValidValue(reqId)) calculateImpliedVolatilityRequestProto.set_reqid(reqId);
     Order order;
-    calculateImpliedVolatilityRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    *calculateImpliedVolatilityRequestProto.mutable_contract() = createContractProto(contract, order);
     if (Utils::isValidValue(optionPrice)) calculateImpliedVolatilityRequestProto.set_optionprice(optionPrice);
     if (Utils::isValidValue(underPrice)) calculateImpliedVolatilityRequestProto.set_underprice(underPrice);
     std::map<std::string, std::string> implVolOptionsMap = createStringStringMap(impliedVolatilityOptionsList);
@@ -999,7 +999,7 @@ protobuf::CalculateOptionPriceRequest EClientUtils::createCalculateOptionPriceRe
     protobuf::CalculateOptionPriceRequest calculateOptionPriceRequestProto;
     if (Utils::isValidValue(reqId)) calculateOptionPriceRequestProto.set_reqid(reqId);
     Order order;
-    calculateOptionPriceRequestProto.mutable_contract()->CopyFrom(createContractProto(contract, order));
+    *calculateOptionPriceRequestProto.mutable_contract() = createContractProto(contract, order);
     if (Utils::isValidValue(volatility)) calculateOptionPriceRequestProto.set_volatility(volatility);
     if (Utils::isValidValue(underPrice)) calculateOptionPriceRequestProto.set_underprice(underPrice);
     std::map<std::string, std::string> optPrcOptionsMap = createStringStringMap(optionPriceOptionsList);

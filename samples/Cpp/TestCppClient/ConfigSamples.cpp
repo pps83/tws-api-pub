@@ -41,9 +41,9 @@ protobuf::UpdateConfigRequest ConfigSamples::UpdateConfigApiSettings(int reqId)
     apiSettingsConfigProto.set_autoreportnettingeventcontracttrades(true);
     apiSettingsConfigProto.set_optionexerciserequesttype("final");
     apiSettingsConfigProto.add_trustedips()->append("127.0.0.1");
-    apiConfigProto.mutable_settings()->CopyFrom(apiSettingsConfigProto);
+    *apiConfigProto.mutable_settings() = std::move(apiSettingsConfigProto);
     updateConfigRequestProto.set_reqid(reqId);
-    updateConfigRequestProto.mutable_api()->CopyFrom(apiConfigProto);
+    *updateConfigRequestProto.mutable_api() = std::move(apiConfigProto);
 
     return updateConfigRequestProto;
     //! [UpdateApiSettingsConfig]
@@ -57,9 +57,9 @@ protobuf::UpdateConfigRequest ConfigSamples::UpdateOrdersConfig(int reqId)
     protobuf::OrdersSmartRoutingConfig ordersSmartRoutingConfigProto;
     ordersSmartRoutingConfigProto.set_seekpriceimprovement(true);
     ordersSmartRoutingConfigProto.set_donotroutetodarkpools(true);
-    ordersConfigProto.mutable_smartrouting()->CopyFrom(ordersSmartRoutingConfigProto);
+    *ordersConfigProto.mutable_smartrouting() = std::move(ordersSmartRoutingConfigProto);
     updateConfigRequestProto.set_reqid(reqId);
-    updateConfigRequestProto.mutable_orders()->CopyFrom(ordersConfigProto);
+    *updateConfigRequestProto.mutable_orders() = std::move(ordersConfigProto);
     return updateConfigRequestProto;
     //! [UpdateOrderConfig]
 }
@@ -72,10 +72,10 @@ protobuf::UpdateConfigRequest ConfigSamples::UpdateMessageConfigConfirmMandatory
     messageConfigProto.set_id(131);
     messageConfigProto.set_enabled(false);
     updateConfigRequestProto.set_reqid(reqId);
-    updateConfigRequestProto.add_messages()->CopyFrom(messageConfigProto);
+    *updateConfigRequestProto.add_messages() = std::move(messageConfigProto);
     protobuf::UpdateConfigWarning updateConfigWarningProto;
     updateConfigWarningProto.set_messageid(131);
-    updateConfigRequestProto.add_acceptedwarnings()->CopyFrom(updateConfigWarningProto);
+    *updateConfigRequestProto.add_acceptedwarnings() = std::move(updateConfigWarningProto);
     return updateConfigRequestProto;
     //! [UpdateMessageConfigConfirmMandatoryCapPriceAccepted]
 }
