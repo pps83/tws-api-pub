@@ -1051,7 +1051,7 @@ Namespace Samples
         Public Shared Function PercentageChangeCondition(pctChange As Double, conId As Integer, exchange As String, isMore As Boolean, isConjunction As Boolean) As PercentChangeCondition
 
             '! [percentage_condition]
-            Dim pctChangeCondition As PercentChangeCondition = OrderCondition.Create(OrderConditionType.PercentCange) 'cast (PercentChangeCondition)
+            Dim pctChangeCondition As PercentChangeCondition = OrderCondition.Create(OrderConditionType.PercentChange) 'cast (PercentChangeCondition)
             'If there Is a price percent change measured against last close price above Or below...
             pctChangeCondition.IsMore = isMore
             'this amount...

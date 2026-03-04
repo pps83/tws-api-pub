@@ -1014,7 +1014,7 @@ namespace Samples
         public static PercentChangeCondition PercentageChangeCondition(double pctChange, int conId, string exchange, bool isMore, bool isConjunction)
         {
             //! [percentage_condition]
-            PercentChangeCondition pctChangeCondition = (PercentChangeCondition)OrderCondition.Create(OrderConditionType.PercentCange);
+            PercentChangeCondition pctChangeCondition = (PercentChangeCondition)OrderCondition.Create(OrderConditionType.PercentChange);
             //If there is a price percent change measured against last close price above or below...
             pctChangeCondition.IsMore = isMore;
             //this amount...

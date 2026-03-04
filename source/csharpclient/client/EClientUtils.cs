@@ -250,7 +250,7 @@ namespace IBApi
                             case OrderConditionType.Volume:
                                 orderConditionProto = createVolumeConditionProto(condition);
                                 break;
-                            case OrderConditionType.PercentCange:
+                            case OrderConditionType.PercentChange:
                                 orderConditionProto = createPercentChangeConditionProto(condition);
                                 break;
                         }

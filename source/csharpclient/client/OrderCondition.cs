@@ -14,7 +14,7 @@ namespace IBApi
         Margin = 4,
         Execution = 5,
         Volume = 6,
-        PercentCange = 7
+        PercentChange = 7,
     }
 
     [System.Runtime.InteropServices.ComVisible(true)]
@@ -37,7 +37,7 @@ namespace IBApi
                     rval = new MarginCondition();
                     break;
 
-                case OrderConditionType.PercentCange:
+                case OrderConditionType.PercentChange:
                     rval = new PercentChangeCondition();
                     break;
 
