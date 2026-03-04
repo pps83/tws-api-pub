@@ -208,7 +208,9 @@ Module MainModule
         '*************
         '** Config ***
         '*************
-        configOperations(client)
+        'configOperations(client)
+
+        orderParentChildOperations(client, nextValidId)
 
         Thread.Sleep(15000)
         Console.WriteLine("Done")
@@ -1286,6 +1288,16 @@ Module MainModule
         '! [update_config_request_order_id_reset]
 
         Thread.Sleep(1000)
+    End Sub
+
+    Private Sub orderParentChildOperations(client As EClientSocket, nextOrderId As Integer)
+        '! [beta_hedge_order]
+        Dim parentOrderId As Integer = increment(nextOrderId)
+        Dim childOrderId As Integer = increment(nextOrderId)
+        client.placeOrderProtoBuf(OrderSamplesProto.CreatePlaceOrderRequest(parentOrderId, ContractSamplesProto.IBMStockAtSmart(), OrderSamplesProto.LimitOrder("BUY", Util.StringToDecimal("100"), 40, False)))
+        Thread.Sleep(1000)
+        client.placeOrderProtoBuf(OrderSamplesProto.CreatePlaceOrderRequest(childOrderId, ContractSamplesProto.MSFTStockAtSmart(), OrderSamplesProto.BetaHedgeOrder(parentOrderId, "SELL", "0.05", 75, True)))
+        '! [beta_hedge_order]
     End Sub
 
 End Module

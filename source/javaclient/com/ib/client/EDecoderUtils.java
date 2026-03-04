@@ -321,6 +321,7 @@ public class EDecoderUtils {
         if (orderProto.hasScaleRandomPercent()) order.scaleRandomPercent(orderProto.getScaleRandomPercent());
         if (orderProto.hasHedgeType()) order.hedgeType(orderProto.getHedgeType());
         if (orderProto.hasHedgeType() && orderProto.hasHedgeParam() && !Util.StringIsEmpty(orderProto.getHedgeType())) order.hedgeParam(orderProto.getHedgeParam());
+        if (orderProto.hasHedgeType() && orderProto.hasHedgeMaxSize()) order.hedgeMaxSize(orderProto.getHedgeMaxSize());
         if (orderProto.hasOptOutSmartRouting()) order.optOutSmartRouting(orderProto.getOptOutSmartRouting());
         if (orderProto.hasClearingAccount()) order.clearingAccount(orderProto.getClearingAccount());
         if (orderProto.hasClearingIntent()) order.clearingIntent(orderProto.getClearingIntent());

@@ -1690,6 +1690,7 @@ class SampleFrame extends JFrame implements EWrapper {
         destOrder.scaleTable(srcOrder.scaleTable());
         destOrder.hedgeType(srcOrder.getHedgeType());
         destOrder.hedgeParam(srcOrder.hedgeParam());
+        destOrder.hedgeMaxSize(srcOrder.hedgeMaxSize());
         destOrder.account(srcOrder.account());
         destOrder.modelCode(srcOrder.modelCode());
         destOrder.settlingFirm(srcOrder.settlingFirm());

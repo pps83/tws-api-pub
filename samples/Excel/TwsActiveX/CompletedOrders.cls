@@ -93,6 +93,7 @@ Private Enum ExtendedCompletedOrderAttributesColumns
     Col_CLEARINT
     Col_HEDGETYPE
     Col_HEDGEPARAM
+    Col_HEDGEMAXSIZE
     Col_DONTUSEAUTOPRICEFORHEDGE
     Col_ALGOSTRATEGY
     Col_ALGOPARAMS
@@ -265,6 +266,7 @@ Sub UpdateCompletedOrder(contract As TWSLib.IContract, order As TWSLib.IOrder, o
         ExtendedCompletedOrderAttributesTable(rowId, Col_CLEARINT).value = .clearingIntent
         ExtendedCompletedOrderAttributesTable(rowId, Col_HEDGETYPE).value = .hedgeType
         ExtendedCompletedOrderAttributesTable(rowId, Col_HEDGEPARAM).value = .hedgeParam
+        ExtendedCompletedOrderAttributesTable(rowId, Col_HEDGEMAXSIZE).value = .hedgeMaxSize
         ExtendedCompletedOrderAttributesTable(rowId, Col_DONTUSEAUTOPRICEFORHEDGE).value = .dontUseAutoPriceForHedge
         ExtendedCompletedOrderAttributesTable(rowId, Col_ALGOSTRATEGY).value = .algoStrategy
         ExtendedCompletedOrderAttributesTable(rowId, Col_NOTHELD).value = .notHeld

@@ -358,63 +358,14 @@ Namespace Samples
         End Sub
         '! [nextvalidid]
 
-        '! [openorder]
         Public Sub openOrder(orderId As Integer, contract As IBApi.Contract, order As IBApi.Order, orderState As IBApi.OrderState) Implements IBApi.EWrapper.openOrder
-            Console.WriteLine("OpenOrder. PermID: " & Util.LongMaxString(order.PermId) & ", ClientId: " & Util.IntMaxString(order.ClientId) & ", OrderId: " & Util.IntMaxString(orderId) &
-                              ", Account: " & order.Account & ", Symbol: " & contract.Symbol & ", SecType: " & contract.SecType & ", Strike: " & contract.Strike & " , Exchange: " & contract.Exchange & ", Action: " & order.Action &
-                              ", OrderType: " & order.OrderType & ", TotalQty: " & Util.DecimalMaxString(order.TotalQuantity) & ", CashQty: " & Util.DoubleMaxString(order.CashQty) & ", LmtPrice: " &
-                              Util.DoubleMaxString(order.LmtPrice) & ", AuxPrice: " & Util.DoubleMaxString(order.AuxPrice) & ", Status: " & orderState.Status &
-                              ", MinTradeQty: " & Util.IntMaxString(order.MinTradeQty) & ", MinCompeteSize: " & Util.IntMaxString(order.MinCompeteSize) &
-                              ", CompeteAgainstBestOffset: " & If(order.CompeteAgainstBestOffset = Order.COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID, "UpToMid", Util.DoubleMaxString(order.CompeteAgainstBestOffset)) &
-                              ", MidOffsetAtWhole: " & Util.DoubleMaxString(order.MidOffsetAtWhole) & ", MidOffsetAtHalf: " & Util.DoubleMaxString(order.MidOffsetAtHalf) &
-                              ", FAGroup: " & order.FaGroup & ", FAMethod: " & order.FaMethod & ", CustAcct: " & order.CustomerAccount & ", ProfCust: " & order.ProfessionalCustomer &
-                              ", BondAccruedInterest: " & order.BondAccruedInterest & ", IncludeOvernight: " & order.IncludeOvernight & ", ExtOperator: " & order.ExtOperator &
-                              ", ManualOrderIndicator: " & Util.IntMaxString(order.ManualOrderIndicator) & ", Submitter: " & order.Submitter & ", ImbalanceOnly: " & order.ImbalanceOnly &
-                              ", PostOnly: " & order.PostOnly & ", AllowPreOpen: " & order.AllowPreOpen & ", IgnoreOpenAuction: " & order.IgnoreOpenAuction &
-                              ", Deactivate: " & order.Deactivate & ", ActiveStartTime: " & order.ActiveStartTime & ", ActiveStopTime: " & order.ActiveStopTime &
-                              ", SeekPriceImprovement: " & order.SeekPriceImprovement & ", RouteMarketableToBbo: " & order.RouteMarketableToBbo)
-
-            If order.WhatIf Then
-                Console.WriteLine("WhatIf. WhatIfType: " & order.WhatIfType & ", InitMarginBefore: " & orderState.InitMarginBefore & ", MaintMarginBefore: " & orderState.MaintMarginBefore & ", EquityWithLoanBefore: " & orderState.EquityWithLoanBefore &
-                    ", InitMarginChange: " & orderState.InitMarginChange & ", MaintMarginChange: " + orderState.MaintMarginChange & ", EquityWithLoanChange: " & orderState.EquityWithLoanChange &
-                    ", InitMarginAfter: " & orderState.InitMarginAfter & ", MaintMarginAfter: " & orderState.MaintMarginAfter & ", EquityWithLoanAfter: " & orderState.EquityWithLoanAfter &
-                    ", CommissionAndFees: " & Util.DoubleMaxString(orderState.CommissionAndFees) & ", MinCommissionAndFees: " & Util.DoubleMaxString(orderState.MinCommissionAndFees) & ", MaxCommissionAndFees: " & Util.DoubleMaxString(orderState.MaxCommissionAndFees) &
-                    ", CommissionAndFeesCurrency: " & orderState.CommissionAndFeesCurrency & ", MarginCurrency: " & orderState.MarginCurrency &
-                    ", InitMarginBeforeOutsideRTH: " & Util.DoubleMaxString(orderState.InitMarginBeforeOutsideRTH) & ", MaintMarginBeforeOutsideRTH: " & Util.DoubleMaxString(orderState.MaintMarginBeforeOutsideRTH) & ", EquityWithLoanBeforeOutsideRTH: " & Util.DoubleMaxString(orderState.EquityWithLoanBeforeOutsideRTH) &
-                    ", InitMarginChangeOutsideRTH: " & Util.DoubleMaxString(orderState.InitMarginChangeOutsideRTH) & ", MaintMarginChangeOutsideRTH: " & Util.DoubleMaxString(orderState.MaintMarginChangeOutsideRTH) & ", EquityWithLoanChangeOutsideRTH: " & Util.DoubleMaxString(orderState.EquityWithLoanChangeOutsideRTH) &
-                    ", InitMarginAfterOutsideRTH: " & Util.DoubleMaxString(orderState.InitMarginAfterOutsideRTH) & ", MaintMarginAfterOutsideRTH: " & Util.DoubleMaxString(orderState.MaintMarginAfterOutsideRTH) & ", EquityWithLoanAfterOutsideRTH: " & Util.DoubleMaxString(orderState.EquityWithLoanAfterOutsideRTH) &
-                    ", SuggestedSize: " & Util.DecimalMaxString(orderState.SuggestedSize) & ", RejectReason: " & orderState.RejectReason & ", WarningText: " & orderState.WarningText)
-                printOrderAllocationsList(orderState.OrderAllocations)
-            End If
-        End Sub
-        '! [openorder]
-
-        Public Sub printOrderAllocationsList(orderAllocationList As List(Of IBApi.OrderAllocation))
-            If Not orderAllocationList Is Nothing And orderAllocationList.Count > 0 Then
-                Console.Write(vbTab & "OrderAllocationList: {")
-                For Each orderAllocation In orderAllocationList
-                    Console.Write("Account: " & orderAllocation.Account & ", Position: " & Util.DecimalMaxString(orderAllocation.Position) &
-                        ", PositionDesired: " & Util.DecimalMaxString(orderAllocation.PositionDesired) & ", PositionAfter: " & Util.DecimalMaxString(orderAllocation.PositionAfter) &
-                        ", DesiredAllocQty: " & Util.DecimalMaxString(orderAllocation.DesiredAllocQty) & ", AllowedAllocQty: " & Util.DecimalMaxString(orderAllocation.AllowedAllocQty) &
-                        ", IsMonetary: " & orderAllocation.IsMonetary & "; ")
-                Next
-                Console.WriteLine("}")
-            End If
         End Sub
 
-        '! [openorderend]
         Public Sub openOrderEnd() Implements IBApi.EWrapper.openOrderEnd
-            Console.WriteLine("OpenOrderEnd")
         End Sub
-        '! [openorderend]
 
-        '! [orderstatus]
         Public Sub orderStatus(orderId As Integer, status As String, filled As Decimal, remaining As Decimal, avgFillPrice As Double, permId As Long, parentId As Integer, lastFillPrice As Double, clientId As Integer, whyHeld As String, mktCapPrice As Double) Implements IBApi.EWrapper.orderStatus
-            Console.WriteLine("OrderStatus. Id: " & orderId & ", Status: " & status & ", Filled: " & Util.DecimalMaxString(filled) & ", Remaining: " & Util.DecimalMaxString(remaining) &
-                ", AvgFillPrice: " & Util.DoubleMaxString(avgFillPrice) & ", PermId: " & Util.LongMaxString(permId) & ", ParentId: " & Util.IntMaxString(parentId) &
-                ", LastFillPrice: " & Util.DoubleMaxString(lastFillPrice) & ", ClientId: " & Util.IntMaxString(clientId) & ", WhyHeld: " & whyHeld & ", mktCapPrice: " & Util.DoubleMaxString(mktCapPrice))
         End Sub
-        '! [orderstatus]
 
         '! [position]
         Public Sub position(account As String, contract As IBApi.Contract, pos As Decimal, avgCost As Double) Implements IBApi.EWrapper.position
@@ -819,25 +770,10 @@ Namespace Samples
         End Sub
         '! [orderbound]
 
-        '! [completedorder]
         Public Sub completedOrder(contract As IBApi.Contract, order As IBApi.Order, orderState As IBApi.OrderState) Implements IBApi.EWrapper.completedOrder
-            Console.WriteLine("CompletedOrder. PermID: " & Util.LongMaxString(order.PermId) & ", ParentPermID: " & Util.LongMaxString(order.ParentPermId) & ", Account: " & order.Account &
-                              ", Symbol: " & contract.Symbol & ", SecType: " & contract.SecType & " , Exchange: " & contract.Exchange & ", Action: " & order.Action &
-                              ", OrderType: " & order.OrderType & ", TotalQty: " & Util.DecimalMaxString(order.TotalQuantity) & ", CashQty: " & Util.DoubleMaxString(order.CashQty) &
-                              ", FilledQty: " & Util.DecimalMaxString(order.FilledQuantity) & ", LmtPrice: " & Util.DoubleMaxString(order.LmtPrice) & ", AuxPrice: " & Util.DoubleMaxString(order.AuxPrice) &
-                              ", Status: " & orderState.Status & ", CompletedTime: " & orderState.CompletedTime & ", CompletedStatus: " & orderState.CompletedStatus &
-                              ", MinTradeQty: " & Util.IntMaxString(order.MinTradeQty) & ", MinCompeteSize: " & Util.IntMaxString(order.MinCompeteSize) &
-                              ", CompeteAgainstBestOffset: " & If(order.CompeteAgainstBestOffset = Order.COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID, "UpToMid", Util.DoubleMaxString(order.CompeteAgainstBestOffset)) &
-                              ", MidOffsetAtWhole: " & Util.DoubleMaxString(order.MidOffsetAtWhole) & ", MidOffsetAtHalf: " & Util.DoubleMaxString(order.MidOffsetAtHalf) & ", CustAcct: " & order.CustomerAccount &
-                              ", ProfCust: " & order.ProfessionalCustomer & ", Submitter: " & order.Submitter & ", ImbalanceOnly: " & order.ImbalanceOnly)
         End Sub
-        '! [completedorder]
-
-        '! [completedordersend]
         Public Sub completedOrdersEnd() Implements IBApi.EWrapper.completedOrdersEnd
-            Console.WriteLine("CompletedOrdersEnd")
         End Sub
-        '! [completedordersend]
 
         '! [replacefaend]
         Public Sub replaceFAEnd(reqId As Integer, text As String) Implements IBApi.EWrapper.replaceFAEnd
@@ -881,15 +817,15 @@ Namespace Samples
 
         '! [protobuf]
         Public Sub orderStatusProtoBuf(orderStatusProto As IBApi.protobuf.OrderStatus) Implements IBApi.EWrapper.orderStatusProtoBuf
-
+            Util.printProtoSingleLine("Order Status: ", orderStatusProto)
         End Sub
 
         Public Sub openOrderProtoBuf(openOrderProto As IBApi.protobuf.OpenOrder) Implements IBApi.EWrapper.openOrderProtoBuf
-
+            Util.printProtoSingleLine("Open Order: ", openOrderProto)
         End Sub
 
         Public Sub openOrdersEndProtoBuf(openOrdersEndProto As IBApi.protobuf.OpenOrdersEnd) Implements IBApi.EWrapper.openOrdersEndProtoBuf
-
+            Util.printProtoSingleLine("Open Orders End: ", openOrdersEndProto)
         End Sub
 
         Public Sub errorMessageProtoBuf(errorMessageProto As IBApi.protobuf.ErrorMessage) Implements IBApi.EWrapper.errorProtoBuf
@@ -905,11 +841,11 @@ Namespace Samples
         End Sub
 
         Public Sub completedOrderProtoBuf(completedOrderProto As IBApi.protobuf.CompletedOrder) Implements IBApi.EWrapper.completedOrderProtoBuf
-
+            Util.printProtoSingleLine("Completed Order: ", completedOrderProto)
         End Sub
 
         Public Sub completedOrdersEndProtoBuf(completedOrdersEndProto As IBApi.protobuf.CompletedOrdersEnd) Implements IBApi.EWrapper.completedOrdersEndProtoBuf
-
+            Util.printProtoSingleLine("Completed Orders End: ", completedOrdersEndProto)
         End Sub
 
         Public Sub orderBoundProtoBuf(orderBoundProto As IBApi.protobuf.OrderBound) Implements IBApi.EWrapper.orderBoundProtoBuf

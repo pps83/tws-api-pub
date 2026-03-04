@@ -415,5 +415,9 @@ namespace TWSLib
 
         [DispId(211)]
         string ptOrderType { get; set; }
+
+        [DispId(212)]
+        int hedgeMaxSize { get; set; }
+
     }
 }

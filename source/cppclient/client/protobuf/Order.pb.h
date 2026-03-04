@@ -488,6 +488,7 @@ class Order final : public ::google::protobuf::Message
     kIgnoreOpenAuctionFieldNumber = 141,
     kSeekPriceImprovementFieldNumber = 142,
     kWhatIfTypeFieldNumber = 143,
+    kHedgeMaxSizeFieldNumber = 144,
   };
   // map<string, string> algoParams = 62;
   int algoparams_size() const;
@@ -2366,13 +2367,24 @@ class Order final : public ::google::protobuf::Message
   void _internal_set_whatiftype(::int32_t value);
 
   public:
+  // optional int32 hedgeMaxSize = 144;
+  bool has_hedgemaxsize() const;
+  void clear_hedgemaxsize() ;
+  ::int32_t hedgemaxsize() const;
+  void set_hedgemaxsize(::int32_t value);
+
+  private:
+  ::int32_t _internal_hedgemaxsize() const;
+  void _internal_set_hedgemaxsize(::int32_t value);
+
+  public:
   // @@protoc_insertion_point(class_scope:protobuf.Order)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      5, 143, 5,
-      865, 19>
+      5, 144, 5,
+      873, 19>
       _table_;
 
   friend class ::google::protobuf::MessageLite;
@@ -2543,6 +2555,7 @@ class Order final : public ::google::protobuf::Message
     bool ignoreopenauction_;
     ::int32_t seekpriceimprovement_;
     ::int32_t whatiftype_;
+    ::int32_t hedgemaxsize_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -8580,6 +8593,34 @@ inline ::int32_t Order::_internal_whatiftype() const {
 inline void Order::_internal_set_whatiftype(::int32_t value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.whatiftype_ = value;
+}
+
+// optional int32 hedgeMaxSize = 144;
+inline bool Order::has_hedgemaxsize() const {
+  bool value = (_impl_._has_bits_[4] & 0x00000800u) != 0;
+  return value;
+}
+inline void Order::clear_hedgemaxsize() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.hedgemaxsize_ = 0;
+  _impl_._has_bits_[4] &= ~0x00000800u;
+}
+inline ::int32_t Order::hedgemaxsize() const {
+  // @@protoc_insertion_point(field_get:protobuf.Order.hedgeMaxSize)
+  return _internal_hedgemaxsize();
+}
+inline void Order::set_hedgemaxsize(::int32_t value) {
+  _internal_set_hedgemaxsize(value);
+  _impl_._has_bits_[4] |= 0x00000800u;
+  // @@protoc_insertion_point(field_set:protobuf.Order.hedgeMaxSize)
+}
+inline ::int32_t Order::_internal_hedgemaxsize() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.hedgemaxsize_;
+}
+inline void Order::_internal_set_hedgemaxsize(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.hedgemaxsize_ = value;
 }
 
 #ifdef __GNUC__

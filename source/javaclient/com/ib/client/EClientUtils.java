@@ -207,6 +207,7 @@ public class EClientUtils {
         if (!Util.StringIsEmpty(order.scaleTable())) orderBuilder.setScaleTable(order.scaleTable());
         if (!Util.StringIsEmpty(order.getHedgeType())) orderBuilder.setHedgeType(order.getHedgeType());
         if (!Util.StringIsEmpty(order.hedgeParam())) orderBuilder.setHedgeParam(order.hedgeParam());
+        if (Util.isValidValue(order.hedgeMaxSize())) orderBuilder.setHedgeMaxSize(order.hedgeMaxSize());
 
         if (!Util.StringIsEmpty(order.getAlgoStrategy())) orderBuilder.setAlgoStrategy(order.getAlgoStrategy());
         if (order.algoParams() != null && !order.algoParams().isEmpty()) {

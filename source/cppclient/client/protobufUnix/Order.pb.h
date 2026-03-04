@@ -442,6 +442,7 @@ class Order PROTOBUF_FINAL :
     kIgnoreOpenAuctionFieldNumber = 141,
     kSeekPriceImprovementFieldNumber = 142,
     kWhatIfTypeFieldNumber = 143,
+    kHedgeMaxSizeFieldNumber = 144,
   };
   // map<string, string> algoParams = 62;
   int algoparams_size() const;
@@ -3076,6 +3077,19 @@ class Order PROTOBUF_FINAL :
   void _internal_set_whatiftype(::PROTOBUF_NAMESPACE_ID::int32 value);
   public:
 
+  // int32 hedgeMaxSize = 144;
+  bool has_hedgemaxsize() const;
+  private:
+  bool _internal_has_hedgemaxsize() const;
+  public:
+  void clear_hedgemaxsize();
+  ::PROTOBUF_NAMESPACE_ID::int32 hedgemaxsize() const;
+  void set_hedgemaxsize(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_hedgemaxsize() const;
+  void _internal_set_hedgemaxsize(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
   // @@protoc_insertion_point(class_scope:protobuf.Order)
  private:
   class _Internal;
@@ -3243,6 +3257,7 @@ class Order PROTOBUF_FINAL :
   bool ignoreopenauction_;
   ::PROTOBUF_NAMESPACE_ID::int32 seekpriceimprovement_;
   ::PROTOBUF_NAMESPACE_ID::int32 whatiftype_;
+  ::PROTOBUF_NAMESPACE_ID::int32 hedgemaxsize_;
   friend struct ::TableStruct_Order_2eproto;
 };
 // ===================================================================
@@ -10379,6 +10394,34 @@ inline void Order::_internal_set_whatiftype(::PROTOBUF_NAMESPACE_ID::int32 value
 inline void Order::set_whatiftype(::PROTOBUF_NAMESPACE_ID::int32 value) {
   _internal_set_whatiftype(value);
   // @@protoc_insertion_point(field_set:protobuf.Order.whatIfType)
+}
+
+// int32 hedgeMaxSize = 144;
+inline bool Order::_internal_has_hedgemaxsize() const {
+  bool value = (_has_bits_[4] & 0x00000800u) != 0;
+  return value;
+}
+inline bool Order::has_hedgemaxsize() const {
+  return _internal_has_hedgemaxsize();
+}
+inline void Order::clear_hedgemaxsize() {
+  hedgemaxsize_ = 0;
+  _has_bits_[4] &= ~0x00000800u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 Order::_internal_hedgemaxsize() const {
+  return hedgemaxsize_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 Order::hedgemaxsize() const {
+  // @@protoc_insertion_point(field_get:protobuf.Order.hedgeMaxSize)
+  return _internal_hedgemaxsize();
+}
+inline void Order::_internal_set_hedgemaxsize(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _has_bits_[4] |= 0x00000800u;
+  hedgemaxsize_ = value;
+}
+inline void Order::set_hedgemaxsize(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_hedgemaxsize(value);
+  // @@protoc_insertion_point(field_set:protobuf.Order.hedgeMaxSize)
 }
 
 #ifdef __GNUC__

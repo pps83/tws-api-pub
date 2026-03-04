@@ -144,8 +144,10 @@
     <ClCompile Include="AvailableAlgoParams.cpp" />
     <ClCompile Include="ConfigSamples.cpp" />
     <ClCompile Include="ContractSamples.cpp" />
+    <ClCompile Include="ContractSamplesProto.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="OrderSamples.cpp" />
+    <ClCompile Include="OrderSamplesProto.cpp" />
     <ClCompile Include="ScannerSubscriptionSamples.cpp" />
     <ClCompile Include="StdAfx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
@@ -161,8 +163,10 @@
     <ClInclude Include="AvailableAlgoParams.h" />
     <ClInclude Include="ConfigSamples.h" />
     <ClInclude Include="ContractSamples.h" />
+    <ClInclude Include="ContractSamplesProto.h" />
     <ClInclude Include="FAMethodSamples.h" />
     <ClInclude Include="OrderSamples.h" />
+    <ClInclude Include="OrderSamplesProto.h" />
     <ClInclude Include="ScannerSubscriptionSamples.h" />
     <ClInclude Include="StdAfx.h" />
     <ClInclude Include="TestCppClient.h" />

@@ -160,27 +160,10 @@ public class EWrapperImpl implements EWrapper {
 		System.out.println("TickEFP: " + EWrapperMsgGenerator.tickEFP(tickerId, tickType, basisPoints, formattedBasisPoints,
 				impliedFuture, holdDays, futureLastTradeDate, dividendImpact, dividendsToLastTradeDate));
 	}
-	//! [orderstatus]
-	@Override
-	public void orderStatus(int orderId, String status, Decimal filled, Decimal remaining, double avgFillPrice, long permId, int parentId,
-			double lastFillPrice, int clientId, String whyHeld, double mktCapPrice) {
-		System.out.println(EWrapperMsgGenerator.orderStatus( orderId, status, filled, remaining, avgFillPrice, permId, parentId, lastFillPrice, clientId, whyHeld, mktCapPrice));
-	}
-	//! [orderstatus]
-	
-	//! [openorder]
-	@Override
-	public void openOrder(int orderId, Contract contract, Order order, OrderState orderState) {
-		System.out.println(EWrapperMsgGenerator.openOrder(orderId, contract, order, orderState));
-	}
-	//! [openorder]
-	
-	//! [openorderend]
-	@Override
-	public void openOrderEnd() {
-		System.out.println("Open Order End: " + EWrapperMsgGenerator.openOrderEnd());
-	}
-	//! [openorderend]
+
+	@Override public void orderStatus(int orderId, String status, Decimal filled, Decimal remaining, double avgFillPrice, long permId, int parentId, double lastFillPrice, int clientId, String whyHeld, double mktCapPrice) { }
+	@Override public void openOrder(int orderId, Contract contract, Order order, OrderState orderState) { }
+	@Override public void openOrderEnd() { }
 	
 	//! [updateaccountvalue]
 	@Override
@@ -688,19 +671,8 @@ public class EWrapperImpl implements EWrapper {
     }
     //! [orderbound]
 
-    //! [completedorder]
-    @Override
-    public void completedOrder(Contract contract, Order order, OrderState orderState) {
-        System.out.println(EWrapperMsgGenerator.completedOrder(contract, order, orderState));
-    }
-    //! [completedorder]
-
-    //! [completedordersend]
-    @Override
-    public void completedOrdersEnd() {
-        System.out.println(EWrapperMsgGenerator.completedOrdersEnd());
-    }
-    //! [completedordersend]
+    @Override public void completedOrder(Contract contract, Order order, OrderState orderState) {}
+    @Override public void completedOrdersEnd() {}
 
     //! [replacefaend]
     @Override
@@ -746,15 +718,21 @@ public class EWrapperImpl implements EWrapper {
     
     // ---------------------------------------------- Protobuf ---------------------------------------------
     //! [orderStatus]
-    @Override public void orderStatusProtoBuf(OrderStatusProto.OrderStatus orderStatusProto) { }
+    @Override public void orderStatusProtoBuf(OrderStatusProto.OrderStatus orderStatusProto) { 
+        System.out.println(EWrapperMsgGenerator.printProtoSingleLine("order status:", orderStatusProto));
+    }
     //! [orderStatus]
 
     //! [openOrder]
-    @Override public void openOrderProtoBuf(OpenOrderProto.OpenOrder openOrderProto) { }
+    @Override public void openOrderProtoBuf(OpenOrderProto.OpenOrder openOrderProto) { 
+        System.out.println(EWrapperMsgGenerator.printProtoSingleLine("open order:", openOrderProto));
+    }
     //! [openOrder]
 
     //! [openOrdersEnd]
-    @Override public void openOrdersEndProtoBuf(OpenOrdersEndProto.OpenOrdersEnd openOrdersEnd) { }
+    @Override public void openOrdersEndProtoBuf(OpenOrdersEndProto.OpenOrdersEnd openOrdersEndProto) { 
+        System.out.println(EWrapperMsgGenerator.printProtoSingleLine("open orders end:", openOrdersEndProto));
+    }
     //! [openOrdersEnd]
 
     //! [error]
@@ -770,11 +748,15 @@ public class EWrapperImpl implements EWrapper {
     //! [execDetailsEnd]
 
     //! [completedOrders]
-    @Override public void completedOrderProtoBuf(CompletedOrderProto.CompletedOrder completedOrderProto) { }
+    @Override public void completedOrderProtoBuf(CompletedOrderProto.CompletedOrder completedOrderProto) { 
+        System.out.println(EWrapperMsgGenerator.printProtoSingleLine("completed order:", completedOrderProto));
+    }
     //! [completedOrders]
 
     //! [completedOrdersEnd]
-    @Override public void completedOrdersEndProtoBuf(CompletedOrdersEndProto.CompletedOrdersEnd completedOrdersEndProto) { }
+    @Override public void completedOrdersEndProtoBuf(CompletedOrdersEndProto.CompletedOrdersEnd completedOrdersEndProto) { 
+        System.out.println(EWrapperMsgGenerator.printProtoSingleLine("completed orders end:", completedOrdersEndProto));
+    }
     //! [completedOrdersEnd]
 
     //! [orderBound]

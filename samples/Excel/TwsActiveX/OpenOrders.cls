@@ -128,6 +128,9 @@ Private Enum ExtendedOpenOrderAttributesColumns
     Col_ACTIVE_STOP_TIME
     Col_SEEK_PRICE_IMPROVEMENT
     Col_ROUTE_MARKETABLE_TO_BBO
+    Col_HEDGETYPE
+    Col_HEDGEPARAM
+    Col_HEDGEMAXSIZE
 End Enum
 
 Private contractTable As Range
@@ -349,6 +352,9 @@ Sub UpdateOpenOrder(orderId As Long, contract As TWSLib.IContract, order As TWSL
         Else
             ExtendedAttributesTable(rowId, Col_ROUTE_MARKETABLE_TO_BBO).value = "FALSE"
         End If
+        ExtendedAttributesTable(rowId, Col_HEDGETYPE).value = .hedgeType
+        ExtendedAttributesTable(rowId, Col_HEDGEPARAM).value = .hedgeParam
+        ExtendedAttributesTable(rowId, Col_HEDGEMAXSIZE).value = Util.IntMaxStr(.hedgeMaxSize)
     End With
 
     If Not order.SmartComboRoutingParams Is Nothing Then
@@ -392,7 +398,7 @@ Public Sub Initialise()
     Set contractTable = Range("$A$7:$M$100")
     Set orderDescriptionTable = Range("$N$7:$S$100")
     Set orderStatusTable = Range("$T$7:$AA$100")
-    Set ExtendedAttributesTable = Range("$AB$7:$EL$100")
+    Set ExtendedAttributesTable = Range("$AB$7:$EO$100")
 End Sub
 
 Private Sub Worksheet_Activate()

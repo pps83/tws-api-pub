@@ -189,6 +189,8 @@ namespace TWSLib
 
         string TWSLib.IOrder.hedgeParam { get { return data.HedgeParam; } set { data.HedgeParam = value; } }
 
+        int TWSLib.IOrder.hedgeMaxSize { get { return data.HedgeMaxSize; } set { data.HedgeMaxSize = value; } }
+
         string TWSLib.IOrder.account { get { return data.Account; } set { data.Account = value; } }
 
         string TWSLib.IOrder.settlingFirm { get { return data.SettlingFirm; } set { data.SettlingFirm = value; } }

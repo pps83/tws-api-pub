@@ -222,6 +222,8 @@ Public Class dlgOrderAttribs
     Public WithEvents LabelWhatIfType As Label
     Public WithEvents txtWhatIfType As TextBox
     Friend WithEvents checkRouteMarketableToBbo As CheckBox
+    Public WithEvents LabelHedgeMaxSzie As Label
+    Public WithEvents txtHedgeMaxSize As TextBox
     Public WithEvents Label41 As System.Windows.Forms.Label
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
@@ -410,6 +412,8 @@ Public Class dlgOrderAttribs
         Me.LabelWhatIfType = New System.Windows.Forms.Label()
         Me.txtWhatIfType = New System.Windows.Forms.TextBox()
         Me.checkRouteMarketableToBbo = New System.Windows.Forms.CheckBox()
+        Me.LabelHedgeMaxSzie = New System.Windows.Forms.Label()
+        Me.txtHedgeMaxSize = New System.Windows.Forms.TextBox()
         Me.SuspendLayout()
         '
         'txtHedgeParam
@@ -1710,7 +1714,7 @@ Public Class dlgOrderAttribs
         'checkOptOutSmartRouting
         '
         Me.checkOptOutSmartRouting.AutoSize = True
-        Me.checkOptOutSmartRouting.Location = New System.Drawing.Point(16, 471)
+        Me.checkOptOutSmartRouting.Location = New System.Drawing.Point(268, 780)
         Me.checkOptOutSmartRouting.Name = "checkOptOutSmartRouting"
         Me.checkOptOutSmartRouting.Size = New System.Drawing.Size(166, 18)
         Me.checkOptOutSmartRouting.TabIndex = 38
@@ -2912,11 +2916,42 @@ Public Class dlgOrderAttribs
         Me.checkRouteMarketableToBbo.Text = "Route Marketable To Bbo"
         Me.checkRouteMarketableToBbo.UseVisualStyleBackColor = True
         '
+        'LabelHedgeMaxSzie
+        '
+        Me.LabelHedgeMaxSzie.BackColor = System.Drawing.Color.Gainsboro
+        Me.LabelHedgeMaxSzie.Cursor = System.Windows.Forms.Cursors.Default
+        Me.LabelHedgeMaxSzie.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.LabelHedgeMaxSzie.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.LabelHedgeMaxSzie.Location = New System.Drawing.Point(16, 471)
+        Me.LabelHedgeMaxSzie.Name = "LabelHedgeMaxSzie"
+        Me.LabelHedgeMaxSzie.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Me.LabelHedgeMaxSzie.Size = New System.Drawing.Size(97, 17)
+        Me.LabelHedgeMaxSzie.TabIndex = 196
+        Me.LabelHedgeMaxSzie.Text = "Hedge: max size"
+        '
+        'txtHedgeMaxSize
+        '
+        Me.txtHedgeMaxSize.AcceptsReturn = True
+        Me.txtHedgeMaxSize.BackColor = System.Drawing.SystemColors.Window
+        Me.txtHedgeMaxSize.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtHedgeMaxSize.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtHedgeMaxSize.Font = New System.Drawing.Font("Arial", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtHedgeMaxSize.ForeColor = System.Drawing.SystemColors.WindowText
+        Me.txtHedgeMaxSize.Location = New System.Drawing.Point(143, 471)
+        Me.txtHedgeMaxSize.MaxLength = 0
+        Me.txtHedgeMaxSize.Name = "txtHedgeMaxSize"
+        Me.txtHedgeMaxSize.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Me.txtHedgeMaxSize.Size = New System.Drawing.Size(85, 13)
+        Me.txtHedgeMaxSize.TabIndex = 197
+        Me.ToolTip1.SetToolTip(Me.txtHedgeMaxSize, "Allowed values are 'beta' for beta hedge and 'ratio' for pair hedge")
+        '
         'dlgOrderAttribs
         '
         Me.AutoScaleBaseSize = New System.Drawing.Size(5, 13)
         Me.BackColor = System.Drawing.Color.Gainsboro
         Me.ClientSize = New System.Drawing.Size(866, 837)
+        Me.Controls.Add(Me.txtHedgeMaxSize)
+        Me.Controls.Add(Me.LabelHedgeMaxSzie)
         Me.Controls.Add(Me.checkRouteMarketableToBbo)
         Me.Controls.Add(Me.txtWhatIfType)
         Me.Controls.Add(Me.LabelWhatIfType)
@@ -3394,6 +3429,7 @@ Public Class dlgOrderAttribs
         ' HEDGE orders only
         m_orderInfo.HedgeType = txtHedgeType.Text
         m_orderInfo.HedgeParam = txtHedgeParam.Text
+        m_orderInfo.HedgeMaxSize = ival(txtHedgeMaxSize.Text)
 
         ' Clearing info
         m_orderInfo.Account = txtAccount.Text

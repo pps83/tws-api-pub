@@ -101,6 +101,7 @@ public class ExtOrdDlg extends JDialog {
 
     private JTextField 	m_hedgeType = new JTextField();
     private JTextField 	m_hedgeParam = new JTextField();
+    private JTextField  m_hedgeMaxSize = new JTextField();
     private JCheckBox   m_optOutSmartRoutingCheckBox = new JCheckBox("Opting out of SMART routing", false);
 	private JCheckBox 	m_solicited = new JCheckBox("Solicited", false);
 	private JCheckBox 	m_randomizeSize = new JCheckBox("Randomize size", false);
@@ -289,6 +290,8 @@ public class ExtOrdDlg extends JDialog {
         extOrderDetailsPanel.add(m_hedgeType);
         extOrderDetailsPanel.add(new JLabel("HEDGE: Param"));
         extOrderDetailsPanel.add(m_hedgeParam);
+        extOrderDetailsPanel.add(new JLabel("HEDGE: Max Size"));
+        extOrderDetailsPanel.add(m_hedgeMaxSize);
         extOrderDetailsPanel.add(m_optOutSmartRoutingCheckBox) ;
         extOrderDetailsPanel.add(m_solicited);
         extOrderDetailsPanel.add(m_randomizeSize);
@@ -450,6 +453,7 @@ public class ExtOrdDlg extends JDialog {
             m_order.scaleTable(m_scaleTable.getText().trim());
             m_order.hedgeType(m_hedgeType.getText().trim());
             m_order.hedgeParam(m_hedgeParam.getText().trim());
+            m_order.hedgeMaxSize(parseMaxInt(m_hedgeMaxSize));
             
             m_order.randomizePrice(m_randomizePrice.isSelected());
             m_order.randomizeSize(m_randomizeSize.isSelected());

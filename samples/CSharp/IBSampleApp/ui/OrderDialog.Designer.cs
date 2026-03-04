@@ -80,6 +80,7 @@ namespace IBSampleApp
             this.contractCurrency = new System.Windows.Forms.TextBox();
             this.contractExchange = new System.Windows.Forms.TextBox();
             this.extendedOrderTab = new System.Windows.Forms.TabPage();
+            this.label28 = new System.Windows.Forms.Label();
             this.routeMarketableToBbo = new System.Windows.Forms.CheckBox();
             this.labelRouteMarketableToBbo = new System.Windows.Forms.Label();
             this.whatIfType = new System.Windows.Forms.TextBox();
@@ -285,6 +286,15 @@ namespace IBSampleApp
             this.labelMinCompeteSize = new System.Windows.Forms.Label();
             this.tbMinTradeQty = new System.Windows.Forms.TextBox();
             this.labelMinTradeQty = new System.Windows.Forms.Label();
+            this.attachedOrdersTab = new System.Windows.Forms.TabPage();
+            this.textBoxProfitTakerOrderType = new System.Windows.Forms.TextBox();
+            this.textBoxStopLossOrderType = new System.Windows.Forms.TextBox();
+            this.labelProfitTakerOrderType = new System.Windows.Forms.Label();
+            this.labelStopLossOrderType = new System.Windows.Forms.Label();
+            this.textBoxProfitTakerOrderId = new System.Windows.Forms.TextBox();
+            this.labelProfitTakerOrderId = new System.Windows.Forms.Label();
+            this.textStopLossOrderId = new System.Windows.Forms.TextBox();
+            this.labelStopLossOrderId = new System.Windows.Forms.Label();
             this.sendOrderButton = new System.Windows.Forms.Button();
             this.textBox6 = new System.Windows.Forms.TextBox();
             this.textBox7 = new System.Windows.Forms.TextBox();
@@ -293,16 +303,8 @@ namespace IBSampleApp
             this.closeOrderDialogButton = new System.Windows.Forms.Button();
             this.cancelOrderButton = new System.Windows.Forms.Button();
             this.globalCancelButton = new System.Windows.Forms.Button();
-            this.attachedOrdersTab = new System.Windows.Forms.TabPage();
-            this.textStopLossOrderId = new System.Windows.Forms.TextBox();
-            this.labelStopLossOrderId = new System.Windows.Forms.Label();
             this.contractSearchControl1 = new IBSampleApp.ui.ContractSearchControl();
-            this.textBoxProfitTakerOrderId = new System.Windows.Forms.TextBox();
-            this.labelProfitTakerOrderId = new System.Windows.Forms.Label();
-            this.labelStopLossOrderType = new System.Windows.Forms.Label();
-            this.labelProfitTakerOrderType = new System.Windows.Forms.Label();
-            this.textBoxStopLossOrderType = new System.Windows.Forms.TextBox();
-            this.textBoxProfitTakerOrderType = new System.Windows.Forms.TextBox();
+            this.hedgeMaxSize = new System.Windows.Forms.TextBox();
             this.conditionsTab.SuspendLayout();
             this.orderContractTab.SuspendLayout();
             this.baseGroup.SuspendLayout();
@@ -852,6 +854,8 @@ namespace IBSampleApp
             // extendedOrderTab
             // 
             this.extendedOrderTab.BackColor = System.Drawing.Color.LightGray;
+            this.extendedOrderTab.Controls.Add(this.hedgeMaxSize);
+            this.extendedOrderTab.Controls.Add(this.label28);
             this.extendedOrderTab.Controls.Add(this.routeMarketableToBbo);
             this.extendedOrderTab.Controls.Add(this.labelRouteMarketableToBbo);
             this.extendedOrderTab.Controls.Add(this.whatIfType);
@@ -941,6 +945,16 @@ namespace IBSampleApp
             this.extendedOrderTab.Size = new System.Drawing.Size(815, 423);
             this.extendedOrderTab.TabIndex = 1;
             this.extendedOrderTab.Text = "Extended Attributes";
+            // 
+            // label28
+            // 
+            this.label28.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.label28.AutoSize = true;
+            this.label28.Location = new System.Drawing.Point(558, 43);
+            this.label28.Name = "label28";
+            this.label28.Size = new System.Drawing.Size(82, 13);
+            this.label28.TabIndex = 89;
+            this.label28.Text = "Hedge max size";
             // 
             // routeMarketableToBbo
             // 
@@ -2942,6 +2956,93 @@ namespace IBSampleApp
             this.labelMinTradeQty.TabIndex = 2;
             this.labelMinTradeQty.Text = "Min Trade Qty";
             // 
+            // attachedOrdersTab
+            // 
+            this.attachedOrdersTab.BackColor = System.Drawing.Color.LightGray;
+            this.attachedOrdersTab.Controls.Add(this.textBoxProfitTakerOrderType);
+            this.attachedOrdersTab.Controls.Add(this.textBoxStopLossOrderType);
+            this.attachedOrdersTab.Controls.Add(this.labelProfitTakerOrderType);
+            this.attachedOrdersTab.Controls.Add(this.labelStopLossOrderType);
+            this.attachedOrdersTab.Controls.Add(this.textBoxProfitTakerOrderId);
+            this.attachedOrdersTab.Controls.Add(this.labelProfitTakerOrderId);
+            this.attachedOrdersTab.Controls.Add(this.textStopLossOrderId);
+            this.attachedOrdersTab.Controls.Add(this.labelStopLossOrderId);
+            this.attachedOrdersTab.Location = new System.Drawing.Point(4, 22);
+            this.attachedOrdersTab.Name = "attachedOrdersTab";
+            this.attachedOrdersTab.Size = new System.Drawing.Size(815, 423);
+            this.attachedOrdersTab.TabIndex = 10;
+            this.attachedOrdersTab.Text = "Attached Orders";
+            // 
+            // textBoxProfitTakerOrderType
+            // 
+            this.textBoxProfitTakerOrderType.Location = new System.Drawing.Point(164, 99);
+            this.textBoxProfitTakerOrderType.Name = "textBoxProfitTakerOrderType";
+            this.textBoxProfitTakerOrderType.Size = new System.Drawing.Size(121, 20);
+            this.textBoxProfitTakerOrderType.TabIndex = 11;
+            // 
+            // textBoxStopLossOrderType
+            // 
+            this.textBoxStopLossOrderType.Location = new System.Drawing.Point(164, 45);
+            this.textBoxStopLossOrderType.Name = "textBoxStopLossOrderType";
+            this.textBoxStopLossOrderType.Size = new System.Drawing.Size(121, 20);
+            this.textBoxStopLossOrderType.TabIndex = 10;
+            // 
+            // labelProfitTakerOrderType
+            // 
+            this.labelProfitTakerOrderType.AutoSize = true;
+            this.labelProfitTakerOrderType.CausesValidation = false;
+            this.labelProfitTakerOrderType.Location = new System.Drawing.Point(15, 106);
+            this.labelProfitTakerOrderType.Name = "labelProfitTakerOrderType";
+            this.labelProfitTakerOrderType.Size = new System.Drawing.Size(118, 13);
+            this.labelProfitTakerOrderType.TabIndex = 9;
+            this.labelProfitTakerOrderType.Text = "Profit-Taker Order Type";
+            // 
+            // labelStopLossOrderType
+            // 
+            this.labelStopLossOrderType.AutoSize = true;
+            this.labelStopLossOrderType.CausesValidation = false;
+            this.labelStopLossOrderType.Location = new System.Drawing.Point(15, 52);
+            this.labelStopLossOrderType.Name = "labelStopLossOrderType";
+            this.labelStopLossOrderType.Size = new System.Drawing.Size(110, 13);
+            this.labelStopLossOrderType.TabIndex = 8;
+            this.labelStopLossOrderType.Text = "Stop-Loss Order Type";
+            // 
+            // textBoxProfitTakerOrderId
+            // 
+            this.textBoxProfitTakerOrderId.Enabled = false;
+            this.textBoxProfitTakerOrderId.Location = new System.Drawing.Point(164, 71);
+            this.textBoxProfitTakerOrderId.Name = "textBoxProfitTakerOrderId";
+            this.textBoxProfitTakerOrderId.Size = new System.Drawing.Size(121, 20);
+            this.textBoxProfitTakerOrderId.TabIndex = 7;
+            this.textBoxProfitTakerOrderId.Text = "<set automatically>";
+            // 
+            // labelProfitTakerOrderId
+            // 
+            this.labelProfitTakerOrderId.AutoSize = true;
+            this.labelProfitTakerOrderId.Location = new System.Drawing.Point(15, 78);
+            this.labelProfitTakerOrderId.Name = "labelProfitTakerOrderId";
+            this.labelProfitTakerOrderId.Size = new System.Drawing.Size(103, 13);
+            this.labelProfitTakerOrderId.TabIndex = 6;
+            this.labelProfitTakerOrderId.Text = "Profit-Taker Order Id";
+            // 
+            // textStopLossOrderId
+            // 
+            this.textStopLossOrderId.Enabled = false;
+            this.textStopLossOrderId.Location = new System.Drawing.Point(164, 21);
+            this.textStopLossOrderId.Name = "textStopLossOrderId";
+            this.textStopLossOrderId.Size = new System.Drawing.Size(121, 20);
+            this.textStopLossOrderId.TabIndex = 5;
+            this.textStopLossOrderId.Text = "<set automatically>";
+            // 
+            // labelStopLossOrderId
+            // 
+            this.labelStopLossOrderId.AutoSize = true;
+            this.labelStopLossOrderId.Location = new System.Drawing.Point(15, 24);
+            this.labelStopLossOrderId.Name = "labelStopLossOrderId";
+            this.labelStopLossOrderId.Size = new System.Drawing.Size(95, 13);
+            this.labelStopLossOrderId.TabIndex = 4;
+            this.labelStopLossOrderId.Text = "Stop-Loss Order Id";
+            // 
             // sendOrderButton
             // 
             this.sendOrderButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
@@ -3021,41 +3122,6 @@ namespace IBSampleApp
             this.globalCancelButton.UseVisualStyleBackColor = true;
             this.globalCancelButton.Click += new System.EventHandler(this.globalCancelButton_Click);
             // 
-            // attachedOrdersTab
-            // 
-            this.attachedOrdersTab.BackColor = System.Drawing.Color.LightGray;
-            this.attachedOrdersTab.Controls.Add(this.textBoxProfitTakerOrderType);
-            this.attachedOrdersTab.Controls.Add(this.textBoxStopLossOrderType);
-            this.attachedOrdersTab.Controls.Add(this.labelProfitTakerOrderType);
-            this.attachedOrdersTab.Controls.Add(this.labelStopLossOrderType);
-            this.attachedOrdersTab.Controls.Add(this.textBoxProfitTakerOrderId);
-            this.attachedOrdersTab.Controls.Add(this.labelProfitTakerOrderId);
-            this.attachedOrdersTab.Controls.Add(this.textStopLossOrderId);
-            this.attachedOrdersTab.Controls.Add(this.labelStopLossOrderId);
-            this.attachedOrdersTab.Location = new System.Drawing.Point(4, 22);
-            this.attachedOrdersTab.Name = "attachedOrdersTab";
-            this.attachedOrdersTab.Size = new System.Drawing.Size(815, 423);
-            this.attachedOrdersTab.TabIndex = 10;
-            this.attachedOrdersTab.Text = "Attached Orders";
-            // 
-            // textStopLossOrderId
-            // 
-            this.textStopLossOrderId.Enabled = false;
-            this.textStopLossOrderId.Location = new System.Drawing.Point(164, 21);
-            this.textStopLossOrderId.Name = "textStopLossOrderId";
-            this.textStopLossOrderId.Size = new System.Drawing.Size(121, 20);
-            this.textStopLossOrderId.TabIndex = 5;
-            this.textStopLossOrderId.Text = "<set automatically>";
-            // 
-            // labelStopLossOrderId
-            // 
-            this.labelStopLossOrderId.AutoSize = true;
-            this.labelStopLossOrderId.Location = new System.Drawing.Point(15, 24);
-            this.labelStopLossOrderId.Name = "labelStopLossOrderId";
-            this.labelStopLossOrderId.Size = new System.Drawing.Size(95, 13);
-            this.labelStopLossOrderId.TabIndex = 4;
-            this.labelStopLossOrderId.Text = "Stop-Loss Order Id";
-            // 
             // contractSearchControl1
             // 
             this.contractSearchControl1.Contract = null;
@@ -3065,57 +3131,13 @@ namespace IBSampleApp
             this.contractSearchControl1.Size = new System.Drawing.Size(206, 13);
             this.contractSearchControl1.TabIndex = 0;
             // 
-            // textBoxProfitTakerOrderId
+            // hedgeMaxSize
             // 
-            this.textBoxProfitTakerOrderId.Enabled = false;
-            this.textBoxProfitTakerOrderId.Location = new System.Drawing.Point(164, 71);
-            this.textBoxProfitTakerOrderId.Name = "textBoxProfitTakerOrderId";
-            this.textBoxProfitTakerOrderId.Size = new System.Drawing.Size(121, 20);
-            this.textBoxProfitTakerOrderId.TabIndex = 7;
-            this.textBoxProfitTakerOrderId.Text = "<set automatically>";
-            // 
-            // labelProfitTakerOrderId
-            // 
-            this.labelProfitTakerOrderId.AutoSize = true;
-            this.labelProfitTakerOrderId.Location = new System.Drawing.Point(15, 78);
-            this.labelProfitTakerOrderId.Name = "labelProfitTakerOrderId";
-            this.labelProfitTakerOrderId.Size = new System.Drawing.Size(103, 13);
-            this.labelProfitTakerOrderId.TabIndex = 6;
-            this.labelProfitTakerOrderId.Text = "Profit-Taker Order Id";
-            // 
-            // labelStopLossOrderType
-            // 
-            this.labelStopLossOrderType.AutoSize = true;
-            this.labelStopLossOrderType.CausesValidation = false;
-            this.labelStopLossOrderType.Location = new System.Drawing.Point(15, 52);
-            this.labelStopLossOrderType.Name = "labelStopLossOrderType";
-            this.labelStopLossOrderType.Size = new System.Drawing.Size(110, 13);
-            this.labelStopLossOrderType.TabIndex = 8;
-            this.labelStopLossOrderType.Text = "Stop-Loss Order Type";
-            // 
-            // labelProfitTakerOrderType
-            // 
-            this.labelProfitTakerOrderType.AutoSize = true;
-            this.labelProfitTakerOrderType.CausesValidation = false;
-            this.labelProfitTakerOrderType.Location = new System.Drawing.Point(15, 106);
-            this.labelProfitTakerOrderType.Name = "labelProfitTakerOrderType";
-            this.labelProfitTakerOrderType.Size = new System.Drawing.Size(118, 13);
-            this.labelProfitTakerOrderType.TabIndex = 9;
-            this.labelProfitTakerOrderType.Text = "Profit-Taker Order Type";
-            // 
-            // textBoxStopLossOrderType
-            // 
-            this.textBoxStopLossOrderType.Location = new System.Drawing.Point(164, 45);
-            this.textBoxStopLossOrderType.Name = "textBoxStopLossOrderType";
-            this.textBoxStopLossOrderType.Size = new System.Drawing.Size(121, 20);
-            this.textBoxStopLossOrderType.TabIndex = 10;
-            // 
-            // textBoxProfitTakerOrderType
-            // 
-            this.textBoxProfitTakerOrderType.Location = new System.Drawing.Point(164, 99);
-            this.textBoxProfitTakerOrderType.Name = "textBoxProfitTakerOrderType";
-            this.textBoxProfitTakerOrderType.Size = new System.Drawing.Size(121, 20);
-            this.textBoxProfitTakerOrderType.TabIndex = 11;
+            this.hedgeMaxSize.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.hedgeMaxSize.Location = new System.Drawing.Point(646, 40);
+            this.hedgeMaxSize.Name = "hedgeMaxSize";
+            this.hedgeMaxSize.Size = new System.Drawing.Size(53, 20);
+            this.hedgeMaxSize.TabIndex = 90;
             // 
             // OrderDialog
             // 
@@ -3443,5 +3465,7 @@ namespace IBSampleApp
         private System.Windows.Forms.Label labelStopLossOrderType;
         private System.Windows.Forms.TextBox textBoxProfitTakerOrderId;
         private System.Windows.Forms.Label labelProfitTakerOrderId;
+        private System.Windows.Forms.Label label28;
+        private System.Windows.Forms.TextBox hedgeMaxSize;
     }
 }

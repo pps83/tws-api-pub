@@ -110,7 +110,9 @@ enum State {
 	ST_WSH,
 	ST_WSH_ACK,
 	ST_CONFIG,
-	ST_CONFIG_ACK
+	ST_CONFIG_ACK,
+	ST_ORDER_PARENTCHILD_OPERATIONS,
+	ST_ORDER_PARENTCHILD_OPERATIONS_ACK
 };
 
 //! [ewrapperimpl]
@@ -177,6 +179,7 @@ private:
 	void ibkratsSample();
 	void wshCalendarOperations();
 	void configOperations();
+	void orderParentChildOperations();
 
 	void reqCurrentTime();
 
@@ -191,13 +194,7 @@ private:
 	void printContractDetailsSecIdList(const TagValueListSPtr &secIdList);
 	void printBondContractDetailsMsg(const ContractDetails& contractDetails);
 	void printContractDetailsIneligibilityReasonList(const IneligibilityReasonListSPtr &ineligibilityReasonList);
-	void printOrderAllocationsList(const OrderAllocationListSPtr& orderAllocationList);
-	void printTagValueList(const TagValueListSPtr& tagValueList, std::string listName);
-	void printComboLegs(const Contract::ComboLegListSPtr& comboLegList);
-	void printOrderComboLegs(const Order::OrderComboLegListSPtr& orderComboLegList);
-	void printConditions(const std::vector<std::shared_ptr<OrderCondition>> conditions);
 	void printSoftDollarTier(const SoftDollarTier& softDollarTier);
-	void printDeltaNeutralContract(const DeltaNeutralContract* deltaNeutralContract);
 
 private:
 	//! [socket_declare]

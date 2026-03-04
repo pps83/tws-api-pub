@@ -82,7 +82,9 @@
   <ItemGroup>
     <Compile Include="AvailableAlgoParams.cs" />
     <Compile Include="ConfigSamples.cs" />
+    <Compile Include="ContractSamplesProto.cs" />
     <Compile Include="FaAllocationSamples.cs" />
+    <Compile Include="OrderSamplesProto.cs" />
     <Compile Include="RequestContractDetails.cs" />
     <Compile Include="ContractSamples.cs" />
     <Compile Include="EWrapperImpl.cs" />

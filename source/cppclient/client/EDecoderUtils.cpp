@@ -193,6 +193,7 @@ Order EDecoderUtils::decodeOrder(int orderId, const protobuf::Contract& contract
     if (orderProto.has_scalerandompercent()) order.scaleRandomPercent = orderProto.scalerandompercent();
     if (orderProto.has_hedgetype()) order.hedgeType = orderProto.hedgetype();
     if (orderProto.has_hedgetype() && orderProto.has_hedgeparam() && !Utils::stringIsEmpty(orderProto.hedgetype())) order.hedgeParam = orderProto.hedgeparam();
+    if (orderProto.has_hedgetype() && orderProto.has_hedgemaxsize()) order.hedgeMaxSize = orderProto.hedgemaxsize();
     if (orderProto.has_optoutsmartrouting()) order.optOutSmartRouting = orderProto.optoutsmartrouting();
     if (orderProto.has_clearingaccount()) order.clearingAccount = orderProto.clearingaccount();
     if (orderProto.has_clearingintent()) order.clearingIntent = orderProto.clearingintent();

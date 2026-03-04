@@ -170,7 +170,7 @@ namespace IBSampleApp
             contract.Exchange = contractExchange.Text;
             contract.LastTradeDateOrContractMonth = contractLastTradeDateOrContractMonth.Text;
             contract.Strike = Util.StringToDoubleMax(contractStrike.Text);
-            if (!contractRight.Text.Equals("") || !contractRight.Text.Equals("None"))
+            if ((!contractRight.Text.Equals("") || !contractRight.Text.Equals("None")) && contractRight.SelectedItem != null)
                 contract.Right = (string)((IBType)contractRight.SelectedItem).Value;
             contract.LocalSymbol = contractLocalSymbol.Text;
             contract.PrimaryExch = contractPrimaryExch.Text;
@@ -319,6 +319,8 @@ namespace IBSampleApp
             order.OcaType = (int)((IBType)ocaType.SelectedItem).Value;
             order.HedgeType = (string)((IBType)hedgeType.SelectedItem).Value;
             order.HedgeParam = hedgeParam.Text;
+            if (!hedgeMaxSize.Text.Equals(""))
+                order.HedgeMaxSize = int.Parse(hedgeMaxSize.Text);
 
             order.NotHeld = notHeld.Checked;
             order.BlockOrder = block.Checked;

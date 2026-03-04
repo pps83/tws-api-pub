@@ -29,6 +29,8 @@
 #include "Utils.h"
 #include "IneligibilityReason.h"
 #include "ConfigSamples.h"
+#include "ContractSamplesProto.h"
+#include "OrderSamplesProto.h"
 
 #include <stdio.h>
 #include <chrono>
@@ -325,6 +327,11 @@ void TestCppClient::processMessages()
 			configOperations();
 			break;
 		case ST_CONFIG_ACK:
+			break;
+		case ST_ORDER_PARENTCHILD_OPERATIONS:
+			orderParentChildOperations();
+			break;
+		case ST_ORDER_PARENTCHILD_OPERATIONS_ACK:
 			break;
 		case ST_PING:
 			reqCurrentTime();
@@ -699,7 +706,7 @@ void TestCppClient::marketScanners()
 
 	TagValueSPtr t1(new TagValue("usdMarketCapAbove", "10000"));
 	TagValueSPtr t2(new TagValue("optVolumeAbove", "1000"));
-	TagValueSPtr t3(new TagValue("usdMarketCapAbove", "100000000"));
+	TagValueSPtr t3(new TagValue("avgVolumeAbove", "100000000"));
 
 	TagValueListSPtr TagValues(new TagValueList());
 	TagValues->push_back(t1);
@@ -1554,6 +1561,21 @@ void TestCppClient::configOperations() {
 	m_state = ST_CONFIG_ACK;
 }
 
+void TestCppClient::orderParentChildOperations()
+{
+#if !defined(USE_WIN_DLL)
+	//! [beta_hedge_order]
+	int parentOrderId = m_orderId++;
+	int childOrderId = m_orderId++;
+	m_pClient->placeOrderProtoBuf(OrderSamplesProto::CreatePlaceOrderRequest(parentOrderId, ContractSamplesProto::IBMStockAtSmart(), OrderSamplesProto::LimitOrder("BUY", DecimalFunctions::stringToDecimal("100"), 40, false)));
+	std::this_thread::sleep_for(std::chrono::seconds(1));
+	m_pClient->placeOrderProtoBuf(OrderSamplesProto::CreatePlaceOrderRequest(childOrderId, ContractSamplesProto::MSFTStockAtSmart(), OrderSamplesProto::BetaHedgeOrder(parentOrderId, "SELL", "0.05", 75, true)));
+	//! [beta_hedge_order]
+#endif
+
+	m_state = ST_ORDER_PARENTCHILD_OPERATIONS_ACK;
+}
+
 //! [nextvalidid]
 void TestCppClient::nextValidId(int orderId)
 {
@@ -1604,7 +1626,8 @@ void TestCppClient::nextValidId(int orderId)
 	//m_state = ST_PING;
 	//m_state = ST_WHATIFSAMPLES;
 	//m_state = ST_WSH;
-	m_state = ST_CONFIG;
+	//m_state = ST_CONFIG;
+	m_state = ST_ORDER_PARENTCHILD_OPERATIONS;
 }
 
 
@@ -1696,91 +1719,9 @@ void TestCppClient::tickEFP(int reqId, TickType tickType, double basisPoints, co
         futureLastTradeDate.c_str(), Utils::doubleMaxString(dividendImpact).c_str(), Utils::doubleMaxString(dividendsToLastTradeDate).c_str());
 }
 
-//! [orderstatus]
-void TestCppClient::orderStatus(int orderId, const std::string& status, Decimal filled,
-		Decimal remaining, double avgFillPrice, long long permId, int parentId,
-		double lastFillPrice, int clientId, const std::string& whyHeld, double mktCapPrice){
-    printf("OrderStatus. Id: %d, Status: %s, Filled: %s, Remaining: %s, AvgFillPrice: %s, PermId: %s, LastFillPrice: %s, ClientId: %s, WhyHeld: %s, MktCapPrice: %s\n",
-        orderId, status.c_str(), DecimalFunctions::decimalStringToDisplay(filled).c_str(), DecimalFunctions::decimalStringToDisplay(remaining).c_str(), Utils::doubleMaxString(avgFillPrice).c_str(), Utils::llongMaxString(permId).c_str(),
-        Utils::doubleMaxString(lastFillPrice).c_str(), Utils::intMaxString(clientId).c_str(), whyHeld.c_str(), Utils::doubleMaxString(mktCapPrice).c_str());
-}
-//! [orderstatus]
-
-//! [openorder]
-void TestCppClient::openOrder(int orderId, const Contract& contract, const Order& order, const OrderState& orderState) {
-    printf( "OpenOrder. PermId: %s, ClientId: %s, OrderId: %s, Account: %s, Symbol: %s, SecType: %s, Exchange: %s:, Strike: %s, Action: %s, OrderType:%s, TotalQty: %s, CashQty: %s, "
-        "LmtPrice: %s, AuxPrice: %s, Status: %s, MinTradeQty: %s, MinCompeteSize: %s, CompeteAgainstBestOffset: %s, MidOffsetAtWhole: %s, MidOffsetAtHalf: %s, "
-        "FAGroup: %s, FAMethod: %s, CustomerAccount: %s, ProfessionalCustomer: %s, BondAccruedInterest: %s, IncludeOvernight: %s, ExtOperator:%s, ManualOrderIndicator: %s, "
-        "Submitter: %s, ImbalanceOnly: %s, PostOnly: %s, AllowPreOpen: %s, IgnoreOpenAuction: %s, Deactivate: %s, ActiveStartTime: %s, ActiveStopTime: %s, SeekPriceImprovement: %s, "
-        "RouteMarketableToBbo: %s\n",
-        Utils::llongMaxString(order.permId).c_str(), Utils::longMaxString(order.clientId).c_str(), Utils::longMaxString(orderId).c_str(), order.account.c_str(), contract.symbol.c_str(),
-        contract.secType.c_str(), contract.exchange.c_str(), Utils::doubleMaxString(contract.strike).c_str(), order.action.c_str(), order.orderType.c_str(), DecimalFunctions::decimalStringToDisplay(order.totalQuantity).c_str(),
-        Utils::doubleMaxString(order.cashQty).c_str(), Utils::doubleMaxString(order.lmtPrice).c_str(), Utils::doubleMaxString(order.auxPrice).c_str(), orderState.status.c_str(),
-        Utils::intMaxString(order.minTradeQty).c_str(), Utils::intMaxString(order.minCompeteSize).c_str(),
-        order.competeAgainstBestOffset == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID ? "UpToMid" : Utils::doubleMaxString(order.competeAgainstBestOffset).c_str(),
-        Utils::doubleMaxString(order.midOffsetAtWhole).c_str(), Utils::doubleMaxString(order.midOffsetAtHalf).c_str(),
-        order.faGroup.c_str(), order.faMethod.c_str(), order.customerAccount.c_str(), (order.professionalCustomer ? "true" : "false"), order.bondAccruedInterest.c_str(),
-        (order.includeOvernight ? "true" : "false"), order.extOperator.c_str(), Utils::intMaxString(order.manualOrderIndicator).c_str(),
-        order.submitter.c_str(), (order.imbalanceOnly ? "true" : "false"), (order.postOnly ? "true" : "false"), (order.allowPreOpen ? "true" : "false"), (order.ignoreOpenAuction ? "true" : "false"),
-		(order.deactivate ? "true" : "false"), order.activeStartTime.c_str(), order.activeStopTime.c_str(), (order.seekPriceImprovement == ThreeStateBoolean::STATE_YES ? "true" : "false"),
-		(order.routeMarketableToBbo == ThreeStateBoolean::STATE_YES ? "true" : "false"));
-	printTagValueList(order.algoParams, "AlgoParams");
-	printComboLegs(contract.comboLegs);
-	printOrderComboLegs(order.orderComboLegs);
-	printDeltaNeutralContract(contract.deltaNeutralContract.get());
-	printTagValueList(order.smartComboRoutingParams, "SmatComboRoutingParams");
-	printConditions(order.conditions);
-	printSoftDollarTier(order.softDollarTier);
-
-	if (order.whatIf) {
-		printf("WhatIf. Status: %s, WhatIfType: %d, InitMarginBefore: %s, MaintMarginBefore: %s, EquityWithLoanBefore: %s, "
-			"InitMarginChange: %s, MaintMarginChange: %s, EquityWithLoanChange: %s, "
-			"InitMarginAfter: %s, MaintMarginAfter: %s, EquityWithLoanAfter: %s, "
-			"CommissionAndFees: %s, MinCommissionAndFees: %s, MaxCommissionAndFees: %s, "
-			"CommissionAndFeesCurrency: %s, MarginCurrency: %s, "
-			"InitMarginBeforeOutsideRTH: %s, MaintMarginBeforeOutsideRTH: %s, EquityWithLoanBeforeOutsideRTH: %s, "
-			"InitMarginChangeOutsideRTH: %s, MaintMarginChangeOutsideRTH: %s, EquityWithLoanChangeOutsideRTH: %s, "
-			"InitMarginAfterOutsideRTH: %s, MaintMarginAfterOutsideRTH: %s, EquityWithLoanAfterOutsideRTH: %s, "
-			"SuggestedSize: %s, RejectReason: %s, WarningText: %s\n", orderState.status.c_str(), order.whatIfType,
-			orderState.initMarginBefore.c_str(), orderState.maintMarginBefore.c_str(), orderState.equityWithLoanBefore.c_str(),
-			orderState.initMarginChange.c_str(), orderState.maintMarginChange.c_str(), orderState.equityWithLoanChange.c_str(),
-			orderState.initMarginAfter.c_str(), orderState.maintMarginAfter.c_str(), orderState.equityWithLoanAfter.c_str(),
-			Utils::doubleMaxString(orderState.commissionAndFees).c_str(), Utils::doubleMaxString(orderState.minCommissionAndFees).c_str(), Utils::doubleMaxString(orderState.maxCommissionAndFees).c_str(),
-			orderState.commissionAndFeesCurrency.c_str(), orderState.marginCurrency.c_str(),
-			Utils::doubleMaxString(orderState.initMarginBeforeOutsideRTH).c_str(), Utils::doubleMaxString(orderState.maintMarginBeforeOutsideRTH).c_str(), Utils::doubleMaxString(orderState.equityWithLoanBeforeOutsideRTH).c_str(),
-			Utils::doubleMaxString(orderState.initMarginChangeOutsideRTH).c_str(), Utils::doubleMaxString(orderState.maintMarginChangeOutsideRTH).c_str(), Utils::doubleMaxString(orderState.equityWithLoanChangeOutsideRTH).c_str(),
-			Utils::doubleMaxString(orderState.initMarginAfterOutsideRTH).c_str(), Utils::doubleMaxString(orderState.maintMarginAfterOutsideRTH).c_str(), Utils::doubleMaxString(orderState.equityWithLoanAfterOutsideRTH).c_str(),
-			DecimalFunctions::decimalStringToDisplay(orderState.suggestedSize).c_str(), orderState.rejectReason.c_str(), orderState.warningText.c_str());
-		printOrderAllocationsList(orderState.orderAllocations);
-	}
-}
-//! [openorder]
-
-void TestCppClient::printOrderAllocationsList(const OrderAllocationListSPtr& orderAllocationList) {
-	const size_t orderAllocationListCount = orderAllocationList.get() ? orderAllocationList->size() : 0;
-	if (orderAllocationListCount > 0) {
-		printf("OrderAllocationList: {\n");
-		for (size_t i = 0; i < orderAllocationListCount; ++i) {
-			const OrderAllocation* orderAllocation = ((*orderAllocationList)[i]).get();
-			printf("\tAccount: %s, Position: %s, "
-				"PositionDesired: %s, PositionAfter: %s, "
-				"DesiredAllocQty: %s, AllowedAllocQty: %s, "
-				"IsMonetary: %s\n",
-				orderAllocation->account.c_str(), DecimalFunctions::decimalStringToDisplay(orderAllocation->position).c_str(),
-				DecimalFunctions::decimalStringToDisplay(orderAllocation->positionDesired).c_str(), DecimalFunctions::decimalStringToDisplay(orderAllocation->positionAfter).c_str(),
-				DecimalFunctions::decimalStringToDisplay(orderAllocation->desiredAllocQty).c_str(), DecimalFunctions::decimalStringToDisplay(orderAllocation->allowedAllocQty).c_str(),
-				orderAllocation->isMonetary ? "true" : "false"
-			);
-		}
-		printf("}\n");
-	}
-}
-
-//! [openorderend]
-void TestCppClient::openOrderEnd() {
-	printf( "OpenOrderEnd\n");
-}
-//! [openorderend]
+void TestCppClient::orderStatus(int orderId, const std::string& status, Decimal filled, Decimal remaining, double avgFillPrice, long long permId, int parentId, double lastFillPrice, int clientId, const std::string& whyHeld, double mktCapPrice) {}
+void TestCppClient::openOrder(int orderId, const Contract& contract, const Order& order, const OrderState& orderState) {}
+void TestCppClient::openOrderEnd() {}
 
 void TestCppClient::winError( const std::string& str, int lastError) {}
 void TestCppClient::connectionClosed() {
@@ -1919,63 +1860,8 @@ void TestCppClient::printContractDetailsSecIdList(const TagValueListSPtr &secIdL
 	}
 }
 
-void TestCppClient::printTagValueList(const TagValueListSPtr& tagValueList, std::string listName) {
-	const size_t tagValueListCount = tagValueList.get() ? tagValueList->size() : 0;
-	if (tagValueListCount > 0) {
-		printf("\t");
-		printf("%s", listName.c_str());
-		printf(":{");
-		for (size_t i = 0; i < tagValueListCount; ++i) {
-			const TagValue* tagValue = ((*tagValueList)[i]).get();
-			printf("%s=%s;", tagValue->tag.c_str(), tagValue->value.c_str());
-		}
-		printf("}\n");
-	}
-}
-
-void TestCppClient::printConditions(const std::vector<std::shared_ptr<OrderCondition>> conditions) {
-	const size_t conditionsCount = conditions.size();
-	if (conditionsCount > 0) {
-		printf("\tConditions:{");
-		for (size_t i = 0; i < conditionsCount; ++i) {
-			std::string conditionStr = conditions.at(i).get()->toString();
-			printf("%s; ", conditionStr.c_str());
-		}
-		printf("}\n");
-	}
-}
-
 void TestCppClient::printSoftDollarTier(const SoftDollarTier& softDollarTier) {
 	printf("\tSoftDollarTier:{name=%s, val=%s, displayName=%s}\n", softDollarTier.name().c_str(), softDollarTier.val().c_str(), softDollarTier.displayName().c_str());
-}
-
-void TestCppClient::printDeltaNeutralContract(const DeltaNeutralContract* deltaNeutralContract) {
-	if (deltaNeutralContract != NULL) {
-		printf("\tDeltaNeutralContract:{conid=%s, delta=%s, price=%s}\n", Utils::intMaxString(deltaNeutralContract->conId).c_str(), Utils::doubleMaxString(deltaNeutralContract->delta).c_str(), Utils::doubleMaxString(deltaNeutralContract->price).c_str());
-	}
-}
-
-void TestCppClient::printComboLegs(const Contract::ComboLegListSPtr& comboLegList) {
-	const size_t comboLegListCount = comboLegList.get() ? comboLegList->size() : 0;
-	if (comboLegListCount > 0) {
-		printf("\tComboLegs:{");
-		for (size_t i = 0; i < comboLegListCount; ++i) {
-			const ComboLeg* comboLeg = ((*comboLegList)[i]).get();
-			printf("conId:%s, action:%s, ratio:%s, exchange:%s; ", Utils::intMaxString(comboLeg->conId).c_str(), comboLeg->action.c_str(), Utils::intMaxString(comboLeg->ratio).c_str(), comboLeg->exchange.c_str());
-		}
-		printf("}\n");
-	}
-}
-void TestCppClient::printOrderComboLegs(const Order::OrderComboLegListSPtr& orderComboLegList) {
-	const size_t orderComboLegListCount = orderComboLegList.get() ? orderComboLegList->size() : 0;
-	if (orderComboLegListCount > 0) {
-		printf("\tOrderComboLegs:{");
-		for (size_t i = 0; i < orderComboLegListCount; ++i) {
-			const OrderComboLeg* orderComboLeg = ((*orderComboLegList)[i]).get();
-			printf("price:%s; ", Utils::doubleMaxString(orderComboLeg->price).c_str());
-		}
-		printf("}\n");
-	}
 }
 
 void TestCppClient::printContractDetailsIneligibilityReasonList(const IneligibilityReasonListSPtr &ineligibilityReasonList) {
@@ -2554,26 +2440,8 @@ void TestCppClient::orderBound(long long permId, int clientId, int orderId) {
 }
 //! [orderbound]
 
-//! [completedorder]
-void TestCppClient::completedOrder(const Contract& contract, const Order& order, const OrderState& orderState) {
-    printf( "CompletedOrder. PermId: %s, ParentPermId: %s, Account: %s, Symbol: %s, SecType: %s, Exchange: %s:, Action: %s, OrderType: %s, TotalQty: %s, CashQty: %s, FilledQty: %s, "
-        "LmtPrice: %s, AuxPrice: %s, Status: %s, CompletedTime: %s, CompletedStatus: %s, MinTradeQty: %s, MinCompeteSize: %s, CompeteAgainstBestOffset: %s, MidOffsetAtWhole: %s, MidOffsetAtHalf: %s, "
-        "CustomerAccount: %s, ProfessionalCustomer: %s, Submitter: %s, ImbalanceOnly: %s\n",
-        Utils::llongMaxString(order.permId).c_str(), Utils::llongMaxString(order.parentPermId).c_str(), order.account.c_str(), contract.symbol.c_str(), contract.secType.c_str(), contract.exchange.c_str(),
-        order.action.c_str(), order.orderType.c_str(), DecimalFunctions::decimalStringToDisplay(order.totalQuantity).c_str(), Utils::doubleMaxString(order.cashQty).c_str(), DecimalFunctions::decimalStringToDisplay(order.filledQuantity).c_str(),
-        Utils::doubleMaxString(order.lmtPrice).c_str(), Utils::doubleMaxString(order.auxPrice).c_str(), orderState.status.c_str(), orderState.completedTime.c_str(), orderState.completedStatus.c_str(),
-        Utils::intMaxString(order.minTradeQty).c_str(), Utils::intMaxString(order.minCompeteSize).c_str(),
-        order.competeAgainstBestOffset == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID ? "UpToMid" : Utils::doubleMaxString(order.competeAgainstBestOffset).c_str(),
-        Utils::doubleMaxString(order.midOffsetAtWhole).c_str(), Utils::doubleMaxString(order.midOffsetAtHalf).c_str(),
-        order.customerAccount.c_str(), (order.professionalCustomer ? "true" : "false"), order.submitter.c_str(), (order.imbalanceOnly ? "true" : "false"));
-}
-//! [completedorder]
-
-//! [completedordersend]
-void TestCppClient::completedOrdersEnd() {
-	printf( "CompletedOrdersEnd\n");
-}
-//! [completedordersend]
+void TestCppClient::completedOrder(const Contract& contract, const Order& order, const OrderState& orderState) {}
+void TestCppClient::completedOrdersEnd() {}
 
 //! [replacefaend]
 void TestCppClient::replaceFAEnd(int reqId, const std::string& text) {
@@ -2628,12 +2496,22 @@ void TestCppClient::currentTimeInMillis(time_t timeInMillis) {
 #if !defined(USE_WIN_DLL)
 void TestCppClient::execDetailsProtoBuf(const protobuf::ExecutionDetails& executionDetailsProto) {}
 void TestCppClient::execDetailsEndProtoBuf(const protobuf::ExecutionDetailsEnd& executionDetailsEndProto) {}
-void TestCppClient::orderStatusProtoBuf(const protobuf::OrderStatus& orderStatusProto) {}
-void TestCppClient::openOrderProtoBuf(const protobuf::OpenOrder& openOrderProto) {}
-void TestCppClient::openOrdersEndProtoBuf(const protobuf::OpenOrdersEnd& openOrderEndProto) {}
+void TestCppClient::orderStatusProtoBuf(const protobuf::OrderStatus& orderStatusProto) {
+	printf("Order Status: %s\n", orderStatusProto.ShortDebugString().c_str());
+}
+void TestCppClient::openOrderProtoBuf(const protobuf::OpenOrder& openOrderProto) {
+	printf("Open Order: %s\n", openOrderProto.ShortDebugString().c_str());
+}
+void TestCppClient::openOrdersEndProtoBuf(const protobuf::OpenOrdersEnd& openOrdersEndProto) {
+	printf("Open Orders End: %s\n", openOrdersEndProto.ShortDebugString().c_str());
+}
 void TestCppClient::errorProtoBuf(const protobuf::ErrorMessage& errorProto) {}
-void TestCppClient::completedOrderProtoBuf(const protobuf::CompletedOrder& completedOrderProto) {}
-void TestCppClient::completedOrdersEndProtoBuf(const protobuf::CompletedOrdersEnd& completedOrdersEndProto) {}
+void TestCppClient::completedOrderProtoBuf(const protobuf::CompletedOrder& completedOrderProto) {
+	printf("Completed Order: %s\n", completedOrderProto.ShortDebugString().c_str());
+}
+void TestCppClient::completedOrdersEndProtoBuf(const protobuf::CompletedOrdersEnd& completedOrdersEndProto) {
+	printf("Completed Orders End: %s\n", completedOrdersEndProto.ShortDebugString().c_str());
+}
 void TestCppClient::orderBoundProtoBuf(const protobuf::OrderBound& orderBoundProto) {}
 void TestCppClient::contractDataProtoBuf(const protobuf::ContractData& contractDataProto) {}
 void TestCppClient::bondContractDataProtoBuf(const protobuf::ContractData& contractDataProto) {}

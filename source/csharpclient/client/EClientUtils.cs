@@ -118,6 +118,7 @@ namespace IBApi
             if (!Util.StringIsEmpty(order.ScaleTable)) orderProto.ScaleTable = order.ScaleTable;
             if (!Util.StringIsEmpty(order.HedgeType)) orderProto.HedgeType = order.HedgeType;
             if (!Util.StringIsEmpty(order.HedgeParam)) orderProto.HedgeParam = order.HedgeParam;
+            if (Util.IsValidValue(order.HedgeMaxSize)) orderProto.HedgeMaxSize = order.HedgeMaxSize;
 
 	        if (!Util.StringIsEmpty(order.AlgoStrategy)) orderProto.AlgoStrategy = order.AlgoStrategy;
             if (order.AlgoParams != null && order.AlgoParams.Any())

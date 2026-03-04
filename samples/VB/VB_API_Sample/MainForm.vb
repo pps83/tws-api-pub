@@ -3807,6 +3807,7 @@ Friend Class MainForm
 
         appendNonEmptyString(Utils.ListType.ServerResponses, "hedgeType", order.HedgeType)
         appendNonEmptyString(Utils.ListType.ServerResponses, "hedgeParam", order.HedgeParam)
+        appendValidIntValue(Utils.ListType.ServerResponses, "hedgeMaxSize", order.HedgeMaxSize)
 
         appendNonEmptyString(Utils.ListType.ServerResponses, "account", order.Account)
         appendNonEmptyString(Utils.ListType.ServerResponses, "modelCode", order.ModelCode)

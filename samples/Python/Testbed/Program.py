@@ -14,7 +14,7 @@ import os.path
 
 from ibapi import wrapper
 from ibapi.client import EClient
-from ibapi.utils import getTimeStrFromMillis, longMaxString, decimalMaxString, getEnumTypeName
+from ibapi.utils import getTimeStrFromMillis, longMaxString, decimalMaxString, getEnumTypeName, printProtoSingleLine
 from ibapi.utils import iswrapper
 
 # types
@@ -39,6 +39,8 @@ from ScannerSubscriptionSamples import ScannerSubscriptionSamples
 from FaAllocationSamples import FaAllocationSamples
 from ibapi.scanner import ScanData
 from decimal import Decimal
+from ContractSamplesProto import ContractSamplesProto
+from OrderSamplesProto import OrderSamplesProto
 
 from ibapi.protobuf.OrderStatus_pb2 import OrderStatus as OrderStatusProto
 from ibapi.protobuf.OpenOrder_pb2 import OpenOrder as OpenOrderProto
@@ -371,7 +373,8 @@ class TestApp(TestWrapper, TestClient):
             #self.wshCalendarOperations()
             #self.algoSamples()
             #self.conditionSamples()
-            self.configOperations_req()
+            #self.configOperations_req()
+            self.orderParentChildOperations_req()
 
             
             print("Executing requests ... finished")
@@ -429,46 +432,14 @@ class TestApp(TestWrapper, TestClient):
 
     @iswrapper
     # ! [openorder]
-    def openOrder(self, orderId: OrderId, contract: Contract, order: Order,
-                  orderState: OrderState):
+    def openOrder(self, orderId: OrderId, contract: Contract, order: Order, orderState: OrderState):
         super().openOrder(orderId, contract, order, orderState)
-        print("OpenOrder. PermId:", longMaxString(order.permId), "ClientId:", intMaxString(order.clientId), " OrderId:", intMaxString(orderId), 
-              "Account:", order.account, "Symbol:", contract.symbol, "SecType:", contract.secType, "Strike:", floatMaxString(contract.strike),
-              "Exchange:", contract.exchange, "Action:", order.action, "OrderType:", order.orderType,
-              "TotalQty:", decimalMaxString(order.totalQuantity), "CashQty:", floatMaxString(order.cashQty), 
-              "LmtPrice:", floatMaxString(order.lmtPrice), "AuxPrice:", floatMaxString(order.auxPrice), "Status:", orderState.status,
-              "MinTradeQty:", intMaxString(order.minTradeQty), "MinCompeteSize:", intMaxString(order.minCompeteSize),
-              "competeAgainstBestOffset:", "UpToMid" if order.competeAgainstBestOffset == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID else floatMaxString(order.competeAgainstBestOffset),
-              "MidOffsetAtWhole:", floatMaxString(order.midOffsetAtWhole),"MidOffsetAtHalf:" ,floatMaxString(order.midOffsetAtHalf),
-              "FAGroup:", order.faGroup, "FAMethod:", order.faMethod, "CustomerAccount:", order.customerAccount, "ProfessionalCustomer:", order.professionalCustomer, 
-              "BondAccruedInterest:", order.bondAccruedInterest, "IncludeOvernight:", order.includeOvernight, "ExtOperator:", order.extOperator, 
-              "ManualOrderIndicator:", intMaxString(order.manualOrderIndicator), "Submitter:", order.submitter, "ImbalanceOnly:", order.imbalanceOnly, "AlgoStrategy:", order.algoStrategy,
-              "PostOnly:", order.postOnly, "AllowPreOpen:", order.allowPreOpen, "IgnoreOpenAuction:", order.ignoreOpenAuction, "Deactivate:", order.deactivate,
-              "ActiveStartTime:", order.activeStartTime, "ActiveStopTime:", order.activeStopTime, "SeekPriceImprovement:", ("True" if order.seekPriceImprovement else "False"),
-              "WhatIfType:", order.whatIfType, "RouteMarketableToBbo:", ("True" if order.routeMarketableToBbo else "False"))
-
-        self.printTagValueList(order.algoParams, "AlgoParams")
-        self.printComboLegs(contract.comboLegs)
-        self.printOrderComboLegs(order.orderComboLegs)
-        self.printDeltaNeutralContract(contract.deltaNeutralContract)
-        self.printTagValueList(order.smartComboRoutingParams, "SmartComboRoutingParams")
-        self.printConditions(order.conditions)
-        self.printSoftDollarTier(order.softDollarTier)
-        
-        if order.whatIf:
-            print(orderState)
-
-        order.contract = contract
-        self.permId2ord[order.permId] = order
     # ! [openorder]
 
     @iswrapper
     # ! [openorderend]
     def openOrderEnd(self):
         super().openOrderEnd()
-        print("OpenOrderEnd")
-
-        logging.debug("Received %d openOrders", len(self.permId2ord))
     # ! [openorderend]
 
     @iswrapper
@@ -477,13 +448,7 @@ class TestApp(TestWrapper, TestClient):
                     remaining: Decimal, avgFillPrice: float, permId: int,
                     parentId: int, lastFillPrice: float, clientId: int,
                     whyHeld: str, mktCapPrice: float):
-        super().orderStatus(orderId, status, filled, remaining,
-                            avgFillPrice, permId, parentId, lastFillPrice, clientId, whyHeld, mktCapPrice)
-        print("OrderStatus. Id:", orderId, "Status:", status, "Filled:", decimalMaxString(filled),
-              "Remaining:", decimalMaxString(remaining), "AvgFillPrice:", floatMaxString(avgFillPrice),
-              "PermId:", longMaxString(permId), "ParentId:", intMaxString(parentId), "LastFillPrice:",
-              floatMaxString(lastFillPrice), "ClientId:", intMaxString(clientId), "WhyHeld:",
-              whyHeld, "MktCapPrice:", floatMaxString(mktCapPrice))
+        super().orderStatus(orderId, status, filled, remaining, avgFillPrice, permId, parentId, lastFillPrice, clientId, whyHeld, mktCapPrice)
     # ! [orderstatus]
 
 
@@ -2138,6 +2103,15 @@ class TestApp(TestWrapper, TestClient):
         self.updateConfigProtoBuf(ConfigSamples.UpdateConfigOrderIdReset(20005));
         # ! [update_config_request_order_id_reset]
 
+    def orderParentChildOperations_req(self):
+        # ! [beta_hedge_order]
+        parentOrderId = self.nextOrderId()
+        childOrderId = self.nextOrderId()
+        self.placeOrderProtoBuf(OrderSamplesProto.createPlaceOrderRequest(parentOrderId, ContractSamplesProto.IBMStockAtSmart(), OrderSamplesProto.LimitOrder("BUY", Decimal("100"), 40, False)));
+        time.sleep(1)
+        self.placeOrderProtoBuf(OrderSamplesProto.createPlaceOrderRequest(childOrderId, ContractSamplesProto.MSFTStockAtSmart(), OrderSamplesProto.BetaHedgeOrder(parentOrderId, "SELL", "0.05", 75, True)));
+        # ! [beta_hedge_order]
+
     @iswrapper
     # ! [execdetails]
     def execDetails(self, reqId: int, contract: Contract, execution: Execution):
@@ -2171,23 +2145,12 @@ class TestApp(TestWrapper, TestClient):
     def completedOrder(self, contract: Contract, order: Order,
                   orderState: OrderState):
         super().completedOrder(contract, order, orderState)
-        print("CompletedOrder. PermId:", longMaxString(order.permId), "ParentPermId:", longMaxString(order.parentPermId), "Account:", order.account, 
-              "Symbol:", contract.symbol, "SecType:", contract.secType, "Exchange:", contract.exchange, 
-              "Action:", order.action, "OrderType:", order.orderType, "TotalQty:", decimalMaxString(order.totalQuantity), 
-              "CashQty:", floatMaxString(order.cashQty), "FilledQty:", decimalMaxString(order.filledQuantity), 
-              "LmtPrice:", floatMaxString(order.lmtPrice), "AuxPrice:", floatMaxString(order.auxPrice), "Status:", orderState.status,
-              "Completed time:", orderState.completedTime, "Completed Status:" + orderState.completedStatus,
-              "MinTradeQty:", intMaxString(order.minTradeQty), "MinCompeteSize:", intMaxString(order.minCompeteSize),
-              "competeAgainstBestOffset:", "UpToMid" if order.competeAgainstBestOffset == COMPETE_AGAINST_BEST_OFFSET_UP_TO_MID else floatMaxString(order.competeAgainstBestOffset),
-              "MidOffsetAtWhole:", floatMaxString(order.midOffsetAtWhole),"MidOffsetAtHalf:" ,floatMaxString(order.midOffsetAtHalf), "CustomerAccount:", order.customerAccount,
-              "ProfessionalCustomer:", order.professionalCustomer, "Submitter:", order.submitter, "ImbalanceOnly:", order.imbalanceOnly)
     # ! [completedorder]
 
     @iswrapper
     # ! [completedordersend]
     def completedOrdersEnd(self):
         super().completedOrdersEnd()
-        print("CompletedOrdersEnd")
     # ! [completedordersend]
 
     @iswrapper
@@ -2235,61 +2198,28 @@ class TestApp(TestWrapper, TestClient):
         print("CurrentTimeInMillis:", timeInMillis, "-", getTimeStrFromMillis(timeInMillis))
     # ! [currenttimeinmillis]
 
-    def printTagValueList(self, tagValueList: list[TagValue], listName: str):
-        if tagValueList is not None and tagValueList: 
-            print("\t", listName, "{", end=" ")
-            for tagValue in tagValueList: 
-                print(tagValue.tag, "=", tagValue.value, end=" ")
-            print("}")
-
-    def printConditions(self, conditions: list[OrderCondition]):
-        if conditions is not None and conditions: 
-            print("\tConditions: {", end=" ")
-            for condition in conditions: 
-                print(condition, ";", end=" ")
-            print("}")
-
-    def printSoftDollarTier(self, softDollarTier: SoftDollarTier):
-        print("\tSoftDollarTier: {name:", softDollarTier.name, "val:", softDollarTier.val, "displayName:", softDollarTier.displayName, "}");
-        
-    def printDeltaNeutralContract(self, deltaNeutralContract: DeltaNeutralContract):
-        if deltaNeutralContract is not None:
-            print("\tDeltaNeutralContract: {conid:", intMaxString(deltaNeutralContract.conId), "delta:", floatMaxString(deltaNeutralContract.delta), "price:" + floatMaxString(deltaNeutralContract.price), "}");
-
-    def printComboLegs(self, comboLegList: list[ComboLeg]):
-        if comboLegList is not None and comboLegList:
-            print("\tComboLegs:{", end=" ");
-            for comboLeg in comboLegList: 
-                print("conId: ", intMaxString(comboLeg.conId), "action: ", comboLeg.action, "ratio: ", intMaxString(comboLeg.ratio), "exchange: " + comboLeg.exchange, ";", end=" ");
-            print("}");
-
-    def printOrderComboLegs(self, orderComboLegList: list[OrderComboLeg]):
-        if orderComboLegList is not None and orderComboLegList:
-            print("\tOrderComboLegs:{", end=" ");
-            for orderComboLeg in orderComboLegList: 
-                print("price: ", floatMaxString(orderComboLeg.price), ";", end=" ");
-            print("}");
-
     # Protobuf
     @iswrapper
     # ! [orderstatus_protobuf]
     def orderStatusProtoBuf(self, orderStatusProto: OrderStatusProto):
         super().orderStatusProtoBuf(orderStatusProto)
-        print("OrderStatusProtoBuf")
+        printProtoSingleLine("OrderStatus:", orderStatusProto)
     # ! [orderstatus_protobuf]
 
     # ! [openorder_protobuf]
     @iswrapper
     def openOrderProtoBuf(self, openOrderProto: OpenOrderProto):
         super().openOrderProtoBuf(openOrderProto)
-        print("OpenOrderProtoBuf")
+        printProtoSingleLine("OpenOrder:", openOrderProto)
+        self.permId2ord[openOrderProto.order.permId] = openOrderProto.order
     # ! [openorder_protobuf]
 
     # ! [openordersend_protobuf]
     @iswrapper
     def openOrdersEndProtoBuf(self, openOrdersEndProto: OpenOrdersEndProto):
         super().openOrdersEndProtoBuf(openOrdersEndProto)
-        print("OpenOrdersEndProtoBuf")
+        printProtoSingleLine("OpenOrdersEnd:", openOrdersEndProto)
+        logging.debug("Received %d openOrders", len(self.permId2ord))
     # ! [openordersend_protobuf]
 
     # ! [errormessage_protobuf]
@@ -2317,14 +2247,14 @@ class TestApp(TestWrapper, TestClient):
     @iswrapper
     def completedOrderProtoBuf(self, completedOrderProto: CompletedOrderProto):
         super().completedOrderProtoBuf(completedOrderProto)
-        print("CompletedOrderProtoBuf")
+        printProtoSingleLine("CompletedOrder:", completedOrderProto)
     # ! [completedorder_protobuf]
 
     # ! [completedordersend_protobuf]
     @iswrapper
     def completedOrdersEndProtoBuf(self, completedOrdersEndProto: CompletedOrdersEndProto):
         super().completedOrdersEndProtoBuf(completedOrdersEndProto)
-        print("CompletedOrdersEndProtoBuf")
+        printProtoSingleLine("CompletedOrdersEnd:", completedOrdersEndProto)
     # ! [completedordersend_protobuf]
 
     # ! [orderbound_protobuf]

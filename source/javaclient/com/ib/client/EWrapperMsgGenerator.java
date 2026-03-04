@@ -7,6 +7,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
+
+import com.google.protobuf.Message;
+import com.google.protobuf.TextFormat;
 import com.ib.client.Types.SecType;
 import com.ib.client.protobuf.ConfigResponseProto;
 import com.ib.client.protobuf.TickReqParamsProto;
@@ -871,6 +874,7 @@ public class EWrapperMsgGenerator {
         Util.appendBooleanFlag(sb, "scaleRandomPercent", order.scaleRandomPercent());
         Util.appendNonEmptyString(sb, "hedgeType", order.getHedgeType());
         Util.appendNonEmptyString(sb, "hedgeParam", order.hedgeParam());
+        Util.appendValidIntValue(sb, "hedgeMaxSize", order.hedgeMaxSize());
         Util.appendNonEmptyString(sb, "account", order.account());
         Util.appendNonEmptyString(sb, "modelCode", order.modelCode());
         Util.appendNonEmptyString(sb, "settlingFirm", order.settlingFirm());
@@ -1097,6 +1101,12 @@ public class EWrapperMsgGenerator {
         if (tickReqParamsProto.hasSnapshotPermissions()) sb.append("snapshotPermissions=").append(tickReqParamsProto.getSnapshotPermissions()).append(" ");
         if (tickReqParamsProto.hasLastPricePrecision()) sb.append("lastPricePrecision=").append(tickReqParamsProto.getLastPricePrecision()).append(" ");
         if (tickReqParamsProto.hasLastSizePrecision()) sb.append("lastSizePrecision=").append(tickReqParamsProto.getLastSizePrecision());
+        return sb.toString();
+    }
+    
+    public static String printProtoSingleLine(String header, Message message) {
+        final StringBuilder sb = new StringBuilder(1024);
+        sb.append(header).append(TextFormat.printer().emittingSingleLine(true).printToString(message));
         return sb.toString();
     }
 
