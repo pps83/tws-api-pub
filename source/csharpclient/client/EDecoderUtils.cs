@@ -320,7 +320,7 @@ namespace IBApi
                         case OrderConditionType.Volume:
                             orderCondition = createVolumeCondition(orderConditionProto);
                             break;
-                        case OrderConditionType.PercentCange:
+                        case OrderConditionType.PercentChange:
                             orderCondition = createPercentChangeCondition(orderConditionProto);
                             break;
                     }
@@ -394,7 +394,7 @@ namespace IBApi
         }
 
         private static PercentChangeCondition createPercentChangeCondition(protobuf.OrderCondition orderConditionProto) {
-            PercentChangeCondition percentChangeCondition = (PercentChangeCondition)OrderCondition.Create(OrderConditionType.PercentCange);
+            PercentChangeCondition percentChangeCondition = (PercentChangeCondition)OrderCondition.Create(OrderConditionType.PercentChange);
             setContractConditionFields(orderConditionProto, percentChangeCondition);
             if (orderConditionProto.HasChangePercent) percentChangeCondition.ChangePercent = orderConditionProto.ChangePercent;
             return percentChangeCondition;

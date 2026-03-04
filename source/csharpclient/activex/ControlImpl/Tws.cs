@@ -1359,7 +1359,7 @@ namespace TWSLib
         }
 
 
-        public delegate void updatePortfolioDelegate(string symbol, string secType, string lastTradeDate, double strike, string right, string currency, string localSymbol, int position, double marketPrice, double marketValue, double averageCost, double unrealizedPNL, double realizedPNL, string accountName);
+        public delegate void updatePortfolioDelegate(string symbol, string secType, string lastTradeDate, double strike, string right, string currency, string localSymbol, double position, double marketPrice, double marketValue, double averageCost, double unrealizedPNL, double realizedPNL, string accountName);
         public event updatePortfolioDelegate updatePortfolio;
 
         public delegate void updatePortfolioExDelegate(IContract contract, object position, double marketPrice,
@@ -1995,7 +1995,14 @@ namespace TWSLib
                 sc.Post(state => tmp(reqId, new ComSmartComponentList(theMap)), null);
         }
 
-        void EWrapper.tickReqParams(int tickerId, double minTick, string bboExchange, int snapshotPermissions) { }
+        public delegate void tickReqParamsDelegate(int tickerId, double minTick, string bboExchange, int snapshotPermissions);
+        public event tickReqParamsDelegate tickReqParams;
+        void EWrapper.tickReqParams(int tickerId, double minTick, string bboExchange, int snapshotPermissions)
+        {
+            var t_tickReqParams = this.tickReqParams;
+            if (t_tickReqParams != null)
+                sc.Post(state => t_tickReqParams(tickerId, minTick, bboExchange, snapshotPermissions), null);
+        }
 
         public delegate void newsProvidersDelegate(INewsProviderList newsProviders);
         public event newsProvidersDelegate newsProviders;
