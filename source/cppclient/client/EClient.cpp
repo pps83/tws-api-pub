@@ -165,9 +165,14 @@ void EClient::EncodeFieldMax(std::ostream& os, double doubleValue)
 // "raw" encoders
 void EClient::EncodeRawInt(std::ostream& buf, int intValue)
 {
-    char arrayOfBytes[RAW_INT_LEN] = { 0 };
-    memcpy(arrayOfBytes, &intValue, sizeof intValue);
-    std::reverse(arrayOfBytes, arrayOfBytes + sizeof intValue);
+    uint32_t val = static_cast<uint32_t>(intValue);
+    // write `val` in Big-Endian order (equivalent to htonl)
+    char arrayOfBytes[RAW_INT_LEN] = {
+        static_cast<char>((val >> 24) & 0xFF),
+        static_cast<char>((val >> 16) & 0xFF),
+        static_cast<char>((val >> 8) & 0xFF),
+        static_cast<char>(val & 0xFF)
+    };
     buf.write(arrayOfBytes, sizeof(arrayOfBytes));
 }
 
