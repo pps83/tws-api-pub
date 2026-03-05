@@ -1,4 +1,4 @@
-' Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+' Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 Imports Google.Protobuf
@@ -646,17 +646,11 @@ Namespace Samples
         End Sub
         '! [newsArticle]
 
-        '! [historicalNews]
         Public Sub historicalNews(requestId As Integer, time As String, providerCode As String, articleId As String, headline As String) Implements IBApi.EWrapper.historicalNews
-            Console.WriteLine("Historical News. Request Id: " & requestId & ", Time: " & time & ", Provider Code: " & providerCode & ", Article Id: " & articleId & ", Headline: " & headline)
         End Sub
-        '! [historicalNews]
 
-        '! [historicalNewsEnd]
         Public Sub historicalNewsEnd(requestId As Integer, hasMore As Boolean) Implements IBApi.EWrapper.historicalNewsEnd
-            Console.WriteLine("Historical News End. Request Id: " & requestId & ", Has More: " & hasMore)
         End Sub
-        '! [historicalNewsEnd]
 
         '! [headTimestamp]
         Public Sub headTimestamp(requestId As Integer, timeStamp As String) Implements IBApi.EWrapper.headTimestamp
@@ -1030,11 +1024,11 @@ Namespace Samples
         End Sub
 
         Public Sub historicalNewsProtoBuf(historicalNewsProto As IBApi.protobuf.HistoricalNews) Implements IBApi.EWrapper.historicalNewsProtoBuf
-
+            Util.printProtoSingleLine("Historical News: ", historicalNewsProto)
         End Sub
 
         Public Sub historicalNewsEndProtoBuf(historicalNewsEndProto As IBApi.protobuf.HistoricalNewsEnd) Implements IBApi.EWrapper.historicalNewsEndProtoBuf
-
+            Util.printProtoSingleLine("Historical News End: ", historicalNewsEndProto)
         End Sub
 
         Public Sub wshMetaDataProtoBuf(wshMetaDataProto As IBApi.protobuf.WshMetaData) Implements IBApi.EWrapper.wshMetaDataProtoBuf

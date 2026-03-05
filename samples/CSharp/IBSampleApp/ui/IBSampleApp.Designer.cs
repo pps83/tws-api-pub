@@ -1,4 +1,4 @@
-/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using IBSampleApp.types;
@@ -277,6 +277,38 @@ namespace IBSampleApp
             this.contractInfoTab = new System.Windows.Forms.TabControl();
             this.contractDetailsPage = new System.Windows.Forms.TabPage();
             this.contractDetailsGrid = new System.Windows.Forms.DataGridView();
+            this.contractDeatilsSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLocalSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsSecType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsCurrency = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsExchange = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsPrimaryExch = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLastTradeDateOrContractMonth = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLastTradeDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsMultiplier = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsStrike = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsRight = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDeatilsConId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsAggGroup = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsUnderSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsUnderSecType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsMarketRuleIds = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsRealExpirationDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsContractMonth = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLastTradeTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsTimeZoneId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsTradingHours = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsLiquidHours = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsStockType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsMinSize = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsSuggestedSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsEventContract1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsEventContractDescription1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractDetailsEventContractDescription2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractMinAlgoSize = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractLastPricePrecision = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.contractLastSizePrecision = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.fundamentalsPage = new System.Windows.Forms.TabPage();
             this.fundamentalsOutput = new System.Windows.Forms.TextBox();
             this.optionChainPage = new System.Windows.Forms.TabPage();
@@ -760,38 +792,6 @@ namespace IBSampleApp
             this.buttonRequestConfig = new System.Windows.Forms.Button();
             this.configOutput = new System.Windows.Forms.TextBox();
             this.connectOptions_label_CT = new System.Windows.Forms.Label();
-            this.contractDeatilsSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsLocalSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsSecType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsCurrency = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsExchange = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsPrimaryExch = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsLastTradeDateOrContractMonth = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsLastTradeDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsMultiplier = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsStrike = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsRight = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDeatilsConId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsAggGroup = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsUnderSymbol = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsUnderSecType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsMarketRuleIds = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsRealExpirationDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsContractMonth = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsLastTradeTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsTimeZoneId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsTradingHours = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsLiquidHours = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsStockType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsMinSize = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsSuggestedSizeIncrement = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsEventContract1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsEventContractDescription1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractDetailsEventContractDescription2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractMinAlgoSize = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractLastPricePrecision = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.contractLastSizePrecision = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.comboTab.SuspendLayout();
             this.comboDeltaNeutralBox.SuspendLayout();
             this.comboLegsBox.SuspendLayout();
@@ -2257,22 +2257,22 @@ namespace IBSampleApp
             this.groupBoxHistoricalNews.Controls.Add(this.labelHistoricalNewsTotalResults);
             this.groupBoxHistoricalNews.Location = new System.Drawing.Point(6, 6);
             this.groupBoxHistoricalNews.Name = "groupBoxHistoricalNews";
-            this.groupBoxHistoricalNews.Size = new System.Drawing.Size(268, 168);
+            this.groupBoxHistoricalNews.Size = new System.Drawing.Size(426, 168);
             this.groupBoxHistoricalNews.TabIndex = 0;
             this.groupBoxHistoricalNews.TabStop = false;
             this.groupBoxHistoricalNews.Text = "Historical News";
             // 
             // textBoxHistoricalNewsProviderCodes
             // 
-            this.textBoxHistoricalNewsProviderCodes.Location = new System.Drawing.Point(110, 36);
+            this.textBoxHistoricalNewsProviderCodes.Location = new System.Drawing.Point(283, 40);
             this.textBoxHistoricalNewsProviderCodes.Name = "textBoxHistoricalNewsProviderCodes";
             this.textBoxHistoricalNewsProviderCodes.Size = new System.Drawing.Size(123, 20);
             this.textBoxHistoricalNewsProviderCodes.TabIndex = 3;
-            this.textBoxHistoricalNewsProviderCodes.Text = "BZ+FLY";
+            this.textBoxHistoricalNewsProviderCodes.Text = "BRFUPDN+BRFG";
             // 
             // buttonRequestHistoricalNews
             // 
-            this.buttonRequestHistoricalNews.Location = new System.Drawing.Point(71, 137);
+            this.buttonRequestHistoricalNews.Location = new System.Drawing.Point(127, 139);
             this.buttonRequestHistoricalNews.Name = "buttonRequestHistoricalNews";
             this.buttonRequestHistoricalNews.Size = new System.Drawing.Size(139, 23);
             this.buttonRequestHistoricalNews.TabIndex = 62;
@@ -2303,13 +2303,13 @@ namespace IBSampleApp
             this.labelHistoricalNewsEndDateTime.AutoSize = true;
             this.labelHistoricalNewsEndDateTime.Location = new System.Drawing.Point(13, 93);
             this.labelHistoricalNewsEndDateTime.Name = "labelHistoricalNewsEndDateTime";
-            this.labelHistoricalNewsEndDateTime.Size = new System.Drawing.Size(80, 13);
+            this.labelHistoricalNewsEndDateTime.Size = new System.Drawing.Size(253, 13);
             this.labelHistoricalNewsEndDateTime.TabIndex = 6;
-            this.labelHistoricalNewsEndDateTime.Text = "End Date/Time";
+            this.labelHistoricalNewsEndDateTime.Text = "End Date/Time - News: from that moment up to now";
             // 
             // textBoxHistoricalNewsTotalResults
             // 
-            this.textBoxHistoricalNewsTotalResults.Location = new System.Drawing.Point(110, 111);
+            this.textBoxHistoricalNewsTotalResults.Location = new System.Drawing.Point(283, 115);
             this.textBoxHistoricalNewsTotalResults.Name = "textBoxHistoricalNewsTotalResults";
             this.textBoxHistoricalNewsTotalResults.Size = new System.Drawing.Size(123, 20);
             this.textBoxHistoricalNewsTotalResults.TabIndex = 9;
@@ -2320,13 +2320,13 @@ namespace IBSampleApp
             this.labelHistoricalNewsStartDateTime.AutoSize = true;
             this.labelHistoricalNewsStartDateTime.Location = new System.Drawing.Point(13, 68);
             this.labelHistoricalNewsStartDateTime.Name = "labelHistoricalNewsStartDateTime";
-            this.labelHistoricalNewsStartDateTime.Size = new System.Drawing.Size(83, 13);
+            this.labelHistoricalNewsStartDateTime.Size = new System.Drawing.Size(267, 13);
             this.labelHistoricalNewsStartDateTime.TabIndex = 4;
-            this.labelHistoricalNewsStartDateTime.Text = "Start Date/Time";
+            this.labelHistoricalNewsStartDateTime.Text = "Start Date/Time - News: all historical up to that moment";
             // 
             // textBoxHistoricalNewsContractId
             // 
-            this.textBoxHistoricalNewsContractId.Location = new System.Drawing.Point(110, 11);
+            this.textBoxHistoricalNewsContractId.Location = new System.Drawing.Point(283, 15);
             this.textBoxHistoricalNewsContractId.Name = "textBoxHistoricalNewsContractId";
             this.textBoxHistoricalNewsContractId.Size = new System.Drawing.Size(123, 20);
             this.textBoxHistoricalNewsContractId.TabIndex = 1;
@@ -2334,14 +2334,14 @@ namespace IBSampleApp
             // 
             // textBoxHistoricalNewsStartDateTime
             // 
-            this.textBoxHistoricalNewsStartDateTime.Location = new System.Drawing.Point(110, 61);
+            this.textBoxHistoricalNewsStartDateTime.Location = new System.Drawing.Point(283, 65);
             this.textBoxHistoricalNewsStartDateTime.Name = "textBoxHistoricalNewsStartDateTime";
             this.textBoxHistoricalNewsStartDateTime.Size = new System.Drawing.Size(123, 20);
             this.textBoxHistoricalNewsStartDateTime.TabIndex = 5;
             // 
             // textBoxHistoricalNewsEndDateTime
             // 
-            this.textBoxHistoricalNewsEndDateTime.Location = new System.Drawing.Point(110, 86);
+            this.textBoxHistoricalNewsEndDateTime.Location = new System.Drawing.Point(283, 90);
             this.textBoxHistoricalNewsEndDateTime.Name = "textBoxHistoricalNewsEndDateTime";
             this.textBoxHistoricalNewsEndDateTime.Size = new System.Drawing.Size(123, 20);
             this.textBoxHistoricalNewsEndDateTime.TabIndex = 7;
@@ -3349,6 +3349,166 @@ namespace IBSampleApp
             this.contractDetailsGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.contractDetailsGrid.Size = new System.Drawing.Size(1216, 231);
             this.contractDetailsGrid.TabIndex = 0;
+            // 
+            // contractDeatilsSymbol
+            // 
+            this.contractDeatilsSymbol.HeaderText = "Symbol";
+            this.contractDeatilsSymbol.Name = "contractDeatilsSymbol";
+            // 
+            // contractDetailsLocalSymbol
+            // 
+            this.contractDetailsLocalSymbol.HeaderText = "LocalSymbol";
+            this.contractDetailsLocalSymbol.Name = "contractDetailsLocalSymbol";
+            // 
+            // contractDetailsSecType
+            // 
+            this.contractDetailsSecType.HeaderText = "SecType";
+            this.contractDetailsSecType.Name = "contractDetailsSecType";
+            // 
+            // contractDetailsCurrency
+            // 
+            this.contractDetailsCurrency.HeaderText = "Currency";
+            this.contractDetailsCurrency.Name = "contractDetailsCurrency";
+            // 
+            // contractDetailsExchange
+            // 
+            this.contractDetailsExchange.HeaderText = "Exchange";
+            this.contractDetailsExchange.Name = "contractDetailsExchange";
+            // 
+            // contractDetailsPrimaryExch
+            // 
+            this.contractDetailsPrimaryExch.HeaderText = "PrimaryExch";
+            this.contractDetailsPrimaryExch.Name = "contractDetailsPrimaryExch";
+            // 
+            // contractDetailsLastTradeDateOrContractMonth
+            // 
+            this.contractDetailsLastTradeDateOrContractMonth.HeaderText = "LastTradeDateOrContractMonth";
+            this.contractDetailsLastTradeDateOrContractMonth.Name = "contractDetailsLastTradeDateOrContractMonth";
+            // 
+            // contractDetailsLastTradeDate
+            // 
+            this.contractDetailsLastTradeDate.HeaderText = "LastTradeDate";
+            this.contractDetailsLastTradeDate.Name = "contractDetailsLastTradeDate";
+            // 
+            // contractDetailsMultiplier
+            // 
+            this.contractDetailsMultiplier.HeaderText = "Multiplier";
+            this.contractDetailsMultiplier.Name = "contractDetailsMultiplier";
+            // 
+            // contractDetailsStrike
+            // 
+            this.contractDetailsStrike.HeaderText = "Strike";
+            this.contractDetailsStrike.Name = "contractDetailsStrike";
+            // 
+            // contractDetailsRight
+            // 
+            this.contractDetailsRight.HeaderText = "Right";
+            this.contractDetailsRight.Name = "contractDetailsRight";
+            // 
+            // contractDeatilsConId
+            // 
+            this.contractDeatilsConId.HeaderText = "ConId";
+            this.contractDeatilsConId.Name = "contractDeatilsConId";
+            // 
+            // contractDetailsAggGroup
+            // 
+            this.contractDetailsAggGroup.HeaderText = "AggGroup";
+            this.contractDetailsAggGroup.Name = "contractDetailsAggGroup";
+            // 
+            // contractDetailsUnderSymbol
+            // 
+            this.contractDetailsUnderSymbol.HeaderText = "UnderSymbol";
+            this.contractDetailsUnderSymbol.Name = "contractDetailsUnderSymbol";
+            // 
+            // contractDetailsUnderSecType
+            // 
+            this.contractDetailsUnderSecType.HeaderText = "UnderSecType";
+            this.contractDetailsUnderSecType.Name = "contractDetailsUnderSecType";
+            // 
+            // contractDetailsMarketRuleIds
+            // 
+            this.contractDetailsMarketRuleIds.HeaderText = "MarketRuleIds";
+            this.contractDetailsMarketRuleIds.Name = "contractDetailsMarketRuleIds";
+            // 
+            // contractDetailsRealExpirationDate
+            // 
+            this.contractDetailsRealExpirationDate.HeaderText = "RealExpirationDate";
+            this.contractDetailsRealExpirationDate.Name = "contractDetailsRealExpirationDate";
+            // 
+            // contractDetailsContractMonth
+            // 
+            this.contractDetailsContractMonth.HeaderText = "ContractMonth";
+            this.contractDetailsContractMonth.Name = "contractDetailsContractMonth";
+            // 
+            // contractDetailsLastTradeTime
+            // 
+            this.contractDetailsLastTradeTime.HeaderText = "LastTradeTime";
+            this.contractDetailsLastTradeTime.Name = "contractDetailsLastTradeTime";
+            // 
+            // contractDetailsTimeZoneId
+            // 
+            this.contractDetailsTimeZoneId.HeaderText = "TimeZoneId";
+            this.contractDetailsTimeZoneId.Name = "contractDetailsTimeZoneId";
+            // 
+            // contractDetailsTradingHours
+            // 
+            this.contractDetailsTradingHours.HeaderText = "Trading Hours";
+            this.contractDetailsTradingHours.Name = "contractDetailsTradingHours";
+            // 
+            // contractDetailsLiquidHours
+            // 
+            this.contractDetailsLiquidHours.HeaderText = "Liquid Hours";
+            this.contractDetailsLiquidHours.Name = "contractDetailsLiquidHours";
+            // 
+            // contractDetailsStockType
+            // 
+            this.contractDetailsStockType.HeaderText = "StockType";
+            this.contractDetailsStockType.Name = "contractDetailsStockType";
+            // 
+            // contractDetailsMinSize
+            // 
+            this.contractDetailsMinSize.HeaderText = "MinSize";
+            this.contractDetailsMinSize.Name = "contractDetailsMinSize";
+            // 
+            // contractDetailsSizeIncrement
+            // 
+            this.contractDetailsSizeIncrement.HeaderText = "SizeIncrement";
+            this.contractDetailsSizeIncrement.Name = "contractDetailsSizeIncrement";
+            // 
+            // contractDetailsSuggestedSizeIncrement
+            // 
+            this.contractDetailsSuggestedSizeIncrement.HeaderText = "SuggestedSizeIncrement";
+            this.contractDetailsSuggestedSizeIncrement.Name = "contractDetailsSuggestedSizeIncrement";
+            // 
+            // contractDetailsEventContract1
+            // 
+            this.contractDetailsEventContract1.HeaderText = "Event Contract 1";
+            this.contractDetailsEventContract1.Name = "contractDetailsEventContract1";
+            // 
+            // contractDetailsEventContractDescription1
+            // 
+            this.contractDetailsEventContractDescription1.HeaderText = "Event Descr 1";
+            this.contractDetailsEventContractDescription1.Name = "contractDetailsEventContractDescription1";
+            // 
+            // contractDetailsEventContractDescription2
+            // 
+            this.contractDetailsEventContractDescription2.HeaderText = "Event Descr 2";
+            this.contractDetailsEventContractDescription2.Name = "contractDetailsEventContractDescription2";
+            // 
+            // contractMinAlgoSize
+            // 
+            this.contractMinAlgoSize.HeaderText = "MinAlgoSize";
+            this.contractMinAlgoSize.Name = "contractMinAlgoSize";
+            // 
+            // contractLastPricePrecision
+            // 
+            this.contractLastPricePrecision.HeaderText = "Last Price Precision";
+            this.contractLastPricePrecision.Name = "contractLastPricePrecision";
+            // 
+            // contractLastSizePrecision
+            // 
+            this.contractLastSizePrecision.HeaderText = "Last Size Precision";
+            this.contractLastSizePrecision.Name = "contractLastSizePrecision";
             // 
             // fundamentalsPage
             // 
@@ -7939,166 +8099,6 @@ namespace IBSampleApp
             this.connectOptions_label_CT.Size = new System.Drawing.Size(84, 13);
             this.connectOptions_label_CT.TabIndex = 12;
             this.connectOptions_label_CT.Text = "Connect options";
-            // 
-            // contractDeatilsSymbol
-            // 
-            this.contractDeatilsSymbol.HeaderText = "Symbol";
-            this.contractDeatilsSymbol.Name = "contractDeatilsSymbol";
-            // 
-            // contractDetailsLocalSymbol
-            // 
-            this.contractDetailsLocalSymbol.HeaderText = "LocalSymbol";
-            this.contractDetailsLocalSymbol.Name = "contractDetailsLocalSymbol";
-            // 
-            // contractDetailsSecType
-            // 
-            this.contractDetailsSecType.HeaderText = "SecType";
-            this.contractDetailsSecType.Name = "contractDetailsSecType";
-            // 
-            // contractDetailsCurrency
-            // 
-            this.contractDetailsCurrency.HeaderText = "Currency";
-            this.contractDetailsCurrency.Name = "contractDetailsCurrency";
-            // 
-            // contractDetailsExchange
-            // 
-            this.contractDetailsExchange.HeaderText = "Exchange";
-            this.contractDetailsExchange.Name = "contractDetailsExchange";
-            // 
-            // contractDetailsPrimaryExch
-            // 
-            this.contractDetailsPrimaryExch.HeaderText = "PrimaryExch";
-            this.contractDetailsPrimaryExch.Name = "contractDetailsPrimaryExch";
-            // 
-            // contractDetailsLastTradeDateOrContractMonth
-            // 
-            this.contractDetailsLastTradeDateOrContractMonth.HeaderText = "LastTradeDateOrContractMonth";
-            this.contractDetailsLastTradeDateOrContractMonth.Name = "contractDetailsLastTradeDateOrContractMonth";
-            // 
-            // contractDetailsLastTradeDate
-            // 
-            this.contractDetailsLastTradeDate.HeaderText = "LastTradeDate";
-            this.contractDetailsLastTradeDate.Name = "contractDetailsLastTradeDate";
-            // 
-            // contractDetailsMultiplier
-            // 
-            this.contractDetailsMultiplier.HeaderText = "Multiplier";
-            this.contractDetailsMultiplier.Name = "contractDetailsMultiplier";
-            // 
-            // contractDetailsStrike
-            // 
-            this.contractDetailsStrike.HeaderText = "Strike";
-            this.contractDetailsStrike.Name = "contractDetailsStrike";
-            // 
-            // contractDetailsRight
-            // 
-            this.contractDetailsRight.HeaderText = "Right";
-            this.contractDetailsRight.Name = "contractDetailsRight";
-            // 
-            // contractDeatilsConId
-            // 
-            this.contractDeatilsConId.HeaderText = "ConId";
-            this.contractDeatilsConId.Name = "contractDeatilsConId";
-            // 
-            // contractDetailsAggGroup
-            // 
-            this.contractDetailsAggGroup.HeaderText = "AggGroup";
-            this.contractDetailsAggGroup.Name = "contractDetailsAggGroup";
-            // 
-            // contractDetailsUnderSymbol
-            // 
-            this.contractDetailsUnderSymbol.HeaderText = "UnderSymbol";
-            this.contractDetailsUnderSymbol.Name = "contractDetailsUnderSymbol";
-            // 
-            // contractDetailsUnderSecType
-            // 
-            this.contractDetailsUnderSecType.HeaderText = "UnderSecType";
-            this.contractDetailsUnderSecType.Name = "contractDetailsUnderSecType";
-            // 
-            // contractDetailsMarketRuleIds
-            // 
-            this.contractDetailsMarketRuleIds.HeaderText = "MarketRuleIds";
-            this.contractDetailsMarketRuleIds.Name = "contractDetailsMarketRuleIds";
-            // 
-            // contractDetailsRealExpirationDate
-            // 
-            this.contractDetailsRealExpirationDate.HeaderText = "RealExpirationDate";
-            this.contractDetailsRealExpirationDate.Name = "contractDetailsRealExpirationDate";
-            // 
-            // contractDetailsContractMonth
-            // 
-            this.contractDetailsContractMonth.HeaderText = "ContractMonth";
-            this.contractDetailsContractMonth.Name = "contractDetailsContractMonth";
-            // 
-            // contractDetailsLastTradeTime
-            // 
-            this.contractDetailsLastTradeTime.HeaderText = "LastTradeTime";
-            this.contractDetailsLastTradeTime.Name = "contractDetailsLastTradeTime";
-            // 
-            // contractDetailsTimeZoneId
-            // 
-            this.contractDetailsTimeZoneId.HeaderText = "TimeZoneId";
-            this.contractDetailsTimeZoneId.Name = "contractDetailsTimeZoneId";
-            // 
-            // contractDetailsTradingHours
-            // 
-            this.contractDetailsTradingHours.HeaderText = "Trading Hours";
-            this.contractDetailsTradingHours.Name = "contractDetailsTradingHours";
-            // 
-            // contractDetailsLiquidHours
-            // 
-            this.contractDetailsLiquidHours.HeaderText = "Liquid Hours";
-            this.contractDetailsLiquidHours.Name = "contractDetailsLiquidHours";
-            // 
-            // contractDetailsStockType
-            // 
-            this.contractDetailsStockType.HeaderText = "StockType";
-            this.contractDetailsStockType.Name = "contractDetailsStockType";
-            // 
-            // contractDetailsMinSize
-            // 
-            this.contractDetailsMinSize.HeaderText = "MinSize";
-            this.contractDetailsMinSize.Name = "contractDetailsMinSize";
-            // 
-            // contractDetailsSizeIncrement
-            // 
-            this.contractDetailsSizeIncrement.HeaderText = "SizeIncrement";
-            this.contractDetailsSizeIncrement.Name = "contractDetailsSizeIncrement";
-            // 
-            // contractDetailsSuggestedSizeIncrement
-            // 
-            this.contractDetailsSuggestedSizeIncrement.HeaderText = "SuggestedSizeIncrement";
-            this.contractDetailsSuggestedSizeIncrement.Name = "contractDetailsSuggestedSizeIncrement";
-            // 
-            // contractDetailsEventContract1
-            // 
-            this.contractDetailsEventContract1.HeaderText = "Event Contract 1";
-            this.contractDetailsEventContract1.Name = "contractDetailsEventContract1";
-            // 
-            // contractDetailsEventContractDescription1
-            // 
-            this.contractDetailsEventContractDescription1.HeaderText = "Event Descr 1";
-            this.contractDetailsEventContractDescription1.Name = "contractDetailsEventContractDescription1";
-            // 
-            // contractDetailsEventContractDescription2
-            // 
-            this.contractDetailsEventContractDescription2.HeaderText = "Event Descr 2";
-            this.contractDetailsEventContractDescription2.Name = "contractDetailsEventContractDescription2";
-            // 
-            // contractMinAlgoSize
-            // 
-            this.contractMinAlgoSize.HeaderText = "MinAlgoSize";
-            this.contractMinAlgoSize.Name = "contractMinAlgoSize";
-            // 
-            // contractLastPricePrecision
-            // 
-            this.contractLastPricePrecision.HeaderText = "Last Price Precision";
-            this.contractLastPricePrecision.Name = "contractLastPricePrecision";
-            // 
-            // contractLastSizePrecision
-            // 
-            this.contractLastSizePrecision.HeaderText = "Last Size Precision";
-            this.contractLastSizePrecision.Name = "contractLastSizePrecision";
             // 
             // IBSampleAppDialog
             // 

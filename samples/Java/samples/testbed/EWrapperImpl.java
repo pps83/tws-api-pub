@@ -542,19 +542,8 @@ public class EWrapperImpl implements EWrapper {
 	}
 	//! [newsArticle]
 
-	//! [historicalNews]
-	@Override
-	public void historicalNews(int requestId, String time, String providerCode, String articleId, String headline) {
-		System.out.println(EWrapperMsgGenerator.historicalNews(requestId, time, providerCode, articleId, headline));
-	}
-	//! [historicalNews]
-
-	//! [historicalNewsEnd]
-	@Override
-	public void historicalNewsEnd(int requestId, boolean hasMore) {
-		System.out.println(EWrapperMsgGenerator.historicalNewsEnd(requestId, hasMore));
-	}
-	//! [historicalNewsEnd]
+	@Override public void historicalNews(int requestId, String time, String providerCode, String articleId, String headline) {}
+	@Override public void historicalNewsEnd(int requestId, boolean hasMore) {}
 
 	//! [headTimestamp]
 	@Override
@@ -922,11 +911,15 @@ public class EWrapperImpl implements EWrapper {
     //! [newsProviders]
 
     //! [historicalNews]
-    @Override public void historicalNewsProtoBuf(HistoricalNewsProto.HistoricalNews historicalNewsProto) { }
+    @Override public void historicalNewsProtoBuf(HistoricalNewsProto.HistoricalNews historicalNewsProto) {
+        System.out.println(EWrapperMsgGenerator.printProtoSingleLine("historical news:", historicalNewsProto));
+    }
     //! [historicalNews]
 
     //! [historicalNewsEnd]
-    @Override public void historicalNewsEndProtoBuf(HistoricalNewsEndProto.HistoricalNewsEnd historicalNewsEndProto) { }
+    @Override public void historicalNewsEndProtoBuf(HistoricalNewsEndProto.HistoricalNewsEnd historicalNewsEndProto) { 
+        System.out.println(EWrapperMsgGenerator.printProtoSingleLine("historical news end:", historicalNewsEndProto));
+    }
     //! [historicalNewsEnd]
 
     //! [wshMetaData]

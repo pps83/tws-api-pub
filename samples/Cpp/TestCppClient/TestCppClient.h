@@ -1,4 +1,4 @@
-/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 #pragma once
@@ -112,7 +112,9 @@ enum State {
 	ST_CONFIG,
 	ST_CONFIG_ACK,
 	ST_ORDER_PARENTCHILD_OPERATIONS,
-	ST_ORDER_PARENTCHILD_OPERATIONS_ACK
+	ST_ORDER_PARENTCHILD_OPERATIONS_ACK,
+	ST_NEWS_OPERATIONS_PROTO,
+	ST_NEWS_OPERATIONS_PROTO_ACK
 };
 
 //! [ewrapperimpl]
@@ -180,6 +182,7 @@ private:
 	void wshCalendarOperations();
 	void configOperations();
 	void orderParentChildOperations();
+	void newsOperationsProto();
 
 	void reqCurrentTime();
 

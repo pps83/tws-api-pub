@@ -1,5 +1,5 @@
 """
-Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 """
 
@@ -41,6 +41,7 @@ from ibapi.scanner import ScanData
 from decimal import Decimal
 from ContractSamplesProto import ContractSamplesProto
 from OrderSamplesProto import OrderSamplesProto
+from NewsSamplesProto import NewsSamplesProto
 
 from ibapi.protobuf.OrderStatus_pb2 import OrderStatus as OrderStatusProto
 from ibapi.protobuf.OpenOrder_pb2 import OpenOrder as OpenOrderProto
@@ -374,8 +375,8 @@ class TestApp(TestWrapper, TestClient):
             #self.algoSamples()
             #self.conditionSamples()
             #self.configOperations_req()
-            self.orderParentChildOperations_req()
-
+            #self.orderParentChildOperations_req()
+            self.newsOperationsProto_req()
             
             print("Executing requests ... finished")
 
@@ -1304,17 +1305,14 @@ class TestApp(TestWrapper, TestClient):
 
     @iswrapper
     #! [historicalNews]
-    def historicalNews(self, reqId: int, time: str, providerCode: str,
-                       articleId: str, headline: str):
-        print("HistoricalNews. ReqId:", reqId, "Time:", time,
-              "ProviderCode:", providerCode, "ArticleId:", articleId,
-              "Headline:", headline)
+    def historicalNews(self, reqId: int, time: str, providerCode: str, articleId: str, headline: str):
+        super().historicalNews(reqId, time, providerCode, articleId, headline)
     #! [historicalNews]
 
     @iswrapper
     #! [historicalNewsEnd]
     def historicalNewsEnd(self, reqId:int, hasMore:bool):
-        print("HistoricalNewsEnd. ReqId:", reqId, "HasMore:", hasMore)
+        super().historicalNewsEnd(reqId, hasMore)
     #! [historicalNewsEnd]
 
     @iswrapper
@@ -2112,6 +2110,15 @@ class TestApp(TestWrapper, TestClient):
         self.placeOrderProtoBuf(OrderSamplesProto.createPlaceOrderRequest(childOrderId, ContractSamplesProto.MSFTStockAtSmart(), OrderSamplesProto.BetaHedgeOrder(parentOrderId, "SELL", "0.05", 75, True)));
         # ! [beta_hedge_order]
 
+    def newsOperationsProto_req(self):
+        # ! [request_historical_news_with_end_time]]
+        self.reqHistoricalNewsProtoBuf(NewsSamplesProto.HistoricalNewsRequestWithEndTime(10001));
+        # ! [request_historical_news_with_end_time]]
+        time.sleep(1)
+        #! [request_historical_news_with_start_time]
+        self.reqHistoricalNewsProtoBuf(NewsSamplesProto.HistoricalNewsRequestWithStartTime(10002));
+        #! [request_historical_news_with_start_time]
+
     @iswrapper
     # ! [execdetails]
     def execDetails(self, reqId: int, contract: Contract, execution: Execution):
@@ -2550,14 +2557,14 @@ class TestApp(TestWrapper, TestClient):
     @iswrapper
     def historicalNewsProtoBuf(self, historicalNewsProto: HistoricalNewsProto):
         super().historicalNewsProtoBuf(historicalNewsProto)
-        print("HistoricalNewsProtoBuf")
+        printProtoSingleLine("HistoricalNews:", historicalNewsProto)
     # ! [historicalnews_protobuf]
 
     # ! [historicalnewsend_protobuf]
     @iswrapper
     def historicalNewsEndProtoBuf(self, historicalNewsEndProto: HistoricalNewsEndProto):
         super().historicalNewsEndProtoBuf(historicalNewsEndProto)
-        print("HistoricalNewsEndProtoBuf")
+        printProtoSingleLine("HistoricalNewsEnd:", historicalNewsEndProto)
     # ! [historicalnewsend_protobuf]
 
     # ! [wshmetadata_protobuf]

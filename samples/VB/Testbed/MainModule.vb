@@ -1,4 +1,4 @@
-' Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+' Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
 ' and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable.
 
 Imports IBApi
@@ -210,7 +210,8 @@ Module MainModule
         '*************
         'configOperations(client)
 
-        orderParentChildOperations(client, nextValidId)
+        'orderParentChildOperations(client, nextValidId)
+        newsOperationsProto(client)
 
         Thread.Sleep(15000)
         Console.WriteLine("Done")
@@ -1298,6 +1299,18 @@ Module MainModule
         Thread.Sleep(1000)
         client.placeOrderProtoBuf(OrderSamplesProto.CreatePlaceOrderRequest(childOrderId, ContractSamplesProto.MSFTStockAtSmart(), OrderSamplesProto.BetaHedgeOrder(parentOrderId, "SELL", "0.05", 75, True)))
         '! [beta_hedge_order]
+    End Sub
+
+    Private Sub newsOperationsProto(client As EClientSocket)
+        '! [request_historical_news_with_end_time]
+        client.reqHistoricalNewsProtoBuf(NewsSamplesProto.HistoricalNewsRequestWithEndTime(10001))
+        '! [request_historical_news_with_end_time]
+
+        Thread.Sleep(1000)
+
+        '! [request_historical_news_with_start_time]
+        client.reqHistoricalNewsProtoBuf(NewsSamplesProto.HistoricalNewsRequestWithStartTime(10002))
+        '! [request_historical_news_with_start_time]
     End Sub
 
 End Module

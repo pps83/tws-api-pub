@@ -1,4 +1,4 @@
-/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 #include "StdAfx.h"
@@ -31,6 +31,7 @@
 #include "ConfigSamples.h"
 #include "ContractSamplesProto.h"
 #include "OrderSamplesProto.h"
+#include "NewsSamplesProto.h"
 
 #include <stdio.h>
 #include <chrono>
@@ -332,6 +333,11 @@ void TestCppClient::processMessages()
 			orderParentChildOperations();
 			break;
 		case ST_ORDER_PARENTCHILD_OPERATIONS_ACK:
+			break;
+		case ST_NEWS_OPERATIONS_PROTO:
+			newsOperationsProto();
+			break;
+		case ST_NEWS_OPERATIONS_PROTO_ACK:
 			break;
 		case ST_PING:
 			reqCurrentTime();
@@ -1576,6 +1582,23 @@ void TestCppClient::orderParentChildOperations()
 	m_state = ST_ORDER_PARENTCHILD_OPERATIONS_ACK;
 }
 
+void TestCppClient::newsOperationsProto()
+{
+#if !defined(USE_WIN_DLL)
+	//! [request_historical_news_with_end_time]
+	m_pClient->reqHistoricalNewsProtoBuf(NewsSamplesProto::HistoricalNewsRequestWithEndTime(10001));
+	//! [request_historical_news_with_end_time]
+
+	std::this_thread::sleep_for(std::chrono::seconds(1));
+
+	//! [request_historical_news_with_start_time]
+	m_pClient->reqHistoricalNewsProtoBuf(NewsSamplesProto::HistoricalNewsRequestWithStartTime(10002));
+	//! [request_historical_news_with_start_time]
+#endif
+
+	m_state = ST_NEWS_OPERATIONS_PROTO_ACK;
+}
+
 //! [nextvalidid]
 void TestCppClient::nextValidId(int orderId)
 {
@@ -1627,7 +1650,8 @@ void TestCppClient::nextValidId(int orderId)
 	//m_state = ST_WHATIFSAMPLES;
 	//m_state = ST_WSH;
 	//m_state = ST_CONFIG;
-	m_state = ST_ORDER_PARENTCHILD_OPERATIONS;
+	//m_state = ST_ORDER_PARENTCHILD_OPERATIONS;
+	m_state = ST_NEWS_OPERATIONS_PROTO;
 }
 
 
@@ -2275,17 +2299,8 @@ void TestCppClient::newsArticle(int requestId, int articleType, const std::strin
 }
 //! [newsArticle]
 
-//! [historicalNews]
-void TestCppClient::historicalNews(int requestId, const std::string& time, const std::string& providerCode, const std::string& articleId, const std::string& headline) {
-	printf("Historical News. RequestId: %d, Time: %s, ProviderCode: %s, ArticleId: %s, Headline: %s\n", requestId, time.c_str(), providerCode.c_str(), articleId.c_str(), headline.c_str());
-}
-//! [historicalNews]
-
-//! [historicalNewsEnd]
-void TestCppClient::historicalNewsEnd(int requestId, bool hasMore) {
-	printf("Historical News End. RequestId: %d, HasMore: %s\n", requestId, (hasMore ? "true" : " false"));
-}
-//! [historicalNewsEnd]
+void TestCppClient::historicalNews(int requestId, const std::string& time, const std::string& providerCode, const std::string& articleId, const std::string& headline) {}
+void TestCppClient::historicalNewsEnd(int requestId, bool hasMore) {}
 
 //! [headTimestamp]
 void TestCppClient::headTimestamp(int reqId, const std::string& headTimestamp) {
@@ -2564,8 +2579,12 @@ void TestCppClient::tickByTickDataProtoBuf(const protobuf::TickByTickData& tickB
 void TestCppClient::updateNewsBulletinProtoBuf(const protobuf::NewsBulletin& newsBulletinProto) {}
 void TestCppClient::newsArticleProtoBuf(const protobuf::NewsArticle& newsArticleProto) {}
 void TestCppClient::newsProvidersProtoBuf(const protobuf::NewsProviders& newsProvidersProto) {}
-void TestCppClient::historicalNewsProtoBuf(const protobuf::HistoricalNews& historicalNewsProto) {}
-void TestCppClient::historicalNewsEndProtoBuf(const protobuf::HistoricalNewsEnd& historicalNewsEndProto) {}
+void TestCppClient::historicalNewsProtoBuf(const protobuf::HistoricalNews& historicalNewsProto) {
+	printf("Historical News: %s\n", historicalNewsProto.ShortDebugString().c_str());
+}
+void TestCppClient::historicalNewsEndProtoBuf(const protobuf::HistoricalNewsEnd& historicalNewsEndProto) {
+	printf("Historical News End: %s\n", historicalNewsEndProto.ShortDebugString().c_str());
+}
 void TestCppClient::wshMetaDataProtoBuf(const protobuf::WshMetaData& wshMetaDataProto) {}
 void TestCppClient::wshEventDataProtoBuf(const protobuf::WshEventData& wshEventDataProto) {}
 void TestCppClient::tickNewsProtoBuf(const protobuf::TickNews& tickNewsProto) {}

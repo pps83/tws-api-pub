@@ -1,4 +1,4 @@
-/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using System;
 using IBApi;
@@ -206,7 +206,9 @@ namespace Samples
             /**************/
             //configOperations(client);
 
-            orderParentChildOperations(client, nextValidId);
+            //orderParentChildOperations(client, nextValidId);
+            newsOperationsProto(client);
+
 
             Thread.Sleep(3000);
             Console.WriteLine("Done");
@@ -1283,5 +1285,17 @@ namespace Samples
             //! [beta_hedge_order]
         }
 
-    }
+        private static void newsOperationsProto(EClientSocket client)
+        {
+            //! [request_historical_news_with_end_time]
+            client.reqHistoricalNewsProtoBuf(NewsSamplesProto.HistoricalNewsRequestWithEndTime(10001));
+            //! [request_historical_news_with_end_time]
+
+            Thread.Sleep(1000);
+
+            //! [request_historical_news_with_start_time]
+            client.reqHistoricalNewsProtoBuf(NewsSamplesProto.HistoricalNewsRequestWithStartTime(10002));
+            //! [request_historical_news_with_start_time]
+        }
+}
 }

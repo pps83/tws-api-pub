@@ -147,6 +147,7 @@
     <ClCompile Include="ContractSamples.cpp" />
     <ClCompile Include="ContractSamplesProto.cpp" />
     <ClCompile Include="Main.cpp" />
+    <ClCompile Include="NewsSamplesProto.cpp" />
     <ClCompile Include="OrderSamples.cpp" />
     <ClCompile Include="OrderSamplesProto.cpp" />
     <ClCompile Include="ScannerSubscriptionSamples.cpp" />
@@ -165,6 +166,7 @@
     <ClInclude Include="ContractSamples.h" />
     <ClInclude Include="ContractSamplesProto.h" />
     <ClInclude Include="FAMethodSamples.h" />
+    <ClInclude Include="NewsSamplesProto.h" />
     <ClInclude Include="OrderSamples.h" />
     <ClInclude Include="OrderSamplesProto.h" />
     <ClInclude Include="ScannerSubscriptionSamples.h" />

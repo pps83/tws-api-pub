@@ -82,6 +82,7 @@
   <ItemGroup>
     <Compile Include="AvailableAlgoParams.cs" />
     <Compile Include="ConfigSamples.cs" />
+    <Compile Include="NewsSamplesProto.cs" />
     <Compile Include="ContractSamplesProto.cs" />
     <Compile Include="FaAllocationSamples.cs" />
     <Compile Include="OrderSamplesProto.cs" />
