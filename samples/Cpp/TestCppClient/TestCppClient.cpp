@@ -1776,7 +1776,7 @@ void TestCppClient::bondContractDetails( int reqId, const ContractDetails& contr
 //! [bondcontractdetails]
 
 void TestCppClient::printContractMsg(const Contract& contract) {
-	printf("\tConId: %ld\n", contract.conId);
+	printf("\tConId: %d\n", contract.conId);
 	printf("\tSymbol: %s\n", contract.symbol.c_str());
 	printf("\tSecType: %s\n", contract.secType.c_str());
 	printf("\tLastTradeDateOrContractMonth: %s\n", contract.lastTradeDateOrContractMonth.c_str());
@@ -1794,7 +1794,7 @@ void TestCppClient::printContractMsg(const Contract& contract) {
 void TestCppClient::printContractDetailsMsg(const ContractDetails& contractDetails) {
 	printf("\tMarketName: %s\n", contractDetails.marketName.c_str());
 	printf("\tMinTick: %s\n", Utils::doubleMaxString(contractDetails.minTick).c_str());
-	printf("\tPriceMagnifier: %s\n", Utils::longMaxString(contractDetails.priceMagnifier).c_str());
+	printf("\tPriceMagnifier: %s\n", Utils::intMaxString(contractDetails.priceMagnifier).c_str());
 	printf("\tOrderTypes: %s\n", contractDetails.orderTypes.c_str());
 	printf("\tValidExchanges: %s\n", contractDetails.validExchanges.c_str());
 	printf("\tUnderConId: %s\n", Utils::intMaxString(contractDetails.underConId).c_str());
@@ -1894,7 +1894,7 @@ void TestCppClient::printBondContractDetailsMsg(const ContractDetails& contractD
 	printf("\tCurrency: %s\n", contractDetails.contract.currency.c_str());
 	printf("\tMarketName: %s\n", contractDetails.marketName.c_str());
 	printf("\tTradingClass: %s\n", contractDetails.contract.tradingClass.c_str());
-	printf("\tConId: %s\n", Utils::longMaxString(contractDetails.contract.conId).c_str());
+	printf("\tConId: %s\n", Utils::intMaxString(contractDetails.contract.conId).c_str());
 	printf("\tMinTick: %s\n", Utils::doubleMaxString(contractDetails.minTick).c_str());
 	printf("\tOrderTypes: %s\n", contractDetails.orderTypes.c_str());
 	printf("\tValidExchanges: %s\n", contractDetails.validExchanges.c_str());
@@ -1926,16 +1926,16 @@ void TestCppClient::contractDetailsEnd( int reqId) {
 
 //! [execdetails]
 void TestCppClient::execDetails( int reqId, const Contract& contract, const Execution& execution) {
-	printf("ExecDetails. ReqId: %d, Contract - ConId: %ld, Symbol: %s, SecType: %s, LastTradeDateOrContractMonth: %s, Strike: %s, Right: %s, Multiplier: %s, Exchange: %s, "
+	printf("ExecDetails. ReqId: %d, Contract - ConId: %d, Symbol: %s, SecType: %s, LastTradeDateOrContractMonth: %s, Strike: %s, Right: %s, Multiplier: %s, Exchange: %s, "
 		"Currency: %s, LocalSymbol: %s, TradingClass: %s, "
 		"Execution - OrderId: %s, ExecId: %s, Time: %s, AcctNumber: %s, Exchange: %s, Side: %s, Shares: %s, Price: %s, PermId: %s, ClientId: %s, "
 		"Liquidation: %s, CumQty: %s, AvgPrice: %s, OrderRef: %s, EvRule: %s, EvMultiplier: %s, ModelCode: %s, LastLiquidity: %s, PendingPriceRevision: %s, Submitter: %s, "
 		"OptExerciseOrLapseType: %s\n",
 		reqId, contract.conId, contract.symbol.c_str(), contract.secType.c_str(), contract.lastTradeDateOrContractMonth.c_str(), Utils::doubleMaxString(contract.strike).c_str(),
 		contract.right.c_str(), contract.multiplier.c_str(), contract.exchange.c_str(),	contract.currency.c_str(), contract.localSymbol.c_str(), contract.tradingClass.c_str(),
-		Utils::longMaxString(execution.orderId).c_str(), execution.execId.c_str(), execution.time.c_str(), execution.acctNumber.c_str(), execution.exchange.c_str(),
+		Utils::intMaxString(execution.orderId).c_str(), execution.execId.c_str(), execution.time.c_str(), execution.acctNumber.c_str(), execution.exchange.c_str(),
 		execution.side.c_str(), DecimalFunctions::decimalStringToDisplay(execution.shares).c_str(), Utils::doubleMaxString(execution.price).c_str(), Utils::llongMaxString(execution.permId).c_str(),
-		Utils::longMaxString(execution.clientId).c_str(), execution.liquidation == 1 ? "true" : "false", DecimalFunctions::decimalStringToDisplay(execution.cumQty).c_str(),
+		Utils::intMaxString(execution.clientId).c_str(), execution.liquidation == 1 ? "true" : "false", DecimalFunctions::decimalStringToDisplay(execution.cumQty).c_str(),
 		Utils::doubleMaxString(execution.avgPrice).c_str(), execution.orderRef.c_str(), execution.evRule.c_str(), Utils::doubleMaxString(execution.evMultiplier).c_str(),
 		execution.modelCode.c_str(), Utils::intMaxString(execution.lastLiquidity).c_str(), (execution.pendingPriceRevision ? "yes" : "no"), execution.submitter.c_str(),
 		Utils::getOptionExerciseTypeName(execution.optExerciseOrLapseType).c_str());
@@ -2019,7 +2019,7 @@ void TestCppClient::scannerDataEnd(int reqId) {
 //! [realtimebar]
 void TestCppClient::realtimeBar(int reqId, long time, double open, double high, double low, double close,
                                 Decimal volume, Decimal wap, int count) {
-    printf( "RealTimeBars. %d - Time: %s, Open: %s, High: %s, Low: %s, Close: %s, Volume: %s, Count: %s, WAP: %s\n", reqId, Utils::longMaxString(time).c_str(),
+    printf( "RealTimeBars. %d - Time: %s, Open: %s, High: %s, Low: %s, Close: %s, Volume: %s, Count: %s, WAP: %s\n", reqId, Utils::llongMaxString(time).c_str(),
         Utils::doubleMaxString(open).c_str(), Utils::doubleMaxString(high).c_str(), Utils::doubleMaxString(low).c_str(), Utils::doubleMaxString(close).c_str(),
 		DecimalFunctions::decimalStringToDisplay(volume).c_str(), Utils::intMaxString(count).c_str(), DecimalFunctions::decimalStringToDisplay(wap).c_str());
 }
@@ -2032,7 +2032,7 @@ void TestCppClient::fundamentalData(int reqId, const std::string& data) {
 //! [fundamentaldata]
 
 void TestCppClient::deltaNeutralValidation(int reqId, const DeltaNeutralContract& deltaNeutralContract) {
-    printf( "DeltaNeutralValidation. %d, ConId: %ld, Delta: %s, Price: %s\n", reqId, deltaNeutralContract.conId, Utils::doubleMaxString(deltaNeutralContract.delta).c_str(), Utils::doubleMaxString(deltaNeutralContract.price).c_str());
+    printf( "DeltaNeutralValidation. %d, ConId: %d, Delta: %s, Price: %s\n", reqId, deltaNeutralContract.conId, Utils::doubleMaxString(deltaNeutralContract.delta).c_str(), Utils::doubleMaxString(deltaNeutralContract.price).c_str());
 }
 
 //! [ticksnapshotend]
@@ -2186,7 +2186,7 @@ void TestCppClient::symbolSamples(int reqId, const std::vector<ContractDescripti
 	for (unsigned int i = 0; i < contractDescriptions.size(); i++) {
 		Contract contract = contractDescriptions[i].contract;
 		std::vector<std::string> derivativeSecTypes = contractDescriptions[i].derivativeSecTypes;
-		printf("Contract (%u): conId: %ld, symbol: %s, secType: %s, primaryExchange: %s, currency: %s, ", i, contract.conId, contract.symbol.c_str(), contract.secType.c_str(), contract.primaryExchange.c_str(), contract.currency.c_str());
+		printf("Contract (%u): conId: %d, symbol: %s, secType: %s, primaryExchange: %s, currency: %s, ", i, contract.conId, contract.symbol.c_str(), contract.secType.c_str(), contract.primaryExchange.c_str(), contract.currency.c_str());
 		printf("Derivative Sec-types (%zu):", derivativeSecTypes.size());
 		for (unsigned int j = 0; j < derivativeSecTypes.size(); j++) {
 			printf(" %s", derivativeSecTypes[j].c_str());

@@ -31,17 +31,17 @@ struct ComboLeg
 	{
 	}
 
-	long		conId;
-	long		ratio;
+	int		conId;
+	int		ratio;
 	std::string	action; //BUY/SELL/SSHORT
 
 	std::string	exchange;
-	long		openClose; // LegOpenClose enum values
+	int		openClose; // LegOpenClose enum values
 
 	// for stock legs when doing short sale
-	long		shortSaleSlot; // 1 = clearing broker, 2 = third party
+	int		shortSaleSlot; // 1 = clearing broker, 2 = third party
 	std::string	designatedLocation;
-	int			exemptCode;
+	int		exemptCode;
 
 	bool operator==( const ComboLeg& other) const
 	{
@@ -64,7 +64,7 @@ struct DeltaNeutralContract
 		, price(0)
 	{}
 
-	long	conId;
+	int 	conId;
 	double	delta;
 	double	price;
 };
@@ -139,7 +139,7 @@ struct Contract
 		return *this;
 	}
 
-	long		conId;
+	int 		conId;
 	std::string	symbol;
 	std::string	secType;
 	std::string	lastTradeDateOrContractMonth;
@@ -209,8 +209,8 @@ struct ContractDetails
 	double		minTick;
 	std::string	orderTypes;
 	std::string	validExchanges;
-	long		priceMagnifier;
-	int			underConId;
+	int 		priceMagnifier;
+	int 		underConId;
 	std::string	longName;
 	std::string	contractMonth;
 	std::string	industry;
@@ -221,7 +221,7 @@ struct ContractDetails
 	std::string	liquidHours;
 	std::string	evRule;
 	double		evMultiplier;
-	int			aggGroup;
+	int 		aggGroup;
 	std::string	underSymbol;
 	std::string	underSecType;
 	std::string marketRuleIds;

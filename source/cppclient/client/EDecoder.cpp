@@ -3538,7 +3538,7 @@ const char* EDecoder::processHistoricalTicksLast(const char* ptr, const char* en
 const char* EDecoder::processTickByTickDataMsg(const char* ptr, const char* endPtr) {
     int reqId;
     int tickType = 0;
-	time_t time;
+    time_t time;
 
     DECODE_FIELD(reqId);
     DECODE_FIELD(tickType);
@@ -3661,7 +3661,7 @@ const char* EDecoder::processOrderBoundMsgProtoBuf(const char* ptr, const char* 
 	m_pEWrapper->orderBoundProtoBuf(orderBoundProto);
 #endif
 
-	long permId = orderBoundProto.has_permid() ? orderBoundProto.permid() : UNSET_LONG;
+	long long permId = orderBoundProto.has_permid() ? orderBoundProto.permid() : UNSET_LLONG;
 	int clientId = orderBoundProto.has_clientid() ? orderBoundProto.clientid() : UNSET_INTEGER;
 	int orderId = orderBoundProto.has_orderid() ? orderBoundProto.orderid() : UNSET_INTEGER;
 
@@ -4892,15 +4892,6 @@ bool EDecoder::DecodeFieldMax(int& intValue, const char*& ptr, const char* endPt
 	if( !DecodeField(stringValue, ptr, endPtr))
 		return false;
 	intValue = stringValue.empty() ? UNSET_INTEGER : atoi(stringValue.c_str());
-	return true;
-}
-
-bool EDecoder::DecodeFieldMax(long& longValue, const char*& ptr, const char* endPtr)
-{
-	int intValue;
-	if( !DecodeFieldMax(intValue, ptr, endPtr))
-		return false;
-	longValue = intValue;
 	return true;
 }
 
