@@ -4772,10 +4772,13 @@ bool EDecoder::DecodeRawInt(int& intValue, const char*& ptr, const char* endPtr)
 	if (!CheckOffset(ptr, endPtr))
 		return false;
 
-	char arrayOfBytes[RAW_INT_LEN] = { 0 };
-	memcpy(arrayOfBytes, ptr, RAW_INT_LEN);
-	std::reverse(arrayOfBytes, arrayOfBytes + RAW_INT_LEN);
-	memcpy(&intValue, arrayOfBytes, RAW_INT_LEN);
+	const uint8_t* uptr = reinterpret_cast<const uint8_t*>(ptr);
+	// read `val` as Big-Endian order int
+	uint32_t val = (static_cast<uint32_t>(uptr[0]) << 24) |
+	               (static_cast<uint32_t>(uptr[1]) << 16) |
+	               (static_cast<uint32_t>(uptr[2]) << 8)  |
+	               (static_cast<uint32_t>(uptr[3]));
+	intValue = static_cast<int>(val);
 	ptr += RAW_INT_LEN;
 	return true;
 }
