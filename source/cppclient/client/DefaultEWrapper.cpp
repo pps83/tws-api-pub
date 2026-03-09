@@ -47,9 +47,9 @@ void DefaultEWrapper::scannerData(int reqId, int rank, const ContractDetails& co
 	   const std::string& distance, const std::string& benchmark, const std::string& projection,
 	   const std::string& legsStr) { }
 void DefaultEWrapper::scannerDataEnd(int reqId) { }
-void DefaultEWrapper::realtimeBar(int reqId, long time, double open, double high, double low, double close,
+void DefaultEWrapper::realtimeBar(int reqId, long long time, double open, double high, double low, double close,
 	   Decimal volume, Decimal wap, int count) { }
-void DefaultEWrapper::currentTime(long time) { }
+void DefaultEWrapper::currentTime(long long time) { }
 void DefaultEWrapper::fundamentalData(int reqId, const std::string& data) { }
 void DefaultEWrapper::deltaNeutralValidation(int reqId, const DeltaNeutralContract& deltaNeutralContract) { }
 void DefaultEWrapper::tickSnapshotEnd( int reqId) { }

@@ -50,9 +50,9 @@ virtual void scannerData(int reqId, int rank, const ContractDetails& contractDet
 	const std::string& distance, const std::string& benchmark, const std::string& projection,
 	const std::string& legsStr) EWRAPPER_VIRTUAL_IMPL;
 virtual void scannerDataEnd(int reqId) EWRAPPER_VIRTUAL_IMPL;
-virtual void realtimeBar(int reqId, long time, double open, double high, double low, double close,
+virtual void realtimeBar(int reqId, long long time, double open, double high, double low, double close,
 	Decimal volume, Decimal wap, int count) EWRAPPER_VIRTUAL_IMPL;
-virtual void currentTime(long time) EWRAPPER_VIRTUAL_IMPL;
+virtual void currentTime(long long time) EWRAPPER_VIRTUAL_IMPL;
 virtual void fundamentalData(int reqId, const std::string& data) EWRAPPER_VIRTUAL_IMPL;
 virtual void deltaNeutralValidation(int reqId, const DeltaNeutralContract& deltaNeutralContract) EWRAPPER_VIRTUAL_IMPL;
 virtual void tickSnapshotEnd( int reqId) EWRAPPER_VIRTUAL_IMPL;

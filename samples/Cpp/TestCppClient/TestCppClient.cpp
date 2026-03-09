@@ -1631,7 +1631,7 @@ void TestCppClient::nextValidId(int orderId)
 }
 
 
-void TestCppClient::currentTime( long time)
+void TestCppClient::currentTime( long long time)
 {
 	time_t t = (time_t)time;
 	struct tm timeinfo;
@@ -2017,7 +2017,7 @@ void TestCppClient::scannerDataEnd(int reqId) {
 //! [scannerdataend]
 
 //! [realtimebar]
-void TestCppClient::realtimeBar(int reqId, long time, double open, double high, double low, double close,
+void TestCppClient::realtimeBar(int reqId, long long time, double open, double high, double low, double close,
                                 Decimal volume, Decimal wap, int count) {
     printf( "RealTimeBars. %d - Time: %s, Open: %s, High: %s, Low: %s, Close: %s, Volume: %s, Count: %s, WAP: %s\n", reqId, Utils::llongMaxString(time).c_str(),
         Utils::doubleMaxString(open).c_str(), Utils::doubleMaxString(high).c_str(), Utils::doubleMaxString(low).c_str(), Utils::doubleMaxString(close).c_str(),
