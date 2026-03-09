@@ -412,23 +412,18 @@ protobuf::Contract EClientUtils::createContractProto(const Contract& contract, c
         }
     }
 
-    protobuf::DeltaNeutralContract* deltaNeutralContractProto = createDeltaNeutralContractProto(contract);
-    if (deltaNeutralContractProto != NULL) {
-        contractProto.mutable_deltaneutralcontract()->CopyFrom(*deltaNeutralContractProto);
+    if (contract.deltaNeutralContract) {
+        contractProto.mutable_deltaneutralcontract()->CopyFrom(createDeltaNeutralContractProto(*contract.deltaNeutralContract));
     }
 
     return contractProto;
 }
 
-protobuf::DeltaNeutralContract* EClientUtils::createDeltaNeutralContractProto(const Contract& contract) {
-    if (contract.deltaNeutralContract == NULL) {
-        return NULL;
-    }
-    const DeltaNeutralContract* deltaNeutralContract = contract.deltaNeutralContract.get();
-    protobuf::DeltaNeutralContract* deltaNeutralContractProto = new protobuf::DeltaNeutralContract();
-    if (Utils::isValidValue(deltaNeutralContract->conId)) deltaNeutralContractProto->set_conid(deltaNeutralContract->conId);
-    if (Utils::isValidValue(deltaNeutralContract->delta)) deltaNeutralContractProto->set_delta(deltaNeutralContract->delta);
-    if (Utils::isValidValue(deltaNeutralContract->price)) deltaNeutralContractProto->set_price(deltaNeutralContract->price);
+protobuf::DeltaNeutralContract EClientUtils::createDeltaNeutralContractProto(const DeltaNeutralContract& deltaNeutralContract) {
+    protobuf::DeltaNeutralContract deltaNeutralContractProto;
+    if (Utils::isValidValue(deltaNeutralContract.conId)) deltaNeutralContractProto.set_conid(deltaNeutralContract.conId);
+    if (Utils::isValidValue(deltaNeutralContract.delta)) deltaNeutralContractProto.set_delta(deltaNeutralContract.delta);
+    if (Utils::isValidValue(deltaNeutralContract.price)) deltaNeutralContractProto.set_price(deltaNeutralContract.price);
     return deltaNeutralContractProto;
 }
 
