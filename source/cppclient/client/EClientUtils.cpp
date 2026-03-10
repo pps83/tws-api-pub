@@ -378,7 +378,7 @@ std::map<std::string, std::string> EClientUtils::createStringStringMap(TagValueL
     if (tagValueListCount > 0) {
         for (int i = 0; i < tagValueListCount; ++i) {
             const TagValue* tagValue = ((*tagValueList)[i]).get();
-            stringStringMap.insert(std::pair<std::string, std::string>(tagValue->tag, tagValue->value));
+            stringStringMap[tagValue->tag] = tagValue->value;
         }
     }
     return stringStringMap;
