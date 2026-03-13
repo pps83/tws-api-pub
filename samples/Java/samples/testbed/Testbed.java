@@ -1,4 +1,4 @@
-/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package samples.testbed;
@@ -10,6 +10,7 @@ import samples.testbed.advisor.FAMethodSamples;
 import samples.testbed.config.ConfigSamples;
 import samples.testbed.contracts.ContractSamples;
 import samples.testbed.contracts.ContractSamplesProto;
+import samples.testbed.news.NewsSamplesProto;
 import samples.testbed.orders.AvailableAlgoParams;
 import samples.testbed.orders.OrderSamples;
 import samples.testbed.orders.OrderSamplesProto;
@@ -85,7 +86,8 @@ public class Testbed {
 		//miscellaneous(wrapper.getClient());
 		//linkingOperations(wrapper.getClient());
 		//configOperations(wrapper.getClient());
-		orderParentChildOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
+		//orderParentChildOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
+		newsOperationsProto(wrapper.getClient());
 
 		Thread.sleep(100000);
 		m_client.eDisconnect();
@@ -1158,5 +1160,17 @@ public class Testbed {
         Thread.sleep(1000);
         client.placeOrderProtoBuf(OrderSamplesProto.createPlaceOrderRequest(childOrderId, ContractSamplesProto.MSFTStockAtSmart(), OrderSamplesProto.BetaHedgeOrder(parentOrderId, "SELL", "0.05", 75, true)));
         //! [beta_hedge_order]
+    }
+
+    private static void newsOperationsProto(EClientSocket client) throws InterruptedException {
+        //! [request_historical_news_with_end_time]
+        client.reqHistoricalNewsProtoBuf(NewsSamplesProto.HistoricalNewsRequestWithEndTime(10001));
+        //! [request_historical_news_with_end_time]
+
+        Thread.sleep(1000);
+
+        //! [request_historical_news_with_start_time]
+        client.reqHistoricalNewsProtoBuf(NewsSamplesProto.HistoricalNewsRequestWithStartTime(10002));
+        //! [request_historical_news_with_start_time]
     }
 }

@@ -1,4 +1,4 @@
-/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 using System;
 using System.Collections.Generic;
@@ -719,19 +719,8 @@ namespace Samples
         }
         //! [newsArticle]
         
-        //! [historicalNews]
-        public void historicalNews(int requestId, string time, string providerCode, string articleId, string headline)
-        {
-            Console.WriteLine("Historical News. Request Id: {0}, Time: {1}, Provider Code: {2}, Article Id: {3}, headline: {4}", requestId, time, providerCode, articleId, headline);
-        }
-        //! [historicalNews]
-
-        //! [historicalNewsEnd]
-        public void historicalNewsEnd(int requestId, bool hasMore)
-        {
-            Console.WriteLine("Historical News End. Request Id: {0}, Has More: {1}", requestId, hasMore);
-        }
-        //! [historicalNewsEnd]
+        public void historicalNews(int requestId, string time, string providerCode, string articleId, string headline) {}
+        public void historicalNewsEnd(int requestId, bool hasMore) {}
 
         //! [headTimestamp]
         public void headTimestamp(int reqId, string headTimestamp)
@@ -987,8 +976,12 @@ namespace Samples
         public virtual void updateNewsBulletinProtoBuf(IBApi.protobuf.NewsBulletin newsBulletinProto) { }
         public virtual void newsArticleProtoBuf(IBApi.protobuf.NewsArticle newsArticleProto) { }
         public virtual void newsProvidersProtoBuf(IBApi.protobuf.NewsProviders newsProvidersProto) { }
-        public virtual void historicalNewsProtoBuf(IBApi.protobuf.HistoricalNews historicalNewsProto) { }
-        public virtual void historicalNewsEndProtoBuf(IBApi.protobuf.HistoricalNewsEnd historicalNewsEndProto) { }
+        public virtual void historicalNewsProtoBuf(IBApi.protobuf.HistoricalNews historicalNewsProto) {
+            Util.printProtoSingleLine("Historical News: ", historicalNewsProto);
+        }
+        public virtual void historicalNewsEndProtoBuf(IBApi.protobuf.HistoricalNewsEnd historicalNewsEndProto) {
+            Util.printProtoSingleLine("Historical News End: ", historicalNewsEndProto);
+        }
         public virtual void wshMetaDataProtoBuf(IBApi.protobuf.WshMetaData wshMetaDataProto) { }
         public virtual void wshEventDataProtoBuf(IBApi.protobuf.WshEventData wshEventDataProto) { }
         public virtual void tickNewsProtoBuf(IBApi.protobuf.TickNews tickNewsProto) { }

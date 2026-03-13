@@ -91,6 +91,7 @@
   <ItemGroup>
     <Compile Include="AvailableAlgoParams.vb" />
     <Compile Include="ContractSamplesProto.vb" />
+    <Compile Include="NewsSamplesProto.vb" />
     <Compile Include="FaAllocationSamples.vb" />
     <Compile Include="OrderSamples.vb" />
     <Compile Include="OrderSamplesProto.vb" />

@@ -1,4 +1,4 @@
-/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System;
@@ -138,10 +138,10 @@ namespace IBSampleApp
             execFilterTime.Text = execFilterDefault.ToString("yyyyMMdd-HH:mm:ss");
             execFilterLastNDays.Text = "7";
 
-            DateTime endDateTime = DateTime.Now.AddDays(-3);
+            DateTime endDateTime = DateTime.Now.AddDays(-10);
             textBoxHistoricalNewsEndDateTime.Text = endDateTime.ToString("yyyy-MM-dd HH:mm:ss.0");
 
-            DateTime startDateTime = DateTime.Now.AddDays(-4);
+            DateTime startDateTime = DateTime.Now.AddDays(-10);
             textBoxHistoricalNewsStartDateTime.Text = startDateTime.ToString("yyyy-MM-dd HH:mm:ss.0");
 
             textBoxNewsArticlePath.Text = Directory.GetCurrentDirectory();

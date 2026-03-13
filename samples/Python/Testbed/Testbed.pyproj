@@ -21,6 +21,7 @@
   <ItemGroup>
     <Compile Include="AvailableAlgoParams.py" />
     <Compile Include="ContractSamples.py" />
+    <Compile Include="NewsSamplesProto.py" />
     <Compile Include="ContractSamplesProto.py" />
     <Compile Include="FaAllocationSamples.py" />
     <Compile Include="ConfigSamples.py" />
