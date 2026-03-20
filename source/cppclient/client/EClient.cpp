@@ -1098,8 +1098,8 @@ void EClient::reqScannerSubscriptionProtoBuf(const protobuf::ScannerSubscription
         scannerSubscriptionRequestProto.SerializeToOstream(&msg);
         closeAndSend(msg.str());
     }
-    catch (EClientException& e) {
-        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), e.error().code(), e.error().msg() + e.text(), "");
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
         return;
     }
 }
@@ -1237,8 +1237,8 @@ void EClient::reqFundamentalsDataProtoBuf(const protobuf::FundamentalsDataReques
         fundamentalsDataRequestProto.SerializeToOstream(&msg);
         closeAndSend(msg.str());
     }
-    catch (EClientException& e) {
-        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), e.error().code(), e.error().msg() + e.text(), "");
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
         return;
     }
 }
@@ -5524,8 +5524,8 @@ void EClient::reqPnLProtoBuf(const protobuf::PnLRequest& pnlRequestProto)
         pnlRequestProto.SerializeToOstream(&msg);
         closeAndSend(msg.str());
     }
-    catch (EClientException& e) {
-        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), e.error().code(), e.error().msg() + e.text(), "");
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
         return;
     }
 }
@@ -5633,8 +5633,8 @@ void EClient::reqPnLSingleProtoBuf(const protobuf::PnLSingleRequest& pnlSingleRe
         pnlSingleRequestProto.SerializeToOstream(&msg);
         closeAndSend(msg.str());
     }
-    catch (EClientException& e) {
-        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), e.error().code(), e.error().msg() + e.text(), "");
+    catch (EClientException& ex) {
+        m_pEWrapper->error(reqId, Utils::currentTimeMillis(), ex.error().code(), ex.error().msg() + ex.text(), "");
         return;
     }
 }

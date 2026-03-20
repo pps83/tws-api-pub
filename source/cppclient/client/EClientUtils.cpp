@@ -258,8 +258,8 @@ std::list<protobuf::OrderCondition> EClientUtils::createConditionsProto(Order or
             }
         }
     }
-    catch (const std::exception& e) {
-        throw new EClientException(ERROR_ENCODING_PROTOBUF, "Error encoding conditions");
+    catch (const std::exception& ex) {
+        throw EClientException(ERROR_ENCODING_PROTOBUF, "Error encoding conditions");
     }
 
     return orderConditionList;
