@@ -190,6 +190,7 @@ EClient::EClient( EWrapper *ptr, ETransport *pTransport)
     , m_serverVersion(0)
     , m_useV100Plus(true)
 {
+    GOOGLE_PROTOBUF_VERIFY_VERSION;
 }
 
 EClient::~EClient()
@@ -403,8 +404,6 @@ void EClient::reqMktData(int reqId, const Contract& contract,
 
 void EClient::reqMarketDataProtoBuf(const protobuf::MarketDataRequest& marketDataRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = marketDataRequestProto.has_reqid() ? marketDataRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -457,8 +456,6 @@ void EClient::cancelMktData(int reqId)
 
 void EClient::cancelMarketDataProtoBuf(const protobuf::CancelMarketData& cancelMarketDataProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelMarketDataProto.has_reqid() ? cancelMarketDataProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -568,8 +565,6 @@ void EClient::reqMktDepth(int reqId, const Contract& contract, int numRows, bool
 
 void EClient::reqMarketDepthProtoBuf(const protobuf::MarketDepthRequest& marketDepthRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = marketDepthRequestProto.has_reqid() ? marketDepthRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -632,8 +627,6 @@ void EClient::cancelMktDepth(int reqId, bool isSmartDepth)
 
 void EClient::cancelMarketDepthProtoBuf(const protobuf::CancelMarketDepth& cancelMarketDepthProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelMarketDepthProto.has_reqid() ? cancelMarketDepthProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -768,8 +761,6 @@ void EClient::reqHistoricalData(int reqId, const Contract& contract,
 
 void EClient::reqHistoricalDataProtoBuf(const protobuf::HistoricalDataRequest& historicalDataRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = historicalDataRequestProto.has_reqid() ? historicalDataRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -821,8 +812,6 @@ void EClient::cancelHistoricalData(int reqId)
 
 void EClient::cancelHistoricalDataProtoBuf(const protobuf::CancelHistoricalData& cancelHistoricalDataProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelHistoricalDataProto.has_reqid() ? cancelHistoricalDataProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -910,8 +899,6 @@ void EClient::reqRealTimeBars(int reqId, const Contract& contract,
 
 void EClient::reqRealTimeBarsProtoBuf(const protobuf::RealTimeBarsRequest& realTimeBarsRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = realTimeBarsRequestProto.has_reqid() ? realTimeBarsRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -963,8 +950,6 @@ void EClient::cancelRealTimeBars(int reqId)
 
 void EClient::cancelRealTimeBarsProtoBuf(const protobuf::CancelRealTimeBars& cancelRealTimeBarsProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelRealTimeBarsProto.has_reqid() ? cancelRealTimeBarsProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -1009,8 +994,6 @@ void EClient::reqScannerParameters()
 
 void EClient::reqScannerParametersProtoBuf(const protobuf::ScannerParametersRequest& scannerParametersRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -1096,8 +1079,6 @@ void EClient::reqScannerSubscription(int reqId,
 
 void EClient::reqScannerSubscriptionProtoBuf(const protobuf::ScannerSubscriptionRequest& scannerSubscriptionRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = scannerSubscriptionRequestProto.has_reqid() ? scannerSubscriptionRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -1150,8 +1131,6 @@ void EClient::cancelScannerSubscription(int reqId)
 
 void EClient::cancelScannerSubscriptionProtoBuf(const protobuf::CancelScannerSubscription& cancelScannerSubscriptionProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelScannerSubscriptionProto.has_reqid() ? cancelScannerSubscriptionProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -1239,8 +1218,6 @@ void EClient::reqFundamentalData(int reqId, const Contract& contract,
 
 void EClient::reqFundamentalsDataProtoBuf(const protobuf::FundamentalsDataRequest& fundamentalsDataRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = fundamentalsDataRequestProto.has_reqid() ? fundamentalsDataRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -1299,8 +1276,6 @@ void EClient::cancelFundamentalData(int reqId)
 
 void EClient::cancelFundamentalsDataProtoBuf(const protobuf::CancelFundamentalsData& cancelFundamentalsDataProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelFundamentalsDataProto.has_reqid() ? cancelFundamentalsDataProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -1394,8 +1369,6 @@ void EClient::calculateImpliedVolatility(int reqId, const Contract& contract, do
 
 void EClient::calculateImpliedVolatilityProtoBuf(const protobuf::CalculateImpliedVolatilityRequest& calculateImpliedVolatilityRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = calculateImpliedVolatilityRequestProto.has_reqid() ? calculateImpliedVolatilityRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -1453,8 +1426,6 @@ void EClient::cancelCalculateImpliedVolatility(int reqId)
 
 void EClient::cancelCalculateImpliedVolatilityProtoBuf(const protobuf::CancelCalculateImpliedVolatility& cancelCalculateImpliedVolatilityProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelCalculateImpliedVolatilityProto.has_reqid() ? cancelCalculateImpliedVolatilityProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -1553,8 +1524,6 @@ void EClient::calculateOptionPrice(int reqId, const Contract& contract, double v
 
 void EClient::calculateOptionPriceProtoBuf(const protobuf::CalculateOptionPriceRequest& calculateOptionPriceRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = calculateOptionPriceRequestProto.has_reqid() ? calculateOptionPriceRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -1612,8 +1581,6 @@ void EClient::cancelCalculateOptionPrice(int reqId)
 
 void EClient::cancelCalculateOptionPriceProtoBuf(const protobuf::CancelCalculateOptionPrice& cancelCalculateOptionPriceProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelCalculateOptionPriceProto.has_reqid() ? cancelCalculateOptionPriceProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -1746,8 +1713,6 @@ void EClient::reqContractDetails( int reqId, const Contract& contract)
 
 void EClient::reqContractDataProtoBuf(const protobuf::ContractDataRequest& contractDataRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = contractDataRequestProto.has_reqid() ? contractDataRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -1799,8 +1764,6 @@ void EClient::reqCurrentTime()
 
 void EClient::reqCurrentTimeProtoBuf(const protobuf::CurrentTimeRequest& currentTimeRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -1825,8 +1788,6 @@ void EClient::reqCurrentTimeProtoBuf(const protobuf::CurrentTimeRequest& current
 
 void EClient::placeOrderProtoBuf(const protobuf::PlaceOrderRequest& placeOrderRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int orderId = placeOrderRequestProto.has_orderid() ? placeOrderRequestProto.orderid() : NO_VALID_ID;
 
     // not connected?
@@ -2768,8 +2729,6 @@ std::string EClient::validateAttachedOrdersParameters(const protobuf::AttachedOr
 
 void EClient::cancelOrderProtoBuf(const protobuf::CancelOrderRequest& cancelOrderRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int orderId = cancelOrderRequestProto.has_orderid() ? cancelOrderRequestProto.orderid() : NO_VALID_ID;
 
     // not connected?
@@ -2893,8 +2852,6 @@ void EClient::reqAccountUpdates(bool subscribe, const std::string& acctCode)
 
 void EClient::reqAccountUpdatesProtoBuf(const protobuf::AccountDataRequest& accountDataRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -2919,8 +2876,6 @@ void EClient::reqAccountUpdatesProtoBuf(const protobuf::AccountDataRequest& acco
 
 void EClient::reqOpenOrdersProtoBuf(const protobuf::OpenOrdersRequest& openOrdersRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -2964,8 +2919,6 @@ void EClient::reqOpenOrders()
 
 void EClient::reqAutoOpenOrdersProtoBuf(const protobuf::AutoOpenOrdersRequest& autoOpenOrdersRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3010,8 +2963,6 @@ void EClient::reqAutoOpenOrders(bool bAutoBind)
 
 void EClient::reqAllOpenOrdersProtoBuf(const protobuf::AllOpenOrdersRequest& allOpenOrdersRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3055,8 +3006,6 @@ void EClient::reqAllOpenOrders()
 
 void EClient::reqExecutionsProtoBuf(const protobuf::ExecutionRequest& executionRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = executionRequestProto.has_reqid() ? executionRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -3171,8 +3120,6 @@ void EClient::reqIds( int numIds)
 
 void EClient::reqIdsProtoBuf(const protobuf::IdsRequest& idsRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3223,8 +3170,6 @@ void EClient::reqNewsBulletins(bool allMsgs)
 
 void EClient::reqNewsBulletinsProtoBuf(const protobuf::NewsBulletinsRequest& newsBulletinsRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3268,8 +3213,6 @@ void EClient::cancelNewsBulletins()
 
 void EClient::cancelNewsBulletinsProtoBuf(const protobuf::CancelNewsBulletins& cancelNewsBulletinsProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3314,8 +3257,6 @@ void EClient::setServerLogLevel(int logLevel)
 
 void EClient::setServerLogLevelProtoBuf(const protobuf::SetServerLogLevelRequest& setServerLogLevelRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3365,8 +3306,6 @@ void EClient::reqManagedAccts()
 
 void EClient::reqManagedAcctsProtoBuf(const protobuf::ManagedAccountsRequest& managedAccountsRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3421,8 +3360,6 @@ void EClient::requestFA(faDataType pFaDataType)
 
 void EClient::reqFAProtoBuf(const protobuf::FARequest& faRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3487,8 +3424,6 @@ void EClient::replaceFA(int reqId, faDataType pFaDataType, const std::string& cx
 
 void EClient::replaceFAProtoBuf(const protobuf::FAReplace& faReplaceProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = faReplaceProto.has_reqid() ? faReplaceProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -3604,8 +3539,6 @@ void EClient::exerciseOptions(int reqId, const Contract& contract,
 
 void EClient::exerciseOptionsProtoBuf(const protobuf::ExerciseOptionsRequest& exerciseOptionsRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int orderId = exerciseOptionsRequestProto.has_orderid() ? exerciseOptionsRequestProto.orderid() : NO_VALID_ID;
 
     // not connected?
@@ -3632,8 +3565,6 @@ void EClient::exerciseOptionsProtoBuf(const protobuf::ExerciseOptionsRequest& ex
 
 void EClient::reqGlobalCancelProtoBuf(const protobuf::GlobalCancelRequest& globalCancelRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3735,8 +3666,6 @@ void EClient::reqMarketDataType( int marketDataType)
 
 void EClient::reqMarketDataTypeProtoBuf(const protobuf::MarketDataTypeRequest& marketDataTypeRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3791,8 +3720,6 @@ void EClient::reqPositions()
 
 void EClient::reqPositionsProtoBuf(const protobuf::PositionsRequest& positionsRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3847,8 +3774,6 @@ void EClient::cancelPositions()
 
 void EClient::cancelPositionsProtoBuf(const protobuf::CancelPositions& cancelPositionsProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -3912,8 +3837,6 @@ void EClient::reqAccountSummary( int reqId, const std::string& groupName, const 
 
 void EClient::reqAccountSummaryProtoBuf(const protobuf::AccountSummaryRequest& accountSummaryRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = accountSummaryRequestProto.has_reqid() ? accountSummaryRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -3971,8 +3894,6 @@ void EClient::cancelAccountSummary( int reqId)
 
 void EClient::cancelAccountSummaryProtoBuf(const protobuf::CancelAccountSummary& cancelAccountSummaryProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelAccountSummaryProto.has_reqid() ? cancelAccountSummaryProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -4043,8 +3964,6 @@ void EClient::verifyRequest(const std::string& apiName, const std::string& apiVe
 
 void EClient::verifyRequestProtoBuf(const protobuf::VerifyRequest& verifyRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -4112,8 +4031,6 @@ void EClient::verifyMessage(const std::string& apiData)
 
 void EClient::verifyMessageProtoBuf(const protobuf::VerifyMessageRequest& verifyMessageRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -4242,8 +4159,6 @@ void EClient::queryDisplayGroups( int reqId)
 
 void EClient::queryDisplayGroupsProtoBuf(const protobuf::QueryDisplayGroupsRequest& queryDisplayGroupsRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = queryDisplayGroupsRequestProto.has_reqid() ? queryDisplayGroupsRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -4302,8 +4217,6 @@ void EClient::subscribeToGroupEvents( int reqId, int groupId)
 
 void EClient::subscribeToGroupEventsProtoBuf(const protobuf::SubscribeToGroupEventsRequest& subscribeToGroupEventsRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = subscribeToGroupEventsRequestProto.has_reqid() ? subscribeToGroupEventsRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -4368,8 +4281,6 @@ void EClient::updateDisplayGroup( int reqId, const std::string& contractInfo)
 
 void EClient::updateDisplayGroupProtoBuf(const protobuf::UpdateDisplayGroupRequest& updateDisplayGroupRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = updateDisplayGroupRequestProto.has_reqid() ? updateDisplayGroupRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -4440,8 +4351,6 @@ void EClient::startApi()
 
 void EClient::startApiProtoBuf(const protobuf::StartApiRequest& startApiRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -4497,8 +4406,6 @@ void EClient::unsubscribeFromGroupEvents( int reqId)
 
 void EClient::unsubscribeFromGroupEventsProtoBuf(const protobuf::UnsubscribeFromGroupEventsRequest& unsubscribeFromGroupEventsRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = unsubscribeFromGroupEventsRequestProto.has_reqid() ? unsubscribeFromGroupEventsRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -4564,8 +4471,6 @@ void EClient::reqPositionsMulti( int reqId, const std::string& account, const st
 
 void EClient::reqPositionsMultiProtoBuf(const protobuf::PositionsMultiRequest& positionsMultiRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = positionsMultiRequestProto.has_reqid() ? positionsMultiRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -4623,8 +4528,6 @@ void EClient::cancelPositionsMulti( int reqId)
 
 void EClient::cancelPositionsMultiProtoBuf(const protobuf::CancelPositionsMulti& cancelPositionsMultiProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelPositionsMultiProto.has_reqid() ? cancelPositionsMultiProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -4691,8 +4594,6 @@ void EClient::reqAccountUpdatesMulti( int reqId, const std::string& account, con
 
 void EClient::reqAccountUpdatesMultiProtoBuf(const protobuf::AccountUpdatesMultiRequest& accountUpdatesMultiRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = accountUpdatesMultiRequestProto.has_reqid() ? accountUpdatesMultiRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -4750,8 +4651,6 @@ void EClient::cancelAccountUpdatesMulti( int reqId)
 
 void EClient::cancelAccountUpdatesMultiProtoBuf(const protobuf::CancelAccountUpdatesMulti& cancelAccountUpdatesMultiProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelAccountUpdatesMultiProto.has_reqid() ? cancelAccountUpdatesMultiProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -4816,8 +4715,6 @@ void EClient::reqSecDefOptParams(int reqId, const std::string& underlyingSymbol,
 
 void EClient::reqSecDefOptParamsProtoBuf(const protobuf::SecDefOptParamsRequest& secDefOptParamsRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = secDefOptParamsRequestProto.has_reqid() ? secDefOptParamsRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -4866,8 +4763,6 @@ void EClient::reqSoftDollarTiers(int reqId)
 
 void EClient::reqSoftDollarTiersProtoBuf(const protobuf::SoftDollarTiersRequest& softDollarTiersRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = softDollarTiersRequestProto.has_reqid() ? softDollarTiersRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -4920,8 +4815,6 @@ void EClient::reqFamilyCodes()
 
 void EClient::reqFamilyCodesProtoBuf(const protobuf::FamilyCodesRequest& familyCodesRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -4980,8 +4873,6 @@ void EClient::reqMatchingSymbols(int reqId, const std::string& pattern)
 
 void EClient::reqMatchingSymbolsProtoBuf(const protobuf::MatchingSymbolsRequest& matchingSymbolsRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = matchingSymbolsRequestProto.has_reqid() ? matchingSymbolsRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -5035,8 +4926,6 @@ void EClient::reqMktDepthExchanges()
 
 void EClient::reqMarketDepthExchangesProtoBuf(const protobuf::MarketDepthExchangesRequest& marketDepthExchangesRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -5095,8 +4984,6 @@ void EClient::reqSmartComponents(int reqId, std::string bboExchange)
 
 void EClient::reqSmartComponentsProtoBuf(const protobuf::SmartComponentsRequest& smartComponentsRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = smartComponentsRequestProto.has_reqid() ? smartComponentsRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -5149,8 +5036,6 @@ void EClient::reqNewsProviders()
 
 void EClient::reqNewsProvidersProtoBuf(const protobuf::NewsProvidersRequest& newsProvidersRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -5209,8 +5094,6 @@ void EClient::reqNewsArticle(int requestId, const std::string& providerCode, con
 
 void EClient::reqNewsArticleProtoBuf(const protobuf::NewsArticleRequest& newsArticleRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = newsArticleRequestProto.has_reqid() ? newsArticleRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -5282,8 +5165,6 @@ void EClient::reqHistoricalNews(int requestId, int conId, const std::string& pro
 
 void EClient::reqHistoricalNewsProtoBuf(const protobuf::HistoricalNewsRequest& historicalNewsRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = historicalNewsRequestProto.has_reqid() ? historicalNewsRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -5359,8 +5240,6 @@ void EClient::reqHeadTimestamp(int reqId, const Contract &contract, const std::s
 
 void EClient::reqHeadTimestampProtoBuf(const protobuf::HeadTimestampRequest& headTimestampRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = headTimestampRequestProto.has_reqid() ? headTimestampRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -5413,8 +5292,6 @@ void EClient::cancelHeadTimestamp(int reqId) {
 
 void EClient::cancelHeadTimestampProtoBuf(const protobuf::CancelHeadTimestamp& cancelHeadTimestampProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelHeadTimestampProto.has_reqid() ? cancelHeadTimestampProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -5470,8 +5347,6 @@ void EClient::reqHistogramData(int reqId, const Contract &contract, bool useRTH,
 
 void EClient::reqHistogramDataProtoBuf(const protobuf::HistogramDataRequest& histogramDataRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = histogramDataRequestProto.has_reqid() ? histogramDataRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -5524,8 +5399,6 @@ void EClient::cancelHistogramData(int reqId) {
 
 void EClient::cancelHistogramDataProtoBuf(const protobuf::CancelHistogramData& cancelHistogramDataProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelHistogramDataProto.has_reqid() ? cancelHistogramDataProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -5572,8 +5445,6 @@ void EClient::reqMarketRule(int marketRuleId) {
 
 void EClient::reqMarketRuleProtoBuf(const protobuf::MarketRuleRequest& marketRuleRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int marketRuleId = marketRuleRequestProto.has_marketruleid() ? marketRuleRequestProto.marketruleid() : 0;
 
     // not connected?
@@ -5635,8 +5506,6 @@ void EClient::reqPnL(int reqId, const std::string& account, const std::string& m
 
 void EClient::reqPnLProtoBuf(const protobuf::PnLRequest& pnlRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = pnlRequestProto.has_reqid() ? pnlRequestProto.reqid() : NO_VALID_ID;
 
     if (!isConnected()) {
@@ -5690,8 +5559,6 @@ void EClient::cancelPnL(int reqId)
 
 void EClient::cancelPnLProtoBuf(const protobuf::CancelPnL& cancelPnLProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelPnLProto.has_reqid() ? cancelPnLProto.reqid() : NO_VALID_ID;
 
     if (!isConnected()) {
@@ -5748,8 +5615,6 @@ void EClient::reqPnLSingle(int reqId, const std::string& account, const std::str
 
 void EClient::reqPnLSingleProtoBuf(const protobuf::PnLSingleRequest& pnlSingleRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = pnlSingleRequestProto.has_reqid() ? pnlSingleRequestProto.reqid() : NO_VALID_ID;
 
     if (!isConnected()) {
@@ -5803,8 +5668,6 @@ void EClient::cancelPnLSingle(int reqId)
 
 void EClient::cancelPnLSingleProtoBuf(const protobuf::CancelPnLSingle& cancelPnLSingleProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelPnLSingleProto.has_reqid() ? cancelPnLSingleProto.reqid() : NO_VALID_ID;
 
     if (!isConnected()) {
@@ -5867,8 +5730,6 @@ void EClient::reqHistoricalTicks(int reqId, const Contract &contract, const std:
 
 void EClient::reqHistoricalTicksProtoBuf(const protobuf::HistoricalTicksRequest& historicalTicksRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = historicalTicksRequestProto.has_reqid() ? historicalTicksRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -5952,8 +5813,6 @@ void EClient::reqTickByTickData(int reqId, const Contract &contract, const std::
 
 void EClient::reqTickByTickDataProtoBuf(const protobuf::TickByTickRequest& tickByTickRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = tickByTickRequestProto.has_reqid() ? tickByTickRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -6006,8 +5865,6 @@ void EClient::cancelTickByTickData(int reqId) {
 
 void EClient::cancelTickByTickDataProtoBuf(const protobuf::CancelTickByTick& cancelTickByTickProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelTickByTickProto.has_reqid() ? cancelTickByTickProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -6028,8 +5885,6 @@ void EClient::cancelTickByTickDataProtoBuf(const protobuf::CancelTickByTick& can
 
 void EClient::reqCompletedOrdersProtoBuf(const protobuf::CompletedOrdersRequest& completedOrdersRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -6102,8 +5957,6 @@ void EClient::reqWshMetaData(int reqId) {
 
 void EClient::reqWshMetaDataProtoBuf(const protobuf::WshMetaDataRequest& wshMetaDataRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = wshMetaDataRequestProto.has_reqid() ? wshMetaDataRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -6184,8 +6037,6 @@ void EClient::reqWshEventData(int reqId, const WshEventData &wshEventData) {
 
 void EClient::reqWshEventDataProtoBuf(const protobuf::WshEventDataRequest& wshEventDataRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = wshEventDataRequestProto.has_reqid() ? wshEventDataRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -6238,8 +6089,6 @@ void EClient::cancelWshMetaData(int reqId) {
 
 void EClient::cancelWshMetaDataProtoBuf(const protobuf::CancelWshMetaData& cancelWshMetaDataProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelWshMetaDataProto.has_reqid() ? cancelWshMetaDataProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -6286,8 +6135,6 @@ void EClient::cancelWshEventData(int reqId) {
 
 void EClient::cancelWshEventDataProtoBuf(const protobuf::CancelWshEventData& cancelWshEventDataProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelWshEventDataProto.has_reqid() ? cancelWshEventDataProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -6333,8 +6180,6 @@ void EClient::reqUserInfo(int reqId) {
 
 void EClient::reqUserInfoProtoBuf(const protobuf::UserInfoRequest& userInfoRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = userInfoRequestProto.has_reqid() ? userInfoRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -6388,8 +6233,6 @@ void EClient::reqCurrentTimeInMillis()
 
 void EClient::reqCurrentTimeInMillisProtoBuf(const protobuf::CurrentTimeInMillisRequest& currentTimeInMillisRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     // not connected?
     if (!isConnected()) {
         m_pEWrapper->error(NO_VALID_ID, Utils::currentTimeMillis(), NOT_CONNECTED.code(), NOT_CONNECTED.msg(), "");
@@ -6418,8 +6261,6 @@ void EClient::cancelContractData(int reqId) {
 
 void EClient::cancelContractDataProtoBuf(const protobuf::CancelContractData& cancelContractDataProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelContractDataProto.has_reqid() ? cancelContractDataProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -6455,8 +6296,6 @@ void EClient::cancelHistoricalTicks(int reqId) {
 
 void EClient::cancelHistoricalTicksProtoBuf(const protobuf::CancelHistoricalTicks& cancelHistoricalTicksProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = cancelHistoricalTicksProto.has_reqid() ? cancelHistoricalTicksProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -6488,8 +6327,6 @@ void EClient::cancelHistoricalTicksProtoBuf(const protobuf::CancelHistoricalTick
 
 void EClient::reqConfigProtoBuf(const protobuf::ConfigRequest& configRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = configRequestProto.has_reqid() ? configRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
@@ -6521,8 +6358,6 @@ void EClient::reqConfigProtoBuf(const protobuf::ConfigRequest& configRequestProt
 
 void EClient::updateConfigProtoBuf(const protobuf::UpdateConfigRequest& updateConfigRequestProto)
 {
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
-
     int reqId = updateConfigRequestProto.has_reqid() ? updateConfigRequestProto.reqid() : NO_VALID_ID;
 
     // not connected?
