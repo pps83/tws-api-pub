@@ -32,7 +32,7 @@ public:
 	void eDisconnect(bool resetState = true);
 
 	bool isSocketOK() const;
-	int fd() const;
+	SOCKET fd() const;
     bool asyncEConnect() const;
     void asyncEConnect(bool val);
     ESocket *getTransport();
@@ -59,7 +59,8 @@ private:
 
 private:
 
-	std::atomic<int> m_fd;
+    std::atomic<SOCKET> m_fd;
+    bool m_sockInit;
     bool m_asyncEConnect;
     EReaderSignal *m_pSignal;
 

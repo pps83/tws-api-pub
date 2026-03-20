@@ -126,7 +126,7 @@ bool EReader::processNonBlockingSelect() {
   tval.tv_usec = 100 * 1000; //100 ms
   tval.tv_sec = 0;
 
-  if (m_pClientSocket->fd() >= 0) {
+  if (m_pClientSocket->isSocketOK()) {
 
     FD_ZERO(&readSet);
     FD_ZERO(&writeSet);
@@ -137,7 +137,7 @@ bool EReader::processNonBlockingSelect() {
       FD_SET(m_pClientSocket->fd(), &writeSet);
     FD_SET(m_pClientSocket->fd(), &errorSet);
 
-    int ret = select(m_pClientSocket->fd() + 1, &readSet, &writeSet, &errorSet, &tval);
+    int ret = select((int)m_pClientSocket->fd() + 1, &readSet, &writeSet, &errorSet, &tval);
 
     if (ret == 0) { // timeout
       return false;
@@ -148,7 +148,7 @@ bool EReader::processNonBlockingSelect() {
       return false;
     }
 
-    if (m_pClientSocket->fd() < 0)
+    if (!m_pClientSocket->isSocketOK())
       return false;
 
     if (FD_ISSET(m_pClientSocket->fd(), &errorSet)) {
@@ -156,7 +156,7 @@ bool EReader::processNonBlockingSelect() {
       m_pClientSocket->onError();
     }
 
-    if (m_pClientSocket->fd() < 0)
+    if (!m_pClientSocket->isSocketOK())
       return false;
 
     if (FD_ISSET(m_pClientSocket->fd(), &writeSet)) {
@@ -164,7 +164,7 @@ bool EReader::processNonBlockingSelect() {
       onSend();
     }
 
-    if (m_pClientSocket->fd() < 0)
+    if (!m_pClientSocket->isSocketOK())
       return false;
 
     if (FD_ISSET(m_pClientSocket->fd(), &readSet)) {
