@@ -85,10 +85,6 @@ bool EClientSocket::eConnect(const char* host, int port, int clientId, bool extr
   return eConnectImpl(clientId, extraAuth, &resState);
 }
 
-bool EClientSocket::eConnect(const char* host, unsigned int port, int clientId) {
-  return eConnect(host, static_cast<int>(port), clientId);
-}
-
 ESocket* EClientSocket::getTransport() {
   assert(dynamic_cast<ESocket*>(m_transport.get()) != 0);
 
