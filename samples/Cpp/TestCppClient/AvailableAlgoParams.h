@@ -23,16 +23,16 @@ public:
 	static void FillMinImpactParams(Order& baseOrder, double maxPctVol);
 	static void FillAdaptiveParams(Order& baseOrder, std::string priority);
 	static void FillClosePriceParams(Order& baseOrder, double maxPctVol, std::string riskAversion, std::string startTime, bool forceCompletion);
-	static void FillPriceVariantPctVolParams(Order baseOrder, double pctVol, double deltaPctVol, double minPctVol4Px,
+	static void FillPriceVariantPctVolParams(Order& baseOrder, double pctVol, double deltaPctVol, double minPctVol4Px,
 			double maxPctVol4Px, std::string startTime, std::string endTime, bool noTakeLiq);
-	static void FillSizeVariantPctVolParams(Order baseOrder, double startPctVol, double endPctVol,
+	static void FillSizeVariantPctVolParams(Order& baseOrder, double startPctVol, double endPctVol,
 			std::string startTime, std::string endTime, bool noTakeLiq);
-	static void FillTimeVariantPctVolParams(Order baseOrder, double startPctVol, double endPctVol, std::string startTime,
+	static void FillTimeVariantPctVolParams(Order& baseOrder, double startPctVol, double endPctVol, std::string startTime,
 			std::string endTime, bool noTakeLiq);
-	static void FillJefferiesVWAPParams(Order baseOrder, std::string startTime, std::string endTime, double relativeLimit,
+	static void FillJefferiesVWAPParams(Order& baseOrder, std::string startTime, std::string endTime, double relativeLimit,
 		double maxVolumeRate, std::string excludeAuctions, double triggerPrice, double wowPrice, int minFillSize, double wowOrderPct,
 		std::string wowMode, bool isBuyBack, std::string wowReference);
-	static void FillCSFBInlineParams(Order baseOrder, std::string startTime, std::string endTime, std::string execStyle, int minPercent,
+	static void FillCSFBInlineParams(Order& baseOrder, std::string startTime, std::string endTime, std::string execStyle, int minPercent,
 		int maxPercent, int displaySize, std::string auction, bool blockFinder, double blockPrice, int minBlockSize, int maxBlockSize, double iWouldPrice);
 };
 
