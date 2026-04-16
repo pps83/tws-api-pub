@@ -633,6 +633,9 @@ bool EOrderDecoder::decodeConditions(const char*& ptr, const char* endPtr) {
 
                 std::shared_ptr<OrderCondition> item = std::shared_ptr<OrderCondition>(OrderCondition::create((OrderCondition::OrderConditionType)conditionType));
 
+                if (!item)
+                    return 0;
+
                 if (!(ptr = item->readExternal(ptr, endPtr)))
                     return 0;
 

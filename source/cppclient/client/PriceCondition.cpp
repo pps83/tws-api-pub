@@ -41,8 +41,12 @@ PriceCondition::Method PriceCondition::triggerMethod() {
 
 std::string PriceCondition::strTriggerMethod() {
 	static std::string mthdNames[] = { "default", "double bid/ask", "last", "double last", "bid/ask", "", "", "last of bid/ask", "mid-point" };
+	int idx = triggerMethod();
 
-	return mthdNames[triggerMethod()];
+	if (idx < 0 || idx >= (int)(sizeof(mthdNames) / sizeof(mthdNames[0])))
+		return "";
+
+	return mthdNames[idx];
 }
 
 void PriceCondition::triggerMethod(Method triggerMethod) {
