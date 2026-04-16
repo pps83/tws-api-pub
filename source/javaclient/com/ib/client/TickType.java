@@ -1,4 +1,4 @@
-/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.client;
@@ -110,6 +110,12 @@ public enum TickType {
     FINAL_IPO_LAST(102, "finalIPOLast"),
     DELAYED_YIELD_BID(103, "delayedYieldBid"),
     DELAYED_YIELD_ASK(104, "delayedYieldAsk"),
+    ODD_LOT_BID( 105, "oddLotBid" ),
+    ODD_LOT_ASK( 106, "oddLotAsk" ),
+    ODD_LOT_BID_SIZE( 107, "oddLotBidSize" ),
+    ODD_LOT_ASK_SIZE( 108, "oddLotAskSize" ),
+    ODD_LOT_BID_EXCH( 109, "oddLotBidExch" ),
+    ODD_LOT_ASK_EXCH( 110, "oddLotAskExch" ),
 
     UNKNOWN( Integer.MAX_VALUE , "unknown" );
 

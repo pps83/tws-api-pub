@@ -1,4 +1,4 @@
-﻿/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+﻿/* Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 using System.Collections.Generic;
@@ -39,6 +39,12 @@ namespace IBSampleApp.ui
         private const int VOLUME_SIZE_INDEX = 10;
         private const int PRE_OPEN_BID = 4;
         private const int PRE_OPEN_ASK = 5;
+        private const int ODD_LOT_BID_PRICE_INDEX = 22;
+        private const int ODD_LOT_ASK_PRICE_INDEX = 23;
+        private const int ODD_LOT_BID_SIZE_INDEX = 24;
+        private const int ODD_LOT_ASK_SIZE_INDEX = 25;
+        private const int ODD_LOT_BID_EXCH_INDEX = 26;
+        private const int ODD_LOT_ASK_EXCH_INDEX = 27;
 
         private bool active;
 
@@ -226,6 +232,18 @@ namespace IBSampleApp.ui
                         grid[ASK_YIELD, index].Value = Util.DoubleMaxString(dataMessage.Price);
                         break;
                     }
+                case TickType.ODD_LOT_BID:
+                    {
+                        //ODD_LOT_BID
+                        grid[ODD_LOT_BID_PRICE_INDEX, index].Value = Util.DoubleMaxString(dataMessage.Price);
+                        break;
+                    }
+                case TickType.ODD_LOT_ASK:
+                    {
+                        //ODD_LOT_ASK
+                        grid[ODD_LOT_ASK_PRICE_INDEX, index].Value = Util.DoubleMaxString(dataMessage.Price);
+                        break;
+                    }
             }
         }
 
@@ -293,6 +311,18 @@ namespace IBSampleApp.ui
                         grid[SHORTABLE_SHARES_INDEX, index].Value = Util.DecimalMaxString(dataMessage.Size);
                         break;
                     }
+                case TickType.ODD_LOT_BID_SIZE:
+                    {
+                        //ODD_LOT_BID_SIZE
+                        grid[ODD_LOT_BID_SIZE_INDEX, index].Value = Util.DecimalMaxString(dataMessage.Size);
+                        break;
+                    }
+                case TickType.ODD_LOT_ASK_SIZE:
+                    {
+                        //ODD_LOT_ASK_SIZE
+                        grid[ODD_LOT_ASK_SIZE_INDEX, index].Value = Util.DecimalMaxString(dataMessage.Size);
+                        break;
+                    }
             }
         }
 
@@ -321,6 +351,30 @@ namespace IBSampleApp.ui
             }
         }
 
+        public void UpdateUI(TickStringMessage dataMessage)
+        {
+            DataGridView grid = (DataGridView)uiControl;
+
+            int index = GetIndex(dataMessage.RequestId);
+
+            if (index < 0) return;
+
+            switch (dataMessage.Field)
+            {
+                case TickType.ODD_LOT_BID_EXCH:
+                    {
+                        //ODD_LOT_BID_EXCH
+                        grid[ODD_LOT_BID_EXCH_INDEX, index].Value = dataMessage.Value;
+                        break;
+                    }
+                case TickType.ODD_LOT_ASK_EXCH:
+                    {
+                        //ODD_LOT_ASK_EXCH
+                        grid[ODD_LOT_ASK_EXCH_INDEX, index].Value = dataMessage.Value;
+                        break;
+                    }
+            }
+        }
     }
 
 }

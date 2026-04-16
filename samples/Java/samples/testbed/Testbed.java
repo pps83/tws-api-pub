@@ -10,6 +10,7 @@ import samples.testbed.advisor.FAMethodSamples;
 import samples.testbed.config.ConfigSamples;
 import samples.testbed.contracts.ContractSamples;
 import samples.testbed.contracts.ContractSamplesProto;
+import samples.testbed.marketdata.MarketDataSamplesProto;
 import samples.testbed.news.NewsSamplesProto;
 import samples.testbed.orders.AvailableAlgoParams;
 import samples.testbed.orders.OrderSamples;
@@ -87,7 +88,8 @@ public class Testbed {
 		//linkingOperations(wrapper.getClient());
 		//configOperations(wrapper.getClient());
 		//orderParentChildOperations(wrapper.getClient(), wrapper.getCurrentOrderId());
-		newsOperationsProto(wrapper.getClient());
+		//newsOperationsProto(wrapper.getClient());
+		tickDataOperationsProto(wrapper.getClient());
 
 		Thread.sleep(100000);
 		m_client.eDisconnect();
@@ -1172,5 +1174,27 @@ public class Testbed {
         //! [request_historical_news_with_start_time]
         client.reqHistoricalNewsProtoBuf(NewsSamplesProto.HistoricalNewsRequestWithStartTime(10002));
         //! [request_historical_news_with_start_time]
+    }
+
+    private static void tickDataOperationsProto(EClientSocket client) throws InterruptedException {
+        //! [reqmktdata_proto_genticks]
+        // Requesting odd lot bid/ask quotes generic tick
+        client.reqMarketDataProtoBuf(MarketDataSamplesProto.OddLotBidAskQuotesRequest(20001, ContractSamplesProto.IBMStockAtSmart()));
+        //! [reqmktdata_proto_genticks]
+
+        Thread.sleep(10000);
+
+        //! [cancelmktdata_proto]
+        client.cancelMarketDataProtoBuf(MarketDataSamplesProto.CancelMarketDataRequest(20001));
+        //! [cancelmktdata_proto]
+        
+        Thread.sleep(1000);
+
+        //! [reqmktdata_proto_regulatory_snapshot]
+        // Each regulatory snapshot request incurs a 0.01 USD fee
+        client.reqMarketDataProtoBuf(MarketDataSamplesProto.RegulatorySnapshotRequest(20002, ContractSamplesProto.IBMStockAtSmart()));
+        //! [reqmktdata_proto_regulatory_snapshot]
+
+        Thread.sleep(10000);
     }
 }

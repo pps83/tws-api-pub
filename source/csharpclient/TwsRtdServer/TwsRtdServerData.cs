@@ -57,6 +57,12 @@ namespace TwsRtdServer{
         public const string LASTEXCH = "LASTEXCH";
         public const string BIDEXCH = "BIDEXCH";
         public const string ASKEXCH = "ASKEXCH";
+        public const string ODD_LOT_BID = "ODDLOTBID";
+        public const string ODD_LOT_ASK = "ODDLOTASK";
+        public const string ODD_LOT_BID_SIZE = "ODDLOTBIDSIZE";
+        public const string ODD_LOT_ASK_SIZE = "ODDLOTASKSIZE";
+        public const string ODD_LOT_BID_EXCH = "ODDLOTBIDEXCH";
+        public const string ODD_LOT_ASK_EXCH = "ODDLOTASKEXCH";
         public const string LASTTIME = "LASTTIME";
         public const string HALTED = "HALTED";
 
@@ -71,7 +77,7 @@ namespace TwsRtdServer{
         // TODO:
         // generic ticks
 
-        // STK  100,101,104,105,106,165,221,225,232,236,293,294,295,318,411,456,460,595,619,577,614,623
+        // STK  100,101,104,105,106,165,221,225,232,236,293,294,295,318,411,456,460,595,619,577,614,623,787
         // OPT  100,101,104,106,    165,221,225,232,236,293,294,295,318,411,456,460,595,619
         // FUT  100,101,104,106,    165,221,225,232,236,293,294,295,318,411,    460,    619,588
         // FOP  100,101,104,106,    165,221,225,232,236,293,294,295,318,411,    460,    619
@@ -91,7 +97,8 @@ namespace TwsRtdServer{
 
         // map minServerVersion -> generic tick(s) for STK
         private static Dictionary<int, string> m_minServerVersionToTickIdMapStk = new Dictionary<int, string> {
-            { IBApi.MinServerVer.MIN_SERVER_VER_IPO_PRICES, ",586" }
+            { IBApi.MinServerVer.MIN_SERVER_VER_IPO_PRICES, ",586" },
+            { IBApi.MinServerVer.MIN_SERVER_VER_ODD_LOT_BID_ASK_QUOTES, ",787" }
         };
 
 
@@ -255,8 +262,9 @@ namespace TwsRtdServer{
         private static string[] m_allowedTopics = new string[]{ 
             // market data topics
             BIDSIZE, BID, ASK, ASKSIZE, LAST, LASTSIZE, HIGH,
-            LOW, VOLUME, CLOSE, OPEN, LASTEXCH, BIDEXCH, ASKEXCH, 
+            LOW, VOLUME, CLOSE, OPEN, LASTEXCH, BIDEXCH, ASKEXCH,
             LASTTIME, HALTED,
+            ODD_LOT_BID, ODD_LOT_ASK, ODD_LOT_BID_SIZE, ODD_LOT_ASK_SIZE, ODD_LOT_BID_EXCH, ODD_LOT_ASK_EXCH,
 
             // option topics
             BID_TICK_ATTRIB, BID_IMPLIED_VOL, BID_DELTA, BID_OPT_PRICE, BID_PV_DIVIDEND, BID_GAMMA, BID_VEGA, BID_THETA, BID_UND_PRICE,
@@ -394,7 +402,13 @@ namespace TwsRtdServer{
             { 99, GEN_TICK_ETF_NAV_LOW },
             { 100, GEN_TICK_SOCIAL_MARKET_ANALYTICS },
             { 101, GEN_TICK_ESTIMATED_IPO_MIDPOINT },
-            { 102, GEN_TICK_FINAL_IPO_LAST }
+            { 102, GEN_TICK_FINAL_IPO_LAST },
+            { 105, ODD_LOT_BID },
+            { 106, ODD_LOT_ASK },
+            { 107, ODD_LOT_BID_SIZE },
+            { 108, ODD_LOT_ASK_SIZE },
+            { 109, ODD_LOT_BID_EXCH },
+            { 110, ODD_LOT_ASK_EXCH }
         };
 
 

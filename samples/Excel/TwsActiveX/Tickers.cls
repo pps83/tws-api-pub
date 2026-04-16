@@ -173,40 +173,14 @@ Public Enum TickerColumns
     Col_CUSTOMTHETA_OP
     Col_CUSTOMUNDPRICE_OP
 
-' EFP columns
-    Col_EFPHOLDDAYS
-    Col_EFPFUTUREEXPIRY
-    Col_EFPDIVIDENDSTOEXPIRY
+' odd lot bid/ask quotes columns
+    Col_ODDLOTQUOTES_BID
+    Col_ODDLOTQUOTES_ASK
+    Col_ODDLOTQUOTES_BIDSIZE
+    Col_ODDLOTQUOTES_ASKSIZE
+    Col_ODDLOTQUOTES_BIDEXCH
+    Col_ODDLOTQUOTES_ASKEXCH
 
-    Col_EFPBIDBASISPOINTS
-    Col_EFPBIDFORMATTEDBASISPOINTS
-    Col_EFPBIDTOTALDIVIDENDS
-    Col_EFPBIDDIVIDENDIMPACT
-    Col_EFPASKBASISPOINTS
-    Col_EFPASKFORMATTEDBASISPOINTS
-    Col_EFPASKTOTALDIVIDENDS
-    Col_EFPASKDIVIDENDIMPACT
-    Col_EFPLASTBASISPOINTS
-    Col_EFPLASTFORMATTEDBASISPOINTS
-    Col_EFPLASTTOTALDIVIDENDS
-    Col_EFPLASTDIVIDENDIMPACT
-    Col_EFPOPENBASISPOINTS
-    Col_EFPOPENFORMATTEDBASISPOINTS
-    Col_EFPOPENTOTALDIVIDENDS
-    Col_EFPOPENDIVIDENDIMPACT
-    Col_EFPHIGHBASISPOINTS
-    Col_EFPHIGHFORMATTEDBASISPOINTS
-    Col_EFPHIGHTOTALDIVIDENDS
-    Col_EFPHIGHDIVIDENDIMPACT
-    Col_EFPLOWBASISPOINTS
-    Col_EFPLOWFORMATTEDBASISPOINTS
-    Col_EFPLOWTOTALDIVIDENDS
-    Col_EFPLOWDIVIDENDIMPACT
-    Col_EFPCLOSEBASISPOINTS
-    Col_EFPCLOSEFORMATTEDBASISPOINTS
-    Col_EFPCLOSETOTALDIVIDENDS
-    Col_EFPCLOSEDIVIDENDIMPACT
-    
 ' Tick Req Params columns
     Col_MINTICK
     Col_BBOEXCHANGE
@@ -302,41 +276,6 @@ Private Type MktDataRecord
     LastTheta As Double
     LastUndPrice As Double
 
-    ' tick EFP
-    EFPHoldDays As Long
-    EFPFutureExpiry As String
-    EFPDividendsToExpiry As Double
-
-    EFPBidBasisPoints As Double
-    EFPBidFormattedBasisPoints As String
-    EFPBidTotalDividends As Double
-    EFPBidDividendImpact As Double
-    EFPAskBasisPoints As Double
-    EFPAskFormattedBasisPoints As String
-    EFPAskTotalDividends As Double
-    EFPAskDividendImpact As Double
-    EFPLastBasisPoints As Double
-    EFPLastFormattedBasisPoints As String
-    EFPLastTotalDividends As Double
-    EFPLastDividendImpact As Double
-    
-    EFPOpenBasisPoints As Double
-    EFPOpenFormattedBasisPoints As String
-    EFPOpenTotalDividends As Double
-    EFPOpenDividendImpact As Double
-    EFPHighBasisPoints As Double
-    EFPHighFormattedBasisPoints As String
-    EFPHighTotalDividends As Double
-    EFPHighDividendImpact As Double
-    EFPLowBasisPoints As Double
-    EFPLowFormattedBasisPoints As String
-    EFPLowTotalDividends As Double
-    EFPLowDividendImpact As Double
-    EFPCloseBasisPoints As Double
-    EFPCloseFormattedBasisPoints As String
-    EFPCloseTotalDividends As Double
-    EFPCloseDividendImpact As Double
-
     OptHistVolume As Double
     OptImplVolume As Double
     IndexFuturePremium As Double
@@ -361,6 +300,14 @@ Private Type MktDataRecord
     BidYield As Double
     AskYield As Double
     LastYield As Double
+    
+    ' odd lot bid/ask quotes
+    OddLotBid As Double
+    OddLotAsk As Double
+    OddLotBidSize As Variant
+    OddLotAskSize As Variant
+    OddLotBidExch As String
+    OddLotAskExch As String
     
     ' tick req params
     minTick As String
@@ -398,7 +345,7 @@ Private Sub RefreshInactive_Click()
 End Sub
 
 Public Sub Initialise()
-    Set tickerDataTable = Tickers.Range("$Q$11:$FM$128")
+    Set tickerDataTable = Tickers.Range("$Q$11:$EN$128")
     Set contractTable = Tickers.Range("$A$11:$P$128")
 End Sub
 
@@ -897,108 +844,24 @@ Private Sub RepaintMktDataRow(ByVal i As Long)
 
         End If
         
-        ' EFP
-        If .SecType = Util.SECTYPE_BAG Then
-            If tickerDataTable(i, Col_EFPHOLDDAYS).value <> .EFPHoldDays Then
-                tickerDataTable(i, Col_EFPHOLDDAYS).value = .EFPHoldDays
-            End If
-            If tickerDataTable(i, Col_EFPFUTUREEXPIRY).value <> .EFPFutureExpiry Then
-                tickerDataTable(i, Col_EFPFUTUREEXPIRY).value = .EFPFutureExpiry
-            End If
-            If tickerDataTable(i, Col_EFPDIVIDENDSTOEXPIRY).value <> .EFPDividendsToExpiry Then
-                tickerDataTable(i, Col_EFPDIVIDENDSTOEXPIRY).value = .EFPDividendsToExpiry
-            End If
-        
-            If tickerDataTable(i, Col_EFPBIDBASISPOINTS).value <> .EFPBidBasisPoints Then
-                tickerDataTable(i, Col_EFPBIDBASISPOINTS).value = .EFPBidBasisPoints
-            End If
-            If tickerDataTable(i, Col_EFPBIDFORMATTEDBASISPOINTS).value <> .EFPBidFormattedBasisPoints Then
-                tickerDataTable(i, Col_EFPBIDFORMATTEDBASISPOINTS).value = .EFPBidFormattedBasisPoints
-            End If
-            If tickerDataTable(i, Col_EFPBIDTOTALDIVIDENDS).value <> .EFPBidTotalDividends Then
-                tickerDataTable(i, Col_EFPBIDTOTALDIVIDENDS).value = .EFPBidTotalDividends
-            End If
-            If tickerDataTable(i, Col_EFPBIDDIVIDENDIMPACT).value <> .EFPBidDividendImpact Then
-                tickerDataTable(i, Col_EFPBIDDIVIDENDIMPACT).value = .EFPBidDividendImpact
-            End If
-        
-            If tickerDataTable(i, Col_EFPASKBASISPOINTS).value <> .EFPAskBasisPoints Then
-                tickerDataTable(i, Col_EFPASKBASISPOINTS).value = .EFPAskBasisPoints
-            End If
-            If tickerDataTable(i, Col_EFPASKFORMATTEDBASISPOINTS).value <> .EFPAskFormattedBasisPoints Then
-                tickerDataTable(i, Col_EFPASKFORMATTEDBASISPOINTS).value = .EFPAskFormattedBasisPoints
-            End If
-            If tickerDataTable(i, Col_EFPASKTOTALDIVIDENDS).value <> .EFPAskTotalDividends Then
-                tickerDataTable(i, Col_EFPASKTOTALDIVIDENDS).value = .EFPAskTotalDividends
-            End If
-            If tickerDataTable(i, Col_EFPASKDIVIDENDIMPACT).value <> .EFPAskDividendImpact Then
-                tickerDataTable(i, Col_EFPASKDIVIDENDIMPACT).value = .EFPAskDividendImpact
-            End If
-        
-            If tickerDataTable(i, Col_EFPLASTBASISPOINTS).value <> .EFPLastBasisPoints Then
-                tickerDataTable(i, Col_EFPLASTBASISPOINTS).value = .EFPLastBasisPoints
-            End If
-            If tickerDataTable(i, Col_EFPLASTFORMATTEDBASISPOINTS).value <> .EFPLastFormattedBasisPoints Then
-                tickerDataTable(i, Col_EFPLASTFORMATTEDBASISPOINTS).value = .EFPLastFormattedBasisPoints
-            End If
-            If tickerDataTable(i, Col_EFPLASTTOTALDIVIDENDS).value <> .EFPLastTotalDividends Then
-                tickerDataTable(i, Col_EFPLASTTOTALDIVIDENDS).value = .EFPLastTotalDividends
-            End If
-            If tickerDataTable(i, Col_EFPLASTDIVIDENDIMPACT).value <> .EFPLastDividendImpact Then
-                tickerDataTable(i, Col_EFPLASTDIVIDENDIMPACT).value = .EFPLastDividendImpact
-            End If
-        
-            If tickerDataTable(i, Col_EFPOPENBASISPOINTS).value <> .EFPOpenBasisPoints Then
-                tickerDataTable(i, Col_EFPOPENBASISPOINTS).value = .EFPOpenBasisPoints
-            End If
-            If tickerDataTable(i, Col_EFPOPENFORMATTEDBASISPOINTS).value <> .EFPOpenFormattedBasisPoints Then
-                tickerDataTable(i, Col_EFPOPENFORMATTEDBASISPOINTS).value = .EFPOpenFormattedBasisPoints
-            End If
-            If tickerDataTable(i, Col_EFPOPENTOTALDIVIDENDS).value <> .EFPOpenTotalDividends Then
-                tickerDataTable(i, Col_EFPOPENTOTALDIVIDENDS).value = .EFPOpenTotalDividends
-            End If
-            If tickerDataTable(i, Col_EFPOPENDIVIDENDIMPACT).value <> .EFPOpenDividendImpact Then
-                tickerDataTable(i, Col_EFPOPENDIVIDENDIMPACT).value = .EFPOpenDividendImpact
-            End If
-        
-            If tickerDataTable(i, Col_EFPHIGHBASISPOINTS).value <> .EFPHighBasisPoints Then
-                tickerDataTable(i, Col_EFPHIGHBASISPOINTS).value = .EFPHighBasisPoints
-            End If
-            If tickerDataTable(i, Col_EFPHIGHFORMATTEDBASISPOINTS).value <> .EFPHighFormattedBasisPoints Then
-                tickerDataTable(i, Col_EFPHIGHFORMATTEDBASISPOINTS).value = .EFPHighFormattedBasisPoints
-            End If
-            If tickerDataTable(i, Col_EFPHIGHTOTALDIVIDENDS).value <> .EFPHighTotalDividends Then
-                tickerDataTable(i, Col_EFPHIGHTOTALDIVIDENDS).value = .EFPHighTotalDividends
-            End If
-            If tickerDataTable(i, Col_EFPHIGHDIVIDENDIMPACT).value <> .EFPHighDividendImpact Then
-                tickerDataTable(i, Col_EFPHIGHDIVIDENDIMPACT).value = .EFPHighDividendImpact
-            End If
-        
-            If tickerDataTable(i, Col_EFPLOWBASISPOINTS).value <> .EFPLowBasisPoints Then
-                tickerDataTable(i, Col_EFPLOWBASISPOINTS).value = .EFPLowBasisPoints
-            End If
-            If tickerDataTable(i, Col_EFPLOWFORMATTEDBASISPOINTS).value <> .EFPLowFormattedBasisPoints Then
-                tickerDataTable(i, Col_EFPLOWFORMATTEDBASISPOINTS).value = .EFPLowFormattedBasisPoints
-            End If
-            If tickerDataTable(i, Col_EFPLOWTOTALDIVIDENDS).value <> .EFPLowTotalDividends Then
-                tickerDataTable(i, Col_EFPLOWTOTALDIVIDENDS).value = .EFPLowTotalDividends
-            End If
-            If tickerDataTable(i, Col_EFPLOWDIVIDENDIMPACT).value <> .EFPLowDividendImpact Then
-                tickerDataTable(i, Col_EFPLOWDIVIDENDIMPACT).value = .EFPLowDividendImpact
-            End If
-        
-            If tickerDataTable(i, Col_EFPCLOSEBASISPOINTS).value <> .EFPCloseBasisPoints Then
-                tickerDataTable(i, Col_EFPCLOSEBASISPOINTS).value = .EFPCloseBasisPoints
-            End If
-            If tickerDataTable(i, Col_EFPCLOSEFORMATTEDBASISPOINTS).value <> .EFPCloseFormattedBasisPoints Then
-                tickerDataTable(i, Col_EFPCLOSEFORMATTEDBASISPOINTS).value = .EFPCloseFormattedBasisPoints
-            End If
-            If tickerDataTable(i, Col_EFPCLOSETOTALDIVIDENDS).value <> .EFPCloseTotalDividends Then
-                tickerDataTable(i, Col_EFPCLOSETOTALDIVIDENDS).value = .EFPCloseTotalDividends
-            End If
-            If tickerDataTable(i, Col_EFPCLOSEDIVIDENDIMPACT).value <> .EFPCloseDividendImpact Then
-                tickerDataTable(i, Col_EFPCLOSEDIVIDENDIMPACT).value = .EFPCloseDividendImpact
-            End If
+        ' odd lot bid/ask quotes
+        If tickerDataTable(i, Col_ODDLOTQUOTES_BID).value <> .OddLotBid Then
+            tickerDataTable(i, Col_ODDLOTQUOTES_BID).value = .OddLotBid
+        End If
+        If tickerDataTable(i, Col_ODDLOTQUOTES_ASK).value <> .OddLotAsk Then
+            tickerDataTable(i, Col_ODDLOTQUOTES_ASK).value = .OddLotAsk
+        End If
+        If tickerDataTable(i, Col_ODDLOTQUOTES_BIDSIZE).value <> .OddLotBidSize Then
+            tickerDataTable(i, Col_ODDLOTQUOTES_BIDSIZE).value = .OddLotBidSize
+        End If
+        If tickerDataTable(i, Col_ODDLOTQUOTES_ASKSIZE).value <> .OddLotAskSize Then
+            tickerDataTable(i, Col_ODDLOTQUOTES_ASKSIZE).value = .OddLotAskSize
+        End If
+        If tickerDataTable(i, Col_ODDLOTQUOTES_BIDEXCH).value <> .OddLotBidExch Then
+            tickerDataTable(i, Col_ODDLOTQUOTES_BIDEXCH).value = .OddLotBidExch
+        End If
+        If tickerDataTable(i, Col_ODDLOTQUOTES_ASKEXCH).value <> .OddLotAskExch Then
+            tickerDataTable(i, Col_ODDLOTQUOTES_ASKEXCH).value = .OddLotAskExch
         End If
     
         If tickerDataTable(i, Col_MINTICK).value <> .minTick Then
@@ -1281,37 +1144,12 @@ Private Sub ClearMarketDataCells(ByVal row As Integer)
     tickerDataTable(row, Col_LASTVEGA).value = STR_EMPTY
     tickerDataTable(row, Col_LASTTHETA).value = STR_EMPTY
     tickerDataTable(row, Col_LASTUNDPRICE).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPHOLDDAYS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPFUTUREEXPIRY).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPDIVIDENDSTOEXPIRY).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPBIDBASISPOINTS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPBIDFORMATTEDBASISPOINTS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPBIDTOTALDIVIDENDS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPBIDDIVIDENDIMPACT).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPASKBASISPOINTS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPASKFORMATTEDBASISPOINTS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPASKTOTALDIVIDENDS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPASKDIVIDENDIMPACT).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPLASTBASISPOINTS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPLASTFORMATTEDBASISPOINTS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPLASTTOTALDIVIDENDS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPLASTDIVIDENDIMPACT).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPOPENBASISPOINTS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPOPENFORMATTEDBASISPOINTS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPOPENTOTALDIVIDENDS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPOPENDIVIDENDIMPACT).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPHIGHBASISPOINTS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPHIGHFORMATTEDBASISPOINTS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPHIGHTOTALDIVIDENDS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPHIGHDIVIDENDIMPACT).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPLOWBASISPOINTS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPLOWFORMATTEDBASISPOINTS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPLOWTOTALDIVIDENDS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPLOWDIVIDENDIMPACT).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPCLOSEBASISPOINTS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPCLOSEFORMATTEDBASISPOINTS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPCLOSETOTALDIVIDENDS).value = STR_EMPTY
-    tickerDataTable(row, Col_EFPCLOSEDIVIDENDIMPACT).value = STR_EMPTY
+    tickerDataTable(row, Col_ODDLOTQUOTES_BID).value = STR_EMPTY
+    tickerDataTable(row, Col_ODDLOTQUOTES_ASK).value = STR_EMPTY
+    tickerDataTable(row, Col_ODDLOTQUOTES_BIDSIZE).value = STR_EMPTY
+    tickerDataTable(row, Col_ODDLOTQUOTES_ASKSIZE).value = STR_EMPTY
+    tickerDataTable(row, Col_ODDLOTQUOTES_BIDEXCH).value = STR_EMPTY
+    tickerDataTable(row, Col_ODDLOTQUOTES_ASKEXCH).value = STR_EMPTY
     tickerDataTable(row, Col_ETFNAVLAST).value = STR_EMPTY
     tickerDataTable(row, Col_ETFFROZENNAVLAST).value = STR_EMPTY
     tickerDataTable(row, Col_ETFNAVHIGH).value = STR_EMPTY
@@ -1581,39 +1419,12 @@ Private Sub CancelMarketDataSubscription(ByVal tickerIndex As Long)
         .LastTheta = 0
         .LastUndPrice = 0
 
-        .EFPHoldDays = 0
-        .EFPFutureExpiry = STR_EMPTY
-        .EFPDividendsToExpiry = 0
-
-        .EFPBidBasisPoints = 0
-        .EFPBidFormattedBasisPoints = STR_EMPTY
-        .EFPBidTotalDividends = 0
-        .EFPBidDividendImpact = 0
-        .EFPAskBasisPoints = 0
-        .EFPAskFormattedBasisPoints = STR_EMPTY
-        .EFPAskTotalDividends = 0
-        .EFPAskDividendImpact = 0
-        .EFPLastBasisPoints = 0
-        .EFPLastFormattedBasisPoints = 0
-        .EFPLastTotalDividends = 0
-        .EFPLastDividendImpact = 0
-
-        .EFPOpenBasisPoints = 0
-        .EFPOpenFormattedBasisPoints = STR_EMPTY
-        .EFPOpenTotalDividends = 0
-        .EFPOpenDividendImpact = 0
-        .EFPHighBasisPoints = 0
-        .EFPHighFormattedBasisPoints = STR_EMPTY
-        .EFPHighTotalDividends = 0
-        .EFPHighDividendImpact = 0
-        .EFPLowBasisPoints = 0
-        .EFPLowFormattedBasisPoints = STR_EMPTY
-        .EFPLowTotalDividends = 0
-        .EFPLowDividendImpact = 0
-        .EFPCloseBasisPoints = 0
-        .EFPCloseFormattedBasisPoints = STR_EMPTY
-        .EFPCloseTotalDividends = 0
-        .EFPCloseDividendImpact = 0
+        .OddLotBid = 0
+        .OddLotAsk = 0
+        .OddLotBidSize = 0
+        .OddLotAskSize = 0
+        .OddLotBidExch = STR_EMPTY
+        .OddLotAskExch = STR_EMPTY
 
         .OptHistVolume = 0
         .OptImplVolume = 0
@@ -1742,6 +1553,10 @@ Public Sub UpdateTickersSheetWithPrice(id As Long, tickType As Long, price As Do
                 .BidYield = price
             Case DELAYED_YIELD_ASK
                 .AskYield = price
+            Case ODD_LOT_BID
+                .OddLotBid = price
+            Case ODD_LOT_ASK
+                .OddLotAsk = price
                 
         End Select
     End With
@@ -1804,6 +1619,10 @@ Public Sub UpdateTickersSheetWithSize(id As Long, tickType As Long, Size As Vari
                 .AvgOptVolume = Size
             Case SHORTABLE_SHARES
                 .ShortableShares = Size
+            Case ODD_LOT_BID_SIZE
+                .OddLotBidSize = Size
+            Case ODD_LOT_ASK_SIZE
+                .OddLotAskSize = Size
         End Select
     End With
 
@@ -2033,6 +1852,10 @@ Public Sub UpdateTickersSheetWithString(id As Long, tickType As Long, value As S
                 .RTVolume = value
             Case DELAYED_LAST_TIMESTAMP
                 .LastTimeStamp = value
+            Case ODD_LOT_BID_EXCH
+                .OddLotBidExch = value
+            Case ODD_LOT_ASK_EXCH
+                .OddLotAskExch = value
         End Select
 
     End With
@@ -2041,61 +1864,6 @@ Public Sub UpdateTickersSheetWithString(id As Long, tickType As Long, value As S
         ArmTimer
     End If
 
-End Sub
-
-'update Tickers sheet with tick EFP
-Public Sub UpdateTickersSheetWithTickEFP(ByVal tickerId As Long, ByVal field As Long, ByVal basisPoints As Double, ByVal formattedBasisPoints As String, ByVal totalDividends As Double, ByVal holdDays As Long, ByVal futureExpiry As String, ByVal dividendImpact As Double, ByVal dividendsToExpiry As Double)
-    
-    tickerId = tickerId - ID_TICKERS
-
-    With arMktData(tickerId)
-        .EFPHoldDays = holdDays
-        .EFPFutureExpiry = futureExpiry
-        .EFPDividendsToExpiry = dividendsToExpiry
-
-        Select Case field
-            Case BID_EFP_COMPUTATION
-                .EFPBidBasisPoints = basisPoints
-                .EFPBidFormattedBasisPoints = formattedBasisPoints
-                .EFPBidTotalDividends = totalDividends
-                .EFPBidDividendImpact = dividendImpact
-            Case ASK_EFP_COMPUTATION
-                .EFPAskBasisPoints = basisPoints
-                .EFPAskFormattedBasisPoints = formattedBasisPoints
-                .EFPAskTotalDividends = totalDividends
-                .EFPAskDividendImpact = dividendImpact
-            Case LAST_EFP_COMPUTATION
-                .EFPLastBasisPoints = basisPoints
-                .EFPLastFormattedBasisPoints = formattedBasisPoints
-                .EFPLastTotalDividends = totalDividends
-                .EFPLastDividendImpact = dividendImpact
-            Case OPEN_EFP_COMPUTATION
-                .EFPOpenBasisPoints = basisPoints
-                .EFPOpenFormattedBasisPoints = formattedBasisPoints
-                .EFPOpenTotalDividends = totalDividends
-                .EFPOpenDividendImpact = dividendImpact
-            Case HIGH_EFP_COMPUTATION
-                .EFPHighBasisPoints = basisPoints
-                .EFPHighFormattedBasisPoints = formattedBasisPoints
-                .EFPHighTotalDividends = totalDividends
-                .EFPHighDividendImpact = dividendImpact
-            Case LOW_EFP_COMPUTATION
-                .EFPLowBasisPoints = basisPoints
-                .EFPLowFormattedBasisPoints = formattedBasisPoints
-                .EFPLowTotalDividends = totalDividends
-                .EFPLowDividendImpact = dividendImpact
-            Case CLOSE_EFP_COMPUTATION
-                .EFPCloseBasisPoints = basisPoints
-                .EFPCloseFormattedBasisPoints = formattedBasisPoints
-                .EFPCloseTotalDividends = totalDividends
-                .EFPCloseDividendImpact = dividendImpact
-        End Select
-    End With
-
-    If Not timerIsArmed Then
-        ArmTimer
-    End If
-    
 End Sub
 
 'update Tickers sheet with tick generic

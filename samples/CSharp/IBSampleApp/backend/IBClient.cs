@@ -183,14 +183,14 @@ namespace IBSampleApp
                 sc.Post(t => tmp(new TickSizeMessage(tickerId, field, size)), null);
         }
 
-        public event Action<int, int, string> TickString;
+        public event Action<TickStringMessage> TickString;
 
         void EWrapper.tickString(int tickerId, int tickType, string value)
         {
             var tmp = TickString;
 
             if (tmp != null)
-                sc.Post(t => tmp(tickerId, tickType, value), null);
+                sc.Post(t => tmp(new TickStringMessage(tickerId, tickType, value)), null);
         }
 
         public event Action<TickGenericMessage> TickGeneric;

@@ -211,7 +211,8 @@ Module MainModule
         'configOperations(client)
 
         'orderParentChildOperations(client, nextValidId)
-        newsOperationsProto(client)
+        'newsOperationsProto(client)
+        tickDataOperationsProto(client)
 
         Thread.Sleep(15000)
         Console.WriteLine("Done")
@@ -1311,6 +1312,26 @@ Module MainModule
         '! [request_historical_news_with_start_time]
         client.reqHistoricalNewsProtoBuf(NewsSamplesProto.HistoricalNewsRequestWithStartTime(10002))
         '! [request_historical_news_with_start_time]
+    End Sub
+
+    Private Sub tickDataOperationsProto(client As EClientSocket)
+        '! [request_odd_lot_bid_ask_quotes]
+        client.reqMarketDataProtoBuf(MarketDataSamplesProto.OddLotBidAskQuotesRequest(20001, ContractSamplesProto.IBMStockAtSmart()))
+        '! [request_odd_lot_bid_ask_quotes]
+
+        Thread.Sleep(10000)
+
+        '! [cancel_market_data]
+        client.cancelMarketDataProtoBuf(MarketDataSamplesProto.CancelMarketDataRequest(20001))
+        '! [cancel_market_data]
+
+        Thread.Sleep(1000)
+
+        '! [request_regulatory_snapshot]
+        client.reqMarketDataProtoBuf(MarketDataSamplesProto.RegulatorySnapshotRequest(20002, ContractSamplesProto.IBMStockAtSmart()))
+        '! [request_regulatory_snapshot]
+
+        Thread.Sleep(10000)
     End Sub
 
 End Module

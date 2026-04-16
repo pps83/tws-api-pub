@@ -151,7 +151,7 @@ namespace IBSampleApp
             ibClient.CurrentTime += time => addTextToBox("Current Time: " + time + " - " + Util.UnixSecondsToString(time, "MMM dd, yyyy HH:mm:ss") + Environment.NewLine);
             ibClient.TickPrice += ibClient_Tick;
             ibClient.TickSize += ibClient_Tick;
-            ibClient.TickString += (tickerId, tickType, value) => addTextToBox("Tick string. Ticker Id:" + tickerId + ", Type: " + TickType.getField(tickType) + ", Value: " + value + Environment.NewLine);
+            ibClient.TickString += ibClient_Tick;
             ibClient.TickGeneric += ibClient_Tick;
             ibClient.TickEFP += (tickerId, tickType, basisPoints, formattedBasisPoints, impliedFuture, holdDays, futureLastTradeDate, dividendImpact, dividendsToLastTradeDate) => addTextToBox("TickEFP. " + tickerId + ", Type: " + tickType + ", BasisPoints: " + Util.DoubleMaxString(basisPoints) + ", FormattedBasisPoints: " + formattedBasisPoints + ", ImpliedFuture: " + Util.DoubleMaxString(impliedFuture) + ", HoldDays: " + Util.IntMaxString(holdDays) + ", FutureLastTradeDate: " + futureLastTradeDate + ", DividendImpact: " + Util.DoubleMaxString(dividendImpact) + ", DividendsToLastTradeDate: " + Util.DoubleMaxString(dividendsToLastTradeDate) + Environment.NewLine);
             ibClient.TickSnapshotEnd += tickerId => addTextToBox("TickSnapshotEnd: " + tickerId + Environment.NewLine);
@@ -353,6 +353,14 @@ namespace IBSampleApp
         void ibClient_Tick(TickGenericMessage msg)
         {
             addTextToBox("Tick Generic. Ticker Id:" + msg.RequestId + ", Type: " + TickType.getField(msg.Field) + ", Price: " + Util.DoubleMaxString(msg.Price) + Environment.NewLine);
+
+            if (marketDataManager.IsUIUpdateRequired(msg))
+                marketDataManager.UpdateUI(msg);
+        }
+
+        void ibClient_Tick(TickStringMessage msg)
+        {
+            addTextToBox("Tick String. Ticker Id:" + msg.RequestId + ", Type: " + TickType.getField(msg.Field) + ", Value: " + msg.Value + Environment.NewLine);
 
             if (marketDataManager.IsUIUpdateRequired(msg))
                 marketDataManager.UpdateUI(msg);

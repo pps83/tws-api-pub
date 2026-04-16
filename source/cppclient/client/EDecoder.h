@@ -1,4 +1,4 @@
-/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 #pragma once
@@ -181,13 +181,15 @@ const int MIN_SERVER_VER_MARKET_DATA_VOLUMES_IN_SHARES   = 220;
 const int MIN_SERVER_VER_UPDATE_CONFIG                   = 221;
 const int MIN_SERVER_VER_FRACTIONAL_LAST_SIZE            = 222;
 const int MIN_SERVER_VER_HEDGE_MAX_SIZE                  = 223;
+const int MIN_SERVER_VER_USE_PRECISION_FROM_SEC_DEF      = 224;
+const int MIN_SERVER_VER_ODD_LOT_BID_ASK_QUOTES          = 225;
 
 
 /* 100+ messaging */
 // 100 = enhanced handshake, msg length prefixes
 
 const int MIN_CLIENT_VER = 100;
-const int MAX_CLIENT_VER = MIN_SERVER_VER_HEDGE_MAX_SIZE;
+const int MAX_CLIENT_VER = MIN_SERVER_VER_ODD_LOT_BID_ASK_QUOTES;
 
 
 // incoming msg id's

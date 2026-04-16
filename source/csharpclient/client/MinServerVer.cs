@@ -1,4 +1,4 @@
-/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 namespace IBApi
@@ -176,5 +176,7 @@ namespace IBApi
         public const int MIN_SERVER_VER_UPDATE_CONFIG = 221;
         public const int MIN_SERVER_VER_FRACTIONAL_LAST_SIZE = 222;
         public const int MIN_SERVER_VER_HEDGE_MAX_SIZE = 223;
+        public const int MIN_SERVER_VER_USE_PRECISION_FROM_SEC_DEF = 224;
+        public const int MIN_SERVER_VER_ODD_LOT_BID_ASK_QUOTES = 225;
     }
 }

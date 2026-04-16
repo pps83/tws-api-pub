@@ -26,6 +26,12 @@ namespace TwsRtdServer
         private string m_askExch = "";
         private string m_lastTime = "";
         private double m_halted = 0.0;
+        private double m_oddLotBid = 0.0;
+        private double m_oddLotAsk = 0.0;
+        private decimal m_oddLotBidSize = 0;
+        private decimal m_oddLotAskSize = 0;
+        private string m_oddLotBidExch = "";
+        private string m_oddLotAskExch = "";
 
         // option ticks
         private TwsRtdServerData.OptionComputationData m_bidOptionComputation = new TwsRtdServerData.OptionComputationData();
@@ -116,6 +122,24 @@ namespace TwsRtdServer
                     break;
                 case TwsRtdServerData.BIDSIZE:
                     m_bidSize = (decimal)value;
+                    break;
+                case TwsRtdServerData.ODD_LOT_BID:
+                    m_oddLotBid = (double)value;
+                    break;
+                case TwsRtdServerData.ODD_LOT_ASK:
+                    m_oddLotAsk = (double)value;
+                    break;
+                case TwsRtdServerData.ODD_LOT_BID_SIZE:
+                    m_oddLotBidSize = (decimal)value;
+                    break;
+                case TwsRtdServerData.ODD_LOT_ASK_SIZE:
+                    m_oddLotAskSize = (decimal)value;
+                    break;
+                case TwsRtdServerData.ODD_LOT_BID_EXCH:
+                    m_oddLotBidExch = (string)value;
+                    break;
+                case TwsRtdServerData.ODD_LOT_ASK_EXCH:
+                    m_oddLotAskExch = (string)value;
                     break;
                 case TwsRtdServerData.HIGH:
                     m_high = (double)value;
@@ -346,6 +370,24 @@ namespace TwsRtdServer
                     break;
                 case TwsRtdServerData.BIDSIZE:
                     value = m_bidSize;
+                    break;
+                case TwsRtdServerData.ODD_LOT_BID:
+                    value = m_oddLotBid;
+                    break;
+                case TwsRtdServerData.ODD_LOT_ASK:
+                    value = m_oddLotAsk;
+                    break;
+                case TwsRtdServerData.ODD_LOT_BID_SIZE:
+                    value = m_oddLotBidSize;
+                    break;
+                case TwsRtdServerData.ODD_LOT_ASK_SIZE:
+                    value = m_oddLotAskSize;
+                    break;
+                case TwsRtdServerData.ODD_LOT_BID_EXCH:
+                    value = m_oddLotBidExch;
+                    break;
+                case TwsRtdServerData.ODD_LOT_ASK_EXCH:
+                    value = m_oddLotAskExch;
                     break;
                 case TwsRtdServerData.HIGH:
                     value = m_high;

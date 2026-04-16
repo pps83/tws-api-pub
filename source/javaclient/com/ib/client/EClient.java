@@ -1,4 +1,4 @@
-/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+/* Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 package com.ib.client;
@@ -438,9 +438,11 @@ public abstract class EClient {
     protected static final int MIN_SERVER_VER_UPDATE_CONFIG = 221;
     protected static final int MIN_SERVER_VER_FRACTIONAL_LAST_SIZE = 222;
     protected static final int MIN_SERVER_VER_HEDGE_MAX_SIZE = 223;
+    protected static final int MIN_SERVER_VER_USE_PRECISION_FROM_SEC_DEF = 224;
+    protected static final int MIN_SERVER_VER_ODD_LOT_BID_ASK_QUOTES = 225;
 
     public static final int MIN_VERSION = 100; // envelope encoding, applicable to useV100Plus mode only
-    public static final int MAX_VERSION = MIN_SERVER_VER_HEDGE_MAX_SIZE; // ditto
+    public static final int MAX_VERSION = MIN_SERVER_VER_ODD_LOT_BID_ASK_QUOTES; // ditto
     
     public static final int PROTOBUF_MSG_ID = 200;
     public static final Map<Integer, Integer> PROTOBUF_MSG_IDS = new HashMap<Integer, Integer>();

@@ -1,4 +1,4 @@
-﻿/* Copyright (C) 2025 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+﻿/* Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 #pragma once
@@ -204,6 +204,12 @@ enum TickType { BID_SIZE, BID, ASK, ASK_SIZE, LAST, LAST_SIZE,
 				FINAL_IPO_LAST,
 	            DELAYED_YIELD_BID,
 	            DELAYED_YIELD_ASK,
+				ODD_LOT_BID,
+				ODD_LOT_ASK,
+				ODD_LOT_BID_SIZE,
+				ODD_LOT_ASK_SIZE,
+				ODD_LOT_BID_EXCH,
+				ODD_LOT_ASK_EXCH,
 				NOT_SET };
 
 typedef std::map<int, std::tuple<std::string, char>> SmartComponentsMap;
@@ -211,7 +217,7 @@ typedef std::vector<HistogramEntry> HistogramDataVector;
 
 
 inline bool isPrice( TickType tickType) {
-	return tickType == BID || tickType == ASK || tickType == LAST || tickType == DELAYED_BID || tickType == DELAYED_ASK || tickType == DELAYED_LAST;
+	return tickType == BID || tickType == ASK || tickType == LAST || tickType == DELAYED_BID || tickType == DELAYED_ASK || tickType == DELAYED_LAST || tickType == ODD_LOT_BID || tickType == ODD_LOT_ASK;
 }
 
 struct Contract;

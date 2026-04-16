@@ -1,4 +1,4 @@
-﻿/* Copyright (C) 2019 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
+﻿/* Copyright (C) 2026 Interactive Brokers LLC. All rights reserved. This code is subject to the terms
  * and conditions of the IB API Non-Commercial License or the IB API Commercial License, as applicable. */
 
 namespace IBApi
@@ -113,6 +113,12 @@ namespace IBApi
         public const int FINAL_IPO_LAST = 102;
         public const int DELAYED_YIELD_BID = 103;
         public const int DELAYED_YIELD_ASK = 104;
+        public const int ODD_LOT_BID = 105;
+        public const int ODD_LOT_ASK = 106;
+        public const int ODD_LOT_BID_SIZE = 107;
+        public const int ODD_LOT_ASK_SIZE = 108;
+        public const int ODD_LOT_BID_EXCH = 109;
+        public const int ODD_LOT_ASK_EXCH = 110;
 
         public static string getField(int tickType)
         {
@@ -223,6 +229,12 @@ namespace IBApi
                 case FINAL_IPO_LAST: return "finalIPOLast";
                 case DELAYED_YIELD_BID: return "delayedYieldBid";
                 case DELAYED_YIELD_ASK: return "delayedYieldAsk";
+                case ODD_LOT_BID: return "oddLotBid";
+                case ODD_LOT_ASK: return "oddLotAsk";
+                case ODD_LOT_BID_SIZE: return "oddLotBidSize";
+                case ODD_LOT_ASK_SIZE: return "oddLotAskSize";
+                case ODD_LOT_BID_EXCH: return "oddLotBidExch";
+                case ODD_LOT_ASK_EXCH: return "oddLotAskExch";
                 default: return "unknown";
             }
         }
