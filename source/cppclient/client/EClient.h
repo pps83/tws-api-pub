@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 #include <ostream>
-#include <set>
+#include <map>
 #include "platformspecific.h"
 #include "CommonDefs.h"
 #include "TagValue.h"
@@ -396,6 +396,7 @@ public:
 	explicit EClient(EWrapper *ptr, ETransport *pTransport);
 	virtual ~EClient();
 
+	virtual bool eConnect(const char* host, int port, int clientId = 0, bool extraAuth = false) = 0;
 	virtual void eDisconnect(bool resetState) = 0;
 
 	int clientId() const { return m_clientId; }
