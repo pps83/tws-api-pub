@@ -238,6 +238,12 @@ Public Enum tickType
     FINAL_IPO_LAST
     DELAYED_YIELD_BID
     DELAYED_YIELD_ASK
+    ODD_LOT_BID
+    ODD_LOT_ASK
+    ODD_LOT_BID_SIZE
+    ODD_LOT_ASK_SIZE
+    ODD_LOT_BID_EXCH
+    ODD_LOT_ASK_EXCH
 End Enum
 
 Public Type MktDataAttr

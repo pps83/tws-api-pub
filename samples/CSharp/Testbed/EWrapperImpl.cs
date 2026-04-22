@@ -88,48 +88,12 @@ namespace Samples
             Console.WriteLine("Current Time " + time + " : " + timeStr + "\n");
         }
 
-        //! [tickprice]
-        public virtual void tickPrice(int tickerId, int field, double price, TickAttrib attribs) 
-        {
-            Console.WriteLine("Tick Price. Ticker Id:" + tickerId + ", Field: " + field + ", Price: " + Util.DoubleMaxString(price) + ", CanAutoExecute: " + attribs.CanAutoExecute + 
-                ", PastLimit: " + attribs.PastLimit + ", PreOpen: " + attribs.PreOpen);
-        }
-        //! [tickprice]
-        
-        //! [ticksize]
-        public virtual void tickSize(int tickerId, int field, decimal size)
-        {
-            Console.WriteLine("Tick Size. Ticker Id:" + tickerId + ", Field: " + field + ", Size: " + Util.DecimalMaxString(size));
-        }
-        //! [ticksize]
-        
-        //! [tickstring]
-        public virtual void tickString(int tickerId, int tickType, string value)
-        {
-            Console.WriteLine("Tick string. Ticker Id:" + tickerId + ", Type: " + tickType + ", Value: " + value);
-        }
-        //! [tickstring]
-
-        //! [tickgeneric]
-        public virtual void tickGeneric(int tickerId, int field, double value)
-        {
-            Console.WriteLine("Tick Generic. Ticker Id:" + tickerId + ", Field: " + field + ", Value: " + Util.DoubleMaxString(value));
-        }
-        //! [tickgeneric]
-
-        public virtual void tickEFP(int tickerId, int tickType, double basisPoints, string formattedBasisPoints, double impliedFuture, int holdDays, string futureLastTradeDate, double dividendImpact, double dividendsToLastTradeDate)
-        {
-            Console.WriteLine("TickEFP. " + tickerId + ", Type: " + tickType+", BasisPoints: " + Util.DoubleMaxString(basisPoints) +", FormattedBasisPoints: " + formattedBasisPoints + 
-                ", ImpliedFuture: " + Util.DoubleMaxString(impliedFuture) +", HoldDays: " + Util.IntMaxString(holdDays) + ", FutureLastTradeDate: " + futureLastTradeDate + 
-                ", DividendImpact: " + Util.DoubleMaxString(dividendImpact) + ", DividendsToLastTradeDate: " + Util.DoubleMaxString(dividendsToLastTradeDate));
-        }
-        
-        //! [ticksnapshotend]
-        public virtual void tickSnapshotEnd(int tickerId)
-        {
-            Console.WriteLine("TickSnapshotEnd: "+tickerId);
-        }
-        //! [ticksnapshotend]
+        public virtual void tickPrice(int tickerId, int field, double price, TickAttrib attribs) {}
+        public virtual void tickSize(int tickerId, int field, decimal size) {}
+        public virtual void tickString(int tickerId, int tickType, string value) {}
+        public virtual void tickGeneric(int tickerId, int field, double value) {}
+        public virtual void tickEFP(int tickerId, int tickType, double basisPoints, string formattedBasisPoints, double impliedFuture, int holdDays, string futureLastTradeDate, double dividendImpact, double dividendsToLastTradeDate) {}
+        public virtual void tickSnapshotEnd(int tickerId) {}
 
         //! [nextvalidid]
         public virtual void nextValidId(int orderId) 
@@ -153,14 +117,7 @@ namespace Samples
         }
         //! [managedaccounts]
 
-        //! [tickoptioncomputation]
-        public virtual void tickOptionComputation(int tickerId, int field, int tickAttrib, double impliedVolatility, double delta, double optPrice, double pvDividend, double gamma, double vega, double theta, double undPrice)
-        {
-            Console.WriteLine("TickOptionComputation. TickerId: " + tickerId + ", field: " + field + ", TickAttrib: " + Util.IntMaxString(tickAttrib) + ", ImpliedVolatility: " + Util.DoubleMaxString(impliedVolatility) + 
-                ", Delta: " + Util.DoubleMaxString(delta) + ", OptionPrice: " + Util.DoubleMaxString(optPrice) +", pvDividend: " + Util.DoubleMaxString(pvDividend) + 
-                ", Gamma: " + Util.DoubleMaxString(gamma) + ", Vega: " + Util.DoubleMaxString(vega) + ", Theta: " + Util.DoubleMaxString(theta) + ", UnderlyingPrice: " + Util.DoubleMaxString(undPrice));
-        }
-        //! [tickoptioncomputation]
+        public virtual void tickOptionComputation(int tickerId, int field, int tickAttrib, double impliedVolatility, double delta, double optPrice, double pvDividend, double gamma, double vega, double theta, double undPrice) {}
 
         //! [accountsummary]
         public virtual void accountSummary(int reqId, string account, string tag, string value, string currency)
@@ -926,12 +883,24 @@ namespace Samples
         public virtual void contractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto) { }
         public virtual void bondContractDataProtoBuf(IBApi.protobuf.ContractData contractDataProto) { }
         public virtual void contractDataEndProtoBuf(IBApi.protobuf.ContractDataEnd contractDataEndProto) { }
-        public virtual void tickPriceProtoBuf(IBApi.protobuf.TickPrice tickPriceProto) { }
-        public virtual void tickSizeProtoBuf(IBApi.protobuf.TickSize tickSizeProto) { }
-        public virtual void tickOptionComputationProtoBuf(IBApi.protobuf.TickOptionComputation tickOptionComputationProto) { }
-        public virtual void tickGenericProtoBuf(IBApi.protobuf.TickGeneric tickGenericProto) { }
-        public virtual void tickStringProtoBuf(IBApi.protobuf.TickString tickStringProto) { }
-        public virtual void tickSnapshotEndProtoBuf(IBApi.protobuf.TickSnapshotEnd tickSnapshotEndProto) { }
+        public virtual void tickPriceProtoBuf(IBApi.protobuf.TickPrice tickPriceProto) {
+            Util.printProtoSingleLine("Tick Price: ", tickPriceProto);
+        }
+        public virtual void tickSizeProtoBuf(IBApi.protobuf.TickSize tickSizeProto) {
+            Util.printProtoSingleLine("Tick Size: ", tickSizeProto);
+        }
+        public virtual void tickOptionComputationProtoBuf(IBApi.protobuf.TickOptionComputation tickOptionComputationProto) {
+            Util.printProtoSingleLine("Tick Option Computation: ", tickOptionComputationProto);
+        }
+        public virtual void tickGenericProtoBuf(IBApi.protobuf.TickGeneric tickGenericProto) {
+            Util.printProtoSingleLine("Tick Generic: ", tickGenericProto);
+        }
+        public virtual void tickStringProtoBuf(IBApi.protobuf.TickString tickStringProto) {
+            Util.printProtoSingleLine("Tick String: ", tickStringProto);
+        }
+        public virtual void tickSnapshotEndProtoBuf(IBApi.protobuf.TickSnapshotEnd tickSnapshotEndProto) { 
+            Util.printProtoSingleLine("Tick Snapshot End: ", tickSnapshotEndProto);
+        }
         public virtual void updateMarketDepthProtoBuf(IBApi.protobuf.MarketDepth marketDepthProto) { }
         public virtual void updateMarketDepthL2ProtoBuf(IBApi.protobuf.MarketDepthL2 marketDepthL2Proto) { }
         public virtual void marketDataTypeProtoBuf(IBApi.protobuf.MarketDataType marketDataTypeProto) { }

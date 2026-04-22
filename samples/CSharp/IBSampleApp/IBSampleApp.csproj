@@ -70,6 +70,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="messages\TickStringMessage.cs" />
     <Compile Include="messages\UpdateConfigResponseMessage.cs" />
     <Compile Include="messages\ConfigResponseMessage.cs" />
     <Compile Include="messages\HistoricalScheduleMessage.cs" />

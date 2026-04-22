@@ -25,7 +25,7 @@ Dim contractColumnsArray() As Variant
 Dim mktDataColumnsArray() As MktDataCol
 Dim tickReqParamsColumnsArray() As Variant
 Dim optCompColumnsArray() As Variant
-Dim efpCompColumnsArray() As Variant
+Dim oddLotBidAskQuotesColumnsArray() As Variant
 Dim genTicksColumnsArray() As GenTickCol
 
 ' constants
@@ -46,7 +46,6 @@ Const CELL_CURRENT_TIME_IN_MILLIS = "S5" ' cell with current time in millis
 ' columns
 Const startOfContractColumns = 1 ' contract first column index (symbol)
 Const genericTicksColumnIndex = 15 ' index of "generic ticks" columns
-Const requestEFPCompColumnIndex = 17 ' True if EFP computations should be requested (for EFP combos)
 Const requestOptCompColumnIndex = 16 ' True if option computations should be requested (for OPT and FOP)
 Const statusColumnIndex = 18 ' index of "status" column
 Const idColumnIndex = 19 ' index of "id" column
@@ -54,7 +53,7 @@ Const startOfMarketDataColumns = 20 ' market data first column index
 Const startOfTickReqParamsColumns = 41 ' tick req params first column index
 Const startOfGenericTicksColumns = 46 ' generic ticks first column index
 Const startOfOptCompColumns = 88 ' option computations first column index
-Const startOfEFPCompColumns = 124 ' efp first column index
+Const startOfOddLotBidAskQuotesColumns = 124 ' odd lot bid/ask quotes first column index
 
 ' rows
 Const dataStartRowIndex = 10 ' starting row of data
@@ -208,37 +207,19 @@ getGenTicksColumnsEnd:
 End Function
 
 ' ========================================================
-' EFP computations columns
+' Odd lot bid/ask quotes columns
 ' ========================================================
-Private Function getEFPCompColumns() As Variant()
+Private Function getOddLotBidAskQuotesColumns() As Variant()
 
-    If (Not Not efpCompColumnsArray) <> 0 Then
+    If (Not Not oddLotBidAskQuotesColumnsArray) <> 0 Then
         ' do not re-initialize array
-        GoTo getEFPCompColumnsEnd
+        GoTo getOddLotBidAskQuotesColumnsEnd
     End If
 
-    Dim efpCompType() As Variant
-    efpCompType = Array("bidEFP", "askEFP", "lastEFP", "openEFP", "highEFP", "lowEFP", "closeEFP")
+    oddLotBidAskQuotesColumnsArray = Array("oddLotBid", "oddLotAsk", "oddLotBidSize", "oddLotAskSize", "oddLotBidExch", "oddLotAskExch")
 
-    Dim efpCompFields() As Variant
-    efpCompFields = Array("BasisPoints", "FormattedBasisPoints", "ImpliedFuture", "HoldDays", "FutureExpiry", "DividendImpact", "DividendsToExpiry")
-    
-    Dim size As Integer
-
-    size = (UBound(efpCompType) - LBound(efpCompType) + 1) * (UBound(efpCompFields) - LBound(efpCompFields) + 1)
-    ReDim efpCompColumnsArray(size - 1)
-
-    Dim i As Integer, j As Integer
-    Dim count
-    For i = 0 To UBound(efpCompType) - LBound(efpCompType)
-        For j = 0 To UBound(efpCompFields) - LBound(efpCompFields)
-            efpCompColumnsArray(count) = efpCompType(i) & efpCompFields(j)
-            count = count + 1
-        Next j
-    Next i
-    
-getEFPCompColumnsEnd:
-    getEFPCompColumns = efpCompColumnsArray
+getOddLotBidAskQuotesColumnsEnd:
+    getOddLotBidAskQuotesColumns = oddLotBidAskQuotesColumnsArray
 End Function
 
 ' ========================================================
@@ -346,10 +327,10 @@ Sub clearColumns(cell As Range)
             .Cells(cell.row, startOfOptCompColumns + i).ClearContents
         Next i
     
-        ' efp computations columns
-        efpCompColumnsArray = getEFPCompColumns()
-        For i = 0 To UBound(efpCompColumnsArray) - LBound(efpCompColumnsArray)
-            .Cells(cell.row, startOfEFPCompColumns + i).ClearContents
+        ' odd lot bid/ask quotes computations columns
+        oddLotBidAskQuotesColumnsArray = getOddLotBidAskQuotesColumns()
+        For i = 0 To UBound(oddLotBidAskQuotesColumnsArray) - LBound(oddLotBidAskQuotesColumnsArray)
+            .Cells(cell.row, startOfOddLotBidAskQuotesColumns + i).ClearContents
         Next i
     
         ' generic ticks columns
@@ -509,13 +490,11 @@ Sub sendMarketDataRequest(server As String, cell As Range)
             Next i
         End If
     
-        If .Cells(cell.row, requestEFPCompColumnIndex) = True Then
-            ' fill EFP computations columns with formulas
-            efpCompColumnsArray = getEFPCompColumns()
-            For i = 0 To UBound(efpCompColumnsArray) - LBound(efpCompColumnsArray)
-                .Cells(cell.row, startOfEFPCompColumns + i).Formula = util.composeLink(server, STR_TICK, id, efpCompColumnsArray(i))
-            Next i
-        End If
+        ' fill odd lot bid/ask quotes columns with formulas
+        oddLotBidAskQuotesColumnsArray = getOddLotBidAskQuotesColumns()
+        For i = 0 To UBound(oddLotBidAskQuotesColumnsArray) - LBound(oddLotBidAskQuotesColumnsArray)
+            .Cells(cell.row, startOfOddLotBidAskQuotesColumns + i).Formula = util.composeLink(server, STR_TICK, id, oddLotBidAskQuotesColumnsArray(i))
+        Next i
     
         ' fill generic ticks columns with formulas if requested
         Dim genTicksStrArr() As String

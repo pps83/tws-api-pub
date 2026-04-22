@@ -42,6 +42,7 @@ from decimal import Decimal
 from ContractSamplesProto import ContractSamplesProto
 from OrderSamplesProto import OrderSamplesProto
 from NewsSamplesProto import NewsSamplesProto
+from MarketDataSamplesProto import MarketDataSamplesProto
 
 from ibapi.protobuf.OrderStatus_pb2 import OrderStatus as OrderStatusProto
 from ibapi.protobuf.OpenOrder_pb2 import OpenOrder as OpenOrderProto
@@ -376,8 +377,9 @@ class TestApp(TestWrapper, TestClient):
             #self.conditionSamples()
             #self.configOperations_req()
             #self.orderParentChildOperations_req()
-            self.newsOperationsProto_req()
-            
+            #self.newsOperationsProto_req()
+            self.tickDataOperationsProto_req()
+
             print("Executing requests ... finished")
 
     def keyboardInterrupt(self):
@@ -860,41 +862,30 @@ class TestApp(TestWrapper, TestClient):
     def tickPrice(self, reqId: TickerId, tickType: TickType, price: float,
                   attrib: TickAttrib):
         super().tickPrice(reqId, tickType, price, attrib)
-        print("TickPrice. TickerId:", reqId, "tickType:", tickType,
-              "Price:", floatMaxString(price), "CanAutoExecute:", attrib.canAutoExecute,
-              "PastLimit:", attrib.pastLimit, end=' ')
-        if tickType == TickTypeEnum.BID or tickType == TickTypeEnum.ASK:
-            print("PreOpen:", attrib.preOpen)
-        else:
-            print()
     # ! [tickprice]
 
     @iswrapper
     # ! [ticksize]
     def tickSize(self, reqId: TickerId, tickType: TickType, size: Decimal):
         super().tickSize(reqId, tickType, size)
-        print("TickSize. TickerId:", reqId, "TickType:", tickType, "Size: ", decimalMaxString(size))
     # ! [ticksize]
 
     @iswrapper
     # ! [tickgeneric]
     def tickGeneric(self, reqId: TickerId, tickType: TickType, value: float):
         super().tickGeneric(reqId, tickType, value)
-        print("TickGeneric. TickerId:", reqId, "TickType:", tickType, "Value:", floatMaxString(value))
     # ! [tickgeneric]
 
     @iswrapper
     # ! [tickstring]
     def tickString(self, reqId: TickerId, tickType: TickType, value: str):
         super().tickString(reqId, tickType, value)
-        print("TickString. TickerId:", reqId, "Type:", tickType, "Value:", value)
     # ! [tickstring]
 
     @iswrapper
     # ! [ticksnapshotend]
     def tickSnapshotEnd(self, reqId: int):
         super().tickSnapshotEnd(reqId)
-        print("TickSnapshotEnd. TickerId:", reqId)
     # ! [ticksnapshotend]
 
     @iswrapper
@@ -1223,12 +1214,6 @@ class TestApp(TestWrapper, TestClient):
                               gamma: float, vega: float, theta: float, undPrice: float):
         super().tickOptionComputation(reqId, tickType, tickAttrib, impliedVol, delta,
                                       optPrice, pvDividend, gamma, vega, theta, undPrice)
-        print("TickOptionComputation. TickerId:", reqId, "TickType:", tickType,
-              "TickAttrib:", intMaxString(tickAttrib),
-              "ImpliedVolatility:", floatMaxString(impliedVol), "Delta:", floatMaxString(delta), "OptionPrice:",
-              floatMaxString(optPrice), "pvDividend:", floatMaxString(pvDividend), "Gamma: ", floatMaxString(gamma), "Vega:", floatMaxString(vega),
-              "Theta:", floatMaxString(theta), "UnderlyingPrice:", floatMaxString(undPrice))
-
     # ! [tickoptioncomputation]
 
 
@@ -2119,6 +2104,20 @@ class TestApp(TestWrapper, TestClient):
         self.reqHistoricalNewsProtoBuf(NewsSamplesProto.HistoricalNewsRequestWithStartTime(10002));
         #! [request_historical_news_with_start_time]
 
+    def tickDataOperationsProto_req(self):
+        #! [request_odd_lot_bid_ask_quotes]
+        self.reqMarketDataProtoBuf(MarketDataSamplesProto.OddLotBidAskQuotesRequest(20001, ContractSamplesProto.IBMStockAtSmart()))
+        #! [request_odd_lot_bid_ask_quotes]
+        time.sleep(10)
+        #! [cancel_market_data]
+        self.cancelMarketDataProtoBuf(MarketDataSamplesProto.CancelMarketDataRequest(20001))
+        #! [cancel_market_data]
+        time.sleep(1)
+        #! [request_regulatory_snapshot]
+        self.reqMarketDataProtoBuf(MarketDataSamplesProto.RegulatorySnapshotRequest(20002, ContractSamplesProto.IBMStockAtSmart()))
+        #! [request_regulatory_snapshot]
+        time.sleep(10)
+
     @iswrapper
     # ! [execdetails]
     def execDetails(self, reqId: int, contract: Contract, execution: Execution):
@@ -2296,42 +2295,42 @@ class TestApp(TestWrapper, TestClient):
     @iswrapper
     def tickPriceProtoBuf(self, tickPriceProto: TickPriceProto):
         super().tickPriceProtoBuf(tickPriceProto)
-        print("TickPriceProtoBuf")
+        printProtoSingleLine("TickPrice:", tickPriceProto)
     # ! [tickprice_protobuf]
 
     # ! [ticksize_protobuf]
     @iswrapper
     def tickSizeProtoBuf(self, tickSizeProto: TickSizeProto):
         super().tickSizeProtoBuf(tickSizeProto)
-        print("TickSizeProtoBuf")
+        printProtoSingleLine("TickSize:", tickSizeProto)
     # ! [ticksize_protobuf]
 
     # ! [tickoptioncomputation_protobuf]
     @iswrapper
     def tickOptionComputationProtoBuf(self, tickOptionComputationProto: TickOptionComputationProto):
         super().tickOptionComputationProtoBuf(tickOptionComputationProto)
-        print("TickOptionComputationProtoBuf")
+        printProtoSingleLine("TickOptionComputation:", tickOptionComputationProto)
     # ! [tickoptioncomputation_protobuf]
 
     # ! [tickgeneric_protobuf]
     @iswrapper
     def tickGenericProtoBuf(self, tickGenericProto: TickGenericProto):
         super().tickGenericProtoBuf(tickGenericProto)
-        print("TickGenericProtoBuf")
+        printProtoSingleLine("TickGeneric:", tickGenericProto)
     # ! [tickgeneric_protobuf]
 
     # ! [tickstring_protobuf]
     @iswrapper
     def tickStringProtoBuf(self, tickStringProto: TickStringProto):
         super().tickStringProtoBuf(tickStringProto)
-        print("TickStringProtoBuf")
+        printProtoSingleLine("TickString:", tickStringProto)
     # ! [tickstring_protobuf]
 
     # ! [ticksnapshotend_protobuf]
     @iswrapper
     def tickSnapshotEndProtoBuf(self, tickSnapshotEndProto: TickSnapshotEndProto):
         super().tickSnapshotEndProtoBuf(tickSnapshotEndProto)
-        print("TickSnapshotEndProtoBuf")
+        printProtoSingleLine("TickSnapshotEnd:", tickSnapshotEndProto)
     # ! [ticksnapshotend_protobuf]
 
     # ! [updatemarketdepth_protobuf]

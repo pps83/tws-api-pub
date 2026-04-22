@@ -32,6 +32,7 @@
 #include "ContractSamplesProto.h"
 #include "OrderSamplesProto.h"
 #include "NewsSamplesProto.h"
+#include "MarketDataSamplesProto.h"
 
 #include <stdio.h>
 #include <chrono>
@@ -338,6 +339,11 @@ void TestCppClient::processMessages()
 			newsOperationsProto();
 			break;
 		case ST_NEWS_OPERATIONS_PROTO_ACK:
+			break;
+		case ST_TICK_DATA_OPERATIONS_PROTO:
+			tickDataOperationsProto();
+			break;
+		case ST_TICK_DATA_OPERATIONS_PROTO_ACK:
 			break;
 		case ST_PING:
 			reqCurrentTime();
@@ -1599,6 +1605,31 @@ void TestCppClient::newsOperationsProto()
 	m_state = ST_NEWS_OPERATIONS_PROTO_ACK;
 }
 
+void TestCppClient::tickDataOperationsProto()
+{
+#if !defined(USE_WIN_DLL)
+	//! [request_odd_lot_bid_ask_quotes]
+	m_pClient->reqMarketDataProtoBuf(MarketDataSamplesProto::OddLotBidAskQuotesRequest(20001, ContractSamplesProto::IBMStockAtSmart()));
+	//! [request_odd_lot_bid_ask_quotes]
+
+	std::this_thread::sleep_for(std::chrono::seconds(10));
+
+	//! [cancel_market_data]
+	m_pClient->cancelMarketDataProtoBuf(MarketDataSamplesProto::CancelMarketDataRequest(20001));
+	//! [cancel_market_data]
+
+	std::this_thread::sleep_for(std::chrono::seconds(1));
+
+	//! [request_regulatory_snapshot]
+	m_pClient->reqMarketDataProtoBuf(MarketDataSamplesProto::RegulatorySnapshotRequest(20002, ContractSamplesProto::IBMStockAtSmart()));
+	//! [request_regulatory_snapshot]
+
+	std::this_thread::sleep_for(std::chrono::seconds(10));
+#endif
+
+	m_state = ST_TICK_DATA_OPERATIONS_PROTO_ACK;
+}
+
 //! [nextvalidid]
 void TestCppClient::nextValidId(int orderId)
 {
@@ -1651,7 +1682,8 @@ void TestCppClient::nextValidId(int orderId)
 	//m_state = ST_WSH;
 	//m_state = ST_CONFIG;
 	//m_state = ST_ORDER_PARENTCHILD_OPERATIONS;
-	m_state = ST_NEWS_OPERATIONS_PROTO;
+	//m_state = ST_NEWS_OPERATIONS_PROTO;
+	m_state = ST_TICK_DATA_OPERATIONS_PROTO;
 }
 
 
@@ -1702,47 +1734,12 @@ void TestCppClient::error(int id, time_t errorTime, int errorCode, const std::st
 }
 //! [error]
 
-//! [tickprice]
-void TestCppClient::tickPrice(int reqId, TickType field, double price, const TickAttrib& attribs) {
-    printf( "Tick Price. Ticker Id: %d, Field: %d, Price: %s, CanAutoExecute: %d, PastLimit: %d, PreOpen: %d\n", reqId, (int)field, Utils::doubleMaxString(price).c_str(), attribs.canAutoExecute, attribs.pastLimit, attribs.preOpen);
-}
-//! [tickprice]
-
-//! [ticksize]
-void TestCppClient::tickSize(int reqId, TickType field, Decimal size) {
-	printf( "Tick Size. Ticker Id: %d, Field: %d, Size: %s\n", reqId, (int)field, DecimalFunctions::decimalStringToDisplay(size).c_str());
-}
-//! [ticksize]
-
-//! [tickoptioncomputation]
-void TestCppClient::tickOptionComputation(int reqId, TickType tickType, int tickAttrib, double impliedVol, double delta,
-                                          double optPrice, double pvDividend,
-                                          double gamma, double vega, double theta, double undPrice) {
-    printf( "TickOptionComputation. Ticker Id: %d, Type: %d, TickAttrib: %s, ImpliedVolatility: %s, Delta: %s, OptionPrice: %s, pvDividend: %s, Gamma: %s, Vega: %s, Theta: %s, Underlying Price: %s\n",
-        reqId, (int)tickType, Utils::intMaxString(tickAttrib).c_str(), Utils::doubleMaxString(impliedVol).c_str(), Utils::doubleMaxString(delta).c_str(), Utils::doubleMaxString(optPrice).c_str(),
-        Utils::doubleMaxString(pvDividend).c_str(), Utils::doubleMaxString(gamma).c_str(), Utils::doubleMaxString(vega).c_str(), Utils::doubleMaxString(theta).c_str(), Utils::doubleMaxString(undPrice).c_str());
-}
-//! [tickoptioncomputation]
-
-//! [tickgeneric]
-void TestCppClient::tickGeneric(int reqId, TickType tickType, double value) {
-    printf( "Tick Generic. Ticker Id: %d, Type: %d, Value: %s\n", reqId, (int)tickType, Utils::doubleMaxString(value).c_str());
-}
-//! [tickgeneric]
-
-//! [tickstring]
-void TestCppClient::tickString(int reqId, TickType tickType, const std::string& value) {
-	printf( "Tick String. Ticker Id: %d, Type: %d, Value: %s\n", reqId, (int)tickType, value.c_str());
-}
-//! [tickstring]
-
-void TestCppClient::tickEFP(int reqId, TickType tickType, double basisPoints, const std::string& formattedBasisPoints,
-                            double totalDividends, int holdDays, const std::string& futureLastTradeDate, double dividendImpact, double dividendsToLastTradeDate) {
-    printf( "TickEFP. %d, Type: %d, BasisPoints: %s, FormattedBasisPoints: %s, Total Dividends: %s, HoldDays: %s, Future Last Trade Date: %s, Dividend Impact: %s, Dividends To Last Trade Date: %s\n",
-        reqId, (int)tickType, Utils::doubleMaxString(basisPoints).c_str(), formattedBasisPoints.c_str(), Utils::doubleMaxString(totalDividends).c_str(), Utils::intMaxString(holdDays).c_str(),
-        futureLastTradeDate.c_str(), Utils::doubleMaxString(dividendImpact).c_str(), Utils::doubleMaxString(dividendsToLastTradeDate).c_str());
-}
-
+void TestCppClient::tickPrice(int reqId, TickType field, double price, const TickAttrib& attribs) {}
+void TestCppClient::tickSize(int reqId, TickType field, Decimal size) {}
+void TestCppClient::tickOptionComputation(int reqId, TickType tickType, int tickAttrib, double impliedVol, double delta, double optPrice, double pvDividend, double gamma, double vega, double theta, double undPrice) {}
+void TestCppClient::tickGeneric(int reqId, TickType tickType, double value) {}
+void TestCppClient::tickString(int reqId, TickType tickType, const std::string& value) {}
+void TestCppClient::tickEFP(int reqId, TickType tickType, double basisPoints, const std::string& formattedBasisPoints, double totalDividends, int holdDays, const std::string& futureLastTradeDate, double dividendImpact, double dividendsToLastTradeDate) {}
 void TestCppClient::orderStatus(int orderId, const std::string& status, Decimal filled, Decimal remaining, double avgFillPrice, long long permId, int parentId, double lastFillPrice, int clientId, const std::string& whyHeld, double mktCapPrice) {}
 void TestCppClient::openOrder(int orderId, const Contract& contract, const Order& order, const OrderState& orderState) {}
 void TestCppClient::openOrderEnd() {}
@@ -2059,11 +2056,7 @@ void TestCppClient::deltaNeutralValidation(int reqId, const DeltaNeutralContract
     printf( "DeltaNeutralValidation. %d, ConId: %d, Delta: %s, Price: %s\n", reqId, deltaNeutralContract.conId, Utils::doubleMaxString(deltaNeutralContract.delta).c_str(), Utils::doubleMaxString(deltaNeutralContract.price).c_str());
 }
 
-//! [ticksnapshotend]
-void TestCppClient::tickSnapshotEnd(int reqId) {
-	printf( "TickSnapshotEnd: %d\n", reqId);
-}
-//! [ticksnapshotend]
+void TestCppClient::tickSnapshotEnd(int reqId) {}
 
 //! [marketdatatype]
 void TestCppClient::marketDataType(int reqId, int marketDataType) {
@@ -2539,12 +2532,24 @@ void TestCppClient::orderBoundProtoBuf(const protobuf::OrderBound& orderBoundPro
 void TestCppClient::contractDataProtoBuf(const protobuf::ContractData& contractDataProto) {}
 void TestCppClient::bondContractDataProtoBuf(const protobuf::ContractData& contractDataProto) {}
 void TestCppClient::contractDataEndProtoBuf(const protobuf::ContractDataEnd& contractDataEndProto) {}
-void TestCppClient::tickPriceProtoBuf(const protobuf::TickPrice& tickPriceProto) {}
-void TestCppClient::tickSizeProtoBuf(const protobuf::TickSize& tickSizeProto) {}
-void TestCppClient::tickOptionComputationProtoBuf(const protobuf::TickOptionComputation& tickOptionComputationProto) {}
-void TestCppClient::tickGenericProtoBuf(const protobuf::TickGeneric& tickGenericProto) {}
-void TestCppClient::tickStringProtoBuf(const protobuf::TickString& tickStringProto) {}
-void TestCppClient::tickSnapshotEndProtoBuf(const protobuf::TickSnapshotEnd& tickSnapshotEndProto) {}
+void TestCppClient::tickPriceProtoBuf(const protobuf::TickPrice& tickPriceProto) {
+	printf("Tick Price: %s\n", tickPriceProto.ShortDebugString().c_str());
+}
+void TestCppClient::tickSizeProtoBuf(const protobuf::TickSize& tickSizeProto) {
+	printf("Tick Size: %s\n", tickSizeProto.ShortDebugString().c_str());
+}
+void TestCppClient::tickOptionComputationProtoBuf(const protobuf::TickOptionComputation& tickOptionComputationProto) {
+	printf("Tick Option Computation: %s\n", tickOptionComputationProto.ShortDebugString().c_str());
+}
+void TestCppClient::tickGenericProtoBuf(const protobuf::TickGeneric& tickGenericProto) {
+	printf("Tick Generic: %s\n", tickGenericProto.ShortDebugString().c_str());
+}
+void TestCppClient::tickStringProtoBuf(const protobuf::TickString& tickStringProto) {
+	printf("Tick String: %s\n", tickStringProto.ShortDebugString().c_str());
+}
+void TestCppClient::tickSnapshotEndProtoBuf(const protobuf::TickSnapshotEnd& tickSnapshotEndProto) {
+	printf("Tick Snapshot End: %s\n", tickSnapshotEndProto.ShortDebugString().c_str());
+}
 void TestCppClient::updateMarketDepthProtoBuf(const protobuf::MarketDepth& marketDepthProto) {}
 void TestCppClient::updateMarketDepthL2ProtoBuf(const protobuf::MarketDepthL2& marketDepthL2Proto) {}
 void TestCppClient::marketDataTypeProtoBuf(const protobuf::MarketDataType& marketDataTypeProto) {}

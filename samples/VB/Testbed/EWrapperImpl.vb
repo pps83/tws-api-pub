@@ -427,51 +427,26 @@ Namespace Samples
         End Sub
         '! [scannerparameters]
 
-        '! [tickEFP]
         Public Sub tickEFP(tickerId As Integer, tickType As Integer, basisPoints As Double, formattedBasisPoints As String, impliedFuture As Double, holdDays As Integer, futureLastTradeDate As String, dividendImpact As Double, dividendsToLastTradeDate As Double) Implements IBApi.EWrapper.tickEFP
-            Console.WriteLine("TickEFP. " & tickerId & ", Type: " & tickType & ", BasisPoints: " & Util.DoubleMaxString(basisPoints) & ", FormattedBasisPoints: " &
-                          formattedBasisPoints & ", ImpliedFuture: " & Util.DoubleMaxString(impliedFuture) & ", HoldDays: " & Util.IntMaxString(holdDays) & ", FutureLastTradeDate: " &
-                          futureLastTradeDate & ", DividendImpact: " & Util.DoubleMaxString(dividendImpact) & ", DividendsToLastTradeDate: " & Util.DoubleMaxString(dividendsToLastTradeDate))
         End Sub
-        '! [tickefp]
 
-        '! [tickgeneric]
         Public Sub tickGeneric(tickerId As Integer, field As Integer, value As Double) Implements IBApi.EWrapper.tickGeneric
-            Console.WriteLine("Tick Generic. Ticker Id: " & tickerId & ", Field: " & field & ", Value: " & Util.DoubleMaxString(value))
         End Sub
-        '! [tickgeneric]
 
-        '! [tickoptioncomputation]
         Public Sub tickOptionComputation(tickerId As Integer, field As Integer, tickAttrib As Integer, impliedVolatility As Double, delta As Double, optPrice As Double, pvDividend As Double, gamma As Double, vega As Double, theta As Double, undPrice As Double) Implements IBApi.EWrapper.tickOptionComputation
-            Console.WriteLine("TickOptionComputation. TickerId: " & tickerId & ", Field: " & field & ", TickAttrib: " & Util.IntMaxString(tickAttrib) & ", ImpliedVolatility: " & Util.DoubleMaxString(impliedVolatility) &
-                        ", Delta: " & Util.DoubleMaxString(delta) & ", OptionPrice: " & Util.DoubleMaxString(optPrice) & ", pvDividend: " & Util.DoubleMaxString(pvDividend) &
-                        ", Gamma: " & Util.DoubleMaxString(gamma) & ", Vega: " & Util.DoubleMaxString(vega) & ", Theta: " & Util.DoubleMaxString(theta) & ", UnderlyingPrice: " & Util.DoubleMaxString(undPrice))
         End Sub
-        '! [tickoptioncomputation]
 
-        '! [tickprice]
         Public Sub tickPrice(tickerId As Integer, field As Integer, price As Double, attribs As TickAttrib) Implements IBApi.EWrapper.tickPrice
-            Console.WriteLine("TickPrice - TickerId: " & CStr(tickerId) & ", Field: " & TickType.getField(field) & ", Price: " & Util.DoubleMaxString(price) & ", PreOpen: " & attribs.PreOpen)
         End Sub
-        '! [tickprice]
 
-        '! [ticksize]
         Public Sub tickSize(tickerId As Integer, field As Integer, size As Decimal) Implements IBApi.EWrapper.tickSize
-            Console.WriteLine("Tick Size. Ticker Id: " & CStr(tickerId) & ", Field: " & TickType.getField(field) & ", Size: " & Util.DecimalMaxString(size))
         End Sub
-        '! [ticksize]
 
-        '! [ticksnapshotend]
         Public Sub tickSnapshotEnd(tickerId As Integer) Implements IBApi.EWrapper.tickSnapshotEnd
-            Console.WriteLine("TickSnapshotEnd: " & CStr(tickerId))
         End Sub
-        '! [ticksnapshotend]
 
-        '! [tickstring]
         Public Sub tickString(tickerId As Integer, field As Integer, value As String) Implements IBApi.EWrapper.tickString
-            Console.WriteLine("Tick string. Ticker Id:" & CStr(tickerId) & ", Type: " & TickType.getField(field) & ", Value: " & value)
         End Sub
-        '! [tickstring]
 
         '! [updateaccounttime]
         Public Sub updateAccountTime(timestamp As String) Implements IBApi.EWrapper.updateAccountTime
@@ -859,27 +834,27 @@ Namespace Samples
         End Sub
 
         Public Sub tickPriceProtoBuf(tickPriceProto As IBApi.protobuf.TickPrice) Implements IBApi.EWrapper.tickPriceProtoBuf
-
+            Util.printProtoSingleLine("Tick Price: ", tickPriceProto)
         End Sub
 
         Public Sub tickSizeProtoBuf(tickSizeProto As IBApi.protobuf.TickSize) Implements IBApi.EWrapper.tickSizeProtoBuf
-
+            Util.printProtoSingleLine("Tick Size: ", tickSizeProto)
         End Sub
 
         Public Sub tickOptionComputationProtoBuf(tickOptionComputationProto As IBApi.protobuf.TickOptionComputation) Implements IBApi.EWrapper.tickOptionComputationProtoBuf
-
+            Util.printProtoSingleLine("Tick Option Computation: ", tickOptionComputationProto)
         End Sub
 
         Public Sub tickGenericProtoBuf(tickGenericProto As IBApi.protobuf.TickGeneric) Implements IBApi.EWrapper.tickGenericProtoBuf
-
+            Util.printProtoSingleLine("Tick Generic: ", tickGenericProto)
         End Sub
 
         Public Sub tickStringProtoBuf(tickStringProto As IBApi.protobuf.TickString) Implements IBApi.EWrapper.tickStringProtoBuf
-
+            Util.printProtoSingleLine("Tick String: ", tickStringProto)
         End Sub
 
         Public Sub tickSnapshotEndProtoBuf(tickSnapshotEndProto As IBApi.protobuf.TickSnapshotEnd) Implements IBApi.EWrapper.tickSnapshotEndProtoBuf
-
+            Util.printProtoSingleLine("Tick Snapshot End: ", tickSnapshotEndProto)
         End Sub
 
         Public Sub updateMarketDepthProtoBuf(marketDepthProto As IBApi.protobuf.MarketDepth) Implements IBApi.EWrapper.updateMarketDepthProtoBuf

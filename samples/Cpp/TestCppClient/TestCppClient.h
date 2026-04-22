@@ -114,7 +114,9 @@ enum State {
 	ST_ORDER_PARENTCHILD_OPERATIONS,
 	ST_ORDER_PARENTCHILD_OPERATIONS_ACK,
 	ST_NEWS_OPERATIONS_PROTO,
-	ST_NEWS_OPERATIONS_PROTO_ACK
+	ST_NEWS_OPERATIONS_PROTO_ACK,
+	ST_TICK_DATA_OPERATIONS_PROTO,
+	ST_TICK_DATA_OPERATIONS_PROTO_ACK
 };
 
 //! [ewrapperimpl]
@@ -183,6 +185,7 @@ private:
 	void configOperations();
 	void orderParentChildOperations();
 	void newsOperationsProto();
+	void tickDataOperationsProto();
 
 	void reqCurrentTime();
 
