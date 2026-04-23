@@ -105,11 +105,6 @@ namespace Samples
             /***********************/
             //marketScanners(client);
 
-            /*****************************/
-            /*** Reuter's Fundamentals ***/
-            /*****************************/
-            //fundamentals(client);
-
             /***********************/
             /*** IB's Bulletins ***/
             /***********************/
@@ -648,19 +643,6 @@ namespace Samples
 			client.cancelScannerSubscription(7003);
 
             //! [cancelscannersubscription]
-        }
-
-        private static void fundamentals(EClientSocket client)
-        {
-            /*** Requesting Fundamentals ***/
-            //! [reqfundamentaldata]
-            client.reqFundamentalData(8001, ContractSamples.USStock(), "ReportsFinSummary", null);
-            //! [reqfundamentaldata]
-            Thread.Sleep(2000);
-            /*** Canceling fundamentals request ***/
-            //! [cancelfundamentaldata]
-            client.cancelFundamentalData(8001);
-            //! [cancelfundamentaldata]
         }
 
         private static void bulletins(EClientSocket client)

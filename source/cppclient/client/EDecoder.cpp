@@ -1767,37 +1767,6 @@ const char* EDecoder::processRealTimeBarsMsgProtoBuf(const char* ptr, const char
 	return ptr;
 }
 
-const char* EDecoder::processFundamentalDataMsg(const char* ptr, const char* endPtr) {
-	int version;
-	int reqId;
-	std::string data;
-
-	DECODE_FIELD( version);
-	DECODE_FIELD( reqId);
-	DECODE_FIELD( data);
-
-	m_pEWrapper->fundamentalData( reqId, data);
-
-	return ptr;
-}
-
-const char* EDecoder::processFundamentalsDataMsgProtoBuf(const char* ptr, const char* endPtr) {
-	protobuf::FundamentalsData fundamentalsDataProto;
-	fundamentalsDataProto.ParseFromArray(ptr, endPtr - ptr);
-	ptr = endPtr;
-
-#if !defined(USE_WIN_DLL)
-	m_pEWrapper->fundamentalsDataProtoBuf(fundamentalsDataProto);
-#endif
-
-	int reqId = fundamentalsDataProto.has_reqid() ? fundamentalsDataProto.reqid() : NO_VALID_ID;
-	std::string data = fundamentalsDataProto.has_data() ? fundamentalsDataProto.data() : "";
-
-	m_pEWrapper->fundamentalData(reqId, data);
-
-	return ptr;
-}
-
 const char* EDecoder::processContractDataEndMsg(const char* ptr, const char* endPtr) {
 	int version;
 	int reqId;
@@ -4270,10 +4239,6 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 				ptr = processScannerDataMsgProtoBuf(ptr, endPtr);
 				break;
 
-			case FUNDAMENTAL_DATA:
-				ptr = processFundamentalsDataMsgProtoBuf(ptr, endPtr);
-				break;
-
 			case PNL:
 				ptr = processPnLMsgProtoBuf(ptr, endPtr);
 				break;
@@ -4490,10 +4455,6 @@ int EDecoder::parseAndProcessMsg(const char*& beginPtr, const char* endPtr) {
 
 			case REAL_TIME_BARS:
 				ptr = processRealTimeBarsMsg(ptr, endPtr);
-				break;
-
-			case FUNDAMENTAL_DATA:
-				ptr = processFundamentalDataMsg(ptr, endPtr);
 				break;
 
 			case CONTRACT_DATA_END:

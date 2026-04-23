@@ -64,8 +64,6 @@
 #include "ScannerParametersRequest.pb.h"
 #include "ScannerSubscriptionRequest.pb.h"
 #include "CancelScannerSubscription.pb.h"
-#include "FundamentalsDataRequest.pb.h"
-#include "CancelFundamentalsData.pb.h"
 #include "PnLRequest.pb.h"
 #include "CancelPnL.pb.h"
 #include "PnLSingleRequest.pb.h"
@@ -150,7 +148,6 @@ namespace client_constants {
 // 37 = can receive clearingAccount and clearingIntent for Order objects
 // 38 = can receive multiplier and primaryExchange in portfolio updates
 //    ; can receive cumQty and avgPrice in execution
-//    ; can receive fundamental data
 //    ; can receive deltaNeutralContract for Contract objects
 //    ; can receive reqId and end marker in contractDetails/bondContractDetails
 //    ; can receive ScaleInitComponentSize and ScaleSubsComponentSize for Order objects
@@ -225,8 +222,6 @@ enum OutgoingMsgId : int {
     REQ_CURRENT_TIME              = 49,
     REQ_REAL_TIME_BARS            = 50,
     CANCEL_REAL_TIME_BARS         = 51,
-    REQ_FUNDAMENTAL_DATA          = 52,
-    CANCEL_FUNDAMENTAL_DATA       = 53,
     REQ_CALC_IMPLIED_VOLAT        = 54,
     REQ_CALC_OPTION_PRICE         = 55,
     CANCEL_CALC_IMPLIED_VOLAT     = 56,
@@ -337,8 +332,6 @@ const std::map<int, int> PROTOBUF_MSG_IDS = {
     {REQ_SCANNER_PARAMETERS, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
     {REQ_SCANNER_SUBSCRIPTION, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
     {CANCEL_SCANNER_SUBSCRIPTION, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
-    {REQ_FUNDAMENTAL_DATA, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
-    {CANCEL_FUNDAMENTAL_DATA, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
     {REQ_PNL, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
     {CANCEL_PNL, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
     {REQ_PNL_SINGLE, MIN_SERVER_VER_PROTOBUF_SCAN_DATA},
@@ -482,10 +475,6 @@ public:
 	void reqScannerParameters();
 	void reqScannerSubscription(int reqId, const ScannerSubscription& subscription, const TagValueListSPtr& scannerSubscriptionOptions, const TagValueListSPtr& scannerSubscriptionFilterOptions);
 	void reqCurrentTime();
-	void reqFundamentalData(int reqId, const Contract&, const std::string& reportType,
-                                 //reserved for future use, must be blank
-                                 const TagValueListSPtr& fundamentalDataOptions);
-	void cancelFundamentalData(int reqId);
 	void calculateImpliedVolatility(int reqId, const Contract& contract, double optionPrice, double underPrice,
         //reserved for future use, must be blank
         const TagValueListSPtr& miscOptions);
@@ -594,8 +583,6 @@ public:
 	void reqScannerParametersProtoBuf(const protobuf::ScannerParametersRequest& scannerParametersRequestProto);
 	void reqScannerSubscriptionProtoBuf(const protobuf::ScannerSubscriptionRequest& scannerSubscriptionRequestProto);
 	void cancelScannerSubscriptionProtoBuf(const protobuf::CancelScannerSubscription& cancelScannerSubscriptionProto);
-	void reqFundamentalsDataProtoBuf(const protobuf::FundamentalsDataRequest& fundamentalsDataRequestProto);
-	void cancelFundamentalsDataProtoBuf(const protobuf::CancelFundamentalsData& cancelFundamentalsDataProto);
 	void reqPnLProtoBuf(const protobuf::PnLRequest& pnlRequestProto);
 	void cancelPnLProtoBuf(const protobuf::CancelPnL& cancelPnLProto);
 	void reqPnLSingleProtoBuf(const protobuf::PnLSingleRequest& pnlSingleRequestProto);

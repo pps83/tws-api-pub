@@ -22,8 +22,6 @@ import java.util.concurrent.ExecutionException;
 
 import javax.swing.*;
 
-import com.google.protobuf.TextFormat;
-import com.google.protobuf.TextFormat.ParseException;
 import com.ib.client.*;
 import com.ib.client.protobuf.AccountDataEndProto;
 import com.ib.client.protobuf.AccountSummaryEndProto;
@@ -47,7 +45,6 @@ import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
 import com.ib.client.protobuf.FamilyCodesProto;
-import com.ib.client.protobuf.FundamentalsDataProto;
 import com.ib.client.protobuf.HeadTimestampProto;
 import com.ib.client.protobuf.HistogramDataProto;
 import com.ib.client.protobuf.HistoricalDataEndProto;
@@ -231,10 +228,6 @@ class SampleFrame extends JFrame implements EWrapper {
         butHistoricalData.addActionListener(e -> onHistoricalData());
         JButton butCancelHistoricalData = new JButton( "Cancel Hist. Data");
         butCancelHistoricalData.addActionListener(e -> onCancelHistoricalData());
-        JButton butFundamentalData = new JButton( "Fundamental Data");
-        butFundamentalData.addActionListener(e -> onFundamentalData());
-        JButton butCancelFundamentalData = new JButton( "Cancel Fund. Data");
-        butCancelFundamentalData.addActionListener(e -> onCancelFundamentalData());
         JButton butRealTimeBars = new JButton( "Req Real Time Bars");
         butRealTimeBars.addActionListener(e -> onReqRealTimeBars());
         JButton butCancelRealTimeBars = new JButton( "Cancel Real Time Bars");
@@ -380,7 +373,6 @@ class SampleFrame extends JFrame implements EWrapper {
         pairSlot.add(butMktData, butCancelMktData);
         pairSlot.add(butMktDepth, butCancelMktDepth);
         pairSlot.add(butHistoricalData, butCancelHistoricalData);
-        pairSlot.add(butFundamentalData, butCancelFundamentalData);
         pairSlot.add(butRealTimeBars, butCancelRealTimeBars);
         pairSlot.add(butRealTimeBars, butCancelRealTimeBars);
         pairSlot.add(butCurrentTime, butCurrentTimeInMillis);
@@ -798,28 +790,6 @@ class SampleFrame extends JFrame implements EWrapper {
 
         // cancel historical data
         m_client.cancelHistoricalData( m_orderDlg.id() );
-    }
-
-    private void onFundamentalData() {
-        // run m_orderDlg
-        m_orderDlg.init("Options", false);
-        m_orderDlg.setVisible(true);
-        if( !m_orderDlg.m_rc ) {
-            return;
-        }
-       	m_client.reqFundamentalData(m_orderDlg.id(), m_orderDlg.contract(),
-        			/* reportType */ m_orderDlg.whatToShow(), null);
-    }
-
-    private void onCancelFundamentalData() {
-        // run m_orderDlg
-        m_orderDlg.init("Options", false);
-        m_orderDlg.setVisible(true);
-        if( !m_orderDlg.m_rc ) {
-            return;
-        }
-
-        m_client.cancelFundamentalData(m_orderDlg.id());
     }
 
     private void onReqContractData() {
@@ -1570,10 +1540,6 @@ class SampleFrame extends JFrame implements EWrapper {
         m_TWS.add(msg);
     }
 
-	public void fundamentalData(int reqId, String data) {
-		String msg = EWrapperMsgGenerator.fundamentalData(reqId, data);
-		m_tickers.add(msg);
-	}
 	public void deltaNeutralValidation(int reqId, DeltaNeutralContract deltaNeutralContract) {
 		String msg = EWrapperMsgGenerator.deltaNeutralValidation(reqId, deltaNeutralContract);
 		m_TWS.add(msg);
@@ -2107,7 +2073,6 @@ class SampleFrame extends JFrame implements EWrapper {
     @Override public void tickNewsProtoBuf(TickNewsProto.TickNews tickNewsProto) { }
     @Override public void scannerParametersProtoBuf(ScannerParametersProto.ScannerParameters scannerParametersProto) { }
     @Override public void scannerDataProtoBuf(ScannerDataProto.ScannerData scannerDataProto) { }
-    @Override public void fundamentalsDataProtoBuf(FundamentalsDataProto.FundamentalsData fundamentalsDataProto) { }
     @Override public void pnlProtoBuf(PnLProto.PnL pnlProto) { }
     @Override public void pnlSingleProtoBuf(PnLSingleProto.PnLSingle pnlSingleProto) { }
     @Override public void receiveFAProtoBuf(ReceiveFAProto.ReceiveFA receiveFAProto) { }

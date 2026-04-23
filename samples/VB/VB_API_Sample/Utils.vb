@@ -56,8 +56,7 @@ Friend Class Utils
         CloseEFP
         LastTimestamp
         Shortable
-        Fundamentals
-        RTVolume
+        RTVolume = 48
         Halted
         BidYield
         AskYield

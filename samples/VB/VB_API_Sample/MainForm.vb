@@ -93,8 +93,6 @@ Friend Class MainForm
     Friend WithEvents cmdCancelAccountSummary As System.Windows.Forms.Button
     Friend WithEvents cmdCancelPositions As System.Windows.Forms.Button
     Friend WithEvents cmdGroups As System.Windows.Forms.Button
-    Friend WithEvents cmdReqFundamentalData As System.Windows.Forms.Button
-    Friend WithEvents cmdCancelFundamentalData As System.Windows.Forms.Button
     Friend WithEvents cmdReqPositionsMulti As System.Windows.Forms.Button
     Friend WithEvents cmdCancelPositionsMulti As System.Windows.Forms.Button
     Friend WithEvents cmdReqAccountUpdatesMulti As System.Windows.Forms.Button
@@ -177,8 +175,6 @@ Friend Class MainForm
         Me.cmdCancelAccountSummary = New System.Windows.Forms.Button()
         Me.cmdCancelPositions = New System.Windows.Forms.Button()
         Me.cmdGroups = New System.Windows.Forms.Button()
-        Me.cmdReqFundamentalData = New System.Windows.Forms.Button()
-        Me.cmdCancelFundamentalData = New System.Windows.Forms.Button()
         Me.cmdReqPositionsMulti = New System.Windows.Forms.Button()
         Me.cmdCancelPositionsMulti = New System.Windows.Forms.Button()
         Me.cmdReqAccountUpdatesMulti = New System.Windows.Forms.Button()
@@ -819,24 +815,6 @@ Friend Class MainForm
         Me.cmdGroups.Text = "Groups"
         Me.cmdGroups.UseVisualStyleBackColor = True
         '
-        'cmdReqFundamentalData
-        '
-        Me.cmdReqFundamentalData.Location = New System.Drawing.Point(542, 98)
-        Me.cmdReqFundamentalData.Name = "cmdReqFundamentalData"
-        Me.cmdReqFundamentalData.Size = New System.Drawing.Size(133, 22)
-        Me.cmdReqFundamentalData.TabIndex = 8
-        Me.cmdReqFundamentalData.Text = "Fundamental Data..."
-        Me.cmdReqFundamentalData.UseVisualStyleBackColor = True
-        '
-        'cmdCancelFundamentalData
-        '
-        Me.cmdCancelFundamentalData.Location = New System.Drawing.Point(681, 98)
-        Me.cmdCancelFundamentalData.Name = "cmdCancelFundamentalData"
-        Me.cmdCancelFundamentalData.Size = New System.Drawing.Size(133, 22)
-        Me.cmdCancelFundamentalData.TabIndex = 9
-        Me.cmdCancelFundamentalData.Text = "Cancel Fund. Data..."
-        Me.cmdCancelFundamentalData.UseVisualStyleBackColor = True
-        '
         'cmdReqPositionsMulti
         '
         Me.cmdReqPositionsMulti.Location = New System.Drawing.Point(870, 191)
@@ -1202,8 +1180,6 @@ Friend Class MainForm
         Me.Controls.Add(Me.cmdReqAccountUpdatesMulti)
         Me.Controls.Add(Me.cmdCancelPositionsMulti)
         Me.Controls.Add(Me.cmdReqPositionsMulti)
-        Me.Controls.Add(Me.cmdCancelFundamentalData)
-        Me.Controls.Add(Me.cmdReqFundamentalData)
         Me.Controls.Add(Me.cmdGroups)
         Me.Controls.Add(Me.cmdCancelPositions)
         Me.Controls.Add(Me.cmdCancelAccountSummary)
@@ -1521,33 +1497,6 @@ Friend Class MainForm
         If m_dlgOrder.ok Then
             m_api.cancelHistoricalData(m_dlgOrder.orderId)
         End If
-    End Sub
-
-    '--------------------------------------------------------------------------------
-    ' Request fundamental data for a security
-    '--------------------------------------------------------------------------------
-    Private Sub cmdReqFundamentalData_Click(sender As Object, e As EventArgs) Handles cmdReqFundamentalData.Click
-        ' Set the dialog state
-        m_dlgOrder.init(dlgOrder.DialogType.RequestFundamentalData,
-            m_contractInfo, m_orderInfo, m_deltaNeutralContract, Nothing, Me)
-        m_dlgOrder.ShowDialog()
-
-        If m_dlgOrder.ok Then
-            m_api.reqFundamentalData(m_dlgOrder.orderId, m_contractInfo, m_dlgOrder.whatToShow, Nothing)
-        End If
-    End Sub
-
-    '--------------------------------------------------------------------------------
-    ' Cancel fundamental data for a security
-    '--------------------------------------------------------------------------------
-    Private Sub cmdCancelFundamentalData_Click(sender As Object, e As EventArgs) Handles cmdCancelFundamentalData.Click
-        ' Set the dialog state
-        m_dlgOrder.init(dlgOrder.DialogType.CancelFundamentalData,
-            m_contractInfo, m_orderInfo, m_deltaNeutralContract, Nothing, Me)
-
-        m_dlgOrder.ShowDialog()
-        m_api.cancelFundamentalData(m_dlgOrder.orderId)
-
     End Sub
 
     '--------------------------------------------------------------------------------
@@ -2452,18 +2401,6 @@ Friend Class MainForm
 
         ' move into view
         lstMktData.TopIndex = lstMktData.Items.Count - 1
-    End Sub
-
-    '--------------------------------------------------------------------------------
-    ' Fundamental Data event - triggered by the reqFundamentalData() method
-    '--------------------------------------------------------------------------------
-    Private Sub Api_fundamentalData(sender As Object, e As FundamentalDataEventArgs) Handles m_apiEvents.FundamentalData
-
-        With e
-            m_utils.addListItem(Utils.ListType.MarketData, "fund reqId=" & .reqId & " len=" & Len(.data))
-            m_utils.displayMultiline(Utils.ListType.MarketData, .data)
-        End With
-
     End Sub
 
     '--------------------------------------------------------------------------------

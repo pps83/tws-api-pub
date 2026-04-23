@@ -699,21 +699,6 @@ namespace TWSLib
         }
 
 
-        void ITws.reqFundamentalData(int reqId, IContract contract, string reportType)
-        {
-            if (!(contract is ComContract))
-                throw new ArgumentException("Invalid argument type", "contract");
-            //X - CHANGED
-            this.socket.reqFundamentalData(reqId, (Contract)(contract as ComContract), reportType, null);
-        }
-
-
-        void ITws.cancelFundamentalData(int reqId)
-        {
-            this.socket.cancelFundamentalData(reqId);
-        }
-
-
         void ITws.calculateImpliedVolatility(int reqId, IContract contract, double optionPrice, double underPrice)
         {
             //X - CHANGED
@@ -1636,15 +1621,6 @@ namespace TWSLib
                 sc.Post(state => t_scannerDataEnd(reqId), null);
         }
 
-        public delegate void fundamentalDataDelegate(int reqId, string data);
-        public event fundamentalDataDelegate fundamentalData;
-        void EWrapper.fundamentalData(int reqId, string data)
-        {
-            var t_fundamentalData = this.fundamentalData;
-            if (t_fundamentalData != null)
-                sc.Post(state => t_fundamentalData(reqId, data), null);
-        }
-
         public delegate void contractDetailsEndDelegate(int reqId);
         public event contractDetailsEndDelegate contractDetailsEnd;
         void EWrapper.contractDetailsEnd(int reqId)
@@ -2339,7 +2315,6 @@ namespace TWSLib
         void EWrapper.tickNewsProtoBuf(IBApi.protobuf.TickNews tickNewsProto) { }
         void EWrapper.scannerParametersProtoBuf(IBApi.protobuf.ScannerParameters scannerParametersProto) { }
         void EWrapper.scannerDataProtoBuf(IBApi.protobuf.ScannerData scannerDataProto) { }
-        void EWrapper.fundamentalsDataProtoBuf(IBApi.protobuf.FundamentalsData fundamentalsDataProto) { }
         void EWrapper.pnlProtoBuf(IBApi.protobuf.PnL pnlProto) { }
         void EWrapper.pnlSingleProtoBuf(IBApi.protobuf.PnLSingle pnlSingleProto) { }
         void EWrapper.receiveFAProtoBuf(IBApi.protobuf.ReceiveFA receiveFAProto) { }

@@ -78,8 +78,6 @@ namespace IBApi
 
         public virtual void commissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport) { }
 
-        public virtual void fundamentalData(int reqId, string data) { }
-
         public virtual void historicalData(int reqId, Bar bar) { }
 
         public virtual void historicalDataEnd(int reqId, string start, string end) { }
@@ -261,7 +259,6 @@ namespace IBApi
         public virtual void tickNewsProtoBuf(protobuf.TickNews tickNewsProto) { }
         public virtual void scannerParametersProtoBuf(protobuf.ScannerParameters scannerParametersProto) { }
         public virtual void scannerDataProtoBuf(protobuf.ScannerData scannerDataProto) { }
-        public virtual void fundamentalsDataProtoBuf(protobuf.FundamentalsData fundamentalsDataProto) { }
         public virtual void pnlProtoBuf(protobuf.PnL pnlProto) { }
         public virtual void pnlSingleProtoBuf(protobuf.PnLSingle pnlSingleProto) { }
         public virtual void receiveFAProtoBuf(protobuf.ReceiveFA receiveFAProto) { }

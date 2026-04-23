@@ -32,7 +32,6 @@ namespace IBApi
         public const int TickEFP = 47; //TICK EFP 47
         public const int CurrentTime = 49;
         public const int RealTimeBars = 50;
-        public const int FundamentalData = 51;
         public const int ContractDataEnd = 52;
         public const int OpenOrderEnd = 53;
         public const int AccountDownloadEnd = 54;

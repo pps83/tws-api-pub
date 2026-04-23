@@ -28,7 +28,6 @@ import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
 import com.ib.client.protobuf.FamilyCodesProto;
-import com.ib.client.protobuf.FundamentalsDataProto;
 import com.ib.client.protobuf.HeadTimestampProto;
 import com.ib.client.protobuf.HistogramDataProto;
 import com.ib.client.protobuf.HistoricalDataEndProto;
@@ -134,7 +133,6 @@ public interface EWrapper {
     void scannerDataEnd(int reqId);
     void realtimeBar(int reqId, long time, double open, double high, double low, double close, Decimal volume, Decimal wap, int count);
     void currentTime(long time);
-    void fundamentalData(int reqId, String data);
     void deltaNeutralValidation(int reqId, DeltaNeutralContract deltaNeutralContract);
     void tickSnapshotEnd(int reqId);
     void marketDataType(int reqId, int marketDataType);
@@ -252,7 +250,6 @@ public interface EWrapper {
     void tickNewsProtoBuf(TickNewsProto.TickNews tickNewsProto);
     void scannerParametersProtoBuf(ScannerParametersProto.ScannerParameters scannerParametersProto);
     void scannerDataProtoBuf(ScannerDataProto.ScannerData scannerDataProto);
-    void fundamentalsDataProtoBuf(FundamentalsDataProto.FundamentalsData fundamentalsDataProto);
     void pnlProtoBuf(PnLProto.PnL pnlProto);
     void pnlSingleProtoBuf(PnLSingleProto.PnLSingle pnlSingleProto);
     void receiveFAProtoBuf(ReceiveFAProto.ReceiveFA receiveFAProto);

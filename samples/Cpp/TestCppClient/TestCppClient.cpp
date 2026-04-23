@@ -180,11 +180,6 @@ void TestCppClient::processMessages()
 			break;
 		case ST_MARKETSCANNERS_ACK:
 			break;
-		case ST_FUNDAMENTALS:
-			fundamentals();
-			break;
-		case ST_FUNDAMENTALS_ACK:
-			break;
 		case ST_BULLETINS:
 			bulletins();
 			break;
@@ -746,22 +741,6 @@ void TestCppClient::marketScanners()
 	//! [cancelscannersubscription]
 
 	m_state = ST_MARKETSCANNERS_ACK;
-}
-
-void TestCppClient::fundamentals()
-{
-	/*** Requesting Fundamentals ***/
-	//! [reqfundamentaldata]
-	m_pClient->reqFundamentalData(8001, ContractSamples::USStock(), "ReportsFinSummary", TagValueListSPtr());
-	//! [reqfundamentaldata]
-	std::this_thread::sleep_for(std::chrono::seconds(2));
-
-	/*** Canceling fundamentals request ***/
-	//! [cancelfundamentaldata]
-	m_pClient->cancelFundamentalData(8001);
-	//! [cancelfundamentaldata]
-
-	m_state = ST_FUNDAMENTALS_ACK;
 }
 
 void TestCppClient::bulletins()
@@ -1652,7 +1631,6 @@ void TestCppClient::nextValidId(int orderId)
 	//m_state = ST_HISTORICALDATAREQUESTS;
 	//m_state = ST_CONTRACTOPERATION;
 	//m_state = ST_MARKETSCANNERS;
-	//m_state = ST_FUNDAMENTALS;
 	//m_state = ST_BULLETINS;
 	//m_state = ST_ACCOUNTOPERATIONS;
 	//m_state = ST_ORDEROPERATIONS;
@@ -2045,12 +2023,6 @@ void TestCppClient::realtimeBar(int reqId, long long time, double open, double h
 		DecimalFunctions::decimalStringToDisplay(volume).c_str(), Utils::intMaxString(count).c_str(), DecimalFunctions::decimalStringToDisplay(wap).c_str());
 }
 //! [realtimebar]
-
-//! [fundamentaldata]
-void TestCppClient::fundamentalData(int reqId, const std::string& data) {
-	printf( "FundamentalData. ReqId: %d, %s\n", reqId, data.c_str());
-}
-//! [fundamentaldata]
 
 void TestCppClient::deltaNeutralValidation(int reqId, const DeltaNeutralContract& deltaNeutralContract) {
     printf( "DeltaNeutralValidation. %d, ConId: %d, Delta: %s, Price: %s\n", reqId, deltaNeutralContract.conId, Utils::doubleMaxString(deltaNeutralContract.delta).c_str(), Utils::doubleMaxString(deltaNeutralContract.price).c_str());
@@ -2603,7 +2575,6 @@ void TestCppClient::wshEventDataProtoBuf(const protobuf::WshEventData& wshEventD
 void TestCppClient::tickNewsProtoBuf(const protobuf::TickNews& tickNewsProto) {}
 void TestCppClient::scannerParametersProtoBuf(const protobuf::ScannerParameters& scannerParametersProto) {}
 void TestCppClient::scannerDataProtoBuf(const protobuf::ScannerData& scannerDataProto) {}
-void TestCppClient::fundamentalsDataProtoBuf(const protobuf::FundamentalsData& fundamentalsDataProto) {}
 void TestCppClient::pnlProtoBuf(const protobuf::PnL& pnlProto) {}
 void TestCppClient::pnlSingleProtoBuf(const protobuf::PnLSingle& pnlSingleProto) {}
 void TestCppClient::receiveFAProtoBuf(const protobuf::ReceiveFA& receiveFAProto) {}

@@ -59,11 +59,9 @@
 #include "CancelWshEventData.pb.h"
 #include "ScannerParametersRequest.pb.h"
 #include "ScannerSubscriptionRequest.pb.h"
-#include "FundamentalsDataRequest.pb.h"
 #include "PnLRequest.pb.h"
 #include "PnLSingleRequest.pb.h"
 #include "CancelScannerSubscription.pb.h"
-#include "CancelFundamentalsData.pb.h"
 #include "CancelPnL.pb.h"
 #include "CancelPnLSingle.pb.h"
 #include "FARequest.pb.h"
@@ -169,11 +167,9 @@ public:
 		const TagValueListSPtr& scannerSubscriptionOptionsList, const TagValueListSPtr& scannerSubscriptionFilterOptionsList);
 	static protobuf::ScannerSubscription createScannerSubscriptionProto(const ScannerSubscription& subscription,
 		const TagValueListSPtr& scannerSubscriptionOptionsList, const TagValueListSPtr& scannerSubscriptionFilterOptionsList);
-	static protobuf::FundamentalsDataRequest createFundamentalsDataRequestProto(int reqId, const Contract& contract, const std::string& reportType, const TagValueListSPtr fundamentalsDataOptionsList);
 	static protobuf::PnLRequest createPnLRequestProto(int reqId, const std::string& account, const std::string& modelCode);
 	static protobuf::PnLSingleRequest createPnLSingleRequestProto(int reqId, const std::string& account, const std::string& modelCode, int conId);
 	static protobuf::CancelScannerSubscription createCancelScannerSubscriptionProto(int reqId);
-	static protobuf::CancelFundamentalsData createCancelFundamentalsDataProto(int reqId);
 	static protobuf::CancelPnL createCancelPnLProto(int reqId);
 	static protobuf::CancelPnLSingle createCancelPnLSingleProto(int reqId);
 	static protobuf::FARequest createFARequestProto(int faDataType);

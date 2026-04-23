@@ -79,7 +79,6 @@
 #include "TickNews.pb.h"
 #include "ScannerParameters.pb.h"
 #include "ScannerData.pb.h"
-#include "FundamentalsData.pb.h"
 #include "PnL.pb.h"
 #include "PnLSingle.pb.h"
 #include "ReceiveFA.pb.h"
@@ -146,8 +145,7 @@ enum TickType { BID_SIZE, BID, ASK, ASK_SIZE, LAST, LAST_SIZE,
 				CLOSE_EFP_COMPUTATION,
 				LAST_TIMESTAMP,
 				SHORTABLE,
-				FUNDAMENTAL_RATIOS,
-				RT_VOLUME,
+				RT_VOLUME = 48,
 				HALTED,
 				BID_YIELD,
 				ASK_YIELD,

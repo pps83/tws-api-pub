@@ -887,20 +887,6 @@ protobuf::ScannerSubscription EClientUtils::createScannerSubscriptionProto(const
     return scannerSubscriptionProto;
 }
 
-protobuf::FundamentalsDataRequest EClientUtils::createFundamentalsDataRequestProto(int reqId, const Contract& contract, const std::string& reportType, const TagValueListSPtr fundamentalsDataOptionsList) {
-    protobuf::FundamentalsDataRequest fundamentalsDataRequestProto;
-    if (Utils::isValidValue(reqId)) fundamentalsDataRequestProto.set_reqid(reqId);
-    Order order;
-    *fundamentalsDataRequestProto.mutable_contract() = createContractProto(contract, order);
-    if (!Utils::stringIsEmpty(reportType)) fundamentalsDataRequestProto.set_reporttype(reportType);
-
-    std::map<std::string, std::string> fundamentalsDataOptionsMap = createStringStringMap(fundamentalsDataOptionsList);
-    for (std::pair<std::string, std::string> fundamentalsDataOption : fundamentalsDataOptionsMap) {
-        (*fundamentalsDataRequestProto.mutable_fundamentalsdataoptions())[fundamentalsDataOption.first] = fundamentalsDataOption.second;
-    }
-    return fundamentalsDataRequestProto;
-}
-
 protobuf::PnLRequest EClientUtils::createPnLRequestProto(int reqId, const std::string& account, const std::string& modelCode) {
     protobuf::PnLRequest pnlRequestProto;
     if (Utils::isValidValue(reqId)) pnlRequestProto.set_reqid(reqId);
@@ -922,12 +908,6 @@ protobuf::CancelScannerSubscription EClientUtils::createCancelScannerSubscriptio
     protobuf::CancelScannerSubscription cancelScannerSubscriptionProto;
     if (Utils::isValidValue(reqId)) cancelScannerSubscriptionProto.set_reqid(reqId);
     return cancelScannerSubscriptionProto;
-}
-
-protobuf::CancelFundamentalsData EClientUtils::createCancelFundamentalsDataProto(int reqId) {
-    protobuf::CancelFundamentalsData cancelFundamentalsDataProto;
-    if (Utils::isValidValue(reqId)) cancelFundamentalsDataProto.set_reqid(reqId);
-    return cancelFundamentalsDataProto;
 }
 
 protobuf::CancelPnL EClientUtils::createCancelPnLProto(int reqId) {

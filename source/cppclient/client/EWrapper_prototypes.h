@@ -53,7 +53,6 @@ virtual void scannerDataEnd(int reqId) EWRAPPER_VIRTUAL_IMPL;
 virtual void realtimeBar(int reqId, long long time, double open, double high, double low, double close,
 	Decimal volume, Decimal wap, int count) EWRAPPER_VIRTUAL_IMPL;
 virtual void currentTime(long long time) EWRAPPER_VIRTUAL_IMPL;
-virtual void fundamentalData(int reqId, const std::string& data) EWRAPPER_VIRTUAL_IMPL;
 virtual void deltaNeutralValidation(int reqId, const DeltaNeutralContract& deltaNeutralContract) EWRAPPER_VIRTUAL_IMPL;
 virtual void tickSnapshotEnd( int reqId) EWRAPPER_VIRTUAL_IMPL;
 virtual void marketDataType(int reqId, int marketDataType) EWRAPPER_VIRTUAL_IMPL;
@@ -168,7 +167,6 @@ virtual void wshEventDataProtoBuf(const protobuf::WshEventData& wshEventDataProt
 virtual void tickNewsProtoBuf(const protobuf::TickNews& tickNewsProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void scannerParametersProtoBuf(const protobuf::ScannerParameters& scannerParametersProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void scannerDataProtoBuf(const protobuf::ScannerData& scannerDataProto) EWRAPPER_VIRTUAL_IMPL;
-virtual void fundamentalsDataProtoBuf(const protobuf::FundamentalsData& fundamentalsDataProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void pnlProtoBuf(const protobuf::PnL& pnlProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void pnlSingleProtoBuf(const protobuf::PnLSingle& pnlSingleProto) EWRAPPER_VIRTUAL_IMPL;
 virtual void receiveFAProtoBuf(const protobuf::ReceiveFA& receiveFAProto) EWRAPPER_VIRTUAL_IMPL;

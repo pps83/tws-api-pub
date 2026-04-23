@@ -24,7 +24,6 @@ Public Sub Initialise()
     Executions.Initialise
     ExtendedOrderAttributes.Initialise
     FamilyCodes.Initialise
-    Fundamentals.Initialise
     General.Initialise
     HistoricalData.Initialise
     Log.Initialise

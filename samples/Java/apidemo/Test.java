@@ -33,7 +33,6 @@ import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
 import com.ib.client.protobuf.FamilyCodesProto;
-import com.ib.client.protobuf.FundamentalsDataProto;
 import com.ib.client.protobuf.HeadTimestampProto;
 import com.ib.client.protobuf.HistogramDataProto;
 import com.ib.client.protobuf.HistoricalDataEndProto;
@@ -280,10 +279,6 @@ public class Test implements EWrapper {
 
 	@Override public void currentTime(long time) {
 		System.out.println(EWrapperMsgGenerator.currentTime( time));
-	}
-
-	@Override public void fundamentalData(int reqId, String data) {
-		System.out.println(EWrapperMsgGenerator.fundamentalData( reqId,  data));
 	}
 
 	@Override public void deltaNeutralValidation(int reqId, DeltaNeutralContract deltaNeutralContract) {
@@ -607,7 +602,6 @@ public class Test implements EWrapper {
     @Override public void tickNewsProtoBuf(TickNewsProto.TickNews tickNewsProto) { }
     @Override public void scannerParametersProtoBuf(ScannerParametersProto.ScannerParameters scannerParametersProto) { }
     @Override public void scannerDataProtoBuf(ScannerDataProto.ScannerData scannerDataProto) { }
-    @Override public void fundamentalsDataProtoBuf(FundamentalsDataProto.FundamentalsData fundamentalsDataProto) { }
     @Override public void pnlProtoBuf(PnLProto.PnL pnlProto) { }
     @Override public void pnlSingleProtoBuf(PnLSingleProto.PnLSingle pnlSingleProto) { }
     @Override public void receiveFAProtoBuf(ReceiveFAProto.ReceiveFA receiveFAProto) { }

@@ -22,7 +22,6 @@
 //const int MIN_SERVER_VER_WHAT_IF_ORDERS       = 36;
 //const int MIN_SERVER_VER_CONTRACT_CONID       = 37;
 const int MIN_SERVER_VER_PTA_ORDERS                 = 39;
-const int MIN_SERVER_VER_FUNDAMENTAL_DATA           = 40;
 const int MIN_SERVER_VER_DELTA_NEUTRAL              = 40;
 const int MIN_SERVER_VER_CONTRACT_DATA_CHAIN        = 40;
 const int MIN_SERVER_VER_SCALE_ORDERS2              = 40;
@@ -218,7 +217,6 @@ enum IncomingMsgId : int {
     TICK_EFP                                 = 47,
     CURRENT_TIME                             = 49,
     REAL_TIME_BARS                           = 50,
-    FUNDAMENTAL_DATA                         = 51,
     CONTRACT_DATA_END                        = 52,
     OPEN_ORDER_END                           = 53,
     ACCT_DOWNLOAD_END                        = 54,
@@ -347,7 +345,6 @@ class TWSAPIDLLEXP EDecoder
     const char* processScannerParametersMsg(const char* ptr, const char* endPtr);
     const char* processCurrentTimeMsg(const char* ptr, const char* endPtr);
     const char* processRealTimeBarsMsg(const char* ptr, const char* endPtr);
-    const char* processFundamentalDataMsg(const char* ptr, const char* endPtr);
     const char* processContractDataEndMsg(const char* ptr, const char* endPtr);
     const char* processOpenOrderEndMsg(const char* ptr, const char* endPtr);
     const char* processAcctDownloadEndMsg(const char* ptr, const char* endPtr);
@@ -462,7 +459,6 @@ class TWSAPIDLLEXP EDecoder
     const char* processTickNewsMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processScannerParametersMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processScannerDataMsgProtoBuf(const char* ptr, const char* endPtr);
-    const char* processFundamentalsDataMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processPnLMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processPnLSingleMsgProtoBuf(const char* ptr, const char* endPtr);
     const char* processReceiveFAMsgProtoBuf(const char* ptr, const char* endPtr);

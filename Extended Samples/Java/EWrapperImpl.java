@@ -257,12 +257,6 @@ public class EWrapperImpl implements EWrapper {
    public void currentTime(long time) {
        System.out.println(EWrapperMsgGenerator.currentTime(time));
    }
-   //! [fundamentaldata]
-   @Override
-   public void fundamentalData(int reqId, String data) {
-       System.out.println("FundamentalData: " + EWrapperMsgGenerator.fundamentalData(reqId, data));
-   }
-   //! [fundamentaldata]
    @Override
    public void deltaNeutralValidation(int reqId, DeltaNeutralContract deltaNeutralContract) {
        System.out.println("Delta Neutral Validation: " + EWrapperMsgGenerator.deltaNeutralValidation(reqId, deltaNeutralContract));

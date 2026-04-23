@@ -1883,8 +1883,6 @@ Friend Class dlgOrder
         CancelCalculateImpliedVolatility
         CancelCalculateOptionPrice
         RequestMarketDataType
-        RequestFundamentalData
-        CancelFundamentalData
         RequestMatchingSymbols
         RequestHistoricalTicks
         CancelHistoricalTicks
@@ -2284,8 +2282,7 @@ Friend Class dlgOrder
         txtEndDateTime.Enabled = (dlgType = DialogType.RequestHistoricalTicks Or dlgType = DialogType.RequestHistoricalData)
         txtWhatToShow.Enabled = (dlgType = DialogType.RequestHistoricalData Or
                                  dlgType = DialogType.RequestRealtimeBars Or
-                                 dlgType = DialogType.RequestHistoricalTicks Or
-                                 dlgType = DialogType.RequestFundamentalData)
+                                 dlgType = DialogType.RequestHistoricalTicks)
         txtUseRTH.Enabled = (dlgType = DialogType.RequestHistoricalData Or
                              dlgType = DialogType.RequestHistoricalTicks Or
                              dlgType = DialogType.RequestRealtimeBars)
@@ -2457,8 +2454,6 @@ Friend Class dlgOrder
         m_arrDlgTitles.Add("Cancel Calculate Implied Volatility")
         m_arrDlgTitles.Add("Cancel Calculate Option Price")
         m_arrDlgTitles.Add("Request Market Data Type")
-        m_arrDlgTitles.Add("Request Fundamental Data")
-        m_arrDlgTitles.Add("Cancel Fundamental Data")
         m_arrDlgTitles.Add("Request Matching Symbols")
         m_arrDlgTitles.Add("Request Historical Ticks")
         m_arrDlgTitles.Add("Cancel Historical Ticks")

@@ -80,8 +80,6 @@ namespace TWSLib
         void currentTime(int time);
         [DispId(33)]
         void scannerDataEnd(int reqId);
-        [DispId(34)]
-        void fundamentalData(int reqId, string data);
         [DispId(35)]
         void contractDetailsEnd(int reqId);
         [DispId(36)]

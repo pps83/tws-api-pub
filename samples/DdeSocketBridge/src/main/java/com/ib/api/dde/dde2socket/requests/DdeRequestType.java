@@ -164,11 +164,6 @@ public enum DdeRequestType {
     CANCEL_TICK_BY_TICK_DATA_EXT("cancelTickByTickDataExt"),
     TICK_BY_TICK_DATA_TICK_EXT("tickByTickDataTickExt"),
 
-    // fundamental data
-    REQUEST_FUNDAMENTAL_DATA("reqFundamentalData"),
-    CANCEL_FUNDAMENTAL_DATA("cancelFundamentalData"),
-    FUNDAMENTAL_DATA_TICK("fundamentalDataTick"),
-    
     // historical ticks
     REQUEST_HISTORICAL_TICKS("reqHistoricalTicks"),
     CANCEL_HISTORICAL_TICKS("cancelHistoricalTicks"),

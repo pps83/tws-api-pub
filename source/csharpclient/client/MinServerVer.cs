@@ -18,7 +18,6 @@ namespace IBApi
         public const int CONTRACT_CONID = 37;
 
         public const int PTA_ORDERS = 39;
-        public const int FUNDAMENTAL_DATA = 40;
         public const int DELTA_NEUTRAL = 40;
         public const int CONTRACT_DATA_CHAIN = 40;
         public const int SCALE_ORDERS2 = 40;

@@ -204,15 +204,6 @@ Friend Class ApiEventSource
                          End Sub)
     End Sub
 
-    Private Sub EWrapper_FundamentalData(reqId As Integer, data As String) Implements IBApi.EWrapper.fundamentalData
-        InvokeIfRequired(Sub()
-                             RaiseEvent FundamentalData(Me, New FundamentalDataEventArgs With {
-                                                                     .reqId = reqId,
-                                                                      .data = data
-                                                                     })
-                         End Sub)
-    End Sub
-
     Private Sub EWrapper_HistoricalData(reqId As Integer, bar As Bar) Implements IBApi.EWrapper.historicalData, EWrapper.historicalDataUpdate
         InvokeIfRequired(Sub()
                              RaiseEvent HistoricalData(Me, New HistoricalDataEventArgs With {
@@ -1341,14 +1332,6 @@ Friend Class ApiEventSource
                          End Sub)
     End Sub
 
-    Public Sub EWrapper_fundamentalsDataProtoBuf(fundamentalsDataProto As IBApi.protobuf.FundamentalsData) Implements IBApi.EWrapper.fundamentalsDataProtoBuf
-        InvokeIfRequired(Sub()
-                             RaiseEvent FundamentalsDataProtoBuf(Me, New FundamentalsDataProtoBufEventArgs With {
-                                                                     .fundamentalsDataProto = fundamentalsDataProto
-                                                                     })
-                         End Sub)
-    End Sub
-
     Public Sub EWrapper_pnlProtoBuf(pnlProto As IBApi.protobuf.PnL) Implements IBApi.EWrapper.pnlProtoBuf
         InvokeIfRequired(Sub()
                              RaiseEvent PnLProtoBuf(Me, New PnLProtoBufEventArgs With {
@@ -1590,7 +1573,6 @@ Friend Class ApiEventSource
     Event DisplayGroupUpdated(sender As Object, e As DisplayGroupUpdatedEventArgs)
     Event ExecDetailsEnd(sender As Object, e As ExecDetailsEndEventArgs)
     Event ExecDetails(sender As Object, e As ExecDetailsEventArgs)
-    Event FundamentalData(sender As Object, e As FundamentalDataEventArgs)
     Event HistoricalData(sender As Object, e As HistoricalDataEventArgs)
     Event HistoricalDataEnd(sender As Object, e As HistoricalDataEndEventArgs)
     Event ManagedAccounts(sender As Object, e As ManagedAccountsEventArgs)
@@ -1703,7 +1685,6 @@ Friend Class ApiEventSource
     Event TickNewsProtoBuf(sender As Object, e As TickNewsProtoBufEventArgs)
     Event ScannerParametersProtoBuf(sender As Object, e As ScannerParametersProtoBufEventArgs)
     Event ScannerDataProtoBuf(sender As Object, e As ScannerDataProtoBufEventArgs)
-    Event FundamentalsDataProtoBuf(sender As Object, e As FundamentalsDataProtoBufEventArgs)
     Event PnLProtoBuf(sender As Object, e As PnLProtoBufEventArgs)
     Event PnLSingleProtoBuf(sender As Object, e As PnLSingleProtoBufEventArgs)
     Event ReceiveFAProtoBuf(sender As Object, e As ReceiveFAProtoBufEventArgs)

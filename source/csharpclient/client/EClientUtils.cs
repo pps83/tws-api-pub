@@ -960,21 +960,6 @@ namespace IBApi
             return scannerSubscriptionProto;
         }
 
-        public static protobuf.FundamentalsDataRequest createFundamentalsDataRequestProto(int reqId, Contract contract, string reportType, List<TagValue> fundamentalsDataOptionsList)
-        {
-            protobuf.FundamentalsDataRequest fundamentalsDataRequestProto = new protobuf.FundamentalsDataRequest();
-            if (Util.IsValidValue(reqId)) fundamentalsDataRequestProto.ReqId = reqId;
-            protobuf.Contract contractProto = createContractProto(contract, null);
-            if (contractProto != null) fundamentalsDataRequestProto.Contract = contractProto;
-            if (!Util.StringIsEmpty(reportType)) fundamentalsDataRequestProto.ReportType = reportType;
-            if (fundamentalsDataOptionsList != null && fundamentalsDataOptionsList.Any())
-            {
-                Dictionary<string, string> fundamentalsDataOptions = fundamentalsDataOptionsList.ToDictionary(tagValue => tagValue.Tag, tagValue => tagValue.Value);
-                fundamentalsDataRequestProto.FundamentalsDataOptions.Add(fundamentalsDataOptions);
-            }
-            return fundamentalsDataRequestProto;
-        }
-
         public static protobuf.PnLRequest createPnLRequestProto(int reqId, string account, string modelCode)
         {
             protobuf.PnLRequest pnlRequestProto = new protobuf.PnLRequest();
@@ -999,13 +984,6 @@ namespace IBApi
             protobuf.CancelScannerSubscription cancelScannerSubscriptionProto = new protobuf.CancelScannerSubscription();
             if (Util.IsValidValue(reqId)) cancelScannerSubscriptionProto.ReqId = reqId;
             return cancelScannerSubscriptionProto;
-        }
-
-        public static protobuf.CancelFundamentalsData createCancelFundamentalsDataProto(int reqId)
-        {
-            protobuf.CancelFundamentalsData cancelFundamentalsDataProto = new protobuf.CancelFundamentalsData();
-            if (Util.IsValidValue(reqId)) cancelFundamentalsDataProto.ReqId = reqId;
-            return cancelFundamentalsDataProto;
         }
 
         public static protobuf.CancelPnL createCancelPnLProto(int reqId)

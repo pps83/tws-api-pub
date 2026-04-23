@@ -368,13 +368,6 @@ namespace Samples
         }
         //! [commissionandfeesreport]
 
-        //! [fundamentaldata]
-        public virtual void fundamentalData(int reqId, string data)
-        {
-            Console.WriteLine("FundamentalData. " + reqId + "" + data+"\n");
-        }
-        //! [fundamentaldata]
-
         //! [historicaldata]
         public virtual void historicalData(int reqId, Bar bar)
         {
@@ -956,7 +949,6 @@ namespace Samples
         public virtual void tickNewsProtoBuf(IBApi.protobuf.TickNews tickNewsProto) { }
         public virtual void scannerParametersProtoBuf(IBApi.protobuf.ScannerParameters scannerParametersProto) { }
         public virtual void scannerDataProtoBuf(IBApi.protobuf.ScannerData scannerDataProto) { }
-        public virtual void fundamentalsDataProtoBuf(IBApi.protobuf.FundamentalsData fundamentalsDataProto) { }
         public virtual void pnlProtoBuf(IBApi.protobuf.PnL pnlProto) { }
         public virtual void pnlSingleProtoBuf(IBApi.protobuf.PnLSingle pnlSingleProto) { }
         public virtual void receiveFAProtoBuf(IBApi.protobuf.ReceiveFA receiveFAProto) { }

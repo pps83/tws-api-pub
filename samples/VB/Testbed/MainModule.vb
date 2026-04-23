@@ -113,11 +113,6 @@ Module MainModule
         '**********************
         'marketScanners(client)
 
-        '****************************
-        '** Reuter's Fundamentals ***
-        '****************************
-        'fundamentals(client)
-
         '**********************
         '** IB's Bulletins ***
         '**********************
@@ -564,21 +559,6 @@ Module MainModule
 		client.cancelScannerSubscription(7003)
         '! [cancelscannersubscription]
 
-    End Sub
-
-    Private Sub fundamentals(client As EClientSocket)
-
-        '** Requesting Fundamentals ***
-        '! [reqfundamentaldata]
-        client.reqFundamentalData(8001, ContractSamples.USStock(), "ReportsFinSummary", Nothing)
-        '! [reqfundamentaldata]
-
-        Thread.Sleep(2000)
-
-        '! [cancelfundamentaldata]
-        '** Canceling fundamentals request ***
-        client.cancelFundamentalData(8001)
-        '! [cancelfundamentaldata]
     End Sub
 
     Private Sub bulletins(client As EClientSocket)

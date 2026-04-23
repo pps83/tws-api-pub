@@ -260,8 +260,6 @@ public class ApiDemo implements IConnectionHandler {
 // BUGS
 // When API sends multiple snapshot requests, TWS sends error "Snapshot exceeds 100/sec" even when it doesn't
 // When API requests SSF contracts, TWS sends both dividend protected and non-dividend protected contracts. They are indistinguishable except for having different conids.
-// Fundamentals financial summary works from TWS but not from API 
-// When requesting fundamental data for IBM, the data is returned but also an error
 // The "Request option computation" method seems to have no effect; no data is ever returned
 // When an order is submitted with the "End time" field, it seems to be ignored; it is not submitted but also no error is returned to API.
 // Most error messages from TWS contain the class name where the error occurred which gets garbled to gibberish during obfuscation; the class names should be removed from the error message 

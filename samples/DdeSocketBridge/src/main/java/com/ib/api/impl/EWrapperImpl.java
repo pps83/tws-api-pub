@@ -55,7 +55,6 @@ import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
 import com.ib.client.protobuf.FamilyCodesProto;
-import com.ib.client.protobuf.FundamentalsDataProto;
 import com.ib.client.protobuf.HeadTimestampProto;
 import com.ib.client.protobuf.HistogramDataProto;
 import com.ib.client.protobuf.HistoricalDataEndProto;
@@ -267,12 +266,6 @@ public class EWrapperImpl implements EWrapper {
         // 1200001-1300000 - reqTickByTickData ext
         if (id >= 1200001 && id <= 1300000) {
             m_twsService.updateTickByTickDataErrorExt(id, errorMsgStr);
-        }
-
-        // reqFundamentalData errors
-        // 1300001-1400000 - reqFundamentalData
-        if (id >= 1300001 && id <= 1400000) {
-            m_twsService.updateFundamentalDataRequestError(id, errorMsgStr);
         }
 
         // reqHistoricalTicks errors
@@ -725,12 +718,6 @@ public class EWrapperImpl implements EWrapper {
         
         m_twsService.updateTickByTickDataExt(reqId, new TickByTickData(time, midPoint), DdeRequestStatus.SUBSCRIBED);
     }
-    
-    @Override
-    public void fundamentalData(int reqId, String data) {
-        System.out.println("fundamentalData ReqId [" + reqId + "]");
-        m_twsService.updateFundamentalData(reqId, data);
-    }
 
     @Override
     public void historicalTicks(int reqId, List<HistoricalTick> ticks, boolean done) {
@@ -1126,7 +1113,6 @@ public class EWrapperImpl implements EWrapper {
     @Override public void tickNewsProtoBuf(TickNewsProto.TickNews tickNewsProto) { }
     @Override public void scannerParametersProtoBuf(ScannerParametersProto.ScannerParameters scannerParametersProto) { }
     @Override public void scannerDataProtoBuf(ScannerDataProto.ScannerData scannerDataProto) { }
-    @Override public void fundamentalsDataProtoBuf(FundamentalsDataProto.FundamentalsData fundamentalsDataProto) { }
     @Override public void pnlProtoBuf(PnLProto.PnL pnlProto) { }
     @Override public void pnlSingleProtoBuf(PnLSingleProto.PnLSingle pnlSingleProto) { }
     @Override public void receiveFAProtoBuf(ReceiveFAProto.ReceiveFA receiveFAProto) { }

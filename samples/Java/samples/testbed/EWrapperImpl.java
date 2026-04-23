@@ -30,7 +30,6 @@ import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
 import com.ib.client.protobuf.FamilyCodesProto;
-import com.ib.client.protobuf.FundamentalsDataProto;
 import com.ib.client.protobuf.HeadTimestampProto;
 import com.ib.client.protobuf.HistogramDataProto;
 import com.ib.client.protobuf.HistoricalDataEndProto;
@@ -278,12 +277,7 @@ public class EWrapperImpl implements EWrapper {
 	public void currentTime(long time) {
 		System.out.println(EWrapperMsgGenerator.currentTime(time));
 	}
-	//! [fundamentaldata]
-	@Override
-	public void fundamentalData(int reqId, String data) {
-		System.out.println("FundamentalData: " + EWrapperMsgGenerator.fundamentalData(reqId, data));
-	}
-	//! [fundamentaldata]
+
 	@Override
 	public void deltaNeutralValidation(int reqId, DeltaNeutralContract deltaNeutralContract) {
 		System.out.println("Delta Neutral Validation: " + EWrapperMsgGenerator.deltaNeutralValidation(reqId, deltaNeutralContract));
@@ -913,10 +907,6 @@ public class EWrapperImpl implements EWrapper {
     //! [scannerData]
     @Override public void scannerDataProtoBuf(ScannerDataProto.ScannerData scannerDataProto) { }
     //! [scannerData]
-
-    //! [fundamentalsData]
-    @Override public void fundamentalsDataProtoBuf(FundamentalsDataProto.FundamentalsData fundamentalsDataProto) { }
-    //! [fundamentalsData]
 
     //! [pnl]
     @Override public void pnlProtoBuf(PnLProto.PnL pnlProto) { }

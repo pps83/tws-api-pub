@@ -19,7 +19,6 @@ import com.ib.api.dde.handlers.ContractDetailsHandler;
 import com.ib.api.dde.handlers.ErrorsHandler;
 import com.ib.api.dde.handlers.ExecutionsHandler;
 import com.ib.api.dde.handlers.ExerciseOptionsHandler;
-import com.ib.api.dde.handlers.FundamentalDataHandler;
 import com.ib.api.dde.handlers.HeadTimestampHandler;
 import com.ib.api.dde.handlers.HistogramDataHandler;
 import com.ib.api.dde.handlers.HistoricalDataHandler;
@@ -99,7 +98,6 @@ public class TwsService {
     private final HistoricalDataHandler m_historicalDataHandler;
     private final RealTimeBarsHandler m_realTimeBarsHandler;
     private final TickByTickDataHandler m_tickByTickDataHandler;
-    private final FundamentalDataHandler m_fundamentalDataHandler;
     private final HistoricalTicksHandler m_historicalTicksHandler;
     private final SecDefOptParamsHandler m_secDefOptParamsHandler;
     private final HeadTimestampHandler m_headTimestampHandler;
@@ -143,7 +141,6 @@ public class TwsService {
         m_historicalDataHandler = new HistoricalDataHandler(m_clientSocket, this);
         m_realTimeBarsHandler = new RealTimeBarsHandler(m_clientSocket, this);
         m_tickByTickDataHandler = new TickByTickDataHandler(m_clientSocket, this);
-        m_fundamentalDataHandler = new FundamentalDataHandler(m_clientSocket, this);
         m_historicalTicksHandler = new HistoricalTicksHandler(m_clientSocket, this);
         m_secDefOptParamsHandler = new SecDefOptParamsHandler(m_clientSocket, this);
         m_headTimestampHandler = new HeadTimestampHandler(m_clientSocket, this);
@@ -316,14 +313,6 @@ public class TwsService {
                 return (T) m_tickByTickDataHandler.handleTickByTickDataTickRequest(requestStr);
             case TICK_BY_TICK_DATA_TICK_EXT:
                 return (T) m_tickByTickDataHandler.handleTickByTickDataTickRequestExt(requestStr);
-
-            // fundamentals
-            case REQUEST_FUNDAMENTAL_DATA:
-                return data == null ? returnNotNullOrError(requestType.topic(), (T) m_fundamentalDataHandler.handleFundamentalDataArrayRequest(requestStr)) : (T) m_fundamentalDataHandler.handleFundamentalDataRequest(requestStr, (byte[]) data);
-            case CANCEL_FUNDAMENTAL_DATA:
-                return (T) m_fundamentalDataHandler.handleFundamentalDataCancel(requestStr);
-            case FUNDAMENTAL_DATA_TICK:
-                return (T) m_fundamentalDataHandler.handleFundamentalDataTickRequest(requestStr);
 
             // historical ticks
             case REQUEST_HISTORICAL_TICKS:
@@ -545,9 +534,7 @@ public class TwsService {
                 m_marketDepthHandler.handleMktDepthStopAdvise(requestStr);
                 break;
             case TICK:
-                if (!requestStr.contains(TickType.FUNDAMENTAL_RATIOS.field())) {
-                    m_marketDataHandler.handleMktDataCancel(requestStr);
-                }
+                m_marketDataHandler.handleMktDataCancel(requestStr);
                 break;
             case SCANNER_SUBSCRIPTION_TICK:
                 m_scannerDataHandler.handleScannerSubscriptionCancel(requestStr);
@@ -569,9 +556,6 @@ public class TwsService {
                 break;
             case REQUEST_SCANNER_PARAMETERS:
                 m_scannerDataHandler.handleScannerParametersCancel(requestStr);
-                break;
-            case FUNDAMENTAL_DATA_TICK:
-                m_fundamentalDataHandler.handleFundamentalDataCancel(requestStr);
                 break;
             case HISTORICAL_TICKS_TICK:
                 m_historicalTicksHandler.handleHistoricalTicksCancel(requestStr);
@@ -1031,19 +1015,6 @@ public class TwsService {
     public void updateTickByTickDataErrorExt(int requestId, String errorMsgStr) {
         m_tickByTickDataHandler.updateTickByTickDataErrorExt(requestId, errorMsgStr);
     }
-
-    /* *****************************************************************************************************
-     *                                             Fundamental Data
-    /* *****************************************************************************************************/
-    /** Method updates fundamental data */
-    public void updateFundamentalData(int requestId, String fundamentalData) {
-        m_fundamentalDataHandler.updateFundamentalData(requestId, fundamentalData);
-    }
-
-    /** Method updates fundamental data request error */
-    public void updateFundamentalDataRequestError(int requestId, String errorMsgStr) {
-        m_fundamentalDataHandler.updateFundamentalDataRequestError(requestId, errorMsgStr);
-    }    
 
     /* *****************************************************************************************************
      *                                             Historical Ticks

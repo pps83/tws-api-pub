@@ -243,9 +243,6 @@ namespace IBApi
                     case IncomingMessage.ScannerData:
                         ScannerDataEventProtoBuf(len);
                         break;
-                    case IncomingMessage.FundamentalData:
-                        FundamentalsDataEventProtoBuf(len);
-                        break;
                     case IncomingMessage.PnL:
                         PnLEventProtoBuf(len);
                         break;
@@ -411,9 +408,6 @@ namespace IBApi
                         break;
                     case IncomingMessage.CommissionsAndFeesReport:
                         CommissionAndFeesReportEvent();
-                        break;
-                    case IncomingMessage.FundamentalData:
-                        FundamentalDataEvent();
                         break;
                     case IncomingMessage.HistoricalData:
                         HistoricalDataEvent();
@@ -2997,28 +2991,6 @@ namespace IBApi
             commissionAndFeesReport.YieldRedemptionDate = commissionAndFeesReportProto.HasYieldRedemptionDate ? Util.StringToIntMax(commissionAndFeesReportProto.YieldRedemptionDate) : 0;
 
             eWrapper.commissionAndFeesReport(commissionAndFeesReport);
-        }
-
-        private void FundamentalDataEvent()
-        {
-            _ = ReadInt(); //msgVersion
-            var requestId = ReadInt();
-            var fundamentalData = ReadString();
-            eWrapper.fundamentalData(requestId, fundamentalData);
-        }
-
-        private void FundamentalsDataEventProtoBuf(int len)
-        {
-            byte[] byteArray = ReadByteArray(len);
-
-            protobuf.FundamentalsData fundamentalsDataProto = protobuf.FundamentalsData.Parser.ParseFrom(byteArray);
-
-            eWrapper.fundamentalsDataProtoBuf(fundamentalsDataProto);
-
-            int reqId = fundamentalsDataProto.HasReqId ? fundamentalsDataProto.ReqId : IncomingMessage.NotValid;
-            string data = fundamentalsDataProto.HasData ? fundamentalsDataProto.Data : "";
-
-            eWrapper.fundamentalData(reqId, data);
         }
 
         private void HistoricalDataEvent()
