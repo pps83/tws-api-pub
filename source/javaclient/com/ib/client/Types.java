@@ -208,30 +208,6 @@ public class Types {
 		None, Exercise, Lapse,
 	}
 
-	public enum FundamentalType {
-		ReportSnapshot("Company overview"),
-		ReportsFinSummary("Financial summary"),
-		ReportRatios("Financial ratios"),
-		ReportsFinStatements("Financial statements"),
-		RESC("Analyst estimates"),
-		CalendarReport("Company calendar"), 
-		ReportsOwnership("Company ownership");
-
-		private final String description;
-
-		FundamentalType(final String description) {
-			this.description = description;
-		}
-
-		public String getApiString() {
-			return super.toString();
-		}
-
-		@Override public String toString() {
-			return description;
-		}
-	}
-
 	public enum WhatToShow {
 		TRADES, MIDPOINT, BID, ASK, // << only these are valid for real-time bars
         BID_ASK, HISTORICAL_VOLATILITY, OPTION_IMPLIED_VOLATILITY, YIELD_ASK, YIELD_BID, YIELD_BID_ASK, YIELD_LAST, ADJUSTED_LAST,

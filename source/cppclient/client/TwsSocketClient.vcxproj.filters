@@ -450,9 +450,6 @@
     <ClCompile Include="protobuf\WshEventDataRequest.pb.cc">
       <Filter>Source Files\protobuf</Filter>
     </ClCompile>
-    <ClCompile Include="protobuf\CancelFundamentalsData.pb.cc">
-      <Filter>Source Files\protobuf</Filter>
-    </ClCompile>
     <ClCompile Include="protobuf\CancelPnL.pb.cc">
       <Filter>Source Files\protobuf</Filter>
     </ClCompile>
@@ -460,12 +457,6 @@
       <Filter>Source Files\protobuf</Filter>
     </ClCompile>
     <ClCompile Include="protobuf\CancelScannerSubscription.pb.cc">
-      <Filter>Source Files\protobuf</Filter>
-    </ClCompile>
-    <ClCompile Include="protobuf\FundamentalsData.pb.cc">
-      <Filter>Source Files\protobuf</Filter>
-    </ClCompile>
-    <ClCompile Include="protobuf\FundamentalsDataRequest.pb.cc">
       <Filter>Source Files\protobuf</Filter>
     </ClCompile>
     <ClCompile Include="protobuf\PnL.pb.cc">
@@ -1251,9 +1242,6 @@
     <ClInclude Include="protobuf\WshEventDataRequest.pb.h">
       <Filter>Header Files\protobuf</Filter>
     </ClInclude>
-    <ClInclude Include="protobuf\CancelFundamentalsData.pb.h">
-      <Filter>Header Files\protobuf</Filter>
-    </ClInclude>
     <ClInclude Include="protobuf\CancelPnL.pb.h">
       <Filter>Header Files\protobuf</Filter>
     </ClInclude>
@@ -1261,12 +1249,6 @@
       <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\CancelScannerSubscription.pb.h">
-      <Filter>Header Files\protobuf</Filter>
-    </ClInclude>
-    <ClInclude Include="protobuf\FundamentalsData.pb.h">
-      <Filter>Header Files\protobuf</Filter>
-    </ClInclude>
-    <ClInclude Include="protobuf\FundamentalsDataRequest.pb.h">
       <Filter>Header Files\protobuf</Filter>
     </ClInclude>
     <ClInclude Include="protobuf\PnL.pb.h">

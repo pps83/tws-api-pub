@@ -10,9 +10,7 @@ import com.ib.api.dde.dde2socket.requests.TickRequest;
 import com.ib.api.dde.dde2socket.requests.parser.RequestParser;
 import com.ib.api.dde.socket2dde.datamap.BaseDataMap;
 import com.ib.api.dde.socket2dde.notifications.DdeNotificationEvent;
-import com.ib.api.dde.utils.Utils;
 import com.ib.client.EClientSocket;
-import com.ib.client.TickType;
 
 /** Class contains common methods and data for handlers */
 public abstract class BaseHandler {
@@ -48,11 +46,7 @@ public abstract class BaseHandler {
             } else {
                 Object value = dataMap.getValue(tickType);
                 if(value != null) {
-                    if (tickType.equals(TickType.FUNDAMENTAL_RATIOS.field()) && value.toString().length() >= 255) {
-                        ret = Utils.LONGVALUE;
-                    } else {
-                        ret = String.valueOf(value);
-                    }
+                    ret = String.valueOf(value);
                 }
             }
         }

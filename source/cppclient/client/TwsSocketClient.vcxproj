@@ -283,7 +283,6 @@
     <ClCompile Include="protobuf\CancelCalculateImpliedVolatility.pb.cc" />
     <ClCompile Include="protobuf\CancelCalculateOptionPrice.pb.cc" />
     <ClCompile Include="protobuf\CancelContractData.pb.cc" />
-    <ClCompile Include="protobuf\CancelFundamentalsData.pb.cc" />
     <ClCompile Include="protobuf\CancelHeadTimestamp.pb.cc" />
     <ClCompile Include="protobuf\CancelHistogramData.pb.cc" />
     <ClCompile Include="protobuf\CancelHistoricalData.pb.cc" />
@@ -385,8 +384,6 @@
     <ClCompile Include="protobuf\FamilyCodesRequest.pb.cc" />
     <ClCompile Include="protobuf\FAReplace.pb.cc" />
     <ClCompile Include="protobuf\FARequest.pb.cc" />
-    <ClCompile Include="protobuf\FundamentalsData.pb.cc" />
-    <ClCompile Include="protobuf\FundamentalsDataRequest.pb.cc" />
     <ClCompile Include="protobuf\GlobalCancelRequest.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
@@ -632,7 +629,6 @@
     <ClInclude Include="protobuf\CancelCalculateImpliedVolatility.pb.h" />
     <ClInclude Include="protobuf\CancelCalculateOptionPrice.pb.h" />
     <ClInclude Include="protobuf\CancelContractData.pb.h" />
-    <ClInclude Include="protobuf\CancelFundamentalsData.pb.h" />
     <ClInclude Include="protobuf\CancelHeadTimestamp.pb.h" />
     <ClInclude Include="protobuf\CancelHistogramData.pb.h" />
     <ClInclude Include="protobuf\CancelHistoricalData.pb.h" />
@@ -683,8 +679,6 @@
     <ClInclude Include="protobuf\FamilyCodesRequest.pb.h" />
     <ClInclude Include="protobuf\FAReplace.pb.h" />
     <ClInclude Include="protobuf\FARequest.pb.h" />
-    <ClInclude Include="protobuf\FundamentalsData.pb.h" />
-    <ClInclude Include="protobuf\FundamentalsDataRequest.pb.h" />
     <ClInclude Include="protobuf\GlobalCancelRequest.pb.h" />
     <ClInclude Include="protobuf\HeadTimestamp.pb.h" />
     <ClInclude Include="protobuf\HeadTimestampRequest.pb.h" />

@@ -401,10 +401,6 @@ public class EWrapperMsgGenerator {
         return "current time = " + time + " (" + Util.UnixMillisecondsToString(time * 1000, "MMM dd, yyyy HH:mm:ss") + ")";
     }
 
-    public static String fundamentalData(int reqId, String data) {
-		return "id  = " + reqId + " len = " + data.length() + '\n' + data;
-    }
-    
     public static String deltaNeutralValidation(int reqId, DeltaNeutralContract deltaNeutralContract) {
     	return "id = " + reqId
     	+ " deltaNeutralContract.conId =" + deltaNeutralContract.conid()

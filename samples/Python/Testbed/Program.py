@@ -100,7 +100,6 @@ from ibapi.protobuf.WshEventData_pb2 import WshEventData as WshEventDataProto
 from ibapi.protobuf.TickNews_pb2 import TickNews as TickNewsProto
 from ibapi.protobuf.ScannerParameters_pb2 import ScannerParameters as ScannerParametersProto
 from ibapi.protobuf.ScannerData_pb2 import ScannerData as ScannerDataProto
-from ibapi.protobuf.FundamentalsData_pb2 import FundamentalsData as FundamentalsDataProto
 from ibapi.protobuf.PnL_pb2 import PnL as PnLProto
 from ibapi.protobuf.PnLSingle_pb2 import PnLSingle as PnLSingleProto
 from ibapi.protobuf.ReceiveFA_pb2 import ReceiveFA as ReceiveFAProto
@@ -356,7 +355,6 @@ class TestApp(TestWrapper, TestClient):
             #self.historicalDataOperations_req()
             #self.optionsOperations_req()
             #self.marketScannersOperations_req()
-            #self.fundamentalsOperations_req()
             #self.bulletinsOperations_req()
             #self.contractOperations_req()
             #self.newsOperations_req()
@@ -401,7 +399,6 @@ class TestApp(TestWrapper, TestClient):
         #self.historicalDataOperations_cancel()
         #self.optionsOperations_cancel()
         #self.marketScanners_cancel()
-        #self.fundamentalsOperations_cancel()
         #self.bulletinsOperations_cancel()
         #self.newsOperations_cancel()
         #self.pnlOperations_cancel()
@@ -1448,43 +1445,6 @@ class TestApp(TestWrapper, TestClient):
         for desc in depthMktDataDescriptions:
             print("DepthMktDataDescription.", desc)
     # ! [mktDepthExchanges]
-
-    @printWhenExecuting
-    def fundamentalsOperations_req(self):
-        # Requesting Fundamentals
-        # ! [reqfundamentaldata]
-        self.reqFundamentalData(8001, ContractSamples.USStock(), "ReportsFinSummary", [])
-        # ! [reqfundamentaldata]
-        
-        # ! [fundamentalexamples]
-        self.reqFundamentalData(8002, ContractSamples.USStock(), "ReportSnapshot", []) # for company overview
-        self.reqFundamentalData(8003, ContractSamples.USStock(), "ReportRatios", []) # for financial ratios
-        self.reqFundamentalData(8004, ContractSamples.USStock(), "ReportsFinStatements", []) # for financial statements
-        self.reqFundamentalData(8005, ContractSamples.USStock(), "RESC", []) # for analyst estimates
-        self.reqFundamentalData(8006, ContractSamples.USStock(), "CalendarReport", []) # for company calendar
-        # ! [fundamentalexamples]
-
-    @printWhenExecuting
-    def fundamentalsOperations_cancel(self):
-        # Canceling fundamentalsOperations_req request
-        # ! [cancelfundamentaldata]
-        self.cancelFundamentalData(8001)
-        # ! [cancelfundamentaldata]
-
-        # ! [cancelfundamentalexamples]
-        self.cancelFundamentalData(8002)
-        self.cancelFundamentalData(8003)
-        self.cancelFundamentalData(8004)
-        self.cancelFundamentalData(8005)
-        self.cancelFundamentalData(8006)
-        # ! [cancelfundamentalexamples]
-
-    @iswrapper
-    # ! [fundamentaldata]
-    def fundamentalData(self, reqId: TickerId, data: str):
-        super().fundamentalData(reqId, data)
-        print("FundamentalData. ReqId:", reqId, "Data:", data)
-    # ! [fundamentaldata]
 
     @printWhenExecuting
     def bulletinsOperations_req(self):
@@ -2600,13 +2560,6 @@ class TestApp(TestWrapper, TestClient):
         super().scannerDataProtoBuf(scannerDataProto)
         print("ScannerDataProtoBuf")
     # ! [scannerdata_protobuf]
-
-    # ! [fundamentalsdata_protobuf]
-    @iswrapper
-    def fundamentalsDataProtoBuf(self, fundamentalsDataProto: FundamentalsDataProto):
-        super().fundamentalsDataProtoBuf(fundamentalsDataProto)
-        print("FundamentalsDataProtoBuf")
-    # ! [fundamentalsdata_protobuf]
 
     # ! [pnl_protobuf]
     @iswrapper

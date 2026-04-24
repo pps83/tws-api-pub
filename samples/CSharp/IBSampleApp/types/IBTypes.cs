@@ -147,18 +147,6 @@ namespace IBSampleApp.types
         public static IBType Call = new IBType("Call", "C");
     }
 
-    class FundamentalsReport
-    {
-        public static object[] GetAll()
-        {
-            return new object[] { ReportSnapshot, FinancialSummary, FinStatements, RESC};
-        }
-        public static IBType ReportSnapshot = new IBType("Company overview", "ReportSnapshot");
-        public static IBType FinancialSummary = new IBType("Financial summary", "ReportsFinSummary");
-        public static IBType FinStatements = new IBType("Financial statements", "ReportsFinStatements");
-        public static IBType RESC = new IBType("Analyst estimates", "RESC");
-    }
-
     class FinancialAdvisorDataType
     {
         public static object[] GetAll()

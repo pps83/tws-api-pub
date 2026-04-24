@@ -12,16 +12,13 @@ namespace IBSampleApp.ui
     {
         public const int CONTRACT_ID_BASE = 60000000;
         public const int CONTRACT_DETAILS_ID = CONTRACT_ID_BASE + 1;
-        public const int FUNDAMENTALS_ID = CONTRACT_ID_BASE + 2;
 
         private bool contractRequestActive;
-        private bool fundamentalsRequestActive;
 
-        public ContractManager(IBClient ibClient, TextBox fundamentalsOutput, DataGridView contractDetailsGrid, DataGridView bondContractDetailsGrid, ComboBox comboBoxMarketRuleId,
+        public ContractManager(IBClient ibClient, DataGridView contractDetailsGrid, DataGridView bondContractDetailsGrid, ComboBox comboBoxMarketRuleId,
             DataGridView dataGridViewMarketRule, Label labelMarketRuleIdRes)
         {
             IbClient = ibClient;
-            Fundamentals = fundamentalsOutput;
             ContractDetailsGrid = contractDetailsGrid;
             BondContractDetailsGrid = bondContractDetailsGrid;
             ComboContractResults = new ComboContractResults();
@@ -150,14 +147,6 @@ namespace IBSampleApp.ui
                 IsComboLegRequest = false;
                 contractRequestActive = false;
             }
-            else if (requestId == FUNDAMENTALS_ID)
-                fundamentalsRequestActive = false;
-        }
-
-        public void HandleFundamentalsData(FundamentalsMessage fundamentalsMessage)
-        {
-            Fundamentals.Text = fundamentalsMessage.Data;
-            fundamentalsRequestActive = false;
         }
 
         public void RequestContractDetails(Contract contract)
@@ -167,21 +156,6 @@ namespace IBSampleApp.ui
                 ContractDetailsGrid.Rows.Clear();
                 BondContractDetailsGrid.Rows.Clear();
                 IbClient.ClientSocket.reqContractDetails(CONTRACT_DETAILS_ID, contract);
-            }
-        }
-
-        public void RequestFundamentals(Contract contract, string reportType)
-        {
-            Fundamentals.Text = "";
-            if (!fundamentalsRequestActive)
-            {
-                fundamentalsRequestActive = true;
-                IbClient.ClientSocket.reqFundamentalData(FUNDAMENTALS_ID, contract, reportType, new List<TagValue>());
-            }
-            else
-            {
-                fundamentalsRequestActive = false;
-                IbClient.ClientSocket.cancelFundamentalData(FUNDAMENTALS_ID);
             }
         }
 
@@ -213,8 +187,6 @@ namespace IBSampleApp.ui
         public ComboContractResults ComboContractResults { get; set; }
 
         public IBClient IbClient { get; set; }
-
-        public TextBox Fundamentals { get; set; }
 
         public DataGridView ContractDetailsGrid { get; set; }
 

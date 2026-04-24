@@ -22,7 +22,6 @@ import com.ib.client.protobuf.CancelAccountUpdatesMultiProto;
 import com.ib.client.protobuf.CancelCalculateImpliedVolatilityProto;
 import com.ib.client.protobuf.CancelCalculateOptionPriceProto;
 import com.ib.client.protobuf.CancelContractDataProto;
-import com.ib.client.protobuf.CancelFundamentalsDataProto;
 import com.ib.client.protobuf.CancelHeadTimestampProto;
 import com.ib.client.protobuf.CancelHistogramDataProto;
 import com.ib.client.protobuf.CancelHistoricalDataProto;
@@ -53,7 +52,6 @@ import com.ib.client.protobuf.ExerciseOptionsRequestProto;
 import com.ib.client.protobuf.FAReplaceProto;
 import com.ib.client.protobuf.FARequestProto;
 import com.ib.client.protobuf.FamilyCodesRequestProto;
-import com.ib.client.protobuf.FundamentalsDataRequestProto;
 import com.ib.client.protobuf.GlobalCancelRequestProto;
 import com.ib.client.protobuf.HeadTimestampRequestProto;
 import com.ib.client.protobuf.HistogramDataRequestProto;
@@ -961,19 +959,6 @@ public class EClientUtils {
         }
         return scannerSubscriptionBuilder.build();
     }
-    
-    public static FundamentalsDataRequestProto.FundamentalsDataRequest createFundamentalsDataRequestProto(int reqId, Contract contract, String reportType, List<TagValue> fundamentalsDataOptionsList) {
-        FundamentalsDataRequestProto.FundamentalsDataRequest.Builder fundamentalsDataRequestBuilder = FundamentalsDataRequestProto.FundamentalsDataRequest.newBuilder();
-        if (Util.isValidValue(reqId)) fundamentalsDataRequestBuilder.setReqId(reqId);
-        ContractProto.Contract contractProto = createContractProto(contract, null);
-        if (contractProto != null) fundamentalsDataRequestBuilder.setContract(contractProto);
-        if (!Util.StringIsEmpty(reportType)) fundamentalsDataRequestBuilder.setReportType(reportType);
-        if (fundamentalsDataOptionsList != null && !fundamentalsDataOptionsList.isEmpty()) {
-            Map<String, String> fundamentalsDataOptions = fundamentalsDataOptionsList.stream().collect(Collectors.toMap(e -> e.m_tag, e -> e.m_value));
-            fundamentalsDataRequestBuilder.putAllFundamentalsDataOptions(fundamentalsDataOptions);
-        }
-        return fundamentalsDataRequestBuilder.build();
-    }
 
     public static PnLRequestProto.PnLRequest createPnLRequestProto(int reqId, String account, String modelCode) {
         PnLRequestProto.PnLRequest.Builder pnlRequestBuilder = PnLRequestProto.PnLRequest.newBuilder();
@@ -996,12 +981,6 @@ public class EClientUtils {
         CancelScannerSubscriptionProto.CancelScannerSubscription.Builder cancelScannerSubscriptionBuilder = CancelScannerSubscriptionProto.CancelScannerSubscription.newBuilder();
         if (Util.isValidValue(reqId)) cancelScannerSubscriptionBuilder.setReqId(reqId);
         return cancelScannerSubscriptionBuilder.build();
-    }
-
-    public static CancelFundamentalsDataProto.CancelFundamentalsData createCancelFundamentalsDataProto(int reqId) {
-        CancelFundamentalsDataProto.CancelFundamentalsData.Builder cancelFundamentalsDataBuilder = CancelFundamentalsDataProto.CancelFundamentalsData.newBuilder();
-        if (Util.isValidValue(reqId)) cancelFundamentalsDataBuilder.setReqId(reqId);
-        return cancelFundamentalsDataBuilder.build();
     }
 
     public static CancelPnLProto.CancelPnL createCancelPnLProto(int reqId) {

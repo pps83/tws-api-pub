@@ -55,7 +55,6 @@ namespace IBApi
         public const int CLOSE_EFP_COMPUTATION = 44;
         public const int LAST_TIMESTAMP = 45;
         public const int SHORTABLE = 46;
-        public const int FUNDAMENTAL_RATIOS = 47;
         public const int RT_VOLUME = 48;
         public const int HALTED = 49;
         public const int BID_YIELD = 50;
@@ -171,7 +170,6 @@ namespace IBApi
                 case CLOSE_EFP_COMPUTATION: return "closeEFP";
                 case LAST_TIMESTAMP: return "lastTimestamp";
                 case SHORTABLE: return "shortable";
-                case FUNDAMENTAL_RATIOS: return "fundamentals";
                 case RT_VOLUME: return "RTVolume";
                 case HALTED: return "halted";
                 case BID_YIELD: return "bidYield";

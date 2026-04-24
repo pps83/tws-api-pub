@@ -227,10 +227,6 @@ namespace TWSLib
         void cancelRealTimeBars(int tickerId);
         [DispId(91)]
         void reqCurrentTime();
-        [DispId(92)]
-        void reqFundamentalData(int reqId, IContract contract, string reportType);
-        [DispId(93)]
-        void cancelFundamentalData(int reqId);
         [DispId(94)]
         void calculateImpliedVolatility(int reqId, IContract contract, double optionPrice, double underPrice);
         [DispId(95)]

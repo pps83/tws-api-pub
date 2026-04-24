@@ -405,16 +405,6 @@ namespace IBSampleApp
                 sc.Post(t => tmp(commissionAndFeesReport), null);
         }
 
-        public event Action<FundamentalsMessage> FundamentalData;
-
-        void EWrapper.fundamentalData(int reqId, string data)
-        {
-            var tmp = FundamentalData;
-
-            if (tmp != null)
-                sc.Post(t => tmp(new FundamentalsMessage(data)), null);
-        }
-
         public event Action<HistoricalDataMessage> HistoricalData;
 
         void EWrapper.historicalData(int reqId, Bar bar)
@@ -1455,14 +1445,6 @@ namespace IBSampleApp
             var tmp = ScannerDataProtoBuf;
             if (tmp != null)
                 sc.Post(t => tmp(scannerDataProto), null);
-        }
-
-        public event Action<IBApi.protobuf.FundamentalsData> FundamentalsDataProtoBuf;
-        void EWrapper.fundamentalsDataProtoBuf(IBApi.protobuf.FundamentalsData fundamentalsDataProto)
-        {
-            var tmp = FundamentalsDataProtoBuf;
-            if (tmp != null)
-                sc.Post(t => tmp(fundamentalsDataProto), null);
         }
 
         public event Action<IBApi.protobuf.PnL> PnLProtoBuf;

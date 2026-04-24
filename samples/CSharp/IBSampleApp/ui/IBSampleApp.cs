@@ -71,7 +71,7 @@ namespace IBSampleApp
             scannerManager = new ScannerManager(ibClient, scannerGrid, scannerParamsOutput);
             orderManager = new OrderManager(ibClient, liveOrdersGrid, completedOrdersGrid, tradeLogGrid);
             accountManager = new AccountManager(ibClient, accountSelector, accSummaryGrid, accountValuesGrid, accountPortfolioGrid, positionsGrid, familyCodesGrid);
-            contractManager = new ContractManager(ibClient, fundamentalsOutput, contractDetailsGrid, bondContractDetailsGrid, comboBoxMarketRuleId, dataGridViewMarketRule, labelMarketRuleIdRes);
+            contractManager = new ContractManager(ibClient, contractDetailsGrid, bondContractDetailsGrid, comboBoxMarketRuleId, dataGridViewMarketRule, labelMarketRuleIdRes);
             advisorManager = new AdvisorManager(ibClient, advisorAliasesGrid, advisorGroupsGrid);
             optionsManager = new OptionsManager(ibClient, optionChainCallGrid, optionChainPutGrid, optionPositionsGrid, listViewOptionParams);
             acctPosMultiManager = new AcctPosMultiManager(ibClient, positionsMultiGrid, accountUpdatesMultiGrid);
@@ -117,9 +117,6 @@ namespace IBSampleApp
 
             conDetRight.Items.AddRange(ContractRight.GetAll());
             conDetRight.SelectedIndex = 0;
-
-            fundamentalsReportType.Items.AddRange(FundamentalsReport.GetAll());
-            fundamentalsReportType.SelectedIndex = 0;
 
             comboBoxMarketDataType_CDT.Items.AddRange(MarketDataType.GetAll());
             comboBoxMarketDataType_CDT.SelectedIndex = 0;
@@ -178,7 +175,6 @@ namespace IBSampleApp
             ibClient.ExecDetails += orderManager.HandleExecutionMessage;
             ibClient.ExecDetailsEnd += reqId => addTextToBox("ExecDetailsEnd. " + reqId + Environment.NewLine);
             ibClient.CommissionAndFeesReport += commissionAndFeesReport => orderManager.HandleCommissionAndFeesMessage(new CommissionAndFeesMessage(commissionAndFeesReport));
-            ibClient.FundamentalData += UpdateUI;
 
             ibClient.HistoricalData += historicalDataManager.UpdateUI;
             ibClient.HistoricalDataUpdate += historicalDataManager.UpdateUI;
@@ -440,13 +436,6 @@ namespace IBSampleApp
                 optionsManager.HandlePosition(message);
         }
 
-        private void UpdateUI(FundamentalsMessage message)
-        {
-            fundamentalsQueryButton.Enabled = true;
-
-            contractManager.HandleFundamentalsData(message);
-        }
-
         private void UpdateUI(ContractDetailsEndMessage message)
         {
             searchContractDetails.Enabled = true;
@@ -532,11 +521,6 @@ namespace IBSampleApp
             {
                 contractManager.HandleRequestError(message.RequestId);
                 searchContractDetails.Enabled = true;
-            }
-            else if (message.RequestId == ContractManager.FUNDAMENTALS_ID)
-            {
-                contractManager.HandleRequestError(message.RequestId);
-                fundamentalsQueryButton.Enabled = true;
             }
             else if (message.RequestId == OptionsManager.OPTIONS_ID_BASE)
             {
@@ -845,14 +829,6 @@ namespace IBSampleApp
                 contract.Right = (string)((IBType)conDetRight.SelectedItem).Value;
 
             return contract;
-        }
-
-        private void fundamentalsQueryButton_Click(object sender, EventArgs e)
-        {
-            ShowTab(contractInfoTab, fundamentalsPage);
-            fundamentalsQueryButton.Enabled = false;
-            Contract contract = GetConDetContract();
-            contractManager.RequestFundamentals(contract, (string)((IBType)fundamentalsReportType.SelectedItem).Value);
         }
 
         private void loadAliases_Click(object sender, EventArgs e)

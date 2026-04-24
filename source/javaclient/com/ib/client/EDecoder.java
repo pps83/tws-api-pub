@@ -42,7 +42,6 @@ import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
 import com.ib.client.protobuf.FamilyCodesProto;
-import com.ib.client.protobuf.FundamentalsDataProto;
 import com.ib.client.protobuf.HeadTimestampProto;
 import com.ib.client.protobuf.HistogramDataEntryProto;
 import com.ib.client.protobuf.HistogramDataProto;
@@ -142,7 +141,6 @@ class EDecoder implements ObjectInput {
     private static final int TICK_EFP = 47;
     private static final int CURRENT_TIME = 49;
     private static final int REAL_TIME_BARS = 50;
-    private static final int FUNDAMENTAL_DATA = 51;
     private static final int CONTRACT_DATA_END = 52;
     private static final int OPEN_ORDER_END = 53;
     private static final int ACCT_DOWNLOAD_END = 54;
@@ -432,9 +430,6 @@ class EDecoder implements ObjectInput {
                 case SCANNER_DATA:
                     processScannerDataMsgProtoBuf();
                     break;
-                case FUNDAMENTAL_DATA:
-                    processFundamentalsDataMsgProtoBuf();
-                    break;
                 case PNL:
                     processPnLMsgProtoBuf();
                     break;
@@ -642,10 +637,6 @@ class EDecoder implements ObjectInput {
 
                 case REAL_TIME_BARS:
                     processRealTimeBarsMsg();
-                    break;
-
-                case FUNDAMENTAL_DATA:
-                    processFundamentalDataMsg();
                     break;
 
                 case CONTRACT_DATA_END:
@@ -1826,25 +1817,6 @@ class EDecoder implements ObjectInput {
         m_EWrapper.contractDataEndProtoBuf(contractDataEndProto);
         int reqId = contractDataEndProto.hasReqId() ? contractDataEndProto.getReqId() : EClientErrors.NO_VALID_ID;
         m_EWrapper.contractDetailsEnd(reqId);
-    }
-
-	private void processFundamentalDataMsg() throws IOException {
-		/*int version =*/ readInt();
-		int reqId = readInt();
-		String data = readStr();
-		m_EWrapper.fundamentalData(reqId, data);
-	}
-
-    private void processFundamentalsDataMsgProtoBuf() throws IOException {
-        byte[] byteArray = readByteArray();
-
-        FundamentalsDataProto.FundamentalsData fundamentalsDataProto = FundamentalsDataProto.FundamentalsData.parseFrom(byteArray);
-        m_EWrapper.fundamentalsDataProtoBuf(fundamentalsDataProto);
-
-        int reqId = fundamentalsDataProto.hasReqId() ? fundamentalsDataProto.getReqId() : EClientErrors.NO_VALID_ID;
-        String data = fundamentalsDataProto.hasData() ? fundamentalsDataProto.getData() : "";
-
-        m_EWrapper.fundamentalData(reqId, data);
     }
 
 	private void processRealTimeBarsMsg() throws IOException {

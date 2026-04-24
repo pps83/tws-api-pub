@@ -311,11 +311,6 @@ Namespace Samples
             Console.WriteLine("ExecDetailsEnd. ReqId: " & reqId)
         End Sub
         '! [execdetailsend]
-        '! [fundamentaldata]
-        Public Sub fundamentalData(reqId As Integer, data As String) Implements IBApi.EWrapper.fundamentalData
-            Console.WriteLine("FundamentalData - ReqId [" & reqId & "] Data [" & data & "]")
-        End Sub
-        '! [fundamentaldata]
 
         '! [historicaldata]
         Public Sub historicalData(reqId As Integer, bar As Bar) Implements IBApi.EWrapper.historicalData
@@ -1023,10 +1018,6 @@ Namespace Samples
         End Sub
 
         Public Sub scannerDataProtoBuf(scannerDataProto As IBApi.protobuf.ScannerData) Implements IBApi.EWrapper.scannerDataProtoBuf
-
-        End Sub
-
-        Public Sub fundamentalsDataProtoBuf(fundamentalsDataProto As IBApi.protobuf.FundamentalsData) Implements IBApi.EWrapper.fundamentalsDataProtoBuf
 
         End Sub
 

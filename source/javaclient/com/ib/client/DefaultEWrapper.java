@@ -28,7 +28,6 @@ import com.ib.client.protobuf.ErrorMessageProto;
 import com.ib.client.protobuf.ExecutionDetailsEndProto;
 import com.ib.client.protobuf.ExecutionDetailsProto;
 import com.ib.client.protobuf.FamilyCodesProto;
-import com.ib.client.protobuf.FundamentalsDataProto;
 import com.ib.client.protobuf.HeadTimestampProto;
 import com.ib.client.protobuf.HistogramDataProto;
 import com.ib.client.protobuf.HistoricalDataEndProto;
@@ -287,12 +286,6 @@ public class DefaultEWrapper implements EWrapper {
 
 	@Override
 	public void currentTime(long time) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void fundamentalData(int reqId, String data) {
 		// TODO Auto-generated method stub
 		
 	}
@@ -714,7 +707,6 @@ public class DefaultEWrapper implements EWrapper {
     @Override public void tickNewsProtoBuf(TickNewsProto.TickNews tickNewsProto) { }
     @Override public void scannerParametersProtoBuf(ScannerParametersProto.ScannerParameters scannerParametersProto) { }
     @Override public void scannerDataProtoBuf(ScannerDataProto.ScannerData scannerDataProto) { }
-    @Override public void fundamentalsDataProtoBuf(FundamentalsDataProto.FundamentalsData fundamentalsDataProto) { }
     @Override public void pnlProtoBuf(PnLProto.PnL pnlProto) { }
     @Override public void pnlSingleProtoBuf(PnLSingleProto.PnLSingle pnlSingleProto) { }
     @Override public void receiveFAProtoBuf(ReceiveFAProto.ReceiveFA receiveFAProto) { }

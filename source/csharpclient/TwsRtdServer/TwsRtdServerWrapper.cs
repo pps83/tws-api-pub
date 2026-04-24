@@ -230,7 +230,6 @@ namespace TwsRtdServer
         public void execDetails(int reqId, Contract contract, Execution execution) { }
         public void execDetailsEnd(int reqId) { }
         public void commissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport) { }
-        public void fundamentalData(int reqId, string data) { }
         public void historicalData(int reqId, Bar bar) { }
         public void historicalDataUpdate(int reqId, Bar bar) { }
         public void historicalDataEnd(int reqId, string start, string end) { }
@@ -361,7 +360,6 @@ namespace TwsRtdServer
         public void tickNewsProtoBuf(IBApi.protobuf.TickNews tickNewsProto) { }
         public virtual void scannerParametersProtoBuf(IBApi.protobuf.ScannerParameters scannerParametersProto) { }
         public virtual void scannerDataProtoBuf(IBApi.protobuf.ScannerData scannerDataProto) { }
-        public virtual void fundamentalsDataProtoBuf(IBApi.protobuf.FundamentalsData fundamentalsDataProto) { }
         public virtual void pnlProtoBuf(IBApi.protobuf.PnL pnlProto) { }
         public virtual void pnlSingleProtoBuf(IBApi.protobuf.PnLSingle pnlSingleProto) { }
         public virtual void receiveFAProtoBuf(IBApi.protobuf.ReceiveFA receiveFAProto) { }

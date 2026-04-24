@@ -98,9 +98,6 @@ Private Sub m_Tws_errMsg2(ByVal id As Long, ByVal errorTimeIn As String, ByVal e
         Case ID_MARKETSCANNER To ID_MARKETSCANNER + ID_GAP - 1
             MarketScanner.ProcessError id, errorTime, errorCode, errorMsg
         
-        Case ID_FUNDAMENTALS To ID_FUNDAMENTALRATIOS + ID_GAP - 1
-            Fundamentals.ProcessError id, errorTime, errorCode, errorMsg
-            
         Case ID_CALC_IMPL_VOL To ID_CALC_IMPL_VOL + ID_GAP - 1
             Tickers.ProcessError id, errorTime, errorCode, errorMsg
             
@@ -300,12 +297,7 @@ End Sub
 Private Sub m_Tws_tickString(ByVal id As Long, ByVal tickType As Long, ByVal value As String)
     'update Tickers sheet with new string
     On Error Resume Next
-    If tickType = FUNDAMENTAL_RATIOS Then
-        ' fundamental ratios
-        Fundamentals.UpdateFundamentalRatios id, tickType, value
-    Else
-        Tickers.UpdateTickersSheetWithString id, tickType, value
-    End If
+    Tickers.UpdateTickersSheetWithString id, tickType, value
 End Sub
 
 '-----------------------------
@@ -434,14 +426,6 @@ End Sub
 Private Sub m_Tws_scannerDataEnd(ByVal reqId As Long)
     On Error Resume Next
     MarketScanner.ScannerDataEnd reqId
-End Sub
-
-'-----------------------------
-' fundamentals events
-'-----------------------------
-Private Sub m_Tws_fundamentalData(ByVal reqId As Long, ByVal data As String)
-    On Error Resume Next
-    Fundamentals.UpdateFundamentalsData reqId, data
 End Sub
 
 '-----------------------------

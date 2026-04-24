@@ -438,14 +438,6 @@ namespace IBApi
         void commissionAndFeesReport(CommissionAndFeesReport commissionAndFeesReport);
 
         /**
-         * @brief returns fundamental data
-         * @param reqId the request's identifier
-         * @param data xml-formatted fundamental data
-         * @sa EClientSocket::reqFundamentalData
-         */
-        void fundamentalData(int reqId, string data);
-
-        /**
          * @brief returns the requested historical data bars
          * @param reqId the request's identifier
          * @param bar the OHLC historical data Bar. The time zone of the bar is the time zone chosen on the TWS login screen. Smallest bar size is 1 second.
@@ -1030,7 +1022,6 @@ namespace IBApi
         void tickNewsProtoBuf(protobuf.TickNews tickNewsProto);
         void scannerParametersProtoBuf(protobuf.ScannerParameters scannerParametersProto);
         void scannerDataProtoBuf(protobuf.ScannerData scannerDataProto);
-        void fundamentalsDataProtoBuf(protobuf.FundamentalsData fundamentalsDataProto);
         void pnlProtoBuf(protobuf.PnL pnlProto);
         void pnlSingleProtoBuf(protobuf.PnLSingle pnlSingleProto);
         void receiveFAProtoBuf(protobuf.ReceiveFA receiveFAProto);

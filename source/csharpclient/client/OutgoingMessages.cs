@@ -33,8 +33,6 @@ namespace IBApi
         RequestCurrentTime = 49,
         RequestRealTimeBars = 50,
         CancelRealTimeBars = 51,
-        RequestFundamentalData = 52,
-        CancelFundamentalData = 53,
         ReqCalcImpliedVolat = 54,
         ReqCalcOptionPrice = 55,
         CancelImpliedVolatility = 56,

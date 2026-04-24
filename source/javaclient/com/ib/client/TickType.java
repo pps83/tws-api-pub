@@ -52,7 +52,6 @@ public enum TickType {
     CLOSE_EFP_COMPUTATION( 44, "closeEFP" ),
     LAST_TIMESTAMP( 45, "lastTimestamp" ), // string
     SHORTABLE( 46, "shortable" ),
-    FUNDAMENTAL_RATIOS( 47, "fundamentals" ), // string
     RT_VOLUME( 48, "RTVolume" ), // string
     HALTED( 49, "halted" ),
     BID_YIELD( 50, "bidYield" ),

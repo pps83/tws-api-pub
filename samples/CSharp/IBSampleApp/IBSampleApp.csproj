@@ -113,7 +113,6 @@
     <Compile Include="messages\PositionMultiMessage.cs" />
     <Compile Include="messages\DeepBookMessage.cs" />
     <Compile Include="messages\ExecutionMessage.cs" />
-    <Compile Include="messages\FundamentalsMessage.cs" />
     <Compile Include="messages\HistoricalDataEndMessage.cs" />
     <Compile Include="messages\HistoricalDataMessage.cs" />
     <Compile Include="messages\ManagedAccountsMessage.cs" />

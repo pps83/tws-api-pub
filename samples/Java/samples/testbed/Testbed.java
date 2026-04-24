@@ -65,7 +65,6 @@ public class Testbed {
 		//testAlgoSamples(wrapper.getClient(), wrapper.getCurrentOrderId());
 		//bracketSample(wrapper.getClient(), wrapper.getCurrentOrderId());
 		//bulletins(wrapper.getClient());
-		//fundamentals(wrapper.getClient());
 		//marketScanners(wrapper.getClient());
 		//marketDataType(wrapper.getClient());
 		//historicalDataRequests(wrapper.getClient());
@@ -819,28 +818,6 @@ public class Testbed {
 		//! [cancelnewsbulletins]
 		client.cancelNewsBulletins();
 		//! [cancelnewsbulletins]
-		
-	}
-	
-	private static void fundamentals(EClientSocket client) throws InterruptedException {
-		
-		//! [reqfundamentaldata]
-		client.reqFundamentalData(8001, ContractSamples.USStock(), "ReportsFinSummary", null);
-		//! [reqfundamentaldata]
-		
-		Thread.sleep(2000);
-		
-		//! [fundamentalexamples]
-		client.reqFundamentalData(8002, ContractSamples.USStock(), "ReportSnapshot", null); //for company overview
-		client.reqFundamentalData(8003, ContractSamples.USStock(), "ReportRatios", null); //for financial ratios
-		client.reqFundamentalData(8004, ContractSamples.USStock(), "ReportsFinStatements", null); //for financial statements
-		client.reqFundamentalData(8005, ContractSamples.USStock(), "RESC", null); //for analyst estimates
-		client.reqFundamentalData(8006, ContractSamples.USStock(), "CalendarReport", null); //for company calendar
-		//! [fundamentalexamples]
-		
-		//! [cancelfundamentaldata]
-		client.cancelFundamentalData(8001);
-		//! [cancelfundamentaldata]
 		
 	}
 	

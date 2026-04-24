@@ -102,7 +102,6 @@ namespace IBSampleApp
             this.buttonCancelNewsTicks = new System.Windows.Forms.Button();
             this.searchContractDetails = new System.Windows.Forms.Button();
             this.requestMatchingSymbolsCD = new System.Windows.Forms.Button();
-            this.fundamentalsQueryButton = new System.Windows.Forms.Button();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.queryOptionChain = new System.Windows.Forms.Button();
             this.optionChainUseSnapshot = new System.Windows.Forms.CheckBox();
@@ -250,9 +249,6 @@ namespace IBSampleApp
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.groupBoxMarketDataType_CDT = new System.Windows.Forms.GroupBox();
             this.comboBoxMarketDataType_CDT = new System.Windows.Forms.ComboBox();
-            this.contractFundamentalsGroupBox = new System.Windows.Forms.GroupBox();
-            this.fundamentalsReportTypeLabel = new System.Windows.Forms.Label();
-            this.fundamentalsReportType = new System.Windows.Forms.ComboBox();
             this.contractDetailsGroupBox = new System.Windows.Forms.GroupBox();
             this.conDetIssuerIdLabel = new System.Windows.Forms.Label();
             this.conDetIssuerId = new System.Windows.Forms.TextBox();
@@ -309,8 +305,6 @@ namespace IBSampleApp
             this.contractMinAlgoSize = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.contractLastPricePrecision = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.contractLastSizePrecision = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.fundamentalsPage = new System.Windows.Forms.TabPage();
-            this.fundamentalsOutput = new System.Windows.Forms.TextBox();
             this.optionChainPage = new System.Windows.Forms.TabPage();
             this.optionChainCallGroup = new System.Windows.Forms.GroupBox();
             this.optionChainCallGrid = new System.Windows.Forms.DataGridView();
@@ -843,12 +837,10 @@ namespace IBSampleApp
             ((System.ComponentModel.ISupportInitialize)(this.advisorAliasesGrid)).BeginInit();
             this.tabPage1.SuspendLayout();
             this.groupBoxMarketDataType_CDT.SuspendLayout();
-            this.contractFundamentalsGroupBox.SuspendLayout();
             this.contractDetailsGroupBox.SuspendLayout();
             this.contractInfoTab.SuspendLayout();
             this.contractDetailsPage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.contractDetailsGrid)).BeginInit();
-            this.fundamentalsPage.SuspendLayout();
             this.optionChainPage.SuspendLayout();
             this.optionChainCallGroup.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.optionChainCallGrid)).BeginInit();
@@ -1549,17 +1541,6 @@ namespace IBSampleApp
             this.informationTooltip.SetToolTip(this.requestMatchingSymbolsCD, "Looks for all contracts matching the description provided.");
             this.requestMatchingSymbolsCD.UseVisualStyleBackColor = true;
             this.requestMatchingSymbolsCD.Click += new System.EventHandler(this.requestMatchingSymbolsContractInfo_Click);
-            // 
-            // fundamentalsQueryButton
-            // 
-            this.fundamentalsQueryButton.Location = new System.Drawing.Point(120, 43);
-            this.fundamentalsQueryButton.Name = "fundamentalsQueryButton";
-            this.fundamentalsQueryButton.Size = new System.Drawing.Size(75, 23);
-            this.fundamentalsQueryButton.TabIndex = 2;
-            this.fundamentalsQueryButton.Text = "Query";
-            this.informationTooltip.SetToolTip(this.fundamentalsQueryButton, "Requests Reuter\'s Fundamentals selected report for the given contract.");
-            this.fundamentalsQueryButton.UseVisualStyleBackColor = true;
-            this.fundamentalsQueryButton.Click += new System.EventHandler(this.fundamentalsQueryButton_Click);
             // 
             // groupBox3
             // 
@@ -2999,7 +2980,6 @@ namespace IBSampleApp
             this.tabPage1.Controls.Add(this.groupBoxMarketDataType_CDT);
             this.tabPage1.Controls.Add(this.groupBox5);
             this.tabPage1.Controls.Add(this.groupBox3);
-            this.tabPage1.Controls.Add(this.contractFundamentalsGroupBox);
             this.tabPage1.Controls.Add(this.contractDetailsGroupBox);
             this.tabPage1.Controls.Add(this.contractInfoTab);
             this.tabPage1.Location = new System.Drawing.Point(4, 22);
@@ -3028,35 +3008,6 @@ namespace IBSampleApp
             this.comboBoxMarketDataType_CDT.Size = new System.Drawing.Size(158, 21);
             this.comboBoxMarketDataType_CDT.TabIndex = 0;
             this.comboBoxMarketDataType_CDT.SelectedIndexChanged += new System.EventHandler(this.comboBoxMarketDataType_CDT_SelectedIndexChanged);
-            // 
-            // contractFundamentalsGroupBox
-            // 
-            this.contractFundamentalsGroupBox.Controls.Add(this.fundamentalsQueryButton);
-            this.contractFundamentalsGroupBox.Controls.Add(this.fundamentalsReportTypeLabel);
-            this.contractFundamentalsGroupBox.Controls.Add(this.fundamentalsReportType);
-            this.contractFundamentalsGroupBox.Location = new System.Drawing.Point(425, 107);
-            this.contractFundamentalsGroupBox.Name = "contractFundamentalsGroupBox";
-            this.contractFundamentalsGroupBox.Size = new System.Drawing.Size(204, 72);
-            this.contractFundamentalsGroupBox.TabIndex = 2;
-            this.contractFundamentalsGroupBox.TabStop = false;
-            this.contractFundamentalsGroupBox.Text = "Fundamentals";
-            // 
-            // fundamentalsReportTypeLabel
-            // 
-            this.fundamentalsReportTypeLabel.AutoSize = true;
-            this.fundamentalsReportTypeLabel.Location = new System.Drawing.Point(6, 19);
-            this.fundamentalsReportTypeLabel.Name = "fundamentalsReportTypeLabel";
-            this.fundamentalsReportTypeLabel.Size = new System.Drawing.Size(62, 13);
-            this.fundamentalsReportTypeLabel.TabIndex = 0;
-            this.fundamentalsReportTypeLabel.Text = "Report type";
-            // 
-            // fundamentalsReportType
-            // 
-            this.fundamentalsReportType.FormattingEnabled = true;
-            this.fundamentalsReportType.Location = new System.Drawing.Point(74, 16);
-            this.fundamentalsReportType.Name = "fundamentalsReportType";
-            this.fundamentalsReportType.Size = new System.Drawing.Size(121, 21);
-            this.fundamentalsReportType.TabIndex = 1;
             // 
             // contractDetailsGroupBox
             // 
@@ -3285,7 +3236,6 @@ namespace IBSampleApp
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.contractInfoTab.Controls.Add(this.contractDetailsPage);
-            this.contractInfoTab.Controls.Add(this.fundamentalsPage);
             this.contractInfoTab.Controls.Add(this.optionChainPage);
             this.contractInfoTab.Controls.Add(this.optionParametersPage);
             this.contractInfoTab.Controls.Add(this.symbolSamplesTabContractInfo);
@@ -3515,30 +3465,6 @@ namespace IBSampleApp
             // 
             this.contractLastSizePrecision.HeaderText = "Last Size Precision";
             this.contractLastSizePrecision.Name = "contractLastSizePrecision";
-            // 
-            // fundamentalsPage
-            // 
-            this.fundamentalsPage.BackColor = System.Drawing.Color.LightGray;
-            this.fundamentalsPage.Controls.Add(this.fundamentalsOutput);
-            this.fundamentalsPage.Location = new System.Drawing.Point(4, 22);
-            this.fundamentalsPage.Name = "fundamentalsPage";
-            this.fundamentalsPage.Padding = new System.Windows.Forms.Padding(3);
-            this.fundamentalsPage.Size = new System.Drawing.Size(1228, 243);
-            this.fundamentalsPage.TabIndex = 1;
-            this.fundamentalsPage.Text = "Fundamentals";
-            // 
-            // fundamentalsOutput
-            // 
-            this.fundamentalsOutput.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.fundamentalsOutput.Location = new System.Drawing.Point(6, 6);
-            this.fundamentalsOutput.Multiline = true;
-            this.fundamentalsOutput.Name = "fundamentalsOutput";
-            this.fundamentalsOutput.ReadOnly = true;
-            this.fundamentalsOutput.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.fundamentalsOutput.Size = new System.Drawing.Size(1216, 231);
-            this.fundamentalsOutput.TabIndex = 0;
             // 
             // optionChainPage
             // 
@@ -8233,15 +8159,11 @@ namespace IBSampleApp
             ((System.ComponentModel.ISupportInitialize)(this.advisorAliasesGrid)).EndInit();
             this.tabPage1.ResumeLayout(false);
             this.groupBoxMarketDataType_CDT.ResumeLayout(false);
-            this.contractFundamentalsGroupBox.ResumeLayout(false);
-            this.contractFundamentalsGroupBox.PerformLayout();
             this.contractDetailsGroupBox.ResumeLayout(false);
             this.contractDetailsGroupBox.PerformLayout();
             this.contractInfoTab.ResumeLayout(false);
             this.contractDetailsPage.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.contractDetailsGrid)).EndInit();
-            this.fundamentalsPage.ResumeLayout(false);
-            this.fundamentalsPage.PerformLayout();
             this.optionChainPage.ResumeLayout(false);
             this.optionChainCallGroup.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.optionChainCallGrid)).EndInit();
@@ -8551,10 +8473,6 @@ namespace IBSampleApp
         private System.Windows.Forms.CheckBox optionChainUseSnapshot;
         private System.Windows.Forms.Label optionChainOptionExchangeLabel;
         private System.Windows.Forms.TextBox optionChainExchange;
-        private System.Windows.Forms.GroupBox contractFundamentalsGroupBox;
-        private System.Windows.Forms.Button fundamentalsQueryButton;
-        private System.Windows.Forms.Label fundamentalsReportTypeLabel;
-        private System.Windows.Forms.ComboBox fundamentalsReportType;
         private System.Windows.Forms.GroupBox contractDetailsGroupBox;
         private System.Windows.Forms.Button requestMatchingSymbolsCD;
         private System.Windows.Forms.Button searchContractDetails;
@@ -8579,8 +8497,6 @@ namespace IBSampleApp
         private System.Windows.Forms.TabControl contractInfoTab;
         private System.Windows.Forms.TabPage contractDetailsPage;
         private System.Windows.Forms.DataGridView contractDetailsGrid;
-        private System.Windows.Forms.TabPage fundamentalsPage;
-        private System.Windows.Forms.TextBox fundamentalsOutput;
         private System.Windows.Forms.TabPage optionChainPage;
         private System.Windows.Forms.GroupBox optionChainCallGroup;
         private System.Windows.Forms.DataGridView optionChainCallGrid;

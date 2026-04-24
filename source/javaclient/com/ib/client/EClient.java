@@ -24,7 +24,6 @@ import com.ib.client.protobuf.CancelAccountUpdatesMultiProto;
 import com.ib.client.protobuf.CancelCalculateImpliedVolatilityProto;
 import com.ib.client.protobuf.CancelCalculateOptionPriceProto;
 import com.ib.client.protobuf.CancelContractDataProto;
-import com.ib.client.protobuf.CancelFundamentalsDataProto;
 import com.ib.client.protobuf.CancelHeadTimestampProto;
 import com.ib.client.protobuf.CancelHistogramDataProto;
 import com.ib.client.protobuf.CancelHistoricalDataProto;
@@ -52,7 +51,6 @@ import com.ib.client.protobuf.ExerciseOptionsRequestProto;
 import com.ib.client.protobuf.FAReplaceProto;
 import com.ib.client.protobuf.FARequestProto;
 import com.ib.client.protobuf.FamilyCodesRequestProto;
-import com.ib.client.protobuf.FundamentalsDataRequestProto;
 import com.ib.client.protobuf.GlobalCancelRequestProto;
 import com.ib.client.protobuf.HeadTimestampRequestProto;
 import com.ib.client.protobuf.HistogramDataRequestProto;
@@ -142,7 +140,6 @@ public abstract class EClient {
 	// 37 = can receive clearingAccount and clearingIntent for Order objects
 	// 38 = can receive multiplier and primaryExchange in portfolio updates
 	//    ; can receive cumQty and avgPrice in execution
-	//    ; can receive fundamental data
 	//    ; can receive deltaNeutralContract for Contract objects
 	//    ; can receive reqId and end marker in contractDetails/bondContractDetails
  	//    ; can receive ScaleInitComponentSize and ScaleSubsComponentSize for Order objects
@@ -215,8 +212,6 @@ public abstract class EClient {
     private static final int REQ_CURRENT_TIME = 49;
     private static final int REQ_REAL_TIME_BARS = 50;
     private static final int CANCEL_REAL_TIME_BARS = 51;
-    private static final int REQ_FUNDAMENTAL_DATA = 52;
-    private static final int CANCEL_FUNDAMENTAL_DATA = 53;
     private static final int REQ_CALC_IMPLIED_VOLAT = 54;
     private static final int REQ_CALC_OPTION_PRICE = 55;
     private static final int CANCEL_CALC_IMPLIED_VOLAT = 56;
@@ -280,7 +275,6 @@ public abstract class EClient {
 	private static final int MIN_SERVER_VER_WHAT_IF_ORDERS = 36;
 	private static final int MIN_SERVER_VER_CONTRACT_CONID = 37;
 	private static final int MIN_SERVER_VER_PTA_ORDERS = 39;
-	private static final int MIN_SERVER_VER_FUNDAMENTAL_DATA = 40;
 	private static final int MIN_SERVER_VER_DELTA_NEUTRAL = 40;
 	private static final int MIN_SERVER_VER_CONTRACT_DATA_CHAIN = 40;
 	private static final int MIN_SERVER_VER_SCALE_ORDERS2 = 40;
@@ -494,8 +488,6 @@ public abstract class EClient {
         PROTOBUF_MSG_IDS.put(REQ_SCANNER_PARAMETERS, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
         PROTOBUF_MSG_IDS.put(REQ_SCANNER_SUBSCRIPTION, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
         PROTOBUF_MSG_IDS.put(CANCEL_SCANNER_SUBSCRIPTION, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
-        PROTOBUF_MSG_IDS.put(REQ_FUNDAMENTAL_DATA, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
-        PROTOBUF_MSG_IDS.put(CANCEL_FUNDAMENTAL_DATA, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
         PROTOBUF_MSG_IDS.put(REQ_PNL, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
         PROTOBUF_MSG_IDS.put(CANCEL_PNL, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
         PROTOBUF_MSG_IDS.put(REQ_PNL_SINGLE, MIN_SERVER_VER_PROTOBUF_SCAN_DATA);
@@ -4075,171 +4067,6 @@ public abstract class EClient {
         }
         catch(Exception e) {
             error(EClientErrors.NO_VALID_ID, EClientErrors.FAIL_SEND_REQCURRTIME, e.toString());
-            close();
-        }
-    }
-
-    public synchronized void reqFundamentalData(int reqId, Contract contract, String reportType,
-            //reserved for future use, must be blank
-            List<TagValue> fundamentalDataOptions) {
-
-        if (useProtoBuf(REQ_FUNDAMENTAL_DATA)) {
-            reqFundamentalsDataProtoBuf(EClientUtils.createFundamentalsDataRequestProto(reqId, contract, reportType, fundamentalDataOptions));
-            return;
-        }
-
-        // not connected?
-        if( !isConnected()) {
-            notConnected();
-            return;
-        }
-
-        if( m_serverVersion < MIN_SERVER_VER_FUNDAMENTAL_DATA) {
-        	error( reqId, EClientErrors.UPDATE_TWS,
-        			"  It does not support fundamental data requests.");
-        	return;
-        }
-
-        if( m_serverVersion < MIN_SERVER_VER_TRADING_CLASS) {
-            if( contract.conid() > 0) {
-                  error(reqId, EClientErrors.UPDATE_TWS,
-                      "  It does not support conId parameter in reqFundamentalData.");
-                  return;
-            }
-        }
-
-        final int VERSION = 2;
-
-        try {
-            // send req fund data msg
-            Builder b = prepareBuffer(); 
-
-            sendMsgId(b, REQ_FUNDAMENTAL_DATA);
-            b.send(VERSION);
-            b.send(reqId);
-
-            // send contract fields
-            if(m_serverVersion >= MIN_SERVER_VER_TRADING_CLASS) {
-                b.send(contract.conid());
-            }
-            
-            b.send(contract.symbol());
-            b.send(contract.getSecType());
-            b.send(contract.exchange());
-            b.send(contract.primaryExch());
-            b.send(contract.currency());
-            b.send(contract.localSymbol());
-
-            b.send(reportType);
-            
-            if (m_serverVersion >= MIN_SERVER_VER_LINKING) {
-                b.send(fundamentalDataOptions);
-            }
-
-            closeAndSend(b);
-        }
-        catch(EClientException e) {
-            error(reqId, e.error(), e.text());
-        }
-        catch(Exception e) {
-            error(reqId, EClientErrors.FAIL_SEND_REQFUNDDATA, e.toString());
-            close();
-        }
-    }
-
-    public synchronized void reqFundamentalsDataProtoBuf(FundamentalsDataRequestProto.FundamentalsDataRequest fundamentalsDataRequestProto) {
-        if (fundamentalsDataRequestProto == null) {
-            return;
-        }
-
-        // not connected?
-        if (!isConnected()) {
-            notConnected();
-            return;
-        }
-
-        int reqId = fundamentalsDataRequestProto.hasReqId() ? fundamentalsDataRequestProto.getReqId() : EClientErrors.NO_VALID_ID;
-
-        // send req fundamental data msg
-        try {
-            Builder b = prepareBuffer(); 
-            sendMsgId(b, REQ_FUNDAMENTAL_DATA + PROTOBUF_MSG_ID);
-
-            // send fundamental data request
-            byte[] byteArray = fundamentalsDataRequestProto.toByteArray();
-            b.sendByteArray(byteArray);
-            closeAndSend(b);
-        }
-        catch(EClientException e) {
-            error(reqId, e.error(), e.text());
-        }
-        catch(Exception e) {
-            error(reqId, EClientErrors.FAIL_SEND_REQFUNDDATA, e.toString());
-            close();
-        }
-    }
-
-    public synchronized void cancelFundamentalData(int reqId) {
-        if (useProtoBuf(CANCEL_FUNDAMENTAL_DATA)) {
-            cancelFundamentalsDataProtoBuf(EClientUtils.createCancelFundamentalsDataProto(reqId));
-            return;
-        }
-
-        // not connected?
-        if( !isConnected()) {
-            notConnected();
-            return;
-        }
-
-        if( m_serverVersion < MIN_SERVER_VER_FUNDAMENTAL_DATA) {
-        	error( reqId, EClientErrors.UPDATE_TWS,
-        			"  It does not support fundamental data requests.");
-        	return;
-        }
-
-        final int VERSION = 1;
-
-        try {
-            // send cancel fundamental data msg
-            Builder b = prepareBuffer(); 
-
-            sendMsgId(b, CANCEL_FUNDAMENTAL_DATA);
-            b.send( VERSION);
-            b.send( reqId);
-
-            closeAndSend(b);
-       }
-        catch( Exception e) {
-            error( reqId, EClientErrors.FAIL_SEND_CANFUNDDATA, e.toString());
-            close();
-        }
-    }
-
-    public synchronized void cancelFundamentalsDataProtoBuf(CancelFundamentalsDataProto.CancelFundamentalsData cancelFundamentalsDataProto) {
-        if (cancelFundamentalsDataProto == null) {
-            return;
-        }
-
-        // not connected?
-        if (!isConnected()) {
-            notConnected();
-            return;
-        }
-
-        int reqId = cancelFundamentalsDataProto.hasReqId() ? cancelFundamentalsDataProto.getReqId() : EClientErrors.NO_VALID_ID;
-
-        // send cancel fundamental data msg
-        try {
-            Builder b = prepareBuffer(); 
-            sendMsgId(b, CANCEL_FUNDAMENTAL_DATA + PROTOBUF_MSG_ID);
-
-            // send cancel fundamental data
-            byte[] byteArray = cancelFundamentalsDataProto.toByteArray();
-            b.sendByteArray(byteArray);
-            closeAndSend(b);
-        }
-        catch(Exception e) {
-            error(reqId, EClientErrors.FAIL_SEND_CANFUNDDATA, e.toString());
             close();
         }
     }

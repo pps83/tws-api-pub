@@ -172,7 +172,6 @@
     <Compile Include="EventArgs\protobuf\DisplayGroupListProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\DisplayGroupUpdatedProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\FamilyCodesProtoBufEventArgs.vb" />
-    <Compile Include="EventArgs\protobuf\FundamentalsDataProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\HeadTimestampProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\HistogramDataProtoBufEventArgs.vb" />
     <Compile Include="EventArgs\protobuf\HistoricalDataEndProtoBufEventArgs.vb" />
@@ -330,7 +329,6 @@
     <Compile Include="EventArgs\ExecDetailsEndEventArgs.vb" />
     <Compile Include="EventArgs\ExecDetailsEventArgs.vb" />
     <Compile Include="EventArgs\FamilyCodesEventArgs.vb" />
-    <Compile Include="EventArgs\FundamentalDataEventArgs.vb" />
     <Compile Include="EventArgs\HistoricalDataEndEventArgs.vb" />
     <Compile Include="EventArgs\HistoricalDataEventArgs.vb" />
     <Compile Include="EventArgs\ManagedAccountsEventArgs.vb" />

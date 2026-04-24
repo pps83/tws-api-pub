@@ -68,8 +68,6 @@ namespace IBApi
             { OutgoingMessages.RequestScannerParameters, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
             { OutgoingMessages.RequestScannerSubscription, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
             { OutgoingMessages.CancelScannerSubscription, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
-            { OutgoingMessages.RequestFundamentalData, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
-            { OutgoingMessages.CancelFundamentalData, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
             { OutgoingMessages.ReqPnL, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
             { OutgoingMessages.CancelPnL, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
             { OutgoingMessages.ReqPnLSingle, MinServerVer.MIN_SERVER_VER_PROTOBUF_SCAN_DATA },
